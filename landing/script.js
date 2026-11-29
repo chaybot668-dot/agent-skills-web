@@ -14,8 +14,16 @@ const SITE = {
     telegram: "https://t.me/",   // nút "Kết nối qua Telegram" — ĐANG LÀ LINK TẠM (trang chủ Telegram). Thay bằng link thật, ví dụ "https://t.me/ten_cua_ban"; để "" để ẩn nút
     community: "",   // nút "Join The Community"
     website: "",     // nút "Visit WISTONE CAPITAL"
-    okxRef: "https://okx.com/join/WISTONE",   // link giới thiệu OKX: nút "Đăng ký OKX" trong mục Xếp hạng sàn crypto (link nằm trong nút, không hiện thành chữ). Để "" thì nút ẩn.
-    binanceRef: "https://www.binance.com/register?ref=WISTONE",   // link giới thiệu Binance: nút "Đăng ký Binance". Để "" thì nút ẩn. Cả hai trống thì cả khối CTA và dòng công bố ẩn.
+    // Link giới thiệu (referral) cho nút "Đăng ký …" ở từng thẻ sàn trong mục Xếp hạng sàn crypto. Link nằm ở đây, không hiện thành chữ trên trang.
+    // Để "" thì nút của sàn đó ẩn. Tất cả trống thì dòng công bố hoa hồng cũng ẩn.
+    exchangeRefs: {
+      okx: "https://okx.com/join/WISTONE",
+      binance: "https://www.binance.com/register?ref=WISTONE",
+      coinbase: "",
+      upbit: "",
+      bybit: "",
+      bitget: "",
+    },
   },
 
   // ===== MẠNG XÃ HỘI — nơi DUY NHẤT quản lý link =====
@@ -300,11 +308,9 @@ if (hoverOk && !reduce) {
   });
 
   // Xếp hạng sàn crypto: nút "Đăng ký OKX" chỉ hiện khi đã điền link giới thiệu https hợp lệ
-  const okxBox = $("#xrCta");
-  if (okxBox) {
-    [["#xrOkx", L.okxRef], ["#xrBinance", L.binanceRef]].forEach(([sel, v]) => { const u = val(v), a = $(sel); if (a && /^https:\/\//i.test(u)) { a.href = u; a.hidden = false; } });
-    okxBox.hidden = !$$("a", okxBox).some(a => !a.hidden);
-  }
+  const refs = L.exchangeRefs || {};
+  $$("[data-ref]").forEach(a => { const u = val(refs[a.dataset.ref]); if (/^https:\/\//i.test(u)) { a.href = u; a.hidden = false; } });
+  const refNote = $("#xrRef"); if (refNote) refNote.hidden = !$$("[data-ref]").some(a => !a.hidden);
 
   // Mọi nút "Kết nối" (header, menu, hero, Triết lý) mở thẳng Telegram. Chưa điền link thì giữ nguyên: cuộn tới mục Kết nối.
   const tg = val(L.telegram);
