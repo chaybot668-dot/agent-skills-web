@@ -1,5 +1,5 @@
 /* =====================================================================
-   LAVIENT CAPITAL — site script
+   WISTONE CAPITAL — site script
    Không dùng thư viện ngoài. Mọi cấu hình nằm trong SITE bên dưới.
    ===================================================================== */
 
@@ -13,19 +13,19 @@ const SITE = {
     email: "",       // vd: "you@domain.com"
     telegram: "https://t.me/",   // nút "Kết nối qua Telegram" — ĐANG LÀ LINK TẠM (trang chủ Telegram). Thay bằng link thật, ví dụ "https://t.me/ten_cua_ban"; để "" để ẩn nút
     community: "",   // nút "Join The Community"
-    website: "",     // nút "Explore LAVIENT CAPITAL"
+    website: "",     // nút "Visit WISTONE CAPITAL"
   },
 
   // ===== MẠNG XÃ HỘI — nơi DUY NHẤT quản lý link =====
   // url: dán link chính thức. Để "" thì nền tảng hiện ở trạng thái "link chưa cập nhật" (không bấm được).
   // enabled: false để ẩn hẳn nền tảng khỏi toàn bộ trang.
   socialLinks: {
-    tiktok: { name: "TikTok", url: "", enabled: true, description: "Short-form financial insights, trading knowledge and market perspectives.", descriptionVi: "Nhận định tài chính ngắn, kiến thức giao dịch và góc nhìn thị trường.", cta: "Follow", ctaVi: "Theo dõi" },
-    youtube: { name: "YouTube", url: "", enabled: true, description: "In-depth trading education, market analysis and long-form content.", descriptionVi: "Giáo dục giao dịch chuyên sâu, phân tích thị trường và nội dung dài.", cta: "Subscribe", ctaVi: "Đăng ký" },
+    tiktok: { name: "TikTok", url: "", enabled: true, description: "Short-form investment education and financial knowledge.", descriptionVi: "Kiến thức đầu tư và tài chính dạng ngắn.", cta: "Follow", ctaVi: "Theo dõi" },
+    youtube: { name: "YouTube", url: "", enabled: true, description: "In-depth investment education, research and long-form content.", descriptionVi: "Giáo dục đầu tư chuyên sâu, nghiên cứu và nội dung dài.", cta: "Subscribe", ctaVi: "Đăng ký" },
     facebook: { name: "Facebook", url: "", enabled: true, description: "Brand updates, announcements and community engagement.", descriptionVi: "Cập nhật thương hiệu, thông báo và tương tác cộng đồng.", cta: "Follow", ctaVi: "Theo dõi" },
-    telegram: { name: "Telegram", url: "", enabled: true, description: "Market updates, trading insights and community communication.", descriptionVi: "Cập nhật thị trường, góc nhìn giao dịch và trao đổi cộng đồng.", cta: "Join", ctaVi: "Tham gia" },
+    telegram: { name: "Telegram", url: "", enabled: true, description: "Knowledge updates and community communication.", descriptionVi: "Cập nhật tri thức và trao đổi cộng đồng.", cta: "Join", ctaVi: "Tham gia" },
     instagram: { name: "Instagram", url: "", enabled: true, description: "Brand identity, visual content and behind-the-scenes.", descriptionVi: "Nhận diện thương hiệu, nội dung hình ảnh và hậu trường.", cta: "Follow", ctaVi: "Theo dõi" },
-    discord: { name: "Discord", url: "", enabled: true, description: "Trading community, discussions, learning and member interaction.", descriptionVi: "Cộng đồng giao dịch, thảo luận, học hỏi và tương tác giữa thành viên.", cta: "Join", ctaVi: "Tham gia" },
+    discord: { name: "Discord", url: "", enabled: true, description: "Investor community: discussions, learning and member interaction.", descriptionVi: "Cộng đồng nhà đầu tư: thảo luận, học hỏi và tương tác giữa thành viên.", cta: "Join", ctaVi: "Tham gia" },
   },
 
   // ===== TÀI LIỆU MIỄN PHÍ ("ebook") — đăng ký bằng email, gửi tự động qua dịch vụ email marketing =====
@@ -41,38 +41,20 @@ const SITE = {
     hidden: {},
     honeypot: "",
     title: "", titleVi: "",   // tên ebook (tuỳ chọn, hiện dưới đoạn giới thiệu)
-    // Các chủ đề tài liệu hiển thị cho khách (viết theo khung phương pháp 5 bước của trang). ĐÂY LÀ NỘI DUNG GỢI Ý —
-    // sửa/xoá cho khớp tài liệu thật của bạn. Để [] thì ẩn khối này. Không ghi số liệu hay cam kết kết quả.
-    topics: [
-      { t: "Trading plan checklist", tVi: "Checklist xây dựng kế hoạch giao dịch", d: "A step-by-step checklist for turning entry, confirmation and position rules into a written plan.", dVi: "Danh sách kiểm tra từng bước để biến điều kiện vào lệnh, xác nhận và quản lý vị thế thành kế hoạch bằng văn bản." },
-      { t: "Risk and position sizing", tVi: "Quản trị rủi ro và khối lượng giao dịch", d: "How to define risk per trade, position size and drawdown limits before entering a trade.", dVi: "Cách xác định rủi ro mỗi lệnh, khối lượng giao dịch và giới hạn drawdown trước khi vào lệnh." },
-      { t: "Trading journal template", tVi: "Mẫu nhật ký giao dịch", d: "A simple template to record trades, review the data and identify mistakes.", dVi: "Mẫu đơn giản để ghi chép lệnh, đánh giá dữ liệu và nhận diện sai sót." },
-    ],
+    // Danh sách tài liệu hiển thị cho khách ("What is included"). ĐỂ TRỐNG cho đến khi có tài liệu thật — không liệt kê tài liệu chưa tồn tại.
+    // Mỗi mục: { t, tVi, d, dVi } (tên + mô tả ngắn). Không ghi số liệu hay cam kết kết quả. [] = ẩn khối này.
+    topics: [],
   },
 
   // Địa chỉ nhận tin nhắn từ form (Formspree, Google Apps Script, webhook CRM...).
   formEndpoint: "",
 
-  // Dãy chứng nhận chạy ngang. Thêm ảnh: bỏ file vào landing/img/ rồi thêm 1 dòng.
+  // Dải ảnh tham chiếu chạy ngang (hiện để trống: khu vực tự ẩn). Thêm ảnh: bỏ file vào landing/img/ rồi thêm 1 dòng.
   // Trường: src, w, h (kích thước ảnh), firm, title, verify (link xác thực của quỹ, tuỳ chọn).
   // Danh sách trống thì khu vực đó tự ẩn.
   certificates: {
-    mine: [
-      { src: "img/my-fundednext-elite.webp", w: 601, h: 402, firm: "FundedNext", title: "Elite Trader" },
-      { src: "img/my-myforexfunds-professional.webp", w: 1280, h: 892, firm: "MyForexFunds", title: "Certificate of Achievement" },
-      { src: "img/my-ftmo-profit-split.webp", w: 1080, h: 1080, firm: "FTMO", title: "Profit Split" },
-      { src: "img/my-the5ers-funded.webp", w: 600, h: 600, firm: "The5ers", title: "Funded Certificate" },
-      { src: "img/my-the5ers-total-a.webp", w: 1040, h: 992, firm: "The5ers", title: "Total Payouts" },
-      { src: "img/my-the5ers-total-b.webp", w: 1024, h: 1024, firm: "The5ers", title: "Total Payouts" },
-      { src: "img/my-the5ers-payout.webp", w: 600, h: 580, firm: "The5ers", title: "Payout $4,373.88" },
-      { src: "img/my-topstep-funded.webp", w: 1054, h: 814, firm: "Topstep", title: "Funded Trader" },
-      // { src: "img/my-ftmo-profit.webp", w: 1080, h: 1080, firm: "FTMO", title: "Profit Split", verify: "" },
-    ],
-    students: [
-      { src: "img/cert-payout.webp", w: 594, h: 572, firm: "The5ers", title: "Total Payouts" },
-      { src: "img/cert-funded.webp", w: 600, h: 580, firm: "The5ers", title: "Funded Certificate" },
-      { src: "img/cert-qt.webp", w: 709, h: 628, firm: "QT Funded", title: "Phase Pass $5,000" },
-    ],
+    mine: [],
+    students: [],
   },
 };
 /* ================================================= */
@@ -172,7 +154,7 @@ $("#year").textContent = new Date().getFullYear();
 
   // đánh dấu mục menu theo section đang xem
   const links = new Map($$("a", menu).map(a => [a.getAttribute("href").slice(1), a]));
-  const secs = ["home", "about", "achievements", "journey", "philosophy", "approach", "ebook", "connect"].map(id => document.getElementById(id)).filter(Boolean);
+  const secs = ["home", "about", "achievements", "journey", "philosophy", "approach", "founder", "community", "ebook", "connect"].map(id => document.getElementById(id)).filter(Boolean);
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     links.forEach(a => a.classList.remove("active"));
@@ -916,6 +898,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
       card.append(top, p, cta); grid.append(card);
     });
     $("#community").hidden = !items.length;
+    ["#navCommunity", "#footCommunity"].forEach(id => { const a = $(id); if (a) a.hidden = !items.length; });
   }
   render();
   new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
@@ -968,7 +951,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 })();
 
 
-/* ---------- The LAVIENT Method: thắp sáng nút 01 → 05 lần lượt, chỉ một lần ---------- */
+/* ---------- Khung 5 bước (Tài nguyên đầu tư): thắp sáng nút 01 → 05 lần lượt, chỉ một lần ---------- */
 (function method() {
   const tl = $("#methodTl"); if (!tl) return;
   const steps = $$(".mt-step", tl);

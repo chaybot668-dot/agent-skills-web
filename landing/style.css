@@ -1,5 +1,5 @@
 /* =====================================================================
-   LAVIENT CAPITAL — Luxury personal brand · dual theme design system
+   WISTONE CAPITAL — Luxury knowledge brand · dual theme design system
 
    1. PRIMITIVES   bảng màu thương hiệu (không đổi theo theme)
    2. SHARED       kiểu chữ, hình khối, chuyển động
@@ -624,7 +624,7 @@ html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::a
 
 
 /* =====================================================================
-   LAVIENT CAPITAL — Dark Luxury (Obsidian · Graphite · Champagne · Platinum)
+   WISTONE CAPITAL — Dark Luxury (Obsidian · Graphite · Champagne · Platinum)
    Gold là chữ ký, bạc là sự tinh chỉnh, đen là nền tảng. Không dùng xanh lá.
    ===================================================================== */
 :root{
@@ -1220,7 +1220,7 @@ h1,h2,h3,.cn-h,.fs-big,.fs-quote{text-transform:none}
 
 
 /* =====================================================================
-   THE LAVIENT CAPITAL FRAMEWORK — timeline đối xứng 5 bước
+   5 BƯỚC ĐẦU TƯ DÀI HẠN — timeline đối xứng
    Cấu trúc: <ol.method-tl> > <li.mt-step.mt-l|mt-r> > node (tâm trục) + slot > card.
    Hàng lưới 2 cột bằng nhau; node ở đúng 50% hàng; trục đi qua tâm node 01 → 05.
    Một breakpoint duy nhất (≤900px) chuyển sang một cột, trục bên trái.
@@ -1272,7 +1272,7 @@ h1,h2,h3,.cn-h,.fs-big,.fs-quote{text-transform:none}
   .method-tl::after{transition:none}
 }
 
-/* brand mark (monogram L, SVG) và wordmark LAVIENT / CAPITAL */
+/* brand mark (biểu tượng, SVG) và wordmark WISTONE / CAPITAL */
 .brand .mark{width:auto;height:38px;flex:none;transition:transform var(--t-micro) var(--ease)}
 .brand:hover .mark{transform:translateY(-1px)}
 .brand-t b{font-weight:700;letter-spacing:.2em}
@@ -1568,8 +1568,8 @@ h1:not(.split),.sec-head h2:not(.split),.big-quote:not(.split),.cn-h:not(.split)
 .eb-list h4{font:600 1rem/1.35 var(--sans);color:var(--heading);margin:0 0 4px;letter-spacing:0;text-transform:none}
 .eb-list p{color:var(--text-2);font-size:.92rem;line-height:1.6;margin:0}
 /* =====================================================================
-   BRAND LIGHTING — logo + LAVIENT + CAPITAL
-   Bình thường: đúng màu gốc (logo vàng, LAVIENT trắng, CAPITAL vàng). Rê chuột: lớp ánh kim hiện dần (bạch kim cho LAVIENT, vàng cho CAPITAL),
+   BRAND LIGHTING — logo + WISTONE + CAPITAL
+   Bình thường: đúng màu gốc (logo vàng, WISTONE trắng, CAPITAL vàng). Rê chuột: lớp ánh kim hiện dần (bạch kim cho WISTONE, vàng cho CAPITAL),
    phát sáng hơn, vệt sáng quét lặp trong lúc rê, một điểm lóe. Chỉ dùng opacity / transform / background-position. Không đổi logo, kích thước, vị trí.
    ===================================================================== */
 [data-theme="dark"]{
@@ -1593,7 +1593,7 @@ h1:not(.split),.sec-head h2:not(.split),.big-quote:not(.split),.cn-h:not(.split)
 .nav-in .brand-t b::before,.nav-in .brand-t i::before{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none;opacity:0;
   background-repeat:no-repeat;background-size:260% 100%,100% 100%;background-position:140% 0,0 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
   transition:opacity calc(.4s*var(--spd,1)) var(--lux-ease),filter calc(.4s*var(--spd,1)) var(--lux-ease)}
-.nav-in .brand-t b::before{content:"LAVIENT";
+.nav-in .brand-t b::before{content:"WISTONE";
   background-image:linear-gradient(100deg,transparent 41%,var(--bl-edge) 46%,var(--bl-core) 50%,var(--bl-edge) 54%,transparent 59%),linear-gradient(180deg,var(--bl-1) 0%,var(--bl-2) 38%,var(--bl-3) 72%,var(--bl-4) 100%);
   filter:drop-shadow(0 0 0 transparent)}
 .nav-in .brand-t i::before{content:"CAPITAL";

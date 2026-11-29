@@ -1,15 +1,28 @@
 {
-  "name": "LAVIENT CAPITAL",
-  "short_name": "LAVIENT",
-  "description": "LAVIENT CAPITAL — precision is power. Professional Futures & CFD trading brand.",
+  "name": "WISTONE CAPITAL",
+  "short_name": "WISTONE",
+  "description": "Wistone Capital — investment knowledge, educational resources and platform insights for long-term investors.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#08090A",
   "theme_color": "#08090A",
   "icons": [
-    {"src": "img/icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "img/icon-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
