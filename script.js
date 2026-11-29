@@ -14,6 +14,14 @@ const SITE = {
     telegram: "https://t.me/",   // nút "Kết nối qua Telegram" — ĐANG LÀ LINK TẠM (trang chủ Telegram). Thay bằng link thật, ví dụ "https://t.me/ten_cua_ban"; để "" để ẩn nút
     community: "",   // nút "Join The Community"
     website: "",     // nút "Visit WISTONE CAPITAL"
+    // Link giới thiệu (referral) cho nút "Đăng ký …" ở từng thẻ sàn trong mục Xếp hạng sàn crypto. Link nằm ở đây, không hiện thành chữ trên trang.
+    // Để "" thì nút của sàn đó ẩn. Tất cả trống thì dòng công bố hoa hồng cũng ẩn.
+    exchangeRefs: {
+      okx: "https://okx.com/join/WISTONE",
+      binance: "https://www.binance.com/register?ref=WISTONE",
+      bybit: "",
+      bitget: "",
+    },
   },
 
   // ===== MẠNG XÃ HỘI — nơi DUY NHẤT quản lý link =====
@@ -296,6 +304,11 @@ if (hoverOk && !reduce) {
     const url = val(L[a.dataset.link]);
     if (url) { a.href = url; a.hidden = false; }
   });
+
+  // Xếp hạng sàn crypto: nút "Đăng ký OKX" chỉ hiện khi đã điền link giới thiệu https hợp lệ
+  const refs = L.exchangeRefs || {};
+  $$("[data-ref]").forEach(a => { const u = val(refs[a.dataset.ref]); if (/^https:\/\//i.test(u)) { a.href = u; a.hidden = false; } });
+  const refNote = $("#xrRef"); if (refNote) refNote.hidden = !$$("[data-ref]").some(a => !a.hidden);
 
   // Mọi nút "Kết nối" (header, menu, hero, Triết lý) mở thẳng Telegram. Chưa điền link thì giữ nguyên: cuộn tới mục Kết nối.
   const tg = val(L.telegram);

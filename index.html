@@ -42,7 +42,7 @@ if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matche
 d.setAttribute('data-theme',t);d.style.colorScheme=t;
 var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#F4F1E9':'#08090A';})();
 </script>
-<link rel="stylesheet" href="style.css?v=20261129g">
+<link rel="stylesheet" href="style.css?v=20261129o">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"WISTONE CAPITAL","url":"https://chaybot668-dot.github.io/agent-skills-web/","logo":"https://chaybot668-dot.github.io/agent-skills-web/img/icon-512.png","description":"Wistone Capital provides investment knowledge, educational resources, platform reviews and insights for long-term investors.","knowsAbout":["Investment education","Long-term investing","Portfolio management","Asset allocation","Wealth building","Financial knowledge"]}
@@ -213,7 +213,56 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
         <p data-i18n data-vi="Mức độ phù hợp với nhà đầu tư dài hạn.">Fit for long-term investors.</p>
       </article>
     </div>
-    <p class="fine reveal" data-i18n data-vi="Bảng xếp hạng sẽ chỉ được công bố khi dữ liệu đã được xác minh, kèm thời điểm cập nhật. Dữ kiện, đánh giá và ý kiến biên tập được tách bạch. WISTONE CAPITAL có thể nhận hoa hồng qua một số liên kết giới thiệu; thứ hạng biên tập không thay đổi theo mức hoa hồng.">Rankings will only be published once the data has been verified, with the update date shown. Facts, assessments and editorial opinion are kept separate. WISTONE CAPITAL may receive a commission through some referral links; the editorial ranking does not change with the commission.</p>
+    <p class="fine reveal" data-i18n data-vi="Khu vực này sẽ mở rộng dần: mỗi bảng xếp hạng chỉ được công bố khi dữ liệu đã được xác minh, kèm thời điểm cập nhật; dữ kiện, đánh giá và ý kiến biên tập được tách bạch. Bảng đầu tiên, về các sàn giao dịch tiền mã hóa, nằm ngay bên dưới.">This area will grow over time: each ranking is published only once its data has been verified, with the update date shown; facts, assessments and editorial opinion are kept separate. The first table, on crypto exchanges, is right below.</p>
+
+    <div class="xr" id="crypto-ranking">
+      <header class="xr-head reveal">
+        <p class="eyebrow" data-i18n data-vi="Xếp hạng sàn giao dịch crypto">Crypto Exchange Rankings</p>
+        <h3 class="xr-title" data-i18n data-vi="Bốn sàn, <em>nhìn nhanh</em>.">Four exchanges, <em>at a glance</em>.</h3>
+        <p class="xr-lead" data-i18n data-vi="Danh sách do WISTONE CAPITAL biên tập; điểm CMC Score chỉ để tham chiếu. Binance và OKX được đặt đầu vì là hai sàn chúng tôi giới thiệu. Giấy phép, thanh khoản và phí được tóm tắt để bạn so sánh nhanh trước khi tự tìm hiểu kỹ hơn.">This list is editorial, curated by WISTONE CAPITAL; the CMC Score is shown for reference only. Binance and OKX are placed first because they are the two exchanges we refer. Licences, liquidity and fees are summarised so you can compare quickly before doing your own research.</p>
+        <p class="xr-stamp"><span data-i18n data-vi="Cập nhật">Updated</span> 29/11/2026 · <span data-i18n data-vi="Nguồn điểm CMC, thanh khoản, khối lượng:">Source for CMC score, liquidity, volume:</span> <a href="https://coinmarketcap.com/vi/rankings/exchanges/" target="_blank" rel="noopener noreferrer">CoinMarketCap</a></p>
+      </header>
+      <div class="xr-list">
+      <article class="xr-row glass reveal">
+        <div class="xr-rank" aria-hidden="true">01</div>
+        <div class="xr-id"><h4>Binance</h4><span class="xr-score">CMC Score 10</span><a class="btn btn-primary btn-sm xr-go" data-ref="binance" hidden target="_blank" rel="sponsored noopener noreferrer"><span data-i18n data-vi="Đăng ký Binance">Sign up on Binance</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <dl class="xr-facts">
+          <div class="xr-f xr-lic"><dt data-i18n data-vi="Giấy phép / đăng ký">Licences / registrations</dt><dd data-i18n data-vi="ADGM (FSRA, Abu Dhabi) · VARA Dubai · đăng ký tại Pháp, Ý, Tây Ban Nha">ADGM (FSRA, Abu Dhabi) · VARA Dubai · registered in France, Italy, Spain</dd></div>
+          <div class="xr-f xr-liq"><dt data-i18n data-vi="Thanh khoản">Liquidity</dt><dd><b>915</b>/1000<small data-i18n data-vi="Khối lượng 24h $23.62B (giao ngay $3.31B)">24h volume $23.62B (spot $3.31B)</small></dd></div>
+          <div class="xr-f xr-fee"><dt data-i18n data-vi="Phí giao ngay (maker / taker)">Spot fee (maker / taker)</dt><dd><b>0.10% / 0.10%</b><small data-i18n data-vi="Giảm khi trả bằng BNB">Lower when paying with BNB</small></dd></div>
+        </dl>
+      </article>
+      <article class="xr-row glass reveal">
+        <div class="xr-rank" aria-hidden="true">02</div>
+        <div class="xr-id"><h4>OKX</h4><span class="xr-score">CMC Score 9.64</span><a class="btn btn-primary btn-sm xr-go" data-ref="okx" hidden target="_blank" rel="sponsored noopener noreferrer"><span data-i18n data-vi="Đăng ký OKX">Sign up on OKX</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <dl class="xr-facts">
+          <div class="xr-f xr-lic"><dt data-i18n data-vi="Giấy phép / đăng ký">Licences / registrations</dt><dd data-i18n data-vi="MiCA (MFSA, Malta) — hiệu lực toàn EEA">MiCA (MFSA, Malta) — valid across the EEA</dd></div>
+          <div class="xr-f xr-liq"><dt data-i18n data-vi="Thanh khoản">Liquidity</dt><dd><b>732</b>/1000<small data-i18n data-vi="Khối lượng 24h $9.24B (giao ngay $0.83B)">24h volume $9.24B (spot $0.83B)</small></dd></div>
+          <div class="xr-f xr-fee"><dt data-i18n data-vi="Phí giao ngay (maker / taker)">Spot fee (maker / taker)</dt><dd><b>0.08% / 0.10%</b><small data-i18n data-vi="Mức tham chiếu của OKX; thực tế theo cấp tài khoản">OKX reference rate; actual rate depends on account tier</small></dd></div>
+        </dl>
+      </article>
+      <article class="xr-row glass reveal">
+        <div class="xr-rank" aria-hidden="true">03</div>
+        <div class="xr-id"><h4>Bybit</h4><span class="xr-score">CMC Score 9.63</span><a class="btn btn-primary btn-sm xr-go" data-ref="bybit" hidden target="_blank" rel="sponsored noopener noreferrer"><span data-i18n data-vi="Đăng ký Bybit">Sign up on Bybit</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <dl class="xr-facts">
+          <div class="xr-f xr-lic"><dt data-i18n data-vi="Giấy phép / đăng ký">Licences / registrations</dt><dd data-i18n data-vi="MiCA (FMA, Áo) · VARA Dubai (dịch vụ sàn, chỉ giao ngay)">MiCA (FMA, Austria) · VARA Dubai (exchange services, spot only)</dd></div>
+          <div class="xr-f xr-liq"><dt data-i18n data-vi="Thanh khoản">Liquidity</dt><dd><b>667</b>/1000<small data-i18n data-vi="Khối lượng 24h $6.37B (giao ngay $1.07B)">24h volume $6.37B (spot $1.07B)</small></dd></div>
+          <div class="xr-f xr-fee"><dt data-i18n data-vi="Phí giao ngay (maker / taker)">Spot fee (maker / taker)</dt><dd><b>0.10% / 0.10%</b><small data-i18n data-vi="Người dùng không VIP">Non-VIP users</small></dd></div>
+        </dl>
+      </article>
+      <article class="xr-row glass reveal">
+        <div class="xr-rank" aria-hidden="true">04</div>
+        <div class="xr-id"><h4>Bitget</h4><span class="xr-score">CMC Score 9.60</span><a class="btn btn-primary btn-sm xr-go" data-ref="bitget" hidden target="_blank" rel="sponsored noopener noreferrer"><span data-i18n data-vi="Đăng ký Bitget">Sign up on Bitget</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <dl class="xr-facts">
+          <div class="xr-f xr-lic"><dt data-i18n data-vi="Giấy phép / đăng ký">Licences / registrations</dt><dd data-i18n data-vi="Đăng ký VASP tại Lithuania, Bulgaria · AUSTRAC (Úc) · OAM (Ý) · chưa xác nhận MiCA">VASP registrations in Lithuania, Bulgaria · AUSTRAC (Australia) · OAM (Italy) · MiCA not confirmed</dd></div>
+          <div class="xr-f xr-liq"><dt data-i18n data-vi="Thanh khoản">Liquidity</dt><dd><b>735</b>/1000<small data-i18n data-vi="Khối lượng 24h $3.57B (giao ngay $0.67B)">24h volume $3.57B (spot $0.67B)</small></dd></div>
+          <div class="xr-f xr-fee"><dt data-i18n data-vi="Phí giao ngay (maker / taker)">Spot fee (maker / taker)</dt><dd><b>0.10% / 0.10%</b><small data-i18n data-vi="0.08% khi trả bằng BGB">0.08% when paying with BGB</small></dd></div>
+        </dl>
+      </article>
+      </div>
+      <p class="fine xr-note reveal" data-i18n data-vi="Thanh khoản là điểm thanh khoản (tối đa 1000) do CoinMarketCap công bố. Giấy phép lấy từ công bố của sàn và cơ quan quản lý hoặc báo chí, có thể thay đổi; hãy kiểm tra sổ đăng ký của cơ quan quản lý và điều khoản dịch vụ tại quốc gia của bạn. Phí là mức cơ bản cho giao dịch giao ngay, có thể thấp hơn theo khối lượng hoặc ưu đãi. Tiền mã hóa biến động mạnh và có thể gây mất toàn bộ vốn; đây không phải lời khuyên đầu tư.">Liquidity is the liquidity score (max 1000) published by CoinMarketCap. Licences are taken from announcements by the exchanges and regulators or from press reports and may change; check the regulators’ registers and the terms of service in your country. Fees are base spot rates and may be lower with volume or promotions. Crypto is highly volatile and you can lose all of your capital; this is not investment advice.</p>
+      <p class="xr-ref reveal" id="xrRef" hidden data-i18n data-vi="Liên kết giới thiệu: WISTONE CAPITAL có thể nhận hoa hồng khi bạn đăng ký qua các nút trên. Thứ tự trong danh sách là lựa chọn biên tập và có thể chịu ảnh hưởng từ mối quan hệ giới thiệu này.">Referral links: WISTONE CAPITAL may receive a commission when you sign up through the buttons above. The order of this list is an editorial choice and may be influenced by this referral relationship.</p>
+    </div>
 
     <section class="proof" aria-labelledby="proof-mine" data-proof="mine" hidden>
       <h3 class="proof-h reveal" id="proof-mine" data-i18n data-vi="Tài liệu tham chiếu">Reference documents</h3>
@@ -234,43 +283,11 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
     <header class="sec-head reveal">
       <p class="eyebrow" data-i18n data-vi="Thư viện đầu tư">Investment Library</p>
       <h2 data-i18n data-vi="Tri thức, <em>được hệ thống hóa</em>.">Knowledge, <em>organised</em>.</h2>
-      <p class="lead" data-i18n data-vi="Tài liệu được chia thành tám lĩnh vực kiến thức và hai nhóm: tài liệu miễn phí và tài liệu chuyên sâu. Mỗi tài liệu sẽ nêu rõ nội dung, định dạng, ngày cập nhật và giá bán hoặc trạng thái miễn phí.">Resources are organised into eight knowledge areas and two tiers: free and premium. Each document will state its contents, format, update date and price or free status.</p>
+      <p class="lead" data-i18n data-vi="Kho tài liệu đọc trực tuyến về quy tắc đầu tư, phân bổ vốn và dòng tiền, cùng cách hành xử khi khủng hoảng, khi thị trường tăng và khi thị trường giảm. Tất cả đều miễn phí.">An online library on investing rules, capital allocation and cash flow, and how to behave in a crisis, in a rising market and in a falling one. All of it is free.</p>
     </header>
-    <ol class="timeline" id="timeline">
-      <li class="tl reveal">
-        <span class="tl-d">01</span>
-        <div class="tl-c glass"><span class="tl-f" data-i18n data-vi="Lĩnh vực kiến thức">Knowledge area</span><h3 data-i18n data-vi="Nền tảng đầu tư">Investment Fundamentals</h3><p data-i18n data-vi="Khái niệm cốt lõi: tài sản, rủi ro và lợi suất, lãi kép và cách bắt đầu đầu tư có kế hoạch.">Core concepts: assets, risk and return, compounding and how to start investing with a plan.</p></div>
-      </li>
-      <li class="tl reveal">
-        <span class="tl-d">02</span>
-        <div class="tl-c glass"><span class="tl-f" data-i18n data-vi="Lĩnh vực kiến thức">Knowledge area</span><h3 data-i18n data-vi="Đầu tư dài hạn">Long-term Investing</h3><p data-i18n data-vi="Sự kiên nhẫn, tầm nhìn thời gian và kỷ luật xuyên suốt các chu kỳ thị trường.">Patience, time horizon and staying disciplined across market cycles.</p></div>
-      </li>
-      <li class="tl reveal">
-        <span class="tl-d">03</span>
-        <div class="tl-c glass"><span class="tl-f" data-i18n data-vi="Lĩnh vực kiến thức">Knowledge area</span><h3 data-i18n data-vi="Quản lý danh mục">Portfolio Management</h3><p data-i18n data-vi="Xây dựng, theo dõi và cân bằng lại danh mục theo mục tiêu cá nhân và khả năng chịu rủi ro.">Building, monitoring and rebalancing a portfolio around personal goals and risk tolerance.</p></div>
-      </li>
-      <li class="tl reveal">
-        <span class="tl-d">04</span>
-        <div class="tl-c glass"><span class="tl-f" data-i18n data-vi="Lĩnh vực kiến thức">Knowledge area</span><h3 data-i18n data-vi="Phân bổ tài sản">Asset Allocation</h3><p data-i18n data-vi="Cách phân chia vốn giữa các nhóm tài sản và vì sao phân bổ định hình kết quả dài hạn.">How capital is divided across asset classes, and why allocation shapes long-term outcomes.</p></div>
-      </li>
-      <li class="tl reveal">
-        <span class="tl-d">05</span>
-        <div class="tl-c glass"><span class="tl-f" data-i18n data-vi="Lĩnh vực kiến thức">Knowledge area</span><h3 data-i18n data-vi="Thị trường tài chính">Financial Markets</h3><p data-i18n data-vi="Thị trường vận hành thế nào: các bên tham gia, công cụ, thanh khoản, chu kỳ và yếu tố vĩ mô.">How markets work: participants, instruments, liquidity, cycles and macro drivers.</p></div>
-      </li>
-      <li class="tl reveal">
-        <span class="tl-d">06</span>
-        <div class="tl-c glass"><span class="tl-f" data-i18n data-vi="Lĩnh vực kiến thức">Knowledge area</span><h3 data-i18n data-vi="Phân tích doanh nghiệp">Business &amp; Company Analysis</h3><p data-i18n data-vi="Đọc báo cáo tài chính, đánh giá chất lượng doanh nghiệp và hiểu về định giá.">Reading financial statements, assessing business quality and understanding valuation.</p></div>
-      </li>
-      <li class="tl reveal">
-        <span class="tl-d">07</span>
-        <div class="tl-c glass"><span class="tl-f" data-i18n data-vi="Lĩnh vực kiến thức">Knowledge area</span><h3 data-i18n data-vi="Quản lý tài sản">Wealth Management</h3><p data-i18n data-vi="Lập kế hoạch, bảo vệ và phát triển tài sản cá nhân qua nhiều thập kỷ.">Planning, protecting and growing personal wealth over decades.</p></div>
-      </li>
-      <li class="tl reveal">
-        <span class="tl-d">08</span>
-        <div class="tl-c glass"><span class="tl-f" data-i18n data-vi="Lĩnh vực kiến thức">Knowledge area</span><h3 data-i18n data-vi="Phát triển bản thân">Personal Development</h3><p data-i18n data-vi="Tư duy, thói quen và cách ra quyết định của nhà đầu tư dài hạn.">Mindset, habits and decision-making for long-term investors.</p></div>
-      </li>
-    </ol>
-    <p class="fine reveal" data-i18n data-vi="TÀI LIỆU MIỄN PHÍ: người dùng có thể đăng ký nhận hoặc tải xuống. TÀI LIỆU CHUYÊN SÂU: báo cáo nghiên cứu, bộ công cụ và tài nguyên có giá bán cụ thể.">FREE RESOURCES: available to register for or download. PREMIUM RESOURCES: in-depth research reports, toolkits and resources with a stated price.</p>
+    <div class="lib-filters reveal" id="libFilters" role="group" aria-label="Categories"></div>
+    <div class="lib-grid" id="libGrid"></div>
+    <p class="fine reveal" data-i18n data-vi="Tài liệu chỉ nhằm mục đích giáo dục, không phải lời khuyên đầu tư. Thư viện sẽ được bổ sung thêm theo thời gian.">Documents are for education only and are not investment advice. The library will keep growing over time.</p>
   </div>
 </section>
 
@@ -581,12 +598,23 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
   <span class="tip" role="tooltip" data-i18n data-vi="Lên đầu trang">Back to Top</span>
 </button>
 
+<!-- Library reader -->
+<div class="libr" id="libReader" hidden role="dialog" aria-modal="true" aria-labelledby="libRTitle">
+  <div class="libr-bar">
+    <button type="button" class="libr-back" id="libRBack">Library</button>
+    <span class="libr-brand" aria-hidden="true">WISTONE CAPITAL</span>
+    <button type="button" class="libr-x" id="libRClose" aria-label="Close">×</button>
+  </div>
+  <article class="libr-doc" id="libRBody" tabindex="-1"></article>
+</div>
+
 <!-- Lightbox -->
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Certificate preview">
   <button class="lb-x" id="lbClose" type="button" aria-label="Close">×</button>
   <img id="lbImg" alt="">
 </div>
 
-<script src="script.js?v=20261129g"></script>
+<script src="script.js?v=20261129o"></script>
+<script src="library.js?v=20261129o"></script>
 </body>
 </html>
