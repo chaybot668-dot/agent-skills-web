@@ -19,8 +19,6 @@ const SITE = {
     exchangeRefs: {
       okx: "https://okx.com/join/WISTONE",
       binance: "https://www.binance.com/register?ref=WISTONE",
-      coinbase: "",
-      upbit: "",
       bybit: "",
       bitget: "",
     },
