@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>LAVIENT CAPITAL — social identity source</title>
+<title>WISTONE CAPITAL — social identity source</title>
 <!-- Nguồn chỉnh sửa. Mở bằng ?t=fb | yt | fbp | ytp  (fb=Facebook cover, yt=YouTube banner, fbp/ytp=ảnh đại diện).
      Token màu/chữ lấy từ landing/style.css (obsidian #08090A, graphite #25282B, champagne #C6A66B, soft-gold #DFCB9F, antique #987747, ivory/soft-white). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -107,7 +107,7 @@ if (t === 'wp' || t === 'wp2') {
   st.innerHTML = '<div class="ring" style="width:94%;height:94%"></div><div class="ring" style="width:86%;height:86%;opacity:.35"></div><div class="pf"></div>';
   if (t === 'ytp') st.querySelectorAll('.ring').forEach((r, i) => i && r.remove());
 } else {
-  st.innerHTML = '<div class="lock"><div class="row"><div class="mark"></div><div class="word"><div class="lav">LAVIENT</div><div class="cap" id="cap"></div></div></div><div class="rule"></div><div class="tag">Discipline. Strategy. Long-term vision.</div></div>';
+  st.innerHTML = '<div class="lock"><div class="row"><div class="mark"></div><div class="word"><div class="lav">WISTONE</div><div class="cap" id="cap"></div></div></div><div class="rule"></div><div class="tag">Knowledge. Discipline. Long-term value.</div></div>';
   document.getElementById('cap').innerHTML = [...'CAPITAL'].map(c => `<span>${c}</span>`).join('');
 }
 document.fonts.ready.then(() => document.body.dataset.ready = '1');
