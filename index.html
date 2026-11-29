@@ -42,7 +42,7 @@ if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matche
 d.setAttribute('data-theme',t);d.style.colorScheme=t;
 var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#F4F1E9':'#08090A';})();
 </script>
-<link rel="stylesheet" href="style.css?v=20261130b">
+<link rel="stylesheet" href="style.css?v=20261130d">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"WISTONE CAPITAL","url":"https://chaybot668-dot.github.io/agent-skills-web/","logo":"https://chaybot668-dot.github.io/agent-skills-web/img/icon-512.png","description":"Wistone Capital provides investment knowledge, educational resources, platform reviews and insights for long-term investors.","knowsAbout":["Investment education","Long-term investing","Portfolio management","Asset allocation","Wealth building","Financial knowledge"]}
@@ -56,17 +56,17 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
 <!-- ============ 01 NAVIGATION ============ -->
 <header class="nav" id="nav">
   <div class="nav-in">
-    <a href="index.html" class="brand" aria-label="WISTONE CAPITAL — Home">
+    <a href="#home" class="brand" aria-label="WISTONE CAPITAL — Home">
       <span class="brand-mark"><img class="mark" src="img/logo.png" alt="" width="24" height="38" decoding="async"></span>
       <span class="brand-t"><b>WISTONE</b><i>CAPITAL</i></span>
     </a>
     <nav class="menu" id="menu" aria-label="Primary">
-      <a href="index.html" class="active" aria-current="page" data-i18n data-vi="Trang chủ">Home</a>
-      <a href="library.html" data-i18n data-vi="Thư viện đầu tư">Investment Library</a>
-      <a href="resources.html" data-i18n data-vi="Tài nguyên">Resources</a>
-      <a href="rankings.html" data-i18n data-vi="Xếp hạng nền tảng">Platform Rankings</a>
-      <a href="about.html" data-i18n data-vi="Giới thiệu">About</a>
-      <a href="community.html" id="navCommunity" data-i18n data-vi="Cộng đồng">Community</a>
+      <a href="#home" data-i18n data-vi="Trang chủ">Home</a>
+      <a href="#journey" data-i18n data-vi="Thư viện đầu tư">Investment Library</a>
+      <a href="#approach" data-i18n data-vi="Tài nguyên">Resources</a>
+      <a href="#achievements" data-i18n data-vi="Xếp hạng nền tảng">Platform Rankings</a>
+      <a href="#founder" data-i18n data-vi="Giới thiệu">About</a>
+      <a href="#community" id="navCommunity" hidden data-i18n data-vi="Cộng đồng">Community</a>
       <a href="#connect" class="btn btn-primary menu-cta" data-i18n data-vi="Liên hệ">Contact</a>
     </nav>
     <div class="nav-end">
@@ -140,19 +140,19 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h12v16H6a2 2 0 00-2 2V5zM4 21V9M9 7h5M9 11h5"/></svg></div>
         <h3 data-i18n data-vi="01 · Thư viện đầu tư">01 · Investment Library</h3>
         <p data-i18n data-vi="Thư viện tài liệu đầu tư. Các tài liệu, báo cáo, hướng dẫn, checklist, biểu mẫu và tài nguyên phục vụ quá trình nghiên cứu và phát triển tư duy đầu tư.">Investment library. Documents, reports, guides, checklists, templates and resources that support research and the development of an investment mindset.</p>
-        <a href="library.html" class="text-link" data-i18n data-vi="Khám phá thư viện">Explore Library</a>
+        <a href="#journey" class="text-link" data-i18n data-vi="Khám phá thư viện">Explore Library</a>
       </article>
       <article class="card glass reveal">
         <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
         <h3 data-i18n data-vi="02 · Tài nguyên đầu tư">02 · Investment Resources</h3>
         <p data-i18n data-vi="Tài nguyên và công cụ đầu tư. Kiến thức về quản lý tài sản, phân bổ vốn, nghiên cứu thị trường, đánh giá doanh nghiệp và xây dựng chiến lược đầu tư dài hạn.">Investment resources and tools. Knowledge on wealth management, capital allocation, market research, business evaluation and building a long-term investment strategy.</p>
-        <a href="resources.html" class="text-link" data-i18n data-vi="Khám phá tài nguyên">Discover Resources</a>
+        <a href="#approach" class="text-link" data-i18n data-vi="Khám phá tài nguyên">Discover Resources</a>
       </article>
       <article class="card glass reveal">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3zM9 12l2 2 4-4"/></svg></div>
         <h3 data-i18n data-vi="03 · Xếp hạng nền tảng">03 · Platform Rankings</h3>
         <p data-i18n data-vi="Tổng hợp và đánh giá các nền tảng đầu tư. Thông tin so sánh về sàn giao dịch, công ty môi giới và nền tảng đầu tư theo các tiêu chí như pháp lý, chi phí, sản phẩm, bảo mật, trải nghiệm và khả năng hỗ trợ nhà đầu tư.">Compiling and reviewing investment platforms. Comparative information on exchanges, brokers and platforms by regulation, cost, products, security, experience and investor support.</p>
-        <a href="rankings.html" class="text-link" data-i18n data-vi="Khám phá xếp hạng">Explore Rankings</a>
+        <a href="#achievements" class="text-link" data-i18n data-vi="Khám phá xếp hạng">Explore Rankings</a>
       </article>
     </div>
   </div>
@@ -179,66 +179,246 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
   </div>
 </section>
 
+<!-- ============ 05 INVESTMENT RESOURCES · 5 STEPS ============ -->
 <section class="section method" id="approach">
   <div class="container">
     <header class="sec-head reveal">
       <p class="eyebrow" data-i18n data-vi="Tài nguyên đầu tư">Investment Resources</p>
       <h2 data-i18n data-vi="Năm bước hướng tới <em>đầu tư dài hạn</em>">Five steps toward <em>long-term investing</em></h2>
-      <p class="lead" data-i18n data-vi="Kiến thức về quản lý tài sản, phân bổ vốn, nghiên cứu thị trường, đánh giá doanh nghiệp và xây dựng chiến lược đầu tư dài hạn.">Knowledge on wealth management, capital allocation, market research, business evaluation and building a long-term investment strategy.</p>
+      <p class="lead" data-i18n data-vi="Chia sẻ kiến thức về quản lý tài sản, phân bổ vốn, nghiên cứu thị trường, đánh giá doanh nghiệp và xây dựng chiến lược đầu tư dài hạn.">Knowledge on wealth management, capital allocation, market research, business evaluation and building a long-term investment strategy.</p>
     </header>
-    <ul class="pillars">
-      <li class="reveal"><span>01</span><h3 data-i18n data-vi="Nền tảng">Foundation</h3><p data-i18n data-vi="Xây nền tảng về tài chính cá nhân, thị trường và cách giá trị được tạo ra.">Build a base in personal finance, markets and how value is created.</p></li>
-      <li class="reveal"><span>02</span><h3 data-i18n data-vi="Nghiên cứu">Research</h3><p data-i18n data-vi="Nghiên cứu doanh nghiệp và tài sản: báo cáo, chất lượng, định giá, rủi ro.">Study businesses and assets: statements, quality, valuation, risk.</p></li>
-      <li class="reveal"><span>03</span><h3 data-i18n data-vi="Phân bổ">Allocation</h3><p data-i18n data-vi="Phân chia vốn giữa các tài sản theo mục tiêu và khả năng chịu rủi ro.">Divide capital across assets by goals and risk tolerance.</p></li>
-      <li class="reveal"><span>04</span><h3 data-i18n data-vi="Kỷ luật">Discipline</h3><p data-i18n data-vi="Giữ vững kế hoạch qua các chu kỳ, không phản ứng theo nhiễu động.">Stay with the plan through cycles, without reacting to noise.</p></li>
-      <li class="reveal"><span>05</span><h3 data-i18n data-vi="Đánh giá">Review</h3><p data-i18n data-vi="Định kỳ rà soát, rút kinh nghiệm và điều chỉnh dựa trên bằng chứng.">Review periodically, learn from mistakes and adjust with evidence.</p></li>
-    </ul>
-    <div class="sec-cta reveal"><a href="resources.html" class="btn btn-primary btn-lg"><span data-i18n data-vi="Xem thêm">See more</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <ol class="method-tl" id="methodTl">
+      <li class="mt-step mt-l">
+        <span class="mt-node" aria-hidden="true"></span>
+        <div class="mt-slot"><article class="mt-card glass">
+          <span class="mt-num" aria-hidden="true">01</span>
+          <p class="mt-tag" data-i18n data-vi="Bước 01">Step 01</p>
+          <h3 data-i18n data-vi="Nền tảng">Foundation</h3>
+          <p class="mt-desc" data-i18n data-vi="Xây dựng nền tảng về tài chính cá nhân, thị trường tài chính và cách giá trị được tạo ra.">Build a base in personal finance, financial markets and how value is created.</p>
+        </article></div>
+      </li>
+      <li class="mt-step mt-r">
+        <span class="mt-node" aria-hidden="true"></span>
+        <div class="mt-slot"><article class="mt-card glass">
+          <span class="mt-num" aria-hidden="true">02</span>
+          <p class="mt-tag" data-i18n data-vi="Bước 02">Step 02</p>
+          <h3 data-i18n data-vi="Nghiên cứu">Research</h3>
+          <p class="mt-desc" data-i18n data-vi="Nghiên cứu doanh nghiệp và tài sản: báo cáo tài chính, chất lượng, định giá và rủi ro.">Study businesses and assets: financial statements, quality, valuation and risk.</p>
+        </article></div>
+      </li>
+      <li class="mt-step mt-l">
+        <span class="mt-node" aria-hidden="true"></span>
+        <div class="mt-slot"><article class="mt-card glass">
+          <span class="mt-num" aria-hidden="true">03</span>
+          <p class="mt-tag" data-i18n data-vi="Bước 03">Step 03</p>
+          <h3 data-i18n data-vi="Phân bổ">Allocation</h3>
+          <p class="mt-desc" data-i18n data-vi="Quyết định cách phân bổ vốn giữa các tài sản theo mục tiêu và khả năng chịu rủi ro.">Decide how capital is divided across assets according to goals and risk tolerance.</p>
+        </article></div>
+      </li>
+      <li class="mt-step mt-r">
+        <span class="mt-node" aria-hidden="true"></span>
+        <div class="mt-slot"><article class="mt-card glass">
+          <span class="mt-num" aria-hidden="true">04</span>
+          <p class="mt-tag" data-i18n data-vi="Bước 04">Step 04</p>
+          <h3 data-i18n data-vi="Kỷ luật">Discipline</h3>
+          <p class="mt-desc" data-i18n data-vi="Giữ vững kế hoạch qua các chu kỳ thị trường, không phản ứng theo biến động ngắn hạn.">Stay with the plan through market cycles, without reacting to short-term noise.</p>
+        </article></div>
+      </li>
+      <li class="mt-step mt-l">
+        <span class="mt-node" aria-hidden="true"></span>
+        <div class="mt-slot"><article class="mt-card glass">
+          <span class="mt-num" aria-hidden="true">05</span>
+          <p class="mt-tag" data-i18n data-vi="Bước 05">Step 05</p>
+          <h3 data-i18n data-vi="Đánh giá">Review</h3>
+          <p class="mt-desc" data-i18n data-vi="Định kỳ rà soát danh mục, rút kinh nghiệm từ sai sót và điều chỉnh dựa trên bằng chứng.">Review the portfolio periodically, learn from mistakes and adjust with evidence.</p>
+        </article></div>
+      </li>
+    </ol>
+    <div class="sec-cta reveal"><a href="#ebook" class="btn btn-ghost btn-lg" data-i18n data-vi="Nhận tài liệu miễn phí">Get Free Resources</a></div>
   </div>
 </section>
 
+<!-- ============ 06 PLATFORM RANKINGS ============ -->
 <section class="section alt" id="achievements">
   <div class="amb amb-l" aria-hidden="true"></div>
   <div class="container">
     <header class="sec-head reveal">
       <p class="eyebrow" data-i18n data-vi="Xếp hạng nền tảng đầu tư">Investment Platform Rankings</p>
       <h2 data-i18n data-vi="Đánh giá theo <em>tiêu chí rõ ràng</em>.">Evaluated by <em>clear criteria</em>.</h2>
-      <p class="lead" data-i18n data-vi="Tám tiêu chí là cơ sở cho mọi đánh giá. Bảng đầu tiên, về các sàn giao dịch tiền mã hóa, nằm ở trang xếp hạng.">Eight criteria are the basis of every review. The first table, on crypto exchanges, is on the rankings page.</p>
+      <p class="lead" data-i18n data-vi="Khu vực tổng hợp, đánh giá và xếp hạng các nền tảng đầu tư phù hợp với nhu cầu của cộng đồng. Dưới đây là hai sàn đứng đầu danh sách sàn giao dịch tiền mã hóa; tám tiêu chí đánh giá và đầy đủ danh sách nằm ở trang xếp hạng.">A place to compile, review and rank investment platforms that suit the community. Below are the top two exchanges of the crypto exchange list; the eight evaluation criteria and the full list are on the rankings page.</p>
     </header>
-    <ul class="pillars">
-      <li class="reveal"><span>01</span><h3 data-i18n data-vi="Tình trạng pháp lý">Regulatory Status</h3><p data-i18n data-vi="Tình trạng pháp lý và cơ quan quản lý.">Legal status and supervising regulator.</p></li>
-      <li class="reveal"><span>02</span><h3 data-i18n data-vi="Bảo mật">Security</h3><p data-i18n data-vi="Bảo mật và bảo vệ tài sản khách hàng.">Security and protection of client assets.</p></li>
-      <li class="reveal"><span>03</span><h3 data-i18n data-vi="Phí & Chi phí">Fees & Costs</h3><p data-i18n data-vi="Phí giao dịch và chi phí liên quan.">Trading fees and related costs.</p></li>
-      <li class="reveal"><span>04</span><h3 data-i18n data-vi="Sản phẩm đầu tư">Investment Products</h3><p data-i18n data-vi="Danh mục sản phẩm đầu tư.">The range of products offered.</p></li>
-      <li class="reveal"><span>05</span><h3 data-i18n data-vi="Nạp & Rút">Deposit & Withdrawal</h3><p data-i18n data-vi="Nạp, rút và thanh khoản.">Deposits, withdrawals and liquidity.</p></li>
-      <li class="reveal"><span>06</span><h3 data-i18n data-vi="Trải nghiệm sử dụng">User Experience</h3><p data-i18n data-vi="Trải nghiệm sử dụng nền tảng.">How the platform works in daily use.</p></li>
-      <li class="reveal"><span>07</span><h3 data-i18n data-vi="Hỗ trợ khách hàng">Customer Support</h3><p data-i18n data-vi="Chất lượng và khả năng hỗ trợ.">Quality and availability of support.</p></li>
-      <li class="reveal"><span>08</span><h3 data-i18n data-vi="Phù hợp dài hạn">Long-term Suitability</h3><p data-i18n data-vi="Mức độ phù hợp với nhà đầu tư dài hạn.">Fit for long-term investors.</p></li>
-    </ul>
-    <div class="sec-cta reveal"><a href="rankings.html" class="btn btn-primary btn-lg"><span data-i18n data-vi="Xem thêm: xếp hạng sàn crypto">See more: crypto exchange rankings</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+
+    <div class="xr xr-preview">
+      <div class="xr-list">
+      <article class="xr-row glass reveal">
+        <div class="xr-rank" aria-hidden="true">01</div>
+        <div class="xr-id"><h4>Binance</h4><span class="xr-score">CMC Score 10</span><a class="btn btn-primary btn-sm xr-go" data-ref="binance" hidden target="_blank" rel="sponsored noopener noreferrer"><span data-i18n data-vi="Đăng ký Binance">Sign up on Binance</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <dl class="xr-facts">
+          <div class="xr-f xr-lic"><dt data-i18n data-vi="Giấy phép / đăng ký">Licences / registrations</dt><dd data-i18n data-vi="ADGM (FSRA, Abu Dhabi) · VARA Dubai · đăng ký tại Pháp, Ý, Tây Ban Nha">ADGM (FSRA, Abu Dhabi) · VARA Dubai · registered in France, Italy, Spain</dd></div>
+          <div class="xr-f xr-liq"><dt data-i18n data-vi="Thanh khoản">Liquidity</dt><dd><b>915</b>/1000<small data-i18n data-vi="Khối lượng 24h $23.62B (giao ngay $3.31B)">24h volume $23.62B (spot $3.31B)</small></dd></div>
+          <div class="xr-f xr-fee"><dt data-i18n data-vi="Phí giao ngay (maker / taker)">Spot fee (maker / taker)</dt><dd><b>0.10% / 0.10%</b><small data-i18n data-vi="Giảm khi trả bằng BNB">Lower when paying with BNB</small></dd></div>
+                  <div class="xr-f xr-yr"><dt data-i18n data-vi="Năm thành lập">Founded</dt><dd><b>2017</b></dd></div>
+        </dl>
+      </article>
+      <article class="xr-row glass reveal">
+        <div class="xr-rank" aria-hidden="true">02</div>
+        <div class="xr-id"><h4>OKX</h4><span class="xr-score">CMC Score 9.64</span><a class="btn btn-primary btn-sm xr-go" data-ref="okx" hidden target="_blank" rel="sponsored noopener noreferrer"><span data-i18n data-vi="Đăng ký OKX">Sign up on OKX</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <dl class="xr-facts">
+          <div class="xr-f xr-lic"><dt data-i18n data-vi="Giấy phép / đăng ký">Licences / registrations</dt><dd data-i18n data-vi="MiCA (MFSA, Malta) — hiệu lực toàn EEA">MiCA (MFSA, Malta) — valid across the EEA</dd></div>
+          <div class="xr-f xr-liq"><dt data-i18n data-vi="Thanh khoản">Liquidity</dt><dd><b>732</b>/1000<small data-i18n data-vi="Khối lượng 24h $9.24B (giao ngay $0.83B)">24h volume $9.24B (spot $0.83B)</small></dd></div>
+          <div class="xr-f xr-fee"><dt data-i18n data-vi="Phí giao ngay (maker / taker)">Spot fee (maker / taker)</dt><dd><b>0.08% / 0.10%</b><small data-i18n data-vi="Mức tham chiếu của OKX; thực tế theo cấp tài khoản">OKX reference rate; actual rate depends on account tier</small></dd></div>
+                  <div class="xr-f xr-yr"><dt data-i18n data-vi="Năm thành lập">Founded</dt><dd><b>2017</b></dd></div>
+        </dl>
+      </article>
+      </div>
+      <p class="xr-ref reveal" id="xrRef" hidden data-i18n data-vi="Liên kết giới thiệu: WISTONE CAPITAL có thể nhận hoa hồng khi bạn đăng ký qua các nút trên. Thứ tự trong danh sách là lựa chọn biên tập và có thể chịu ảnh hưởng từ mối quan hệ giới thiệu này.">Referral links: WISTONE CAPITAL may receive a commission when you sign up through the buttons above. The order of this list is an editorial choice and may be influenced by this referral relationship.</p>
+    </div>
+
+    <div class="sec-cta reveal"><a href="rankings.html" class="btn btn-primary btn-lg" id="rankMore"><span data-i18n data-vi="Xem thêm: tiêu chí và toàn bộ xếp hạng" >See more: criteria and the full ranking</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </section>
 
-<section class="section" id="founder">
+<!-- ============ 07 PHILOSOPHY ============ -->
+<section class="section philosophy" id="philosophy">
   <div class="container">
-    <header class="sec-head reveal">
-      <p class="eyebrow" data-i18n data-vi="Giới thiệu WISTONE CAPITAL">About WISTONE CAPITAL</p>
-      <h2 data-i18n data-vi="Hơn cả đầu tư.<br><em>Một cách tư duy tốt hơn.</em>">More than investing.<br><em>A better way of thinking.</em></h2>
-      <p class="lead" data-i18n data-vi="Thị trường luôn thay đổi. Nhưng kiến thức, kỷ luật và tư duy đúng đắn là những giá trị có thể đồng hành cùng nhà đầu tư trong nhiều chu kỳ.">Markets are always changing. But knowledge, discipline and sound thinking are values that can stay with an investor through many cycles.</p>
-    </header>
+    <p class="eyebrow center-t reveal" data-i18n data-vi="Triết lý của chúng tôi">Our Philosophy</p>
     <blockquote class="big-quote reveal" data-i18n data-vi="Tri thức tạo ra giá trị.<br><em>Kỷ luật xây dựng tương lai.</em>">Knowledge creates value.<br><em>Discipline builds the future.</em></blockquote>
-    <div class="sec-cta reveal"><a href="about.html" class="btn btn-primary btn-lg"><span data-i18n data-vi="Xem thêm">See more</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <ul class="pillars">
+      <li class="reveal"><span>01</span><h3 data-i18n data-vi="Tri thức">Knowledge</h3><p data-i18n data-vi="Hiểu rõ trước khi đầu tư.">Understand before you invest.</p></li>
+      <li class="reveal"><span>02</span><h3 data-i18n data-vi="Kỷ luật">Discipline</h3><p data-i18n data-vi="Theo kế hoạch, không theo cảm xúc.">Follow the plan, not the mood.</p></li>
+      <li class="reveal"><span>03</span><h3 data-i18n data-vi="Kiên nhẫn">Patience</h3><p data-i18n data-vi="Để thời gian làm việc của nó.">Let time do its work.</p></li>
+      <li class="reveal"><span>04</span><h3 data-i18n data-vi="Nhận thức rủi ro">Risk Awareness</h3><p data-i18n data-vi="Biết rõ mình có thể mất gì.">Know what you can lose.</p></li>
+      <li class="reveal"><span>05</span><h3 data-i18n data-vi="Tư duy độc lập">Independent Thinking</h3><p data-i18n data-vi="Kiểm chứng trước khi tin.">Verify before you believe.</p></li>
+      <li class="reveal"><span>06</span><h3 data-i18n data-vi="Tư duy dài hạn">Long-term Thinking</h3><p data-i18n data-vi="Đánh giá quyết định theo năm, không theo ngày.">Judge decisions over years, not days.</p></li>
+    </ul>
+    <div class="phil-gallery" aria-label="Investment philosophy imagery">
+      <figure class="reveal-img ph-fig"><img src="img/ph-knight.webp" srcset="img/ph-knight-320.webp 320w, img/ph-knight.webp 640w" sizes="(max-width:960px) 62vw, 20vw" alt="Chess knight in gold" width="640" height="853" loading="lazy" decoding="async"><figcaption data-i18n data-vi="Tư duy chiến lược">Strategic Thinking</figcaption></figure>
+      <figure class="reveal-img ph-fig"><img src="img/ph-sisyphus.webp" srcset="img/ph-sisyphus-320.webp 320w, img/ph-sisyphus.webp 640w" sizes="(max-width:960px) 62vw, 20vw" alt="Man pushing a boulder uphill" width="640" height="853" loading="lazy" decoding="async"><figcaption data-i18n data-vi="Kỷ luật">Discipline</figcaption></figure>
+      <figure class="reveal-img ph-fig"><img src="img/ph-stairs.webp" srcset="img/ph-stairs-320.webp 320w, img/ph-stairs.webp 640w" sizes="(max-width:960px) 62vw, 20vw" alt="Figure climbing a lit staircase" width="640" height="853" loading="lazy" decoding="async"><figcaption data-i18n data-vi="Tiến bộ đều đặn">Steady Progress</figcaption></figure>
+      <figure class="reveal-img ph-fig"><img src="img/ph-shadow.webp" srcset="img/ph-shadow-320.webp 320w, img/ph-shadow.webp 640w" sizes="(max-width:960px) 62vw, 20vw" alt="Pawn casting the shadow of a queen" width="640" height="853" loading="lazy" decoding="async"><figcaption data-i18n data-vi="Tư duy dài hạn">Long-term Thinking</figcaption></figure>
+      <figure class="reveal-img ph-fig"><img src="img/ph-mirror.webp" srcset="img/ph-mirror-320.webp 320w, img/ph-mirror.webp 640w" sizes="(max-width:960px) 62vw, 20vw" alt="Pawn reflected as a king in a mirror" width="640" height="853" loading="lazy" decoding="async"><figcaption data-i18n data-vi="Tư duy nhà đầu tư">Investor Mindset</figcaption></figure>
+    </div>
+    <div class="sec-cta reveal"><a href="#connect" class="btn btn-primary btn-lg" data-i18n data-vi="Tham gia cộng đồng">Join the Community</a></div>
   </div>
 </section>
 
-<section class="section alt" id="community">
+<!-- ============ 08 ABOUT · INTRODUCTION ============ -->
+<section class="section founder" id="founder">
+  <div class="container fs-wrap">
+    <header class="fs-open">
+      <p class="eyebrow reveal" data-i18n data-vi="Giới thiệu WISTONE CAPITAL">About WISTONE CAPITAL</p>
+      <h2 class="fs-quote" data-i18n data-vi="Hơn cả đầu tư.<br><em>Một cách tư duy tốt hơn.</em>">More than investing.<br><em>A better way of thinking.</em></h2>
+      <p class="fs-dek reveal" data-i18n data-vi="Tri thức tạo ra giá trị. Kỷ luật xây dựng tương lai.">Knowledge creates value. Discipline builds the future.</p>
+    </header>
+
+    <div class="fs-chapters">
+      <article class="fs-ch reveal" aria-labelledby="fs-h01">
+        <header class="fs-ch-head">
+          <span class="fs-no" aria-hidden="true">01</span>
+          <div>
+            <h3 id="fs-h01" data-i18n data-vi="Một cách tư duy tốt hơn">A better way of thinking</h3>
+            <p class="fs-intro" data-i18n data-vi="Vì sao tri thức, kỷ luật và tư duy có giá trị qua nhiều chu kỳ.">Why knowledge, discipline and thinking matter across cycles.</p>
+          </div>
+        </header>
+        <div class="fs-text">
+          <p data-i18n data-vi="Thị trường luôn thay đổi. Nhưng kiến thức, kỷ luật và tư duy đúng đắn là những giá trị có thể đồng hành cùng nhà đầu tư trong nhiều chu kỳ.">Markets are always changing. But knowledge, discipline and sound thinking are values that can stay with an investor through many cycles.</p>
+        </div>
+      </article>
+      <article class="fs-ch reveal" aria-labelledby="fs-h02">
+        <header class="fs-ch-head">
+          <span class="fs-no" aria-hidden="true">02</span>
+          <div>
+            <h3 id="fs-h02" data-i18n data-vi="Vì sao có WISTONE CAPITAL">Why WISTONE CAPITAL exists</h3>
+            <p class="fs-intro" data-i18n data-vi="Một môi trường để học hỏi, chia sẻ và cùng phát triển.">An environment to learn, share and grow as investors.</p>
+          </div>
+        </header>
+        <div class="fs-text">
+          <p data-i18n data-vi="WISTONE CAPITAL được xây dựng với mục tiêu tạo ra một môi trường nơi mọi người có thể tiếp cận tri thức, chia sẻ góc nhìn, nghiên cứu cơ hội và cùng nhau phát triển năng lực đầu tư.">WISTONE CAPITAL was built to create an environment where people can access knowledge, share perspectives, research opportunities and develop their investing abilities together.</p>
+        </div>
+      </article>
+      <article class="fs-ch reveal" aria-labelledby="fs-h03">
+        <header class="fs-ch-head">
+          <span class="fs-no" aria-hidden="true">03</span>
+          <div>
+            <h3 id="fs-h03" data-i18n data-vi="Điều chúng tôi tin tưởng">What we believe</h3>
+            <p class="fs-intro" data-i18n data-vi="Sự kiên nhẫn và tri thức, thay vì những lời hứa nhanh chóng.">Patience and knowledge over quick promises.</p>
+          </div>
+        </header>
+        <div class="fs-text">
+          <p data-i18n data-vi="Chúng tôi không theo đuổi những lời hứa về lợi nhuận nhanh chóng.">We do not pursue promises of quick returns.</p>
+          <p data-i18n data-vi="<mark class='hl'>Chúng tôi tin vào sức mạnh của kiến thức, sự kiên nhẫn và khả năng tích lũy giá trị theo thời gian.</mark>"><mark class='hl'>We believe in the power of knowledge, patience and the ability to accumulate value over time.</mark></p>
+        </div>
+      </article>
+      <figure class="fs-pull reveal">
+        <blockquote data-i18n data-vi="“Cuộc đời chúng ta<br>giống như chạy xe đạp:<br>phải luôn tiến về phía trước<br>để không bị vấp ngã.”">“Our lives are like<br>riding a bicycle:<br>we must always move forward<br>so we do not stumble.”</blockquote>
+      </figure>
+      <article class="fs-ch reveal" aria-labelledby="fs-h04">
+        <header class="fs-ch-head">
+          <span class="fs-no" aria-hidden="true">04</span>
+          <div>
+            <h3 id="fs-h04" data-i18n data-vi="WISTONE CAPITAL không phải là gì">What WISTONE CAPITAL is not</h3>
+            <p class="fs-intro" data-i18n data-vi="Những ranh giới rõ ràng, được nói thẳng.">Clear boundaries, stated openly.</p>
+          </div>
+        </header>
+        <div class="fs-text">
+          <p data-i18n data-vi="Chúng tôi không phải kênh bán khóa học trading, nhóm cung cấp tín hiệu giao dịch, cộng đồng khoe lợi nhuận hay nền tảng khuyến khích đầu cơ ngắn hạn.">We are not a trading-course channel, a trading-signals group, a community that shows off profits, or a platform that encourages short-term speculation.</p>
+        </div>
+      </article>
+      <article class="fs-ch reveal" aria-labelledby="fs-h05">
+        <header class="fs-ch-head">
+          <span class="fs-no" aria-hidden="true">05</span>
+          <div>
+            <h3 id="fs-h05" data-i18n data-vi="Hướng đi của chúng tôi">Where we are heading</h3>
+            <p class="fs-intro" data-i18n data-vi="Một nền tảng tri thức và một cộng đồng nhà đầu tư.">A knowledge platform and an investor community.</p>
+          </div>
+        </header>
+        <div class="fs-text">
+          <p data-i18n data-vi="Chúng tôi hướng tới nâng cao kiến thức tài chính và đầu tư, chia sẻ tài liệu nghiên cứu có giá trị và xây dựng tư duy đầu tư dài hạn.">We aim to raise financial and investment knowledge, share valuable research materials and build a long-term investing mindset.</p>
+          <p data-i18n data-vi="Đồng thời phát triển khả năng quản lý tài sản, tổng hợp và đánh giá các nền tảng đầu tư, và xây dựng cộng đồng những người có cùng tư duy phát triển tài chính.">We also want to develop asset-management ability, compile and review investment platforms, and build a community of people who share a mindset of financial growth.</p>
+          <p data-i18n data-vi="<mark class='hl'>Là người dẫn đường có tầm nhìn và có trách nhiệm với cộng đồng, chúng tôi chọn sự rõ ràng thay vì phô trương.</mark>"><mark class='hl'>As a guide with vision and responsibility toward the community, we choose clarity over hype.</mark></p>
+        </div>
+      </article>
+      <article class="fs-ch reveal" aria-labelledby="fs-h06">
+        <header class="fs-ch-head">
+          <span class="fs-no" aria-hidden="true">06</span>
+          <div>
+            <h3 id="fs-h06" data-i18n data-vi="Cứ tiếp tục đạp">Keep pedalling</h3>
+            <p class="fs-intro" data-i18n data-vi="Vì sao tiến về phía trước quan trọng hơn tốc độ.">Why moving forward matters more than speed.</p>
+          </div>
+        </header>
+        <div class="fs-text">
+          <p data-i18n data-vi="Cuộc đời giống như chạy một chiếc xe đạp: chỉ khi liên tục tiến về phía trước, ta mới giữ được thăng bằng. Dừng lại quá lâu, ta chênh vênh; ngừng đạp, ta ngã. Tôi hiểu điều đó không phải từ sách vở, mà từ những lần tự mình loạng choạng, đứng dậy và đạp tiếp. Với tôi, tiến về phía trước không có nghĩa là lao thật nhanh. Đó là sự kiên định mỗi ngày: học thêm một điều, sửa một sai sót, giữ vững một nguyên tắc. <mark class='hl'>Con đường dài hạn không dành cho người đi vội, mà dành cho người không bỏ cuộc.</mark> Và tôi muốn đạp cùng những ai chọn đi chung hướng ấy.">Life is like riding a bicycle: you only keep your balance by moving forward. Stop for too long and you wobble; stop pedalling and you fall. I did not learn this from books, but from the times I wobbled, got back up and kept pedalling. To me, moving forward does not mean rushing. It means steadiness every day: learn one more thing, correct one mistake, hold one principle. <mark class='hl'>The long road is not for those in a hurry, but for those who do not give up.</mark> And I want to ride alongside those who choose to go in the same direction.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="fs-manifesto reveal">
+      <h3 class="fs-big" data-i18n data-vi="Tri thức tạo ra giá trị.<br><em>Kỷ luật xây dựng tương lai.</em>">Knowledge creates value.<br><em>Discipline builds the future.</em></h3>
+      <p class="fs-support" data-i18n data-vi="Nâng cao tri thức. Xây dựng tư duy. Tích lũy giá trị. Đầu tư dài hạn.">Raise knowledge. Build mindset. Accumulate value. Invest for the long term.</p>
+      <p class="fs-sign"><span>WISTONE CAPITAL</span><i data-i18n data-vi="Tri thức. Kỷ luật. Giá trị dài hạn.">Knowledge. Discipline. Long-term value.</i></p>
+    </div>
+
+    <div class="fs-cta reveal">
+      <h3 data-i18n data-vi="Cùng phát triển. Đầu tư khôn ngoan.">Grow together. Invest wisely.</h3>
+      <p data-i18n data-vi="Một cộng đồng được xây dựng không phải để chạy theo những biến động ngắn hạn, mà để cùng nhau học hỏi, chia sẻ kinh nghiệm, mở rộng góc nhìn và nâng cao năng lực quản lý tài sản.">A community built not to chase short-term swings, but to learn together, share experience, widen perspectives and improve the ability to manage assets.</p>
+      <div class="cta-row">
+        <a href="#connect" class="btn btn-primary btn-lg" id="fsCommunity"><span data-i18n data-vi="Tham gia cộng đồng">Join the community</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#approach" class="btn btn-ghost btn-lg" data-i18n data-vi="Khám phá tài nguyên">Explore resources</a>
+      </div>
+      <p class="fs-final" data-i18n data-vi="Chúng ta có thể bắt đầu từ những điểm khác nhau, nhưng cùng hướng đến một mục tiêu: trở thành những nhà đầu tư hiểu biết hơn và kỷ luật hơn mỗi ngày.">We may start from different points, but we share one goal: to become more knowledgeable and more disciplined investors every day.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 COMMUNITY ============ -->
+<section class="section alt" id="community" hidden>
   <div class="container">
     <header class="sec-head reveal">
       <p class="eyebrow" data-i18n data-vi="Cộng đồng">Community</p>
       <h2 data-i18n data-vi="Cùng phát triển. <em>Đầu tư khôn ngoan.</em>">Grow together. <em>Invest wisely.</em></h2>
       <p class="lead" data-i18n data-vi="Một cộng đồng được xây dựng không phải để chạy theo những biến động ngắn hạn, mà để cùng nhau học hỏi, chia sẻ kinh nghiệm, mở rộng góc nhìn và nâng cao năng lực quản lý tài sản.">A community built not to chase short-term swings, but to learn together, share experience, widen perspectives and improve the ability to manage assets.</p>
     </header>
-    <div class="sec-cta reveal"><a href="community.html" class="btn btn-primary btn-lg"><span data-i18n data-vi="Xem thêm">See more</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="soc-grid reveal" id="socialGrid"></div>
   </div>
 </section>
 
@@ -310,7 +490,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
   <div class="container">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a href="index.html" class="brand">
+        <a href="#home" class="brand">
           
           <span class="brand-t"><b>WISTONE</b><i>CAPITAL</i></span>
         </a>
@@ -321,12 +501,12 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
       </div>
       <nav class="foot-nav" aria-label="Footer">
         <h3 data-i18n data-vi="Điều hướng">Navigate</h3>
-        <a href="index.html" class="active" aria-current="page" data-i18n data-vi="Trang chủ">Home</a>
-        <a href="library.html" data-i18n data-vi="Thư viện đầu tư">Investment Library</a>
-        <a href="resources.html" data-i18n data-vi="Tài nguyên">Resources</a>
-        <a href="rankings.html" data-i18n data-vi="Xếp hạng nền tảng">Platform Rankings</a>
-        <a href="about.html" data-i18n data-vi="Giới thiệu">About</a>
-        <a href="community.html" id="footCommunity" data-i18n data-vi="Cộng đồng">Community</a>
+        <a href="#home" data-i18n data-vi="Trang chủ">Home</a>
+        <a href="#journey" data-i18n data-vi="Thư viện đầu tư">Investment Library</a>
+        <a href="#approach" data-i18n data-vi="Tài nguyên">Resources</a>
+        <a href="#achievements" data-i18n data-vi="Xếp hạng nền tảng">Platform Rankings</a>
+        <a href="#founder" data-i18n data-vi="Giới thiệu">About</a>
+        <a href="#community" id="footCommunity" hidden data-i18n data-vi="Cộng đồng">Community</a>
         <a href="#connect" data-i18n data-vi="Liên hệ">Contact</a>
       </nav>
     </div>
@@ -362,7 +542,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
   <img id="lbImg" alt="">
 </div>
 
-<script src="script.js?v=20261130b"></script>
-<script src="library.js?v=20261130b"></script>
+<script src="script.js?v=20261130d"></script>
+<script src="library.js?v=20261130d"></script>
 </body>
 </html>
