@@ -9,6 +9,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const grid = $("#libGrid"), filters = $("#libFilters"), reader = $("#libReader"), body = $("#libRBody");
+  const tools = $("#libTools"), levelsEl = $("#libLevels"), search = $("#libSearch"), status = $("#libStatus");
   if (!grid || !reader) return;
 
   const L = {
@@ -25,6 +26,16 @@
     docs: { vi: "tài liệu", en: "documents" },
     less: { vi: "Thu gọn thư viện", en: "Collapse library" },
     comm: { vi: "Thảo luận chủ đề này trong cộng đồng", en: "Discuss this topic in the community" },
+    lvlAll: { vi: "Mọi cấp độ", en: "All levels" },
+    lvl: { beginner: { vi: "Người mới", en: "Beginner" }, intermediate: { vi: "Trung cấp", en: "Intermediate" }, advanced: { vi: "Nâng cao", en: "Advanced" } },
+    ph: { vi: "Tìm chủ đề, ví dụ: lãi kép, đòn bẩy, OKX…", en: "Search topics, e.g. compounding, leverage, OKX…" },
+    sLabel: { vi: "Tìm trong thư viện", en: "Search the library" },
+    shown: { vi: "Hiển thị", en: "Showing" },
+    of: { vi: "trên", en: "of" },
+    clear: { vi: "Xóa bộ lọc", en: "Clear filters" },
+    none: { vi: "Không có tài liệu phù hợp. Hãy thử từ khóa khác hoặc xóa bộ lọc.", en: "No matching documents. Try another keyword or clear the filters." },
+    signup: { vi: "Đăng ký", en: "Sign up on" },
+    refNote: { vi: "Liên kết giới thiệu: WISTONE CAPITAL có thể nhận hoa hồng khi bạn đăng ký qua các nút trên. Điều đó không thay đổi nội dung hướng dẫn.", en: "Referral links: WISTONE CAPITAL may receive a commission when you sign up through the buttons above. It does not change the content of the guide." },
     commBtn: { vi: "Vào cộng đồng", en: "Join the community" },
     commSub: { vi: "Đặt câu hỏi và chia sẻ góc nhìn cùng những nhà đầu tư khác.", en: "Ask questions and share views with other investors." },
     free: { vi: "Miễn phí", en: "Free" },
@@ -41,6 +52,7 @@
     { id: "cycles", vi: "Chu kỳ thị trường", en: "Market cycles" },
     { id: "safety", vi: "Tâm lý & an toàn", en: "Mindset & safety" },
     { id: "theory", vi: "Lý thuyết kinh tế", en: "Economic theory" },
+    { id: "guide", vi: "Hướng dẫn ứng dụng", en: "App guides" },
     { id: "data", vi: "Dữ liệu", en: "Data" },
   ];
 
@@ -944,14 +956,205 @@
         { vi: "Danh mục tốt chịu được việc bạn dự đoán sai.", en: "A good portfolio survives your being wrong." },
       ],
     },
+    /* ================================================================ HƯỚNG DẪN SỬ DỤNG ỨNG DỤNG (28 - 31) ================================================================ */
+    /* ---------------------------------------------------------------- 28 */
+    {
+      id: "huong-dan-okx", cat: "guide", num: "28", read: 8, upd: "29/11/2026", fmt: { vi: "Hướng dẫn", en: "Guide" },
+      title: { vi: "Bắt đầu với OKX: tài khoản, bảo mật và lệnh mua đầu tiên", en: "Getting started with OKX: account, security and your first buy" },
+      sum: { vi: "Từng bước cơ bản từ tạo tài khoản, xác minh danh tính, bật bảo mật đến đặt lệnh mua giao ngay đầu tiên.", en: "The basic steps from creating an account, verifying identity and enabling security to placing a first spot buy." },
+      blocks: [
+        { t: "note", vi: "Giao diện ứng dụng thay đổi theo phiên bản, khu vực và loại tài khoản. Tên menu dưới đây mang tính hướng dẫn; hãy đối chiếu với Trung tâm trợ giúp chính thức của OKX. WISTONE CAPITAL là đơn vị độc lập, không phải OKX.", en: "App interfaces change by version, region and account type. The menu names below are indicative; check them against OKX's official Help Center. WISTONE CAPITAL is independent and is not OKX." },
+        { t: "h", vi: "Trước khi bắt đầu", en: "Before you start" },
+        { t: "ul", items: [
+          { vi: "Kiểm tra OKX có phục vụ quốc gia bạn không và quy định địa phương về tài sản mã hóa. Một số khu vực bị hạn chế dịch vụ; OKX nêu rằng sàn đầy đủ không dành cho cư dân Mỹ.", en: "Check whether OKX serves your country and what local rules say about crypto assets. Some regions are restricted; OKX states that the full exchange is not available to US residents." },
+          { vi: "Chỉ dùng ứng dụng hoặc đường dẫn chính thức, không dùng đường dẫn từ tin nhắn lạ (xem tài liệu 14 và 15).", en: "Use only the official app or links, never links from stray messages (see documents 14 and 15)." },
+          { vi: "Chỉ dùng số tiền bạn chấp nhận mất, và đừng dùng đòn bẩy khi mới bắt đầu (xem tài liệu 25).", en: "Use only money you can afford to lose, and avoid leverage when starting (see document 25)." },
+        ] },
+        { t: "h", vi: "Bước 1: tạo tài khoản", en: "Step 1: create an account" },
+        { t: "p", vi: "Đăng ký bằng email hoặc số điện thoại, đặt mật khẩu dài và riêng biệt, lưu bằng trình quản lý mật khẩu. Nên dùng một địa chỉ email riêng cho tài khoản đầu tư.", en: "Sign up with an email or phone number and set a long, unique password stored in a password manager. Use a separate email address for investment accounts." },
+        { t: "h", vi: "Bước 2: bật bảo mật ngay", en: "Step 2: enable security right away" },
+        { t: "ol", items: [
+          { vi: "Vào phần bảo mật của tài khoản và bật xác thực hai lớp bằng ứng dụng xác thực hoặc khóa bảo mật. Tránh dùng SMS khi có lựa chọn khác.", en: "Open the account security section and enable two-factor authentication with an authenticator app or security key. Avoid SMS where there is an alternative." },
+          { vi: "Bật mã chống lừa đảo (anti-phishing code) để mọi email thật từ sàn đều có cụm từ riêng của bạn.", en: "Enable the anti-phishing code so every genuine exchange email carries your own phrase." },
+          { vi: "Bật danh sách địa chỉ rút tiền được phép và đặt giới hạn rút nếu có (xem tài liệu 15).", en: "Enable the withdrawal address allowlist and set withdrawal limits if available (see document 15)." },
+        ] },
+        { t: "h", vi: "Bước 3: xác minh danh tính (KYC)", en: "Step 3: verify your identity (KYC)" },
+        { t: "p", vi: "OKX yêu cầu xác minh danh tính theo quy định. Bạn tải giấy tờ tùy thân và ảnh nhận diện. Theo trang trợ giúp của OKX, việc gửi hồ sơ thường mất vài phút và việc duyệt có thể mất đến 24 giờ. Hãy dùng đúng thông tin giấy tờ của chính bạn.", en: "OKX requires identity verification to comply with regulations. You upload an ID and a selfie. According to OKX's help pages, submitting typically takes a few minutes and review can take up to 24 hours. Use the exact details on your own ID." },
+        { t: "h", vi: "Bước 4: hiểu hai loại tài khoản", en: "Step 4: understand the two accounts" },
+        { t: "p", vi: "Trên OKX, tiền nạp vào thường nằm ở tài khoản <b>Funding</b> (nạp, rút). Muốn giao dịch giao ngay, bạn chuyển sang tài khoản <b>Trading</b> trong mục Assets, chọn Transfer, từ Funding sang Trading. Đây là bước người mới hay quên khiến lệnh không đặt được.", en: "On OKX, deposits usually land in the <b>Funding</b> account (deposits, withdrawals). To trade spot you move funds to the <b>Trading</b> account: in Assets choose Transfer, from Funding to Trading. Beginners often forget this step, and orders then fail." },
+        { t: "h", vi: "Bước 5: đặt lệnh mua giao ngay đầu tiên", en: "Step 5: place your first spot buy" },
+        { t: "ol", items: [
+          { vi: "Mở mục Trade, chọn Spot, chọn cặp giao dịch, ví dụ BTC/USDT.", en: "Open Trade, choose Spot and pick a trading pair, for example BTC/USDT." },
+          { vi: "Chọn Buy. Với lần đầu, nên dùng <b>lệnh giới hạn</b> (bạn tự đặt giá) hoặc lệnh thị trường với số tiền nhỏ (xem tài liệu 31).", en: "Choose Buy. For a first order, use a <b>limit order</b> (you set the price) or a market order with a small amount (see document 31)." },
+          { vi: "Kiểm tra phí và tổng tiền trước khi xác nhận. Phí giao ngay cơ bản của OKX được tham chiếu ở mục xếp hạng sàn.", en: "Check the fee and the total before confirming. OKX's base spot fee is referenced in the exchange rankings." },
+          { vi: "Nếu không muốn dùng đòn bẩy, hãy chắc chắn chế độ ký quỹ (margin) đang tắt vì ở một số tài khoản nó có thể được bật sẵn.", en: "If you do not want leverage, make sure margin mode is off, since on some accounts it may be enabled by default." },
+        ] },
+        { t: "h", vi: "Những lỗi người mới hay mắc", en: "Common beginner mistakes" },
+        { t: "ul", items: [
+          { vi: "Quên chuyển tiền từ Funding sang Trading.", en: "Forgetting to transfer from Funding to Trading." },
+          { vi: "Dùng lệnh thị trường với số tiền lớn ở cặp ít thanh khoản, bị trượt giá.", en: "Using a market order with a large amount on an illiquid pair and suffering slippage." },
+          { vi: "Chia sẻ mã xác thực hoặc cụm từ khôi phục cho người tự xưng là \"hỗ trợ\".", en: "Sharing authentication codes or a recovery phrase with someone claiming to be “support”." },
+          { vi: "Nạp hoặc rút nhầm mạng (xem tài liệu 30).", en: "Depositing or withdrawing on the wrong network (see document 30)." },
+        ] },
+        { t: "ref", keys: ["okx"] },
+      ],
+      take: [
+        { vi: "Bảo mật trước, giao dịch sau: xác thực hai lớp, mã chống lừa đảo, danh sách rút.", en: "Security first, trading second: two-factor authentication, anti-phishing code, withdrawal allowlist." },
+        { vi: "Nhớ chuyển tiền từ Funding sang Trading trước khi đặt lệnh giao ngay.", en: "Remember to move funds from Funding to Trading before a spot order." },
+        { vi: "Bắt đầu bằng số tiền nhỏ và không dùng đòn bẩy.", en: "Start with a small amount and no leverage." },
+      ],
+    },
+    /* ---------------------------------------------------------------- 29 */
+    {
+      id: "huong-dan-binance", cat: "guide", num: "29", read: 8, upd: "29/11/2026", fmt: { vi: "Hướng dẫn", en: "Guide" },
+      title: { vi: "Bắt đầu với Binance: tài khoản, bảo mật và lệnh mua đầu tiên", en: "Getting started with Binance: account, security and your first buy" },
+      sum: { vi: "Từng bước cơ bản từ tạo tài khoản, xác minh danh tính, bật bảo mật đến các cách mua tài sản đầu tiên.", en: "The basic steps from creating an account, verifying identity and enabling security to the ways of making a first purchase." },
+      blocks: [
+        { t: "note", vi: "Giao diện ứng dụng thay đổi theo phiên bản, khu vực và loại tài khoản. Tên menu dưới đây mang tính hướng dẫn; hãy đối chiếu với Trung tâm trợ giúp chính thức của Binance. WISTONE CAPITAL là đơn vị độc lập, không phải Binance.", en: "App interfaces change by version, region and account type. The menu names below are indicative; check them against Binance's official Help Center. WISTONE CAPITAL is independent and is not Binance." },
+        { t: "h", vi: "Trước khi bắt đầu", en: "Before you start" },
+        { t: "ul", items: [
+          { vi: "Kiểm tra Binance có phục vụ quốc gia bạn không và quy định địa phương về tài sản mã hóa. Binance.com và Binance.US là hai dịch vụ riêng với mức phí và quy định khác nhau.", en: "Check whether Binance serves your country and what local rules say about crypto assets. Binance.com and Binance.US are separate services with different fees and rules." },
+          { vi: "Chỉ dùng ứng dụng hoặc đường dẫn chính thức (xem tài liệu 14 và 15).", en: "Use only the official app or links (see documents 14 and 15)." },
+          { vi: "Chỉ dùng số tiền bạn chấp nhận mất, và đừng dùng đòn bẩy khi mới bắt đầu (xem tài liệu 25).", en: "Use only money you can afford to lose, and avoid leverage when starting (see document 25)." },
+        ] },
+        { t: "h", vi: "Bước 1: tạo tài khoản", en: "Step 1: create an account" },
+        { t: "p", vi: "Đăng ký bằng email hoặc số điện thoại, đặt mật khẩu dài và riêng biệt. Nên dùng email riêng cho tài khoản đầu tư.", en: "Sign up with an email or phone number and set a long, unique password. Use a separate email for investment accounts." },
+        { t: "h", vi: "Bước 2: bật bảo mật ngay", en: "Step 2: enable security right away" },
+        { t: "ol", items: [
+          { vi: "Bật xác thực hai lớp bằng ứng dụng xác thực hoặc khóa bảo mật.", en: "Enable two-factor authentication with an authenticator app or security key." },
+          { vi: "Đặt <b>mã chống lừa đảo</b> (anti-phishing code) trong phần Security để nhận diện email thật.", en: "Set an <b>anti-phishing code</b> in the Security section to recognise genuine emails." },
+          { vi: "Bật <b>danh sách địa chỉ rút tiền</b> (withdrawal whitelist) để chỉ rút được tới địa chỉ đã duyệt trước (xem tài liệu 15).", en: "Enable the <b>withdrawal whitelist</b> so you can withdraw only to pre-approved addresses (see document 15)." },
+        ] },
+        { t: "h", vi: "Bước 3: xác minh danh tính (KYC)", en: "Step 3: verify your identity (KYC)" },
+        { t: "p", vi: "Binance yêu cầu hoàn tất xác minh danh tính trước khi mua tài sản; mức xác minh quyết định hạn mức giao dịch. Theo trang hỗ trợ, việc duyệt thường diễn ra trong vòng khoảng hai ngày nhưng có thể lâu hơn. Dùng đúng thông tin giấy tờ của chính bạn.", en: "Binance requires identity verification before you buy assets, and the verification level sets your limits. According to its support pages, review is usually completed within about two days but can take longer. Use the exact details on your own ID." },
+        { t: "h", vi: "Bước 4: hiểu các ví", en: "Step 4: understand the wallets" },
+        { t: "p", vi: "Binance chia tài sản vào các ví khác nhau, thường gồm ví <b>Spot</b> (giao dịch giao ngay) và ví <b>Funding</b> (các dịch vụ như P2P và thanh toán). Muốn giao dịch giao ngay, hãy chắc rằng tiền nằm ở ví Spot; bạn chuyển giữa các ví bằng chức năng Transfer trong mục Wallet. Tên và cách bố trí ví có thể khác theo phiên bản.", en: "Binance splits assets into different wallets, typically including a <b>Spot</b> wallet (spot trading) and a <b>Funding</b> wallet (services such as P2P and payments). To trade spot, make sure the money is in the Spot wallet; move between wallets with Transfer in the Wallet section. Names and layout can differ by version." },
+        { t: "h", vi: "Bước 5: ba cách mua tài sản đầu tiên", en: "Step 5: three ways to make a first purchase" },
+        { t: "tbl", head: [{ vi: "Cách", en: "Method" }, { vi: "Phù hợp khi", en: "Good when" }, { vi: "Lưu ý", en: "Watch out" }],
+          rows: [
+            [{ vi: "Mua bằng thẻ, chuyển khoản hoặc P2P", en: "Buy with card, bank transfer or P2P" }, { vi: "Bạn nạp tiền pháp định lần đầu", en: "You are depositing fiat for the first time" }, { vi: "Phí và tỷ giá khác nhau giữa các cách; P2P cần cẩn trọng với đối tác (xem tài liệu 14)", en: "Fees and rates differ between methods; with P2P be careful with counterparties (see document 14)" }],
+            [{ vi: "Convert (đổi nhanh)", en: "Convert (quick swap)" }, { vi: "Muốn đổi đơn giản, không cần sổ lệnh", en: "You want a simple swap without an order book" }, { vi: "Giá đã bao gồm chênh lệch; so với giao ngay có thể kém tối ưu", en: "The price includes a spread; it can be less efficient than spot" }],
+            [{ vi: "Giao dịch giao ngay (Spot)", en: "Spot trading" }, { vi: "Muốn kiểm soát giá và phí", en: "You want control over price and fees" }, { vi: "Cần hiểu lệnh giới hạn và thị trường (xem tài liệu 31)", en: "You need to understand limit and market orders (see document 31)" }],
+          ] },
+        { t: "p", vi: "Phí giao ngay cơ bản của Binance và việc giảm phí khi trả bằng BNB được tham chiếu ở mục xếp hạng sàn; hãy kiểm tra bảng phí hiện hành trong tài khoản của bạn.", en: "Binance's base spot fee and the discount for paying with BNB are referenced in the exchange rankings; check the current fee schedule in your own account." },
+        { t: "h", vi: "Những lỗi người mới hay mắc", en: "Common beginner mistakes" },
+        { t: "ul", items: [
+          { vi: "Mua ở cặp không đúng hoặc nhầm ví nên lệnh không khớp.", en: "Choosing the wrong pair or wallet so the order does not fill." },
+          { vi: "Giao dịch hợp đồng tương lai hoặc đòn bẩy khi chưa hiểu rủi ro bị thanh lý.", en: "Trading futures or leverage without understanding liquidation risk." },
+          { vi: "Chia sẻ mã xác thực hoặc nhấp vào đường dẫn lạ nhận \"thưởng\".", en: "Sharing authentication codes or clicking strange links promising “rewards”." },
+          { vi: "Rút nhầm mạng (xem tài liệu 30).", en: "Withdrawing on the wrong network (see document 30)." },
+        ] },
+        { t: "ref", keys: ["binance"] },
+      ],
+      take: [
+        { vi: "Bật xác thực hai lớp, mã chống lừa đảo và danh sách địa chỉ rút ngay từ đầu.", en: "Enable two-factor authentication, the anti-phishing code and the withdrawal whitelist from day one." },
+        { vi: "Chọn đúng ví và đúng cách mua: thẻ hoặc P2P, Convert, hay Spot.", en: "Pick the right wallet and purchase method: card or P2P, Convert or Spot." },
+        { vi: "Không dùng đòn bẩy và hợp đồng tương lai khi chưa hiểu rủi ro.", en: "Avoid leverage and futures until you understand the risk." },
+      ],
+    },
+    /* ---------------------------------------------------------------- 30 */
+    {
+      id: "nap-rut-chon-mang", cat: "guide", num: "30", read: 7, upd: "29/11/2026", fmt: { vi: "Hướng dẫn", en: "Guide" },
+      title: { vi: "Nạp, rút và chọn đúng mạng: tránh mất tiền", en: "Deposits, withdrawals and choosing the right network" },
+      sum: { vi: "Địa chỉ, mạng, memo là gì, danh sách kiểm tra trước khi rút và những lỗi gây mất tiền phổ biến nhất.", en: "What addresses, networks and memos are, a checklist before withdrawing and the most common mistakes that lose money." },
+      blocks: [
+        { t: "p", vi: "Giao dịch trên blockchain không thể hoàn tác. Nếu gửi nhầm địa chỉ hoặc nhầm mạng, thường không có ai có thể lấy lại giúp bạn. Vì vậy phần nạp và rút là nơi cần cẩn thận nhất khi dùng bất kỳ sàn nào, gồm OKX và Binance.", en: "Blockchain transactions cannot be undone. If you send to the wrong address or on the wrong network, usually nobody can recover it for you. So deposits and withdrawals are where to be most careful on any exchange, including OKX and Binance." },
+        { t: "h", vi: "Ba khái niệm cần phân biệt", en: "Three concepts to keep apart" },
+        { t: "tbl", head: [{ vi: "Khái niệm", en: "Concept" }, { vi: "Giải thích đơn giản", en: "Plain explanation" }],
+          rows: [
+            [{ vi: "Địa chỉ", en: "Address" }, { vi: "\"Số tài khoản\" nhận tài sản, một chuỗi ký tự dài. Chỉ sai một ký tự là sai nơi nhận", en: "The “account number” that receives the asset, a long string of characters. One wrong character means a wrong destination" }],
+            [{ vi: "Mạng (blockchain)", en: "Network (blockchain)" }, { vi: "\"Con đường\" mà tài sản đi qua, ví dụ ERC-20, TRC-20, BEP-20. Cùng một loại tài sản có thể chạy trên nhiều mạng, và mỗi mạng có phí khác nhau", en: "The “road” the asset travels on, for example ERC-20, TRC-20, BEP-20. The same asset can run on several networks, each with different fees" }],
+            [{ vi: "Memo hoặc tag", en: "Memo or tag" }, { vi: "Mã phụ mà một số tài sản cần để sàn biết khoản nạp là của ai. Thiếu memo có thể làm khoản nạp không được ghi có", en: "An extra code some assets need so the exchange knows whose deposit it is. A missing memo can leave a deposit uncredited" }],
+          ] },
+        { t: "h", vi: "Danh sách kiểm tra trước khi rút", en: "Checklist before withdrawing" },
+        { t: "ol", items: [
+          { vi: "<b>Mạng phải khớp.</b> Mạng bạn chọn khi rút phải giống mạng mà nơi nhận hỗ trợ. Nếu gửi qua mạng mà nơi nhận không hỗ trợ, tài sản có thể mất.", en: "<b>The network must match.</b> The network you choose when withdrawing must be one the receiving side supports. Sending over an unsupported network can lose the asset." },
+          { vi: "<b>Sao chép địa chỉ, đừng gõ tay,</b> rồi so lại vài ký tự đầu và cuối. Cẩn thận với phần mềm độc hại thay địa chỉ trong bộ nhớ tạm.", en: "<b>Copy the address, do not type it,</b> then compare the first and last characters. Beware of malware that swaps the address in the clipboard." },
+          { vi: "<b>Điền memo hoặc tag</b> nếu nơi nhận yêu cầu.", en: "<b>Fill in the memo or tag</b> if the destination requires it." },
+          { vi: "<b>Gửi thử một khoản nhỏ trước.</b> Chờ đến khi nó về đến nơi rồi mới gửi số lớn. Chi phí gửi thử thường nhỏ hơn rất nhiều so với rủi ro.", en: "<b>Send a small test first.</b> Wait until it arrives before sending the full amount. The cost of a test is usually far smaller than the risk." },
+          { vi: "<b>Xem phí mạng và số tiền tối thiểu.</b> Phí rút thay đổi theo mạng và thời điểm; mỗi tài sản có mức rút tối thiểu.", en: "<b>Check the network fee and minimum amount.</b> Withdrawal fees vary by network and time; each asset has a minimum withdrawal." },
+          { vi: "<b>Dùng danh sách địa chỉ rút được phép</b> để chặn kẻ tấn công đổi địa chỉ nhận (xem tài liệu 15).", en: "<b>Use the withdrawal address allowlist</b> to stop an attacker changing the destination (see document 15)." },
+        ] },
+        { t: "h", vi: "Khi nạp tiền vào sàn", en: "When depositing to an exchange" },
+        { t: "ul", items: [
+          { vi: "Lấy địa chỉ nạp trực tiếp trong ứng dụng chính thức, đúng loại tài sản và đúng mạng.", en: "Get the deposit address directly in the official app, for the exact asset and network." },
+          { vi: "Một số khoản nạp cần số lần xác nhận trên blockchain trước khi được ghi có; hãy kiên nhẫn thay vì gửi lại.", en: "Some deposits need a number of blockchain confirmations before being credited; be patient instead of sending again." },
+          { vi: "Nạp tài sản mà sàn không hỗ trợ có thể làm mất khoản đó.", en: "Depositing an asset the exchange does not support can lose it." },
+        ] },
+        { t: "h", vi: "Những lỗi gây mất tiền phổ biến", en: "The most common money-losing mistakes" },
+        { t: "ul", items: [
+          { vi: "Chọn nhầm mạng vì mạng đó phí rẻ hơn.", en: "Choosing the wrong network because it has lower fees." },
+          { vi: "Gửi tới địa chỉ do người lạ cung cấp, ví dụ người tự xưng là \"nhân viên hỗ trợ\" hoặc \"người tư vấn\".", en: "Sending to an address supplied by a stranger, such as someone claiming to be “support staff” or an “adviser”." },
+          { vi: "Chia sẻ mã xác thực hoặc cụm từ khôi phục ví với bất kỳ ai (xem tài liệu 14).", en: "Sharing authentication codes or a wallet recovery phrase with anyone (see document 14)." },
+        ] },
+        { t: "ref", keys: ["okx", "binance"] },
+      ],
+      take: [
+        { vi: "Giao dịch blockchain không thể hoàn tác; kiểm tra kỹ trước khi gửi.", en: "Blockchain transactions cannot be undone; check carefully before sending." },
+        { vi: "Mạng phải khớp, địa chỉ phải đúng, memo phải đủ; gửi thử một khoản nhỏ trước.", en: "Network must match, address must be right, memo must be complete; send a small test first." },
+        { vi: "Chỉ lấy địa chỉ nạp trong ứng dụng chính thức.", en: "Get deposit addresses only in the official app." },
+      ],
+    },
+    /* ---------------------------------------------------------------- 31 */
+    {
+      id: "lenh-va-phi", cat: "guide", num: "31", read: 7, upd: "29/11/2026", fmt: { vi: "Hướng dẫn", en: "Guide" },
+      title: { vi: "Lệnh thị trường, lệnh giới hạn và phí giao dịch", en: "Market orders, limit orders and trading fees" },
+      sum: { vi: "Hiểu các loại lệnh cơ bản, trượt giá, maker và taker để đặt lệnh đúng và biết mình trả bao nhiêu phí.", en: "Understand the basic order types, slippage, maker and taker so you place orders correctly and know what you pay in fees." },
+      blocks: [
+        { t: "h", vi: "Các loại lệnh cơ bản", en: "Basic order types" },
+        { t: "tbl", head: [{ vi: "Loại lệnh", en: "Order type" }, { vi: "Cách hoạt động", en: "How it works" }, { vi: "Ưu điểm", en: "Pro" }, { vi: "Nhược điểm", en: "Con" }],
+          rows: [
+            [{ vi: "Lệnh thị trường", en: "Market order" }, { vi: "Mua hoặc bán ngay theo giá hiện có", en: "Buys or sells immediately at the available price" }, { vi: "Khớp nhanh", en: "Fills quickly" }, { vi: "Có thể trượt giá; thường trả phí taker", en: "Can suffer slippage; usually pays the taker fee" }],
+            [{ vi: "Lệnh giới hạn", en: "Limit order" }, { vi: "Bạn đặt giá mong muốn; lệnh chỉ khớp khi thị trường chạm giá đó", en: "You set the price; it fills only when the market reaches it" }, { vi: "Kiểm soát giá; có thể trả phí maker thấp hơn", en: "Price control; may pay the lower maker fee" }, { vi: "Có thể không khớp", en: "May never fill" }],
+            [{ vi: "Lệnh dừng (stop)", en: "Stop order" }, { vi: "Chỉ được kích hoạt khi giá chạm một mức định trước", en: "Is triggered only when price reaches a preset level" }, { vi: "Tự động hóa việc cắt lỗ hoặc vào lệnh", en: "Automates cutting losses or entering" }, { vi: "Có thể khớp ở giá xấu hơn khi thị trường nhảy giá", en: "Can fill at a worse price when the market gaps" }],
+          ] },
+        { t: "h", vi: "Trượt giá và chênh lệch mua bán", en: "Slippage and the bid-ask spread" },
+        { t: "p", vi: "Mỗi thị trường có giá người mua sẵn sàng trả (giá mua) và giá người bán sẵn sàng nhận (giá bán); khoảng cách giữa hai giá là <b>chênh lệch mua bán</b>. Với tài sản ít thanh khoản, khoảng cách này lớn hơn. Khi bạn đặt lệnh thị trường lớn, lệnh có thể ăn qua nhiều mức giá và khớp ở giá trung bình xấu hơn giá bạn thấy lúc bấm: đó là <b>trượt giá</b>. Cách giảm: chia nhỏ lệnh, dùng lệnh giới hạn, giao dịch ở cặp có thanh khoản tốt.", en: "Every market has a price buyers will pay (bid) and a price sellers will accept (ask); the gap between them is the <b>bid-ask spread</b>. For illiquid assets the gap is wider. When you place a large market order, it can eat through several price levels and fill at an average worse than the price you saw when you clicked: that is <b>slippage</b>. To reduce it: split the order, use limit orders, trade pairs with good liquidity." },
+        { t: "h", vi: "Maker, taker và phí", en: "Maker, taker and fees" },
+        { t: "ul", items: [
+          { vi: "<b>Taker</b> là lệnh khớp ngay với lệnh đang chờ, nên \"lấy\" thanh khoản. <b>Maker</b> là lệnh đặt vào sổ lệnh và chờ, nên \"tạo\" thanh khoản. Maker thường có phí thấp hơn hoặc bằng taker.", en: "A <b>taker</b> order matches an existing resting order at once, so it “takes” liquidity. A <b>maker</b> order is placed on the book and waits, so it “makes” liquidity. Makers usually pay a fee lower than or equal to takers." },
+          { vi: "Phí thường là tỷ lệ phần trăm trên giá trị lệnh. Ví dụ minh họa: lệnh trị giá 1.000 USDT với mức phí 0,10% là 1 USDT.", en: "The fee is usually a percentage of the order value. For example: an order worth 1,000 USDT at a 0.10% fee is 1 USDT." },
+          { vi: "Phí cơ bản của từng sàn được tham chiếu ở mục xếp hạng sàn; mức thực tế còn phụ thuộc cấp tài khoản, khối lượng giao dịch và ưu đãi (như trả phí bằng token của sàn).", en: "Each exchange's base fee is referenced in the exchange rankings; the actual rate also depends on account tier, trading volume and promotions (such as paying fees in the exchange's token)." },
+          { vi: "Phí cộng dồn: giao dịch quá nhiều làm phí ăn mòn kết quả (xem tài liệu 08).", en: "Fees compound: trading too much lets fees erode results (see document 08)." },
+        ] },
+        { t: "h", vi: "Danh sách kiểm tra trước khi bấm xác nhận", en: "Checklist before you confirm" },
+        { t: "ol", items: [
+          { vi: "Đã chọn đúng cặp giao dịch và đúng chiều mua hay bán chưa?", en: "Is it the right pair and the right side, buy or sell?" },
+          { vi: "Loại lệnh có đúng ý định không: cần khớp ngay hay cần giá cụ thể?", en: "Is the order type what you intend: do you need an instant fill or a specific price?" },
+          { vi: "Số lượng và tổng tiền có đúng, đã kiểm tra phí chưa?", en: "Are the amount and total right, and have you checked the fee?" },
+          { vi: "Chế độ ký quỹ hoặc đòn bẩy đang tắt nếu bạn không muốn dùng?", en: "Is margin or leverage off if you do not want it?" },
+          { vi: "Số tiền này có nằm trong giới hạn rủi ro bạn đã đặt trước không (xem tài liệu 04)?", en: "Is this amount within the risk limit you set beforehand (see document 04)?" },
+        ] },
+        { t: "ref", keys: ["okx", "binance"] },
+      ],
+      take: [
+        { vi: "Lệnh thị trường khớp nhanh nhưng có thể trượt giá; lệnh giới hạn kiểm soát giá nhưng có thể không khớp.", en: "Market orders fill fast but can slip; limit orders control price but may not fill." },
+        { vi: "Maker đặt lệnh chờ, taker khớp ngay; maker thường trả phí thấp hơn.", en: "Makers rest orders, takers fill at once; makers usually pay less." },
+        { vi: "Phí là phần trăm giá trị lệnh và cộng dồn theo thời gian.", en: "Fees are a percentage of order value and compound over time." },
+      ],
+    },
   ];
+
+  // Cấp độ gợi ý để nhà đầu tư học theo sức mình: beginner / intermediate / advanced
+  const LVL = {
+    "quy-tac-cot-loi": "beginner", "phan-bo-von": "beginner", "dong-tien-dinh-ky": "beginner", "rui-ro-sut-giam": "intermediate",
+    "khi-khung-hoang": "intermediate", "thi-truong-uptrend": "intermediate", "thi-truong-downtrend": "intermediate",
+    "lai-kep": "beginner", "lam-phat-lai-suat": "beginner", "doc-bao-cao-tai-chinh": "intermediate", "dinh-gia-co-ban": "advanced",
+    "quy-chi-so-etf": "beginner", "tam-ly-dau-tu": "beginner", "nhan-dien-lua-dao": "beginner", "an-toan-tai-san-so": "beginner",
+    "bat-dau-dau-tu": "beginner", "xstocks-okx": "intermediate",
+    "cung-va-cau": "beginner", "chi-phi-co-hoi": "beginner", "bong-bong-tai-san": "intermediate", "rui-ro-va-loi-suat": "beginner",
+    "thi-truong-hieu-qua": "intermediate", "bay-dan-keynes": "intermediate", "da-dang-hoa-enron": "beginner", "don-bay-ltcm": "intermediate",
+    "lai-suat-trai-phieu": "advanced", "thien-nga-den": "intermediate",
+    "huong-dan-okx": "beginner", "huong-dan-binance": "beginner", "nap-rut-chon-mang": "beginner", "lenh-va-phi": "beginner",
+  };
+  DOCS.forEach(d => { d.lvl = LVL[d.id] || "beginner"; });
 
   const lang = () => (document.documentElement.lang === "vi" ? "vi" : "en");
   const tx = o => (o && (o[lang()] || o.en)) || "";
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const FEATURED = ["quy-tac-cot-loi", "phan-bo-von", "rui-ro-sut-giam", "khi-khung-hoang", "lai-kep", "bat-dau-dau-tu"];   // 6 tài liệu hiện ở ngoài
   const moreBtn = $("#libMore");
-  let cat = "all", openId = null, lastFocus = null, expanded = false;
+  let cat = "all", lvl = "all", q = "", openId = null, lastFocus = null, expanded = false;
 
   /* ---------- lưới tài liệu ---------- */
   const renderFilters = () => {
@@ -964,23 +1167,62 @@
     });
   };
   const catName = id => tx(CATS.find(c => c.id === id));
+  const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "d").toLowerCase();
+  const strip = h => String(h || "").replace(/<[^>]+>/g, " ");
+  const flat = o => { // gom toàn bộ chữ (cả hai ngôn ngữ) của một tài liệu để tìm kiếm
+    if (o == null) return "";
+    if (typeof o === "string") return strip(o) + " ";
+    if (Array.isArray(o)) return o.map(flat).join("");
+    if (typeof o === "object") return Object.values(o).map(flat).join("");
+    return "";
+  };
+  const index = d => d._ix || (d._ix = norm(flat([d.title, d.sum, d.blocks, d.take]) + " " + catName(d.cat) + " " + tx({ vi: "", en: "" })));
+  const lvlName = k => tx(L.lvl[k]);
+  const active = () => cat !== "all" || lvl !== "all" || q.trim() !== "";
+  const matches = () => {
+    const qn = norm(q.trim());
+    const out = DOCS.filter(d => (cat === "all" || d.cat === cat) && (lvl === "all" || d.lvl === lvl) && (!qn || index(d).includes(qn)));
+    if (!qn) return out;
+    // tài liệu có từ khóa ở tiêu đề hoặc tóm tắt đứng trước; còn lại giữ thứ tự gốc
+    const score = d => (norm(flat(d.title)).includes(qn) ? 2 : 0) + (norm(flat(d.sum)).includes(qn) ? 1 : 0);
+    return out.map((d, i) => [d, i]).sort((x, y) => score(y[0]) - score(x[0]) || x[1] - y[1]).map(x => x[0]);
+  };
+  const renderLevels = () => {
+    levelsEl.innerHTML = "";
+    [["all", L.lvlAll], ["beginner", L.lvl.beginner], ["intermediate", L.lvl.intermediate], ["advanced", L.lvl.advanced]].forEach(([id, lab]) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "lib-chip lib-chip-lv" + (id === lvl ? " on" : ""); b.dataset.lvl = id;
+      b.setAttribute("aria-pressed", String(id === lvl)); b.textContent = tx(lab);
+      levelsEl.appendChild(b);
+    });
+    search.placeholder = tx(L.ph); search.setAttribute("aria-label", tx(L.sLabel));
+  };
+  const renderStatus = n => {
+    if (!expanded) { status.textContent = ""; return; }
+    status.innerHTML = "";
+    const t = document.createElement("span");
+    t.textContent = n ? `${tx(L.shown)} ${n} ${tx(L.of)} ${DOCS.length} ${tx(L.docs)}` : tx(L.none);
+    status.appendChild(t);
+    if (active()) { const c = document.createElement("button"); c.type = "button"; c.className = "lib-clear"; c.id = "libClear"; c.textContent = tx(L.clear); status.appendChild(c); }
+  };
   const renderGrid = () => {
     grid.innerHTML = "";
-    const list = expanded ? DOCS.filter(d => cat === "all" || d.cat === cat) : DOCS.filter(d => FEATURED.includes(d.id));
+    const list = expanded ? matches() : DOCS.filter(d => FEATURED.includes(d.id));
     list.forEach(d => {
       const a = document.createElement("article");
       a.className = "lib-card glass";
       a.innerHTML =
         `<div class="lib-top"><span class="lib-num" aria-hidden="true">${d.num}</span><span class="lib-cat">${esc(catName(d.cat))}</span></div>` +
         `<h3>${esc(tx(d.title))}</h3><p>${esc(tx(d.sum))}</p>` +
-        `<ul class="lib-meta"><li>${esc(tx(d.fmt))}</li><li>${d.read} ${esc(tx(L.read))}</li><li>${esc(tx(L.upd))} ${d.upd}</li><li class="lib-free">${esc(tx(L.free))}</li></ul>` +
+        `<ul class="lib-meta"><li>${esc(tx(d.fmt))}</li><li>${esc(lvlName(d.lvl))}</li><li>${d.read} ${esc(tx(L.read))}</li><li>${esc(tx(L.upd))} ${d.upd}</li><li class="lib-free">${esc(tx(L.free))}</li></ul>` +
         `<button type="button" class="btn btn-ghost lib-open" data-doc="${d.id}">${esc(tx(L.open))}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`;
       grid.appendChild(a);
     });
+    renderStatus(list.length);
   };
 
   const renderMore = () => {
-    filters.hidden = !expanded;
+    tools.hidden = !expanded;
     moreBtn.setAttribute("aria-expanded", String(expanded));
     moreBtn.classList.toggle("is-open", expanded);
     $(".lm-text", moreBtn).textContent = expanded ? tx(L.less) : `${tx(L.more)} ${DOCS.length - FEATURED.length} ${tx(L.docs)}`;
@@ -991,6 +1233,7 @@
     switch (b.t) {
       case "h": return `<h3>${tx(b)}</h3>`;
       case "h3": return `<h4>${tx(b)}</h4>`;
+      case "ref": return refBlock(b.keys);
       case "p": return `<p>${tx(b)}</p>`;
       case "note": return `<p class="lr-note">${tx(b)}</p>`;
       case "ul": return `<ul>${b.items.map(i => `<li>${tx(i)}</li>`).join("")}</ul>`;
@@ -1009,6 +1252,16 @@
       if (ok(l.telegram)) return l.telegram.trim();
     } catch { }
     return "";
+  };
+  const refBlock = keys => {
+    const refs = (typeof SITE !== "undefined" && SITE.links && SITE.links.exchangeRefs) || {};
+    const names = { okx: "OKX", binance: "Binance" };
+    const btns = (keys || []).map((k, i) => {
+      const u = String(refs[k] || "").trim();
+      if (!/^https:\/\//i.test(u)) return "";
+      return `<a class="btn ${i === 0 ? "btn-primary" : "btn-ghost"}" href="${esc(u)}" target="_blank" rel="sponsored noopener noreferrer">${esc(tx(L.signup))} ${names[k] || esc(k)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>`;
+    }).join("");
+    return btns ? `<div class="lr-ref"><div class="lr-ref-btns">${btns}</div><p>${esc(tx(L.refNote))}</p></div>` : "";
   };
   const commBlock = () => {
     const u = commUrl();
@@ -1049,6 +1302,15 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   };
 
+  levelsEl.addEventListener("click", e => {
+    const b = e.target.closest(".lib-chip"); if (!b) return;
+    lvl = b.dataset.lvl; renderLevels(); renderGrid();
+  });
+  search.addEventListener("input", () => { q = search.value; renderGrid(); });
+  status.addEventListener("click", e => {
+    if (!e.target.closest("#libClear")) return;
+    cat = "all"; lvl = "all"; q = ""; search.value = ""; renderFilters(); renderLevels(); renderGrid();
+  });
   filters.addEventListener("click", e => {
     const b = e.target.closest(".lib-chip"); if (!b) return;
     cat = b.dataset.cat; renderFilters(); renderGrid();
@@ -1056,8 +1318,8 @@
   grid.addEventListener("click", e => { const b = e.target.closest("[data-doc]"); if (b) open(b.dataset.doc); });
   moreBtn.addEventListener("click", () => {
     expanded = !expanded;
-    if (!expanded) cat = "all";
-    renderFilters(); renderGrid(); renderMore();
+    if (!expanded) { cat = "all"; lvl = "all"; q = ""; search.value = ""; }
+    renderFilters(); renderLevels(); renderGrid(); renderMore();
     if (!expanded) grid.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
   body.addEventListener("click", e => { if (e.target.closest("[data-close]")) { close(); return; } const b = e.target.closest("[data-doc]"); if (b) { openId = b.dataset.doc; renderDoc(); try { history.replaceState({ doc: openId }, "", "#doc-" + openId); } catch { } body.focus({ preventScroll: true }); } });
@@ -1065,8 +1327,8 @@
   $("#libRBack").addEventListener("click", () => close());
   addEventListener("keydown", e => { if (e.key === "Escape" && !reader.hidden) close(); });
   addEventListener("popstate", () => { const m = /^#doc-(.+)$/.exec(location.hash); if (m) open(m[1], true); else close(true); });
-  new MutationObserver(() => { renderFilters(); renderGrid(); renderMore(); if (!reader.hidden) renderDoc(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  new MutationObserver(() => { renderFilters(); renderLevels(); renderGrid(); renderMore(); if (!reader.hidden) renderDoc(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
-  renderFilters(); renderGrid(); renderMore();
+  renderFilters(); renderLevels(); renderGrid(); renderMore();
   const m = /^#doc-(.+)$/.exec(location.hash); if (m) open(m[1], true);
 })();

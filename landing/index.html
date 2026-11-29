@@ -42,7 +42,7 @@ if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matche
 d.setAttribute('data-theme',t);d.style.colorScheme=t;
 var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#F4F1E9':'#08090A';})();
 </script>
-<link rel="stylesheet" href="style.css?v=20261129x">
+<link rel="stylesheet" href="style.css?v=20261129z">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"WISTONE CAPITAL","url":"https://chaybot668-dot.github.io/agent-skills-web/","logo":"https://chaybot668-dot.github.io/agent-skills-web/img/icon-512.png","description":"Wistone Capital provides investment knowledge, educational resources, platform reviews and insights for long-term investors.","knowsAbout":["Investment education","Long-term investing","Portfolio management","Asset allocation","Wealth building","Financial knowledge"]}
@@ -167,7 +167,12 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
       <h2 data-i18n data-vi="Tri thức, <em>được hệ thống hóa</em>.">Knowledge, <em>organised</em>.</h2>
       <p class="lead" data-i18n data-vi="Kho tài liệu đọc trực tuyến về quy tắc đầu tư, phân bổ vốn và dòng tiền, cùng cách hành xử khi khủng hoảng, khi thị trường tăng và khi thị trường giảm. Tất cả đều miễn phí.">An online library on investing rules, capital allocation and cash flow, and how to behave in a crisis, in a rising market and in a falling one. All of it is free.</p>
     </header>
-    <div class="lib-filters" id="libFilters" hidden role="group" aria-label="Categories"></div>
+    <div class="lib-tools" id="libTools" hidden>
+      <div class="lib-search"><input id="libSearch" type="search" autocomplete="off" spellcheck="false" maxlength="80"></div>
+      <div class="lib-filters" id="libFilters" role="group" aria-label="Categories"></div>
+      <div class="lib-filters lib-levels" id="libLevels" role="group" aria-label="Levels"></div>
+      <p class="lib-status" id="libStatus" role="status" aria-live="polite"></p>
+    </div>
     <div class="lib-grid" id="libGrid"></div>
     <div class="lib-more reveal">
       <button type="button" class="btn btn-primary btn-lg" id="libMore" aria-expanded="false" aria-controls="libGrid">
@@ -631,7 +636,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
   <img id="lbImg" alt="">
 </div>
 
-<script src="script.js?v=20261129x"></script>
-<script src="library.js?v=20261129x"></script>
+<script src="script.js?v=20261129z"></script>
+<script src="library.js?v=20261129z"></script>
 </body>
 </html>
