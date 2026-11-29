@@ -42,7 +42,7 @@ if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matche
 d.setAttribute('data-theme',t);d.style.colorScheme=t;
 var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#F4F1E9':'#08090A';})();
 </script>
-<link rel="stylesheet" href="style.css?v=20261130d">
+<link rel="stylesheet" href="style.css?v=20261130e">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"WISTONE CAPITAL","url":"https://chaybot668-dot.github.io/agent-skills-web/","logo":"https://chaybot668-dot.github.io/agent-skills-web/img/icon-512.png","description":"Wistone Capital provides investment knowledge, educational resources, platform reviews and insights for long-term investors.","knowsAbout":["Investment education","Long-term investing","Portfolio management","Asset allocation","Wealth building","Financial knowledge"]}
@@ -158,7 +158,31 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
   </div>
 </section>
 
-<!-- ============ 04 INVESTMENT LIBRARY ============ -->
+<!-- ============ 04 PHILOSOPHY ============ -->
+<section class="section philosophy" id="philosophy">
+  <div class="container">
+    <p class="eyebrow center-t reveal" data-i18n data-vi="Triết lý của chúng tôi">Our Philosophy</p>
+    <blockquote class="big-quote reveal" data-i18n data-vi="Tri thức tạo ra giá trị.<br><em>Kỷ luật xây dựng tương lai.</em>">Knowledge creates value.<br><em>Discipline builds the future.</em></blockquote>
+    <ul class="pillars">
+      <li class="reveal"><span>01</span><h3 data-i18n data-vi="Tri thức">Knowledge</h3><p data-i18n data-vi="Hiểu rõ trước khi đầu tư.">Understand before you invest.</p></li>
+      <li class="reveal"><span>02</span><h3 data-i18n data-vi="Kỷ luật">Discipline</h3><p data-i18n data-vi="Theo kế hoạch, không theo cảm xúc.">Follow the plan, not the mood.</p></li>
+      <li class="reveal"><span>03</span><h3 data-i18n data-vi="Kiên nhẫn">Patience</h3><p data-i18n data-vi="Để thời gian làm việc của nó.">Let time do its work.</p></li>
+      <li class="reveal"><span>04</span><h3 data-i18n data-vi="Nhận thức rủi ro">Risk Awareness</h3><p data-i18n data-vi="Biết rõ mình có thể mất gì.">Know what you can lose.</p></li>
+      <li class="reveal"><span>05</span><h3 data-i18n data-vi="Tư duy độc lập">Independent Thinking</h3><p data-i18n data-vi="Kiểm chứng trước khi tin.">Verify before you believe.</p></li>
+      <li class="reveal"><span>06</span><h3 data-i18n data-vi="Tư duy dài hạn">Long-term Thinking</h3><p data-i18n data-vi="Đánh giá quyết định theo năm, không theo ngày.">Judge decisions over years, not days.</p></li>
+    </ul>
+    <div class="phil-gallery" aria-label="Investment philosophy imagery">
+      <figure class="reveal-img ph-fig"><img src="img/ph-knight.webp" srcset="img/ph-knight-320.webp 320w, img/ph-knight.webp 640w" sizes="(max-width:960px) 62vw, 20vw" alt="Chess knight in gold" width="640" height="853" loading="lazy" decoding="async"><figcaption data-i18n data-vi="Tư duy chiến lược">Strategic Thinking</figcaption></figure>
+      <figure class="reveal-img ph-fig"><img src="img/ph-sisyphus.webp" srcset="img/ph-sisyphus-320.webp 320w, img/ph-sisyphus.webp 640w" sizes="(max-width:960px) 62vw, 20vw" alt="Man pushing a boulder uphill" width="640" height="853" loading="lazy" decoding="async"><figcaption data-i18n data-vi="Kỷ luật">Discipline</figcaption></figure>
+      <figure class="reveal-img ph-fig"><img src="img/ph-stairs.webp" srcset="img/ph-stairs-320.webp 320w, img/ph-stairs.webp 640w" sizes="(max-width:960px) 62vw, 20vw" alt="Figure climbing a lit staircase" width="640" height="853" loading="lazy" decoding="async"><figcaption data-i18n data-vi="Tiến bộ đều đặn">Steady Progress</figcaption></figure>
+      <figure class="reveal-img ph-fig"><img src="img/ph-shadow.webp" srcset="img/ph-shadow-320.webp 320w, img/ph-shadow.webp 640w" sizes="(max-width:960px) 62vw, 20vw" alt="Pawn casting the shadow of a queen" width="640" height="853" loading="lazy" decoding="async"><figcaption data-i18n data-vi="Tư duy dài hạn">Long-term Thinking</figcaption></figure>
+      <figure class="reveal-img ph-fig"><img src="img/ph-mirror.webp" srcset="img/ph-mirror-320.webp 320w, img/ph-mirror.webp 640w" sizes="(max-width:960px) 62vw, 20vw" alt="Pawn reflected as a king in a mirror" width="640" height="853" loading="lazy" decoding="async"><figcaption data-i18n data-vi="Tư duy nhà đầu tư">Investor Mindset</figcaption></figure>
+    </div>
+    <div class="sec-cta reveal"><a href="#connect" class="btn btn-primary btn-lg" data-i18n data-vi="Tham gia cộng đồng">Join the Community</a></div>
+  </div>
+</section>
+
+<!-- ============ 05 INVESTMENT LIBRARY ============ -->
 <section class="section alt" id="journey">
   <div class="amb amb-r" aria-hidden="true"></div>
   <div class="container">
@@ -179,7 +203,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
   </div>
 </section>
 
-<!-- ============ 05 INVESTMENT RESOURCES · 5 STEPS ============ -->
+<!-- ============ 06 INVESTMENT RESOURCES · 5 STEPS + FREE RESOURCES ============ -->
 <section class="section method" id="approach">
   <div class="container">
     <header class="sec-head reveal">
@@ -234,11 +258,31 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
         </article></div>
       </li>
     </ol>
-    <div class="sec-cta reveal"><a href="#ebook" class="btn btn-ghost btn-lg" data-i18n data-vi="Nhận tài liệu miễn phí">Get Free Resources</a></div>
+    <div class="eb-in ebook-inline" id="ebook" hidden>
+      <div class="eb-copy">
+        <p class="eyebrow reveal" data-i18n data-vi="Tài liệu miễn phí">Free resources</p>
+        <h2 class="reveal" data-i18n data-vi="Nhận <em>tài liệu</em> miễn phí.">Get free <em>resources</em>.</h2>
+        <p class="lead reveal" id="ebookLead" data-i18n data-vi="Nhập email, tài liệu sẽ được gửi tự động đến hộp thư của bạn.">Enter your email and the material will be sent to your inbox automatically.</p>
+        <p class="eb-title reveal" id="ebookTitle" hidden></p>
+        <div class="eb-topics reveal" id="ebTopics" hidden><h3 class="eb-topics-h" data-i18n data-vi="Nội dung tài liệu">What is included</h3><ol class="eb-list" id="ebList"></ol></div>
+        <p class="fine reveal" data-i18n data-vi="Nội dung chỉ mang tính giáo dục, không phải lời khuyên đầu tư.">For education only; not investment advice.</p>
+      </div>
+      <div class="cn-form eb-form glass reveal">
+        <form id="ebookForm" method="post" target="_blank" novalidate>
+          <label id="ebNameRow" hidden><span data-i18n data-vi="Họ và tên">Name</span><input id="ebName" type="text" autocomplete="name"></label>
+          <label><span>Email</span><input id="ebEmail" type="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
+          <input id="ebHp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="eb-hp">
+          <div id="ebHidden"></div>
+          <label class="eb-consent"><input id="ebConsent" type="checkbox" required><span data-i18n data-vi="Tôi đồng ý nhận tài liệu và email thông tin từ WISTONE CAPITAL. Tôi có thể hủy đăng ký bất cứ lúc nào.">I agree to receive the material and information emails from WISTONE CAPITAL. I can unsubscribe at any time.</span></label>
+          <button class="btn btn-primary btn-lg" type="submit"><span data-i18n data-vi="Nhận tài liệu">Get the material</span></button>
+          <p class="eb-msg" id="ebMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- ============ 06 PLATFORM RANKINGS ============ -->
+<!-- ============ 07 PLATFORM RANKINGS ============ -->
 <section class="section alt" id="achievements">
   <div class="amb amb-l" aria-hidden="true"></div>
   <div class="container">
@@ -275,30 +319,6 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
     </div>
 
     <div class="sec-cta reveal"><a href="rankings.html" class="btn btn-primary btn-lg" id="rankMore"><span data-i18n data-vi="Xem thêm: tiêu chí và toàn bộ xếp hạng" >See more: criteria and the full ranking</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-  </div>
-</section>
-
-<!-- ============ 07 PHILOSOPHY ============ -->
-<section class="section philosophy" id="philosophy">
-  <div class="container">
-    <p class="eyebrow center-t reveal" data-i18n data-vi="Triết lý của chúng tôi">Our Philosophy</p>
-    <blockquote class="big-quote reveal" data-i18n data-vi="Tri thức tạo ra giá trị.<br><em>Kỷ luật xây dựng tương lai.</em>">Knowledge creates value.<br><em>Discipline builds the future.</em></blockquote>
-    <ul class="pillars">
-      <li class="reveal"><span>01</span><h3 data-i18n data-vi="Tri thức">Knowledge</h3><p data-i18n data-vi="Hiểu rõ trước khi đầu tư.">Understand before you invest.</p></li>
-      <li class="reveal"><span>02</span><h3 data-i18n data-vi="Kỷ luật">Discipline</h3><p data-i18n data-vi="Theo kế hoạch, không theo cảm xúc.">Follow the plan, not the mood.</p></li>
-      <li class="reveal"><span>03</span><h3 data-i18n data-vi="Kiên nhẫn">Patience</h3><p data-i18n data-vi="Để thời gian làm việc của nó.">Let time do its work.</p></li>
-      <li class="reveal"><span>04</span><h3 data-i18n data-vi="Nhận thức rủi ro">Risk Awareness</h3><p data-i18n data-vi="Biết rõ mình có thể mất gì.">Know what you can lose.</p></li>
-      <li class="reveal"><span>05</span><h3 data-i18n data-vi="Tư duy độc lập">Independent Thinking</h3><p data-i18n data-vi="Kiểm chứng trước khi tin.">Verify before you believe.</p></li>
-      <li class="reveal"><span>06</span><h3 data-i18n data-vi="Tư duy dài hạn">Long-term Thinking</h3><p data-i18n data-vi="Đánh giá quyết định theo năm, không theo ngày.">Judge decisions over years, not days.</p></li>
-    </ul>
-    <div class="phil-gallery" aria-label="Investment philosophy imagery">
-      <figure class="reveal-img ph-fig"><img src="img/ph-knight.webp" srcset="img/ph-knight-320.webp 320w, img/ph-knight.webp 640w" sizes="(max-width:960px) 62vw, 20vw" alt="Chess knight in gold" width="640" height="853" loading="lazy" decoding="async"><figcaption data-i18n data-vi="Tư duy chiến lược">Strategic Thinking</figcaption></figure>
-      <figure class="reveal-img ph-fig"><img src="img/ph-sisyphus.webp" srcset="img/ph-sisyphus-320.webp 320w, img/ph-sisyphus.webp 640w" sizes="(max-width:960px) 62vw, 20vw" alt="Man pushing a boulder uphill" width="640" height="853" loading="lazy" decoding="async"><figcaption data-i18n data-vi="Kỷ luật">Discipline</figcaption></figure>
-      <figure class="reveal-img ph-fig"><img src="img/ph-stairs.webp" srcset="img/ph-stairs-320.webp 320w, img/ph-stairs.webp 640w" sizes="(max-width:960px) 62vw, 20vw" alt="Figure climbing a lit staircase" width="640" height="853" loading="lazy" decoding="async"><figcaption data-i18n data-vi="Tiến bộ đều đặn">Steady Progress</figcaption></figure>
-      <figure class="reveal-img ph-fig"><img src="img/ph-shadow.webp" srcset="img/ph-shadow-320.webp 320w, img/ph-shadow.webp 640w" sizes="(max-width:960px) 62vw, 20vw" alt="Pawn casting the shadow of a queen" width="640" height="853" loading="lazy" decoding="async"><figcaption data-i18n data-vi="Tư duy dài hạn">Long-term Thinking</figcaption></figure>
-      <figure class="reveal-img ph-fig"><img src="img/ph-mirror.webp" srcset="img/ph-mirror-320.webp 320w, img/ph-mirror.webp 640w" sizes="(max-width:960px) 62vw, 20vw" alt="Pawn reflected as a king in a mirror" width="640" height="853" loading="lazy" decoding="async"><figcaption data-i18n data-vi="Tư duy nhà đầu tư">Investor Mindset</figcaption></figure>
-    </div>
-    <div class="sec-cta reveal"><a href="#connect" class="btn btn-primary btn-lg" data-i18n data-vi="Tham gia cộng đồng">Join the Community</a></div>
   </div>
 </section>
 
@@ -422,32 +442,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
   </div>
 </section>
 
-<!-- ============ 10 FREE RESOURCES (đăng ký nhận ebook qua email tự động; chỉ hiện khi đã cấu hình SITE.ebook.formAction) ============ -->
-<section class="section ebook" id="ebook" hidden>
-  <div class="container eb-in">
-    <div class="eb-copy">
-      <p class="eyebrow reveal" data-i18n data-vi="Tài liệu miễn phí">Free resources</p>
-      <h2 class="reveal" data-i18n data-vi="Nhận <em>tài liệu</em> miễn phí.">Get free <em>resources</em>.</h2>
-      <p class="lead reveal" id="ebookLead" data-i18n data-vi="Nhập email, tài liệu sẽ được gửi tự động đến hộp thư của bạn.">Enter your email and the material will be sent to your inbox automatically.</p>
-      <p class="eb-title reveal" id="ebookTitle" hidden></p>
-      <div class="eb-topics reveal" id="ebTopics" hidden><h3 class="eb-topics-h" data-i18n data-vi="Nội dung tài liệu">What is included</h3><ol class="eb-list" id="ebList"></ol></div>
-      <p class="fine reveal" data-i18n data-vi="Nội dung chỉ mang tính giáo dục, không phải lời khuyên đầu tư.">For education only; not investment advice.</p>
-    </div>
-    <div class="cn-form eb-form glass reveal">
-      <form id="ebookForm" method="post" target="_blank" novalidate>
-        <label id="ebNameRow" hidden><span data-i18n data-vi="Họ và tên">Name</span><input id="ebName" type="text" autocomplete="name"></label>
-        <label><span>Email</span><input id="ebEmail" type="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
-        <input id="ebHp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="eb-hp">
-        <div id="ebHidden"></div>
-        <label class="eb-consent"><input id="ebConsent" type="checkbox" required><span data-i18n data-vi="Tôi đồng ý nhận tài liệu và email thông tin từ WISTONE CAPITAL. Tôi có thể hủy đăng ký bất cứ lúc nào.">I agree to receive the material and information emails from WISTONE CAPITAL. I can unsubscribe at any time.</span></label>
-        <button class="btn btn-primary btn-lg" type="submit"><span data-i18n data-vi="Nhận tài liệu">Get the material</span></button>
-        <p class="eb-msg" id="ebMsg" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 11 CONNECT ============ -->
+<!-- ============ 10 CONNECT ============ -->
 <section class="section connect" id="connect">
   <div class="connect-art" aria-hidden="true"></div>
   <div class="container connect-in">
@@ -485,7 +480,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
 
 </main>
 
-<!-- ============ 12 FOOTER ============ -->
+<!-- ============ 11 FOOTER ============ -->
 <footer class="footer">
   <div class="container">
     <div class="foot-grid">
@@ -542,7 +537,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
   <img id="lbImg" alt="">
 </div>
 
-<script src="script.js?v=20261130d"></script>
-<script src="library.js?v=20261130d"></script>
+<script src="script.js?v=20261130e"></script>
+<script src="library.js?v=20261130e"></script>
 </body>
 </html>

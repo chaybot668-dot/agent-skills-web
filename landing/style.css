@@ -1900,3 +1900,5 @@ html.lib-lock{overflow:hidden}
 .lib-crumb a{font:500 .74rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--label);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px;transition:color calc(.3s*var(--spd,1)) var(--ease),border-color calc(.3s*var(--spd,1)) var(--ease)}
 .lib-crumb a:hover{color:var(--accent);border-color:var(--line-hi)}
 .xr-preview{margin-top:0}
+.ebook-inline{margin-top:clamp(56px,7vw,96px);padding-top:clamp(40px,5vw,72px);border-top:1px solid var(--line)}
+.ebook-inline[hidden]{display:none}
