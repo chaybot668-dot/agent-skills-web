@@ -186,6 +186,23 @@ $("#year").textContent = new Date().getFullYear();
   toTop.addEventListener("click", () => scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }));
 })();
 
+/* ---------- Xếp hạng nền tảng: nút "Tìm hiểu thêm" mở/thu gọn danh sách sàn crypto (có liên kết giới thiệu) ---------- */
+(function exchangeToggle() {
+  const btn = $("#xrToggle"), box = $("#crypto-ranking"); if (!btn || !box) return;
+  const set = (open, scroll) => {
+    box.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+    $(".xo-open", btn).hidden = open; $(".xo-close", btn).hidden = !open;
+    btn.classList.toggle("is-open", open);
+    if (open) {
+      $$(".reveal", box).forEach(el => el.classList.add("in"));       // hiện ngay, không chờ cuộn tới
+      if (scroll) requestAnimationFrame(() => box.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }));
+    }
+  };
+  btn.addEventListener("click", () => set(box.hidden, true));
+  if (location.hash === "#crypto-ranking") { set(true, false); requestAnimationFrame(() => box.scrollIntoView({ block: "start" })); }
+})();
+
 /* ---------- reveal on scroll ---------- */
 (function reveal() {
   const items = $$(".reveal, .reveal-img");

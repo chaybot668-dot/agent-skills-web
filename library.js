@@ -547,7 +547,53 @@
     },
     /* ---------------------------------------------------------------- 16 */
     {
-      id: "xstocks-okx", cat: "data", num: "16", read: 6, upd: "14/11/2026", fmt: { vi: "PDF · 7 trang", en: "PDF · 7 pages" },
+      id: "bat-dau-dau-tu", cat: "basics", num: "16", read: 9, upd: "29/11/2026", fmt: { vi: "Bài đọc", en: "Article" },
+      title: { vi: "Bắt đầu đầu tư từ đâu: lộ trình 7 bước và 10 câu hỏi thường gặp", en: "Where to start investing: a 7-step roadmap and 10 common questions" },
+      sum: { vi: "Lộ trình cho người mới và câu trả lời thẳng thắn cho những câu hỏi nhà đầu tư hỏi nhiều nhất: bao nhiêu vốn, mua gì, khi nào mua, khi nào bán.", en: "A roadmap for beginners and straight answers to what investors ask most: how much capital, what to buy, when to buy, when to sell." },
+      blocks: [
+        { t: "p", vi: "Câu hỏi nhà đầu tư quan tâm nhất thường là \"mua gì, khi nào?\". Câu trả lời trung thực là: không ai biết chắc, và bất kỳ ai hứa chắc đều đáng nghi. Điều có thể làm là xây một quy trình để quyết định tốt trong điều kiện không chắc chắn. Bài này gom lại quy trình đó thành bảy bước, rồi trả lời mười câu hỏi phổ biến nhất.", en: "The question investors care about most is usually “what to buy and when?”. The honest answer is that nobody knows for sure, and anyone who promises certainty deserves suspicion. What you can do is build a process for deciding well under uncertainty. This article gathers that process into seven steps, then answers the ten most common questions." },
+        { t: "h", vi: "Lộ trình bảy bước", en: "A seven-step roadmap" },
+        { t: "ol", items: [
+          { vi: "<b>Xác định mục tiêu và thời hạn.</b> Tiền này dùng để làm gì và bao giờ cần? Mục tiêu khác nhau cần cách đầu tư khác nhau (xem tài liệu 02).", en: "<b>Define the goal and horizon.</b> What is this money for and when is it needed? Different goals need different approaches (see document 02)." },
+          { vi: "<b>Làm vững nền tài chính.</b> Quỹ khẩn cấp ba đến sáu tháng chi tiêu, trả nợ lãi cao, bảo hiểm cơ bản (xem tài liệu 03).", en: "<b>Firm up your finances.</b> An emergency fund of three to six months, repaying high-interest debt, basic insurance (see document 03)." },
+          { vi: "<b>Học nền tảng trước khi bỏ tiền.</b> Lãi kép, lạm phát, rủi ro và sụt giảm (tài liệu 08, 09, 04). Bạn không cần biết tất cả, nhưng cần hiểu điều mình mua.", en: "<b>Learn the basics before committing money.</b> Compounding, inflation, risk and drawdowns (documents 08, 09, 04). You do not need to know everything, but you need to understand what you buy." },
+          { vi: "<b>Viết bản chính sách đầu tư một trang.</b> Tỷ trọng mục tiêu, giới hạn tập trung, điều kiện thay đổi kế hoạch (tài liệu 02).", en: "<b>Write a one-page investment policy.</b> Target weights, concentration limits, conditions for changing the plan (document 02)." },
+          { vi: "<b>Chọn công cụ đơn giản và nền tảng an toàn.</b> Người mới thường bắt đầu từ công cụ đa dạng hóa, chi phí thấp như quỹ chỉ số (tài liệu 12), và kiểm tra pháp lý, bảo mật của nền tảng (tài liệu 15).", en: "<b>Choose simple tools and a safe platform.</b> Beginners often start with diversified, low-cost tools such as index funds (document 12), and check the platform's regulation and security (document 15)." },
+          { vi: "<b>Bắt đầu nhỏ và đều đặn.</b> Góp định kỳ một số tiền bạn chấp nhận mất mà không ảnh hưởng cuộc sống. Học bằng số tiền nhỏ trước khi tăng quy mô (tài liệu 03).", en: "<b>Start small and steady.</b> Contribute regularly an amount you could lose without affecting your life. Learn with small sums before scaling up (document 03)." },
+          { vi: "<b>Xem lại theo lịch và ghi nhật ký.</b> Mỗi quý hoặc mỗi nửa năm: cân bằng lại, đối chiếu kế hoạch, ghi bài học (tài liệu 13).", en: "<b>Review on a schedule and keep a journal.</b> Each quarter or half-year: rebalance, check against the plan, record lessons (document 13)." },
+        ] },
+        { t: "h", vi: "Mười câu hỏi thường gặp", en: "Ten common questions" },
+        { t: "h3", vi: "1. Cần bao nhiêu vốn để bắt đầu?", en: "1. How much capital do I need to start?" },
+        { t: "p", vi: "Không có con số kỳ diệu. Hãy bắt đầu với số tiền nhỏ bạn chấp nhận mất. Thói quen đều đặn và hiểu biết quan trọng hơn quy mô ban đầu. Chỉ cần lưu ý phí cố định, vì với khoản nhỏ phí có thể chiếm tỷ lệ lớn.", en: "There is no magic number. Start with a small amount you accept losing. A steady habit and understanding matter more than the initial size. Just watch fixed fees, since on small sums they can take a large share." },
+        { t: "h3", vi: "2. Nên mua gì?", en: "2. What should I buy?" },
+        { t: "p", vi: "Không thể trả lời chung cho mọi người, vì phụ thuộc mục tiêu, thời hạn và mức chịu rủi ro của bạn. Quy tắc an toàn: không mua thứ bạn không giải thích được, và ưu tiên đa dạng hóa trước khi tìm cơ hội cụ thể.", en: "There is no answer that fits everyone; it depends on your goal, horizon and risk tolerance. A safe rule: do not buy what you cannot explain, and prioritise diversification before hunting for specific opportunities." },
+        { t: "h3", vi: "3. Khi nào là thời điểm tốt để mua?", en: "3. When is a good time to buy?" },
+        { t: "p", vi: "Không ai biết trước. Nghiên cứu về thời điểm thị trường cho thấy rất khó chọn đúng liên tục. Mua đều theo kế hoạch giúp bạn không phải đoán (tài liệu 03).", en: "Nobody knows in advance. Research on market timing shows it is very hard to get right repeatedly. Buying steadily by plan means you do not have to guess (document 03)." },
+        { t: "h3", vi: "4. Khi nào nên bán?", en: "4. When should I sell?" },
+        { t: "p", vi: "Có lý do tốt: luận điểm đầu tư đã sai; bạn cần tiền cho mục tiêu đã định; tỷ trọng vượt kế hoạch và cần cân bằng lại; hoặc bạn đã phân tích có chứng cứ một lựa chọn tốt hơn. \"Giá đang giảm\" hay \"giá đang tăng\" tự nó không phải lý do.", en: "Good reasons: the thesis has failed; you need the money for the defined goal; the weight exceeds the plan and needs rebalancing; or you have analysed, with evidence, a better option. “The price is falling” or “the price is rising” is not a reason by itself." },
+        { t: "h3", vi: "5. Có nên dồn hết vốn vào một cơ hội tốt?", en: "5. Should I put everything into one great opportunity?" },
+        { t: "p", vi: "Không. Dồn vốn làm một sai lầm có thể phá hủy danh mục (tài liệu 04). Hãy đặt giới hạn tập trung bằng văn bản.", en: "No. Concentrating capital lets one mistake wreck the portfolio (document 04). Set written concentration limits." },
+        { t: "h3", vi: "6. Lợi nhuận bao nhiêu là hợp lý?", en: "6. What return is reasonable?" },
+        { t: "p", vi: "Không có con số bảo đảm. Lợi suất cao thường đi cùng rủi ro cao. Hãy cảnh giác với mọi lời hứa lợi nhuận cao hoặc đều đặn (tài liệu 14).", en: "There is no guaranteed number. High returns usually come with high risk. Be wary of any promise of high or steady returns (document 14)." },
+        { t: "h3", vi: "7. Nên tin ai khi tìm lời khuyên?", en: "7. Whom should I trust for advice?" },
+        { t: "p", vi: "Hãy hỏi người đó kiếm tiền bằng cách nào. Hoa hồng, quảng cáo hay phí quản lý đều tạo động cơ. Chính WISTONE CAPITAL có thể nhận hoa hồng từ các liên kết giới thiệu ở mục xếp hạng sàn crypto, vì vậy hãy xem nội dung của chúng tôi là thông tin để tham khảo và tự kiểm chứng, không phải lời khuyên cá nhân hóa.", en: "Ask how the person makes money. Commissions, advertising and management fees all create incentives. WISTONE CAPITAL itself may earn commissions from the referral links in the crypto exchange rankings, so treat our content as information to reference and verify, not personalised advice." },
+        { t: "h3", vi: "8. Crypto hoặc cổ phiếu token hóa có nên dùng không?", en: "8. Should I use crypto or tokenised stocks?" },
+        { t: "p", vi: "Chúng thường biến động mạnh hơn và có rủi ro riêng về nền tảng, lưu ký, pháp lý. Nếu tham gia, hãy chỉ dùng một phần nhỏ trong giỏ tăng trưởng, với số tiền bạn chấp nhận mất, và hiểu rõ nền tảng (tài liệu 15 và 17).", en: "They are usually more volatile and carry their own platform, custody and regulatory risks. If you take part, use only a small part of the growth bucket, an amount you accept losing, and understand the platform well (documents 15 and 17)." },
+        { t: "h3", vi: "9. Tôi đang lỗ nặng, nên làm gì?", en: "9. I am down heavily. What should I do?" },
+        { t: "p", vi: "Dừng việc vay thêm hoặc dồn thêm để \"gỡ\". Kiểm tra tiền cần dùng và luận điểm đầu tư trước khi hành động (tài liệu 05 và 07). Nếu mức lỗ ảnh hưởng đến cuộc sống, hãy nói chuyện với một chuyên gia tài chính độc lập.", en: "Stop borrowing or piling in to “win it back”. Check the money you need and the thesis before acting (documents 05 and 07). If the loss affects your life, talk to an independent financial professional." },
+        { t: "h3", vi: "10. Nên đầu tư hay trả nợ trước?", en: "10. Should I invest or repay debt first?" },
+        { t: "p", vi: "Nợ lãi suất cao thường nên được trả trước, vì trả nợ tương đương lợi suất chắc chắn bằng mức lãi đó, khó tìm ở tài sản đầu tư. Nợ lãi suất thấp thì cần cân nhắc theo hoàn cảnh (tài liệu 03).", en: "High-interest debt should usually be repaid first, because repaying it is equivalent to a certain return at that rate, hard to find in investments. Low-interest debt needs weighing by circumstance (document 03)." },
+        { t: "note", vi: "Không có bước nào trong lộ trình này bảo đảm lợi nhuận. Mục đích của nó là giúp bạn ra quyết định có kỷ luật và sống sót đủ lâu để tri thức và thời gian phát huy tác dụng.", en: "No step in this roadmap guarantees returns. Its purpose is to help you decide with discipline and last long enough for knowledge and time to do their work." },
+      ],
+      take: [
+        { vi: "Không ai biết \"mua gì, khi nào\"; hãy xây quy trình thay vì tìm câu trả lời chắc chắn.", en: "Nobody knows “what and when”; build a process instead of seeking a certain answer." },
+        { vi: "Nền tài chính vững trước, rồi mới đầu tư; bắt đầu nhỏ và đều.", en: "Solid finances first, then invest; start small and steady." },
+        { vi: "Hỏi người tư vấn kiếm tiền bằng cách nào, kể cả với chúng tôi.", en: "Ask how any adviser makes money, including us." },
+      ],
+    },
+    /* ---------------------------------------------------------------- 17 */
+    {
+      id: "xstocks-okx", cat: "data", num: "17", read: 6, upd: "14/11/2026", fmt: { vi: "PDF · 7 trang", en: "PDF · 7 pages" },
       title: { vi: "Bảng sàng lọc cổ phiếu xStocks trên OKX: cách đọc", en: "OKX xStocks screening table: how to read it" },
       sum: { vi: "Tài liệu PDF phân loại các cổ phiếu token hóa trên OKX theo điểm, kèm hướng dẫn đọc và những giới hạn cần nhớ.", en: "A PDF that scores tokenised stocks on OKX, with a guide to reading it and the limits to keep in mind." },
       blocks: [
@@ -624,6 +670,7 @@
   const block = b => {
     switch (b.t) {
       case "h": return `<h3>${tx(b)}</h3>`;
+      case "h3": return `<h4>${tx(b)}</h4>`;
       case "p": return `<p>${tx(b)}</p>`;
       case "note": return `<p class="lr-note">${tx(b)}</p>`;
       case "ul": return `<ul>${b.items.map(i => `<li>${tx(i)}</li>`).join("")}</ul>`;
