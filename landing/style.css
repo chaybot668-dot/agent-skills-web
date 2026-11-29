@@ -1875,3 +1875,9 @@ html.lib-lock{overflow:hidden}
 .lib-more .btn.is-open .lm-ic{transform:rotate(180deg)}
 .lib-filters[hidden]{display:none}
 .xr-yr dd b{font-size:var(--fs-data)}
+.lr-comm{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 18px;padding:clamp(18px,2.6vw,26px);border:1px solid var(--line-hi);border-radius:var(--r);background:var(--card)}
+.lr-comm div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.lr-comm b{font:600 1.02rem/1.35 var(--display);color:var(--heading)}
+.lr-comm span{font-size:.82rem;line-height:1.55;color:var(--text-3)}
+.lr-comm .btn{flex:none;white-space:nowrap}
+@media(max-width:640px){.lr-comm{flex-direction:column;align-items:stretch}.lr-comm .btn{white-space:normal;text-align:center}}
