@@ -21,6 +21,9 @@
     prev: { vi: "Tài liệu trước", en: "Previous" },
     next: { vi: "Tài liệu tiếp theo", en: "Next" },
     take: { vi: "Điểm cốt lõi", en: "Key takeaways" },
+    more: { vi: "Xem thêm", en: "See more" },
+    docs: { vi: "tài liệu", en: "documents" },
+    less: { vi: "Thu gọn thư viện", en: "Collapse library" },
     free: { vi: "Miễn phí", en: "Free" },
     disc: {
       vi: "Nội dung chỉ mang tính giáo dục và tham khảo, không phải lời khuyên đầu tư cá nhân hóa. Mọi khoản đầu tư đều có rủi ro, bao gồm khả năng mất vốn. Các ví dụ và con số minh họa không phải khuyến nghị.",
@@ -639,7 +642,9 @@
   const lang = () => (document.documentElement.lang === "vi" ? "vi" : "en");
   const tx = o => (o && (o[lang()] || o.en)) || "";
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  let cat = "all", openId = null, lastFocus = null;
+  const FEATURED = ["quy-tac-cot-loi", "phan-bo-von", "rui-ro-sut-giam", "khi-khung-hoang", "lai-kep", "bat-dau-dau-tu"];   // 6 tài liệu hiện ở ngoài
+  const moreBtn = $("#libMore");
+  let cat = "all", openId = null, lastFocus = null, expanded = false;
 
   /* ---------- lưới tài liệu ---------- */
   const renderFilters = () => {
@@ -654,7 +659,8 @@
   const catName = id => tx(CATS.find(c => c.id === id));
   const renderGrid = () => {
     grid.innerHTML = "";
-    DOCS.filter(d => cat === "all" || d.cat === cat).forEach(d => {
+    const list = expanded ? DOCS.filter(d => cat === "all" || d.cat === cat) : DOCS.filter(d => FEATURED.includes(d.id));
+    list.forEach(d => {
       const a = document.createElement("article");
       a.className = "lib-card glass";
       a.innerHTML =
@@ -664,6 +670,13 @@
         `<button type="button" class="btn btn-ghost lib-open" data-doc="${d.id}">${esc(tx(L.open))}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`;
       grid.appendChild(a);
     });
+  };
+
+  const renderMore = () => {
+    filters.hidden = !expanded;
+    moreBtn.setAttribute("aria-expanded", String(expanded));
+    moreBtn.classList.toggle("is-open", expanded);
+    $(".lm-text", moreBtn).textContent = expanded ? tx(L.less) : `${tx(L.more)} ${DOCS.length - FEATURED.length} ${tx(L.docs)}`;
   };
 
   /* ---------- trình đọc ---------- */
@@ -717,13 +730,19 @@
     cat = b.dataset.cat; renderFilters(); renderGrid();
   });
   grid.addEventListener("click", e => { const b = e.target.closest("[data-doc]"); if (b) open(b.dataset.doc); });
+  moreBtn.addEventListener("click", () => {
+    expanded = !expanded;
+    if (!expanded) cat = "all";
+    renderFilters(); renderGrid(); renderMore();
+    if (!expanded) grid.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
   body.addEventListener("click", e => { const b = e.target.closest("[data-doc]"); if (b) { openId = b.dataset.doc; renderDoc(); try { history.replaceState({ doc: openId }, "", "#doc-" + openId); } catch { } body.focus({ preventScroll: true }); } });
   $("#libRClose").addEventListener("click", () => close());
   $("#libRBack").addEventListener("click", () => close());
   addEventListener("keydown", e => { if (e.key === "Escape" && !reader.hidden) close(); });
   addEventListener("popstate", () => { const m = /^#doc-(.+)$/.exec(location.hash); if (m) open(m[1], true); else close(true); });
-  new MutationObserver(() => { renderFilters(); renderGrid(); if (!reader.hidden) renderDoc(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  new MutationObserver(() => { renderFilters(); renderGrid(); renderMore(); if (!reader.hidden) renderDoc(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
-  renderFilters(); renderGrid();
+  renderFilters(); renderGrid(); renderMore();
   const m = /^#doc-(.+)$/.exec(location.hash); if (m) open(m[1], true);
 })();

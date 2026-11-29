@@ -1772,7 +1772,7 @@ h1:not(.split),.sec-head h2:not(.split),.big-quote:not(.split),.cn-h:not(.split)
 .xr-rank{font:600 clamp(1.6rem,1.2rem + 1.2vw,2.3rem)/1 var(--mono);letter-spacing:-.02em;background:var(--g-gold);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 .xr-id h4{margin:0 0 6px;font:600 var(--fs-h3)/1.15 var(--display);color:var(--heading)}
 .xr-score{display:inline-block;font:500 .7rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--label);padding:4px 10px;border:1px solid var(--line-hi);border-radius:999px}
-.xr-facts{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:clamp(14px,2vw,28px);margin:0}
+.xr-facts{display:grid;grid-template-columns:1.6fr 1fr 1fr .6fr;gap:clamp(14px,2vw,28px);margin:0}
 .xr-f{min-width:0;padding-left:clamp(14px,1.6vw,22px);border-left:1px solid var(--line)}
 .xr-f dt{font:500 .68rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--label);margin:0 0 8px}
 .xr-f dd{margin:0;color:var(--text-2);font-size:var(--fs-sm);line-height:1.6}
@@ -1869,3 +1869,9 @@ html.lib-lock{overflow:hidden}
 .xr-open span[hidden]{display:none}
 @media(max-width:560px){.xr-open .btn{width:100%;white-space:normal;text-align:center}}
 .lr-body h4{margin:22px 0 6px;font:600 1.05rem/1.35 var(--display);color:var(--heading)}
+.lib-more{margin-top:clamp(28px,4vw,44px);text-align:center}
+.lib-more .btn{gap:10px}
+.lib-more .lm-ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform calc(.35s*var(--spd,1)) var(--ease)}
+.lib-more .btn.is-open .lm-ic{transform:rotate(180deg)}
+.lib-filters[hidden]{display:none}
+.xr-yr dd b{font-size:var(--fs-data)}
