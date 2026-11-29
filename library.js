@@ -41,7 +41,7 @@
     free: { vi: "Miễn phí", en: "Free" },
     disc: {
       vi: "Nội dung chỉ mang tính giáo dục và tham khảo, không phải lời khuyên đầu tư cá nhân hóa. Mọi khoản đầu tư đều có rủi ro, bao gồm khả năng mất vốn. Các ví dụ và con số minh họa không phải khuyến nghị.",
-      en: "This content is for education and reference only and is not personalised investment advice. All investments involve risk, including the possible loss of capital. Examples and figures are illustrative, not recommendations.",
+      en: "This content is for education and reference only and is not personalized investment advice. All investments involve risk, including the possible loss of capital. Examples and figures are illustrative, not recommendations.",
     },
   };
 
@@ -105,6 +105,7 @@
             [{ vi: "3. Tăng trưởng dài hạn", en: "3. Long-term growth" }, { vi: "Mục tiêu trên 5 năm, ví dụ hưu trí", en: "Goals beyond 5 years, such as retirement" }, { vi: "Chấp nhận biến động lớn để đổi lấy tiềm năng tăng trưởng; cần đa dạng hóa", en: "Accepts large swings in exchange for growth potential; needs diversification" }],
           ] },
         { t: "p", vi: "Chỉ giỏ thứ ba mới là nơi đầu tư vào cổ phiếu, quỹ chỉ số hay các tài sản biến động mạnh khác. Đây là điều khiến bạn không phải bán tài sản tăng trưởng đúng lúc thị trường giảm: tiền cần dùng đã nằm ở hai giỏ đầu.", en: "Only the third bucket holds stocks, index funds or other volatile assets. This is what keeps you from selling growth assets in a downturn: the money you need is already in the first two buckets." },
+        { t: "p", only: "en", en: "For US readers: bank deposits at FDIC-insured banks are typically covered up to $250,000 per depositor, per insured bank, per ownership category, and brokerage accounts at SIPC member firms are protected up to $500,000 (including up to $250,000 in cash) if the firm fails. That protection does not cover market losses, and it generally does not apply to crypto held on an exchange." },
         { t: "h", vi: "Giới hạn tập trung", en: "Concentration limits" },
         { t: "p", vi: "Hãy đặt giới hạn bằng văn bản cho từng vị thế, ngành, quốc gia và nền tảng lưu giữ tài sản. Con số cụ thể tùy mỗi người; điều quan trọng là có con số. Ví dụ minh họa: không quá một tỷ lệ nhất định vốn tăng trưởng vào một mã, và không giữ toàn bộ tài sản ở một nền tảng duy nhất. Rủi ro nền tảng là có thật: sự sụp đổ của sàn FTX vào tháng 11 năm 2022 khiến nhiều người dùng không rút được tài sản.", en: "Write limits down for each position, sector, country and the platform that holds your assets. The exact numbers are personal; what matters is having them. For example: no more than a set share of growth capital in a single security, and not all assets on a single platform. Platform risk is real: the collapse of the FTX exchange in November 2022 left many users unable to withdraw their assets." },
         { t: "h", vi: "Bản chính sách đầu tư một trang", en: "A one-page investment policy" },
@@ -132,12 +133,13 @@
         { t: "ol", items: [
           { vi: "Chi tiêu thiết yếu và các nghĩa vụ bắt buộc.", en: "Essential spending and mandatory obligations." },
           { vi: "Quỹ khẩn cấp đủ ba đến sáu tháng chi tiêu.", en: "An emergency fund of three to six months of spending." },
+          { only: "en", en: "If your employer offers a retirement-plan match (for example a 401(k) match in the US), capturing the full match is often prioritized before taxable investing, because it is an immediate return. Tax-advantaged accounts such as 401(k)s and IRAs have contribution limits and rules that change every year; check the IRS website or a tax professional." },
           { vi: "Nợ lãi suất cao. Trả khoản nợ lãi suất cao tương đương một mức lợi suất chắc chắn, thường khó tìm được ở tài sản đầu tư.", en: "High-interest debt. Repaying it is equivalent to a certain return that is usually hard to find in investments." },
           { vi: "Đầu tư dài hạn đều đặn theo bản chính sách đầu tư.", en: "Steady long-term investing according to your investment policy." },
           { vi: "Các khoản tùy chọn, bao gồm tài sản rủi ro cao, nếu còn dư và trong giới hạn đã đặt.", en: "Optional items, including higher-risk assets, only if there is room and within your set limits." },
         ] },
         { t: "h", vi: "Mua định kỳ (DCA)", en: "Regular buying (dollar-cost averaging)" },
-        { t: "p", vi: "Mua định kỳ là đầu tư một số tiền cố định vào những khoảng thời gian cố định, bất kể giá lúc đó. Điểm mạnh của nó là hành vi: bạn không phải chọn thời điểm, không bị cám dỗ chờ \"giá đẹp\", và việc đầu tư trở thành thói quen. Điểm yếu cần nói thẳng: nó không bảo đảm lãi, và trong những giai đoạn thị trường tăng dài, nhiều nghiên cứu cho thấy đầu tư một lần ngay từ đầu thường (không phải luôn luôn) cho kết quả tốt hơn vì tiền được đầu tư sớm hơn.", en: "Regular buying means investing a fixed amount at fixed intervals regardless of price. Its strength is behavioural: you do not have to pick a moment, you are not tempted to wait for a \"good price\", and investing becomes a habit. Its weakness should be said plainly: it does not guarantee a profit, and in long rising markets many studies find that investing a lump sum upfront often (not always) does better because the money is invested earlier." },
+        { t: "p", vi: "Mua định kỳ là đầu tư một số tiền cố định vào những khoảng thời gian cố định, bất kể giá lúc đó. Điểm mạnh của nó là hành vi: bạn không phải chọn thời điểm, không bị cám dỗ chờ \"giá đẹp\", và việc đầu tư trở thành thói quen. Điểm yếu cần nói thẳng: nó không bảo đảm lãi, và trong những giai đoạn thị trường tăng dài, nhiều nghiên cứu cho thấy đầu tư một lần ngay từ đầu thường (không phải luôn luôn) cho kết quả tốt hơn vì tiền được đầu tư sớm hơn.", en: "Regular buying means investing a fixed amount at fixed intervals regardless of price. Its strength is behavioral: you do not have to pick a moment, you are not tempted to wait for a \"good price\", and investing becomes a habit. Its weakness should be said plainly: it does not guarantee a profit, and in long rising markets many studies find that investing a lump sum upfront often (not always) does better because the money is invested earlier." },
         { t: "ul", items: [
           { vi: "Số tiền cố định, chu kỳ cố định, tự động hóa nếu có thể.", en: "Fixed amount, fixed schedule, automated if possible." },
           { vi: "Áp dụng cho tài sản đã được chọn vì lý do rõ ràng và đã đa dạng hóa, không phải cho một tài sản có luận điểm đã sai.", en: "Apply it to assets chosen for clear reasons and already diversified, not to an asset whose thesis has failed." },
@@ -154,7 +156,7 @@
       ],
       take: [
         { vi: "Quỹ khẩn cấp và nợ lãi cao đứng trước đầu tư.", en: "Emergency fund and high-interest debt come before investing." },
-        { vi: "Mua định kỳ giúp hành vi, không bảo đảm lãi.", en: "Regular buying helps behaviour; it does not guarantee a profit." },
+        { vi: "Mua định kỳ giúp hành vi, không bảo đảm lãi.", en: "Regular buying helps behavior; it does not guarantee a profit." },
         { vi: "Cân bằng lại để giữ rủi ro đúng kế hoạch.", en: "Rebalance to keep risk in line with the plan." },
       ],
     },
@@ -180,7 +182,7 @@
         { t: "p", vi: "Bài học thực tế: tránh những khoản lỗ sâu quan trọng hơn việc tìm kiếm những khoản lãi lớn. Hai thập kỷ đầu tư có thể bị xóa bởi một vị thế tập trung giảm 80%.", en: "The practical lesson: avoiding deep losses matters more than hunting for large gains. Two decades of investing can be erased by one concentrated position that falls 80%." },
         { t: "h", vi: "Tính quy mô vị thế", en: "Position sizing" },
         { t: "p", vi: "Công thức đơn giản: <b>Quy mô vị thế = (Vốn × % rủi ro chấp nhận) ÷ % khoảng cách từ giá vào đến mức bạn thừa nhận mình sai</b>.", en: "A simple formula: <b>Position size = (Capital × % risk you accept) ÷ % distance from entry to the level at which you admit you are wrong</b>." },
-        { t: "p", vi: "Ví dụ: vốn 100 triệu đồng, chấp nhận mất tối đa 1% (1 triệu đồng) cho một vị thế. Nếu mức bạn thừa nhận sai cách giá vào 10%, quy mô tối đa là 1 triệu ÷ 0,10 = 10 triệu đồng, tức 10% vốn. Nếu mức đó chỉ cách 5%, quy mô có thể là 20 triệu đồng. Mức 1% chỉ là ví dụ minh họa; mỗi người tự đặt con số của mình.", en: "Example: capital of 100 million VND, accepting a maximum loss of 1% (1 million VND) on one position. If the level at which you admit you are wrong is 10% below entry, the maximum size is 1 million ÷ 0.10 = 10 million VND, or 10% of capital. If that level is only 5% away, the size could be 20 million VND. The 1% is only an illustration; each person sets their own number." },
+        { t: "p", vi: "Ví dụ: vốn 100 triệu đồng, chấp nhận mất tối đa 1% (1 triệu đồng) cho một vị thế. Nếu mức bạn thừa nhận sai cách giá vào 10%, quy mô tối đa là 1 triệu ÷ 0,10 = 10 triệu đồng, tức 10% vốn. Nếu mức đó chỉ cách 5%, quy mô có thể là 20 triệu đồng. Mức 1% chỉ là ví dụ minh họa; mỗi người tự đặt con số của mình.", en: "Example: capital of $100,000, accepting a maximum loss of 1% ($1,000) on one position. If the level at which you admit you are wrong is 10% below entry, the maximum size is $1,000 ÷ 0.10 = $10,000, or 10% of capital. If that level is only 5% away, the size could be $20,000. The 1% is only an illustration; each person sets their own number." },
         { t: "h", vi: "Khi mọi thứ cùng giảm", en: "When everything falls together" },
         { t: "p", vi: "Trong khủng hoảng, nhiều tài sản vốn ít liên quan có xu hướng giảm cùng lúc; đa dạng hóa kém hiệu quả hơn bạn kỳ vọng. Điều thật sự bảo vệ bạn là tiền mặt và tài sản an toàn đã dự phòng, tỷ trọng đã giới hạn, và việc không dùng đòn bẩy.", en: "In a crisis, many normally unrelated assets tend to fall at the same time; diversification works less well than you expected. What really protects you is cash and safe assets set aside, limited weights and not using leverage." },
         { t: "ul", items: [
@@ -287,17 +289,17 @@
           { vi: "<b>Điều chỉnh (correction):</b> giảm từ 10% trở lên so với đỉnh gần nhất.", en: "<b>Correction:</b> a decline of 10% or more from the latest peak." },
           { vi: "<b>Thị trường gấu (bear market):</b> giảm từ 20% trở lên so với đỉnh. Đây là quy ước thông dụng, không phải định luật.", en: "<b>Bear market:</b> a decline of 20% or more from the peak. This is a common convention, not a law." },
         ] },
-        { t: "p", vi: "Khi đang ở giữa đợt giảm, không thể biết nó sẽ dừng ở mức điều chỉnh hay trở thành thị trường gấu kéo dài. Vì vậy hành vi của bạn nên dựa trên kế hoạch, không dựa trên dự đoán.", en: "In the middle of a decline you cannot know whether it will stop at a correction or become a prolonged bear market. So your behaviour should rest on a plan, not on a prediction." },
+        { t: "p", vi: "Khi đang ở giữa đợt giảm, không thể biết nó sẽ dừng ở mức điều chỉnh hay trở thành thị trường gấu kéo dài. Vì vậy hành vi của bạn nên dựa trên kế hoạch, không dựa trên dự đoán.", en: "In the middle of a decline you cannot know whether it will stop at a correction or become a prolonged bear market. So your behavior should rest on a plan, not on a prediction." },
         { t: "h", vi: "Ưu tiên theo thứ tự", en: "Priorities in order" },
         { t: "ol", items: [
-          { vi: "<b>Bảo vệ khả năng ở lại.</b> Đảm bảo thu nhập, quỹ khẩn cấp và tiền cần dùng gần hạn không bị đụng đến. Người không bị buộc phải bán thì không phải hiện thực hóa khoản lỗ.", en: "<b>Protect your ability to stay.</b> Make sure income, the emergency fund and near-term money are untouched. Someone who is not forced to sell does not have to realise the loss." },
+          { vi: "<b>Bảo vệ khả năng ở lại.</b> Đảm bảo thu nhập, quỹ khẩn cấp và tiền cần dùng gần hạn không bị đụng đến. Người không bị buộc phải bán thì không phải hiện thực hóa khoản lỗ.", en: "<b>Protect your ability to stay.</b> Make sure income, the emergency fund and near-term money are untouched. Someone who is not forced to sell does not have to realize the loss." },
           { vi: "<b>Tách giá giảm khỏi luận điểm sai.</b> Giá giảm có thể là cơ hội, hoặc cảnh báo. Hãy kiểm tra: nợ, dòng tiền, khả năng tồn tại của doanh nghiệp, và lý do ban đầu. Đừng bình quân giá xuống ở thứ mà luận điểm đã đổ vỡ.", en: "<b>Separate a falling price from a broken thesis.</b> A falling price can be an opportunity or a warning. Check debt, cash flow, the business's ability to survive and your original reason. Do not average down on something whose thesis has collapsed." },
           { vi: "<b>Tiếp tục dòng tiền định kỳ nếu thu nhập ổn định.</b> Mua đều trong lúc giá giảm giúp mua được nhiều đơn vị hơn với cùng số tiền.", en: "<b>Continue regular contributions if income is stable.</b> Buying steadily while prices fall buys more units for the same money." },
           { vi: "<b>Chia nhỏ khi mua thêm.</b> Nếu có tiền dự phòng để thêm vốn, chia thành nhiều đợt thay vì \"bắt dao rơi\" toàn bộ.", en: "<b>Split any extra buying.</b> If you have reserved cash to add, spread it over several tranches instead of \"catching the falling knife\" all at once." },
           { vi: "<b>Kiểm soát cảm xúc.</b> Người ta đau vì mất mát mạnh hơn vui vì được lợi tương đương. Tắt thông báo, đặt lịch xem lại, nói chuyện với người có kỷ luật thay vì đám đông.", en: "<b>Manage emotions.</b> People feel losses more strongly than equal gains. Turn off alerts, set a review schedule, and talk to disciplined people rather than the crowd." },
         ] },
         { t: "h", vi: "Ví dụ số: mua đều khi giá giảm", en: "A numeric example: steady buying while prices fall" },
-        { t: "p", vi: "Giả sử mỗi tháng bạn mua 10 triệu đồng một tài sản đã chọn có chủ đích, trong năm tháng liên tiếp với giá 100, 80, 60, 80 và 100 đơn vị tiền. Số đơn vị mua được lần lượt tỷ lệ với 10 triệu chia cho giá: 100.000; 125.000; 166.667; 125.000; 100.000. Tổng 616.667 đơn vị cho 50 triệu đồng, tức giá vốn trung bình khoảng 81,1, thấp hơn giá trung bình số học là 84. Ví dụ này minh họa cơ chế, không bảo đảm lãi: nếu giá không hồi phục, bạn vẫn lỗ.", en: "Suppose each month you buy 10 million VND of an asset chosen for good reasons, over five consecutive months at prices of 100, 80, 60, 80 and 100. The units bought are 10 million divided by the price: 100,000; 125,000; 166,667; 125,000; 100,000. That is 616,667 units for 50 million VND, an average cost of about 81.1, below the arithmetic average price of 84. The example illustrates the mechanism and does not guarantee a profit: if prices never recover, you still lose." },
+        { t: "p", vi: "Giả sử mỗi tháng bạn mua 10 triệu đồng một tài sản đã chọn có chủ đích, trong năm tháng liên tiếp với giá 100, 80, 60, 80 và 100 đơn vị tiền. Số đơn vị mua được lần lượt tỷ lệ với 10 triệu chia cho giá: 100.000; 125.000; 166.667; 125.000; 100.000. Tổng 616.667 đơn vị cho 50 triệu đồng, tức giá vốn trung bình khoảng 81,1, thấp hơn giá trung bình số học là 84. Ví dụ này minh họa cơ chế, không bảo đảm lãi: nếu giá không hồi phục, bạn vẫn lỗ.", en: "Suppose each month you buy $1,000 of an asset chosen for good reasons, over five consecutive months at prices of 100, 80, 60, 80 and 100. The units bought are $1,000 divided by the price: 10; 12.5; 16.67; 12.5; 10. That is 61.67 units for $5,000, an average cost of about $81.1, below the arithmetic average price of $84. The example illustrates the mechanism and does not guarantee a profit: if prices never recover, you still lose." },
         { t: "h", vi: "Điều không nên làm", en: "What not to do" },
         { t: "ul", items: [
           { vi: "Vay để \"gỡ\" khoản lỗ.", en: "Borrow to \"win back\" a loss." },
@@ -319,17 +321,17 @@
       blocks: [
         { t: "p", vi: "Lãi kép nghĩa là lãi của kỳ trước được cộng vào vốn để sinh lãi ở kỳ sau. Ở những năm đầu, đường tăng trưởng gần như thẳng. Càng về sau, nó càng dốc, vì bạn nhận lãi trên cả lãi. Điều này khiến thời gian trở thành biến số mạnh nhất trong đầu tư dài hạn, và cũng là lý do bắt đầu sớm đáng giá hơn đầu tư nhiều hơn nhưng muộn hơn.", en: "Compounding means the return of one period is added to capital and earns a return in the next. In the early years the growth line looks almost straight. Later it steepens, because you earn on top of earlier gains. That makes time the strongest variable in long-term investing, and it is why starting early is worth more than investing more but later." },
         { t: "h", vi: "Ví dụ một lần", en: "A lump-sum example" },
-        { t: "p", vi: "Giả sử 100 triệu đồng tăng đều 7% mỗi năm (một giả định minh họa, không phải dự báo). Sau 10 năm thành khoảng 197 triệu, sau 20 năm khoảng 387 triệu, sau 30 năm khoảng 761 triệu. Mười năm cuối cùng tạo ra nhiều giá trị hơn hai mươi năm đầu cộng lại.", en: "Suppose 100 million VND grows a steady 7% a year (an illustrative assumption, not a forecast). After 10 years it is about 197 million, after 20 years about 387 million and after 30 years about 761 million. The last ten years create more value than the first twenty combined." },
-        { t: "tbl", head: [{ vi: "Số năm", en: "Years" }, { vi: "Giá trị của 100 triệu ở mức 7%/năm", en: "Value of 100 million at 7% a year" }],
+        { t: "p", vi: "Giả sử 100 triệu đồng tăng đều 7% mỗi năm (một giả định minh họa, không phải dự báo). Sau 10 năm thành khoảng 197 triệu, sau 20 năm khoảng 387 triệu, sau 30 năm khoảng 761 triệu. Mười năm cuối cùng tạo ra nhiều giá trị hơn hai mươi năm đầu cộng lại.", en: "Suppose $10,000 grows a steady 7% a year (an illustrative assumption, not a forecast). After 10 years it is about $19,700, after 20 years about $38,700 and after 30 years about $76,100. The last ten years create more value than the first twenty combined." },
+        { t: "tbl", head: [{ vi: "Số năm", en: "Years" }, { vi: "Giá trị của 100 triệu ở mức 7%/năm", en: "Value of $10,000 at 7% a year" }],
           rows: [
-            [{ vi: "10", en: "10" }, { vi: "khoảng 197 triệu", en: "about 197 million" }],
-            [{ vi: "20", en: "20" }, { vi: "khoảng 387 triệu", en: "about 387 million" }],
-            [{ vi: "30", en: "30" }, { vi: "khoảng 761 triệu", en: "about 761 million" }],
+            [{ vi: "10", en: "10" }, { vi: "khoảng 197 triệu", en: "about $19,700" }],
+            [{ vi: "20", en: "20" }, { vi: "khoảng 387 triệu", en: "about $38,700" }],
+            [{ vi: "30", en: "30" }, { vi: "khoảng 761 triệu", en: "about $76,100" }],
           ] },
         { t: "h", vi: "Quy tắc 72", en: "The rule of 72" },
         { t: "p", vi: "Chia 72 cho mức lợi suất hằng năm để ước lượng số năm vốn tăng gấp đôi. Ở 7%, khoảng 10 năm; ở 4%, khoảng 18 năm; ở 2%, khoảng 36 năm. Đây là phép ước lượng nhanh, không chính xác tuyệt đối.", en: "Divide 72 by the annual return to estimate the years needed to double. At 7%, about 10 years; at 4%, about 18; at 2%, about 36. It is a quick estimate, not an exact figure." },
         { t: "h", vi: "Đóng góp đều đặn", en: "Regular contributions" },
-        { t: "p", vi: "Nếu bạn góp thêm 5 triệu đồng mỗi tháng trong 20 năm với mức lợi suất giả định 6%/năm (0,5% mỗi tháng), số tiền cuối kỳ khoảng 2,31 tỷ đồng, trong khi tổng số tiền bạn bỏ ra là 1,2 tỷ. Phần chênh là lãi sinh ra theo thời gian. Lợi suất thật không đều và có thể âm trong nhiều năm; ví dụ này chỉ minh họa cơ chế.", en: "If you add 5 million VND a month for 20 years at an assumed 6% a year (0.5% a month), the end value is about 2.31 billion VND, against 1.2 billion contributed. The difference is the return generated over time. Real returns are uneven and can be negative for years; this example only illustrates the mechanism." },
+        { t: "p", vi: "Nếu bạn góp thêm 5 triệu đồng mỗi tháng trong 20 năm với mức lợi suất giả định 6%/năm (0,5% mỗi tháng), số tiền cuối kỳ khoảng 2,31 tỷ đồng, trong khi tổng số tiền bạn bỏ ra là 1,2 tỷ. Phần chênh là lãi sinh ra theo thời gian. Lợi suất thật không đều và có thể âm trong nhiều năm; ví dụ này chỉ minh họa cơ chế.", en: "If you add $500 a month for 20 years at an assumed 6% a year (0.5% a month), the end value is about $231,000, against $120,000 contributed. The difference is the return generated over time. Real returns are uneven and can be negative for years; this example only illustrates the mechanism." },
         { t: "h", vi: "Lãi kép cũng hoạt động ngược", en: "Compounding works in reverse too" },
         { t: "ul", items: [
           { vi: "<b>Phí:</b> mức phí 2% mỗi năm có vẻ nhỏ, nhưng cộng dồn qua nhiều thập kỷ nó lấy đi một phần đáng kể kết quả.", en: "<b>Fees:</b> a 2% annual fee looks small, but over decades it takes a significant share of the outcome." },
@@ -351,7 +353,8 @@
       blocks: [
         { t: "p", vi: "Lạm phát là mức tăng chung của giá hàng hóa và dịch vụ theo thời gian. Khi giá tăng, cùng một số tiền mua được ít hàng hơn. Vì vậy con số trên tài khoản chưa nói hết điều gì thật sự quan trọng: sức mua của khoản tiền đó.", en: "Inflation is the general rise in prices of goods and services over time. When prices rise, the same amount of money buys less. So the number on an account does not tell the whole story: what matters is that money's purchasing power." },
         { t: "h", vi: "Sức mua bị bào mòn như thế nào", en: "How purchasing power erodes" },
-        { t: "p", vi: "Với lạm phát giả định 4% mỗi năm, 100 triệu đồng để yên sau 18 năm chỉ còn sức mua tương đương khoảng 49 triệu đồng hiện nay, tức mất gần một nửa mà không có bất kỳ giao dịch nào. Mức 4% chỉ là giả định để tính; lạm phát thực tế thay đổi theo thời kỳ và quốc gia.", en: "With an assumed 4% annual inflation, 100 million VND left idle for 18 years has the purchasing power of only about 49 million VND today: nearly half gone without any transaction. The 4% is an assumption for the calculation; actual inflation varies by period and country." },
+        { t: "p", vi: "Với lạm phát giả định 4% mỗi năm, 100 triệu đồng để yên sau 18 năm chỉ còn sức mua tương đương khoảng 49 triệu đồng hiện nay, tức mất gần một nửa mà không có bất kỳ giao dịch nào. Mức 4% chỉ là giả định để tính; lạm phát thực tế thay đổi theo thời kỳ và quốc gia.", en: "With an assumed 4% annual inflation, $10,000 left idle for 18 years has the purchasing power of only about $4,900 today: nearly half gone without any transaction. The 4% is an assumption for the calculation; actual inflation varies by period and country." },
+        { t: "p", only: "en", en: "In the US, inflation is commonly tracked by the Consumer Price Index (CPI), published by the Bureau of Labor Statistics. Savings accounts, Treasury bills and inflation-linked Treasury securities (TIPS) are common reference points when comparing safe options with inflation." },
         { t: "h", vi: "Lợi suất danh nghĩa và lợi suất thực", en: "Nominal and real returns" },
         { t: "p", vi: "Lợi suất danh nghĩa là con số bạn thấy. Lợi suất thực là phần còn lại sau lạm phát. Công thức chính xác: <b>(1 + danh nghĩa) ÷ (1 + lạm phát) − 1</b>. Ví dụ, danh nghĩa 7% và lạm phát 4% cho lợi suất thực khoảng 2,9%, không phải đúng 3%. Nếu lạm phát cao hơn lợi suất danh nghĩa, lợi suất thực là số âm: bạn nghèo đi dù số dư tăng.", en: "The nominal return is the number you see. The real return is what remains after inflation. The exact formula: <b>(1 + nominal) ÷ (1 + inflation) − 1</b>. For example, 7% nominal and 4% inflation give a real return of about 2.9%, not exactly 3%. If inflation exceeds the nominal return, the real return is negative: you get poorer even as the balance rises." },
         { t: "h", vi: "Lãi suất và lạm phát liên hệ thế nào", en: "How interest rates and inflation relate" },
@@ -383,6 +386,7 @@
             [{ vi: "Lưu chuyển tiền tệ", en: "Cash-flow statement" }, { vi: "Tiền thực sự vào và ra bao nhiêu?", en: "How much cash actually came in and went out?" }, { vi: "Dòng tiền hoạt động, chi đầu tư, dòng tiền tự do", en: "Operating cash flow, capital spending, free cash flow" }],
           ] },
         { t: "p", vi: "Lợi nhuận kế toán có thể khác với tiền thật. Một doanh nghiệp có thể báo lãi nhưng cạn tiền vì khách chưa trả, hàng tồn kho tăng hoặc chi đầu tư lớn. Vì vậy cần xem cả ba báo cáo cùng nhau.", en: "Accounting profit can differ from real cash. A business can report a profit yet run short of cash because customers have not paid, inventory is piling up or capital spending is heavy. So read all three statements together." },
+        { t: "p", only: "en", en: "US-listed companies file annual reports (Form 10-K) and quarterly reports (Form 10-Q) with the SEC, and you can read them for free on the SEC's EDGAR database. Start there rather than with someone's summary." },
         { t: "h", vi: "Các tỷ số thường dùng", en: "Ratios in common use" },
         { t: "ul", items: [
           { vi: "<b>Biên lợi nhuận hoạt động:</b> lợi nhuận hoạt động chia doanh thu. Cho biết doanh nghiệp giữ lại bao nhiêu từ mỗi đồng bán ra.", en: "<b>Operating margin:</b> operating profit divided by revenue. It shows how much is kept from each unit of sales." },
@@ -461,6 +465,7 @@
           { vi: "<b>Cấu trúc và nơi lưu ký:</b> quỹ nắm giữ tài sản thật hay dùng sản phẩm phái sinh; ai giữ tài sản.", en: "<b>Structure and custody:</b> does the fund hold the real assets or use derivatives, and who holds the assets." },
           { vi: "<b>Tiền tệ và thuế:</b> tài sản định giá bằng đồng tiền nào và bạn chịu thuế ra sao ở nơi cư trú.", en: "<b>Currency and tax:</b> which currency the assets are priced in and how you are taxed where you live." },
         ] },
+        { t: "p", only: "en", en: "In the US, many broad index funds and ETFs charge very low expense ratios. Check each fund's expense ratio and how its distributions are taxed in your account type." },
         { t: "note", vi: "Quỹ chỉ số đa dạng hóa rủi ro doanh nghiệp đơn lẻ nhưng không loại bỏ rủi ro thị trường: khi thị trường giảm sâu, quỹ chỉ số cũng giảm.", en: "An index fund diversifies single-company risk but does not remove market risk: when the market falls sharply, the index fund falls too." },
       ],
       take: [
@@ -513,12 +518,12 @@
           { vi: "<b>Lợi nhuận đều đặn bất thường</b> mà không giải thích được nguồn gốc. Mô hình Ponzi trả lãi cho người cũ bằng tiền của người mới; vụ Madoff bị phát hiện năm 2008 liên quan đến hàng chục tỷ USD số dư không có thật.", en: "<b>Unusually steady returns</b> with no explainable source. A Ponzi scheme pays old investors with new investors' money; the Madoff case uncovered in 2008 involved tens of billions of dollars in non-existent balances." },
           { vi: "<b>Yêu cầu nộp thêm \"phí\" hoặc \"thuế\" để rút tiền.</b> Đây là dấu hiệu rất thường gặp của nền tảng giả.", en: "<b>Demands for extra “fees” or “taxes” to withdraw.</b> A very common sign of a fake platform." },
           { vi: "<b>Mời qua tin nhắn riêng, nhóm kín, người lạ thân thiện</b> dẫn dắt bạn sang ứng dụng hoặc trang web không rõ nguồn gốc.", en: "<b>Invitations through private messages, closed groups, friendly strangers</b> steering you to an app or site of unknown origin." },
-          { vi: "<b>Mạo danh người nổi tiếng</b> hoặc tổ chức uy tín, đôi khi bằng video giả.", en: "<b>Impersonation of famous people</b> or reputable organisations, sometimes with fake video." },
-          { vi: "<b>Không có thông tin pháp lý rõ ràng</b> hoặc giấy phép không tra cứu được tại cơ quan quản lý.", en: "<b>No clear legal information</b> or a licence that cannot be found at the regulator." },
+          { vi: "<b>Mạo danh người nổi tiếng</b> hoặc tổ chức uy tín, đôi khi bằng video giả.", en: "<b>Impersonation of famous people</b> or reputable organizations, sometimes with fake video." },
+          { vi: "<b>Không có thông tin pháp lý rõ ràng</b> hoặc giấy phép không tra cứu được tại cơ quan quản lý.", en: "<b>No clear legal information</b> or a license that cannot be found at the regulator." },
         ] },
         { t: "h", vi: "Danh sách kiểm tra trước khi chuyển tiền", en: "Checklist before you transfer money" },
         { t: "ol", items: [
-          { vi: "Tự tra tên pháp nhân và giấy phép trên sổ đăng ký của cơ quan quản lý, không dùng đường dẫn do người mời gửi.", en: "Look up the legal entity and licence yourself on the regulator's register; do not use a link the inviter sent." },
+          { vi: "Tự tra tên pháp nhân và giấy phép trên sổ đăng ký của cơ quan quản lý, không dùng đường dẫn do người mời gửi.", en: "Look up the legal entity and license yourself on the regulator's register; do not use a link the inviter sent." },
           { vi: "Tìm cảnh báo về tên nền tảng hoặc người mời trên các trang của cơ quan quản lý và báo chí uy tín.", en: "Search for warnings about the platform or inviter on regulators' pages and reputable press." },
           { vi: "Hỏi: tiền kiếm được từ đâu, ai là bên giữ tiền của tôi, tôi rút bằng cách nào?", en: "Ask: where does the return come from, who holds my money, how do I withdraw?" },
           { vi: "Thử rút một khoản nhỏ trước, và chú ý nếu bị chặn hoặc bị đòi thêm phí.", en: "Test a small withdrawal first, and watch for blocks or extra fee demands." },
@@ -528,7 +533,7 @@
       ],
       take: [
         { vi: "Lợi nhuận cao “chắc chắn” là dấu hiệu cảnh báo đỏ.", en: "“Guaranteed” high returns are a red flag." },
-        { vi: "Tự tra giấy phép, đừng dùng đường dẫn do người mời gửi.", en: "Check licences yourself; do not use links the inviter sends." },
+        { vi: "Tự tra giấy phép, đừng dùng đường dẫn do người mời gửi.", en: "Check licenses yourself; do not use links the inviter sends." },
         { vi: "Bị đòi thêm phí để rút tiền là dấu hiệu nền tảng giả.", en: "Being asked for extra fees to withdraw signals a fake platform." },
       ],
     },
@@ -549,18 +554,19 @@
         ] },
         { t: "h", vi: "Chọn và đánh giá nền tảng", en: "Choosing and evaluating a platform" },
         { t: "ul", items: [
-          { vi: "<b>Pháp lý:</b> pháp nhân nào phục vụ bạn, ở quốc gia nào, có giấy phép hay đăng ký nào, và giấy phép đó có phạm vi dịch vụ đến đâu. Tra cứu trên sổ đăng ký của cơ quan quản lý.", en: "<b>Regulation:</b> which legal entity serves you, in which country, with which licence or registration, and what services that licence covers. Check the regulator's register." },
+          { vi: "<b>Pháp lý:</b> pháp nhân nào phục vụ bạn, ở quốc gia nào, có giấy phép hay đăng ký nào, và giấy phép đó có phạm vi dịch vụ đến đâu. Tra cứu trên sổ đăng ký của cơ quan quản lý.", en: "<b>Regulation:</b> which legal entity serves you, in which country, with which license or registration, and what services that license covers. Check the regulator's register." },
           { vi: "<b>Lịch sử và minh bạch:</b> thời gian hoạt động, sự cố bảo mật trước đây, cách xử lý với người dùng.", en: "<b>Track record and transparency:</b> time in operation, past security incidents, how users were treated." },
           { vi: "<b>Bằng chứng dự trữ:</b> một số sàn công bố bằng chứng dự trữ. Hãy hiểu rằng nó chỉ là một phần bức tranh nếu không cho thấy cả nghĩa vụ phải trả.", en: "<b>Proof of reserves:</b> some exchanges publish it. Understand that it is only part of the picture if it does not show liabilities as well." },
           { vi: "<b>Chi phí và thanh khoản:</b> phí, độ sâu sổ lệnh, tốc độ nạp rút.", en: "<b>Costs and liquidity:</b> fees, order-book depth, deposit and withdrawal speed." },
         ] },
         { t: "h", vi: "Giảm rủi ro khi giữ tài sản trên sàn", en: "Reducing risk when holding assets on an exchange" },
         { t: "p", vi: "Sự sụp đổ của sàn FTX vào tháng 11 năm 2022 cho thấy việc để toàn bộ tài sản ở một bên giữ là rủi ro thật. Hãy chỉ để trên sàn số tiền bạn cần cho giao dịch, chia tài sản giữa nhiều nơi nếu quy mô lớn, và cân nhắc tự lưu ký đối với phần dài hạn nếu bạn hiểu rõ cách bảo quản. Tự lưu ký chuyển trách nhiệm sang bạn: mất cụm từ khôi phục thì không ai giúp được.", en: "The collapse of the FTX exchange in November 2022 showed that leaving all assets with a single custodian is a real risk. Keep on an exchange only what you need for trading, split larger holdings across places, and consider self-custody for the long-term portion if you fully understand how to safeguard it. Self-custody moves responsibility to you: if you lose the recovery phrase, nobody can help." },
+        { t: "p", only: "en", en: "For US readers: assets held on a crypto exchange are generally not covered by FDIC or SIPC insurance, unlike bank deposits and brokerage cash and securities at SIPC member firms. Treat exchange balances as uninsured." },
         { t: "note", vi: "Quy tắc đơn giản: chỉ để trên sàn số tiền mà bạn chấp nhận có thể phải chờ lâu để lấy lại, hoặc mất, mà không ảnh hưởng đến cuộc sống.", en: "A simple rule: keep on an exchange only what you could accept waiting a long time to recover, or losing, without affecting your life." },
       ],
       take: [
         { vi: "Bật xác thực hai lớp bằng ứng dụng, dùng mật khẩu riêng cho từng dịch vụ.", en: "Enable app-based two-factor authentication and use a unique password for each service." },
-        { vi: "Tự tra giấy phép của pháp nhân phục vụ bạn.", en: "Check the licence of the entity serving you yourself." },
+        { vi: "Tự tra giấy phép của pháp nhân phục vụ bạn.", en: "Check the license of the entity serving you yourself." },
         { vi: "Đừng để toàn bộ tài sản ở một nơi.", en: "Do not keep all your assets in one place." },
       ],
     },
@@ -584,18 +590,19 @@
         { t: "h", vi: "Mười câu hỏi thường gặp", en: "Ten common questions" },
         { t: "h3", vi: "1. Cần bao nhiêu vốn để bắt đầu?", en: "1. How much capital do I need to start?" },
         { t: "p", vi: "Không có con số kỳ diệu. Hãy bắt đầu với số tiền nhỏ bạn chấp nhận mất. Thói quen đều đặn và hiểu biết quan trọng hơn quy mô ban đầu. Chỉ cần lưu ý phí cố định, vì với khoản nhỏ phí có thể chiếm tỷ lệ lớn.", en: "There is no magic number. Start with a small amount you accept losing. A steady habit and understanding matter more than the initial size. Just watch fixed fees, since on small sums they can take a large share." },
+        { t: "p", only: "en", en: "In the US, many brokerages let you start with small amounts and buy fractional shares. Compare fees, and check that the broker is a SIPC member." },
         { t: "h3", vi: "2. Nên mua gì?", en: "2. What should I buy?" },
-        { t: "p", vi: "Không thể trả lời chung cho mọi người, vì phụ thuộc mục tiêu, thời hạn và mức chịu rủi ro của bạn. Quy tắc an toàn: không mua thứ bạn không giải thích được, và ưu tiên đa dạng hóa trước khi tìm cơ hội cụ thể.", en: "There is no answer that fits everyone; it depends on your goal, horizon and risk tolerance. A safe rule: do not buy what you cannot explain, and prioritise diversification before hunting for specific opportunities." },
+        { t: "p", vi: "Không thể trả lời chung cho mọi người, vì phụ thuộc mục tiêu, thời hạn và mức chịu rủi ro của bạn. Quy tắc an toàn: không mua thứ bạn không giải thích được, và ưu tiên đa dạng hóa trước khi tìm cơ hội cụ thể.", en: "There is no answer that fits everyone; it depends on your goal, horizon and risk tolerance. A safe rule: do not buy what you cannot explain, and prioritize diversification before hunting for specific opportunities." },
         { t: "h3", vi: "3. Khi nào là thời điểm tốt để mua?", en: "3. When is a good time to buy?" },
         { t: "p", vi: "Không ai biết trước. Nghiên cứu về thời điểm thị trường cho thấy rất khó chọn đúng liên tục. Mua đều theo kế hoạch giúp bạn không phải đoán (tài liệu 03).", en: "Nobody knows in advance. Research on market timing shows it is very hard to get right repeatedly. Buying steadily by plan means you do not have to guess (document 03)." },
         { t: "h3", vi: "4. Khi nào nên bán?", en: "4. When should I sell?" },
-        { t: "p", vi: "Có lý do tốt: luận điểm đầu tư đã sai; bạn cần tiền cho mục tiêu đã định; tỷ trọng vượt kế hoạch và cần cân bằng lại; hoặc bạn đã phân tích có chứng cứ một lựa chọn tốt hơn. \"Giá đang giảm\" hay \"giá đang tăng\" tự nó không phải lý do.", en: "Good reasons: the thesis has failed; you need the money for the defined goal; the weight exceeds the plan and needs rebalancing; or you have analysed, with evidence, a better option. “The price is falling” or “the price is rising” is not a reason by itself." },
+        { t: "p", vi: "Có lý do tốt: luận điểm đầu tư đã sai; bạn cần tiền cho mục tiêu đã định; tỷ trọng vượt kế hoạch và cần cân bằng lại; hoặc bạn đã phân tích có chứng cứ một lựa chọn tốt hơn. \"Giá đang giảm\" hay \"giá đang tăng\" tự nó không phải lý do.", en: "Good reasons: the thesis has failed; you need the money for the defined goal; the weight exceeds the plan and needs rebalancing; or you have analyzed, with evidence, a better option. “The price is falling” or “the price is rising” is not a reason by itself." },
         { t: "h3", vi: "5. Có nên dồn hết vốn vào một cơ hội tốt?", en: "5. Should I put everything into one great opportunity?" },
         { t: "p", vi: "Không. Dồn vốn làm một sai lầm có thể phá hủy danh mục (tài liệu 04). Hãy đặt giới hạn tập trung bằng văn bản.", en: "No. Concentrating capital lets one mistake wreck the portfolio (document 04). Set written concentration limits." },
         { t: "h3", vi: "6. Lợi nhuận bao nhiêu là hợp lý?", en: "6. What return is reasonable?" },
         { t: "p", vi: "Không có con số bảo đảm. Lợi suất cao thường đi cùng rủi ro cao. Hãy cảnh giác với mọi lời hứa lợi nhuận cao hoặc đều đặn (tài liệu 14).", en: "There is no guaranteed number. High returns usually come with high risk. Be wary of any promise of high or steady returns (document 14)." },
         { t: "h3", vi: "7. Nên tin ai khi tìm lời khuyên?", en: "7. Whom should I trust for advice?" },
-        { t: "p", vi: "Hãy hỏi người đó kiếm tiền bằng cách nào. Hoa hồng, quảng cáo hay phí quản lý đều tạo động cơ. Chính WISTONE CAPITAL có thể nhận hoa hồng từ các liên kết giới thiệu ở mục xếp hạng sàn crypto, vì vậy hãy xem nội dung của chúng tôi là thông tin để tham khảo và tự kiểm chứng, không phải lời khuyên cá nhân hóa.", en: "Ask how the person makes money. Commissions, advertising and management fees all create incentives. WISTONE CAPITAL itself may earn commissions from the referral links in the crypto exchange rankings, so treat our content as information to reference and verify, not personalised advice." },
+        { t: "p", vi: "Hãy hỏi người đó kiếm tiền bằng cách nào. Hoa hồng, quảng cáo hay phí quản lý đều tạo động cơ. Chính WISTONE CAPITAL có thể nhận hoa hồng từ các liên kết giới thiệu ở mục xếp hạng sàn crypto, vì vậy hãy xem nội dung của chúng tôi là thông tin để tham khảo và tự kiểm chứng, không phải lời khuyên cá nhân hóa.", en: "Ask how the person makes money. Commissions, advertising and management fees all create incentives. WISTONE CAPITAL itself may earn commissions from the referral links in the crypto exchange rankings, so treat our content as information to reference and verify, not personalized advice." },
         { t: "h3", vi: "8. Crypto hoặc cổ phiếu token hóa có nên dùng không?", en: "8. Should I use crypto or tokenised stocks?" },
         { t: "p", vi: "Chúng thường biến động mạnh hơn và có rủi ro riêng về nền tảng, lưu ký, pháp lý. Nếu tham gia, hãy chỉ dùng một phần nhỏ trong giỏ tăng trưởng, với số tiền bạn chấp nhận mất, và hiểu rõ nền tảng (tài liệu 15 và 17).", en: "They are usually more volatile and carry their own platform, custody and regulatory risks. If you take part, use only a small part of the growth bucket, an amount you accept losing, and understand the platform well (documents 15 and 17)." },
         { t: "h3", vi: "9. Tôi đang lỗ nặng, nên làm gì?", en: "9. I am down heavily. What should I do?" },
@@ -618,7 +625,7 @@
       blocks: [
         { t: "dl", href: "docs/okx-xstocks-sang-loc-14-11-2026.pdf", vi: "Tải tài liệu PDF (7,8 MB)", en: "Download the PDF (7.8 MB)" },
         { t: "h", vi: "Tài liệu này là gì", en: "What this document is" },
-        { t: "p", vi: "Đây là bảng sàng lọc và xếp điểm tương đối cho nhóm cổ phiếu token hóa (xStocks) được niêm yết trên OKX, lập vào ngày 14/11/2026. Danh sách token lấy từ OKX, số liệu tài chính lấy từ Yahoo Finance, mã biểu đồ đối chiếu với TradingView. Trang đầu của tài liệu ghi rõ: đây không phải khuyến nghị đầu tư.", en: "This is a relative screening and scoring table for tokenised stocks (xStocks) listed on OKX, prepared on 14 November 2026. The token list comes from OKX, financial data from Yahoo Finance and chart symbols were cross-checked with TradingView. The first page states clearly: this is not investment advice." },
+        { t: "p", vi: "Đây là bảng sàng lọc và xếp điểm tương đối cho nhóm cổ phiếu token hóa (xStocks) được niêm yết trên OKX, lập vào ngày 14/11/2026. Danh sách token lấy từ OKX, số liệu tài chính lấy từ Yahoo Finance, mã biểu đồ đối chiếu với TradingView. Trang đầu của tài liệu ghi rõ: đây không phải khuyến nghị đầu tư.", en: "This is a relative screening and scoring table for tokenised stocks (xStocks) listed on OKX, prepared on November 14, 2026. The token list comes from OKX, financial data from Yahoo Finance and chart symbols were cross-checked with TradingView. The first page states clearly: this is not investment advice." },
         { t: "h", vi: "Cách tài liệu lọc và chia nhóm", en: "How the document filters and groups" },
         { t: "ul", items: [
           { vi: "Từ 181 token xStocks của OKX, bỏ 32 quỹ ETF, 1 cổ phiếu ưu đãi và 1 mã chưa niêm yết, còn 147 cổ phiếu được chấm điểm. Loại tiếp 2 mã sàn Hồng Kông và 3 mã chưa xác định chắc chắn công ty, còn 142 mã.", en: "From 181 OKX xStocks tokens, 32 ETFs, 1 preferred share and 1 unlisted ticker are removed, leaving 147 stocks scored. A further 2 Hong Kong tickers and 3 whose company is uncertain are dropped, leaving 142." },
@@ -635,22 +642,23 @@
             [{ vi: "Biên HĐ", en: "Op. margin" }, { vi: "Biên lợi nhuận hoạt động", en: "Operating margin" }],
             [{ vi: "Vị trí 52T", en: "52w position" }, { vi: "Giá đang nằm ở đâu trong vùng 52 tuần (100% là ở đỉnh)", en: "Where the price sits in its 52-week range (100% is at the high)" }],
             [{ vi: "So đỉnh", en: "From peak" }, { vi: "Mức giảm so với đỉnh gần nhất", en: "Decline from the latest peak" }],
-            [{ vi: "Cờ đỏ", en: "Red flags" }, { vi: "Lỗ ròng, biên hoạt động âm, dòng tiền tự do âm, P/E trên 60 hoặc âm, P/S trên 30, nợ trên vốn trên 150%, vốn hóa dưới 2 tỷ USD", en: "Net loss, negative operating margin, negative free cash flow, P/E above 60 or negative, P/S above 30, debt-to-equity above 150%, market cap under USD 2bn" }],
+            [{ vi: "Cờ đỏ", en: "Red flags" }, { vi: "Lỗ ròng, biên hoạt động âm, dòng tiền tự do âm, P/E trên 60 hoặc âm, P/S trên 30, nợ trên vốn trên 150%, vốn hóa dưới 2 tỷ USD", en: "Net loss, negative operating margin, negative free cash flow, P/E above 60 or negative, P/S above 30, debt-to-equity above 150%, market cap under $2bn" }],
           ] },
         { t: "h", vi: "Những giới hạn cần nhớ", en: "Limits to keep in mind" },
         { t: "ul", items: [
           { vi: "<b>Điểm cao không có nghĩa là an toàn.</b> Chính tài liệu cảnh báo nhóm bộ nhớ và lưu trữ có điểm cao vì lợi nhuận dự báo đang ở đỉnh chu kỳ, có thể là \"bẫy rẻ\". Trong rổ A, 30 trên 62 mã là bán dẫn và phần cứng nên dễ cùng tăng cùng giảm.", en: "<b>A high score does not mean safe.</b> The document itself warns that memory and storage names score high because forecast earnings are at a cycle peak, possibly a \"value trap\". In group A, 30 of 62 tickers are semiconductors and hardware, so they tend to rise and fall together." },
           { vi: "<b>Giá thấp không có nghĩa là rẻ.</b> Mã đang chạm đáy 52 tuần vẫn có thể giảm tiếp.", en: "<b>A low price does not mean cheap.</b> A ticker at its 52-week low can keep falling." },
           { vi: "<b>Token không phải cổ phiếu gốc.</b> Giá token có thể lệch giá cổ phiếu thật khi thị trường Mỹ đóng cửa; quyền cổ tức và quy đổi chưa được kiểm chứng trong tài liệu. Khả dụng tùy khu vực và loại tài khoản, và OKX có thể thay đổi danh sách.", en: "<b>A token is not the underlying share.</b> Token prices can deviate from the real share price when US markets are closed; dividend and conversion rights were not verified in the document. Availability depends on region and account type, and OKX may change the list." },
-          { vi: "<b>Số liệu có ngày.</b> Dữ liệu lấy ngày 14/11/2026 và đã cũ theo thời gian. Mã nước ngoài báo cáo bằng tiền tệ khác USD chưa được kiểm tra độc lập.", en: "<b>The data is dated.</b> It was taken on 14 November 2026 and ages quickly. Foreign tickers reporting in non-USD currencies were not independently checked." },
+          { vi: "<b>Số liệu có ngày.</b> Dữ liệu lấy ngày 14/11/2026 và đã cũ theo thời gian. Mã nước ngoài báo cáo bằng tiền tệ khác USD chưa được kiểm tra độc lập.", en: "<b>The data is dated.</b> It was taken on November 14, 2026 and ages quickly. Foreign tickers reporting in non-USD currencies were not independently checked." },
         ] },
+        { t: "p", only: "en", en: "The document states that xStocks are not intended for people in the US, so US residents should not treat it as an actionable list." },
         { t: "h", vi: "Dùng tài liệu này như thế nào", en: "How to use it" },
         { t: "p", vi: "Dùng bảng như bước sàng lọc ban đầu để biết nên đọc kỹ doanh nghiệp nào, không phải danh sách để mua. Trước khi quyết định, hãy quay lại các tài liệu về nguyên tắc, phân bổ vốn và rủi ro trong thư viện này: quy mô vị thế, giới hạn tập trung theo ngành, và việc tiền này thuộc giỏ nào.", en: "Use the table as an initial screen to decide which companies deserve a closer read, not as a list to buy. Before deciding, return to the documents on principles, capital allocation and risk in this library: position size, sector concentration limits and which bucket the money belongs to." },
       ],
       take: [
         { vi: "Điểm là xếp hạng tương đối, không dự báo giá.", en: "The score is a relative ranking, not a price forecast." },
         { vi: "Cổ phiếu token hóa có rủi ro riêng: lệch giá, quyền lợi, khu vực, danh sách thay đổi.", en: "Tokenised stocks carry their own risks: price gaps, rights, region, list changes." },
-        { vi: "Dữ liệu ngày 14/11/2026; hãy kiểm chứng lại trước khi dùng.", en: "Data is from 14 November 2026; verify again before using it." },
+        { vi: "Dữ liệu ngày 14/11/2026; hãy kiểm chứng lại trước khi dùng.", en: "Data is from November 14, 2026; verify again before using it." },
       ],
     },
     /* ================================================================ LÝ THUYẾT KINH TẾ (18 - 27) ================================================================ */
@@ -663,12 +671,12 @@
         { t: "h", vi: "Hiểu trong một phút", en: "Understand it in a minute" },
         { t: "p", vi: "Hãy tưởng tượng một quầy nước chanh trước cổng trường. Hôm nay trời nóng và có mười bạn khát nước nhưng chỉ có một ly chanh: ai cũng muốn mua, giá sẽ bị đẩy lên. Hôm sau trời mát, có mười quầy nước chanh mà chỉ một bạn khát: các quầy phải giảm giá để có người mua. <b>Nhiều người muốn mua, ít hàng thì giá lên. Ít người muốn mua, nhiều hàng thì giá xuống.</b> Đó là cung (lượng hàng có) và cầu (lượng người muốn mua).", en: "Picture a lemonade stand outside a school. On a hot day ten thirsty kids want a drink but there is only one cup: everyone wants it and the price gets pushed up. The next day is cool, there are ten lemonade stands and only one thirsty kid: the stands must cut prices to find a buyer. <b>Many buyers and little supply push the price up. Few buyers and lots of supply push it down.</b> That is supply (how much exists) and demand (how many want to buy)." },
         { t: "h", vi: "Chuyện có thật: dầu mỏ", en: "A true story: oil" },
-        { t: "p", vi: "Cuối năm 1973, sau chiến tranh Yom Kippur, các nước Ả Rập xuất khẩu dầu cấm vận dầu với một số quốc gia phương Tây. Nguồn cung giảm trong khi nhu cầu vẫn còn nguyên, và giá dầu tăng gần gấp bốn lần chỉ trong vài tháng. Gần nửa thế kỷ sau, tháng 4 năm 2020, đại dịch làm nhu cầu nhiên liệu sụp đổ trong khi các kho chứa gần đầy. Hợp đồng dầu thô WTI giao tháng 5 chốt phiên ngày 20/4/2020 ở mức <b>âm 37,63 USD</b> một thùng: người bán phải trả tiền để người khác nhận dầu.", en: "In late 1973, after the Yom Kippur war, Arab oil exporters embargoed oil shipments to some Western countries. Supply fell while demand stayed the same, and the price of oil rose nearly fourfold in a few months. Almost half a century later, in April 2020, the pandemic crushed fuel demand while storage was nearly full. The May WTI crude contract settled on 20 April 2020 at <b>negative USD 37.63</b> a barrel: sellers paid to have someone take the oil." },
+        { t: "p", vi: "Cuối năm 1973, sau chiến tranh Yom Kippur, các nước Ả Rập xuất khẩu dầu cấm vận dầu với một số quốc gia phương Tây. Nguồn cung giảm trong khi nhu cầu vẫn còn nguyên, và giá dầu tăng gần gấp bốn lần chỉ trong vài tháng. Gần nửa thế kỷ sau, tháng 4 năm 2020, đại dịch làm nhu cầu nhiên liệu sụp đổ trong khi các kho chứa gần đầy. Hợp đồng dầu thô WTI giao tháng 5 chốt phiên ngày 20/4/2020 ở mức <b>âm 37,63 USD</b> một thùng: người bán phải trả tiền để người khác nhận dầu.", en: "In late 1973, after the Yom Kippur war, Arab oil exporters embargoed oil shipments to some Western countries. Supply fell while demand stayed the same, and the price of oil rose nearly fourfold in a few months. Almost half a century later, in April 2020, the pandemic crushed fuel demand while storage was nearly full. The May WTI crude contract settled on April 20, 2020 at <b>negative $37.63</b> a barrel: sellers paid to have someone take the oil." },
         { t: "h", vi: "Con số lịch sử", en: "Historical figures" },
         { t: "tbl", head: [{ vi: "Thời điểm", en: "When" }, { vi: "Điều xảy ra", en: "What happened" }, { vi: "Giá dầu", en: "Oil price" }],
           rows: [
-            [{ vi: "10/1973 đến đầu 1974", en: "Oct 1973 to early 1974" }, { vi: "Cấm vận làm nguồn cung giảm", en: "Embargo cuts supply" }, { vi: "từ khoảng 3 USD lên khoảng 12 USD một thùng", en: "from about USD 3 to about USD 12 a barrel" }],
-            [{ vi: "20/4/2020", en: "20 Apr 2020" }, { vi: "Cầu sụp đổ, kho chứa đầy", en: "Demand collapses, storage fills" }, { vi: "WTI giao tháng 5 chốt phiên -37,63 USD", en: "May WTI settles at -USD 37.63" }],
+            [{ vi: "10/1973 đến đầu 1974", en: "Oct 1973 to early 1974" }, { vi: "Cấm vận làm nguồn cung giảm", en: "Embargo cuts supply" }, { vi: "từ khoảng 3 USD lên khoảng 12 USD một thùng", en: "from about $3 to about $12 a barrel" }],
+            [{ vi: "20/4/2020", en: "Apr 20, 2020" }, { vi: "Cầu sụp đổ, kho chứa đầy", en: "Demand collapses, storage fills" }, { vi: "WTI giao tháng 5 chốt phiên -37,63 USD", en: "May WTI settles at -$37.63" }],
           ] },
         { t: "h", vi: "Bài học cho nhà đầu tư", en: "What it means for investors" },
         { t: "ul", items: [
@@ -679,7 +687,7 @@
       ],
       take: [
         { vi: "Nhiều người mua ít hàng thì giá lên; ngược lại thì giá xuống.", en: "Many buyers and little supply raise prices; the reverse lowers them." },
-        { vi: "Dầu thô từng tăng gần gấp bốn năm 1973 và từng âm 37,63 USD năm 2020.", en: "Oil rose nearly fourfold in 1973 and went to negative USD 37.63 in 2020." },
+        { vi: "Dầu thô từng tăng gần gấp bốn năm 1973 và từng âm 37,63 USD năm 2020.", en: "Oil rose nearly fourfold in 1973 and went to negative $37.63 in 2020." },
         { vi: "Cả cung và cầu đều thay đổi, nên giá không đứng yên.", en: "Both supply and demand change, so prices do not stand still." },
       ],
     },
@@ -692,11 +700,11 @@
         { t: "h", vi: "Hiểu trong một phút", en: "Understand it in a minute" },
         { t: "p", vi: "Bạn có đúng một đồng xu để mua kẹo hoặc mua bút chì, không mua được cả hai. Nếu mua kẹo, cái bạn mất là cây bút chì. Phần bị bỏ lại đó gọi là <b>chi phí cơ hội</b>. Tiền, thời gian và sự chú ý của bạn đều có hạn, nên chọn cái này nghĩa là nói không với cái khác.", en: "You have one coin to buy candy or a pencil, not both. If you buy the candy, what you lose is the pencil. What is left behind is the <b>opportunity cost</b>. Your money, time and attention are limited, so choosing one thing means saying no to another." },
         { t: "h", vi: "Chuyện có thật: hai chiếc pizza", en: "A true story: two pizzas" },
-        { t: "p", vi: "Ngày 22/5/2010, một lập trình viên tên Laszlo Hanyecz trả 10.000 Bitcoin để mua hai chiếc pizza, thường được nhắc đến như giao dịch mua hàng thực tế đầu tiên bằng Bitcoin. Lúc đó số Bitcoin ấy trị giá khoảng 41 USD. Về sau giá Bitcoin tăng rất mạnh, nên ở các đỉnh giá sau này 10.000 Bitcoin có giá trị hàng trăm triệu USD. Chi phí cơ hội của hai chiếc pizza hóa ra rất lớn.", en: "On 22 May 2010 a programmer named Laszlo Hanyecz paid 10,000 Bitcoin for two pizzas, often cited as the first real-world purchase made with Bitcoin. At that moment the Bitcoin was worth about USD 41. Bitcoin's price later rose enormously, so at later price peaks 10,000 Bitcoin was worth hundreds of millions of dollars. The opportunity cost of two pizzas turned out to be huge." },
+        { t: "p", vi: "Ngày 22/5/2010, một lập trình viên tên Laszlo Hanyecz trả 10.000 Bitcoin để mua hai chiếc pizza, thường được nhắc đến như giao dịch mua hàng thực tế đầu tiên bằng Bitcoin. Lúc đó số Bitcoin ấy trị giá khoảng 41 USD. Về sau giá Bitcoin tăng rất mạnh, nên ở các đỉnh giá sau này 10.000 Bitcoin có giá trị hàng trăm triệu USD. Chi phí cơ hội của hai chiếc pizza hóa ra rất lớn.", en: "On May 22, 2010 a programmer named Laszlo Hanyecz paid 10,000 Bitcoin for two pizzas, often cited as the first real-world purchase made with Bitcoin. At that moment the Bitcoin was worth about $41. Bitcoin's price later rose enormously, so at later price peaks 10,000 Bitcoin was worth hundreds of millions of dollars. The opportunity cost of two pizzas turned out to be huge." },
         { t: "p", vi: "Nhưng hãy cẩn thận: nhìn lại mới thấy \"đáng lẽ\". Lúc đó không ai biết Bitcoin sẽ ra sao, và nhiều tài sản khác từng tăng rồi về không. Chi phí cơ hội đúng là cái bạn so sánh <b>trước khi chọn</b>, không phải nỗi tiếc nuối sau khi biết kết quả.", en: "But be careful: only in hindsight does it look like a “should have”. Nobody knew then what Bitcoin would become, and many other assets rose and then went to zero. The right opportunity cost is what you compare <b>before choosing</b>, not regret after you know the result." },
         { t: "h", vi: "Con số lịch sử", en: "Historical figures" },
         { t: "tbl", head: [{ vi: "Thời điểm", en: "When" }, { vi: "Sự kiện", en: "Event" }, { vi: "Giá trị lúc đó", en: "Value at the time" }],
-          rows: [[{ vi: "22/5/2010", en: "22 May 2010" }, { vi: "10.000 Bitcoin đổi lấy hai chiếc pizza", en: "10,000 Bitcoin exchanged for two pizzas" }, { vi: "khoảng 41 USD", en: "about USD 41" }]] },
+          rows: [[{ vi: "22/5/2010", en: "May 22, 2010" }, { vi: "10.000 Bitcoin đổi lấy hai chiếc pizza", en: "10,000 Bitcoin exchanged for two pizzas" }, { vi: "khoảng 41 USD", en: "about $41" }]] },
         { t: "h", vi: "Bài học cho nhà đầu tư", en: "What it means for investors" },
         { t: "ul", items: [
           { vi: "Trước khi đầu tư hay chi tiêu, hãy hỏi: tiền này còn dùng được cho việc gì khác, và việc nào tốt hơn?", en: "Before investing or spending, ask: what else could this money do, and which use is better?" },
@@ -707,7 +715,7 @@
       ],
       take: [
         { vi: "Chọn cái này là mất cái khác; phần mất đó là chi phí cơ hội.", en: "Choosing one thing loses another; that loss is the opportunity cost." },
-        { vi: "Hai chiếc pizza năm 2010 mua bằng 10.000 Bitcoin, khoảng 41 USD lúc đó.", en: "Two pizzas in 2010 cost 10,000 Bitcoin, about USD 41 at the time." },
+        { vi: "Hai chiếc pizza năm 2010 mua bằng 10.000 Bitcoin, khoảng 41 USD lúc đó.", en: "Two pizzas in 2010 cost 10,000 Bitcoin, about $41 at the time." },
         { vi: "So sánh trước khi chọn, không tiếc nuối sau khi biết kết quả.", en: "Compare before choosing; do not regret after the outcome is known." },
       ],
     },
@@ -722,12 +730,12 @@
         { t: "h", vi: "Chuyện có thật 1: hoa tulip, Hà Lan 1636 - 1637", en: "True story 1: tulips, Netherlands 1636 - 1637" },
         { t: "p", vi: "Theo các ghi chép phổ biến, giá hành tulip tăng vọt vào mùa đông 1636 - 1637 rồi sụp đổ vào tháng 2 năm 1637, và có những củ được kể là đắt như một ngôi nhà. Cần nói thêm: một số nhà sử học hiện đại cho rằng mức độ thiệt hại kinh tế của vụ này bị kể quá lên, nên đây là câu chuyện kinh điển nhưng không nên coi là con số chính xác.", en: "According to popular accounts, tulip bulb prices surged in the winter of 1636 - 1637 and collapsed in February 1637, with some bulbs said to cost as much as a house. A caveat: some modern historians argue the economic damage was exaggerated, so this is a classic story but not an exact figure." },
         { t: "h", vi: "Chuyện có thật 2: bong bóng dot-com", en: "True story 2: the dot-com bubble" },
-        { t: "p", vi: "Cuối thập niên 1990, nhà đầu tư đổ tiền vào các công ty internet, nhiều công ty chưa có lợi nhuận. Chỉ số Nasdaq Composite đóng cửa ở đỉnh <b>5.048,62 điểm ngày 10/3/2000</b>, rồi giảm xuống đáy <b>1.114,11 điểm ngày 9/10/2002</b>, tức giảm khoảng 78%. Phải đến năm 2015 chỉ số này mới lấy lại đỉnh cũ.", en: "In the late 1990s investors poured money into internet companies, many without profits. The Nasdaq Composite closed at its peak of <b>5,048.62 on 10 March 2000</b>, then fell to a low of <b>1,114.11 on 9 October 2002</b>, a decline of about 78%. It took until 2015 for the index to regain its old peak." },
+        { t: "p", vi: "Cuối thập niên 1990, nhà đầu tư đổ tiền vào các công ty internet, nhiều công ty chưa có lợi nhuận. Chỉ số Nasdaq Composite đóng cửa ở đỉnh <b>5.048,62 điểm ngày 10/3/2000</b>, rồi giảm xuống đáy <b>1.114,11 điểm ngày 9/10/2002</b>, tức giảm khoảng 78%. Phải đến năm 2015 chỉ số này mới lấy lại đỉnh cũ.", en: "In the late 1990s investors poured money into internet companies, many without profits. The Nasdaq Composite closed at its peak of <b>5,048.62 on March 10, 2000</b>, then fell to a low of <b>1,114.11 on October 9, 2002</b>, a decline of about 78%. It took until 2015 for the index to regain its old peak." },
         { t: "h", vi: "Con số lịch sử", en: "Historical figures" },
         { t: "tbl", head: [{ vi: "Bong bóng", en: "Bubble" }, { vi: "Đỉnh", en: "Peak" }, { vi: "Đáy", en: "Trough" }, { vi: "Mức giảm", en: "Decline" }],
           rows: [
             [{ vi: "Tulip (Hà Lan)", en: "Tulips (Netherlands)" }, { vi: "mùa đông 1636 - 1637", en: "winter 1636 - 1637" }, { vi: "sụp đổ tháng 2/1637", en: "collapsed Feb 1637" }, { vi: "không có số liệu chính xác", en: "no precise data" }],
-            [{ vi: "Nasdaq (dot-com)", en: "Nasdaq (dot-com)" }, { vi: "5.048,62 (10/3/2000)", en: "5,048.62 (10 Mar 2000)" }, { vi: "1.114,11 (9/10/2002)", en: "1,114.11 (9 Oct 2002)" }, { vi: "khoảng -78%", en: "about -78%" }],
+            [{ vi: "Nasdaq (dot-com)", en: "Nasdaq (dot-com)" }, { vi: "5.048,62 (10/3/2000)", en: "5,048.62 (Mar 10, 2000)" }, { vi: "1.114,11 (9/10/2002)", en: "1,114.11 (Oct 9, 2002)" }, { vi: "khoảng -78%", en: "about -78%" }],
           ] },
         { t: "h", vi: "Dấu hiệu thường thấy", en: "Common signs" },
         { t: "ul", items: [
@@ -783,7 +791,7 @@
         { t: "p", vi: "Có một lọ kẹo, mỗi bạn trong lớp đoán số kẹo bên trong. Từng người đoán sai, nhưng trung bình của cả lớp thường rất gần số thật. Thị trường cũng giống vậy: hàng triệu người cùng đoán và trả giá, nên giá hiện tại đã chứa rất nhiều thông tin. Vì thế <b>rất khó để một người liên tục đoán tốt hơn cả đám đông</b>. Lý thuyết này được gọi là giả thuyết thị trường hiệu quả, gắn với nhà kinh tế Eugene Fama.", en: "There is a jar of candy and every kid in the class guesses how many pieces are inside. Each guess is off, but the class average is usually very close to the truth. Markets work the same way: millions of people guess and bid, so today's price already contains a lot of information. So <b>it is very hard for one person to keep guessing better than the crowd</b>. This idea is called the efficient market hypothesis, associated with economist Eugene Fama." },
         { t: "h", vi: "Thị trường đã chứng minh điều này chưa?", en: "Has the market shown this?" },
         { t: "p", vi: "Các báo cáo SPIVA của S&P Dow Jones Indices, vốn so sánh quỹ chủ động với chỉ số, thường cho thấy phần lớn quỹ cổ phiếu Mỹ chủ động không vượt được chỉ số S&P 500 trong khoảng mười đến mười lăm năm, với tỷ lệ kém hơn thường vào khoảng 85% đến 90% ở nhiều kỳ báo cáo. Con số cụ thể thay đổi theo từng báo cáo và kỳ tính.", en: "SPIVA reports from S&P Dow Jones Indices, which compare active funds with indices, typically show that most active US equity funds fail to beat the S&P 500 over about ten to fifteen years, with underperformance often around 85% to 90% in many reports. The exact figures vary by report and period." },
-        { t: "p", vi: "Một câu chuyện nổi tiếng: năm 2007 Warren Buffett đặt cược 1 triệu USD rằng một quỹ chỉ số S&P 500 chi phí thấp sẽ thắng một nhóm quỹ phòng hộ do Protégé Partners chọn trong mười năm, từ 2008 đến 2017. Theo thư gửi cổ đông Berkshire Hathaway năm 2017, quỹ chỉ số tăng khoảng 125,8%, còn nhóm quỹ phòng hộ tăng trung bình khoảng 36,3%.", en: "A famous story: in 2007 Warren Buffett bet USD 1 million that a low-cost S&P 500 index fund would beat a group of hedge funds chosen by Protégé Partners over ten years, 2008 to 2017. According to Berkshire Hathaway's 2017 shareholder letter, the index fund gained about 125.8% while the hedge fund group gained an average of about 36.3%." },
+        { t: "p", vi: "Một câu chuyện nổi tiếng: năm 2007 Warren Buffett đặt cược 1 triệu USD rằng một quỹ chỉ số S&P 500 chi phí thấp sẽ thắng một nhóm quỹ phòng hộ do Protégé Partners chọn trong mười năm, từ 2008 đến 2017. Theo thư gửi cổ đông Berkshire Hathaway năm 2017, quỹ chỉ số tăng khoảng 125,8%, còn nhóm quỹ phòng hộ tăng trung bình khoảng 36,3%.", en: "A famous story: in 2007 Warren Buffett bet $1 million that a low-cost S&P 500 index fund would beat a group of hedge funds chosen by Protégé Partners over ten years, 2008 to 2017. According to Berkshire Hathaway's 2017 shareholder letter, the index fund gained about 125.8% while the hedge fund group gained an average of about 36.3%." },
         { t: "tbl", head: [{ vi: "So sánh 2008 - 2017", en: "Comparison 2008 - 2017" }, { vi: "Kết quả cộng dồn", en: "Cumulative result" }],
           rows: [
             [{ vi: "Quỹ chỉ số S&P 500 (chi phí thấp)", en: "S&P 500 index fund (low cost)" }, { vi: "khoảng +125,8%", en: "about +125.8%" }],
@@ -811,16 +819,16 @@
       sum: { vi: "Vì sao giá đôi khi chạy theo đám đông thay vì giá trị, với vụ GameStop tháng 1 năm 2021.", en: "Why prices sometimes follow the crowd rather than value, with the GameStop episode of January 2021." },
       blocks: [
         { t: "h", vi: "Hiểu trong một phút", en: "Understand it in a minute" },
-        { t: "p", vi: "Cả lớp được yêu cầu chọn món đồ chơi mà <i>nhiều bạn nhất sẽ chọn</i>, không phải món bạn thích nhất. Lúc đó bạn không còn nghĩ \"mình thích gì\" mà là \"các bạn khác nghĩ gì\". Nhà kinh tế John Maynard Keynes, năm 1936, ví thị trường chứng khoán với một cuộc thi sắc đẹp trên báo như vậy: người chiến thắng là người đoán đúng khuôn mặt mà <b>đám đông</b> sẽ chọn. Khi nhiều người làm như thế, giá bị đẩy bởi kỳ vọng về hành vi của nhau, không chỉ bởi giá trị.", en: "The whole class is asked to pick the toy that <i>most kids will pick</i>, not the one you like best. You stop thinking “what do I like” and start thinking “what do the others think”. In 1936 economist John Maynard Keynes compared the stock market to such a newspaper beauty contest: the winner is whoever guesses the face the <b>crowd</b> will choose. When many people do this, prices are pushed by expectations about each other's behaviour, not only by value." },
+        { t: "p", vi: "Cả lớp được yêu cầu chọn món đồ chơi mà <i>nhiều bạn nhất sẽ chọn</i>, không phải món bạn thích nhất. Lúc đó bạn không còn nghĩ \"mình thích gì\" mà là \"các bạn khác nghĩ gì\". Nhà kinh tế John Maynard Keynes, năm 1936, ví thị trường chứng khoán với một cuộc thi sắc đẹp trên báo như vậy: người chiến thắng là người đoán đúng khuôn mặt mà <b>đám đông</b> sẽ chọn. Khi nhiều người làm như thế, giá bị đẩy bởi kỳ vọng về hành vi của nhau, không chỉ bởi giá trị.", en: "The whole class is asked to pick the toy that <i>most kids will pick</i>, not the one you like best. You stop thinking “what do I like” and start thinking “what do the others think”. In 1936 economist John Maynard Keynes compared the stock market to such a newspaper beauty contest: the winner is whoever guesses the face the <b>crowd</b> will choose. When many people do this, prices are pushed by expectations about each other's behavior, not only by value." },
         { t: "h", vi: "Chuyện có thật: GameStop, tháng 1/2021", en: "A true story: GameStop, January 2021" },
-        { t: "p", vi: "GameStop là chuỗi cửa hàng game, cổ phiếu đóng cửa quanh 19 USD vào cuối năm 2020. Trong tháng 1/2021, một làn sóng nhà đầu tư cá nhân, cùng nhau trao đổi trên mạng, đẩy giá lên rất mạnh trong khi nhiều quỹ đang bán khống phải mua lại. Cổ phiếu đóng cửa ở 347,51 USD ngày 27/1 và chạm 483 USD trong phiên ngày 28/1/2021. Giữa tháng 2, giá đã quay về khoảng 40 USD. Những người mua gần đỉnh chịu lỗ rất nặng.", en: "GameStop is a video-game retail chain whose shares closed around USD 19 at the end of 2020. In January 2021 a wave of retail investors, coordinating online, pushed the price up sharply while many funds that had sold the stock short had to buy back. The shares closed at USD 347.51 on 27 January and touched USD 483 intraday on 28 January 2021. By mid-February the price was back near USD 40. Those who bought near the top suffered heavy losses." },
+        { t: "p", vi: "GameStop là chuỗi cửa hàng game, cổ phiếu đóng cửa quanh 19 USD vào cuối năm 2020. Trong tháng 1/2021, một làn sóng nhà đầu tư cá nhân, cùng nhau trao đổi trên mạng, đẩy giá lên rất mạnh trong khi nhiều quỹ đang bán khống phải mua lại. Cổ phiếu đóng cửa ở 347,51 USD ngày 27/1 và chạm 483 USD trong phiên ngày 28/1/2021. Giữa tháng 2, giá đã quay về khoảng 40 USD. Những người mua gần đỉnh chịu lỗ rất nặng.", en: "GameStop is a video-game retail chain whose shares closed around $19 at the end of 2020. In January 2021 a wave of retail investors, coordinating online, pushed the price up sharply while many funds that had sold the stock short had to buy back. The shares closed at $347.51 on January 27 and touched $483 intraday on January 28, 2021. By mid-February the price was back near $40. Those who bought near the top suffered heavy losses." },
         { t: "h", vi: "Con số lịch sử", en: "Historical figures" },
         { t: "tbl", head: [{ vi: "Thời điểm", en: "When" }, { vi: "Giá cổ phiếu GameStop (xấp xỉ)", en: "GameStop share price (approx.)" }],
           rows: [
-            [{ vi: "Cuối 12/2020", en: "End Dec 2020" }, { vi: "khoảng 19 USD", en: "about USD 19" }],
-            [{ vi: "27/1/2021 (đóng cửa)", en: "27 Jan 2021 (close)" }, { vi: "347,51 USD", en: "USD 347.51" }],
-            [{ vi: "28/1/2021 (cao nhất trong phiên)", en: "28 Jan 2021 (intraday high)" }, { vi: "483 USD", en: "USD 483" }],
-            [{ vi: "Giữa 2/2021", en: "Mid Feb 2021" }, { vi: "khoảng 40 USD", en: "about USD 40" }],
+            [{ vi: "Cuối 12/2020", en: "End Dec 2020" }, { vi: "khoảng 19 USD", en: "about $19" }],
+            [{ vi: "27/1/2021 (đóng cửa)", en: "Jan 27, 2021 (close)" }, { vi: "347,51 USD", en: "$347.51" }],
+            [{ vi: "28/1/2021 (cao nhất trong phiên)", en: "Jan 28, 2021 (intraday high)" }, { vi: "483 USD", en: "$483" }],
+            [{ vi: "Giữa 2/2021", en: "Mid Feb 2021" }, { vi: "khoảng 40 USD", en: "about $40" }],
           ] },
         { t: "h", vi: "Bài học cho nhà đầu tư", en: "What it means for investors" },
         { t: "ul", items: [
@@ -831,7 +839,7 @@
       ],
       take: [
         { vi: "Đôi khi giá chạy theo kỳ vọng về đám đông hơn là giá trị.", en: "Sometimes price follows expectations of the crowd more than value." },
-        { vi: "GameStop: khoảng 19 USD cuối 2020, đỉnh 483 USD ngày 28/1/2021, rồi về khoảng 40 USD giữa tháng 2.", en: "GameStop: about USD 19 at end 2020, USD 483 peak on 28 Jan 2021, then about USD 40 by mid-February." },
+        { vi: "GameStop: khoảng 19 USD cuối 2020, đỉnh 483 USD ngày 28/1/2021, rồi về khoảng 40 USD giữa tháng 2.", en: "GameStop: about $19 at end 2020, $483 peak on Jan 28, 2021, then about $40 by mid-February." },
         { vi: "Không dùng tiền bạn không thể mất để đuổi theo đám đông.", en: "Do not chase the crowd with money you cannot lose." },
       ],
     },
@@ -844,12 +852,12 @@
         { t: "h", vi: "Hiểu trong một phút", en: "Understand it in a minute" },
         { t: "p", vi: "Bạn mang mười quả trứng đi chợ. Nếu để cả mười quả trong một giỏ và bị vấp ngã, bạn mất hết. Nếu chia vào nhiều giỏ, vấp ngã một lần chỉ làm vỡ vài quả. Năm 1952, nhà kinh tế Harry Markowitz chứng minh bằng toán học ý tưởng này cho đầu tư: kết hợp các tài sản không cùng lên xuống một lúc giúp giảm rủi ro mà không nhất thiết giảm lợi suất kỳ vọng. Ông nhận giải Nobel Kinh tế năm 1990 nhờ công trình này.", en: "You carry ten eggs to the market. Put all ten in one basket and trip, and you lose them all. Spread them across several baskets and one trip breaks only a few. In 1952 economist Harry Markowitz put this idea into mathematics for investing: combining assets that do not rise and fall together reduces risk without necessarily lowering expected return. He won the Nobel Prize in Economics in 1990 for this work." },
         { t: "h", vi: "Chuyện có thật: Enron, 2001", en: "A true story: Enron, 2001" },
-        { t: "p", vi: "Enron là một công ty năng lượng của Mỹ từng được khen ngợi là hình mẫu đổi mới. Cổ phiếu đạt đỉnh khoảng 90 USD vào tháng 8 năm 2000. Sau khi các sai phạm kế toán bị phơi bày, công ty nộp đơn phá sản ngày 2/12/2001 và cổ phiếu xuống dưới 1 USD. Nhiều nhân viên đã giữ phần lớn khoản tiết kiệm hưu trí của mình bằng cổ phiếu chính công ty, nên họ mất cả công việc lẫn tiền hưu trí cùng lúc.", en: "Enron was a US energy company once praised as a model of innovation. Its shares peaked at about USD 90 in August 2000. After accounting wrongdoing came to light, the company filed for bankruptcy on 2 December 2001 and the shares fell below USD 1. Many employees held most of their retirement savings in the company's own stock, so they lost both their jobs and their retirement money at once." },
+        { t: "p", vi: "Enron là một công ty năng lượng của Mỹ từng được khen ngợi là hình mẫu đổi mới. Cổ phiếu đạt đỉnh khoảng 90 USD vào tháng 8 năm 2000. Sau khi các sai phạm kế toán bị phơi bày, công ty nộp đơn phá sản ngày 2/12/2001 và cổ phiếu xuống dưới 1 USD. Nhiều nhân viên đã giữ phần lớn khoản tiết kiệm hưu trí của mình bằng cổ phiếu chính công ty, nên họ mất cả công việc lẫn tiền hưu trí cùng lúc.", en: "Enron was a US energy company once praised as a model of innovation. Its shares peaked at about $90 in August 2000. After accounting wrongdoing came to light, the company filed for bankruptcy on December 2, 2001 and the shares fell below $1. Many employees held most of their retirement savings in the company's own stock, so they lost both their jobs and their retirement money at once." },
         { t: "h", vi: "Con số lịch sử", en: "Historical figures" },
         { t: "tbl", head: [{ vi: "Thời điểm", en: "When" }, { vi: "Sự kiện", en: "Event" }, { vi: "Cổ phiếu Enron", en: "Enron shares" }],
           rows: [
-            [{ vi: "8/2000", en: "Aug 2000" }, { vi: "Đỉnh giá", en: "Price peak" }, { vi: "khoảng 90 USD", en: "about USD 90" }],
-            [{ vi: "2/12/2001", en: "2 Dec 2001" }, { vi: "Nộp đơn phá sản", en: "Bankruptcy filing" }, { vi: "dưới 1 USD (đã giảm trước đó)", en: "below USD 1 (fell before)" }],
+            [{ vi: "8/2000", en: "Aug 2000" }, { vi: "Đỉnh giá", en: "Price peak" }, { vi: "khoảng 90 USD", en: "about $90" }],
+            [{ vi: "2/12/2001", en: "Dec 2, 2001" }, { vi: "Nộp đơn phá sản", en: "Bankruptcy filing" }, { vi: "dưới 1 USD (đã giảm trước đó)", en: "below $1 (fell before)" }],
           ] },
         { t: "h", vi: "Bài học cho nhà đầu tư", en: "What it means for investors" },
         { t: "ul", items: [
@@ -860,7 +868,7 @@
       ],
       take: [
         { vi: "Chia vốn vào các tài sản không cùng lên xuống để giảm rủi ro.", en: "Spreading capital across assets that do not move together reduces risk." },
-        { vi: "Enron từ khoảng 90 USD (8/2000) xuống dưới 1 USD và phá sản ngày 2/12/2001.", en: "Enron went from about USD 90 (Aug 2000) to below USD 1 and bankruptcy on 2 Dec 2001." },
+        { vi: "Enron từ khoảng 90 USD (8/2000) xuống dưới 1 USD và phá sản ngày 2/12/2001.", en: "Enron went from about $90 (Aug 2000) to below $1 and bankruptcy on Dec 2, 2001." },
         { vi: "Đặt giới hạn tập trung cho từng vị thế.", en: "Set concentration limits for each position." },
       ],
     },
@@ -873,14 +881,14 @@
         { t: "h", vi: "Hiểu trong một phút", en: "Understand it in a minute" },
         { t: "p", vi: "Bạn có 10 viên bi và mượn thêm 90 viên để chơi một ván lớn. Nếu thắng 10%, bạn được 10 viên, gấp đôi vốn của bạn. Nhưng nếu thua chỉ 10%, bạn mất 10 viên: toàn bộ số bi của bạn, và vẫn phải trả 90 viên đã mượn. <b>Đòn bẩy là dùng tiền vay để lãi lớn hơn, nhưng nó làm lỗ lớn hơn cùng một cách.</b> Và người cho vay có thể đòi lại đúng lúc bạn đang thua.", en: "You have 10 marbles and borrow another 90 to play a big game. If you win 10%, you gain 10 marbles, doubling your own stake. But if you lose just 10%, you lose 10 marbles: all your own, and you still owe the 90 you borrowed. <b>Leverage means using borrowed money to gain more, but it makes losses larger in exactly the same way.</b> And the lender can call the money back just when you are losing." },
         { t: "h", vi: "Chuyện có thật: LTCM, 1998", en: "A true story: LTCM, 1998" },
-        { t: "p", vi: "Long-Term Capital Management (LTCM) là quỹ phòng hộ lập năm 1994, có sự tham gia của hai nhà kinh tế sau này đoạt giải Nobel là Robert Merton và Myron Scholes. Quỹ dùng đòn bẩy rất cao, tài sản lớn hơn vốn chủ sở hữu hơn 25 lần. Sau khi Nga vỡ nợ ngày 17/8/1998, thị trường biến động vượt quá mô hình của quỹ. LTCM mất khoảng 4,6 tỷ USD trong vài tuần. Ngày 23/9/1998, 14 ngân hàng lớn đã góp khoảng 3,6 tỷ USD để cứu quỹ, dưới sự điều phối của Cục Dự trữ Liên bang New York, vì sợ sự đổ vỡ lan sang toàn hệ thống.", en: "Long-Term Capital Management (LTCM) was a hedge fund founded in 1994 that included two later Nobel laureates in economics, Robert Merton and Myron Scholes. It used very high leverage, with assets more than 25 times its equity. After Russia defaulted on 17 August 1998, markets moved beyond what the fund's models allowed. LTCM lost about USD 4.6 billion within weeks. On 23 September 1998, 14 major banks put in about USD 3.6 billion to rescue the fund, coordinated by the Federal Reserve Bank of New York, for fear the failure would spread through the system." },
+        { t: "p", vi: "Long-Term Capital Management (LTCM) là quỹ phòng hộ lập năm 1994, có sự tham gia của hai nhà kinh tế sau này đoạt giải Nobel là Robert Merton và Myron Scholes. Quỹ dùng đòn bẩy rất cao, tài sản lớn hơn vốn chủ sở hữu hơn 25 lần. Sau khi Nga vỡ nợ ngày 17/8/1998, thị trường biến động vượt quá mô hình của quỹ. LTCM mất khoảng 4,6 tỷ USD trong vài tuần. Ngày 23/9/1998, 14 ngân hàng lớn đã góp khoảng 3,6 tỷ USD để cứu quỹ, dưới sự điều phối của Cục Dự trữ Liên bang New York, vì sợ sự đổ vỡ lan sang toàn hệ thống.", en: "Long-Term Capital Management (LTCM) was a hedge fund founded in 1994 that included two later Nobel laureates in economics, Robert Merton and Myron Scholes. It used very high leverage, with assets more than 25 times its equity. After Russia defaulted on August 17, 1998, markets moved beyond what the fund's models allowed. LTCM lost about $4.6 billion within weeks. On September 23, 1998, 14 major banks put in about $3.6 billion to rescue the fund, coordinated by the Federal Reserve Bank of New York, for fear the failure would spread through the system." },
         { t: "h", vi: "Con số lịch sử", en: "Historical figures" },
         { t: "tbl", head: [{ vi: "Thời điểm", en: "When" }, { vi: "Sự kiện", en: "Event" }],
           rows: [
             [{ vi: "1994", en: "1994" }, { vi: "LTCM thành lập, về sau dùng đòn bẩy hơn 25 lần", en: "LTCM founded; later leverage above 25 times" }],
-            [{ vi: "17/8/1998", en: "17 Aug 1998" }, { vi: "Nga vỡ nợ, thị trường biến động mạnh", en: "Russia defaults, markets swing sharply" }],
-            [{ vi: "Hè đến mùa thu 1998", en: "Summer to autumn 1998" }, { vi: "LTCM mất khoảng 4,6 tỷ USD", en: "LTCM loses about USD 4.6 billion" }],
-            [{ vi: "23/9/1998", en: "23 Sep 1998" }, { vi: "14 ngân hàng góp khoảng 3,6 tỷ USD cứu quỹ", en: "14 banks put in about USD 3.6 billion to rescue the fund" }],
+            [{ vi: "17/8/1998", en: "Aug 17, 1998" }, { vi: "Nga vỡ nợ, thị trường biến động mạnh", en: "Russia defaults, markets swing sharply" }],
+            [{ vi: "Hè đến mùa thu 1998", en: "Summer to autumn 1998" }, { vi: "LTCM mất khoảng 4,6 tỷ USD", en: "LTCM loses about $4.6 billion" }],
+            [{ vi: "23/9/1998", en: "Sep 23, 1998" }, { vi: "14 ngân hàng góp khoảng 3,6 tỷ USD cứu quỹ", en: "14 banks put in about $3.6 billion to rescue the fund" }],
           ] },
         { t: "h", vi: "Bài học cho nhà đầu tư", en: "What it means for investors" },
         { t: "ul", items: [
@@ -891,7 +899,7 @@
       ],
       take: [
         { vi: "Đòn bẩy khuếch đại cả lãi lẫn lỗ và có thể buộc bạn bán đúng đáy.", en: "Leverage magnifies gains and losses and can force you to sell the bottom." },
-        { vi: "LTCM (đòn bẩy hơn 25 lần) mất khoảng 4,6 tỷ USD năm 1998 và phải được 14 ngân hàng cứu.", en: "LTCM (leverage above 25 times) lost about USD 4.6 billion in 1998 and was rescued by 14 banks." },
+        { vi: "LTCM (đòn bẩy hơn 25 lần) mất khoảng 4,6 tỷ USD năm 1998 và phải được 14 ngân hàng cứu.", en: "LTCM (leverage above 25 times) lost about $4.6 billion in 1998 and was rescued by 14 banks." },
         { vi: "Không vay để đầu tư khi chưa trải qua chu kỳ giảm.", en: "Do not borrow to invest before living through a down cycle." },
       ],
     },
@@ -934,14 +942,14 @@
         { t: "h", vi: "Hiểu trong một phút", en: "Understand it in a minute" },
         { t: "p", vi: "Suốt đời bạn chỉ thấy những con thiên nga trắng, nên bạn tin rằng mọi con thiên nga đều trắng. Rồi một ngày bạn thấy một con thiên nga đen. Điều bạn tin hóa ra chỉ đúng vì bạn chưa gặp ngoại lệ. Nhà văn Nassim Taleb, trong cuốn sách năm 2007, dùng hình ảnh này để chỉ những biến cố hiếm, tác động rất lớn, và sau khi xảy ra thì ai cũng thấy \"đáng lẽ phải biết\". Điểm cốt lõi: <b>chúng ta không dự đoán được chúng, nhưng có thể chuẩn bị để không bị chúng đánh bại</b>.", en: "All your life you have seen only white swans, so you believe every swan is white. Then one day you see a black swan. What you believed was only true because you had not met the exception. Writer Nassim Taleb used this image in his 2007 book for events that are rare, very high-impact, and that after they happen everyone says “we should have known”. The core point: <b>we cannot predict them, but we can prepare so they do not defeat us</b>." },
         { t: "h", vi: "Chuyện có thật 1: Black Monday, 1987", en: "True story 1: Black Monday, 1987" },
-        { t: "p", vi: "Ngày 19/10/1987, chỉ số Dow Jones giảm khoảng 22,6% chỉ trong một phiên, từ 2.246 xuống 1.739 điểm, mức giảm một ngày lớn nhất trong lịch sử chỉ số. Khi đó không có một tin xấu duy nhất nào đủ giải thích mức giảm ấy.", en: "On 19 October 1987 the Dow Jones fell about 22.6% in a single session, from 2,246 to 1,739, the largest one-day drop in the index's history. No single piece of bad news fully explained a fall of that size." },
+        { t: "p", vi: "Ngày 19/10/1987, chỉ số Dow Jones giảm khoảng 22,6% chỉ trong một phiên, từ 2.246 xuống 1.739 điểm, mức giảm một ngày lớn nhất trong lịch sử chỉ số. Khi đó không có một tin xấu duy nhất nào đủ giải thích mức giảm ấy.", en: "On October 19, 1987 the Dow Jones fell about 22.6% in a single session, from 2,246 to 1,739, the largest one-day drop in the index's history. No single piece of bad news fully explained a fall of that size." },
         { t: "h", vi: "Chuyện có thật 2: tháng 3/2020", en: "True story 2: March 2020" },
-        { t: "p", vi: "Từ 19/2 đến 23/3/2020, S&P 500 giảm khoảng 34% trong khoảng 33 ngày, một trong những đợt giảm nhanh nhất lịch sử. Cơ chế ngắt giao dịch tự động của sàn Mỹ được kích hoạt bốn lần trong tháng 3/2020 (ngày 9, 12, 16 và 18). Kỳ lạ là chỉ số lấy lại đỉnh cũ vào khoảng tháng 8/2020, nhanh hơn rất nhiều so với những cú sốc trước.", en: "From 19 February to 23 March 2020 the S&P 500 fell about 34% in roughly 33 days, one of the fastest drops in history. The automatic trading halts on US exchanges were triggered four times in March 2020 (the 9th, 12th, 16th and 18th). Strikingly, the index regained its prior peak around August 2020, far faster than after earlier shocks." },
+        { t: "p", vi: "Từ 19/2 đến 23/3/2020, S&P 500 giảm khoảng 34% trong khoảng 33 ngày, một trong những đợt giảm nhanh nhất lịch sử. Cơ chế ngắt giao dịch tự động của sàn Mỹ được kích hoạt bốn lần trong tháng 3/2020 (ngày 9, 12, 16 và 18). Kỳ lạ là chỉ số lấy lại đỉnh cũ vào khoảng tháng 8/2020, nhanh hơn rất nhiều so với những cú sốc trước.", en: "From February 19 to March 23, 2020 the S&P 500 fell about 34% in roughly 33 days, one of the fastest drops in history. The automatic trading halts on US exchanges were triggered four times in March 2020 (the 9th, 12th, 16th and 18th). Strikingly, the index regained its prior peak around August 2020, far faster than after earlier shocks." },
         { t: "h", vi: "Con số lịch sử", en: "Historical figures" },
         { t: "tbl", head: [{ vi: "Biến cố", en: "Event" }, { vi: "Mức giảm", en: "Decline" }, { vi: "Thời gian", en: "Duration" }],
           rows: [
-            [{ vi: "Black Monday (Dow Jones)", en: "Black Monday (Dow Jones)" }, { vi: "khoảng -22,6%", en: "about -22.6%" }, { vi: "một phiên, 19/10/1987", en: "one session, 19 Oct 1987" }],
-            [{ vi: "Đại dịch (S&P 500)", en: "Pandemic (S&P 500)" }, { vi: "khoảng -34%", en: "about -34%" }, { vi: "khoảng 33 ngày, 19/2 đến 23/3/2020", en: "about 33 days, 19 Feb to 23 Mar 2020" }],
+            [{ vi: "Black Monday (Dow Jones)", en: "Black Monday (Dow Jones)" }, { vi: "khoảng -22,6%", en: "about -22.6%" }, { vi: "một phiên, 19/10/1987", en: "one session, Oct 19, 1987" }],
+            [{ vi: "Đại dịch (S&P 500)", en: "Pandemic (S&P 500)" }, { vi: "khoảng -34%", en: "about -34%" }, { vi: "khoảng 33 ngày, 19/2 đến 23/3/2020", en: "about 33 days, 19 Feb to Mar 23, 2020" }],
           ] },
         { t: "h", vi: "Bài học cho nhà đầu tư", en: "What it means for investors" },
         { t: "ul", items: [
@@ -952,7 +960,7 @@
       ],
       take: [
         { vi: "Biến cố hiếm, tác động lớn, không dự đoán được; hãy chuẩn bị thay vì cố đoán.", en: "Rare, high-impact, unpredictable events: prepare instead of trying to guess." },
-        { vi: "Dow giảm khoảng 22,6% trong một ngày 19/10/1987; S&P 500 giảm khoảng 34% trong khoảng 33 ngày năm 2020.", en: "The Dow fell about 22.6% in one day on 19 Oct 1987; the S&P 500 fell about 34% in about 33 days in 2020." },
+        { vi: "Dow giảm khoảng 22,6% trong một ngày 19/10/1987; S&P 500 giảm khoảng 34% trong khoảng 33 ngày năm 2020.", en: "The Dow fell about 22.6% in one day on Oct 19, 1987; the S&P 500 fell about 34% in about 33 days in 2020." },
         { vi: "Danh mục tốt chịu được việc bạn dự đoán sai.", en: "A good portfolio survives your being wrong." },
       ],
     },
@@ -964,6 +972,7 @@
       sum: { vi: "Từng bước cơ bản từ tạo tài khoản, xác minh danh tính, bật bảo mật đến đặt lệnh mua giao ngay đầu tiên.", en: "The basic steps from creating an account, verifying identity and enabling security to placing a first spot buy." },
       blocks: [
         { t: "note", vi: "Giao diện ứng dụng thay đổi theo phiên bản, khu vực và loại tài khoản. Tên menu dưới đây mang tính hướng dẫn; hãy đối chiếu với Trung tâm trợ giúp chính thức của OKX. WISTONE CAPITAL là đơn vị độc lập, không phải OKX.", en: "App interfaces change by version, region and account type. The menu names below are indicative; check them against OKX's official Help Center. WISTONE CAPITAL is independent and is not OKX." },
+        { t: "note", only: "en", en: "For US readers: OKX states that its full global exchange is not available to US residents. Check OKX's current US offering and terms before signing up; this guide describes the general flow of the global platform." },
         { t: "h", vi: "Trước khi bắt đầu", en: "Before you start" },
         { t: "ul", items: [
           { vi: "Kiểm tra OKX có phục vụ quốc gia bạn không và quy định địa phương về tài sản mã hóa. Một số khu vực bị hạn chế dịch vụ; OKX nêu rằng sàn đầy đủ không dành cho cư dân Mỹ.", en: "Check whether OKX serves your country and what local rules say about crypto assets. Some regions are restricted; OKX states that the full exchange is not available to US residents." },
@@ -1011,6 +1020,7 @@
       sum: { vi: "Từng bước cơ bản từ tạo tài khoản, xác minh danh tính, bật bảo mật đến các cách mua tài sản đầu tiên.", en: "The basic steps from creating an account, verifying identity and enabling security to the ways of making a first purchase." },
       blocks: [
         { t: "note", vi: "Giao diện ứng dụng thay đổi theo phiên bản, khu vực và loại tài khoản. Tên menu dưới đây mang tính hướng dẫn; hãy đối chiếu với Trung tâm trợ giúp chính thức của Binance. WISTONE CAPITAL là đơn vị độc lập, không phải Binance.", en: "App interfaces change by version, region and account type. The menu names below are indicative; check them against Binance's official Help Center. WISTONE CAPITAL is independent and is not Binance." },
+        { t: "note", only: "en", en: "For US readers: Binance.com does not serve US residents. Binance.US is a separate service with its own products, fees and rules, so the steps below may differ there." },
         { t: "h", vi: "Trước khi bắt đầu", en: "Before you start" },
         { t: "ul", items: [
           { vi: "Kiểm tra Binance có phục vụ quốc gia bạn không và quy định địa phương về tài sản mã hóa. Binance.com và Binance.US là hai dịch vụ riêng với mức phí và quy định khác nhau.", en: "Check whether Binance serves your country and what local rules say about crypto assets. Binance.com and Binance.US are separate services with different fees and rules." },
@@ -1022,7 +1032,7 @@
         { t: "h", vi: "Bước 2: bật bảo mật ngay", en: "Step 2: enable security right away" },
         { t: "ol", items: [
           { vi: "Bật xác thực hai lớp bằng ứng dụng xác thực hoặc khóa bảo mật.", en: "Enable two-factor authentication with an authenticator app or security key." },
-          { vi: "Đặt <b>mã chống lừa đảo</b> (anti-phishing code) trong phần Security để nhận diện email thật.", en: "Set an <b>anti-phishing code</b> in the Security section to recognise genuine emails." },
+          { vi: "Đặt <b>mã chống lừa đảo</b> (anti-phishing code) trong phần Security để nhận diện email thật.", en: "Set an <b>anti-phishing code</b> in the Security section to recognize genuine emails." },
           { vi: "Bật <b>danh sách địa chỉ rút tiền</b> (withdrawal whitelist) để chỉ rút được tới địa chỉ đã duyệt trước (xem tài liệu 15).", en: "Enable the <b>withdrawal whitelist</b> so you can withdraw only to pre-approved addresses (see document 15)." },
         ] },
         { t: "h", vi: "Bước 3: xác minh danh tính (KYC)", en: "Step 3: verify your identity (KYC)" },
@@ -1149,6 +1159,12 @@
   };
   DOCS.forEach(d => { d.lvl = LVL[d.id] || "beginner"; });
 
+  // ngày cập nhật lưu dạng dd/mm/yyyy; tiếng Anh hiển thị kiểu Mỹ (Nov 29, 2026) để không gây nhầm ngày/tháng
+  const dtx = s => {
+    const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s);
+    if (!m || document.documentElement.lang === "vi") return s;
+    return new Date(Date.UTC(+m[3], +m[2] - 1, +m[1])).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+  };
   const lang = () => (document.documentElement.lang === "vi" ? "vi" : "en");
   const tx = o => (o && (o[lang()] || o.en)) || "";
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -1218,7 +1234,7 @@
       a.innerHTML =
         `<div class="lib-top"><span class="lib-num" aria-hidden="true">${d.num}</span><span class="lib-cat">${esc(catName(d.cat))}</span></div>` +
         `<h3>${esc(tx(d.title))}</h3><p>${esc(tx(d.sum))}</p>` +
-        `<ul class="lib-meta"><li>${esc(tx(d.fmt))}</li><li>${esc(lvlName(d.lvl))}</li><li>${d.read} ${esc(tx(L.read))}</li><li>${esc(tx(L.upd))} ${d.upd}</li><li class="lib-free">${esc(tx(L.free))}</li></ul>` +
+        `<ul class="lib-meta"><li>${esc(tx(d.fmt))}</li><li>${esc(lvlName(d.lvl))}</li><li>${d.read} ${esc(tx(L.read))}</li><li>${esc(tx(L.upd))} ${dtx(d.upd)}</li><li class="lib-free">${esc(tx(L.free))}</li></ul>` +
         `<button type="button" class="btn btn-ghost lib-open" data-doc="${d.id}">${esc(tx(L.open))}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`;
       grid.appendChild(a);
     });
@@ -1231,6 +1247,7 @@
   };
 
   /* ---------- trình đọc ---------- */
+  const only = o => !o.only || o.only === lang();   // mục chỉ dành cho một ngôn ngữ (ví dụ nội dung riêng cho người dùng USD)
   const block = b => {
     switch (b.t) {
       case "h": return `<h3>${tx(b)}</h3>`;
@@ -1238,8 +1255,8 @@
       case "ref": return refBlock(b.keys);
       case "p": return `<p>${tx(b)}</p>`;
       case "note": return `<p class="lr-note">${tx(b)}</p>`;
-      case "ul": return `<ul>${b.items.map(i => `<li>${tx(i)}</li>`).join("")}</ul>`;
-      case "ol": return `<ol>${b.items.map(i => `<li>${tx(i)}</li>`).join("")}</ol>`;
+      case "ul": return `<ul>${b.items.filter(only).map(i => `<li>${tx(i)}</li>`).join("")}</ul>`;
+      case "ol": return `<ol>${b.items.filter(only).map(i => `<li>${tx(i)}</li>`).join("")}</ol>`;
       case "tbl": return `<div class="lr-tbl"><table><thead><tr>${b.head.map(h => `<th>${tx(h)}</th>`).join("")}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map((c, k) => `<td data-l="${esc(tx(b.head[k]))}">${tx(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
       case "dl": return `<p class="lr-dl"><a class="btn btn-primary" href="${esc(b.href)}" target="_blank" rel="noopener" download>${tx(b)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></a></p>`;
       default: return "";
@@ -1276,8 +1293,8 @@
     const d = DOCS[i], p = DOCS[i - 1], n = DOCS[i + 1];
     body.innerHTML =
       `<header class="lr-head"><p class="eyebrow">${esc(catName(d.cat))}</p><h2 id="libRTitle">${esc(tx(d.title))}</h2>` +
-      `<ul class="lib-meta"><li>${esc(tx(d.fmt))}</li><li>${d.read} ${esc(tx(L.read))}</li><li>${esc(tx(L.upd))} ${d.upd}</li><li class="lib-free">${esc(tx(L.free))}</li></ul></header>` +
-      `<div class="lr-body">${d.blocks.map(block).join("")}</div>` +
+      `<ul class="lib-meta"><li>${esc(tx(d.fmt))}</li><li>${d.read} ${esc(tx(L.read))}</li><li>${esc(tx(L.upd))} ${dtx(d.upd)}</li><li class="lib-free">${esc(tx(L.free))}</li></ul></header>` +
+      `<div class="lr-body">${d.blocks.filter(only).map(block).join("")}</div>` +
       `<aside class="lr-take"><h3>${esc(tx(L.take))}</h3><ul>${d.take.map(t => `<li>${esc(tx(t))}</li>`).join("")}</ul></aside>` +
       commBlock() +
       `<p class="lr-disc">${esc(tx(L.disc))}</p>` +
