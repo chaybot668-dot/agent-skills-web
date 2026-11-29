@@ -1862,3 +1862,10 @@ html.lib-lock{overflow:hidden}
   .lr-tbl td{display:block;padding:4px 16px;border:0}
   .lr-tbl td[data-l]:not(:first-child):not([data-l=""])::before{content:attr(data-l);display:block;margin-bottom:2px;font:500 .64rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--label)}
 }
+.xr-open{margin-top:clamp(28px,4vw,44px);text-align:center}
+.xr-open .btn{gap:10px}
+.xr-open .xo-ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform calc(.35s*var(--spd,1)) var(--ease)}
+.xr-open .btn.is-open .xo-ic{transform:rotate(180deg)}
+.xr-open span[hidden]{display:none}
+@media(max-width:560px){.xr-open .btn{width:100%;white-space:normal;text-align:center}}
+.lr-body h4{margin:22px 0 6px;font:600 1.05rem/1.35 var(--display);color:var(--heading)}

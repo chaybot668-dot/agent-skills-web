@@ -42,7 +42,7 @@ if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matche
 d.setAttribute('data-theme',t);d.style.colorScheme=t;
 var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#F4F1E9':'#08090A';})();
 </script>
-<link rel="stylesheet" href="style.css?v=20261129q">
+<link rel="stylesheet" href="style.css?v=20261129s">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"WISTONE CAPITAL","url":"https://chaybot668-dot.github.io/agent-skills-web/","logo":"https://chaybot668-dot.github.io/agent-skills-web/img/icon-512.png","description":"Wistone Capital provides investment knowledge, educational resources, platform reviews and insights for long-term investors.","knowsAbout":["Investment education","Long-term investing","Portfolio management","Asset allocation","Wealth building","Financial knowledge"]}
@@ -215,7 +215,14 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
     </div>
     <p class="fine reveal" data-i18n data-vi="Khu vực này sẽ mở rộng dần: mỗi bảng xếp hạng chỉ được công bố khi dữ liệu đã được xác minh, kèm thời điểm cập nhật; dữ kiện, đánh giá và ý kiến biên tập được tách bạch. Bảng đầu tiên, về các sàn giao dịch tiền mã hóa, nằm ngay bên dưới.">This area will grow over time: each ranking is published only once its data has been verified, with the update date shown; facts, assessments and editorial opinion are kept separate. The first table, on crypto exchanges, is right below.</p>
 
-    <div class="xr" id="crypto-ranking">
+    <div class="xr-open reveal">
+      <button type="button" class="btn btn-primary btn-lg" id="xrToggle" aria-expanded="false" aria-controls="crypto-ranking">
+        <span class="xo-open" data-i18n data-vi="Tìm hiểu thêm: xếp hạng sàn crypto">Learn more: crypto exchange rankings</span>
+        <span class="xo-close" hidden data-i18n data-vi="Thu gọn xếp hạng sàn crypto">Collapse crypto exchange rankings</span>
+        <svg class="xo-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+    </div>
+    <div class="xr" id="crypto-ranking" hidden>
       <header class="xr-head reveal">
         <p class="eyebrow" data-i18n data-vi="Xếp hạng sàn giao dịch crypto">Crypto Exchange Rankings</p>
         <h3 class="xr-title" data-i18n data-vi="Bốn sàn, <em>nhìn nhanh</em>.">Four exchanges, <em>at a glance</em>.</h3>
@@ -614,7 +621,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
   <img id="lbImg" alt="">
 </div>
 
-<script src="script.js?v=20261129q"></script>
-<script src="library.js?v=20261129q"></script>
+<script src="script.js?v=20261129s"></script>
+<script src="library.js?v=20261129s"></script>
 </body>
 </html>
