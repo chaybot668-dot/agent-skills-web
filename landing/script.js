@@ -161,13 +161,14 @@ $("#year").textContent = new Date().getFullYear();
   addEventListener("keydown", e => { if (e.key === "Escape") setOpen(false); });
 
   // đánh dấu mục menu theo section đang xem
-  const links = new Map($$("a", menu).map(a => [a.getAttribute("href").slice(1), a]));
+  const links = new Map($$("a", menu).filter(a => !a.classList.contains("btn")).map(a => [a.getAttribute("href").slice(1), a]));
   const secs = ["home", "about", "achievements", "journey", "philosophy", "approach", "founder", "community", "ebook", "connect"].map(id => document.getElementById(id)).filter(Boolean);
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
-    links.forEach(a => a.classList.remove("active"));
     const a = links.get(e.target.id);
-    if (a) a.classList.add("active");
+    if (!a) return;                       // các mục menu nay là trang riêng: không gỡ dấu trang hiện tại
+    links.forEach(x => x.classList.remove("active"));
+    a.classList.add("active");
   }), { rootMargin: "-45% 0px -50% 0px" });
   secs.forEach(s => io.observe(s));
 
@@ -339,6 +340,7 @@ if (hoverOk && !reduce) {
     p.appendChild(a); p.hidden = false;
   }
 
+  if (!$("#contact-form")) return;   // các trang con không có biểu mẫu liên hệ
   // form: chỉ hiện khi có nơi nhận thật; môi trường thử nghiệm (file/localhost) hiện chế độ demo
   const box = $("#contact-form"), contactBtn = $("#ctaContact");
   const endpoint = /^https:\/\//i.test(val(SITE.formEndpoint)) ? val(SITE.formEndpoint) : "";   // chỉ nhận địa chỉ https
@@ -698,9 +700,11 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   const targets = $$("h1, .sec-head h2, .big-quote, .cn-h, .fs-quote");
   if (!reduce) {
     targets.forEach(splitEl);
-    const h1 = $("h1");
-    h1.style.setProperty("--base", (.5 * SPD).toFixed(2) + "s");
-    requestAnimationFrame(() => requestAnimationFrame(() => h1.classList.add("go")));
+    const h1 = $("h1");   // các trang con không có h1 (tiêu đề là h2 trong .sec-head)
+    if (h1) {
+      h1.style.setProperty("--base", (.5 * SPD).toFixed(2) + "s");
+      requestAnimationFrame(() => requestAnimationFrame(() => h1.classList.add("go")));
+    }
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add("go"); io.unobserve(e.target); }
     }), { threshold: FAST ? .3 : .45 });
@@ -722,7 +726,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   /* --- 4. Parallax theo tiến trình cuộn (một biến CSS, chỉ trong màn hình đầu) --- */
   const hero = $(".hero");
   let ticking = false;
-  addEventListener("scroll", () => {
+  if (hero) addEventListener("scroll", () => {
     if (ticking || scrollY > 1100) return;
     ticking = true;
     requestAnimationFrame(() => { hero.style.setProperty("--sy", Math.min(scrollY, 1000)); ticking = false; });
@@ -732,12 +736,14 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 
   /* --- 5. Ánh sáng theo con trỏ trong hero --- */
   const ptr = $(".hero-pointer");
-  hero.addEventListener("pointermove", e => {
-    const r = hero.getBoundingClientRect();
-    ptr.style.transform = `translate3d(${e.clientX - r.left}px,${e.clientY - r.top}px,0)`;
-    hero.classList.add("lit");
-  }, { passive: true });
-  hero.addEventListener("pointerleave", () => hero.classList.remove("lit"));
+  if (hero && ptr) {
+    hero.addEventListener("pointermove", e => {
+      const r = hero.getBoundingClientRect();
+      ptr.style.transform = `translate3d(${e.clientX - r.left}px,${e.clientY - r.top}px,0)`;
+      hero.classList.add("lit");
+    }, { passive: true });
+    hero.addEventListener("pointerleave", () => hero.classList.remove("lit"));
+  }
 
   /* --- 6. Thẻ: nghiêng ≤2.2° --- */
   const TILT = ".card, .stat, .cred, .tl-c";
@@ -927,7 +933,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
       if (i.href) { const ar = document.createElementNS(NS, "svg"); ar.setAttribute("viewBox", "0 0 24 24"); ar.setAttribute("aria-hidden", "true"); ar.innerHTML = '<path d="M5 12h14M13 6l6 6-6 6"/>'; cta.append(ar); }
       card.append(top, p, cta); grid.append(card);
     });
-    $("#community").hidden = !items.length;
+    const cs = $("#community"); if (cs) cs.hidden = !items.length;
     ["#navCommunity", "#footCommunity"].forEach(id => { const a = $(id); if (a) a.hidden = !items.length; });
   }
   render();

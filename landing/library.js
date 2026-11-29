@@ -1154,10 +1154,12 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const FEATURED = ["quy-tac-cot-loi", "phan-bo-von", "rui-ro-sut-giam", "khi-khung-hoang", "lai-kep", "bat-dau-dau-tu"];   // 6 tài liệu hiện ở ngoài
   const moreBtn = $("#libMore");
-  let cat = "all", lvl = "all", q = "", openId = null, lastFocus = null, expanded = false;
+  const FULL = !!tools;   // trang library.html có đủ bộ công cụ và hiện toàn bộ kho; trang chủ chỉ hiện 6 tài liệu và nút dẫn sang trang riêng
+  let cat = "all", lvl = "all", q = "", openId = null, lastFocus = null, expanded = FULL;
 
   /* ---------- lưới tài liệu ---------- */
   const renderFilters = () => {
+    if (!filters) return;
     filters.innerHTML = "";
     [{ id: "all", vi: L.all.vi, en: L.all.en }, ...CATS].forEach(c => {
       const b = document.createElement("button");
@@ -1188,6 +1190,7 @@
     return out.map((d, i) => [d, i]).sort((x, y) => score(y[0]) - score(x[0]) || x[1] - y[1]).map(x => x[0]);
   };
   const renderLevels = () => {
+    if (!levelsEl) return;
     levelsEl.innerHTML = "";
     [["all", L.lvlAll], ["beginner", L.lvl.beginner], ["intermediate", L.lvl.intermediate], ["advanced", L.lvl.advanced]].forEach(([id, lab]) => {
       const b = document.createElement("button");
@@ -1198,6 +1201,7 @@
     search.placeholder = tx(L.ph); search.setAttribute("aria-label", tx(L.sLabel));
   };
   const renderStatus = n => {
+    if (!status) return;
     if (!expanded) { status.textContent = ""; return; }
     status.innerHTML = "";
     const t = document.createElement("span");
@@ -1221,11 +1225,9 @@
     renderStatus(list.length);
   };
 
-  const renderMore = () => {
-    tools.hidden = !expanded;
-    moreBtn.setAttribute("aria-expanded", String(expanded));
-    moreBtn.classList.toggle("is-open", expanded);
-    $(".lm-text", moreBtn).textContent = expanded ? tx(L.less) : `${tx(L.more)} ${DOCS.length - FEATURED.length} ${tx(L.docs)}`;
+  const renderMore = () => {   // trang chủ: nút "Xem thêm N tài liệu" dẫn sang library.html
+    if (!moreBtn) return;
+    $(".lm-text", moreBtn).textContent = `${tx(L.more)} ${DOCS.length - FEATURED.length} ${tx(L.docs)}`;
   };
 
   /* ---------- trình đọc ---------- */
@@ -1298,30 +1300,24 @@
     if (reader.hidden) return;
     reader.hidden = true; openId = null;
     document.documentElement.classList.remove("lib-lock");
-    if (!fromPop && /^#doc-/.test(location.hash)) { try { history.pushState({}, "", location.pathname + location.search + "#journey"); } catch { } }
+    if (!fromPop && /^#doc-/.test(location.hash)) { try { history.pushState({}, "", location.pathname + location.search + (FULL ? "#library" : "#journey")); } catch { } }
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   };
 
-  levelsEl.addEventListener("click", e => {
+  if (levelsEl) levelsEl.addEventListener("click", e => {
     const b = e.target.closest(".lib-chip"); if (!b) return;
     lvl = b.dataset.lvl; renderLevels(); renderGrid();
   });
-  search.addEventListener("input", () => { q = search.value; renderGrid(); });
-  status.addEventListener("click", e => {
+  if (search) search.addEventListener("input", () => { q = search.value; renderGrid(); });
+  if (status) status.addEventListener("click", e => {
     if (!e.target.closest("#libClear")) return;
     cat = "all"; lvl = "all"; q = ""; search.value = ""; renderFilters(); renderLevels(); renderGrid();
   });
-  filters.addEventListener("click", e => {
+  if (filters) filters.addEventListener("click", e => {
     const b = e.target.closest(".lib-chip"); if (!b) return;
     cat = b.dataset.cat; renderFilters(); renderGrid();
   });
   grid.addEventListener("click", e => { const b = e.target.closest("[data-doc]"); if (b) open(b.dataset.doc); });
-  moreBtn.addEventListener("click", () => {
-    expanded = !expanded;
-    if (!expanded) { cat = "all"; lvl = "all"; q = ""; search.value = ""; }
-    renderFilters(); renderLevels(); renderGrid(); renderMore();
-    if (!expanded) grid.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  });
   body.addEventListener("click", e => { if (e.target.closest("[data-close]")) { close(); return; } const b = e.target.closest("[data-doc]"); if (b) { openId = b.dataset.doc; renderDoc(); try { history.replaceState({ doc: openId }, "", "#doc-" + openId); } catch { } body.focus({ preventScroll: true }); } });
   $("#libRClose").addEventListener("click", () => close());
   $("#libRBack").addEventListener("click", () => close());

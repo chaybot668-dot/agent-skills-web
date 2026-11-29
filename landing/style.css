@@ -1895,3 +1895,7 @@ html.lib-lock{overflow:hidden}
 .lr-ref-btns{display:flex;flex-wrap:wrap;gap:12px}
 .lr-ref p{margin:14px 0 0;font-size:.78rem;line-height:1.6;color:var(--text-3)}
 @media(max-width:560px){.lr-ref-btns{flex-direction:column}.lr-ref-btns .btn{width:100%;text-align:center}}
+.lib-page{padding-top:calc(var(--nav-h) + clamp(28px,4vw,56px))}
+.lib-crumb{margin:0 0 clamp(18px,3vw,28px)}
+.lib-crumb a{font:500 .74rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--label);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px;transition:color calc(.3s*var(--spd,1)) var(--ease),border-color calc(.3s*var(--spd,1)) var(--ease)}
+.lib-crumb a:hover{color:var(--accent);border-color:var(--line-hi)}
