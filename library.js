@@ -29,9 +29,11 @@
   };
 
   const CATS = [
+    { id: "basics", vi: "Kiến thức nền", en: "Fundamentals" },
     { id: "rules", vi: "Nguyên tắc", en: "Principles" },
     { id: "capital", vi: "Vốn & dòng tiền", en: "Capital & cash flow" },
     { id: "cycles", vi: "Chu kỳ thị trường", en: "Market cycles" },
+    { id: "safety", vi: "Tâm lý & an toàn", en: "Mindset & safety" },
     { id: "data", vi: "Dữ liệu", en: "Data" },
   ];
 
@@ -292,7 +294,260 @@
     },
     /* ---------------------------------------------------------------- 08 */
     {
-      id: "xstocks-okx", cat: "data", num: "08", read: 6, upd: "14/11/2026", fmt: { vi: "PDF · 7 trang", en: "PDF · 7 pages" },
+      id: "lai-kep", cat: "basics", num: "08", read: 6, upd: "29/11/2026", fmt: { vi: "Bài đọc", en: "Article" },
+      title: { vi: "Lãi kép: sức mạnh của thời gian", en: "Compound growth: the power of time" },
+      sum: { vi: "Vì sao thời gian và sự đều đặn quan trọng hơn việc tìm mức lợi suất cao, kèm các phép tính minh họa.", en: "Why time and consistency matter more than chasing a high return, with worked examples." },
+      blocks: [
+        { t: "p", vi: "Lãi kép nghĩa là lãi của kỳ trước được cộng vào vốn để sinh lãi ở kỳ sau. Ở những năm đầu, đường tăng trưởng gần như thẳng. Càng về sau, nó càng dốc, vì bạn nhận lãi trên cả lãi. Điều này khiến thời gian trở thành biến số mạnh nhất trong đầu tư dài hạn, và cũng là lý do bắt đầu sớm đáng giá hơn đầu tư nhiều hơn nhưng muộn hơn.", en: "Compounding means the return of one period is added to capital and earns a return in the next. In the early years the growth line looks almost straight. Later it steepens, because you earn on top of earlier gains. That makes time the strongest variable in long-term investing, and it is why starting early is worth more than investing more but later." },
+        { t: "h", vi: "Ví dụ một lần", en: "A lump-sum example" },
+        { t: "p", vi: "Giả sử 100 triệu đồng tăng đều 7% mỗi năm (một giả định minh họa, không phải dự báo). Sau 10 năm thành khoảng 197 triệu, sau 20 năm khoảng 387 triệu, sau 30 năm khoảng 761 triệu. Mười năm cuối cùng tạo ra nhiều giá trị hơn hai mươi năm đầu cộng lại.", en: "Suppose 100 million VND grows a steady 7% a year (an illustrative assumption, not a forecast). After 10 years it is about 197 million, after 20 years about 387 million and after 30 years about 761 million. The last ten years create more value than the first twenty combined." },
+        { t: "tbl", head: [{ vi: "Số năm", en: "Years" }, { vi: "Giá trị của 100 triệu ở mức 7%/năm", en: "Value of 100 million at 7% a year" }],
+          rows: [
+            [{ vi: "10", en: "10" }, { vi: "khoảng 197 triệu", en: "about 197 million" }],
+            [{ vi: "20", en: "20" }, { vi: "khoảng 387 triệu", en: "about 387 million" }],
+            [{ vi: "30", en: "30" }, { vi: "khoảng 761 triệu", en: "about 761 million" }],
+          ] },
+        { t: "h", vi: "Quy tắc 72", en: "The rule of 72" },
+        { t: "p", vi: "Chia 72 cho mức lợi suất hằng năm để ước lượng số năm vốn tăng gấp đôi. Ở 7%, khoảng 10 năm; ở 4%, khoảng 18 năm; ở 2%, khoảng 36 năm. Đây là phép ước lượng nhanh, không chính xác tuyệt đối.", en: "Divide 72 by the annual return to estimate the years needed to double. At 7%, about 10 years; at 4%, about 18; at 2%, about 36. It is a quick estimate, not an exact figure." },
+        { t: "h", vi: "Đóng góp đều đặn", en: "Regular contributions" },
+        { t: "p", vi: "Nếu bạn góp thêm 5 triệu đồng mỗi tháng trong 20 năm với mức lợi suất giả định 6%/năm (0,5% mỗi tháng), số tiền cuối kỳ khoảng 2,31 tỷ đồng, trong khi tổng số tiền bạn bỏ ra là 1,2 tỷ. Phần chênh là lãi sinh ra theo thời gian. Lợi suất thật không đều và có thể âm trong nhiều năm; ví dụ này chỉ minh họa cơ chế.", en: "If you add 5 million VND a month for 20 years at an assumed 6% a year (0.5% a month), the end value is about 2.31 billion VND, against 1.2 billion contributed. The difference is the return generated over time. Real returns are uneven and can be negative for years; this example only illustrates the mechanism." },
+        { t: "h", vi: "Lãi kép cũng hoạt động ngược", en: "Compounding works in reverse too" },
+        { t: "ul", items: [
+          { vi: "<b>Phí:</b> mức phí 2% mỗi năm có vẻ nhỏ, nhưng cộng dồn qua nhiều thập kỷ nó lấy đi một phần đáng kể kết quả.", en: "<b>Fees:</b> a 2% annual fee looks small, but over decades it takes a significant share of the outcome." },
+          { vi: "<b>Nợ lãi cao:</b> lãi kép trên khoản nợ làm nợ phình lên nhanh hơn thu nhập từ đầu tư.", en: "<b>High-interest debt:</b> compounding on debt makes it grow faster than investment income." },
+          { vi: "<b>Gián đoạn:</b> bán ra trong lúc hoảng loạn làm đứt chuỗi tăng trưởng đúng lúc nó cần thời gian nhất.", en: "<b>Interruption:</b> panic selling breaks the growth chain exactly when it needs time most." },
+        ] },
+      ],
+      take: [
+        { vi: "Thời gian là biến số mạnh nhất; bắt đầu sớm giá trị hơn đầu tư nhiều hơn nhưng muộn hơn.", en: "Time is the strongest variable; starting early beats investing more but later." },
+        { vi: "Quy tắc 72 ước lượng thời gian tăng gấp đôi.", en: "The rule of 72 estimates the doubling time." },
+        { vi: "Phí và nợ lãi cao là lãi kép chạy ngược.", en: "Fees and high-interest debt are compounding in reverse." },
+      ],
+    },
+    /* ---------------------------------------------------------------- 09 */
+    {
+      id: "lam-phat-lai-suat", cat: "basics", num: "09", read: 6, upd: "29/11/2026", fmt: { vi: "Bài đọc", en: "Article" },
+      title: { vi: "Lạm phát và lợi suất thực", en: "Inflation and real returns" },
+      sum: { vi: "Vì sao tiền nằm yên mất dần sức mua, và cách tính lợi suất thực sau lạm phát.", en: "Why idle money loses purchasing power, and how to compute the real return after inflation." },
+      blocks: [
+        { t: "p", vi: "Lạm phát là mức tăng chung của giá hàng hóa và dịch vụ theo thời gian. Khi giá tăng, cùng một số tiền mua được ít hàng hơn. Vì vậy con số trên tài khoản chưa nói hết điều gì thật sự quan trọng: sức mua của khoản tiền đó.", en: "Inflation is the general rise in prices of goods and services over time. When prices rise, the same amount of money buys less. So the number on an account does not tell the whole story: what matters is that money's purchasing power." },
+        { t: "h", vi: "Sức mua bị bào mòn như thế nào", en: "How purchasing power erodes" },
+        { t: "p", vi: "Với lạm phát giả định 4% mỗi năm, 100 triệu đồng để yên sau 18 năm chỉ còn sức mua tương đương khoảng 49 triệu đồng hiện nay, tức mất gần một nửa mà không có bất kỳ giao dịch nào. Mức 4% chỉ là giả định để tính; lạm phát thực tế thay đổi theo thời kỳ và quốc gia.", en: "With an assumed 4% annual inflation, 100 million VND left idle for 18 years has the purchasing power of only about 49 million VND today: nearly half gone without any transaction. The 4% is an assumption for the calculation; actual inflation varies by period and country." },
+        { t: "h", vi: "Lợi suất danh nghĩa và lợi suất thực", en: "Nominal and real returns" },
+        { t: "p", vi: "Lợi suất danh nghĩa là con số bạn thấy. Lợi suất thực là phần còn lại sau lạm phát. Công thức chính xác: <b>(1 + danh nghĩa) ÷ (1 + lạm phát) − 1</b>. Ví dụ, danh nghĩa 7% và lạm phát 4% cho lợi suất thực khoảng 2,9%, không phải đúng 3%. Nếu lạm phát cao hơn lợi suất danh nghĩa, lợi suất thực là số âm: bạn nghèo đi dù số dư tăng.", en: "The nominal return is the number you see. The real return is what remains after inflation. The exact formula: <b>(1 + nominal) ÷ (1 + inflation) − 1</b>. For example, 7% nominal and 4% inflation give a real return of about 2.9%, not exactly 3%. If inflation exceeds the nominal return, the real return is negative: you get poorer even as the balance rises." },
+        { t: "h", vi: "Lãi suất và lạm phát liên hệ thế nào", en: "How interest rates and inflation relate" },
+        { t: "ul", items: [
+          { vi: "Ngân hàng trung ương thường tăng lãi suất để làm nguội lạm phát và giảm lãi suất để kích thích kinh tế. Đây là xu hướng chung, không phải quy luật tuyệt đối.", en: "Central banks typically raise interest rates to cool inflation and cut them to stimulate the economy. This is a general tendency, not an absolute rule." },
+          { vi: "Lãi suất tăng thường làm giảm giá trị hiện tại của dòng tiền tương lai, nên tài sản định giá cao dựa vào tăng trưởng xa thường nhạy cảm hơn.", en: "Rising rates usually reduce the present value of future cash flows, so richly valued assets that depend on distant growth tend to be more sensitive." },
+          { vi: "Tiền gửi an toàn có thể có lợi suất thực thấp hoặc âm; tài sản tăng trưởng có biến động lớn nhưng lịch sử cho thấy tiềm năng vượt lạm phát trong dài hạn. Đó là lý do đa dạng hóa theo mục tiêu và thời hạn.", en: "Safe deposits may have a low or negative real return; growth assets are volatile but have historically shown potential to outpace inflation over the long run. That is why you diversify by goal and horizon." },
+        ] },
+        { t: "note", vi: "Không có tài sản nào luôn thắng lạm phát. Hãy xem lợi suất thực, không chỉ lợi suất danh nghĩa, khi so sánh các lựa chọn.", en: "No asset always beats inflation. Look at real returns, not just nominal ones, when comparing options." },
+      ],
+      take: [
+        { vi: "Tiền để yên mất dần sức mua theo thời gian.", en: "Idle money loses purchasing power over time." },
+        { vi: "Lợi suất thực = (1 + danh nghĩa) ÷ (1 + lạm phát) − 1.", en: "Real return = (1 + nominal) ÷ (1 + inflation) − 1." },
+        { vi: "So sánh các lựa chọn bằng lợi suất thực.", en: "Compare options on real returns." },
+      ],
+    },
+    /* ---------------------------------------------------------------- 10 */
+    {
+      id: "doc-bao-cao-tai-chinh", cat: "basics", num: "10", read: 8, upd: "29/11/2026", fmt: { vi: "Bài đọc", en: "Article" },
+      title: { vi: "Đọc báo cáo tài chính căn bản", en: "Reading financial statements: the basics" },
+      sum: { vi: "Ba báo cáo cốt lõi, các tỷ số thường dùng và những dấu hiệu cảnh báo.", en: "The three core statements, the ratios in common use and the warning signs." },
+      blocks: [
+        { t: "p", vi: "Khi mua cổ phiếu, bạn mua một phần của doanh nghiệp. Báo cáo tài chính là nơi doanh nghiệp tự công bố tình hình của mình. Biết đọc những điều căn bản giúp bạn không phụ thuộc hoàn toàn vào lời bình luận của người khác.", en: "When you buy a stock you buy a share of a business. Financial statements are where the business reports its own condition. Knowing the basics keeps you from depending entirely on other people's commentary." },
+        { t: "h", vi: "Ba báo cáo cốt lõi", en: "The three core statements" },
+        { t: "tbl", head: [{ vi: "Báo cáo", en: "Statement" }, { vi: "Trả lời câu hỏi", en: "Answers the question" }, { vi: "Nhìn vào đâu", en: "Look at" }],
+          rows: [
+            [{ vi: "Kết quả kinh doanh", en: "Income statement" }, { vi: "Trong kỳ, doanh nghiệp lãi hay lỗ?", en: "Did the business make or lose money in the period?" }, { vi: "Doanh thu, biên lợi nhuận, lợi nhuận ròng, xu hướng qua nhiều kỳ", en: "Revenue, margins, net profit, the trend over several periods" }],
+            [{ vi: "Bảng cân đối kế toán", en: "Balance sheet" }, { vi: "Tại một thời điểm, doanh nghiệp có gì và nợ gì?", en: "At a point in time, what does it own and owe?" }, { vi: "Tiền mặt, nợ vay, vốn chủ sở hữu", en: "Cash, debt, shareholders' equity" }],
+            [{ vi: "Lưu chuyển tiền tệ", en: "Cash-flow statement" }, { vi: "Tiền thực sự vào và ra bao nhiêu?", en: "How much cash actually came in and went out?" }, { vi: "Dòng tiền hoạt động, chi đầu tư, dòng tiền tự do", en: "Operating cash flow, capital spending, free cash flow" }],
+          ] },
+        { t: "p", vi: "Lợi nhuận kế toán có thể khác với tiền thật. Một doanh nghiệp có thể báo lãi nhưng cạn tiền vì khách chưa trả, hàng tồn kho tăng hoặc chi đầu tư lớn. Vì vậy cần xem cả ba báo cáo cùng nhau.", en: "Accounting profit can differ from real cash. A business can report a profit yet run short of cash because customers have not paid, inventory is piling up or capital spending is heavy. So read all three statements together." },
+        { t: "h", vi: "Các tỷ số thường dùng", en: "Ratios in common use" },
+        { t: "ul", items: [
+          { vi: "<b>Biên lợi nhuận hoạt động:</b> lợi nhuận hoạt động chia doanh thu. Cho biết doanh nghiệp giữ lại bao nhiêu từ mỗi đồng bán ra.", en: "<b>Operating margin:</b> operating profit divided by revenue. It shows how much is kept from each unit of sales." },
+          { vi: "<b>ROE:</b> lợi nhuận ròng chia vốn chủ sở hữu. Đo hiệu quả dùng vốn của cổ đông; cần xem cùng mức nợ, vì nợ cao có thể làm ROE nhìn đẹp một cách giả tạo.", en: "<b>ROE:</b> net income divided by shareholders' equity. It measures how efficiently shareholder capital is used; read it with debt, since high debt can make ROE look flattering." },
+          { vi: "<b>Nợ trên vốn:</b> tổng nợ chia vốn chủ sở hữu. Càng cao, doanh nghiệp càng nhạy với lãi suất và suy thoái.", en: "<b>Debt to equity:</b> total debt divided by equity. The higher it is, the more sensitive the business is to interest rates and downturns." },
+          { vi: "<b>Dòng tiền tự do:</b> dòng tiền từ hoạt động trừ chi đầu tư. Là lượng tiền còn lại có thể trả nợ, trả cổ tức hoặc tái đầu tư.", en: "<b>Free cash flow:</b> operating cash flow minus capital spending. It is the cash left to repay debt, pay dividends or reinvest." },
+          { vi: "<b>P/E và P/S:</b> giá cổ phiếu chia lợi nhuận hoặc doanh thu trên mỗi cổ phiếu. Cho biết bạn đang trả bao nhiêu cho mỗi đồng lợi nhuận hoặc doanh thu; chỉ có ý nghĩa khi so với chính doanh nghiệp qua thời gian và với các doanh nghiệp cùng ngành.", en: "<b>P/E and P/S:</b> share price divided by earnings or sales per share. They show what you pay per unit of earnings or sales; they mean something only against the company's own history and against peers in the same industry." },
+        ] },
+        { t: "h", vi: "Những dấu hiệu cần nhìn kỹ hơn", en: "Signs that deserve a closer look" },
+        { t: "ul", items: [
+          { vi: "Doanh thu tăng nhưng dòng tiền hoạt động liên tục âm.", en: "Revenue rising while operating cash flow stays negative." },
+          { vi: "Nợ tăng nhanh hơn doanh thu hoặc lợi nhuận.", en: "Debt growing faster than revenue or profit." },
+          { vi: "Lợi nhuận phụ thuộc vào khoản thu nhập bất thường, không lặp lại.", en: "Profit that relies on one-off income that will not repeat." },
+          { vi: "Liên tục phát hành thêm cổ phiếu, làm loãng phần sở hữu của bạn.", en: "Constantly issuing new shares, diluting your ownership." },
+          { vi: "Số liệu khó hiểu hoặc thay đổi cách trình bày giữa các năm.", en: "Figures that are hard to follow or presentation that changes between years." },
+        ] },
+        { t: "note", vi: "Một tỷ số đứng riêng không kết luận được gì. Hãy so sánh qua nhiều năm và với các doanh nghiệp cùng ngành.", en: "A single ratio on its own tells you little. Compare over several years and against peers in the same industry." },
+      ],
+      take: [
+        { vi: "Đọc ba báo cáo cùng nhau: lãi kế toán khác tiền thật.", en: "Read the three statements together: accounting profit is not cash." },
+        { vi: "Luôn xem nợ và dòng tiền tự do, không chỉ lợi nhuận.", en: "Always look at debt and free cash flow, not just profit." },
+        { vi: "So sánh theo thời gian và theo ngành, không đọc tỷ số đơn lẻ.", en: "Compare over time and by industry; never read a ratio alone." },
+      ],
+    },
+    /* ---------------------------------------------------------------- 11 */
+    {
+      id: "dinh-gia-co-ban", cat: "basics", num: "11", read: 7, upd: "29/11/2026", fmt: { vi: "Bài đọc", en: "Article" },
+      title: { vi: "Định giá cơ bản: giá và giá trị", en: "Valuation basics: price versus value" },
+      sum: { vi: "Phân biệt giá với giá trị, các cách nhìn định giá thông dụng và vì sao cần biên an toàn.", en: "Telling price from value, common ways of looking at valuation and why a margin of safety matters." },
+      blocks: [
+        { t: "p", vi: "Giá là số tiền bạn phải trả hôm nay. Giá trị là thứ bạn nhận được, tức khả năng tạo ra dòng tiền của tài sản trong tương lai. Hai thứ này có thể lệch nhau rất xa và rất lâu. Định giá là nỗ lực ước lượng giá trị để so với giá.", en: "Price is what you pay today. Value is what you receive: the asset's ability to generate cash flow in the future. The two can diverge widely and for a long time. Valuation is the attempt to estimate value to compare it with price." },
+        { t: "h", vi: "Ba cách nhìn thông dụng", en: "Three common lenses" },
+        { t: "ol", items: [
+          { vi: "<b>Tỷ số định giá (P/E, P/S):</b> nhanh và dễ so sánh, nhưng dễ gây hiểu lầm nếu so khác ngành hoặc khi lợi nhuận đang ở đỉnh hay đáy chu kỳ.", en: "<b>Valuation ratios (P/E, P/S):</b> quick and easy to compare, but misleading across industries or when earnings are at a cycle peak or trough." },
+          { vi: "<b>Chiết khấu dòng tiền (DCF):</b> ước lượng dòng tiền tương lai rồi quy về hiện tại. Mạnh về lý thuyết, nhưng kết quả rất nhạy với giả định về tăng trưởng và lãi suất chiết khấu: thay đổi nhỏ trong giả định cho ra con số rất khác.", en: "<b>Discounted cash flow (DCF):</b> estimate future cash flows and bring them to the present. Strong in theory, but the result is very sensitive to growth and discount-rate assumptions: small changes give very different numbers." },
+          { vi: "<b>So với lịch sử và đối thủ:</b> doanh nghiệp đang được định giá thế nào so với chính nó trong quá khứ và so với các doanh nghiệp tương tự.", en: "<b>Against history and peers:</b> how the business is priced relative to its own past and to similar businesses." },
+        ] },
+        { t: "h", vi: "Biên an toàn", en: "Margin of safety" },
+        { t: "p", vi: "Vì mọi ước lượng đều có sai số, nhà đầu tư giá trị thường chỉ mua khi giá thấp hơn giá trị ước tính một khoảng đáng kể. Khoảng đệm đó gọi là biên an toàn. Ví dụ minh họa: nếu bạn ước tính giá trị khoảng 100 và chỉ sẵn sàng trả tối đa 70, bạn có đệm 30% cho các sai sót trong ước lượng. Con số 30% chỉ là ví dụ.", en: "Because every estimate has error, value investors typically buy only when the price is meaningfully below estimated value. That cushion is called a margin of safety. As an illustration: if you estimate value at about 100 and are only willing to pay up to 70, you have a 30% cushion for errors in your estimate. The 30% is only an example." },
+        { t: "h", vi: "Những điều cần nhớ", en: "Things to remember" },
+        { t: "ul", items: [
+          { vi: "Rẻ không có nghĩa là tốt. Doanh nghiệp suy yếu thường trông rẻ, đó là \"bẫy giá trị\".", en: "Cheap does not mean good. A deteriorating business often looks cheap: a “value trap”." },
+          { vi: "Đắt không có nghĩa là sắp giảm. Tài sản đắt có thể còn đắt hơn trong nhiều năm.", en: "Expensive does not mean about to fall. Expensive assets can stay expensive for years." },
+          { vi: "Chất lượng quan trọng ngang giá: doanh nghiệp tốt ở giá hợp lý thường bền hơn doanh nghiệp kém ở giá rẻ.", en: "Quality matters as much as price: a good business at a fair price is often more durable than a poor business at a low price." },
+          { vi: "Với tài sản không tạo dòng tiền rõ ràng, việc định giá khó và bất định hơn nhiều; hãy giảm quy mô vị thế tương ứng.", en: "For assets without a clear cash flow, valuation is much harder and more uncertain; size positions accordingly." },
+        ] },
+      ],
+      take: [
+        { vi: "Giá là thứ bạn trả, giá trị là thứ bạn nhận.", en: "Price is what you pay; value is what you get." },
+        { vi: "Mọi định giá đều có sai số, nên cần biên an toàn.", en: "Every valuation has error, hence the margin of safety." },
+        { vi: "Rẻ chưa chắc tốt, đắt chưa chắc sắp giảm.", en: "Cheap is not necessarily good, expensive is not necessarily about to fall." },
+      ],
+    },
+    /* ---------------------------------------------------------------- 12 */
+    {
+      id: "quy-chi-so-etf", cat: "basics", num: "12", read: 6, upd: "29/11/2026", fmt: { vi: "Bài đọc", en: "Article" },
+      title: { vi: "Quỹ chỉ số và ETF: đầu tư thụ động và chủ động", en: "Index funds and ETFs: passive and active investing" },
+      sum: { vi: "Quỹ chỉ số và ETF là gì, ưu và nhược điểm của đầu tư thụ động so với chủ động.", en: "What index funds and ETFs are, and the pros and cons of passive versus active investing." },
+      blocks: [
+        { t: "h", vi: "Quỹ chỉ số và ETF", en: "Index funds and ETFs" },
+        { t: "p", vi: "Quỹ chỉ số là quỹ cố gắng sao chép một chỉ số thị trường, ví dụ nhóm 500 công ty lớn của Mỹ trong S&P 500, bằng cách nắm giữ các thành phần của chỉ số đó. ETF (quỹ hoán đổi danh mục) thường là quỹ chỉ số được giao dịch trên sàn như một cổ phiếu. Khi mua một đơn vị, bạn sở hữu một phần của cả rổ tài sản.", en: "An index fund tries to replicate a market index, for example the 500 large US companies in the S&P 500, by holding its components. An ETF (exchange-traded fund) is usually an index fund that trades on an exchange like a stock. When you buy a unit you own a slice of the whole basket." },
+        { t: "h", vi: "Thụ động và chủ động", en: "Passive and active" },
+        { t: "tbl", head: [{ vi: "", en: "" }, { vi: "Thụ động", en: "Passive" }, { vi: "Chủ động", en: "Active" }],
+          rows: [
+            [{ vi: "Mục tiêu", en: "Goal" }, { vi: "Đi theo thị trường", en: "Track the market" }, { vi: "Cố gắng vượt thị trường", en: "Try to beat the market" }],
+            [{ vi: "Phí", en: "Fees" }, { vi: "Thường thấp", en: "Usually low" }, { vi: "Thường cao hơn", en: "Usually higher" }],
+            [{ vi: "Đa dạng hóa", en: "Diversification" }, { vi: "Rộng theo chỉ số", en: "Broad, by index" }, { vi: "Tùy người quản lý", en: "Depends on the manager" }],
+            [{ vi: "Rủi ro đặc thù", en: "Specific risk" }, { vi: "Chịu toàn bộ rủi ro thị trường", en: "Bears the full market risk" }, { vi: "Thêm rủi ro chọn sai và người quản lý", en: "Adds the risk of wrong picks and the manager" }],
+          ] },
+        { t: "p", vi: "Một số nghiên cứu cho thấy sau khi trừ phí, nhiều quỹ chủ động không vượt được chỉ số tương ứng trong dài hạn. Điều này không có nghĩa mọi quỹ chủ động đều kém, mà cho thấy chi phí là một rào cản có thật.", en: "Some studies find that after fees, many active funds fail to beat their benchmark over the long run. This does not mean every active fund is poor; it shows that cost is a real hurdle." },
+        { t: "h", vi: "Những điều cần kiểm tra trước khi mua", en: "What to check before buying" },
+        { t: "ul", items: [
+          { vi: "<b>Chỉ số theo dõi:</b> quỹ theo dõi gì, có tập trung vào vài công ty hoặc vài ngành không?", en: "<b>Index tracked:</b> what does the fund follow, and is it concentrated in a few companies or sectors?" },
+          { vi: "<b>Tổng chi phí:</b> phí quản lý hằng năm, chênh lệch giá mua bán, phí giao dịch.", en: "<b>Total cost:</b> annual management fee, bid-ask spread, trading fees." },
+          { vi: "<b>Sai lệch so với chỉ số</b> (tracking difference): quỹ có bám sát chỉ số không?", en: "<b>Tracking difference:</b> does the fund follow the index closely?" },
+          { vi: "<b>Cấu trúc và nơi lưu ký:</b> quỹ nắm giữ tài sản thật hay dùng sản phẩm phái sinh; ai giữ tài sản.", en: "<b>Structure and custody:</b> does the fund hold the real assets or use derivatives, and who holds the assets." },
+          { vi: "<b>Tiền tệ và thuế:</b> tài sản định giá bằng đồng tiền nào và bạn chịu thuế ra sao ở nơi cư trú.", en: "<b>Currency and tax:</b> which currency the assets are priced in and how you are taxed where you live." },
+        ] },
+        { t: "note", vi: "Quỹ chỉ số đa dạng hóa rủi ro doanh nghiệp đơn lẻ nhưng không loại bỏ rủi ro thị trường: khi thị trường giảm sâu, quỹ chỉ số cũng giảm.", en: "An index fund diversifies single-company risk but does not remove market risk: when the market falls sharply, the index fund falls too." },
+      ],
+      take: [
+        { vi: "Quỹ chỉ số và ETF cho bạn quyền sở hữu một rổ tài sản trong một lần mua.", en: "Index funds and ETFs give you a basket of assets in one purchase." },
+        { vi: "Phí là rào cản có thật của đầu tư chủ động.", en: "Fees are a real hurdle for active investing." },
+        { vi: "Đa dạng hóa không loại bỏ rủi ro thị trường.", en: "Diversification does not remove market risk." },
+      ],
+    },
+    /* ---------------------------------------------------------------- 13 */
+    {
+      id: "tam-ly-dau-tu", cat: "safety", num: "13", read: 7, upd: "29/11/2026", fmt: { vi: "Bài đọc", en: "Article" },
+      title: { vi: "Tâm lý đầu tư: những thiên kiến phổ biến", en: "Investor psychology: common biases" },
+      sum: { vi: "Sáu thiên kiến hay khiến nhà đầu tư quyết định sai, và cách chống lại từng thiên kiến bằng quy tắc.", en: "Six biases that often lead investors astray, and how to counter each with a rule." },
+      blocks: [
+        { t: "p", vi: "Hầu hết sai lầm đầu tư không đến từ thiếu thông tin mà từ cách não bộ xử lý rủi ro và mất mát. Biết tên các thiên kiến này không làm bạn miễn nhiễm, nhưng giúp bạn thiết kế quy tắc để chống lại chúng.", en: "Most investing mistakes come not from missing information but from how the brain handles risk and loss. Knowing the names of these biases does not make you immune, but it helps you design rules to counter them." },
+        { t: "tbl", head: [{ vi: "Thiên kiến", en: "Bias" }, { vi: "Biểu hiện", en: "How it shows up" }, { vi: "Quy tắc đối phó", en: "A countermeasure" }],
+          rows: [
+            [{ vi: "Né tránh mất mát", en: "Loss aversion" }, { vi: "Nỗi đau mất mát thường được ước tính mạnh hơn khoảng gấp đôi niềm vui của lợi ích tương đương; dẫn đến giữ mãi khoản lỗ hoặc bán sớm khoản lãi", en: "The pain of a loss is often estimated at roughly twice the pleasure of an equal gain; it leads to holding losers forever or selling winners too early" }, { vi: "Đặt điều kiện bán bằng văn bản trước khi mua", en: "Write sell conditions down before buying" }],
+            [{ vi: "FOMO và hành vi bầy đàn", en: "FOMO and herding" }, { vi: "Mua vì mọi người đang mua", en: "Buying because everyone is buying" }, { vi: "Chờ 48 giờ và viết luận điểm trước khi mua", en: "Wait 48 hours and write the thesis before buying" }],
+            [{ vi: "Quá tự tin", en: "Overconfidence" }, { vi: "Đánh giá quá cao khả năng dự đoán; giao dịch quá nhiều", en: "Overrating your ability to predict; trading too much" }, { vi: "Ghi nhật ký quyết định và kết quả để đối chiếu", en: "Keep a journal of decisions and outcomes to check" }],
+            [{ vi: "Neo giá", en: "Anchoring" }, { vi: "Bám vào giá mua hoặc giá đỉnh cũ làm chuẩn", en: "Fixating on your purchase price or an old peak" }, { vi: "Hỏi: nếu hôm nay có tiền mặt, tôi có mua tài sản này ở giá này không?", en: "Ask: if I held cash today, would I buy this at this price?" }],
+            [{ vi: "Thiên kiến xác nhận", en: "Confirmation bias" }, { vi: "Chỉ đọc thông tin ủng hộ quan điểm của mình", en: "Reading only information that supports your view" }, { vi: "Chủ động tìm lập luận phản bác mạnh nhất", en: "Actively look for the strongest counter-argument" }],
+            [{ vi: "Chi phí chìm", en: "Sunk cost" }, { vi: "Giữ hoặc mua thêm vì đã bỏ nhiều vào đó", en: "Holding or adding because you have put a lot in" }, { vi: "Chỉ xét tương lai: luận điểm hôm nay còn đúng không?", en: "Consider only the future: does the thesis still hold today?" }],
+          ] },
+        { t: "h", vi: "Biến quy tắc thành hệ thống", en: "Turning rules into a system" },
+        { t: "ul", items: [
+          { vi: "<b>Tự động hóa</b> những gì có thể: góp tiền định kỳ, cân bằng lại theo lịch.", en: "<b>Automate</b> what you can: regular contributions, scheduled rebalancing." },
+          { vi: "<b>Tạo ma sát</b> cho quyết định bốc đồng: đợi qua đêm, xóa ứng dụng giao dịch khỏi màn hình chính.", en: "<b>Add friction</b> to impulsive decisions: sleep on it, remove trading apps from the home screen." },
+          { vi: "<b>Giảm tần suất xem</b> giá và tin tức.", en: "<b>Check less often:</b> prices and news." },
+          { vi: "<b>Có người phản biện:</b> một người có kỷ luật sẽ hỏi bạn những câu khó.", en: "<b>Have a challenger:</b> a disciplined person who asks you the hard questions." },
+        ] },
+      ],
+      take: [
+        { vi: "Thiên kiến là mặc định của con người; hãy chống bằng quy tắc, không bằng ý chí.", en: "Bias is the human default; counter it with rules, not willpower." },
+        { vi: "Viết điều kiện mua và bán trước khi vào lệnh.", en: "Write the buy and sell conditions before entering." },
+        { vi: "Tạo ma sát cho quyết định bốc đồng.", en: "Add friction to impulsive decisions." },
+      ],
+    },
+    /* ---------------------------------------------------------------- 14 */
+    {
+      id: "nhan-dien-lua-dao", cat: "safety", num: "14", read: 6, upd: "29/11/2026", fmt: { vi: "Bài đọc", en: "Article" },
+      title: { vi: "Nhận diện lừa đảo đầu tư", en: "Spotting investment scams" },
+      sum: { vi: "Các dấu hiệu cảnh báo phổ biến và danh sách kiểm tra trước khi đưa tiền cho bất kỳ ai.", en: "Common warning signs and a checklist before you hand money to anyone." },
+      blocks: [
+        { t: "p", vi: "Lừa đảo đầu tư tồn tại ở mọi thời kỳ và mọi loại tài sản, và ngày càng tinh vi nhờ mạng xã hội và tài liệu giả. Người bị lừa không phải là người kém thông minh: kẻ lừa đảo khai thác niềm tin, sự cấp bách và mong muốn thoát khỏi khó khăn.", en: "Investment scams exist in every era and every asset class, and are getting more sophisticated through social media and forged documents. Victims are not unintelligent: scammers exploit trust, urgency and the wish to escape hardship." },
+        { t: "h", vi: "Các dấu hiệu cảnh báo", en: "Warning signs" },
+        { t: "ul", items: [
+          { vi: "<b>Cam kết lợi nhuận cao hoặc \"chắc chắn\".</b> Không có khoản đầu tư hợp pháp nào bảo đảm lợi nhuận cao mà không có rủi ro.", en: "<b>Promises of high or “guaranteed” returns.</b> No legitimate investment guarantees high returns without risk." },
+          { vi: "<b>Thúc giục.</b> \"Chỉ còn hôm nay\", \"chỉ còn vài suất\".", en: "<b>Pressure.</b> “Today only”, “only a few spots left”." },
+          { vi: "<b>Lợi nhuận đều đặn bất thường</b> mà không giải thích được nguồn gốc. Mô hình Ponzi trả lãi cho người cũ bằng tiền của người mới; vụ Madoff bị phát hiện năm 2008 liên quan đến hàng chục tỷ USD số dư không có thật.", en: "<b>Unusually steady returns</b> with no explainable source. A Ponzi scheme pays old investors with new investors' money; the Madoff case uncovered in 2008 involved tens of billions of dollars in non-existent balances." },
+          { vi: "<b>Yêu cầu nộp thêm \"phí\" hoặc \"thuế\" để rút tiền.</b> Đây là dấu hiệu rất thường gặp của nền tảng giả.", en: "<b>Demands for extra “fees” or “taxes” to withdraw.</b> A very common sign of a fake platform." },
+          { vi: "<b>Mời qua tin nhắn riêng, nhóm kín, người lạ thân thiện</b> dẫn dắt bạn sang ứng dụng hoặc trang web không rõ nguồn gốc.", en: "<b>Invitations through private messages, closed groups, friendly strangers</b> steering you to an app or site of unknown origin." },
+          { vi: "<b>Mạo danh người nổi tiếng</b> hoặc tổ chức uy tín, đôi khi bằng video giả.", en: "<b>Impersonation of famous people</b> or reputable organisations, sometimes with fake video." },
+          { vi: "<b>Không có thông tin pháp lý rõ ràng</b> hoặc giấy phép không tra cứu được tại cơ quan quản lý.", en: "<b>No clear legal information</b> or a licence that cannot be found at the regulator." },
+        ] },
+        { t: "h", vi: "Danh sách kiểm tra trước khi chuyển tiền", en: "Checklist before you transfer money" },
+        { t: "ol", items: [
+          { vi: "Tự tra tên pháp nhân và giấy phép trên sổ đăng ký của cơ quan quản lý, không dùng đường dẫn do người mời gửi.", en: "Look up the legal entity and licence yourself on the regulator's register; do not use a link the inviter sent." },
+          { vi: "Tìm cảnh báo về tên nền tảng hoặc người mời trên các trang của cơ quan quản lý và báo chí uy tín.", en: "Search for warnings about the platform or inviter on regulators' pages and reputable press." },
+          { vi: "Hỏi: tiền kiếm được từ đâu, ai là bên giữ tiền của tôi, tôi rút bằng cách nào?", en: "Ask: where does the return come from, who holds my money, how do I withdraw?" },
+          { vi: "Thử rút một khoản nhỏ trước, và chú ý nếu bị chặn hoặc bị đòi thêm phí.", en: "Test a small withdrawal first, and watch for blocks or extra fee demands." },
+          { vi: "Không bao giờ chia sẻ mật khẩu, mã xác thực hay cụm từ khôi phục ví với bất kỳ ai.", en: "Never share passwords, authentication codes or wallet recovery phrases with anyone." },
+        ] },
+        { t: "note", vi: "Nếu bạn nghi ngờ mình đã bị lừa: dừng chuyển tiền ngay, giữ lại toàn bộ tin nhắn và chứng từ, và liên hệ ngân hàng cùng cơ quan chức năng tại nơi bạn sống.", en: "If you suspect you have been scammed: stop sending money at once, keep all messages and receipts, and contact your bank and the authorities where you live." },
+      ],
+      take: [
+        { vi: "Lợi nhuận cao “chắc chắn” là dấu hiệu cảnh báo đỏ.", en: "“Guaranteed” high returns are a red flag." },
+        { vi: "Tự tra giấy phép, đừng dùng đường dẫn do người mời gửi.", en: "Check licences yourself; do not use links the inviter sends." },
+        { vi: "Bị đòi thêm phí để rút tiền là dấu hiệu nền tảng giả.", en: "Being asked for extra fees to withdraw signals a fake platform." },
+      ],
+    },
+    /* ---------------------------------------------------------------- 15 */
+    {
+      id: "an-toan-tai-san-so", cat: "safety", num: "15", read: 7, upd: "29/11/2026", fmt: { vi: "Bài đọc", en: "Article" },
+      title: { vi: "An toàn khi dùng sàn giao dịch và tài sản số", en: "Staying safe on exchanges and with digital assets" },
+      sum: { vi: "Danh sách kiểm tra bảo mật tài khoản, lựa chọn nền tảng và cách giảm rủi ro khi giữ tài sản trên sàn.", en: "A checklist for account security, choosing a platform and reducing risk when holding assets on an exchange." },
+      blocks: [
+        { t: "p", vi: "Khi giữ tài sản trên một sàn giao dịch, bạn đối mặt hai nhóm rủi ro: rủi ro bên thứ ba (sàn gặp sự cố, bị tấn công hoặc phá sản) và rủi ro cá nhân (tài khoản của bạn bị chiếm đoạt hoặc bạn bị lừa). Cả hai đều có thể giảm bớt bằng thói quen cụ thể.", en: "Holding assets on an exchange exposes you to two kinds of risk: third-party risk (the exchange has an incident, is hacked or fails) and personal risk (your account is taken over or you are scammed). Both can be reduced with specific habits." },
+        { t: "h", vi: "Bảo mật tài khoản", en: "Securing your account" },
+        { t: "ul", items: [
+          { vi: "Dùng mật khẩu dài, riêng biệt cho từng dịch vụ, lưu bằng trình quản lý mật khẩu.", en: "Use long, unique passwords for each service, stored in a password manager." },
+          { vi: "Bật xác thực hai lớp bằng ứng dụng xác thực hoặc khóa bảo mật; tránh dùng tin nhắn SMS khi có lựa chọn khác, vì SIM có thể bị chiếm.", en: "Turn on two-factor authentication with an authenticator app or security key; avoid SMS where there is an alternative, because SIMs can be hijacked." },
+          { vi: "Dùng một địa chỉ email riêng, được bảo vệ tốt, cho tài khoản đầu tư.", en: "Use a separate, well-protected email address for investment accounts." },
+          { vi: "Bật các tính năng của sàn như mã chống lừa đảo trong email, danh sách địa chỉ rút tiền được phép, và giới hạn rút.", en: "Enable platform features such as an anti-phishing code in emails, a withdrawal address allowlist and withdrawal limits." },
+          { vi: "Chỉ vào sàn bằng ứng dụng chính thức hoặc đường dẫn bạn tự lưu; cẩn thận với quảng cáo và đường dẫn giả.", en: "Reach the exchange only through the official app or a link you saved yourself; beware of ads and spoofed links." },
+        ] },
+        { t: "h", vi: "Chọn và đánh giá nền tảng", en: "Choosing and evaluating a platform" },
+        { t: "ul", items: [
+          { vi: "<b>Pháp lý:</b> pháp nhân nào phục vụ bạn, ở quốc gia nào, có giấy phép hay đăng ký nào, và giấy phép đó có phạm vi dịch vụ đến đâu. Tra cứu trên sổ đăng ký của cơ quan quản lý.", en: "<b>Regulation:</b> which legal entity serves you, in which country, with which licence or registration, and what services that licence covers. Check the regulator's register." },
+          { vi: "<b>Lịch sử và minh bạch:</b> thời gian hoạt động, sự cố bảo mật trước đây, cách xử lý với người dùng.", en: "<b>Track record and transparency:</b> time in operation, past security incidents, how users were treated." },
+          { vi: "<b>Bằng chứng dự trữ:</b> một số sàn công bố bằng chứng dự trữ. Hãy hiểu rằng nó chỉ là một phần bức tranh nếu không cho thấy cả nghĩa vụ phải trả.", en: "<b>Proof of reserves:</b> some exchanges publish it. Understand that it is only part of the picture if it does not show liabilities as well." },
+          { vi: "<b>Chi phí và thanh khoản:</b> phí, độ sâu sổ lệnh, tốc độ nạp rút.", en: "<b>Costs and liquidity:</b> fees, order-book depth, deposit and withdrawal speed." },
+        ] },
+        { t: "h", vi: "Giảm rủi ro khi giữ tài sản trên sàn", en: "Reducing risk when holding assets on an exchange" },
+        { t: "p", vi: "Sự sụp đổ của sàn FTX vào tháng 11 năm 2022 cho thấy việc để toàn bộ tài sản ở một bên giữ là rủi ro thật. Hãy chỉ để trên sàn số tiền bạn cần cho giao dịch, chia tài sản giữa nhiều nơi nếu quy mô lớn, và cân nhắc tự lưu ký đối với phần dài hạn nếu bạn hiểu rõ cách bảo quản. Tự lưu ký chuyển trách nhiệm sang bạn: mất cụm từ khôi phục thì không ai giúp được.", en: "The collapse of the FTX exchange in November 2022 showed that leaving all assets with a single custodian is a real risk. Keep on an exchange only what you need for trading, split larger holdings across places, and consider self-custody for the long-term portion if you fully understand how to safeguard it. Self-custody moves responsibility to you: if you lose the recovery phrase, nobody can help." },
+        { t: "note", vi: "Quy tắc đơn giản: chỉ để trên sàn số tiền mà bạn chấp nhận có thể phải chờ lâu để lấy lại, hoặc mất, mà không ảnh hưởng đến cuộc sống.", en: "A simple rule: keep on an exchange only what you could accept waiting a long time to recover, or losing, without affecting your life." },
+      ],
+      take: [
+        { vi: "Bật xác thực hai lớp bằng ứng dụng, dùng mật khẩu riêng cho từng dịch vụ.", en: "Enable app-based two-factor authentication and use a unique password for each service." },
+        { vi: "Tự tra giấy phép của pháp nhân phục vụ bạn.", en: "Check the licence of the entity serving you yourself." },
+        { vi: "Đừng để toàn bộ tài sản ở một nơi.", en: "Do not keep all your assets in one place." },
+      ],
+    },
+    /* ---------------------------------------------------------------- 16 */
+    {
+      id: "xstocks-okx", cat: "data", num: "16", read: 6, upd: "14/11/2026", fmt: { vi: "PDF · 7 trang", en: "PDF · 7 pages" },
       title: { vi: "Bảng sàng lọc cổ phiếu xStocks trên OKX: cách đọc", en: "OKX xStocks screening table: how to read it" },
       sum: { vi: "Tài liệu PDF phân loại các cổ phiếu token hóa trên OKX theo điểm, kèm hướng dẫn đọc và những giới hạn cần nhớ.", en: "A PDF that scores tokenised stocks on OKX, with a guide to reading it and the limits to keep in mind." },
       blocks: [
@@ -373,7 +628,7 @@
       case "note": return `<p class="lr-note">${tx(b)}</p>`;
       case "ul": return `<ul>${b.items.map(i => `<li>${tx(i)}</li>`).join("")}</ul>`;
       case "ol": return `<ol>${b.items.map(i => `<li>${tx(i)}</li>`).join("")}</ol>`;
-      case "tbl": return `<div class="lr-tbl"><table><thead><tr>${b.head.map(h => `<th>${tx(h)}</th>`).join("")}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${tx(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+      case "tbl": return `<div class="lr-tbl"><table><thead><tr>${b.head.map(h => `<th>${tx(h)}</th>`).join("")}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map((c, k) => `<td data-l="${esc(tx(b.head[k]))}">${tx(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
       case "dl": return `<p class="lr-dl"><a class="btn btn-primary" href="${esc(b.href)}" target="_blank" rel="noopener" download>${tx(b)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></a></p>`;
       default: return "";
     }

@@ -1852,3 +1852,13 @@ html.lib-lock{overflow:hidden}
 @media(max-width:560px){.lr-nav{grid-template-columns:1fr}.lr-nav .nx{align-items:flex-start;text-align:left}.libr-brand{display:none}}
 .lr-body ul,.lr-take ul{list-style:disc}
 .lr-body ol{list-style:decimal}
+@media(max-width:640px){
+  .lr-tbl{overflow:visible}
+  .lr-tbl table{min-width:0;display:block}
+  .lr-tbl thead{display:none}
+  .lr-tbl tbody,.lr-tbl tr{display:block}
+  .lr-tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+  .lr-tbl tr:last-child{border-bottom:0}
+  .lr-tbl td{display:block;padding:4px 16px;border:0}
+  .lr-tbl td[data-l]:not(:first-child):not([data-l=""])::before{content:attr(data-l);display:block;margin-bottom:2px;font:500 .64rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--label)}
+}
