@@ -1788,3 +1788,5 @@ h1:not(.split),.sec-head h2:not(.split),.big-quote:not(.split),.cn-h:not(.split)
   .xr-facts{grid-column:1 / -1;grid-template-columns:1fr;gap:14px}
   .xr-f{padding-left:0;border-left:0;border-top:1px solid var(--line);padding-top:12px}
 }
+.xr-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+@media(max-width:560px){.xr-btns{flex-direction:column}.xr-btns .btn{width:100%}}

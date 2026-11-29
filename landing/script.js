@@ -14,7 +14,8 @@ const SITE = {
     telegram: "https://t.me/",   // nút "Kết nối qua Telegram" — ĐANG LÀ LINK TẠM (trang chủ Telegram). Thay bằng link thật, ví dụ "https://t.me/ten_cua_ban"; để "" để ẩn nút
     community: "",   // nút "Join The Community"
     website: "",     // nút "Visit WISTONE CAPITAL"
-    okxRef: "",      // link giới thiệu (referral) OKX của bạn: nút "Đăng ký OKX" trong mục Xếp hạng sàn crypto. Để "" thì nút (và dòng công bố) ẩn hẳn.
+    okxRef: "https://okx.com/join/WISTONE",   // link giới thiệu OKX: nút "Đăng ký OKX" trong mục Xếp hạng sàn crypto (link nằm trong nút, không hiện thành chữ). Để "" thì nút ẩn.
+    binanceRef: "https://www.binance.com/register?ref=WISTONE",   // link giới thiệu Binance: nút "Đăng ký Binance". Để "" thì nút ẩn. Cả hai trống thì cả khối CTA và dòng công bố ẩn.
   },
 
   // ===== MẠNG XÃ HỘI — nơi DUY NHẤT quản lý link =====
@@ -299,8 +300,11 @@ if (hoverOk && !reduce) {
   });
 
   // Xếp hạng sàn crypto: nút "Đăng ký OKX" chỉ hiện khi đã điền link giới thiệu https hợp lệ
-  const okx = val(L.okxRef), okxBox = $("#xrCta");
-  if (okxBox && /^https:\/\//i.test(okx)) { $("#xrOkx").href = okx; okxBox.hidden = false; }
+  const okxBox = $("#xrCta");
+  if (okxBox) {
+    [["#xrOkx", L.okxRef], ["#xrBinance", L.binanceRef]].forEach(([sel, v]) => { const u = val(v), a = $(sel); if (a && /^https:\/\//i.test(u)) { a.href = u; a.hidden = false; } });
+    okxBox.hidden = !$$("a", okxBox).some(a => !a.hidden);
+  }
 
   // Mọi nút "Kết nối" (header, menu, hero, Triết lý) mở thẳng Telegram. Chưa điền link thì giữ nguyên: cuộn tới mục Kết nối.
   const tg = val(L.telegram);
