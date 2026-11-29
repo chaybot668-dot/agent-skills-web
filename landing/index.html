@@ -42,7 +42,7 @@ if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matche
 d.setAttribute('data-theme',t);d.style.colorScheme=t;
 var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#F4F1E9':'#08090A';})();
 </script>
-<link rel="stylesheet" href="style.css?v=20261129s">
+<link rel="stylesheet" href="style.css?v=20261129u">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"WISTONE CAPITAL","url":"https://chaybot668-dot.github.io/agent-skills-web/","logo":"https://chaybot668-dot.github.io/agent-skills-web/img/icon-512.png","description":"Wistone Capital provides investment knowledge, educational resources, platform reviews and insights for long-term investors.","knowsAbout":["Investment education","Long-term investing","Portfolio management","Asset allocation","Wealth building","Financial knowledge"]}
@@ -65,8 +65,8 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
       <a href="#journey" data-i18n data-vi="Thư viện đầu tư">Investment Library</a>
       <a href="#approach" data-i18n data-vi="Tài nguyên">Resources</a>
       <a href="#achievements" data-i18n data-vi="Xếp hạng nền tảng">Platform Rankings</a>
-      <a href="#community" id="navCommunity" hidden data-i18n data-vi="Cộng đồng">Community</a>
       <a href="#founder" data-i18n data-vi="Giới thiệu">About</a>
+      <a href="#community" id="navCommunity" hidden data-i18n data-vi="Cộng đồng">Community</a>
       <a href="#connect" class="btn btn-primary menu-cta" data-i18n data-vi="Liên hệ">Contact</a>
     </nav>
     <div class="nav-end">
@@ -158,7 +158,81 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
   </div>
 </section>
 
-<!-- ============ 05 PLATFORM RANKINGS ============ -->
+<!-- ============ 04 INVESTMENT LIBRARY ============ -->
+<section class="section alt" id="journey">
+  <div class="amb amb-r" aria-hidden="true"></div>
+  <div class="container">
+    <header class="sec-head reveal">
+      <p class="eyebrow" data-i18n data-vi="Thư viện đầu tư">Investment Library</p>
+      <h2 data-i18n data-vi="Tri thức, <em>được hệ thống hóa</em>.">Knowledge, <em>organised</em>.</h2>
+      <p class="lead" data-i18n data-vi="Kho tài liệu đọc trực tuyến về quy tắc đầu tư, phân bổ vốn và dòng tiền, cùng cách hành xử khi khủng hoảng, khi thị trường tăng và khi thị trường giảm. Tất cả đều miễn phí.">An online library on investing rules, capital allocation and cash flow, and how to behave in a crisis, in a rising market and in a falling one. All of it is free.</p>
+    </header>
+    <div class="lib-filters reveal" id="libFilters" role="group" aria-label="Categories"></div>
+    <div class="lib-grid" id="libGrid"></div>
+    <p class="fine reveal" data-i18n data-vi="Tài liệu chỉ nhằm mục đích giáo dục, không phải lời khuyên đầu tư. Thư viện sẽ được bổ sung thêm theo thời gian.">Documents are for education only and are not investment advice. The library will keep growing over time.</p>
+  </div>
+</section>
+
+<!-- ============ 05 INVESTMENT RESOURCES · 5 STEPS ============ -->
+<section class="section method" id="approach">
+  <div class="container">
+    <header class="sec-head reveal">
+      <p class="eyebrow" data-i18n data-vi="Tài nguyên đầu tư">Investment Resources</p>
+      <h2 data-i18n data-vi="Năm bước hướng tới <em>đầu tư dài hạn</em>">Five steps toward <em>long-term investing</em></h2>
+      <p class="lead" data-i18n data-vi="Chia sẻ kiến thức về quản lý tài sản, phân bổ vốn, nghiên cứu thị trường, đánh giá doanh nghiệp và xây dựng chiến lược đầu tư dài hạn.">Knowledge on wealth management, capital allocation, market research, business evaluation and building a long-term investment strategy.</p>
+    </header>
+    <ol class="method-tl" id="methodTl">
+      <li class="mt-step mt-l">
+        <span class="mt-node" aria-hidden="true"></span>
+        <div class="mt-slot"><article class="mt-card glass">
+          <span class="mt-num" aria-hidden="true">01</span>
+          <p class="mt-tag" data-i18n data-vi="Bước 01">Step 01</p>
+          <h3 data-i18n data-vi="Nền tảng">Foundation</h3>
+          <p class="mt-desc" data-i18n data-vi="Xây dựng nền tảng về tài chính cá nhân, thị trường tài chính và cách giá trị được tạo ra.">Build a base in personal finance, financial markets and how value is created.</p>
+        </article></div>
+      </li>
+      <li class="mt-step mt-r">
+        <span class="mt-node" aria-hidden="true"></span>
+        <div class="mt-slot"><article class="mt-card glass">
+          <span class="mt-num" aria-hidden="true">02</span>
+          <p class="mt-tag" data-i18n data-vi="Bước 02">Step 02</p>
+          <h3 data-i18n data-vi="Nghiên cứu">Research</h3>
+          <p class="mt-desc" data-i18n data-vi="Nghiên cứu doanh nghiệp và tài sản: báo cáo tài chính, chất lượng, định giá và rủi ro.">Study businesses and assets: financial statements, quality, valuation and risk.</p>
+        </article></div>
+      </li>
+      <li class="mt-step mt-l">
+        <span class="mt-node" aria-hidden="true"></span>
+        <div class="mt-slot"><article class="mt-card glass">
+          <span class="mt-num" aria-hidden="true">03</span>
+          <p class="mt-tag" data-i18n data-vi="Bước 03">Step 03</p>
+          <h3 data-i18n data-vi="Phân bổ">Allocation</h3>
+          <p class="mt-desc" data-i18n data-vi="Quyết định cách phân bổ vốn giữa các tài sản theo mục tiêu và khả năng chịu rủi ro.">Decide how capital is divided across assets according to goals and risk tolerance.</p>
+        </article></div>
+      </li>
+      <li class="mt-step mt-r">
+        <span class="mt-node" aria-hidden="true"></span>
+        <div class="mt-slot"><article class="mt-card glass">
+          <span class="mt-num" aria-hidden="true">04</span>
+          <p class="mt-tag" data-i18n data-vi="Bước 04">Step 04</p>
+          <h3 data-i18n data-vi="Kỷ luật">Discipline</h3>
+          <p class="mt-desc" data-i18n data-vi="Giữ vững kế hoạch qua các chu kỳ thị trường, không phản ứng theo biến động ngắn hạn.">Stay with the plan through market cycles, without reacting to short-term noise.</p>
+        </article></div>
+      </li>
+      <li class="mt-step mt-l">
+        <span class="mt-node" aria-hidden="true"></span>
+        <div class="mt-slot"><article class="mt-card glass">
+          <span class="mt-num" aria-hidden="true">05</span>
+          <p class="mt-tag" data-i18n data-vi="Bước 05">Step 05</p>
+          <h3 data-i18n data-vi="Đánh giá">Review</h3>
+          <p class="mt-desc" data-i18n data-vi="Định kỳ rà soát danh mục, rút kinh nghiệm từ sai sót và điều chỉnh dựa trên bằng chứng.">Review the portfolio periodically, learn from mistakes and adjust with evidence.</p>
+        </article></div>
+      </li>
+    </ol>
+    <div class="sec-cta reveal"><a href="#ebook" class="btn btn-ghost btn-lg" data-i18n data-vi="Nhận tài liệu miễn phí">Get Free Resources</a></div>
+  </div>
+</section>
+
+<!-- ============ 06 PLATFORM RANKINGS ============ -->
 <section class="section alt" id="achievements">
   <div class="amb amb-l" aria-hidden="true"></div>
   <div class="container">
@@ -283,22 +357,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
   </div>
 </section>
 
-<!-- ============ 04 INVESTMENT LIBRARY ============ -->
-<section class="section" id="journey">
-  <div class="amb amb-r" aria-hidden="true"></div>
-  <div class="container">
-    <header class="sec-head reveal">
-      <p class="eyebrow" data-i18n data-vi="Thư viện đầu tư">Investment Library</p>
-      <h2 data-i18n data-vi="Tri thức, <em>được hệ thống hóa</em>.">Knowledge, <em>organised</em>.</h2>
-      <p class="lead" data-i18n data-vi="Kho tài liệu đọc trực tuyến về quy tắc đầu tư, phân bổ vốn và dòng tiền, cùng cách hành xử khi khủng hoảng, khi thị trường tăng và khi thị trường giảm. Tất cả đều miễn phí.">An online library on investing rules, capital allocation and cash flow, and how to behave in a crisis, in a rising market and in a falling one. All of it is free.</p>
-    </header>
-    <div class="lib-filters reveal" id="libFilters" role="group" aria-label="Categories"></div>
-    <div class="lib-grid" id="libGrid"></div>
-    <p class="fine reveal" data-i18n data-vi="Tài liệu chỉ nhằm mục đích giáo dục, không phải lời khuyên đầu tư. Thư viện sẽ được bổ sung thêm theo thời gian.">Documents are for education only and are not investment advice. The library will keep growing over time.</p>
-  </div>
-</section>
-
-<!-- ============ 06 PHILOSOPHY ============ -->
+<!-- ============ 07 PHILOSOPHY ============ -->
 <section class="section philosophy" id="philosophy">
   <div class="container">
     <p class="eyebrow center-t reveal" data-i18n data-vi="Triết lý của chúng tôi">Our Philosophy</p>
@@ -322,66 +381,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
   </div>
 </section>
 
-<!-- ============ 07 INVESTMENT RESOURCES · 5 STEPS ============ -->
-<section class="section alt method" id="approach">
-  <div class="container">
-    <header class="sec-head reveal">
-      <p class="eyebrow" data-i18n data-vi="Tài nguyên đầu tư">Investment Resources</p>
-      <h2 data-i18n data-vi="Năm bước hướng tới <em>đầu tư dài hạn</em>">Five steps toward <em>long-term investing</em></h2>
-      <p class="lead" data-i18n data-vi="Chia sẻ kiến thức về quản lý tài sản, phân bổ vốn, nghiên cứu thị trường, đánh giá doanh nghiệp và xây dựng chiến lược đầu tư dài hạn.">Knowledge on wealth management, capital allocation, market research, business evaluation and building a long-term investment strategy.</p>
-    </header>
-    <ol class="method-tl" id="methodTl">
-      <li class="mt-step mt-l">
-        <span class="mt-node" aria-hidden="true"></span>
-        <div class="mt-slot"><article class="mt-card glass">
-          <span class="mt-num" aria-hidden="true">01</span>
-          <p class="mt-tag" data-i18n data-vi="Bước 01">Step 01</p>
-          <h3 data-i18n data-vi="Nền tảng">Foundation</h3>
-          <p class="mt-desc" data-i18n data-vi="Xây dựng nền tảng về tài chính cá nhân, thị trường tài chính và cách giá trị được tạo ra.">Build a base in personal finance, financial markets and how value is created.</p>
-        </article></div>
-      </li>
-      <li class="mt-step mt-r">
-        <span class="mt-node" aria-hidden="true"></span>
-        <div class="mt-slot"><article class="mt-card glass">
-          <span class="mt-num" aria-hidden="true">02</span>
-          <p class="mt-tag" data-i18n data-vi="Bước 02">Step 02</p>
-          <h3 data-i18n data-vi="Nghiên cứu">Research</h3>
-          <p class="mt-desc" data-i18n data-vi="Nghiên cứu doanh nghiệp và tài sản: báo cáo tài chính, chất lượng, định giá và rủi ro.">Study businesses and assets: financial statements, quality, valuation and risk.</p>
-        </article></div>
-      </li>
-      <li class="mt-step mt-l">
-        <span class="mt-node" aria-hidden="true"></span>
-        <div class="mt-slot"><article class="mt-card glass">
-          <span class="mt-num" aria-hidden="true">03</span>
-          <p class="mt-tag" data-i18n data-vi="Bước 03">Step 03</p>
-          <h3 data-i18n data-vi="Phân bổ">Allocation</h3>
-          <p class="mt-desc" data-i18n data-vi="Quyết định cách phân bổ vốn giữa các tài sản theo mục tiêu và khả năng chịu rủi ro.">Decide how capital is divided across assets according to goals and risk tolerance.</p>
-        </article></div>
-      </li>
-      <li class="mt-step mt-r">
-        <span class="mt-node" aria-hidden="true"></span>
-        <div class="mt-slot"><article class="mt-card glass">
-          <span class="mt-num" aria-hidden="true">04</span>
-          <p class="mt-tag" data-i18n data-vi="Bước 04">Step 04</p>
-          <h3 data-i18n data-vi="Kỷ luật">Discipline</h3>
-          <p class="mt-desc" data-i18n data-vi="Giữ vững kế hoạch qua các chu kỳ thị trường, không phản ứng theo biến động ngắn hạn.">Stay with the plan through market cycles, without reacting to short-term noise.</p>
-        </article></div>
-      </li>
-      <li class="mt-step mt-l">
-        <span class="mt-node" aria-hidden="true"></span>
-        <div class="mt-slot"><article class="mt-card glass">
-          <span class="mt-num" aria-hidden="true">05</span>
-          <p class="mt-tag" data-i18n data-vi="Bước 05">Step 05</p>
-          <h3 data-i18n data-vi="Đánh giá">Review</h3>
-          <p class="mt-desc" data-i18n data-vi="Định kỳ rà soát danh mục, rút kinh nghiệm từ sai sót và điều chỉnh dựa trên bằng chứng.">Review the portfolio periodically, learn from mistakes and adjust with evidence.</p>
-        </article></div>
-      </li>
-    </ol>
-    <div class="sec-cta reveal"><a href="#ebook" class="btn btn-ghost btn-lg" data-i18n data-vi="Nhận tài liệu miễn phí">Get Free Resources</a></div>
-  </div>
-</section>
-
-<!-- ============ 02 ABOUT · INTRODUCTION ============ -->
+<!-- ============ 08 ABOUT · INTRODUCTION ============ -->
 <section class="section founder" id="founder">
   <div class="container fs-wrap">
     <header class="fs-open">
@@ -489,8 +489,8 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
   </div>
 </section>
 
-<!-- ============ SOCIAL ECOSYSTEM ============ -->
-<section class="section" id="community" hidden>
+<!-- ============ 09 COMMUNITY ============ -->
+<section class="section alt" id="community" hidden>
   <div class="container">
     <header class="sec-head reveal">
       <p class="eyebrow" data-i18n data-vi="Cộng đồng">Community</p>
@@ -501,8 +501,8 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
   </div>
 </section>
 
-<!-- ============ EBOOK (đăng ký nhận ebook qua email tự động; chỉ hiện khi đã cấu hình SITE.ebook.formAction) ============ -->
-<section class="section alt ebook" id="ebook" hidden>
+<!-- ============ 10 FREE RESOURCES (đăng ký nhận ebook qua email tự động; chỉ hiện khi đã cấu hình SITE.ebook.formAction) ============ -->
+<section class="section ebook" id="ebook" hidden>
   <div class="container eb-in">
     <div class="eb-copy">
       <p class="eyebrow reveal" data-i18n data-vi="Tài liệu miễn phí">Free resources</p>
@@ -526,7 +526,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
   </div>
 </section>
 
-<!-- ============ 08 CONNECT ============ -->
+<!-- ============ 11 CONNECT ============ -->
 <section class="section connect" id="connect">
   <div class="connect-art" aria-hidden="true"></div>
   <div class="container connect-in">
@@ -564,7 +564,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
 
 </main>
 
-<!-- ============ 09 FOOTER ============ -->
+<!-- ============ 12 FOOTER ============ -->
 <footer class="footer">
   <div class="container">
     <div class="foot-grid">
@@ -584,8 +584,8 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
         <a href="#journey" data-i18n data-vi="Thư viện đầu tư">Investment Library</a>
         <a href="#approach" data-i18n data-vi="Tài nguyên">Resources</a>
         <a href="#achievements" data-i18n data-vi="Xếp hạng nền tảng">Platform Rankings</a>
-        <a href="#community" id="footCommunity" hidden data-i18n data-vi="Cộng đồng">Community</a>
         <a href="#founder" data-i18n data-vi="Giới thiệu">About</a>
+        <a href="#community" id="footCommunity" hidden data-i18n data-vi="Cộng đồng">Community</a>
         <a href="#connect" data-i18n data-vi="Liên hệ">Contact</a>
       </nav>
     </div>
@@ -621,7 +621,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
   <img id="lbImg" alt="">
 </div>
 
-<script src="script.js?v=20261129s"></script>
-<script src="library.js?v=20261129s"></script>
+<script src="script.js?v=20261129u"></script>
+<script src="library.js?v=20261129u"></script>
 </body>
 </html>
