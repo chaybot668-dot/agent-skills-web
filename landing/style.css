@@ -1902,3 +1902,6 @@ html.lib-lock{overflow:hidden}
 .xr-preview{margin-top:0}
 .ebook-inline{margin-top:clamp(56px,7vw,96px);padding-top:clamp(40px,5vw,72px);border-top:1px solid var(--line)}
 .ebook-inline[hidden]{display:none}
+/* Khối "tài liệu miễn phí" dạng nút dẫn tới thư viện */
+.eb-cta{grid-template-columns:1fr}
+.eb-cta .eb-copy .eyebrow{order:0}.eb-cta .eb-copy h2{order:1}.eb-cta .eb-copy .lead{order:2}.eb-cta .eb-copy p:not(.eyebrow):not(.lead):not(.fine){order:3;margin-top:22px}.eb-cta .eb-copy .fine{order:4}
