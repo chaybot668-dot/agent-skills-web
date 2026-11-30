@@ -42,7 +42,7 @@ if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matche
 d.setAttribute('data-theme',t);d.style.colorScheme=t;
 var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#F4F1E9':'#08090A';})();
 </script>
-<link rel="stylesheet" href="style.css?v=20261130q">
+<link rel="stylesheet" href="style.css?v=20261130r">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"WISTONE CAPITAL","url":"https://wistonecapital.com/","logo":"https://wistonecapital.com/img/icon-512.png","description":"Wistone Capital provides investment knowledge, educational resources, platform reviews and insights for long-term investors.","knowsAbout":["Investment education","Long-term investing","Portfolio management","Asset allocation","Wealth building","Financial knowledge"]}
@@ -62,12 +62,12 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
     </a>
     <nav class="menu" id="menu" aria-label="Primary">
       <a href="index.html" data-i18n data-vi="Trang chủ">Home</a>
-      <a href="index.html#journey" data-i18n data-vi="Thư viện đầu tư">Investment Library</a>
-      <a href="index.html#approach" data-i18n data-vi="Tài nguyên">Resources</a>
-      <a href="index.html#achievements" data-i18n data-vi="Xếp hạng nền tảng">Platform Rankings</a>
-      <a href="index.html#founder" data-i18n data-vi="Giới thiệu">About</a>
+      <a href="index.html#library" data-i18n data-vi="Thư viện đầu tư">Investment Library</a>
+      <a href="index.html#resources" data-i18n data-vi="Tài nguyên">Resources</a>
+      <a href="index.html#rankings" data-i18n data-vi="Xếp hạng nền tảng">Platform Rankings</a>
+      <a href="index.html#about" data-i18n data-vi="Giới thiệu">About</a>
       <a href="index.html#community" id="navCommunity" hidden data-i18n data-vi="Cộng đồng">Community</a>
-      <a href="index.html#connect" class="btn btn-primary menu-cta" data-i18n data-vi="Liên hệ">Contact</a>
+      <a href="account.html" class="btn btn-primary menu-cta" data-acct data-i18n data-vi="Đăng nhập">Sign in</a>
     </nav>
     <div class="nav-end">
       <ul class="soc-row nav-soc" id="navSocial" aria-label="Social media" hidden></ul>
@@ -79,7 +79,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
           <li role="option" data-lang="vi" tabindex="-1"><span class="lc">VI</span><span class="ln">Tiếng Việt</span><svg class="lang-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li>
         </ul>
       </div>
-      <a href="index.html#connect" class="btn btn-primary btn-sm nav-cta" data-i18n data-vi="Liên hệ">Contact</a>
+      <a href="account.html" class="btn btn-primary btn-sm nav-cta" data-acct data-i18n data-vi="Đăng nhập">Sign in</a>
       <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     </div>
   </div>
@@ -139,12 +139,12 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
       <nav class="foot-nav" aria-label="Footer">
         <h3 data-i18n data-vi="Điều hướng">Navigate</h3>
         <a href="index.html" data-i18n data-vi="Trang chủ">Home</a>
-        <a href="index.html#journey" data-i18n data-vi="Thư viện đầu tư">Investment Library</a>
-        <a href="index.html#approach" data-i18n data-vi="Tài nguyên">Resources</a>
-        <a href="index.html#achievements" data-i18n data-vi="Xếp hạng nền tảng">Platform Rankings</a>
-        <a href="index.html#founder" data-i18n data-vi="Giới thiệu">About</a>
+        <a href="index.html#library" data-i18n data-vi="Thư viện đầu tư">Investment Library</a>
+        <a href="index.html#resources" data-i18n data-vi="Tài nguyên">Resources</a>
+        <a href="index.html#rankings" data-i18n data-vi="Xếp hạng nền tảng">Platform Rankings</a>
+        <a href="index.html#about" data-i18n data-vi="Giới thiệu">About</a>
         <a href="index.html#community" id="footCommunity" hidden data-i18n data-vi="Cộng đồng">Community</a>
-        <a href="index.html#connect" data-i18n data-vi="Liên hệ">Contact</a>
+        <a href="index.html#contact" data-i18n data-vi="Liên hệ">Contact</a>
         <a href="account.html" data-i18n data-vi="Khu thành viên">Member area</a>
         <a href="privacy.html" data-i18n data-vi="Quyền riêng tư">Privacy</a>
         <a href="terms.html" data-i18n data-vi="Điều khoản">Terms</a>
@@ -172,7 +172,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
   <img id="lbImg" alt="">
 </div>
 
-<script src="script.js?v=20261130q"></script>
+<script src="script.js?v=20261130r"></script>
 
 </body>
 </html>

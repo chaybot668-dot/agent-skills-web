@@ -3767,7 +3767,7 @@
   };
   const commBlock = () => {
     const u = commUrl();
-    const attrs = u ? `href="${esc(u)}" target="_blank" rel="noopener noreferrer"` : `href="#connect" data-close="1"`;
+    const attrs = u ? `href="${esc(u)}" target="_blank" rel="noopener noreferrer"` : `href="#contact" data-close="1"`;
     return `<aside class="lr-comm"><div><b>${esc(tx(L.comm))}</b><span>${esc(tx(L.commSub))}</span></div>` +
       `<a class="btn btn-primary" ${attrs}>${esc(tx(L.commBtn))}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></aside>`;
   };
@@ -3800,7 +3800,7 @@
     if (reader.hidden) return;
     reader.hidden = true; openId = null;
     document.documentElement.classList.remove("lib-lock");
-    if (!fromPop && /^#doc-/.test(location.hash)) { try { history.pushState({}, "", location.pathname + location.search + (FULL ? "#library" : "#journey")); } catch { } }
+    if (!fromPop && /^#doc-/.test(location.hash)) { try { history.pushState({}, "", location.pathname + location.search + "#library"); } catch { } }
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   };
 

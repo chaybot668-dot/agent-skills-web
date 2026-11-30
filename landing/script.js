@@ -98,6 +98,28 @@ const I18N = {
   I18N.set = set;
 })();
 
+/* ---------- Mã neo cũ -> mới (giữ cho các liên kết đã chia sẻ trước đây) + nút Đăng nhập / Tài khoản ---------- */
+(function legacyAnchorsAndAccount() {
+  const MAP = { journey: "library", approach: "resources", achievements: "rankings", founder: "about", connect: "contact", ebook: "free-resources" };
+  const fix = () => {
+    const h = location.hash.slice(1);
+    if (!MAP[h] || !document.getElementById(MAP[h])) return;
+    try { history.replaceState(null, "", location.pathname + location.search + "#" + MAP[h]); } catch { }
+    const el = document.getElementById(MAP[h]); if (el) setTimeout(() => el.scrollIntoView(), 60);
+  };
+  fix(); addEventListener("hashchange", fix);
+  // Đã đăng nhập (có phiên Supabase trong trình duyệt) thì nút đổi thành "Tài khoản". Chỉ đổi nhãn; quyền thật do máy chủ kiểm tra.
+  let signedIn = false;
+  try {
+    for (let i = 0; i < localStorage.length && !signedIn; i++) {
+      const k = localStorage.key(i);
+      if (/^sb-.+-auth-token$/.test(k)) { const v = JSON.parse(localStorage.getItem(k) || "null"); signedIn = !!(v && (v.access_token || (v.currentSession && v.currentSession.access_token))); }
+    }
+  } catch { }
+  if (!signedIn) return;
+  $$("[data-acct]").forEach(a => { a.dataset.vi = "Tài khoản"; a.dataset.en = "Account"; a.innerHTML = I18N.lang === "vi" ? "Tài khoản" : "Account"; });
+})();
+
 /* ---------- Language dropdown (dùng lại I18N.set; chỉ thay phần giao diện chọn ngôn ngữ) ---------- */
 (function langDropdown() {
   const dd = $("#langDd"), btn = $("#lang"), list = $("#langList"), opts = $$("[role=option]", list);
@@ -144,7 +166,7 @@ $("#year").textContent = new Date().getFullYear();
 
   // đánh dấu mục menu theo section đang xem
   const links = new Map($$("a", menu).filter(a => !a.classList.contains("btn")).map(a => [a.getAttribute("href").slice(1), a]));
-  const secs = ["home", "about", "achievements", "journey", "philosophy", "approach", "founder", "community", "ebook", "connect"].map(id => document.getElementById(id)).filter(Boolean);
+  const secs = ["home", "ecosystem", "rankings", "library", "philosophy", "resources", "about", "community", "free-resources", "contact"].map(id => document.getElementById(id)).filter(Boolean);
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     const a = links.get(e.target.id);
@@ -204,7 +226,7 @@ $("#year").textContent = new Date().getFullYear();
 
 /* ---------- count-up (Achievements): chạy một lần khi khối số vào viewport, lệch nhau ~150ms ---------- */
 (function countUp() {
-  const wrap = $("#achievements .stats"); if (!wrap) return;
+  const wrap = $("#rankings .stats"); if (!wrap) return;
   const els = $$("[data-count]", wrap);
   const fmt = (v, d) => v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
   const ease = p => 1 - Math.pow(1 - p, 4); // ease-out mượt
@@ -312,7 +334,7 @@ if (hoverOk && !reduce) {
 
   // Mọi nút "Kết nối" (header, menu, hero, Triết lý) mở thẳng Telegram. Chưa điền link thì giữ nguyên: cuộn tới mục Kết nối.
   const tg = val(L.telegram);
-  if (/^https:\/\//i.test(tg)) $$('a[href="#connect"]').forEach(a => { a.href = tg; a.target = "_blank"; a.rel = "noopener noreferrer"; });
+  if (/^https:\/\//i.test(tg)) $$('a[href="#contact"]').forEach(a => { a.href = tg; a.target = "_blank"; a.rel = "noopener noreferrer"; });
 
   const email = val(L.email);
   if (email) {
