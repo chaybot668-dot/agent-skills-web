@@ -96,3 +96,12 @@ insert into public.admins (email) values ('email-cua-ban@gmail.com') on conflict
 3. Vào trang `admin.html`, đăng nhập Google. Chỉ email trong bảng `admins` mới thấy biểu mẫu; người khác thấy "Không có quyền" và không ghi được gì (máy chủ chặn).
 4. Thêm tài liệu: chọn PDF (tự điền tên từ tên tệp và tự đếm số trang), nhập tên, giá, nhóm, cấp độ, bấm **Tải lên và tạo sản phẩm**.
 5. Cùng trang có: ẩn/hiện/xóa tài liệu, **cấp quyền thủ công** theo email, xem 20 đơn hàng gần nhất.
+
+## 10. Quản trị nâng cao (tổng quan, sửa tài liệu, chỉnh giá, khách và quyền, đơn hàng)
+Chạy `supabase/schema-v7-admin-plus.sql` một lần trong SQL Editor (sau v6). Sau đó trang `admin.html` có 5 mục:
+- **Tổng quan:** doanh thu tổng và 30 ngày, số đơn đã trả, thành viên đang hoạt động, đơn lỗi.
+- **Tài liệu:** tìm, lọc, thêm, **sửa** (tên, mô tả, giá, nhóm, cấp độ, thứ tự), **thay tệp PDF** (giữ nguyên đường dẫn nên khách đã mua vẫn xem được), xem thử, ẩn/hiện, đổi thứ tự, xóa.
+- **Giá và khuyến mãi:** sửa giá gói 3 tháng và 12 tháng, ngày kết thúc và số suất ưu đãi. Có hiệu lực ngay cho cả giá hiển thị lẫn giá thu tiền.
+- **Khách và quyền:** danh sách quyền đã cấp kèm email, cấp thủ công, thu hồi.
+- **Đơn hàng:** 200 đơn gần nhất, lọc theo trạng thái, tải CSV.
+

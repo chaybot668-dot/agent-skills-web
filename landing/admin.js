@@ -1,6 +1,5 @@
-/* WISTONE CAPITAL: trang quản trị. Chọn PDF -> tự tải lên kho riêng tư và tạo sản phẩm.
-   Quyền thật do MÁY CHỦ quyết định (bảng admins + Row Level Security, xem supabase/schema-v6-admin.sql).
-   Trang này chỉ là giao diện: người không phải admin vào cũng không ghi được gì. */
+/* WISTONE CAPITAL: trang quản trị. Quyền thật do MÁY CHỦ quyết định (bảng admins + Row Level Security + các hàm kiểm tra is_admin()),
+   xem supabase/schema-v6-admin.sql và schema-v7-admin-plus.sql. Trang này chỉ là giao diện: người không phải admin vào cũng không ghi được gì. */
 (function () {
   "use strict";
   const AUTH = { url: "https://qgmobyxanpfoclgpfwvm.supabase.co", anonKey: "sb_publishable_IWf00NPmxrOtepvJa9GQag_FQOj5-71", bucket: "premium-pdfs", redirectPath: "admin.html" };
@@ -11,118 +10,241 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const norm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "d").toLowerCase();
   const slug = s => norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "tai-lieu";
-  const vnd = n => (n == null ? "" : Number(n).toLocaleString("vi-VN") + " đ");
+  const vnd = n => (n == null || n === "" ? "" : Number(n).toLocaleString("vi-VN") + " đ");
+  const dt = d => (d ? new Date(d).toLocaleString("vi-VN") : "");
+  const dday = d => (d ? new Date(d).toLocaleDateString("vi-VN") : "Vĩnh viễn");
   const CATS = [["foundation", "Nền tảng"], ["strategy", "Chiến lược"], ["risk", "Quản trị rủi ro"], ["tools", "Công cụ và mẫu biểu"]];
   const LEVELS = [["beginner", "Cơ bản"], ["intermediate", "Trung cấp"], ["advanced", "Nâng cao"]];
+  const catName = v => (CATS.find(c => c[0] === v) || [, v || ""])[1];
+  const TABS = [["overview", "Tổng quan"], ["docs", "Tài liệu"], ["offer", "Giá và khuyến mãi"], ["members", "Khách và quyền"], ["orders", "Đơn hàng"]];
+  const STATUS = { PAID: "Đã trả", PENDING: "Chờ trả", CREATE_FAILED: "Tạo đơn lỗi", AMOUNT_MISMATCH: "Lệch tiền" };
 
   if (!window.supabase) { root.innerHTML = `<div class="mb-box"><p>Không tải được thư viện Supabase.</p></div>`; return; }
   const sb = window.supabase.createClient(AUTH.url, AUTH.anonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
-  let session = null, isAdmin = false, products = [], orders = [], msg = null, busy = false, pdfjs = null;
+  let session = null, isAdmin = false, tab = "overview", products = [], orders = [], members = [], offer = null, stats = null, claimed = null;
+  let msg = null, busy = false, pdfjs = null, editId = null, dFilter = "all", dQ = "", oFilter = "all";
 
-  const note = (type, text) => { msg = { type, text }; const m = $("#adMsg"); if (m) { m.className = "ad-msg is-" + type; m.textContent = text; m.hidden = false; } };
+  const note = (type, text) => { msg = { type, text }; const m = $("#adMsg"); if (m) { m.className = "ad-msg is-" + type; m.textContent = text; m.hidden = false; m.scrollIntoView({ block: "nearest", behavior: "smooth" }); } };
+  const opt = (a, sel) => a.map(([v, l]) => `<option value="${v}"${v === sel ? " selected" : ""}>${esc(l)}</option>`).join("");
+
+  /* ---------- giá hiện hành theo cùng quy tắc với máy chủ ---------- */
+  function offerStatus() {
+    if (!offer) return "";
+    const end = offer.promo_end ? new Date(offer.promo_end + "T23:59:59+07:00").getTime() : 0;
+    if (!offer.promo_end) return "Không có khuyến mãi theo hạn: khách đang thấy và trả GIÁ BÁN.";
+    const cap = offer.promo_cap || 0;
+    const gone = cap > 0 && claimed != null && claimed >= cap;
+    if (end <= Date.now()) return "Khuyến mãi ĐÃ HẾT HẠN: khách thấy và trả GIÁ NIÊM YẾT.";
+    if (gone) return `Khuyến mãi ĐÃ HẾT SUẤT (${claimed}/${cap}): khách thấy và trả GIÁ NIÊM YẾT.`;
+    return `Khuyến mãi ĐANG CHẠY đến ${new Date(offer.promo_end).toLocaleDateString("vi-VN")}${cap > 0 ? `, đã dùng ${claimed == null ? "?" : claimed}/${cap} suất` : ""}: khách thấy và trả GIÁ BÁN.`;
+  }
+
+  /* ---------- các tab ---------- */
+  function vOverview() {
+    const s = stats || {};
+    const card = (v, l) => `<div class="ad-card"><b>${esc(v)}</b><span>${esc(l)}</span></div>`;
+    const act = products.filter(p => p.active).length;
+    const recent = orders.slice(0, 8).map(o => `<tr><td>${esc(o.order_code)}</td><td>${esc(o.email || "")}</td><td>${esc(o.item)}</td><td>${esc(vnd(o.amount))}</td><td><span class="ad-st st-${esc(o.status)}">${esc(STATUS[o.status] || o.status)}</span></td><td>${esc(dt(o.created_at))}</td></tr>`).join("");
+    return `<div class="ad-cards">${card(vnd(s.revenue_total || 0), "Doanh thu (đơn đã trả)")}${card(vnd(s.revenue_30d || 0), "Doanh thu 30 ngày")}${card(s.orders_paid || 0, "Đơn đã trả")}${card(s.members_active || 0, "Thành viên đang hoạt động")}${card(`${act}/${products.length}`, "Tài liệu đang bán / tổng")}${card(s.orders_pending || 0, "Đơn chờ trả (24h)")}</div>
+      ${s.orders_issue ? `<p class="ad-msg is-err">Có ${s.orders_issue} đơn lỗi hoặc lệch tiền, hãy xem tab Đơn hàng.</p>` : ""}
+      <div class="ad-qa"><button type="button" class="btn btn-primary" data-go="docs-new">+ Thêm tài liệu mới</button><button type="button" class="btn btn-ghost" data-go="offer">Chỉnh giá và khuyến mãi</button></div>
+      <h2 class="mb-h2">Đơn gần đây</h2>${recent ? `<div class="ad-tw"><table class="ad-t"><thead><tr><th>Mã đơn</th><th>Email</th><th>Mua</th><th>Số tiền</th><th>Trạng thái</th><th>Thời gian</th></tr></thead><tbody>${recent}</tbody></table></div>` : `<p class="mb-empty">Chưa có đơn.</p>`}`;
+  }
+  function filteredDocs() {
+    const q = norm(dQ);
+    return products.filter(p => (dFilter === "all" || (dFilter === "on" ? p.active : !p.active)) && (!q || norm(p.title_vi + " " + p.title_en + " " + p.id).includes(q)));
+  }
+  function vDocs() {
+    const list = filteredDocs();
+    const rows = list.map((p, i) => `<tr><td><b>${esc(p.title_vi)}</b><br><small>${esc(p.id)} · ${esc(p.file_path)}${p.pages ? " · " + esc(p.pages) + " trang" : ""}</small></td><td>${esc(vnd(p.price_vnd))}</td><td>${esc(catName(p.category))}</td><td><span class="ad-st ${p.active ? "st-PAID" : "st-OFF"}">${p.active ? "Đang bán" : "Đang ẩn"}</span></td><td>${esc(p.sort)}</td>
+      <td class="ad-act"><button type="button" class="btn btn-ghost btn-sm" data-edit="${esc(p.id)}">Sửa</button><button type="button" class="btn btn-ghost btn-sm" data-view="${esc(p.id)}">Xem thử</button><button type="button" class="btn btn-ghost btn-sm" data-toggle="${esc(p.id)}">${p.active ? "Ẩn" : "Hiện"}</button><button type="button" class="btn btn-ghost btn-sm" data-up="${esc(p.id)}" aria-label="Lên">↑</button><button type="button" class="btn btn-ghost btn-sm" data-down="${esc(p.id)}" aria-label="Xuống">↓</button><button type="button" class="btn btn-ghost btn-sm" data-del="${esc(p.id)}">Xóa</button></td></tr>`).join("");
+    return `<div class="ad-bar"><input type="search" id="dQ" placeholder="Tìm theo tên hoặc mã" value="${esc(dQ)}"><select id="dF"><option value="all"${dFilter === "all" ? " selected" : ""}>Tất cả</option><option value="on"${dFilter === "on" ? " selected" : ""}>Đang bán</option><option value="off"${dFilter === "off" ? " selected" : ""}>Đang ẩn</option></select><button type="button" class="btn btn-primary" id="dNew">+ Thêm tài liệu</button></div>
+      ${list.length ? `<div class="ad-tw"><table class="ad-t"><thead><tr><th>Tài liệu</th><th>Giá</th><th>Nhóm</th><th>Trạng thái</th><th>Thứ tự</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="mb-empty">Không có tài liệu phù hợp.</p>`}
+      <p class="mb-fine">Thứ tự nhỏ hơn hiện trước trong kho. Nút "Xem thử" mở PDF trong tab mới (chỉ bạn thấy, liên kết hết hạn sau 2 phút).</p>`;
+  }
+  function vOffer() {
+    const o = offer || {};
+    const num = (id, l, v, h) => `<label>${l}<input type="number" id="${id}" min="0" step="1000" value="${esc(v == null ? "" : v)}" inputmode="numeric">${h ? `<small>${h}</small>` : ""}</label>`;
+    return `<p class="ad-msg is-ok" id="adOfferState">${esc(offerStatus())}</p>
+      <form id="adOffer" class="ad-form" novalidate>
+        <h3 class="ad-h3">Gói 3 tháng</h3><div class="ad-two">${num("oM3S", "Giá bán (VND)", o.price_m3_sale)}${num("oM3L", "Giá niêm yết (VND)", o.price_m3_list)}</div>
+        <h3 class="ad-h3">Gói 12 tháng</h3><div class="ad-two">${num("oY1S", "Giá bán (VND)", o.price_y1_sale)}${num("oY1L", "Giá niêm yết (VND)", o.price_y1_list)}</div>
+        <h3 class="ad-h3">Khuyến mãi theo hạn (tùy chọn)</h3>
+        <div class="ad-two"><label>Ngày kết thúc (giờ Việt Nam)<input type="date" id="oEnd" value="${esc(o.promo_end || "")}"><small>Để trống = không có khuyến mãi theo hạn. Khi đặt ngày: còn hạn thì thu GIÁ BÁN, hết hạn hoặc hết suất thì thu GIÁ NIÊM YẾT.</small></label>
+        <label>Số suất ưu đãi<input type="number" id="oCap" min="0" step="1" value="${esc(o.promo_cap || "")}" inputmode="numeric"><small>Để trống hoặc 0 = không giới hạn. Đếm theo số gói đã cấp.</small></label></div>
+        <p class="mb-fine">Thay đổi có hiệu lực NGAY cho khách (cả giá hiển thị lẫn giá thu tiền). Nếu hết hạn hoặc hết suất, bạn phải giữ đúng cam kết với khách.</p>
+        <button type="submit" class="btn btn-primary btn-lg" id="oGo">Lưu giá và khuyến mãi</button></form>`;
+  }
+  function vMembers() {
+    const rows = members.map(m => `<tr><td>${esc(m.email)}</td><td>${esc(m.product_title)}</td><td>${esc(m.source || "")}</td><td>${esc(dday(m.expires_at))}</td><td>${esc(dt(m.created_at))}</td><td><button type="button" class="btn btn-ghost btn-sm" data-revoke="${esc(m.id)}">Thu hồi</button></td></tr>`).join("");
+    const grantOpts = `<option value="plan-all">Gói thành viên (toàn bộ kho)</option>` + products.map(p => `<option value="${esc(p.id)}">${esc(p.title_vi)}</option>`).join("");
+    return `<h2 class="mb-h2">Cấp quyền thủ công</h2>
+      <form id="adGrant" class="ad-form ad-inline" novalidate><label>Email khách<input type="email" id="gEmail" required></label><label>Quyền<select id="gProd">${grantOpts}</select></label><label>Số ngày (trống = vĩnh viễn)<input type="number" id="gDays" min="1" placeholder="90 hoặc 365 cho gói"></label><button type="submit" class="btn btn-primary">Cấp quyền</button></form>
+      <p class="mb-fine">Khách phải đăng nhập Google ít nhất một lần để có tài khoản.</p>
+      <h2 class="mb-h2">Quyền đã cấp (${members.length})</h2>${members.length ? `<div class="ad-tw"><table class="ad-t"><thead><tr><th>Email</th><th>Quyền</th><th>Nguồn</th><th>Hết hạn</th><th>Ngày cấp</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="mb-empty">Chưa có quyền nào được cấp.</p>`}`;
+  }
+  function vOrders() {
+    const list = orders.filter(o => oFilter === "all" || o.status === oFilter);
+    const rows = list.map(o => `<tr><td>${esc(o.order_code)}</td><td>${esc(o.email || "")}</td><td>${esc(o.item)}</td><td>${esc(vnd(o.amount))}</td><td><span class="ad-st st-${esc(o.status)}">${esc(STATUS[o.status] || o.status)}</span></td><td>${esc(dt(o.created_at))}</td><td>${esc(dt(o.paid_at))}</td></tr>`).join("");
+    return `<div class="ad-bar"><select id="oF"><option value="all">Tất cả trạng thái</option>${Object.entries(STATUS).map(([k, v]) => `<option value="${k}"${oFilter === k ? " selected" : ""}>${esc(v)}</option>`).join("")}</select><button type="button" class="btn btn-ghost" id="oCsv">Tải CSV</button></div>
+      ${list.length ? `<div class="ad-tw"><table class="ad-t"><thead><tr><th>Mã đơn</th><th>Email</th><th>Mua</th><th>Số tiền</th><th>Trạng thái</th><th>Tạo lúc</th><th>Trả lúc</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="mb-empty">Không có đơn.</p>`}<p class="mb-fine">Hiển thị tối đa 200 đơn gần nhất.</p>`;
+  }
+  function dialogHtml() {
+    const p = products.find(x => x.id === editId) || {};
+    const add = !editId;
+    return `<dialog id="adDlg" class="ad-dlg"><form id="adForm" class="ad-form" novalidate method="dialog">
+      <h2 class="mb-h2">${add ? "Thêm tài liệu mới" : "Sửa tài liệu"}</h2>
+      <label>${add ? "Tệp PDF" : "Thay tệp PDF (để trống nếu giữ nguyên)"}<input type="file" id="adFile" accept="application/pdf"${add ? " required" : ""}></label>
+      <label>Tên tiếng Việt<input type="text" id="adTv" maxlength="120" required value="${esc(p.title_vi || "")}"></label>
+      <label>Tên tiếng Anh<input type="text" id="adTe" maxlength="120" value="${esc(p.title_en || "")}"></label>
+      <label>Mô tả tiếng Việt<textarea id="adDv" rows="2" maxlength="300">${esc(p.desc_vi || "")}</textarea></label>
+      <label>Mô tả tiếng Anh<textarea id="adDe" rows="2" maxlength="300">${esc(p.desc_en || "")}</textarea></label>
+      <div class="ad-two"><label>Giá (VND)<input type="number" id="adPrice" min="1000" step="1000" inputmode="numeric" required value="${esc(p.price_vnd || "")}"></label><label>Số trang<input type="number" id="adPages" min="1" placeholder="tự đếm khi chọn tệp" value="${esc(p.pages || "")}"></label></div>
+      <div class="ad-two"><label>Nhóm<select id="adCat">${opt(CATS, p.category)}</select></label><label>Cấp độ<select id="adLvl">${opt(LEVELS, p.level)}</select></label></div>
+      <label>Thứ tự hiển thị (nhỏ hơn hiện trước)<input type="number" id="adSort" step="1" value="${esc(add ? products.length + 1 : p.sort)}"></label>
+      <label class="ad-chk"><input type="checkbox" id="adActive"${add || p.active ? " checked" : ""}> Đang bán (bỏ chọn để ẩn khỏi kho)</label>
+      <p id="adDlgMsg" class="ad-msg" hidden role="alert"></p>
+      <div class="ad-dact"><button type="button" class="btn btn-ghost" id="adCancel">Hủy</button><button type="submit" class="btn btn-primary btn-lg" id="adGo">${add ? "Tải lên và tạo" : "Lưu thay đổi"}</button></div></form></dialog>`;
+  }
 
   function view() {
     if (!session) return `<div class="mb-box"><h1 class="mb-h2">Quản trị</h1><p>Đăng nhập bằng tài khoản Google quản trị để tiếp tục.</p><button type="button" class="btn btn-primary btn-lg" id="adLogin">Đăng nhập bằng Google</button></div>`;
     if (!isAdmin) return `<div class="mb-box"><h1 class="mb-h2">Không có quyền</h1><p>Tài khoản <b>${esc(session.user.email)}</b> không phải quản trị viên.</p><button type="button" class="btn btn-ghost" id="adOut">Đăng xuất</button></div>`;
-    const opt = a => a.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("");
-    const rows = products.map(p => `<tr><td><b>${esc(p.title_vi)}</b><br><small>${esc(p.id)} · ${esc(p.file_path)}</small></td><td>${esc(vnd(p.price_vnd))}</td><td>${esc(p.category || "")}</td><td>${p.active ? "Đang bán" : "Đang ẩn"}</td>
-      <td class="ad-act"><button type="button" class="btn btn-ghost btn-sm" data-toggle="${esc(p.id)}">${p.active ? "Ẩn" : "Hiện"}</button><button type="button" class="btn btn-ghost btn-sm" data-del="${esc(p.id)}">Xóa</button></td></tr>`).join("");
-    const grantOpts = `<option value="plan-all">Gói thành viên (toàn bộ kho)</option>` + products.map(p => `<option value="${esc(p.id)}">${esc(p.title_vi)}</option>`).join("");
-    const ords = orders.map(o => `<tr><td>${esc(o.order_code)}</td><td>${esc(o.email || "")}</td><td>${esc(o.item)}</td><td>${esc(vnd(o.amount))}</td><td>${esc(o.status)}</td><td>${esc(new Date(o.created_at).toLocaleString("vi-VN"))}</td></tr>`).join("");
+    const body = { overview: vOverview, docs: vDocs, offer: vOffer, members: vMembers, orders: vOrders }[tab]();
     return `<div class="ad-top"><h1 class="mb-h2">Quản trị WISTONE</h1><div><span class="ad-who">${esc(session.user.email)}</span><button type="button" class="btn btn-ghost btn-sm" id="adOut">Đăng xuất</button></div></div>
-    <p id="adMsg" class="ad-msg${msg ? " is-" + msg.type : ""}" ${msg ? "" : "hidden"} role="status">${msg ? esc(msg.text) : ""}</p>
-    <section class="mb-sec"><h2 class="mb-h2">Thêm tài liệu PDF mới</h2>
-      <form id="adForm" class="ad-form" novalidate>
-        <label>Tệp PDF<input type="file" id="adFile" accept="application/pdf" required></label>
-        <label>Tên tiếng Việt<input type="text" id="adTv" maxlength="120" required></label>
-        <label>Tên tiếng Anh<input type="text" id="adTe" maxlength="120"></label>
-        <label>Mô tả tiếng Việt<textarea id="adDv" rows="2" maxlength="300"></textarea></label>
-        <label>Mô tả tiếng Anh<textarea id="adDe" rows="2" maxlength="300"></textarea></label>
-        <label>Giá (VND)<input type="number" id="adPrice" min="1000" step="1000" inputmode="numeric" required></label>
-        <label>Nhóm<select id="adCat">${opt(CATS)}</select></label>
-        <label>Cấp độ<select id="adLvl">${opt(LEVELS)}</select></label>
-        <label>Số trang<input type="number" id="adPages" min="1" placeholder="tự đếm khi chọn tệp"></label>
-        <label class="ad-chk"><input type="checkbox" id="adActive" checked> Hiện ngay trong kho (bỏ chọn nếu muốn ẩn tới khi sẵn sàng)</label>
-        <button type="submit" class="btn btn-primary btn-lg" id="adGo">Tải lên và tạo sản phẩm</button>
-      </form></section>
-    <section class="mb-sec"><h2 class="mb-h2">Tài liệu (${products.length})</h2>${products.length ? `<div class="ad-tw"><table class="ad-t"><thead><tr><th>Tài liệu</th><th>Giá</th><th>Nhóm</th><th>Trạng thái</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="mb-empty">Chưa có tài liệu.</p>`}</section>
-    <section class="mb-sec"><h2 class="mb-h2">Cấp quyền thủ công</h2>
-      <form id="adGrant" class="ad-form ad-inline" novalidate>
-        <label>Email khách<input type="email" id="gEmail" required></label>
-        <label>Quyền<select id="gProd">${grantOpts}</select></label>
-        <label>Số ngày (để trống = vĩnh viễn)<input type="number" id="gDays" min="1" placeholder="90 hoặc 365 cho gói"></label>
-        <button type="submit" class="btn btn-primary">Cấp quyền</button>
-      </form><p class="mb-fine">Khách phải đăng nhập Google ít nhất một lần để có tài khoản.</p></section>
-    <section class="mb-sec"><h2 class="mb-h2">Đơn hàng gần đây</h2>${orders.length ? `<div class="ad-tw"><table class="ad-t"><thead><tr><th>Mã đơn</th><th>Email</th><th>Mua</th><th>Số tiền</th><th>Trạng thái</th><th>Thời gian</th></tr></thead><tbody>${ords}</tbody></table></div>` : `<p class="mb-empty">Chưa có đơn.</p>`}</section>`;
+      <nav class="ad-tabs" aria-label="Mục quản trị">${TABS.map(([k, l]) => `<button type="button" class="ad-tab${tab === k ? " on" : ""}" data-tab="${k}" aria-pressed="${tab === k}">${esc(l)}</button>`).join("")}</nav>
+      <p id="adMsg" class="ad-msg${msg ? " is-" + msg.type : ""}" ${msg ? "" : "hidden"} role="status">${msg ? esc(msg.text) : ""}</p>
+      <div class="ad-body">${body}</div>${dialogHtml()}`;
   }
 
   function paint() {
+    const keep = document.activeElement && (document.activeElement.id === "dQ") ? document.activeElement.selectionStart : null;
     root.innerHTML = view();
-    const lg = $("#adLogin"); if (lg) lg.addEventListener("click", () => sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: new URL(AUTH.redirectPath, location.href).href } }));
-    const out = $("#adOut"); if (out) out.addEventListener("click", async () => { await sb.auth.signOut(); });
-    const f = $("#adFile"); if (f) f.addEventListener("change", onFile);
-    const form = $("#adForm"); if (form) form.addEventListener("submit", onUpload);
-    const g = $("#adGrant"); if (g) g.addEventListener("submit", onGrant);
-    $$("[data-toggle]", root).forEach(b => b.addEventListener("click", () => toggle(b.dataset.toggle)));
-    $$("[data-del]", root).forEach(b => b.addEventListener("click", () => remove(b.dataset.del)));
+    const on = (sel, ev, fn) => $$(sel, root).forEach(e => e.addEventListener(ev, fn));
+    on("#adLogin", "click", () => sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: new URL(AUTH.redirectPath, location.href).href } }));
+    on("#adOut", "click", async () => { await sb.auth.signOut(); });
+    on("[data-tab]", "click", e => { tab = e.currentTarget.dataset.tab; msg = null; paint(); });
+    on("[data-go]", "click", e => { const g = e.currentTarget.dataset.go; if (g === "docs-new") { tab = "docs"; paint(); openDlg(null); } else { tab = g; paint(); } });
+    on("#dNew", "click", () => openDlg(null));
+    on("[data-edit]", "click", e => openDlg(e.currentTarget.dataset.edit));
+    on("[data-view]", "click", e => preview(e.currentTarget.dataset.view));
+    on("[data-toggle]", "click", e => toggle(e.currentTarget.dataset.toggle));
+    on("[data-up]", "click", e => move(e.currentTarget.dataset.up, -1));
+    on("[data-down]", "click", e => move(e.currentTarget.dataset.down, 1));
+    on("[data-del]", "click", e => remove(e.currentTarget.dataset.del));
+    on("[data-revoke]", "click", e => revoke(e.currentTarget.dataset.revoke));
+    on("#dQ", "input", e => { dQ = e.target.value; paint(); const q = $("#dQ"); if (q) { q.focus(); q.setSelectionRange(dQ.length, dQ.length); } });
+    on("#dF", "change", e => { dFilter = e.target.value; paint(); });
+    on("#oF", "change", e => { oFilter = e.target.value; paint(); });
+    on("#oCsv", "click", csv);
+    on("#adFile", "change", onFile);
+    on("#adForm", "submit", onSave);
+    on("#adCancel", "click", () => { const d = $("#adDlg"); if (d && d.close) d.close(); });
+    on("#adGrant", "submit", onGrant);
+    on("#adOffer", "submit", onOffer);
+    if (keep != null) { const q = $("#dQ"); if (q) q.setSelectionRange(keep, keep); }
   }
 
-  async function onFile() {   // điền tên từ tên tệp và tự đếm số trang
+  function openDlg(id) {
+    editId = id; paint();
+    const d = $("#adDlg"); if (d && d.showModal) d.showModal(); else if (d) d.setAttribute("open", "");
+  }
+  function dlgMsg(type, text) { const m = $("#adDlgMsg"); if (m) { m.className = "ad-msg is-" + type; m.textContent = text; m.hidden = false; } }
+
+  async function onFile() {
     const file = $("#adFile").files[0]; if (!file) return;
     if (!$("#adTv").value) $("#adTv").value = file.name.replace(/\.pdf$/i, "").replace(/[-_]+/g, " ").trim();
     try {
       if (!pdfjs) { pdfjs = await import("./vendor/pdf.min.mjs"); pdfjs.GlobalWorkerOptions.workerSrc = new URL("./vendor/pdf.worker.min.mjs", location.href).href; }
       const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
       $("#adPages").value = pdf.numPages;
-    } catch (e) { note("warn", "Không đọc được số trang, bạn có thể nhập tay."); }
+    } catch (e) { dlgMsg("warn", "Không đọc được số trang, bạn có thể nhập tay."); }
   }
 
   async function load() {
     const { data: sess } = await sb.auth.getSession(); session = sess && sess.session;
-    isAdmin = false; products = []; orders = [];
+    isAdmin = false;
     if (session) {
       const r = await sb.rpc("is_admin"); isAdmin = !!(r && r.data === true);
       if (isAdmin) {
-        const [p, o] = await Promise.all([
+        const [p, o, of, st, mb, cl] = await Promise.all([
           sb.from("products").select("*").neq("id", "plan-all").order("sort", { ascending: true }),
-          sb.from("orders").select("order_code,email,item,amount,status,created_at").order("created_at", { ascending: false }).limit(20),
+          sb.from("orders").select("order_code,email,item,amount,status,created_at,paid_at").order("created_at", { ascending: false }).limit(200),
+          sb.from("offer").select("*").eq("id", 1).maybeSingle(),
+          sb.rpc("admin_stats"), sb.rpc("admin_members"), sb.rpc("offer_claimed"),
         ]);
-        products = p.data || []; orders = o.data || [];
+        products = p.data || []; orders = o.data || []; offer = (of && of.data) || null;
+        stats = st && !st.error ? st.data : null; members = mb && !mb.error && Array.isArray(mb.data) ? mb.data : [];
+        claimed = cl && !cl.error && typeof cl.data === "number" ? cl.data : null;
+        if (st && st.error) msg = msg || { type: "warn", text: "Chưa có thống kê và danh sách khách: hãy chạy supabase/schema-v7-admin-plus.sql." };
       }
     }
     paint();
   }
 
-  async function onUpload(e) {
+  async function onSave(e) {
     e.preventDefault(); if (busy) return;
+    const add = !editId, old = products.find(x => x.id === editId);
     const file = $("#adFile").files[0], tv = $("#adTv").value.trim(), price = Number($("#adPrice").value);
-    if (!file || file.type !== "application/pdf") return note("err", "Hãy chọn một tệp PDF.");
-    if (!tv) return note("err", "Hãy nhập tên tiếng Việt.");
-    if (!Number.isInteger(price) || price < 1000) return note("err", "Giá phải là số nguyên từ 1.000 đ trở lên.");
-    busy = true; const btn = $("#adGo"); btn.disabled = true; btn.textContent = "Đang tải lên…";
-    let id = slug(tv); const taken = new Set(products.map(p => p.id)); for (let i = 2; taken.has(id); i++) id = slug(tv) + "-" + i;
-    const path = id + ".pdf";
+    if (add && !file) return dlgMsg("err", "Hãy chọn một tệp PDF.");
+    if (file && file.type !== "application/pdf") return dlgMsg("err", "Tệp phải là PDF.");
+    if (!tv) return dlgMsg("err", "Hãy nhập tên tiếng Việt.");
+    if (!Number.isInteger(price) || price < 1000) return dlgMsg("err", "Giá phải là số nguyên từ 1.000 đ trở lên.");
+    busy = true; const btn = $("#adGo"); btn.disabled = true; btn.textContent = "Đang xử lý…";
+    const fields = { title_vi: tv, title_en: $("#adTe").value.trim() || tv, desc_vi: $("#adDv").value.trim() || null, desc_en: $("#adDe").value.trim() || null, price_vnd: price, pages: Number($("#adPages").value) || null, category: $("#adCat").value, level: $("#adLvl").value, active: $("#adActive").checked, sort: Number($("#adSort").value) || 0 };
+    let id = old ? old.id : slug(tv), path = old ? old.file_path : null;
     try {
-      const up = await sb.storage.from(AUTH.bucket).upload(path, file, { contentType: "application/pdf", upsert: false });
-      if (up.error) throw new Error("Tải tệp lên thất bại: " + up.error.message);
-      const row = { id, title_vi: tv, title_en: $("#adTe").value.trim() || tv, desc_vi: $("#adDv").value.trim() || null, desc_en: $("#adDe").value.trim() || null, price_vnd: price, file_path: path, pages: Number($("#adPages").value) || null, category: $("#adCat").value, level: $("#adLvl").value, active: $("#adActive").checked, sort: products.length + 1 };
-      const ins = await sb.from("products").insert(row);
-      if (ins.error) { await sb.storage.from(AUTH.bucket).remove([path]); throw new Error("Tạo sản phẩm thất bại: " + ins.error.message); }
-      note("ok", `Đã tạo "${tv}" (mã ${id}, ${vnd(price)}).`); busy = false; await load(); note("ok", `Đã tạo "${tv}" (mã ${id}, ${vnd(price)}).`);
-    } catch (err) { busy = false; note("err", err.message); btn.disabled = false; btn.textContent = "Tải lên và tạo sản phẩm"; }
+      if (add) {
+        const taken = new Set(products.map(p => p.id)); for (let i = 2; taken.has(id); i++) id = slug(tv) + "-" + i;
+        path = id + ".pdf";
+        const up = await sb.storage.from(AUTH.bucket).upload(path, file, { contentType: "application/pdf", upsert: false });
+        if (up.error) throw new Error("Tải tệp lên thất bại: " + up.error.message);
+        const ins = await sb.from("products").insert({ id, file_path: path, ...fields });
+        if (ins.error) { await sb.storage.from(AUTH.bucket).remove([path]); throw new Error("Tạo sản phẩm thất bại: " + ins.error.message); }
+      } else {
+        if (file) {   // thay tệp PDF, giữ nguyên đường dẫn để khách đã mua vẫn xem được
+          const up = await sb.storage.from(AUTH.bucket).upload(path, file, { contentType: "application/pdf", upsert: true });
+          if (up.error) throw new Error("Thay tệp thất bại: " + up.error.message);
+        }
+        const upd = await sb.from("products").update(fields).eq("id", id);
+        if (upd.error) throw new Error("Lưu thất bại: " + upd.error.message);
+      }
+      busy = false; const d = $("#adDlg"); if (d && d.close) d.close(); editId = null;
+      msg = { type: "ok", text: add ? `Đã tạo "${tv}" (mã ${id}, ${vnd(price)}).` : `Đã lưu "${tv}".` }; await load();
+    } catch (err) { busy = false; dlgMsg("err", err.message); btn.disabled = false; btn.textContent = add ? "Tải lên và tạo" : "Lưu thay đổi"; }
   }
 
   async function toggle(id) {
     const p = products.find(x => x.id === id); if (!p) return;
     const r = await sb.from("products").update({ active: !p.active }).eq("id", id);
-    if (r.error) return note("err", r.error.message); await load(); note("ok", `${p.active ? "Đã ẩn" : "Đã hiện"}: ${p.title_vi}`);
+    if (r.error) return note("err", r.error.message); msg = { type: "ok", text: `${p.active ? "Đã ẩn" : "Đã hiện"}: ${p.title_vi}` }; await load();
+  }
+  async function move(id, dir) {
+    const i = products.findIndex(x => x.id === id), j = i + dir; if (i < 0 || j < 0 || j >= products.length) return;
+    const a = products[i], b = products[j]; let sa = a.sort, sb2 = b.sort;
+    if (sa === sb2) { sa = i + 1; sb2 = j + 1; }
+    const r1 = await sb.from("products").update({ sort: sb2 }).eq("id", a.id), r2 = await sb.from("products").update({ sort: sa }).eq("id", b.id);
+    if (r1.error || r2.error) return note("err", (r1.error || r2.error).message); msg = null; await load();
   }
   async function remove(id) {
     const p = products.find(x => x.id === id); if (!p) return;
     if (!confirm(`Xóa "${p.title_vi}" và tệp PDF của nó? Không hoàn tác được. Khách đã mua sẽ mất quyền xem.`)) return;
     const r = await sb.from("products").delete().eq("id", id);
     if (r.error) return note("err", r.error.message);
-    await sb.storage.from(AUTH.bucket).remove([p.file_path]); await load(); note("ok", `Đã xóa: ${p.title_vi}`);
+    await sb.storage.from(AUTH.bucket).remove([p.file_path]); msg = { type: "ok", text: `Đã xóa: ${p.title_vi}` }; await load();
+  }
+  async function preview(id) {
+    const p = products.find(x => x.id === id); if (!p) return;
+    const w = window.open("", "_blank");
+    const r = await sb.storage.from(AUTH.bucket).createSignedUrl(p.file_path, 120);
+    if (r.error || !r.data) { if (w) w.close(); return note("err", "Không tạo được liên kết xem thử: " + ((r.error && r.error.message) || "")); }
+    if (w) w.location.href = r.data.signedUrl; else note("warn", "Trình duyệt chặn cửa sổ mới, hãy cho phép cửa sổ bật lên rồi thử lại.");
+  }
+  async function revoke(id) {
+    const m = members.find(x => String(x.id) === String(id)); if (!m) return;
+    if (!confirm(`Thu hồi quyền "${m.product_title}" của ${m.email}?`)) return;
+    const r = await sb.rpc("admin_revoke", { p_id: Number(id) });
+    if (r.error) return note("err", r.error.message); msg = { type: "ok", text: `Đã thu hồi quyền của ${m.email}.` }; await load();
   }
   async function onGrant(e) {
     e.preventDefault();
@@ -130,7 +252,25 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return note("err", "Email không hợp lệ.");
     const r = await sb.rpc("admin_grant_access", { p_email: email, p_product: prod, p_days: d ? Number(d) : null });
     if (r.error) return note("err", r.error.message);
-    note(r.data === "OK" ? "ok" : "warn", r.data === "OK" ? `Đã cấp quyền cho ${email}.` : String(r.data));
+    if (r.data !== "OK") return note("warn", String(r.data));
+    msg = { type: "ok", text: `Đã cấp quyền cho ${email}.` }; await load();
+  }
+  async function onOffer(e) {
+    e.preventDefault();
+    const n = id => { const v = $(id).value.trim(); return v === "" ? null : Number(v); };
+    const v = { price_m3_sale: n("#oM3S"), price_m3_list: n("#oM3L"), price_y1_sale: n("#oY1S"), price_y1_list: n("#oY1L"), promo_end: $("#oEnd").value || null, promo_cap: n("#oCap") || null };
+    for (const k of ["price_m3_sale", "price_m3_list", "price_y1_sale", "price_y1_list"]) if (!Number.isInteger(v[k]) || v[k] < 1000) return note("err", "Mỗi mức giá phải là số nguyên từ 1.000 đ trở lên.");
+    if (v.price_m3_sale > v.price_m3_list || v.price_y1_sale > v.price_y1_list) return note("err", "Giá bán không được cao hơn giá niêm yết.");
+    if (v.promo_end && !/^\d{4}-\d{2}-\d{2}$/.test(v.promo_end)) return note("err", "Ngày kết thúc không hợp lệ.");
+    const r = await sb.from("offer").update(v).eq("id", 1);
+    if (r.error) return note("err", "Lưu thất bại: " + r.error.message + ". Bạn đã chạy schema-v7-admin-plus.sql chưa?");
+    msg = { type: "ok", text: "Đã lưu giá và khuyến mãi. Khách thấy thay đổi ngay." }; await load();
+  }
+  function csv() {
+    const head = ["order_code", "email", "item", "amount", "status", "created_at", "paid_at"];
+    const q = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+    const lines = [head.join(",")].concat(orders.filter(o => oFilter === "all" || o.status === oFilter).map(o => head.map(h => q(o[h])).join(",")));
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + lines.join("\n")], { type: "text/csv;charset=utf-8" })); a.download = "wistone-orders.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }
 
   sb.auth.onAuthStateChange(ev => { if (ev === "SIGNED_IN" || ev === "SIGNED_OUT") load(); });
