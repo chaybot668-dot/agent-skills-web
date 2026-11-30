@@ -36,24 +36,6 @@ const SITE = {
     discord: { name: "Discord", url: "", enabled: true, description: "Investor community: discussions, learning and member interaction.", descriptionVi: "Cộng đồng nhà đầu tư: thảo luận, học hỏi và tương tác giữa thành viên.", cta: "Join", ctaVi: "Tham gia" },
   },
 
-  // ===== TÀI LIỆU MIỄN PHÍ ("ebook") — đăng ký bằng email, gửi tự động qua dịch vụ email marketing =====
-  // Khi formAction còn trống, mục vẫn hiện nhưng form báo "đang thiết lập" và không thu email. Telegram chỉ dùng để liên hệ, không dùng cho tài liệu.
-  // formAction: địa chỉ "form action" của dịch vụ email (Mailchimp, MailerLite, Brevo...). Để "" = ẩn hẳn mục này.
-  // emailField: tên ô email mà dịch vụ yêu cầu (Mailchimp: "EMAIL"; nhiều dịch vụ khác: "email").
-  // nameField: để "" nếu không thu họ tên. hidden: các trường ẩn dịch vụ yêu cầu. honeypot: tên ô chống bot (nếu dịch vụ cung cấp).
-  // Không đặt file PDF vào thư mục website — file ebook chỉ gửi qua email tự động của dịch vụ.
-  ebook: {
-    formAction: "",
-    emailField: "email",
-    nameField: "",
-    hidden: {},
-    honeypot: "",
-    title: "", titleVi: "",   // tên ebook (tuỳ chọn, hiện dưới đoạn giới thiệu)
-    // Danh sách tài liệu hiển thị cho khách ("What is included"). ĐỂ TRỐNG cho đến khi có tài liệu thật — không liệt kê tài liệu chưa tồn tại.
-    // Mỗi mục: { t, tVi, d, dVi } (tên + mô tả ngắn). Không ghi số liệu hay cam kết kết quả. [] = ẩn khối này.
-    topics: [],
-  },
-
   // Địa chỉ nhận tin nhắn từ form (Formspree, Google Apps Script, webhook CRM...).
   formEndpoint: "",
 
@@ -392,41 +374,6 @@ if (hoverOk && !reduce) {
     } catch {
       msg.textContent = m.fail; msg.classList.add("bad");
     } finally { btn.disabled = false; }
-  });
-})();
-
-/* ---------- Ebook: đăng ký email (form gửi thẳng tới dịch vụ email; không giả lập thành công) ---------- */
-(function ebook() {
-  const E = SITE.ebook || {}, sec = $("#ebook"); if (!sec) return;
-  const action = (E.formAction || "").trim();
-  const valid = /^https:\/\//i.test(action);
-  // Mục luôn hiện cùng form email. Có formAction thật → gửi tới dịch vụ email. Chưa có → form không thu gì và nói rõ điều đó.
-  sec.hidden = false;
-  ["#navEbook", "#footEbook"].forEach(id => { const a = $(id); if (a) a.hidden = false; });
-  const form = $("#ebookForm"), email = $("#ebEmail"), consent = $("#ebConsent"), msg = $("#ebMsg");
-  const T = {
-    en: { bad: "Please enter a valid email address.", consent: "Please tick the consent box to continue.", sent: "Request sent. Check your inbox (and spam folder) to confirm and receive the material.", pending: "The sign-up form is being set up and is not collecting emails yet. Please check back soon." },
-    vi: { bad: "Vui lòng nhập email hợp lệ.", consent: "Vui lòng tick ô đồng ý để tiếp tục.", sent: "Đã gửi đăng ký. Hãy kiểm tra hộp thư (và thư rác) để xác nhận và nhận tài liệu.", pending: "Biểu mẫu đang được thiết lập và chưa nhận đăng ký. Vui lòng quay lại sau." },
-  };
-  const t = () => T[I18N.lang] || T.en;
-  if (valid) form.action = action;
-  email.name = E.emailField || "email";
-  if (E.nameField) { const n = $("#ebName"); n.name = E.nameField; $("#ebNameRow").hidden = false; }
-  const hid = $("#ebHidden");
-  Object.entries(E.hidden || {}).forEach(([k, v]) => { const i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = v; hid.appendChild(i); });
-  const hp = $("#ebHp"); if (E.honeypot) hp.name = E.honeypot; else hp.remove();
-  const title = $("#ebookTitle");
-  const paintTitle = () => { const v = (I18N.lang === "vi" ? (E.titleVi || E.title) : E.title) || ""; title.textContent = v; title.hidden = !v; };
-  paintTitle(); new MutationObserver(() => { paintTitle(); if (msg.dataset.k) msg.textContent = t()[msg.dataset.k]; }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-  const say = (k, bad) => { msg.dataset.k = k; msg.textContent = t()[k]; msg.classList.toggle("bad", !!bad); };
-  form.addEventListener("submit", e => {
-    const v = email.value.trim();
-    if (hp.name && hp.value) { e.preventDefault(); return; }                     // bot
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { e.preventDefault(); email.classList.add("err"); say("bad", true); email.focus(); return; }
-    email.classList.remove("err");
-    if (!consent.checked) { e.preventDefault(); say("consent", true); consent.focus(); return; }
-    if (!valid) { e.preventDefault(); say("pending", true); return; }            // chưa có dịch vụ email: không thu và không giả vờ thành công
-    say("sent", false);                                                          // form gửi sang tab mới của dịch vụ email
   });
 })();
 
