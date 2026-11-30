@@ -11,7 +11,7 @@ const SITE = {
   // Kênh liên hệ THẬT. Để trống = không hiện. Không điền link giả.
   links: {
     email: "",       // vd: "you@domain.com"
-    telegram: "https://t.me/",   // nút "Kết nối qua Telegram" — ĐANG LÀ LINK TẠM (trang chủ Telegram). Thay bằng link thật, ví dụ "https://t.me/ten_cua_ban"; để "" để ẩn nút
+    telegram: "",   // điền link Telegram thật, ví dụ "https://t.me/ten_cua_ban"; để "" thì ẩn nút (trước đây là link tạm trỏ về trang chủ Telegram)
     community: "",   // nút "Join The Community"
     website: "",     // nút "Visit WISTONE CAPITAL"
     // Link giới thiệu (referral) cho nút "Đăng ký …" ở từng thẻ sàn trong mục Xếp hạng sàn crypto. Link nằm ở đây, không hiện thành chữ trên trang.

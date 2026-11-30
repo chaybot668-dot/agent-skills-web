@@ -3767,7 +3767,7 @@
   };
   const commBlock = () => {
     const u = commUrl();
-    const attrs = u ? `href="${esc(u)}" target="_blank" rel="noopener noreferrer"` : `href="#contact" data-close="1"`;
+    const attrs = u ? `href="${esc(u)}" target="_blank" rel="noopener noreferrer"` : `href="index.html#contact" data-close="1"`;
     return `<aside class="lr-comm"><div><b>${esc(tx(L.comm))}</b><span>${esc(tx(L.commSub))}</span></div>` +
       `<a class="btn btn-primary" ${attrs}>${esc(tx(L.commBtn))}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></aside>`;
   };
