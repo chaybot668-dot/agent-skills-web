@@ -1905,3 +1905,25 @@ html.lib-lock{overflow:hidden}
 /* Khối "tài liệu miễn phí" dạng nút dẫn tới thư viện */
 .eb-cta{grid-template-columns:1fr}
 .eb-cta .eb-copy .eyebrow{order:0}.eb-cta .eb-copy h2{order:1}.eb-cta .eb-copy .lead{order:2}.eb-cta .eb-copy p:not(.eyebrow):not(.lead):not(.fine){order:3;margin-top:22px}.eb-cta .eb-copy .fine{order:4}
+/* Hình minh họa: chồng thẻ tài liệu */
+.eb-cta{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+.eb-art{position:relative;height:clamp(260px,30vw,340px);max-width:420px;width:100%;justify-self:center}
+.eb-doc{position:absolute;width:62%;aspect-ratio:3/4;border-radius:16px;padding:22px 20px;display:flex;flex-direction:column;gap:10px;background:var(--surface,#fbf9f4);border:1px solid var(--line);box-shadow:0 18px 40px -18px rgba(0,0,0,.28)}
+.eb-doc i{font:600 12px/1 var(--mono,monospace);letter-spacing:.16em;color:#a98a4a;font-style:normal}
+.eb-doc b{font-size:clamp(16px,1.7vw,20px);line-height:1.2;font-weight:600}
+.eb-doc span{display:block;height:6px;border-radius:3px;background:var(--line)}
+.eb-doc span:nth-of-type(2){width:78%}.eb-doc span:nth-of-type(3){width:55%}
+.eb-doc em{margin-top:auto;align-self:flex-start;font:600 11px/1 var(--mono,monospace);letter-spacing:.14em;text-transform:uppercase;font-style:normal;padding:7px 11px;border-radius:99px;background:#17140f;color:#e8d29a;border:1px solid #b8964f}
+.eb-doc.d1{left:0;top:14%;z-index:3;transform:rotate(-4deg);border-color:#b8964f}
+.eb-doc.d2{left:19%;top:6%;z-index:2;transform:rotate(3deg)}
+.eb-doc.d3{left:38%;top:0;z-index:1;transform:rotate(9deg)}
+@media(max-width:900px){.eb-cta{grid-template-columns:1fr}.eb-art{height:260px;max-width:340px;justify-self:start}}
+.eb-doc em{-webkit-text-fill-color:#e8d29a;background:#17140f;background-clip:border-box;-webkit-background-clip:border-box}
+.eb-doc{width:56%;aspect-ratio:5/6}
+.eb-doc.d1{left:0;top:26%}.eb-doc.d2{left:22%;top:12%}.eb-doc.d3{left:44%;top:0}
+.eb-doc.d3 b,.eb-doc.d2 b{margin-top:2px}
+.eb-doc{width:52%}
+.eb-doc.d1{left:0;top:28%}.eb-doc.d2{left:24%;top:14%}.eb-doc.d3{left:48%;top:0}
+.eb-doc.d2,.eb-doc.d3{padding-left:16px;padding-right:8px}
+.eb-doc.d2 b,.eb-doc.d3 b{font-size:15px}
+.eb-doc.d2 b,.eb-doc.d3 b{display:none}
