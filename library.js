@@ -54,6 +54,7 @@
     { id: "theory", vi: "Lý thuyết kinh tế", en: "Economic theory" },
     { id: "guide", vi: "Hướng dẫn ứng dụng", en: "App guides" },
     { id: "data", vi: "Dữ liệu", en: "Data" },
+    { id: "handbook", vi: "Cẩm nang PDF", en: "PDF handbooks" },
   ];
 
   const DOCS = [
@@ -1145,6 +1146,2488 @@
     },
   ];
 
+  const LVL_EXTRA = {};
+  /* ================================================================ CẨM NANG PDF (32 - 42) ================================================================ */
+  const HANDBOOKS = [
+ {
+  "id": "quy-khan-cap",
+  "cat": "handbook",
+  "num": "32",
+  "read": 5,
+  "upd": "30/11/2026",
+  "fmt": {
+   "vi": "Cẩm nang PDF · 7 trang",
+   "en": "PDF handbook · 7 pages"
+  },
+  "title": {
+   "vi": "Quỹ khẩn cấp: lá chắn đầu tiên",
+   "en": "Emergency fund: your first shield"
+  },
+  "sum": {
+   "vi": "Vì sao quỹ khẩn cấp phải có trước mọi khoản đầu tư, cần bao nhiêu và xây dần theo 4 bước.",
+   "en": "Why an emergency fund comes before any investment, how much you need and how to build it in four steps."
+  },
+  "blocks": [
+   {
+    "t": "dl",
+    "href": "docs/Wistone-01-quy-khan-cap.pdf",
+    "vi": "Tải cẩm nang PDF (1,1 MB)",
+    "en": "Download the PDF (1.1 MB)"
+   },
+   {
+    "t": "p",
+    "only": "en",
+    "en": "The PDF handbook is written in Vietnamese. The summary below is in English; the PDF itself has not been translated."
+   },
+   {
+    "t": "h",
+    "vi": "Bạn sẽ nhận được",
+    "en": "What you get"
+   },
+   {
+    "t": "ul",
+    "items": [
+     {
+      "vi": "Cách tính quy mô quỹ phù hợp",
+      "en": "How to size the fund"
+     },
+     {
+      "vi": "Nơi giữ quỹ: an toàn và rút nhanh",
+      "en": "Where to keep it: safe and quick to withdraw"
+     },
+     {
+      "vi": "Lộ trình xây quỹ 4 bước",
+      "en": "A four-step build plan"
+     },
+     {
+      "vi": "Checklist rà soát mỗi năm",
+      "en": "A yearly review checklist"
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "vi": "Ý chính của cẩm nang",
+    "en": "The core ideas"
+   },
+   {
+    "t": "p",
+    "vi": "Quỹ khẩn cấp là một khoản tiền tách riêng, chỉ dùng cho tình huống bất ngờ như mất thu nhập, ốm đau hay sửa chữa gấp. Nó không phải tiền đầu tư và cũng không phải tiền tiêu: mục tiêu là sẵn sàng, không phải sinh lời cao. Phần lớn quyết định tài chính tồi không đến từ thiếu hiểu biết mà từ việc bị dồn vào thế phải có tiền ngay.",
+    "en": "An emergency fund is a separate pot of money used only for surprises such as losing income, illness or an urgent repair. It is neither investment money nor spending money: the goal is readiness, not high returns. Most bad financial decisions come not from lack of knowledge but from being forced to find cash immediately."
+   },
+   {
+    "t": "tbl",
+    "head": [
+     {
+      "vi": "Tình huống",
+      "en": "Situation"
+     },
+     {
+      "vi": "Mức tham khảo",
+      "en": "Reference level"
+     }
+    ],
+    "rows": [
+     [
+      {
+       "vi": "Thu nhập ổn định, không người phụ thuộc",
+       "en": "Stable income, no dependants"
+      },
+      {
+       "vi": "Khoảng 3 tháng chi tiêu thiết yếu",
+       "en": "About 3 months of essential spending"
+      }
+     ],
+     [
+      {
+       "vi": "Có gia đình, con nhỏ",
+       "en": "Family with young children"
+      },
+      {
+       "vi": "Khoảng 6 tháng",
+       "en": "About 6 months"
+      }
+     ],
+     [
+      {
+       "vi": "Thu nhập tự do, kinh doanh",
+       "en": "Freelance or business income"
+      },
+      {
+       "vi": "6 đến 12 tháng",
+       "en": "6 to 12 months"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "vi": "Đây là mức tham khảo phổ biến trong giáo dục tài chính, không phải quy định; hãy tính theo chi tiêu thiết yếu của chính bạn.",
+    "en": "These are common reference levels in financial education, not rules; calculate from your own essential spending."
+   },
+   {
+    "t": "h",
+    "vi": "Lộ trình 4 bước",
+    "en": "The four steps"
+   },
+   {
+    "t": "ol",
+    "items": [
+     {
+      "vi": "<b>Tính chi tiêu thiết yếu:</b> nhà ở, ăn uống, đi lại, bảo hiểm, nợ tối thiểu.",
+      "en": "<b>Work out essential spending:</b> housing, food, transport, insurance, minimum debt payments."
+     },
+     {
+      "vi": "<b>Đặt mục tiêu nhỏ trước:</b> mốc 1 tháng giúp bạn có động lực.",
+      "en": "<b>Set a small first target:</b> a one-month milestone keeps you motivated."
+     },
+     {
+      "vi": "<b>Tự động hóa:</b> chuyển tiền vào quỹ ngay ngày nhận lương.",
+      "en": "<b>Automate:</b> move money into the fund on payday."
+     },
+     {
+      "vi": "<b>Dùng xong thì bù lại:</b> ưu tiên bù quỹ trước khi đầu tư tiếp.",
+      "en": "<b>Refill after use:</b> top the fund back up before investing more."
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "vi": "Để quỹ ở đâu",
+    "en": "Where to keep it"
+   },
+   {
+    "t": "p",
+    "vi": "Nên: tài khoản tiết kiệm linh hoạt hoặc kênh rút được nhanh, rủi ro thấp. Không nên: cổ phiếu, crypto, bất động sản, vì giá có thể giảm đúng lúc bạn cần tiền.",
+    "en": "Good: a flexible savings account or another low-risk place you can withdraw from quickly. Avoid: stocks, crypto or property, because prices can fall just when you need the cash."
+   },
+   {
+    "t": "p",
+    "vi": "Ví dụ minh họa trong cẩm nang: chi tiêu 10 triệu đồng mỗi tháng, để dành 2 triệu đồng mỗi tháng, sau 30 tháng đạt quỹ 60 triệu đồng (6 tháng chi tiêu). Con số chỉ để minh họa.",
+    "en": "Illustration from the handbook: spending $1,000 a month and saving $200 a month reaches a $6,000 fund (6 months of spending) after 30 months. Figures are illustrative only."
+   },
+   {
+    "t": "h",
+    "vi": "Đọc tiếp trong thư viện",
+    "en": "Keep reading in the library"
+   },
+   {
+    "t": "p",
+    "vi": "Xem thêm tài liệu 01 (quy tắc cốt lõi) và 02 (phân bổ vốn: giỏ an toàn và thanh khoản).",
+    "en": "See also documents 01 (core rules) and 02 (capital allocation: the safe and liquid bucket)."
+   },
+   {
+    "t": "note",
+    "vi": "Cẩm nang chỉ nhằm mục đích giáo dục, không phải lời khuyên đầu tư. Các ví dụ và con số chỉ để minh họa; đầu tư có rủi ro, có thể mất một phần hoặc toàn bộ vốn.",
+    "en": "The handbook is for education only and is not investment advice. Examples and figures are illustrative; investing involves risk, including the possible loss of some or all capital."
+   }
+  ],
+  "take": [
+   {
+    "vi": "Quỹ khẩn cấp để sẵn sàng, không để sinh lời.",
+    "en": "An emergency fund is for readiness, not returns."
+   },
+   {
+    "vi": "Tách tài khoản riêng và tự động chuyển ngay ngày nhận lương.",
+    "en": "Keep it in a separate account and automate transfers on payday."
+   },
+   {
+    "vi": "Dùng xong thì bù lại trước khi đầu tư tiếp.",
+    "en": "Refill it after use before investing more."
+   }
+  ]
+ },
+ {
+  "id": "lai-kep-camnang",
+  "cat": "handbook",
+  "num": "33",
+  "read": 5,
+  "upd": "30/11/2026",
+  "fmt": {
+   "vi": "Cẩm nang PDF · 7 trang",
+   "en": "PDF handbook · 7 pages"
+  },
+  "title": {
+   "vi": "Lãi kép: cơ chế và những thứ âm thầm phá hỏng nó",
+   "en": "Compounding: how it works and what quietly breaks it"
+  },
+  "sum": {
+   "vi": "Lãi đơn khác lãi kép thế nào, ba biến số quyết định kết quả và bốn thứ ăn mòn lãi kép.",
+   "en": "How simple and compound interest differ, the three variables that decide the outcome and four things that erode it."
+  },
+  "blocks": [
+   {
+    "t": "dl",
+    "href": "docs/Wistone-02-lai-kep.pdf",
+    "vi": "Tải cẩm nang PDF (1,1 MB)",
+    "en": "Download the PDF (1.1 MB)"
+   },
+   {
+    "t": "p",
+    "only": "en",
+    "en": "The PDF handbook is written in Vietnamese. The summary below is in English; the PDF itself has not been translated."
+   },
+   {
+    "t": "h",
+    "vi": "Bạn sẽ nhận được",
+    "en": "What you get"
+   },
+   {
+    "t": "ul",
+    "items": [
+     {
+      "vi": "Cơ chế lãi kép dễ hiểu",
+      "en": "A plain-language mechanism"
+     },
+     {
+      "vi": "3 biến số quyết định kết quả",
+      "en": "The 3 variables that decide results"
+     },
+     {
+      "vi": "Những thứ ăn mòn lãi kép",
+      "en": "What erodes compounding"
+     },
+     {
+      "vi": "Cách áp dụng ngay",
+      "en": "How to apply it now"
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "vi": "Ý chính của cẩm nang",
+    "en": "The core ideas"
+   },
+   {
+    "t": "p",
+    "vi": "Lãi kép là khi tiền lãi tiếp tục sinh ra lãi. Giai đoạn đầu gần như vô hình, rồi tăng tốc khi đủ thời gian. Lãi đơn chỉ tính trên vốn gốc nên tăng theo đường thẳng; lãi kép tính trên vốn gốc cộng lãi đã có nên là đường cong tăng tốc và thời gian trở thành yếu tố quyết định.",
+    "en": "Compounding means interest earns interest. It is almost invisible at first, then accelerates given enough time. Simple interest is calculated only on the original principal and grows in a straight line; compound interest is calculated on principal plus accumulated interest, so it curves upward and time becomes the deciding factor."
+   },
+   {
+    "t": "h",
+    "vi": "Ba biến số quyết định",
+    "en": "Three variables that decide the outcome"
+   },
+   {
+    "t": "ul",
+    "items": [
+     {
+      "vi": "<b>Thời gian:</b> bắt đầu sớm vài năm có thể tạo khác biệt rất lớn ở cuối hành trình.",
+      "en": "<b>Time:</b> starting a few years earlier can make a very large difference at the end."
+     },
+     {
+      "vi": "<b>Số tiền góp đều:</b> đều đặn quan trọng hơn một khoản lớn một lần.",
+      "en": "<b>Regular contributions:</b> consistency matters more than one large sum."
+     },
+     {
+      "vi": "<b>Tỷ suất lợi nhuận:</b> cao hơn thường đi kèm rủi ro cao hơn. Và đừng rút giữa chừng, vì mỗi lần rút là cắt đứt chuỗi tăng trưởng.",
+      "en": "<b>Rate of return:</b> higher usually comes with higher risk. And do not withdraw midway: each withdrawal breaks the growth chain."
+     }
+    ]
+   },
+   {
+    "t": "p",
+    "vi": "<b>Quy tắc 72:</b> chia 72 cho lợi nhuận %/năm để ước số năm tiền tăng gấp đôi; ví dụ 72 chia 8 là khoảng 9 năm. Đây chỉ là ước lượng nhanh.",
+    "en": "<b>Rule of 72:</b> divide 72 by the annual return in percent to estimate the years to double; for example 72 divided by 8 is about 9 years. It is only a quick estimate."
+   },
+   {
+    "t": "h",
+    "vi": "Bốn thứ âm thầm phá lãi kép",
+    "en": "Four things that quietly break compounding"
+   },
+   {
+    "t": "ol",
+    "items": [
+     {
+      "vi": "<b>Phí cao:</b> vài phần trăm phí mỗi năm cũng được nhân lên theo thời gian.",
+      "en": "<b>High fees:</b> even a few percent a year multiplies over time."
+     },
+     {
+      "vi": "<b>Lạm phát:</b> hãy nhìn lợi nhuận thực, không chỉ con số danh nghĩa.",
+      "en": "<b>Inflation:</b> look at real return, not only the nominal figure."
+     },
+     {
+      "vi": "<b>Bán khi hoảng loạn:</b> rời thị trường lúc giảm làm mất phần phục hồi.",
+      "en": "<b>Panic selling:</b> leaving during a decline forfeits the recovery."
+     },
+     {
+      "vi": "<b>Bắt đầu muộn:</b> thời gian đã qua không mua lại được.",
+      "en": "<b>Starting late:</b> time that has passed cannot be bought back."
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "vi": "Ví dụ minh họa",
+    "en": "Illustrative example"
+   },
+   {
+    "t": "tbl",
+    "head": [
+     {
+      "vi": "Thời gian",
+      "en": "Time"
+     },
+     {
+      "vi": "Giá trị (góp 1 triệu đồng/tháng, giả định 7%/năm)",
+      "en": "Value ($100 a month, assumed 7% a year)"
+     }
+    ],
+    "rows": [
+     [
+      {
+       "vi": "5 năm",
+       "en": "5 years"
+      },
+      {
+       "vi": "khoảng 72 triệu đồng",
+       "en": "about $7,200"
+      }
+     ],
+     [
+      {
+       "vi": "10 năm",
+       "en": "10 years"
+      },
+      {
+       "vi": "khoảng 173 triệu đồng",
+       "en": "about $17,300"
+      }
+     ],
+     [
+      {
+       "vi": "20 năm",
+       "en": "20 years"
+      },
+      {
+       "vi": "khoảng 521 triệu đồng",
+       "en": "about $52,100"
+      }
+     ],
+     [
+      {
+       "vi": "30 năm",
+       "en": "30 years"
+      },
+      {
+       "vi": "khoảng 1.220 triệu đồng, trong khi tổng số tiền góp là 360 triệu đồng",
+       "en": "about $122,000, against $36,000 contributed"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "note",
+    "vi": "Đây là ví dụ với lợi nhuận cố định 7%/năm ghép theo tháng. Thực tế lợi nhuận biến động và có thể âm trong nhiều năm.",
+    "en": "This example assumes a constant 7% a year compounded monthly. In reality returns fluctuate and can be negative for years."
+   },
+   {
+    "t": "h",
+    "vi": "Đọc tiếp trong thư viện",
+    "en": "Keep reading in the library"
+   },
+   {
+    "t": "p",
+    "vi": "Xem thêm tài liệu 08 (lãi kép), 09 (lạm phát và lãi suất) và 03 (dòng tiền định kỳ).",
+    "en": "See also documents 08 (compounding), 09 (inflation and interest rates) and 03 (regular contributions)."
+   },
+   {
+    "t": "note",
+    "vi": "Cẩm nang chỉ nhằm mục đích giáo dục, không phải lời khuyên đầu tư. Các ví dụ và con số chỉ để minh họa; đầu tư có rủi ro, có thể mất một phần hoặc toàn bộ vốn.",
+    "en": "The handbook is for education only and is not investment advice. Examples and figures are illustrative; investing involves risk, including the possible loss of some or all capital."
+   }
+  ],
+  "take": [
+   {
+    "vi": "Thời gian và sự đều đặn quan trọng hơn số tiền lớn một lần.",
+    "en": "Time and consistency matter more than one large sum."
+   },
+   {
+    "vi": "Phí, lạm phát và bán tháo là ba kẻ ăn mòn lãi kép.",
+    "en": "Fees, inflation and panic selling are three erosions of compounding."
+   },
+   {
+    "vi": "Quy tắc 72 chỉ là ước lượng nhanh.",
+    "en": "The rule of 72 is only a quick estimate."
+   }
+  ]
+ },
+ {
+  "id": "lam-phat-camnang",
+  "cat": "handbook",
+  "num": "34",
+  "read": 5,
+  "upd": "30/11/2026",
+  "fmt": {
+   "vi": "Cẩm nang PDF · 7 trang",
+   "en": "PDF handbook · 7 pages"
+  },
+  "title": {
+   "vi": "Lạm phát: bảo vệ sức mua của đồng tiền",
+   "en": "Inflation: protecting the purchasing power of money"
+  },
+  "sum": {
+   "vi": "Lạm phát là gì, lợi nhuận thực khác danh nghĩa ra sao và bốn hướng bảo vệ sức mua.",
+   "en": "What inflation is, how real return differs from nominal return and four ways to protect purchasing power."
+  },
+  "blocks": [
+   {
+    "t": "dl",
+    "href": "docs/Wistone-03-lam-phat.pdf",
+    "vi": "Tải cẩm nang PDF (1,1 MB)",
+    "en": "Download the PDF (1.1 MB)"
+   },
+   {
+    "t": "p",
+    "only": "en",
+    "en": "The PDF handbook is written in Vietnamese. The summary below is in English; the PDF itself has not been translated."
+   },
+   {
+    "t": "h",
+    "vi": "Bạn sẽ nhận được",
+    "en": "What you get"
+   },
+   {
+    "t": "ul",
+    "items": [
+     {
+      "vi": "Lạm phát là gì, đo thế nào",
+      "en": "What inflation is and how it is measured"
+     },
+     {
+      "vi": "Lợi nhuận thực và danh nghĩa",
+      "en": "Real versus nominal return"
+     },
+     {
+      "vi": "Tài sản nào chịu tác động ra sao",
+      "en": "How different assets are affected"
+     },
+     {
+      "vi": "Checklist bảo vệ sức mua",
+      "en": "A purchasing-power checklist"
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "vi": "Ý chính của cẩm nang",
+    "en": "The core ideas"
+   },
+   {
+    "t": "p",
+    "vi": "Số tiền trong tài khoản có thể không đổi, nhưng thứ nó mua được thì luôn thay đổi. Lạm phát hiếm khi gây chú ý trong một ngày nhưng tích lũy qua nhiều năm thì rất rõ rệt. CPI (chỉ số giá tiêu dùng) là thước đo phổ biến, do cơ quan thống kê công bố.",
+    "en": "The number in your account may not change, but what it buys always does. Inflation rarely stands out in a single day but accumulates visibly over years. CPI (the consumer price index) is a common measure, published by statistical agencies."
+   },
+   {
+    "t": "note",
+    "vi": "Công thức nhanh: lợi nhuận thực xấp xỉ lợi nhuận danh nghĩa trừ lạm phát. Ví dụ lãi 5% và lạm phát 4% thì sức mua thực tế chỉ tăng khoảng 1%.",
+    "en": "Quick formula: real return is roughly nominal return minus inflation. For example, a 5% return with 4% inflation raises purchasing power by only about 1%."
+   },
+   {
+    "t": "tbl",
+    "head": [
+     {
+      "vi": "Sau",
+      "en": "After"
+     },
+     {
+      "vi": "Sức mua của 100 đơn vị tiền (giả định lạm phát 4%/năm)",
+      "en": "Purchasing power of 100 units (assumed 4% annual inflation)"
+     }
+    ],
+    "rows": [
+     [
+      {
+       "vi": "5 năm",
+       "en": "5 years"
+      },
+      {
+       "vi": "khoảng 82",
+       "en": "about 82"
+      }
+     ],
+     [
+      {
+       "vi": "10 năm",
+       "en": "10 years"
+      },
+      {
+       "vi": "khoảng 68",
+       "en": "about 68"
+      }
+     ],
+     [
+      {
+       "vi": "15 năm",
+       "en": "15 years"
+      },
+      {
+       "vi": "khoảng 56",
+       "en": "about 56"
+      }
+     ],
+     [
+      {
+       "vi": "20 năm",
+       "en": "20 years"
+      },
+      {
+       "vi": "khoảng 46",
+       "en": "about 46"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "vi": "Đây là ví dụ với tỷ lệ giả định cố định, không phải số liệu thực tế.",
+    "en": "This is an example with a fixed assumed rate, not actual data."
+   },
+   {
+    "t": "h",
+    "vi": "Bốn cách bảo vệ sức mua",
+    "en": "Four ways to protect purchasing power"
+   },
+   {
+    "t": "ol",
+    "items": [
+     {
+      "vi": "<b>Đừng để quá nhiều tiền nhàn rỗi.</b> Ngoài quỹ khẩn cấp, tiền mặt dư lâu dài dễ mất giá trị thực.",
+      "en": "<b>Do not hold too much idle cash.</b> Beyond the emergency fund, surplus cash loses real value over time."
+     },
+     {
+      "vi": "<b>Hiểu tài sản mình giữ.</b> Mỗi loại tài sản phản ứng khác nhau với lạm phát.",
+      "en": "<b>Understand what you hold.</b> Each asset type reacts differently to inflation."
+     },
+     {
+      "vi": "<b>Đa dạng hóa.</b> Không đặt cược vào một kênh duy nhất.",
+      "en": "<b>Diversify.</b> Do not bet on a single channel."
+     },
+     {
+      "vi": "<b>Tăng giá trị bản thân.</b> Kỹ năng và thu nhập tăng là hàng rào chống lạm phát bền nhất.",
+      "en": "<b>Raise your own value.</b> Growing skills and income are the most durable hedge against inflation."
+     }
+    ]
+   },
+   {
+    "t": "note",
+    "vi": "Không có tài sản nào chắc chắn thắng lạm phát trong mọi giai đoạn.",
+    "en": "No asset reliably beats inflation in every period."
+   },
+   {
+    "t": "p",
+    "only": "en",
+    "en": "In the US, inflation is commonly tracked by the Consumer Price Index (CPI) published by the Bureau of Labor Statistics. The handbook itself points Vietnamese readers to their national statistics office."
+   },
+   {
+    "t": "h",
+    "vi": "Đọc tiếp trong thư viện",
+    "en": "Keep reading in the library"
+   },
+   {
+    "t": "p",
+    "vi": "Xem thêm tài liệu 09 (lạm phát và lãi suất) và 26 (lãi suất và trái phiếu).",
+    "en": "See also documents 09 (inflation and interest rates) and 26 (interest rates and bonds)."
+   },
+   {
+    "t": "note",
+    "vi": "Cẩm nang chỉ nhằm mục đích giáo dục, không phải lời khuyên đầu tư. Các ví dụ và con số chỉ để minh họa; đầu tư có rủi ro, có thể mất một phần hoặc toàn bộ vốn.",
+    "en": "The handbook is for education only and is not investment advice. Examples and figures are illustrative; investing involves risk, including the possible loss of some or all capital."
+   }
+  ],
+  "take": [
+   {
+    "vi": "Lợi nhuận thực mới là con số quan trọng.",
+    "en": "Real return is the number that matters."
+   },
+   {
+    "vi": "Tiền mặt nhàn rỗi lâu dài mất sức mua.",
+    "en": "Idle cash loses purchasing power over time."
+   },
+   {
+    "vi": "Không tài sản nào chắc chắn thắng lạm phát.",
+    "en": "No asset is guaranteed to beat inflation."
+   }
+  ]
+ },
+ {
+  "id": "ngan-sach-ca-nhan",
+  "cat": "handbook",
+  "num": "35",
+  "read": 5,
+  "upd": "30/11/2026",
+  "fmt": {
+   "vi": "Cẩm nang PDF · 7 trang",
+   "en": "PDF handbook · 7 pages"
+  },
+  "title": {
+   "vi": "Ngân sách cá nhân: nhìn thấy dòng tiền, trả cho mình trước",
+   "en": "Personal budgeting: see your cash flow, pay yourself first"
+  },
+  "sum": {
+   "vi": "Ba bước theo dõi dòng tiền, chia ngân sách theo khung 50/30/20 và cắt các khoản chi rò rỉ.",
+   "en": "Three steps to track cash flow, split a budget with the 50/30/20 framework and cut leaky spending."
+  },
+  "blocks": [
+   {
+    "t": "dl",
+    "href": "docs/Wistone-04-ngan-sach-ca-nhan.pdf",
+    "vi": "Tải cẩm nang PDF (1,1 MB)",
+    "en": "Download the PDF (1.1 MB)"
+   },
+   {
+    "t": "p",
+    "only": "en",
+    "en": "The PDF handbook is written in Vietnamese. The summary below is in English; the PDF itself has not been translated."
+   },
+   {
+    "t": "h",
+    "vi": "Bạn sẽ nhận được",
+    "en": "What you get"
+   },
+   {
+    "t": "ul",
+    "items": [
+     {
+      "vi": "Cách theo dõi dòng tiền",
+      "en": "How to track cash flow"
+     },
+     {
+      "vi": "Khung chia ngân sách mẫu",
+      "en": "A sample budget framework"
+     },
+     {
+      "vi": "Cắt chi phí rò rỉ",
+      "en": "Cutting leaky spending"
+     },
+     {
+      "vi": "Thói quen rà soát hằng tháng",
+      "en": "A monthly review habit"
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "vi": "Ý chính của cẩm nang",
+    "en": "The core ideas"
+   },
+   {
+    "t": "p",
+    "vi": "Ngân sách không phải để cấm bạn tiêu tiền, mà để mỗi đồng đi đúng nơi bạn đã chọn. Nhiều người thu nhập không thấp nhưng cuối tháng vẫn hết tiền; vấn đề thường nằm ở dòng tiền không được nhìn thấy.",
+    "en": "A budget is not meant to stop you spending; it makes each dollar go where you chose. Many people with decent income still run out of money by month-end; the problem is often cash flow that is not visible."
+   },
+   {
+    "t": "h",
+    "vi": "Bước 1: nhìn thấy dòng tiền",
+    "en": "Step 1: see your cash flow"
+   },
+   {
+    "t": "p",
+    "vi": "Ghi lại mọi khoản chi trong 30 ngày, không phán xét, chỉ quan sát, rồi chia thành bốn nhóm: chi cố định (nhà, điện nước, bảo hiểm, trả nợ), chi biến đổi (ăn uống, đi lại, mua sắm), chi rò rỉ (phí đăng ký không dùng, mua vội, giao đồ ăn) và chi cho tương lai (quỹ khẩn cấp, đầu tư, học tập).",
+    "en": "Record every expense for 30 days without judging, just observing, then sort it into four groups: fixed (housing, utilities, insurance, debt), variable (food, transport, shopping), leaks (unused subscriptions, impulse buys, delivery) and future (emergency fund, investing, learning)."
+   },
+   {
+    "t": "h",
+    "vi": "Bước 2: chia ngân sách (khung 50/30/20)",
+    "en": "Step 2: split the budget (the 50/30/20 framework)"
+   },
+   {
+    "t": "tbl",
+    "head": [
+     {
+      "vi": "Nhóm",
+      "en": "Group"
+     },
+     {
+      "vi": "Tỷ lệ tham khảo",
+      "en": "Reference share"
+     },
+     {
+      "vi": "Câu hỏi tự kiểm",
+      "en": "Self-check question"
+     }
+    ],
+    "rows": [
+     [
+      {
+       "vi": "Thiết yếu: nhà, ăn, đi lại",
+       "en": "Needs: housing, food, transport"
+      },
+      {
+       "vi": "50%",
+       "en": "50%"
+      },
+      {
+       "vi": "Có cắt giảm được không?",
+       "en": "Can it be reduced?"
+      }
+     ],
+     [
+      {
+       "vi": "Mong muốn: giải trí, du lịch",
+       "en": "Wants: entertainment, travel"
+      },
+      {
+       "vi": "30%",
+       "en": "30%"
+      },
+      {
+       "vi": "Có thật sự mang lại giá trị?",
+       "en": "Does it really add value?"
+      }
+     ],
+     [
+      {
+       "vi": "Tương lai: tiết kiệm, đầu tư",
+       "en": "Future: saving, investing"
+      },
+      {
+       "vi": "20%",
+       "en": "20%"
+      },
+      {
+       "vi": "Đã trả cho mình trước chưa?",
+       "en": "Have you paid yourself first?"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "vi": "Khung 50/30/20 chỉ là điểm xuất phát phổ biến; hãy điều chỉnh theo hoàn cảnh của bạn.",
+    "en": "50/30/20 is only a popular starting point; adjust it to your circumstances."
+   },
+   {
+    "t": "h",
+    "vi": "Bước 3: trả cho mình trước",
+    "en": "Step 3: pay yourself first"
+   },
+   {
+    "t": "ol",
+    "items": [
+     {
+      "vi": "Ngày nhận lương, chuyển ngay phần tiết kiệm sang tài khoản riêng.",
+      "en": "On payday, move the savings portion to a separate account straight away."
+     },
+     {
+      "vi": "Tiêu phần còn lại thoải mái trong giới hạn.",
+      "en": "Spend the rest freely within the limit."
+     },
+     {
+      "vi": "Mỗi tháng tìm và dừng 3 khoản rò rỉ.",
+      "en": "Find and stop three leaks each month."
+     },
+     {
+      "vi": "Cuối tháng dành 15 phút so sánh kế hoạch và thực tế.",
+      "en": "At month-end spend 15 minutes comparing plan and reality."
+     }
+    ]
+   },
+   {
+    "t": "note",
+    "vi": "Mẹo: đặt tên từng tài khoản theo mục tiêu (ví dụ \"Quỹ khẩn cấp\", \"Học tập\") để bạn ngại rút tiền sai mục đích.",
+    "en": "Tip: name each account after its goal (for example “Emergency fund”, “Learning”) so you hesitate to withdraw for the wrong purpose."
+   },
+   {
+    "t": "h",
+    "vi": "Đọc tiếp trong thư viện",
+    "en": "Keep reading in the library"
+   },
+   {
+    "t": "p",
+    "vi": "Xem thêm tài liệu 03 (dòng tiền định kỳ) và 02 (phân bổ vốn).",
+    "en": "See also documents 03 (regular contributions) and 02 (capital allocation)."
+   },
+   {
+    "t": "note",
+    "vi": "Cẩm nang chỉ nhằm mục đích giáo dục, không phải lời khuyên đầu tư. Các ví dụ và con số chỉ để minh họa; đầu tư có rủi ro, có thể mất một phần hoặc toàn bộ vốn.",
+    "en": "The handbook is for education only and is not investment advice. Examples and figures are illustrative; investing involves risk, including the possible loss of some or all capital."
+   }
+  ],
+  "take": [
+   {
+    "vi": "Ghi chép 30 ngày là bước đầu tiên.",
+    "en": "Thirty days of tracking is the first step."
+   },
+   {
+    "vi": "Trả cho mình trước, tiêu phần còn lại.",
+    "en": "Pay yourself first, spend the rest."
+   },
+   {
+    "vi": "Khung 50/30/20 chỉ là điểm xuất phát.",
+    "en": "50/30/20 is only a starting point."
+   }
+  ]
+ },
+ {
+  "id": "dca-camnang",
+  "cat": "handbook",
+  "num": "36",
+  "read": 5,
+  "upd": "30/11/2026",
+  "fmt": {
+   "vi": "Cẩm nang PDF · 7 trang",
+   "en": "PDF handbook · 7 pages"
+  },
+  "title": {
+   "vi": "DCA: đầu tư định kỳ để không phải đoán đỉnh đáy",
+   "en": "DCA: invest regularly instead of guessing tops and bottoms"
+  },
+  "sum": {
+   "vi": "DCA hoạt động thế nào qua một ví dụ số, ưu nhược điểm, cách thiết lập kế hoạch và các sai lầm thường gặp.",
+   "en": "How DCA works through a numeric example, its pros and limits, how to set up a plan and common mistakes."
+  },
+  "blocks": [
+   {
+    "t": "dl",
+    "href": "docs/Wistone-05-dca.pdf",
+    "vi": "Tải cẩm nang PDF (1,1 MB)",
+    "en": "Download the PDF (1.1 MB)"
+   },
+   {
+    "t": "p",
+    "only": "en",
+    "en": "The PDF handbook is written in Vietnamese. The summary below is in English; the PDF itself has not been translated."
+   },
+   {
+    "t": "h",
+    "vi": "Bạn sẽ nhận được",
+    "en": "What you get"
+   },
+   {
+    "t": "ul",
+    "items": [
+     {
+      "vi": "Cơ chế DCA bằng ví dụ",
+      "en": "DCA mechanics by example"
+     },
+     {
+      "vi": "Ưu điểm và giới hạn",
+      "en": "Strengths and limits"
+     },
+     {
+      "vi": "Cách thiết lập kế hoạch",
+      "en": "How to set up a plan"
+     },
+     {
+      "vi": "Sai lầm thường gặp",
+      "en": "Common mistakes"
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "vi": "Ý chính của cẩm nang",
+    "en": "The core ideas"
+   },
+   {
+    "t": "p",
+    "vi": "DCA (dollar-cost averaging) nghĩa là đầu tư một số tiền cố định theo chu kỳ đều đặn, bất kể giá lên hay xuống. Cùng một số tiền, giá thấp mua được nhiều đơn vị hơn, giá cao mua được ít hơn.",
+    "en": "DCA (dollar-cost averaging) means investing a fixed amount at regular intervals regardless of whether prices rise or fall. With the same amount, a low price buys more units and a high price buys fewer."
+   },
+   {
+    "t": "h",
+    "vi": "Ví dụ bằng số",
+    "en": "A numeric example"
+   },
+   {
+    "t": "tbl",
+    "head": [
+     {
+      "vi": "Tháng",
+      "en": "Month"
+     },
+     {
+      "vi": "Giá giả định",
+      "en": "Assumed price"
+     },
+     {
+      "vi": "Đơn vị mua được (1 triệu đồng)",
+      "en": "Units bought ($100)"
+     }
+    ],
+    "rows": [
+     [
+      {
+       "vi": "1",
+       "en": "1"
+      },
+      {
+       "vi": "10.000 đ",
+       "en": "$10.00"
+      },
+      {
+       "vi": "100",
+       "en": "10"
+      }
+     ],
+     [
+      {
+       "vi": "2",
+       "en": "2"
+      },
+      {
+       "vi": "8.000 đ",
+       "en": "$8.00"
+      },
+      {
+       "vi": "125",
+       "en": "12.5"
+      }
+     ],
+     [
+      {
+       "vi": "3",
+       "en": "3"
+      },
+      {
+       "vi": "12.500 đ",
+       "en": "$12.50"
+      },
+      {
+       "vi": "80",
+       "en": "8"
+      }
+     ],
+     [
+      {
+       "vi": "4",
+       "en": "4"
+      },
+      {
+       "vi": "10.500 đ",
+       "en": "$10.50"
+      },
+      {
+       "vi": "khoảng 95",
+       "en": "about 9.5"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "vi": "Tổng 4 triệu đồng mua khoảng 400,2 đơn vị, giá vốn trung bình khoảng 9.994 đồng, thấp hơn giá trung bình cộng của bốn tháng (10.250 đồng). Đây là ví dụ giả định, không phải dự báo.",
+    "en": "A total of $400 buys about 40.0 units, an average cost of about $9.99, below the simple average of the four prices ($10.25). This is a hypothetical example, not a forecast."
+   },
+   {
+    "t": "h",
+    "vi": "Ưu điểm và giới hạn",
+    "en": "Strengths and limits"
+   },
+   {
+    "t": "ul",
+    "items": [
+     {
+      "vi": "Giảm áp lực tâm lý: không phải quyết định \"đã đúng thời điểm chưa\".",
+      "en": "Reduces psychological pressure: no need to decide whether the timing is right."
+     },
+     {
+      "vi": "Xây thói quen: đầu tư thành việc định kỳ như trả hóa đơn, phù hợp thu nhập đều.",
+      "en": "Builds a habit: investing becomes routine like paying a bill, and suits steady income."
+     },
+     {
+      "vi": "<b>Không loại bỏ rủi ro:</b> nếu tài sản giảm dài hạn thì DCA vẫn lỗ, và nó không bảo đảm có lãi.",
+      "en": "<b>Does not remove risk:</b> if the asset falls over the long run DCA still loses, and it guarantees no profit."
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "vi": "Thiết lập kế hoạch DCA",
+    "en": "Setting up a DCA plan"
+   },
+   {
+    "t": "ol",
+    "items": [
+     {
+      "vi": "Chọn tài sản bạn hiểu và tin tưởng dài hạn, thường là quỹ hoặc ETF đa dạng.",
+      "en": "Choose an asset you understand and trust for the long term, usually a diversified fund or ETF."
+     },
+     {
+      "vi": "Chọn số tiền và chu kỳ phù hợp ngân sách, ví dụ hằng tháng.",
+      "en": "Pick an amount and cycle that fit your budget, for example monthly."
+     },
+     {
+      "vi": "Tự động hóa để loại bỏ cảm xúc.",
+      "en": "Automate it to remove emotion."
+     },
+     {
+      "vi": "Rà soát mỗi quý hoặc mỗi năm, không phải mỗi ngày.",
+      "en": "Review each quarter or year, not each day."
+     }
+    ]
+   },
+   {
+    "t": "tbl",
+    "head": [
+     {
+      "vi": "Sai lầm",
+      "en": "Mistake"
+     },
+     {
+      "vi": "Hậu quả",
+      "en": "Consequence"
+     }
+    ],
+    "rows": [
+     [
+      {
+       "vi": "Dừng góp khi thị trường giảm",
+       "en": "Stopping when the market falls"
+      },
+      {
+       "vi": "Bỏ lỡ giai đoạn mua giá thấp",
+       "en": "Missing the low-price stretch"
+      }
+     ],
+     [
+      {
+       "vi": "DCA vào tài sản không hiểu",
+       "en": "DCA into something you do not understand"
+      },
+      {
+       "vi": "Rủi ro mất vốn lớn",
+       "en": "Risk of large capital loss"
+      }
+     ],
+     [
+      {
+       "vi": "Phí giao dịch cao mỗi lần",
+       "en": "High fee on every purchase"
+      },
+      {
+       "vi": "Ăn mòn lợi nhuận",
+       "en": "Erodes returns"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "h",
+    "vi": "Đọc tiếp trong thư viện",
+    "en": "Keep reading in the library"
+   },
+   {
+    "t": "p",
+    "vi": "Xem thêm tài liệu 03 (dòng tiền định kỳ), 12 (quỹ chỉ số và ETF) và 32 (quỹ khẩn cấp: nên có trước khi DCA).",
+    "en": "See also documents 03 (regular contributions), 12 (index funds and ETFs) and 32 (emergency fund: have one before you DCA)."
+   },
+   {
+    "t": "note",
+    "vi": "Cẩm nang chỉ nhằm mục đích giáo dục, không phải lời khuyên đầu tư. Các ví dụ và con số chỉ để minh họa; đầu tư có rủi ro, có thể mất một phần hoặc toàn bộ vốn.",
+    "en": "The handbook is for education only and is not investment advice. Examples and figures are illustrative; investing involves risk, including the possible loss of some or all capital."
+   }
+  ],
+  "take": [
+   {
+    "vi": "DCA giảm áp lực chọn thời điểm, không loại bỏ rủi ro.",
+    "en": "DCA eases timing pressure; it does not remove risk."
+   },
+   {
+    "vi": "Tự động hóa để loại bỏ cảm xúc.",
+    "en": "Automate to remove emotion."
+   },
+   {
+    "vi": "Có quỹ khẩn cấp trước khi bắt đầu.",
+    "en": "Have an emergency fund before you start."
+   }
+  ]
+ },
+ {
+  "id": "etf-camnang",
+  "cat": "handbook",
+  "num": "37",
+  "read": 5,
+  "upd": "30/11/2026",
+  "fmt": {
+   "vi": "Cẩm nang PDF · 7 trang",
+   "en": "PDF handbook · 7 pages"
+  },
+  "title": {
+   "vi": "ETF: sở hữu cả rổ tài sản trong một chứng chỉ",
+   "en": "ETFs: owning a basket of assets in one fund"
+  },
+  "sum": {
+   "vi": "ETF khác cổ phiếu riêng lẻ thế nào, các loại ETF phổ biến, 5 tiêu chí chọn quỹ và rủi ro cần biết.",
+   "en": "How ETFs differ from single stocks, common ETF types, five criteria for choosing a fund and the risks to know."
+  },
+  "blocks": [
+   {
+    "t": "dl",
+    "href": "docs/Wistone-06-etf.pdf",
+    "vi": "Tải cẩm nang PDF (1,1 MB)",
+    "en": "Download the PDF (1.1 MB)"
+   },
+   {
+    "t": "p",
+    "only": "en",
+    "en": "The PDF handbook is written in Vietnamese. The summary below is in English; the PDF itself has not been translated."
+   },
+   {
+    "t": "h",
+    "vi": "Bạn sẽ nhận được",
+    "en": "What you get"
+   },
+   {
+    "t": "ul",
+    "items": [
+     {
+      "vi": "ETF là gì, khác gì cổ phiếu",
+      "en": "What an ETF is and how it differs from a stock"
+     },
+     {
+      "vi": "Các loại ETF phổ biến",
+      "en": "Common ETF types"
+     },
+     {
+      "vi": "5 tiêu chí chọn ETF",
+      "en": "Five criteria for choosing an ETF"
+     },
+     {
+      "vi": "Rủi ro cần biết",
+      "en": "Risks to know"
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "vi": "Ý chính của cẩm nang",
+    "en": "The core ideas"
+   },
+   {
+    "t": "p",
+    "vi": "ETF là quỹ được giao dịch trên sàn như một cổ phiếu, thường mô phỏng một chỉ số hoặc một rổ tài sản. Khi chưa đủ thời gian phân tích từng doanh nghiệp, việc sở hữu cả rổ là một cách đơn giản để bắt đầu.",
+    "en": "An ETF is a fund traded on an exchange like a stock, usually tracking an index or a basket of assets. When you lack the time to analyze each company, owning the basket is a simple way to start."
+   },
+   {
+    "t": "tbl",
+    "head": [
+     {
+      "vi": "",
+      "en": ""
+     },
+     {
+      "vi": "Cổ phiếu riêng lẻ",
+      "en": "Single stock"
+     },
+     {
+      "vi": "ETF",
+      "en": "ETF"
+     }
+    ],
+    "rows": [
+     [
+      {
+       "vi": "Sở hữu",
+       "en": "You own"
+      },
+      {
+       "vi": "1 công ty",
+       "en": "One company"
+      },
+      {
+       "vi": "Rổ nhiều tài sản",
+       "en": "A basket of assets"
+      }
+     ],
+     [
+      {
+       "vi": "Đa dạng hóa",
+       "en": "Diversification"
+      },
+      {
+       "vi": "Thấp",
+       "en": "Low"
+      },
+      {
+       "vi": "Cao hơn",
+       "en": "Higher"
+      }
+     ],
+     [
+      {
+       "vi": "Công sức phân tích",
+       "en": "Research effort"
+      },
+      {
+       "vi": "Nhiều",
+       "en": "A lot"
+      },
+      {
+       "vi": "Ít hơn",
+       "en": "Less"
+      }
+     ],
+     [
+      {
+       "vi": "Chi phí",
+       "en": "Costs"
+      },
+      {
+       "vi": "Phí giao dịch",
+       "en": "Trading fee"
+      },
+      {
+       "vi": "Phí giao dịch cộng tỷ lệ chi phí (expense ratio)",
+       "en": "Trading fee plus expense ratio"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "h",
+    "vi": "Các loại ETF phổ biến",
+    "en": "Common ETF types"
+   },
+   {
+    "t": "ul",
+    "items": [
+     {
+      "vi": "<b>Index ETF:</b> mô phỏng chỉ số thị trường rộng.",
+      "en": "<b>Index ETF:</b> tracks a broad market index."
+     },
+     {
+      "vi": "<b>Bond ETF:</b> rổ trái phiếu.",
+      "en": "<b>Bond ETF:</b> a basket of bonds."
+     },
+     {
+      "vi": "<b>Sector ETF:</b> tập trung một ngành.",
+      "en": "<b>Sector ETF:</b> concentrates on one industry."
+     },
+     {
+      "vi": "<b>Leveraged ETF:</b> dùng đòn bẩy, rủi ro rất cao, không dành cho người mới.",
+      "en": "<b>Leveraged ETF:</b> uses leverage, very high risk, not for beginners."
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "vi": "5 tiêu chí chọn ETF",
+    "en": "Five criteria for choosing an ETF"
+   },
+   {
+    "t": "ol",
+    "items": [
+     {
+      "vi": "<b>Expense Ratio thấp:</b> phí quản lý hằng năm.",
+      "en": "<b>Low expense ratio:</b> the annual management fee."
+     },
+     {
+      "vi": "<b>Quy mô và thanh khoản:</b> quỹ lớn, giao dịch nhiều thường dễ mua bán.",
+      "en": "<b>Size and liquidity:</b> large, heavily traded funds are usually easier to buy and sell."
+     },
+     {
+      "vi": "<b>Tracking Error nhỏ:</b> bám sát chỉ số tham chiếu.",
+      "en": "<b>Small tracking error:</b> follows the reference index closely."
+     },
+     {
+      "vi": "<b>Hiểu chỉ số mô phỏng:</b> đọc bản cáo bạch (prospectus).",
+      "en": "<b>Understand the index:</b> read the prospectus."
+     },
+     {
+      "vi": "<b>Đơn vị phát hành uy tín:</b> kiểm tra giấy phép.",
+      "en": "<b>Reputable issuer:</b> check their license."
+     }
+    ]
+   },
+   {
+    "t": "note",
+    "vi": "Rủi ro: ETF vẫn giảm giá khi thị trường giảm; ETF nước ngoài có rủi ro tỷ giá; Leveraged và Inverse ETF có thể mất giá nhanh khi nắm giữ lâu.",
+    "en": "Risks: ETFs still fall when markets fall; foreign ETFs carry currency risk; leveraged and inverse ETFs can lose value quickly if held for long."
+   },
+   {
+    "t": "p",
+    "vi": "Ví dụ minh họa trong cẩm nang: một danh mục chỉ gồm 3 ETF (60% cổ phiếu toàn cầu, 30% trái phiếu, 10% chủ đề hoặc khu vực). Đây là cách kết hợp để minh họa, không phải khuyến nghị.",
+    "en": "Illustration from the handbook: a portfolio of just three ETFs (60% global stocks, 30% bonds, 10% thematic or regional). It shows how to combine funds and is not a recommendation."
+   },
+   {
+    "t": "h",
+    "vi": "Đọc tiếp trong thư viện",
+    "en": "Keep reading in the library"
+   },
+   {
+    "t": "p",
+    "vi": "Xem thêm tài liệu 12 (quỹ chỉ số và ETF) và 36 (DCA).",
+    "en": "See also documents 12 (index funds and ETFs) and 36 (DCA)."
+   },
+   {
+    "t": "note",
+    "vi": "Cẩm nang chỉ nhằm mục đích giáo dục, không phải lời khuyên đầu tư. Các ví dụ và con số chỉ để minh họa; đầu tư có rủi ro, có thể mất một phần hoặc toàn bộ vốn.",
+    "en": "The handbook is for education only and is not investment advice. Examples and figures are illustrative; investing involves risk, including the possible loss of some or all capital."
+   }
+  ],
+  "take": [
+   {
+    "vi": "Hiểu chỉ số quỹ mô phỏng và đọc bản cáo bạch.",
+    "en": "Understand the index a fund tracks and read the prospectus."
+   },
+   {
+    "vi": "So sánh expense ratio và quy mô quỹ.",
+    "en": "Compare expense ratio and fund size."
+   },
+   {
+    "vi": "Leveraged ETF không dành cho người mới.",
+    "en": "Leveraged ETFs are not for beginners."
+   }
+  ]
+ },
+ {
+  "id": "quan-tri-rui-ro-camnang",
+  "cat": "handbook",
+  "num": "38",
+  "read": 5,
+  "upd": "30/11/2026",
+  "fmt": {
+   "vi": "Cẩm nang PDF · 7 trang",
+   "en": "PDF handbook · 7 pages"
+  },
+  "title": {
+   "vi": "Quản trị rủi ro: Position Sizing, Stop Loss và Risk/Reward",
+   "en": "Risk management: position sizing, stop loss and risk/reward"
+  },
+  "sum": {
+   "vi": "Toán học của thua lỗ, công thức tính khối lượng lệnh, Stop Loss và Risk/Reward bằng ví dụ dễ hiểu.",
+   "en": "The math of losses, a position-size formula, stop loss and risk/reward, with easy examples."
+  },
+  "blocks": [
+   {
+    "t": "dl",
+    "href": "docs/Wistone-07-quan-tri-rui-ro.pdf",
+    "vi": "Tải cẩm nang PDF (1,0 MB)",
+    "en": "Download the PDF (1.0 MB)"
+   },
+   {
+    "t": "p",
+    "only": "en",
+    "en": "The PDF handbook is written in Vietnamese. The summary below is in English; the PDF itself has not been translated."
+   },
+   {
+    "t": "h",
+    "vi": "Bạn sẽ nhận được",
+    "en": "What you get"
+   },
+   {
+    "t": "ul",
+    "items": [
+     {
+      "vi": "Toán học của thua lỗ",
+      "en": "The math of losses"
+     },
+     {
+      "vi": "Công thức Position Sizing",
+      "en": "The position-sizing formula"
+     },
+     {
+      "vi": "Stop Loss và Risk/Reward",
+      "en": "Stop loss and risk/reward"
+     },
+     {
+      "vi": "Checklist trước mỗi lệnh",
+      "en": "A pre-trade checklist"
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "vi": "Ý chính của cẩm nang",
+    "en": "The core ideas"
+   },
+   {
+    "t": "p",
+    "vi": "Câu hỏi đầu tiên không phải \"có thể lãi bao nhiêu\" mà là \"nếu sai, tôi mất bao nhiêu\". Một khoản lỗ lớn có thể xóa sạch nhiều khoản lãi nhỏ, vì vậy quản trị rủi ro luôn đi trước tìm kiếm lợi nhuận.",
+    "en": "The first question is not “how much can I make” but “if I am wrong, how much do I lose”. One large loss can wipe out many small gains, so risk management comes before chasing returns."
+   },
+   {
+    "t": "tbl",
+    "head": [
+     {
+      "vi": "Mức lỗ",
+      "en": "Loss"
+     },
+     {
+      "vi": "Cần lãi để hòa vốn",
+      "en": "Gain needed to break even"
+     }
+    ],
+    "rows": [
+     [
+      {
+       "vi": "10%",
+       "en": "10%"
+      },
+      {
+       "vi": "khoảng 11%",
+       "en": "about 11%"
+      }
+     ],
+     [
+      {
+       "vi": "25%",
+       "en": "25%"
+      },
+      {
+       "vi": "khoảng 33%",
+       "en": "about 33%"
+      }
+     ],
+     [
+      {
+       "vi": "50%",
+       "en": "50%"
+      },
+      {
+       "vi": "100%",
+       "en": "100%"
+      }
+     ],
+     [
+      {
+       "vi": "75%",
+       "en": "75%"
+      },
+      {
+       "vi": "300%",
+       "en": "300%"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "vi": "Đây là phép tính số học: lỗ X% thì cần lãi X chia (100 trừ X) để về hòa.",
+    "en": "This is plain arithmetic: after losing X%, you need a gain of X divided by (100 minus X) to get back to even."
+   },
+   {
+    "t": "h",
+    "vi": "Position Sizing",
+    "en": "Position sizing"
+   },
+   {
+    "t": "p",
+    "vi": "Quyết định mua bao nhiêu dựa trên số tiền bạn chấp nhận mất nếu sai, không dựa trên cảm giác. Công thức: khối lượng bằng (vốn nhân phần trăm rủi ro mỗi lệnh) chia (giá mua trừ giá Stop Loss).",
+    "en": "Decide how much to buy from the amount you accept losing if wrong, not from feeling. Formula: size equals (capital times risk percent per trade) divided by (entry price minus stop-loss price)."
+   },
+   {
+    "t": "tbl",
+    "head": [
+     {
+      "vi": "Ví dụ minh họa",
+      "en": "Illustrative example"
+     },
+     {
+      "vi": "Giá trị",
+      "en": "Value"
+     }
+    ],
+    "rows": [
+     [
+      {
+       "vi": "Vốn",
+       "en": "Capital"
+      },
+      {
+       "vi": "100.000.000 đồng",
+       "en": "$10,000"
+      }
+     ],
+     [
+      {
+       "vi": "Rủi ro mỗi lệnh",
+       "en": "Risk per trade"
+      },
+      {
+       "vi": "1%, tức 1.000.000 đồng",
+       "en": "1%, or $100"
+      }
+     ],
+     [
+      {
+       "vi": "Giá mua / Stop Loss",
+       "en": "Entry / stop loss"
+      },
+      {
+       "vi": "50.000 / 47.500 đồng (rủi ro 2.500 đồng mỗi cổ phiếu)",
+       "en": "$50 / $47.50 ($2.50 risk per share)"
+      }
+     ],
+     [
+      {
+       "vi": "Khối lượng tối đa",
+       "en": "Maximum size"
+      },
+      {
+       "vi": "400 cổ phiếu",
+       "en": "40 shares"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "h",
+    "vi": "Stop Loss và Risk/Reward",
+    "en": "Stop loss and risk/reward"
+   },
+   {
+    "t": "ul",
+    "items": [
+     {
+      "vi": "<b>Stop Loss:</b> mức giá bạn xác nhận mình sai và thoát, đặt trước khi vào lệnh.",
+      "en": "<b>Stop loss:</b> the price at which you accept you are wrong and exit, set before entering."
+     },
+     {
+      "vi": "<b>Risk/Reward:</b> so sánh phần có thể mất với phần kỳ vọng; rủi ro 1, kỳ vọng 2 là tỷ lệ 1:2.",
+      "en": "<b>Risk/reward:</b> compares what you could lose with what you hope to gain; risking 1 to gain 2 is 1:2."
+     },
+     {
+      "vi": "Không dời Stop Loss xa hơn khi giá đi ngược, và không dồn toàn bộ vốn vào một vị thế (All-in).",
+      "en": "Do not move the stop further away when price goes against you, and do not put all your capital into one position (all-in)."
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "vi": "Checklist trước mỗi lệnh",
+    "en": "Pre-trade checklist"
+   },
+   {
+    "t": "ul",
+    "items": [
+     {
+      "vi": "Biết rõ lý do vào lệnh",
+      "en": "You know exactly why you are entering"
+     },
+     {
+      "vi": "Đã xác định Stop Loss",
+      "en": "A stop loss is set"
+     },
+     {
+      "vi": "Đã tính khối lượng theo công thức",
+      "en": "Size is calculated from the formula"
+     },
+     {
+      "vi": "Risk/Reward hợp lý",
+      "en": "Risk/reward is reasonable"
+     },
+     {
+      "vi": "Chấp nhận được nếu mất phần rủi ro",
+      "en": "You can accept losing the risked amount"
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "vi": "Đọc tiếp trong thư viện",
+    "en": "Keep reading in the library"
+   },
+   {
+    "t": "p",
+    "vi": "Xem thêm tài liệu 04 (rủi ro và mức sụt giảm), 01 (quy tắc cốt lõi) và 31 (lệnh và phí).",
+    "en": "See also documents 04 (risk and drawdowns), 01 (core rules) and 31 (orders and fees)."
+   },
+   {
+    "t": "note",
+    "vi": "Cẩm nang chỉ nhằm mục đích giáo dục, không phải lời khuyên đầu tư. Các ví dụ và con số chỉ để minh họa; đầu tư có rủi ro, có thể mất một phần hoặc toàn bộ vốn.",
+    "en": "The handbook is for education only and is not investment advice. Examples and figures are illustrative; investing involves risk, including the possible loss of some or all capital."
+   }
+  ],
+  "take": [
+   {
+    "vi": "Lỗ càng sâu, mức lãi cần để hòa càng tăng nhanh.",
+    "en": "The deeper the loss, the faster the gain needed to recover grows."
+   },
+   {
+    "vi": "Tính khối lượng từ số tiền chấp nhận mất, không từ cảm giác.",
+    "en": "Size positions from the amount you accept losing, not from feeling."
+   },
+   {
+    "vi": "Đặt Stop Loss trước khi vào lệnh.",
+    "en": "Set the stop loss before you enter."
+   }
+  ]
+ },
+ {
+  "id": "tam-ly-camnang",
+  "cat": "handbook",
+  "num": "39",
+  "read": 5,
+  "upd": "30/11/2026",
+  "fmt": {
+   "vi": "Cẩm nang PDF · 7 trang",
+   "en": "PDF handbook · 7 pages"
+  },
+  "title": {
+   "vi": "Tâm lý đầu tư: 6 thiên kiến và hệ thống tự kiểm soát",
+   "en": "Investor psychology: six biases and a self-control system"
+  },
+  "sum": {
+   "vi": "Gọi tên 6 thiên kiến phổ biến, dấu hiệu nhận biết nhanh và 5 thói quen giúp kiểm soát cảm xúc.",
+   "en": "Name six common biases, spot them fast and use five habits to keep emotion in check."
+  },
+  "blocks": [
+   {
+    "t": "dl",
+    "href": "docs/Wistone-08-tam-ly-dau-tu.pdf",
+    "vi": "Tải cẩm nang PDF (1,1 MB)",
+    "en": "Download the PDF (1.1 MB)"
+   },
+   {
+    "t": "p",
+    "only": "en",
+    "en": "The PDF handbook is written in Vietnamese. The summary below is in English; the PDF itself has not been translated."
+   },
+   {
+    "t": "h",
+    "vi": "Bạn sẽ nhận được",
+    "en": "What you get"
+   },
+   {
+    "t": "ul",
+    "items": [
+     {
+      "vi": "6 thiên kiến phổ biến",
+      "en": "Six common biases"
+     },
+     {
+      "vi": "Dấu hiệu nhận biết",
+      "en": "Warning signs"
+     },
+     {
+      "vi": "Hệ thống tự kiểm soát",
+      "en": "A self-control system"
+     },
+     {
+      "vi": "Nhật ký đầu tư mẫu",
+      "en": "A sample investing journal"
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "vi": "Ý chính của cẩm nang",
+    "en": "The core ideas"
+   },
+   {
+    "t": "p",
+    "vi": "Thị trường kiểm tra kiến thức của bạn một lần, nhưng kiểm tra cảm xúc của bạn mỗi ngày. Nhiều sai lầm đầu tư không đến từ thiếu thông tin mà từ cách bộ não phản ứng với tiền, nỗi sợ và đám đông. Các khái niệm dưới đây lấy từ tài chính hành vi (behavioral finance).",
+    "en": "The market tests your knowledge once but tests your emotions every day. Many investing mistakes come not from missing information but from how the brain reacts to money, fear and crowds. The concepts below come from behavioral finance."
+   },
+   {
+    "t": "h",
+    "vi": "6 thiên kiến phổ biến",
+    "en": "Six common biases"
+   },
+   {
+    "t": "ul",
+    "items": [
+     {
+      "vi": "<b>FOMO:</b> sợ bỏ lỡ, mua đuổi khi giá đã tăng mạnh.",
+      "en": "<b>FOMO:</b> fear of missing out, chasing after a big rise."
+     },
+     {
+      "vi": "<b>Loss Aversion:</b> nỗi đau mất tiền lớn hơn niềm vui được tiền, dẫn tới giữ lệnh lỗ quá lâu.",
+      "en": "<b>Loss aversion:</b> the pain of losing outweighs the joy of gaining, leading to holding losers too long."
+     },
+     {
+      "vi": "<b>Overconfidence:</b> đánh giá quá cao khả năng của mình.",
+      "en": "<b>Overconfidence:</b> overrating your own ability."
+     },
+     {
+      "vi": "<b>Confirmation Bias:</b> chỉ tìm thông tin ủng hộ quan điểm sẵn có.",
+      "en": "<b>Confirmation bias:</b> seeking only information that supports your existing view."
+     },
+     {
+      "vi": "<b>Anchoring:</b> bám vào một mức giá cũ làm mốc.",
+      "en": "<b>Anchoring:</b> clinging to an old price as a reference."
+     },
+     {
+      "vi": "<b>Herd Behavior:</b> làm theo đám đông.",
+      "en": "<b>Herd behavior:</b> following the crowd."
+     }
+    ]
+   },
+   {
+    "t": "tbl",
+    "head": [
+     {
+      "vi": "Câu bạn tự nói",
+      "en": "What you tell yourself"
+     },
+     {
+      "vi": "Thiên kiến",
+      "en": "Bias"
+     }
+    ],
+    "rows": [
+     [
+      {
+       "vi": "\"Mọi người đều đang mua\"",
+       "en": "“Everyone is buying”"
+      },
+      {
+       "vi": "FOMO / Herd",
+       "en": "FOMO / herd"
+      }
+     ],
+     [
+      {
+       "vi": "\"Chờ về giá mua rồi bán\"",
+       "en": "“I'll sell when it gets back to my price”"
+      },
+      {
+       "vi": "Loss Aversion",
+       "en": "Loss aversion"
+      }
+     ],
+     [
+      {
+       "vi": "\"Tôi chắc chắn đúng\"",
+       "en": "“I'm sure I'm right”"
+      },
+      {
+       "vi": "Overconfidence",
+       "en": "Overconfidence"
+      }
+     ],
+     [
+      {
+       "vi": "\"Tin này xác nhận tôi đúng\"",
+       "en": "“This news proves I'm right”"
+      },
+      {
+       "vi": "Confirmation Bias",
+       "en": "Confirmation bias"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "h",
+    "vi": "Hệ thống tự kiểm soát",
+    "en": "A self-control system"
+   },
+   {
+    "t": "ol",
+    "items": [
+     {
+      "vi": "<b>Viết kế hoạch trước khi mua:</b> lý do, mức Stop Loss, mục tiêu.",
+      "en": "<b>Write the plan before buying:</b> reason, stop loss, target."
+     },
+     {
+      "vi": "<b>Quy tắc 24 giờ:</b> chờ một ngày với mọi quyết định do cảm xúc.",
+      "en": "<b>The 24-hour rule:</b> wait a day on any emotional decision."
+     },
+     {
+      "vi": "<b>Giảm tần suất xem giá:</b> ít nhìn hơn, ít phản ứng hơn.",
+      "en": "<b>Check prices less often:</b> look less, react less."
+     },
+     {
+      "vi": "<b>Tìm ý kiến phản biện:</b> hỏi \"điều gì khiến mình sai?\".",
+      "en": "<b>Seek counter-arguments:</b> ask “what would prove me wrong?”."
+     },
+     {
+      "vi": "<b>Ghi nhật ký đầu tư:</b> xem lại để thấy khuôn mẫu sai lặp lại.",
+      "en": "<b>Keep an investing journal:</b> review it to spot repeating mistakes."
+     }
+    ]
+   },
+   {
+    "t": "note",
+    "vi": "Nhật ký mẫu gồm: ngày, tài sản, lý do, cảm xúc lúc quyết định (thang 1 đến 10), kết quả và bài học.",
+    "en": "A sample journal row: date, asset, reason, emotion when deciding (scale 1 to 10), outcome and lesson."
+   },
+   {
+    "t": "h",
+    "vi": "Đọc tiếp trong thư viện",
+    "en": "Keep reading in the library"
+   },
+   {
+    "t": "p",
+    "vi": "Xem thêm tài liệu 13 (tâm lý đầu tư), 04 (rủi ro và sụt giảm) và 05 (khi khủng hoảng).",
+    "en": "See also documents 13 (investor psychology), 04 (risk and drawdowns) and 05 (during a crisis)."
+   },
+   {
+    "t": "note",
+    "vi": "Cẩm nang chỉ nhằm mục đích giáo dục, không phải lời khuyên đầu tư. Các ví dụ và con số chỉ để minh họa; đầu tư có rủi ro, có thể mất một phần hoặc toàn bộ vốn.",
+    "en": "The handbook is for education only and is not investment advice. Examples and figures are illustrative; investing involves risk, including the possible loss of some or all capital."
+   }
+  ],
+  "take": [
+   {
+    "vi": "Gọi tên thiên kiến giúp bạn thấy nó đang tác động.",
+    "en": "Naming a bias helps you notice it at work."
+   },
+   {
+    "vi": "Quy tắc 24 giờ cho mọi quyết định cảm xúc.",
+    "en": "Apply a 24-hour rule to emotional decisions."
+   },
+   {
+    "vi": "Nhật ký đầu tư phơi bày khuôn mẫu sai lặp lại.",
+    "en": "A journal exposes repeated mistakes."
+   }
+  ]
+ },
+ {
+  "id": "nhan-dien-lua-dao-camnang",
+  "cat": "handbook",
+  "num": "40",
+  "read": 5,
+  "upd": "30/11/2026",
+  "fmt": {
+   "vi": "Cẩm nang PDF · 7 trang",
+   "en": "PDF handbook · 7 pages"
+  },
+  "title": {
+   "vi": "Nhận diện lừa đảo tài chính: 7 dấu hiệu và quy trình kiểm chứng",
+   "en": "Spotting financial scams: seven warning signs and a verification routine"
+  },
+  "sum": {
+   "vi": "Lời hứa lợi nhuận so với thực tế, 7 dấu hiệu cảnh báo, quy trình kiểm chứng 5 bước và việc cần làm nếu đã bị lừa.",
+   "en": "Promises versus reality, seven warning signs, a five-step verification routine and what to do if you were scammed."
+  },
+  "blocks": [
+   {
+    "t": "dl",
+    "href": "docs/Wistone-09-nhan-dien-lua-dao.pdf",
+    "vi": "Tải cẩm nang PDF (1,1 MB)",
+    "en": "Download the PDF (1.1 MB)"
+   },
+   {
+    "t": "p",
+    "only": "en",
+    "en": "The PDF handbook is written in Vietnamese. The summary below is in English; the PDF itself has not been translated."
+   },
+   {
+    "t": "h",
+    "vi": "Bạn sẽ nhận được",
+    "en": "What you get"
+   },
+   {
+    "t": "ul",
+    "items": [
+     {
+      "vi": "7 dấu hiệu cảnh báo",
+      "en": "Seven warning signs"
+     },
+     {
+      "vi": "Các kịch bản lừa đảo phổ biến",
+      "en": "Common scam scripts"
+     },
+     {
+      "vi": "Quy trình kiểm chứng 5 bước",
+      "en": "A five-step verification routine"
+     },
+     {
+      "vi": "Việc cần làm nếu bị lừa",
+      "en": "What to do if you were scammed"
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "vi": "Ý chính của cẩm nang",
+    "en": "The core ideas"
+   },
+   {
+    "t": "p",
+    "vi": "Lừa đảo tài chính ngày càng tinh vi: website giả, nhóm tín hiệu, người lạ làm quen, ứng dụng đầu tư không phép. Khi một lời mời hứa hẹn lợi nhuận cao, chắc chắn và nhanh chóng, đó là lúc cần dừng lại và kiểm chứng. Nguyên tắc chung: lợi nhuận cao luôn đi kèm rủi ro cao.",
+    "en": "Financial scams are increasingly sophisticated: fake websites, signal groups, strangers striking up conversations, unlicensed investment apps. When an offer promises high, certain and fast returns, stop and verify. The general principle: high returns always come with high risk."
+   },
+   {
+    "t": "tbl",
+    "head": [
+     {
+      "vi": "Lời mời nói",
+      "en": "The pitch"
+     },
+     {
+      "vi": "Thực tế cần hiểu",
+      "en": "The reality"
+     }
+    ],
+    "rows": [
+     [
+      {
+       "vi": "\"Lãi cố định mỗi ngày\"",
+       "en": "“Fixed profit every day”"
+      },
+      {
+       "vi": "Không đầu tư thật nào bảo đảm điều này",
+       "en": "No real investment guarantees this"
+      }
+     ],
+     [
+      {
+       "vi": "\"Không rủi ro\"",
+       "en": "“No risk”"
+      },
+      {
+       "vi": "Mọi khoản đầu tư đều có rủi ro",
+       "en": "Every investment carries risk"
+      }
+     ],
+     [
+      {
+       "vi": "\"Chỉ hôm nay\"",
+       "en": "“Today only”"
+      },
+      {
+       "vi": "Tạo áp lực để bạn không kịp suy nghĩ",
+       "en": "Pressure meant to stop you thinking"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "h",
+    "vi": "7 dấu hiệu cảnh báo",
+    "en": "Seven warning signs"
+   },
+   {
+    "t": "ol",
+    "items": [
+     {
+      "vi": "Hứa lợi nhuận cao, cố định.",
+      "en": "Promises high, fixed returns."
+     },
+     {
+      "vi": "Thúc giục chuyển tiền gấp.",
+      "en": "Urges you to send money quickly."
+     },
+     {
+      "vi": "Người lạ chủ động nhắn tin làm quen.",
+      "en": "A stranger reaches out to befriend you."
+     },
+     {
+      "vi": "Thưởng khi mời thêm người, dấu hiệu mô hình đa cấp hoặc Ponzi.",
+      "en": "Rewards for recruiting others, a sign of pyramid or Ponzi schemes."
+     },
+     {
+      "vi": "Không rõ pháp nhân, giấy phép.",
+      "en": "Unclear legal entity or license."
+     },
+     {
+      "vi": "Nạp dễ, rút khó, đòi thêm phí để rút tiền.",
+      "en": "Deposits are easy, withdrawals hard, with extra fees demanded."
+     },
+     {
+      "vi": "Yêu cầu mã OTP, mật khẩu.",
+      "en": "Asks for OTP codes or passwords."
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "vi": "Quy trình kiểm chứng 5 bước",
+    "en": "Five-step verification"
+   },
+   {
+    "t": "ol",
+    "items": [
+     {
+      "vi": "Tự tra giấy phép trên trang của cơ quan quản lý, không dùng đường dẫn người mời gửi.",
+      "en": "Look up the license yourself on the regulator's site, never through a link the inviter sent."
+     },
+     {
+      "vi": "Tìm tên pháp nhân và địa chỉ thật.",
+      "en": "Find the real legal entity and address."
+     },
+     {
+      "vi": "Tìm cảnh báo trên báo chí chính thống và cơ quan chức năng.",
+      "en": "Search for warnings in mainstream press and from authorities."
+     },
+     {
+      "vi": "Hỏi người am hiểu độc lập, không liên quan.",
+      "en": "Ask an independent, unrelated expert."
+     },
+     {
+      "vi": "Đừng nạp thêm tiền để \"thử\".",
+      "en": "Do not deposit more money “to test it”."
+     }
+    ]
+   },
+   {
+    "t": "note",
+    "vi": "Nếu đã bị lừa: dừng chuyển tiền ngay, lưu bằng chứng (tin nhắn, giao dịch), liên hệ ngân hàng và trình báo cơ quan chức năng.",
+    "en": "If you were scammed: stop sending money immediately, keep evidence (messages, transactions), contact your bank and report it to the authorities."
+   },
+   {
+    "t": "p",
+    "only": "en",
+    "en": "In the US, you can report fraud to the Federal Trade Commission at ReportFraud.ftc.gov, and securities fraud to the SEC. Check your local authority if you live elsewhere."
+   },
+   {
+    "t": "h",
+    "vi": "Đọc tiếp trong thư viện",
+    "en": "Keep reading in the library"
+   },
+   {
+    "t": "p",
+    "vi": "Xem thêm tài liệu 14 (nhận diện lừa đảo) và 15 (an toàn tài sản số).",
+    "en": "See also documents 14 (spotting scams) and 15 (digital asset safety)."
+   },
+   {
+    "t": "note",
+    "vi": "Cẩm nang chỉ nhằm mục đích giáo dục, không phải lời khuyên đầu tư. Các ví dụ và con số chỉ để minh họa; đầu tư có rủi ro, có thể mất một phần hoặc toàn bộ vốn.",
+    "en": "The handbook is for education only and is not investment advice. Examples and figures are illustrative; investing involves risk, including the possible loss of some or all capital."
+   }
+  ],
+  "take": [
+   {
+    "vi": "Lợi nhuận cao, chắc chắn và nhanh là dấu hiệu cần dừng lại.",
+    "en": "High, certain and fast returns are a signal to stop."
+   },
+   {
+    "vi": "Tự tra giấy phép, đừng dùng đường dẫn người lạ gửi.",
+    "en": "Check licenses yourself, never via a stranger's link."
+   },
+   {
+    "vi": "Không bao giờ chia sẻ OTP hoặc mật khẩu.",
+    "en": "Never share OTP codes or passwords."
+   }
+  ]
+ },
+ {
+  "id": "da-dang-hoa-camnang",
+  "cat": "handbook",
+  "num": "41",
+  "read": 5,
+  "upd": "30/11/2026",
+  "fmt": {
+   "vi": "Cẩm nang PDF · 7 trang",
+   "en": "PDF handbook · 7 pages"
+  },
+  "title": {
+   "vi": "Đa dạng hóa: Asset Allocation và Rebalancing",
+   "en": "Diversification: asset allocation and rebalancing"
+  },
+  "sum": {
+   "vi": "4 lớp đa dạng hóa, phân bổ theo thời gian đầu tư, cách cân bằng lại danh mục và sai lầm \"đa dạng giả\".",
+   "en": "Four layers of diversification, allocation by time horizon, how to rebalance and the “fake diversification” trap."
+  },
+  "blocks": [
+   {
+    "t": "dl",
+    "href": "docs/Wistone-10-da-dang-hoa.pdf",
+    "vi": "Tải cẩm nang PDF (1,1 MB)",
+    "en": "Download the PDF (1.1 MB)"
+   },
+   {
+    "t": "p",
+    "only": "en",
+    "en": "The PDF handbook is written in Vietnamese. The summary below is in English; the PDF itself has not been translated."
+   },
+   {
+    "t": "h",
+    "vi": "Bạn sẽ nhận được",
+    "en": "What you get"
+   },
+   {
+    "t": "ul",
+    "items": [
+     {
+      "vi": "4 lớp đa dạng hóa",
+      "en": "Four layers of diversification"
+     },
+     {
+      "vi": "Asset Allocation theo mục tiêu",
+      "en": "Asset allocation by goal"
+     },
+     {
+      "vi": "Cách Rebalancing",
+      "en": "How to rebalance"
+     },
+     {
+      "vi": "Sai lầm \"đa dạng giả\"",
+      "en": "The “fake diversification” mistake"
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "vi": "Ý chính của cẩm nang",
+    "en": "The core ideas"
+   },
+   {
+    "t": "p",
+    "vi": "Không ai biết trước tài sản nào sẽ tốt nhất trong năm tới. Đa dạng hóa là cách khiêm tốn trước sự bất định đó: nó không giúp bạn thắng lớn nhất mà giúp bạn ở lại thị trường đủ lâu.",
+    "en": "Nobody knows in advance which asset will do best next year. Diversification is a humble response to that uncertainty: it will not make you the biggest winner but helps you stay in the market long enough."
+   },
+   {
+    "t": "h",
+    "vi": "4 lớp đa dạng hóa",
+    "en": "Four layers of diversification"
+   },
+   {
+    "t": "ul",
+    "items": [
+     {
+      "vi": "<b>Loại tài sản:</b> cổ phiếu, trái phiếu, tiền mặt, tài sản khác.",
+      "en": "<b>Asset type:</b> stocks, bonds, cash, other assets."
+     },
+     {
+      "vi": "<b>Địa lý:</b> nhiều quốc gia, khu vực.",
+      "en": "<b>Geography:</b> several countries and regions."
+     },
+     {
+      "vi": "<b>Ngành:</b> không tập trung một lĩnh vực.",
+      "en": "<b>Sector:</b> do not concentrate in one field."
+     },
+     {
+      "vi": "<b>Thời gian:</b> giải ngân dần, không một lần.",
+      "en": "<b>Time:</b> invest gradually, not all at once."
+     }
+    ]
+   },
+   {
+    "t": "tbl",
+    "head": [
+     {
+      "vi": "Thời gian đầu tư",
+      "en": "Investment horizon"
+     },
+     {
+      "vi": "Xu hướng phân bổ (tham khảo)",
+      "en": "Allocation tendency (reference)"
+     }
+    ],
+    "rows": [
+     [
+      {
+       "vi": "Dưới 3 năm",
+       "en": "Under 3 years"
+      },
+      {
+       "vi": "Ưu tiên an toàn, thanh khoản",
+       "en": "Favor safety and liquidity"
+      }
+     ],
+     [
+      {
+       "vi": "3 đến 10 năm",
+       "en": "3 to 10 years"
+      },
+      {
+       "vi": "Cân bằng tăng trưởng và ổn định",
+       "en": "Balance growth and stability"
+      }
+     ],
+     [
+      {
+       "vi": "Trên 10 năm",
+       "en": "Over 10 years"
+      },
+      {
+       "vi": "Có thể chấp nhận biến động nhiều hơn",
+       "en": "Can accept more volatility"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "vi": "Ví dụ minh họa trong cẩm nang: 45% cổ phiếu toàn cầu, 25% cổ phiếu trong nước, 20% trái phiếu, 10% tiền mặt. Đây không phải khuyến nghị; tỷ lệ phù hợp tùy mục tiêu, thời gian và khẩu vị rủi ro.",
+    "en": "Illustration from the handbook: 45% global stocks, 25% domestic stocks, 20% bonds, 10% cash. It is not a recommendation; the right mix depends on goals, horizon and risk appetite."
+   },
+   {
+    "t": "h",
+    "vi": "Rebalancing",
+    "en": "Rebalancing"
+   },
+   {
+    "t": "p",
+    "vi": "Theo thời gian tỷ lệ bị lệch; rebalancing là đưa danh mục về tỷ lệ mục tiêu.",
+    "en": "Over time the weights drift; rebalancing returns the portfolio to its target mix."
+   },
+   {
+    "t": "ol",
+    "items": [
+     {
+      "vi": "Đặt tỷ lệ mục tiêu và ngưỡng lệch cho phép.",
+      "en": "Set target weights and an allowed drift."
+     },
+     {
+      "vi": "Kiểm tra định kỳ mỗi 6 đến 12 tháng.",
+      "en": "Check every 6 to 12 months."
+     },
+     {
+      "vi": "Điều chỉnh bằng tiền góp mới hoặc bán phần vượt.",
+      "en": "Adjust with new contributions or by selling the excess."
+     },
+     {
+      "vi": "Lưu ý chi phí giao dịch và thuế.",
+      "en": "Mind trading costs and taxes."
+     }
+    ]
+   },
+   {
+    "t": "note",
+    "vi": "Đa dạng giả: mua 10 cổ phiếu cùng một ngành, hay 5 quỹ cùng mô phỏng một chỉ số, không phải đa dạng hóa thật.",
+    "en": "Fake diversification: ten stocks in one sector, or five funds tracking the same index, is not real diversification."
+   },
+   {
+    "t": "h",
+    "vi": "Đọc tiếp trong thư viện",
+    "en": "Keep reading in the library"
+   },
+   {
+    "t": "p",
+    "vi": "Xem thêm tài liệu 02 (phân bổ vốn), 24 (đa dạng hóa và vụ Enron) và 37 (ETF).",
+    "en": "See also documents 02 (capital allocation), 24 (diversification and Enron) and 37 (ETFs)."
+   },
+   {
+    "t": "note",
+    "vi": "Cẩm nang chỉ nhằm mục đích giáo dục, không phải lời khuyên đầu tư. Các ví dụ và con số chỉ để minh họa; đầu tư có rủi ro, có thể mất một phần hoặc toàn bộ vốn.",
+    "en": "The handbook is for education only and is not investment advice. Examples and figures are illustrative; investing involves risk, including the possible loss of some or all capital."
+   }
+  ],
+  "take": [
+   {
+    "vi": "Đa dạng hóa giúp ở lại thị trường, không giúp thắng lớn nhất.",
+    "en": "Diversification keeps you in the market; it does not make you win the most."
+   },
+   {
+    "vi": "Rebalancing mỗi 6 đến 12 tháng.",
+    "en": "Rebalance every 6 to 12 months."
+   },
+   {
+    "vi": "Cẩn thận \"đa dạng giả\".",
+    "en": "Beware of fake diversification."
+   }
+  ]
+ },
+ {
+  "id": "dau-tu-toan-cau",
+  "cat": "handbook",
+  "num": "42",
+  "read": 5,
+  "upd": "30/11/2026",
+  "fmt": {
+   "vi": "Cẩm nang PDF · 7 trang",
+   "en": "PDF handbook · 7 pages"
+  },
+  "title": {
+   "vi": "Cẩm nang khởi đầu đầu tư toàn cầu",
+   "en": "Starter handbook for global investing"
+  },
+  "sum": {
+   "vi": "Vì sao nhìn ra thế giới, 5 nguyên tắc trước khi bắt đầu, 5 điều cần kiểm tra khi chọn nền tảng và checklist hành động.",
+   "en": "Why look beyond one market, five principles before you start, five things to check when choosing a platform and an action checklist."
+  },
+  "blocks": [
+   {
+    "t": "dl",
+    "href": "docs/Wistone-Cam-nang-dau-tu.pdf",
+    "vi": "Tải cẩm nang PDF (1,1 MB)",
+    "en": "Download the PDF (1.1 MB)"
+   },
+   {
+    "t": "p",
+    "only": "en",
+    "en": "The PDF handbook is written in Vietnamese. The summary below is in English; the PDF itself has not been translated."
+   },
+   {
+    "t": "h",
+    "vi": "Bạn sẽ nhận được",
+    "en": "What you get"
+   },
+   {
+    "t": "ul",
+    "items": [
+     {
+      "vi": "Khung tư duy đầu tư toàn cầu",
+      "en": "A global-investing mindset"
+     },
+     {
+      "vi": "5 nguyên tắc trước khi bắt đầu",
+      "en": "Five principles before you start"
+     },
+     {
+      "vi": "Bộ tiêu chí chọn nền tảng an toàn",
+      "en": "Criteria for choosing a safe platform"
+     },
+     {
+      "vi": "Checklist hành động từng bước",
+      "en": "A step-by-step checklist"
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "vi": "Ý chính của cẩm nang",
+    "en": "The core ideas"
+   },
+   {
+    "t": "p",
+    "vi": "Cẩm nang này không hứa hẹn lợi nhuận nhanh. Nó giúp bạn trả lời những câu hỏi quan trọng trước khi bước ra thị trường Mỹ và quốc tế. Đặt toàn bộ tài sản vào một thị trường nghĩa là toàn bộ rủi ro cũng phụ thuộc vào một nền kinh tế duy nhất.",
+    "en": "This handbook does not promise quick profits. It helps you answer the important questions before stepping into US and international markets. Putting all your assets in a single market means all your risk depends on one economy."
+   },
+   {
+    "t": "ul",
+    "items": [
+     {
+      "vi": "<b>Đa dạng hóa:</b> phân bổ vốn qua nhiều quốc gia, ngành và loại tài sản.",
+      "en": "<b>Diversification:</b> spread capital across countries, sectors and asset types."
+     },
+     {
+      "vi": "<b>Tiếp cận doanh nghiệp toàn cầu</b> mà sản phẩm của họ bạn dùng hằng ngày.",
+      "en": "<b>Access to global companies</b> whose products you use every day."
+     },
+     {
+      "vi": "<b>ETF:</b> một chứng chỉ quỹ có thể đại diện cho cả rổ hàng trăm cổ phiếu.",
+      "en": "<b>ETFs:</b> a single fund share can represent a basket of hundreds of stocks."
+     },
+     {
+      "vi": "<b>Tài sản theo đồng tiền khác</b> đi kèm rủi ro tỷ giá cần hiểu rõ.",
+      "en": "<b>Assets in other currencies</b> come with exchange-rate risk you need to understand."
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "vi": "5 nguyên tắc trước khi bắt đầu",
+    "en": "Five principles before you start"
+   },
+   {
+    "t": "ol",
+    "items": [
+     {
+      "vi": "<b>Có quỹ khẩn cấp trước:</b> tiền đầu tư là tiền bạn không cần dùng gấp.",
+      "en": "<b>Emergency fund first:</b> investment money is money you will not need soon."
+     },
+     {
+      "vi": "<b>Hiểu thứ mình mua:</b> không giải thích được trong 2 câu thì chưa nên mua.",
+      "en": "<b>Understand what you buy:</b> if you cannot explain it in two sentences, do not buy it yet."
+     },
+     {
+      "vi": "<b>Đầu tư định kỳ (DCA):</b> chia nhỏ khoản đầu tư theo thời gian.",
+      "en": "<b>Invest regularly (DCA):</b> split the investment over time."
+     },
+     {
+      "vi": "<b>Kiểm soát chi phí:</b> phí giao dịch, phí quỹ, phí chuyển tiền ăn mòn lợi nhuận dài hạn.",
+      "en": "<b>Control costs:</b> trading, fund and transfer fees erode long-term returns."
+     },
+     {
+      "vi": "<b>Tránh FOMO:</b> tin \"mã này sắp x10\" thường là dấu hiệu nên dừng lại.",
+      "en": "<b>Avoid FOMO:</b> a “this one will 10x” tip is usually a sign to stop."
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "vi": "Chọn nền tảng: 5 điều cần kiểm tra",
+    "en": "Choosing a platform: five checks"
+   },
+   {
+    "t": "tbl",
+    "head": [
+     {
+      "vi": "Tiêu chí",
+      "en": "Criterion"
+     },
+     {
+      "vi": "Câu hỏi cần trả lời",
+      "en": "Question to answer"
+     }
+    ],
+    "rows": [
+     [
+      {
+       "vi": "Giấy phép",
+       "en": "License"
+      },
+      {
+       "vi": "Được cơ quan quản lý nào cấp phép? Tra cứu được trên trang của cơ quan đó không?",
+       "en": "Which regulator licenses it, and can you verify it on the regulator's own site?"
+      }
+     ],
+     [
+      {
+       "vi": "Bảo vệ tài sản",
+       "en": "Asset protection"
+      },
+      {
+       "vi": "Tài sản khách hàng có tách biệt khỏi tài sản công ty không?",
+       "en": "Are client assets segregated from company assets?"
+      }
+     ],
+     [
+      {
+       "vi": "Chi phí",
+       "en": "Costs"
+      },
+      {
+       "vi": "Phí giao dịch, nạp/rút, đổi ngoại tệ là bao nhiêu?",
+       "en": "What are trading, deposit/withdrawal and currency-conversion fees?"
+      }
+     ],
+     [
+      {
+       "vi": "Sản phẩm",
+       "en": "Products"
+      },
+      {
+       "vi": "Có cổ phiếu, ETF của thị trường bạn muốn không?",
+       "en": "Does it offer the stocks and ETFs of the market you want?"
+      }
+     ],
+     [
+      {
+       "vi": "Hỗ trợ",
+       "en": "Support"
+      },
+      {
+       "vi": "Có hỗ trợ ngôn ngữ của bạn và xử lý khiếu nại rõ ràng không?",
+       "en": "Does it support your language and handle complaints clearly?"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "note",
+    "vi": "Cảnh báo lừa đảo: nền tảng hứa lợi nhuận cố định, nhóm \"tín hiệu\" thu phí, hay người lạ nhắn tin mời nạp tiền đều là dấu hiệu cần tránh.",
+    "en": "Scam warning: platforms promising fixed returns, paid “signal” groups and strangers messaging you to deposit money are all signs to avoid."
+   },
+   {
+    "t": "p",
+    "vi": "Ví dụ minh họa trong cẩm nang: danh mục mẫu 40% cổ phiếu toàn cầu (ETF), 25% cổ phiếu Mỹ, 20% trái phiếu, 10% tiền mặt hoặc quỹ khẩn cấp, 5% tài sản khác. Tỷ lệ chỉ để minh họa cách phân bổ, không phải khuyến nghị.",
+    "en": "Illustration from the handbook: a sample portfolio of 40% global stocks (ETFs), 25% US stocks, 20% bonds, 10% cash or emergency fund and 5% other assets. The weights only illustrate allocation and are not a recommendation."
+   },
+   {
+    "t": "h",
+    "vi": "Đọc tiếp trong thư viện",
+    "en": "Keep reading in the library"
+   },
+   {
+    "t": "p",
+    "vi": "Xem thêm tài liệu 16 (bắt đầu đầu tư), 41 (đa dạng hóa) và 40 (nhận diện lừa đảo).",
+    "en": "See also documents 16 (getting started), 41 (diversification) and 40 (spotting scams)."
+   },
+   {
+    "t": "note",
+    "vi": "Cẩm nang chỉ nhằm mục đích giáo dục, không phải lời khuyên đầu tư. Các ví dụ và con số chỉ để minh họa; đầu tư có rủi ro, có thể mất một phần hoặc toàn bộ vốn.",
+    "en": "The handbook is for education only and is not investment advice. Examples and figures are illustrative; investing involves risk, including the possible loss of some or all capital."
+   }
+  ],
+  "take": [
+   {
+    "vi": "Kiểm tra giấy phép bằng nguồn của cơ quan quản lý.",
+    "en": "Verify licenses from the regulator's own source."
+   },
+   {
+    "vi": "Có quỹ khẩn cấp và đầu tư định kỳ trước khi mở rộng ra thế giới.",
+    "en": "Have an emergency fund and invest regularly before going global."
+   },
+   {
+    "vi": "Không có kênh nào chắc chắn lãi.",
+    "en": "No channel is certain to profit."
+   }
+  ]
+ }
+];
+  DOCS.push(...HANDBOOKS);
+  Object.assign(LVL_EXTRA, {"quy-khan-cap": "beginner", "lai-kep-camnang": "beginner", "lam-phat-camnang": "beginner", "ngan-sach-ca-nhan": "beginner", "dca-camnang": "beginner", "etf-camnang": "beginner", "quan-tri-rui-ro-camnang": "intermediate", "tam-ly-camnang": "beginner", "nhan-dien-lua-dao-camnang": "beginner", "da-dang-hoa-camnang": "beginner", "dau-tu-toan-cau": "beginner"});
+
   // Cấp độ gợi ý để nhà đầu tư học theo sức mình: beginner / intermediate / advanced
   const LVL = {
     "quy-tac-cot-loi": "beginner", "phan-bo-von": "beginner", "dong-tien-dinh-ky": "beginner", "rui-ro-sut-giam": "intermediate",
@@ -1157,7 +3640,7 @@
     "lai-suat-trai-phieu": "advanced", "thien-nga-den": "intermediate",
     "huong-dan-okx": "beginner", "huong-dan-binance": "beginner", "nap-rut-chon-mang": "beginner", "lenh-va-phi": "beginner",
   };
-  DOCS.forEach(d => { d.lvl = LVL[d.id] || "beginner"; });
+  DOCS.forEach(d => { d.lvl = LVL[d.id] || LVL_EXTRA[d.id] || "beginner"; });
 
   // ngày cập nhật lưu dạng dd/mm/yyyy; tiếng Anh hiển thị kiểu Mỹ (Nov 29, 2026) để không gây nhầm ngày/tháng
   const dtx = s => {
