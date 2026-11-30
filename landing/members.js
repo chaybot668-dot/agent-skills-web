@@ -22,6 +22,11 @@
   /* THANH TOÁN payOS (qua Supabase Edge Function): bật enabled = true SAU KHI đã deploy 2 hàm và đăng ký webhook (xem supabase/HUONG-DAN.md).
      Giá khi thanh toán do MÁY CHỦ quyết định; giá hiển thị lấy từ bảng public.offer, cùng một nguồn với máy chủ. */
   const PAYMENTS = { enabled: false, fn: "create-payment" };
+  /* Chế độ thử: mở trang với ?paytest=1 thì CHỈ phiên đó thấy nút thanh toán, khách bình thường vẫn thấy "Sắp mở".
+     Khi sẵn sàng bán thật, đổi enabled thành true. (Đây chỉ là cách ẩn nút trong giai đoạn thử, không phải bảo mật.) */
+  let testPay = false;
+  try { if (new URLSearchParams(location.search).get("paytest") === "1") sessionStorage.setItem("wc_paytest", "1"); testPay = sessionStorage.getItem("wc_paytest") === "1"; } catch (e) { }
+  const payOn = () => PAYMENTS.enabled || testPay;
   const ALL_ID = "plan-all";   // dòng quyền đặc biệt: người có dòng này (còn hạn) mở được toàn bộ kho
   /* KHUYẾN MÃI THẬT (không có đồng hồ giả, không có số suất giả):
      end  = "YYYY-MM-DD" ngày kết thúc THẬT (giờ Việt Nam). Để "" = không có khuyến mãi: chỉ hiện giá bán, không gạch giá, không đếm ngược.
@@ -164,11 +169,11 @@
   };
   function planCard(pl, mode) {
     const best = pl.id === "y1", name = t(pl.id === "m3" ? "pn3" : "pn12"), per = t(pl.id === "m3" ? "per3" : "per12");
-    const payable = PAYMENTS.enabled && lang() === "vi";
+    const payable = payOn() && lang() === "vi";
     let cta;
     if (mode === "guest") cta = `<button type="button" class="btn ${best ? "btn-primary" : "btn-ghost"} js-google">${esc(t("signToPick"))}</button>`;
     else if (payable) cta = `<button type="button" class="btn btn-primary mb-buy" data-pay="${pl.id}">${esc(t(hasAll() ? "renew" : "pickPlan"))} · ${esc(fm(priceNow(pl)))}</button>`;
-    else cta = `<button type="button" class="btn btn-ghost" disabled>${esc(t(PAYMENTS.enabled ? "intlSoon" : "soon"))}</button>`;
+    else cta = `<button type="button" class="btn btn-ghost" disabled>${esc(t(payOn() ? "intlSoon" : "soon"))}</button>`;
     const inc = ["inc1", "inc2", "inc3", "inc4"].map(k => `<li>${CHECK}<span>${esc(t(k))}</span></li>`).join("");
     const tag = promoOn() ? `<p class="mb-up-tag">${esc(t("offer"))}</p>` : (endMs() > 0 ? `<p class="mb-up-tag is-off">${esc(t("ended").split(".")[0])}</p>` : "");
     const was = showStrike() ? `<p class="mb-up-was"><span class="sr-only">${esc(t("listPrice"))}: </span><del>${esc(fm(pl.list))}</del><span class="mb-off">${esc(t("save"))} ${pctOff(pl)}%</span></p>` : "";
@@ -188,7 +193,7 @@
     const tl = [["tl1t", "tl1d"], ["tl3t", "tl3d"], ["tl12t", "tl12d"]].map(([a, b]) => `<li class="mb-tl-i"><b>${esc(t(a))}</b><p>${esc(t(b))}</p></li>`).join("");
     const yes = ["y1", "y2", "y3"].map(k => `<li>${CHECK}<span>${esc(t(k))}</span></li>`).join("");
     const no = ["n1", "n2", "n3"].map(k => `<li><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>${esc(t(k))}</span></li>`).join("");
-    const noPay = mode === "member" && (!PAYMENTS.enabled || lang() !== "vi") ? `<p class="mb-fine">${esc(t(PAYMENTS.enabled ? "intlNote" : "payNote"))}</p>` : "";
+    const noPay = mode === "member" && (!payOn() || lang() !== "vi") ? `<p class="mb-fine">${esc(t(payOn() ? "intlNote" : "payNote"))}</p>` : "";
     const promo = promoOn() ? `<div class="mb-promo"><span>${esc(t("promoEnds"))}</span>${countdown()}</div>` : (timeUp() ? `<p class="mb-fine">${esc(t("ended"))}</p>` : "");
     const ackBox = mode === "member" ? `<div class="mb-ack-w"><label class="mb-ack"><input type="checkbox" id="mbAck"${ack ? " checked" : ""}><span>${esc(t("ackLabel"))}</span></label><p class="mb-ack-err" role="alert" hidden>${esc(t("ackNeed"))}</p></div>` : "";
     return `<section class="mb-sec mb-up" id="mbPlans">
@@ -239,8 +244,8 @@
     let action;
     if (has) action = `<button type="button" class="btn btn-primary" data-open="${esc(p.id)}">${esc(t("read"))}</button>`;
     else if (p.sample) action = `<button type="button" class="btn btn-ghost" disabled>${esc(t("soon"))}</button>`;
-    else if (PAYMENTS.enabled && lang() === "vi" && p.price_vnd > 0) action = `<button type="button" class="btn btn-primary mb-buy" data-pay="prod:${esc(p.id)}">${esc(t("buy"))}</button>`;
-    else action = `<button type="button" class="btn btn-ghost" disabled>${esc(t(PAYMENTS.enabled && lang() !== "vi" ? "intlSoon" : "soon"))}</button>`;
+    else if (payOn() && lang() === "vi" && p.price_vnd > 0) action = `<button type="button" class="btn btn-primary mb-buy" data-pay="prod:${esc(p.id)}">${esc(t("buy"))}</button>`;
+    else action = `<button type="button" class="btn btn-ghost" disabled>${esc(t(payOn() && lang() !== "vi" ? "intlSoon" : "soon"))}</button>`;
     const lvl = p.level && LEVELS[p.level] ? LEVELS[p.level][lang()] : "";
     return `<article class="mb-card${has ? " is-owned" : ""}">
       <div class="mb-cover" aria-hidden="true"><svg viewBox="0 0 24 24">${ICON[cat]}</svg>${p.sample ? `<span class="mb-badge">${esc(t("sample"))}</span>` : ""}${has ? `<span class="mb-badge mb-badge-ok">${esc(t("unlocked"))}</span>` : `<span class="mb-lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>`}</div>
