@@ -14,6 +14,8 @@ create table if not exists public.products (
   buy_url_en  text,                             -- trang thanh toán cho khách quốc tế
   file_path   text not null,                    -- đường dẫn trong bucket premium-pdfs, ví dụ 'cam-nang-01.pdf'
   pages       integer,
+  category    text,                             -- foundation | strategy | risk | tools (để lọc trong kho)
+  level       text,                             -- beginner | intermediate | advanced
   active      boolean not null default true,
   sort        integer not null default 0
 );

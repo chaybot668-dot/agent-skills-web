@@ -21,12 +21,17 @@ Mở **SQL Editor**, dán toàn bộ nội dung `supabase/schema.sql`, bấm Run
 Supabase: **Project Settings > API**. Lấy **Project URL** và khóa **anon public**, dán vào đầu `landing/members.js` (hai trường `url` và `anonKey`).
 Tuyệt đối **không** dán khóa `service_role` vào website.
 
+## 5b. Thêm cột nhóm và cấp độ (nếu bạn đã chạy schema.sql bản đầu)
+Chạy tệp `supabase/schema-v2-migration.sql` một lần trong SQL Editor. Hai cột này chỉ dùng để lọc theo nhóm và hiện cấp độ trong kho tài liệu.
+
 ## 6. Thêm sản phẩm
+Khi bảng `products` còn trống, kho hiện vài tài liệu MẪU (có nhãn MẪU, không bán được). Thêm sản phẩm thật thì mục mẫu tự biến mất.
 SQL Editor, ví dụ:
 ```sql
-insert into products (id, title_vi, title_en, desc_vi, desc_en, price_vnd, price_usd, buy_url_vi, buy_url_en, file_path, pages, sort)
+insert into products (id, title_vi, title_en, desc_vi, desc_en, price_vnd, price_usd, buy_url_vi, buy_url_en, file_path, pages, category, level, sort)
 values ('pdf-01', 'Tên tài liệu', 'Document title', 'Mô tả ngắn', 'Short description', 199000, 9,
-        'https://trang-thanh-toan-qr', 'https://trang-thanh-toan-quoc-te', 'ten-file.pdf', 20, 1);
+        'https://trang-thanh-toan-qr', 'https://trang-thanh-toan-quoc-te', 'ten-file.pdf', 20, 'strategy', 'beginner', 1);
+-- category: foundation | strategy | risk | tools      level: beginner | intermediate | advanced
 ```
 
 ## 7. Mở quyền cho người mua (bước làm tay, cho giai đoạn đầu)

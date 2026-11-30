@@ -42,7 +42,7 @@ if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matche
 d.setAttribute('data-theme',t);d.style.colorScheme=t;
 var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#F4F1E9':'#08090A';})();
 </script>
-<link rel="stylesheet" href="style.css?v=20261130r">
+<link rel="stylesheet" href="style.css?v=20261130v">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"WISTONE CAPITAL","url":"https://wistonecapital.com/","logo":"https://wistonecapital.com/img/icon-512.png","description":"Wistone Capital provides investment knowledge, educational resources, platform reviews and insights for long-term investors.","knowsAbout":["Investment education","Long-term investing","Portfolio management","Asset allocation","Wealth building","Financial knowledge"]}
@@ -87,17 +87,11 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
 
 <main id="main">
 
-<section class="section lib-page" id="account">
+<section class="section lib-page mb-page" id="account">
   <div class="amb amb-r" aria-hidden="true"></div>
   <div class="container">
     <p class="lib-crumb"><a href="index.html" data-i18n data-vi="← Về trang chủ">← Back to home</a></p>
-    <header class="sec-head reveal">
-      <p class="eyebrow" data-i18n data-vi="Khu thành viên">Member area</p>
-      <h2 id="acTitle" data-i18n data-vi="Tài liệu <em>nâng cao</em> dành cho thành viên.">Advanced documents for <em>members</em>.</h2>
-      <p class="lead" id="acLead" data-i18n data-vi="Đăng nhập bằng Google để xem các tài liệu đã mua và mua thêm tài liệu nâng cao.">Sign in with Google to read the documents you bought and to buy more advanced material.</p>
-    </header>
-    <div id="acRoot" class="ac-root" aria-live="polite"></div>
-    <p class="fine reveal" data-i18n data-vi="Tài liệu chỉ nhằm mục đích giáo dục, không phải lời khuyên đầu tư. Đầu tư có rủi ro, có thể mất một phần hoặc toàn bộ vốn.">Documents are for education only and are not investment advice. Investing involves risk, including the possible loss of some or all capital.</p>
+    <div id="acRoot" class="mb-root" aria-live="polite"></div>
   </div>
 </section>
 
@@ -159,8 +153,8 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
   <img id="lbImg" alt="">
 </div>
 
-<script src="script.js?v=20261130r"></script>
+<script src="script.js?v=20261130v"></script>
 <script src="vendor/supabase.js"></script>
-<script src="members.js?v=20261130r"></script>
+<script src="members.js?v=20261130v"></script>
 </body>
 </html>
