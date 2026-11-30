@@ -41,6 +41,12 @@ select grant_access('email-khach@gmail.com', 'plan-all', 90);    -- gói 3 thán
 select grant_access('email-khach@gmail.com', 'plan-all', 365);   -- gói 12 tháng
 ```
 
+## 6c. Khuyến mãi thật (hạn chót và số suất)
+Trong `landing/members.js`, mục `PROMO`:
+- `end`: ngày kết thúc THẬT, dạng `"2026-12-31"`. Có ngày này thì trang hiện giá gạch, "Tiết kiệm %" và đồng hồ đếm ngược. Để `""` thì không có khuyến mãi.
+- `cap`: số suất ưu đãi THẬT (ví dụ `100`). Số suất còn lại được đếm từ dữ liệu thật, cần chạy `supabase/schema-v4-offer.sql` một lần.
+- Khi hết hạn hoặc hết suất, trang tự về GIÁ NIÊM YẾT. Bạn phải điền `buyList` (trang thanh toán ở giá niêm yết) cho từng gói, và đổi giá thật ở cổng thanh toán cho khớp. Không để trang hiện một giá mà cổng thu một giá khác.
+
 ## 7. Mở quyền cho người mua (bước làm tay, cho giai đoạn đầu)
 Khi nhận được tiền, bảo khách đăng nhập Google một lần (để có tài khoản), rồi chạy:
 ```sql

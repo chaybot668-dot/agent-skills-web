@@ -2098,3 +2098,22 @@ html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-be
 @media(min-width:861px){.mb-up-plans{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}.mb-up-plan.is-best{padding-block:clamp(30px,3.2vw,44px)}}
 @media(max-width:860px){.mb-up-plan.is-best{order:-1}}
 .mb-xsell small,.mb-banner small{color:var(--text-3);font-size:.78rem}
+
+/* ===== Khuyến mãi thật, xác nhận không hoàn tiền ===== */
+.mb-promo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 22px;padding:14px 20px;border:1px solid var(--line-hi);border-radius:14px;background:rgba(var(--accent-rgb),.08)}
+.mb-promo span{color:var(--text-2);font-size:var(--fs-sm)}
+.mb-count{font:700 1.25rem/1 var(--mono);letter-spacing:.04em;color:var(--accent-strong);font-variant-numeric:tabular-nums}
+.mb-count-w{white-space:nowrap}.mb-count-w .mb-count{font-size:.95rem}
+.mb-up-tag.is-off{color:var(--text-3)}
+.mb-revert{margin:-2px 0 0;color:var(--text-3);font-size:.8rem}
+.mb-seats{margin:2px 0 0;display:grid;gap:6px;color:var(--accent-strong);font-size:var(--fs-sm);font-weight:600}
+.mb-seats i{display:block;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.mb-seats i::after{content:"";display:block;height:100%;width:var(--w,0%);background:var(--g-gold);border-radius:inherit}
+.mb-ack-w{margin:22px 0 0;max-width:780px}
+.mb-ack{display:flex;gap:12px;align-items:flex-start;padding:16px 20px;border:1px solid var(--line);border-radius:14px;cursor:pointer;color:var(--text);line-height:1.6;background:linear-gradient(160deg,var(--glass-a),var(--glass-b))}
+.mb-ack input{flex:none;width:20px;height:20px;margin-top:3px;accent-color:#C6A66B}
+.mb-ack:has(input:checked){border-color:var(--accent)}
+.mb-ack-err{margin:8px 0 0;color:#e0735f;font-size:var(--fs-sm)}
+.mb-buy.is-locked{opacity:.55}
+.mb-nr{margin:6px 0 0;color:var(--text-3);font-size:.74rem;letter-spacing:.04em}
+.mb-policy a{color:var(--accent)}
