@@ -2117,3 +2117,6 @@ html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-be
 .mb-buy.is-locked{opacity:.55}
 .mb-nr{margin:6px 0 0;color:var(--text-3);font-size:.74rem;letter-spacing:.04em}
 .mb-policy a{color:var(--accent)}
+.mb-pay-b{margin-top:16px;padding:14px 20px;border-radius:14px;border:1px solid var(--line-hi);background:rgba(var(--accent-rgb),.08);color:var(--heading);line-height:1.6}
+.mb-pay-b.is-payOk{border-color:var(--accent);background:rgba(var(--accent-rgb),.14)}
+.mb-pay-b.is-payIssue,.mb-pay-b.is-paySlow{border-color:#e0735f;background:rgba(224,115,95,.08)}

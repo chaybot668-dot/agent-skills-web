@@ -57,3 +57,31 @@ Cổng thanh toán tự mở quyền (không cần làm tay) là giai đoạn k�
 
 ## Giới hạn cần biết
 Trình xem chặn tải, in, chuột phải và gắn email người xem lên từng trang. Nó **không** ngăn được chụp màn hình hay quay màn hình. Mục đích là gây khó và truy ra nguồn nếu bị lộ.
+
+## 8. Thanh toán tự động bằng payOS (khách trả tiền xong là mở khóa ngay)
+Chạy theo đúng thứ tự. **Chưa bật cho khách thật cho tới khi thử xong bước 8.6.**
+
+**8.1. Chạy SQL.** Trong SQL Editor chạy `supabase/schema-v5-payments.sql` (bảng đơn hàng và bảng cấu hình giá/ưu đãi). Nếu dùng số suất ưu đãi, chạy thêm `supabase/schema-v4-offer.sql`.
+
+**8.2. Lưu 3 khóa payOS vào kho bí mật của Supabase** (KHÔNG dán vào website, KHÔNG gửi cho ai):
+Supabase > Edge Functions > Secrets, thêm: `PAYOS_CLIENT_ID`, `PAYOS_API_KEY`, `PAYOS_CHECKSUM_KEY` (lấy ở my.payos.vn, phần kênh thanh toán). Tùy chọn: `SITE_URL` = `https://wistonecapital.com`.
+
+**8.3. Đưa 2 hàm lên Supabase** (Edge Functions > Deploy a new function > Via Editor):
+- Tên `create-payment`, dán nội dung `supabase/functions/create-payment/index.ts`.
+- Tên `payos-webhook`, dán nội dung `supabase/functions/payos-webhook/index.ts`.
+- Với CẢ HAI hàm, vào phần cài đặt của hàm và **tắt "Verify JWT"** (hàm tự kiểm tra người dùng/chữ ký bên trong; payOS không gửi JWT).
+
+**8.4. Đăng ký địa chỉ nhận thông báo cho payOS.** Địa chỉ là:
+`https://<mã-dự-án>.supabase.co/functions/v1/payos-webhook`
+Trong my.payos.vn, mục cài đặt kênh thanh toán, dán vào ô Webhook URL rồi bấm xác nhận. payOS sẽ gửi một thông báo mẫu để kiểm tra. Nếu báo thành công thì chữ ký đã khớp. Nếu báo lỗi, gửi tôi nội dung lỗi (không gửi khóa).
+
+**8.5. Đặt giá và khuyến mãi** (một nguồn duy nhất cho cả giao diện và máy chủ):
+```sql
+update public.offer set promo_end = '2026-12-31', promo_cap = 100 where id = 1;   -- ưu đãi thật; null để tắt
+```
+
+**8.6. Thử bằng tiền thật, số nhỏ.** Tạo một sản phẩm thử giá thấp, đăng nhập bằng tài khoản của bạn, tích xác nhận, mua, quét QR trả tiền. Kiểm tra: (a) quay về trang thấy "Thanh toán thành công", (b) tài liệu đã mở, (c) bảng `orders` có dòng trạng thái `PAID`. Rồi tự xử lý hoàn tiền cho chính bạn.
+
+**8.7. Bật thanh toán.** Báo tôi, hoặc đổi `PAYMENTS.enabled` thành `true` trong `landing/members.js`.
+
+Giá khi thanh toán do máy chủ quyết định (từ bảng `offer` và `products`), nên khách không sửa được số tiền từ trình duyệt. Thanh toán hiện chỉ có tiền Việt (VND); khách dùng tiếng Anh thấy "Thanh toán quốc tế sắp mở".

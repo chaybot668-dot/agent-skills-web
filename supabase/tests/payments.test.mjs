@@ -1,0 +1,44 @@
+// Chạy: node --experimental-strip-types supabase/tests/payments.test.mjs
+import assert from "node:assert/strict";
+import * as cp from "../functions/create-payment/index.ts";
+import * as wh from "../functions/payos-webhook/index.ts";
+
+const offer = { promo_end: "2026-12-31", promo_cap: 100, price_m3_sale: 268000, price_m3_list: 668000, price_y1_sale: 368000, price_y1_list: 1268000 };
+const T = (iso) => new Date(iso).getTime();
+// --- giá do máy chủ quyết định ---
+assert.equal(cp.planAmount("y1", offer, 37, T("2026-12-20T10:00:00+07:00")), 368000, "đang ưu đãi");
+assert.equal(cp.planAmount("y1", offer, 100, T("2026-12-20T10:00:00+07:00")), 1268000, "hết suất -> giá niêm yết");
+assert.equal(cp.planAmount("y1", offer, 99, T("2026-12-20T10:00:00+07:00")), 368000, "còn đúng 1 suất");
+assert.equal(cp.planAmount("m3", offer, 0, T("2027-01-01T00:00:01+07:00")), 668000, "quá hạn -> giá niêm yết");
+assert.equal(cp.planAmount("m3", offer, 0, T("2026-12-31T23:59:00+07:00")), 268000, "phút cuối ngày vẫn còn ưu đãi");
+assert.equal(cp.planAmount("y1", { ...offer, promo_end: null }, 0), 1268000, "không có ưu đãi -> giá niêm yết");
+assert.equal(cp.planAmount("y1", { ...offer, promo_cap: null }, 5000, T("2026-12-20T00:00:00+07:00")), 368000, "không giới hạn suất");
+assert.throws(() => cp.planAmount("zzz", offer, 0));
+// --- mã đơn: số nguyên an toàn, khác nhau ---
+const codes = new Set(); const t0 = Date.now(); for (let i = 0; i < 2000; i++) codes.add(cp.newOrderCode(t0 + i, Math.random()));
+for (const c of codes) { assert.ok(Number.isSafeInteger(c)); }
+assert.equal(codes.size, 2000, "mỗi mili giây một mã khác nhau");
+// --- chuỗi chữ ký tạo link đúng định dạng tài liệu ---
+assert.equal(cp.requestSigString({ amount: 3000, cancelUrl: "https://a/c", description: "WS123", orderCode: 123, returnUrl: "https://a/r" }),
+  "amount=3000&cancelUrl=https://a/c&description=WS123&orderCode=123&returnUrl=https://a/r");
+// --- chữ ký webhook: sắp xếp khóa, null thành rỗng, HMAC-SHA256 hex ---
+const data = { orderCode: 123, amount: 3000, description: "VQRIO123", accountNumber: "12345678", reference: "TF230204212323", transactionDateTime: "2023-02-04 18:25:00", currency: "VND", paymentLinkId: "124c33293c934a85be5b7f8761a27a07", code: "00", desc: "Thành công", counterAccountBankId: "", counterAccountBankName: "", counterAccountName: null, counterAccountNumber: null, virtualAccountName: "", virtualAccountNumber: "VQRIO123" };
+const s = wh.dataSigString(data);
+assert.ok(s.startsWith("accountNumber=12345678&amount=3000&code=00&"), s.slice(0, 60));
+assert.ok(s.includes("counterAccountName=&counterAccountNumber=&"), "null thành chuỗi rỗng");
+const KEY = "1a54716c8f0efb2744fb28b6e38b25da7f67a925d98bc1c18bd8faaecadd7675";
+const sig = await wh.hmacHex(KEY, s);
+assert.match(sig, /^[0-9a-f]{64}$/);
+assert.equal(await wh.verifyWebhook({ code: "00", desc: "success", success: true, data, signature: sig }, KEY), true, "chữ ký đúng");
+assert.equal(await wh.verifyWebhook({ data, signature: sig }, "khoa-sai"), false, "sai khóa");
+assert.equal(await wh.verifyWebhook({ data: { ...data, amount: 1 }, signature: sig }, KEY), false, "bị sửa số tiền");
+assert.equal(await wh.verifyWebhook({ data, signature: sig.toUpperCase() }, KEY), true, "không phân biệt hoa thường");
+assert.equal(await wh.verifyWebhook({ data }, KEY), false, "thiếu chữ ký");
+assert.equal(await wh.verifyWebhook(null, KEY), false);
+assert.equal(wh.safeEqual("abc", "abd"), false);
+// --- tính ngày hết hạn ---
+const now = T("2026-12-01T00:00:00Z");
+assert.equal(wh.newExpiry(null, 365, now), new Date(now + 365 * 864e5).toISOString(), "mới");
+assert.equal(wh.newExpiry("2026-11-01T00:00:00Z", 90, now), new Date(now + 90 * 864e5).toISOString(), "đã hết hạn -> tính từ bây giờ");
+assert.equal(wh.newExpiry("2027-03-01T00:00:00Z", 90, now), new Date(T("2027-03-01T00:00:00Z") + 90 * 864e5).toISOString(), "còn hạn -> cộng dồn");
+console.log("TẤT CẢ KIỂM THỬ ĐẠT");
