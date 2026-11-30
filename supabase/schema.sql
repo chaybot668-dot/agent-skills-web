@@ -31,6 +31,11 @@ create table if not exists public.entitlements (
 alter table public.products     enable row level security;
 alter table public.entitlements enable row level security;
 
+-- Cấp quyền gọi API ở mức bảng (Supabase mới không tự cấp). Quyền ĐỌC vẫn bị Row Level Security bên dưới giới hạn lại.
+-- Cố ý KHÔNG cấp insert/update/delete và KHÔNG cấp cho 'anon' (người chưa đăng nhập).
+grant usage on schema public to authenticated;
+grant select on public.products, public.entitlements to authenticated;
+
 -- Người đã đăng nhập xem được danh sách sản phẩm đang bán.
 drop policy if exists "products_read" on public.products;
 create policy "products_read" on public.products for select to authenticated using (active);
