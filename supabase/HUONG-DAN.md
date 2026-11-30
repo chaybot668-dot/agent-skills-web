@@ -34,6 +34,13 @@ values ('pdf-01', 'Tên tài liệu', 'Document title', 'Mô tả ngắn', 'Shor
 -- category: foundation | strategy | risk | tools      level: beginner | intermediate | advanced
 ```
 
+## 6b. Bật gói thành viên (mở toàn bộ kho)
+Chạy tệp `supabase/schema-v3-membership.sql` một lần trong SQL Editor. Sau đó cấp gói bằng:
+```sql
+select grant_access('email-khach@gmail.com', 'plan-all', 90);    -- gói 3 tháng
+select grant_access('email-khach@gmail.com', 'plan-all', 365);   -- gói 12 tháng
+```
+
 ## 7. Mở quyền cho người mua (bước làm tay, cho giai đoạn đầu)
 Khi nhận được tiền, bảo khách đăng nhập Google một lần (để có tài khoản), rồi chạy:
 ```sql
