@@ -1,0 +1,41 @@
+# Mở khu thành viên (đăng nhập Google + bán PDF)
+
+Mã giao diện đã nằm sẵn trong website (`account.html`, `members.js`). Khu thành viên chỉ bật khi bạn điền xong 2 giá trị ở bước 5. Tên nút trên các trang Supabase/Google có thể khác một chút do họ hay đổi giao diện.
+
+## 1. Tạo dự án Supabase
+Vào supabase.com, tạo tài khoản, tạo **New project**. Dùng gói **Pro** khi bán thật: gói miễn phí tự tạm dừng nếu 1 tuần không có truy cập.
+
+## 2. Tạo bảng và quy tắc bảo mật
+Mở **SQL Editor**, dán toàn bộ nội dung `supabase/schema.sql`, bấm Run. Bước này tạo bảng sản phẩm, bảng quyền xem, kho PDF riêng tư và quy tắc "chỉ người đã mua mới đọc được tệp".
+
+## 3. Bật đăng nhập Google
+1. Google Cloud Console: tạo dự án, vào **APIs & Services > Credentials > Create credentials > OAuth client ID** (loại Web application). Màn hình đồng ý (consent screen) chọn External, điền tên WISTONE CAPITAL và email hỗ trợ.
+2. Trong Supabase: **Authentication > Providers > Google**, bật lên. Ô hiển thị sẵn **Callback URL** (dạng `https://<mã>.supabase.co/auth/v1/callback`): copy dán vào **Authorized redirect URIs** bên Google.
+3. Copy **Client ID** và **Client Secret** từ Google dán vào Supabase, lưu lại.
+4. Supabase: **Authentication > URL Configuration**: Site URL là `https://wistonecapital.com`; thêm vào Redirect URLs: `https://wistonecapital.com/account.html`.
+
+## 4. Đưa PDF trả phí lên kho riêng
+**Storage > premium-pdfs > Upload**. Không để PDF trả phí trong thư mục `docs/` của website vì thư mục đó công khai.
+
+## 5. Điền khóa vào website
+Supabase: **Project Settings > API**. Lấy **Project URL** và khóa **anon public**, dán vào đầu `landing/members.js` (hai trường `url` và `anonKey`).
+Tuyệt đối **không** dán khóa `service_role` vào website.
+
+## 6. Thêm sản phẩm
+SQL Editor, ví dụ:
+```sql
+insert into products (id, title_vi, title_en, desc_vi, desc_en, price_vnd, price_usd, buy_url_vi, buy_url_en, file_path, pages, sort)
+values ('pdf-01', 'Tên tài liệu', 'Document title', 'Mô tả ngắn', 'Short description', 199000, 9,
+        'https://trang-thanh-toan-qr', 'https://trang-thanh-toan-quoc-te', 'ten-file.pdf', 20, 1);
+```
+
+## 7. Mở quyền cho người mua (bước làm tay, cho giai đoạn đầu)
+Khi nhận được tiền, bảo khách đăng nhập Google một lần (để có tài khoản), rồi chạy:
+```sql
+select grant_access('email-khach@gmail.com', 'pdf-01');        -- mua lẻ, vĩnh viễn
+select grant_access('email-khach@gmail.com', 'pdf-01', 90);    -- thuê bao 90 ngày
+```
+Cổng thanh toán tự mở quyền (không cần làm tay) là giai đoạn kế tiếp.
+
+## Giới hạn cần biết
+Trình xem chặn tải, in, chuột phải và gắn email người xem lên từng trang. Nó **không** ngăn được chụp màn hình hay quay màn hình. Mục đích là gây khó và truy ra nguồn nếu bị lộ.
