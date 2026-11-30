@@ -2120,3 +2120,23 @@ html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-be
 .mb-pay-b{margin-top:16px;padding:14px 20px;border-radius:14px;border:1px solid var(--line-hi);background:rgba(var(--accent-rgb),.08);color:var(--heading);line-height:1.6}
 .mb-pay-b.is-payOk{border-color:var(--accent);background:rgba(var(--accent-rgb),.14)}
 .mb-pay-b.is-payIssue,.mb-pay-b.is-paySlow{border-color:#e0735f;background:rgba(224,115,95,.08)}
+
+/* ===== Trang quản trị ===== */
+.ad-top{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:center}
+.ad-who{margin-right:12px;color:var(--text-2);font-size:var(--fs-sm)}
+.ad-msg{margin:16px 0 0;padding:12px 18px;border-radius:12px;border:1px solid var(--line);line-height:1.6}
+.ad-msg.is-ok{border-color:var(--accent);background:rgba(var(--accent-rgb),.1)}
+.ad-msg.is-err{border-color:#e0735f;background:rgba(224,115,95,.1)}
+.ad-msg.is-warn{border-color:var(--line-hi)}
+.ad-form{display:grid;gap:16px;max-width:760px}
+.ad-form label{display:grid;gap:6px;color:var(--text-2);font-size:var(--fs-sm)}
+.ad-form input[type=text],.ad-form input[type=number],.ad-form input[type=email],.ad-form input[type=file],.ad-form select,.ad-form textarea{padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;width:100%}
+.ad-form input:focus-visible,.ad-form select:focus-visible,.ad-form textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ad-chk{display:flex!important;gap:10px;align-items:center}
+.ad-inline{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:end;max-width:none}
+.ad-tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+.ad-t{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
+.ad-t th,.ad-t td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.ad-t th{color:var(--text-3);font:500 .7rem/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.ad-t small{color:var(--text-3)}
+.ad-act{display:flex;gap:8px;flex-wrap:wrap}

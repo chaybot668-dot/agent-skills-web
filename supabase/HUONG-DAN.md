@@ -85,3 +85,14 @@ update public.offer set promo_end = '2026-12-31', promo_cap = 100 where id = 1; 
 **8.7. Bật thanh toán.** Báo tôi, hoặc đổi `PAYMENTS.enabled` thành `true` trong `landing/members.js`.
 
 Giá khi thanh toán do máy chủ quyết định (từ bảng `offer` và `products`), nên khách không sửa được số tiền từ trình duyệt. Thanh toán hiện chỉ có tiền Việt (VND); khách dùng tiếng Anh thấy "Thanh toán quốc tế sắp mở".
+
+## 9. Trang quản trị: chọn PDF là tự tạo sản phẩm
+Địa chỉ: `https://wistonecapital.com/admin.html` (không có đường dẫn từ website, không được lập chỉ mục).
+1. Chạy `supabase/schema-v6-admin.sql` một lần trong SQL Editor.
+2. Chạy riêng câu này, thay bằng email Google của bạn:
+```sql
+insert into public.admins (email) values ('email-cua-ban@gmail.com') on conflict do nothing;
+```
+3. Vào trang `admin.html`, đăng nhập Google. Chỉ email trong bảng `admins` mới thấy biểu mẫu; người khác thấy "Không có quyền" và không ghi được gì (máy chủ chặn).
+4. Thêm tài liệu: chọn PDF (tự điền tên từ tên tệp và tự đếm số trang), nhập tên, giá, nhóm, cấp độ, bấm **Tải lên và tạo sản phẩm**.
+5. Cùng trang có: ẩn/hiện/xóa tài liệu, **cấp quyền thủ công** theo email, xem 20 đơn hàng gần nhất.
