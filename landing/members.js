@@ -4,8 +4,8 @@
 (function () {
   "use strict";
   const AUTH = {
-    url: "",        // ví dụ: https://abcdxyz.supabase.co
-    anonKey: "",    // "anon public" key trong Supabase > Project Settings > API
+    url: "https://qgmobyxanpfoclgpfwvm.supabase.co",
+    anonKey: "sb_publishable_IWf00NPmxrOtepvJa9GQag_FQOj5-71",   // khóa công khai (publishable), an toàn khi để ở đây
     bucket: "premium-pdfs",
     redirectPath: "account.html",
   };
