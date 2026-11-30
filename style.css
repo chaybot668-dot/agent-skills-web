@@ -1927,3 +1927,35 @@ html.lib-lock{overflow:hidden}
 .eb-doc.d2,.eb-doc.d3{padding-left:16px;padding-right:8px}
 .eb-doc.d2 b,.eb-doc.d3 b{font-size:15px}
 .eb-doc.d2 b,.eb-doc.d3 b{display:none}
+/* ===== Khu thành viên ===== */
+.ac-root{display:grid;gap:22px;margin-top:8px}
+.ac-box{padding:clamp(24px,3vw,36px);border-radius:var(--r);display:grid;gap:18px;justify-items:start;max-width:640px}
+.ac-box p{margin:0}
+.ac-user{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;justify-content:space-between}
+.ac-h{margin:10px 0 0;font:600 var(--fs-h3)/1.2 var(--display)}
+.ac-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.ac-card{display:flex;flex-direction:column;gap:12px;padding:clamp(20px,2.2vw,28px);border-radius:var(--r)}
+.ac-card h3{margin:0;font:600 1.15rem/1.3 var(--display)}
+.ac-card p{margin:0;color:var(--muted,#858B90);font-size:var(--fs-sm)}
+.ac-card-h{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.ac-card-a{margin-top:auto;padding-top:6px}
+.ac-tag{font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:99px;border:1px solid var(--line)}
+.ac-ok{border-color:#b8964f;color:#C6A66B}
+.ac-muted{color:var(--muted,#858B90);font-size:var(--fs-sm)}
+.ac-note{max-width:70ch}
+.ac-err{color:#e0735f;margin:0}
+.acv{position:fixed;inset:0;z-index:700;background:var(--bg);display:flex;flex-direction:column}
+.acv[hidden]{display:none}
+.acv-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(14px,3vw,28px);border-bottom:1px solid var(--line)}
+.acv-title{font:600 .95rem/1.3 var(--display)}
+.acv-x{font-size:26px;line-height:1;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:none;color:inherit;cursor:pointer}
+.acv-pages{flex:1;overflow:auto;padding:16px 12px 40px;display:flex;flex-direction:column;align-items:center;gap:14px;-webkit-user-select:none;user-select:none}
+.acv-page{max-width:100%;background:#fff;box-shadow:0 10px 30px -12px rgba(0,0,0,.5);pointer-events:none}
+.acv-msg{margin:20px 0}.acv-warn{color:var(--muted,#858B90);font-size:var(--fs-sm)}
+@media print{.acv{display:none!important}}
+
+/* Trang pháp lý */
+.lg-body{max-width:760px;display:grid;gap:14px}
+.lg-body p,.lg-body li{margin:0;line-height:1.75}
+.lg-h{margin:22px 0 0;font:600 1.15rem/1.3 var(--display)}
+.lg-ul{margin:0;padding-left:1.2em;display:grid;gap:8px}
