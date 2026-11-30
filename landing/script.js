@@ -43,6 +43,8 @@ const SITE = {
   // nameField: để "" nếu không thu họ tên. hidden: các trường ẩn dịch vụ yêu cầu. honeypot: tên ô chống bot (nếu dịch vụ cung cấp).
   // Không đặt file PDF vào thư mục website — file ebook chỉ gửi qua email tự động của dịch vụ.
   ebook: {
+    // endpoint: địa chỉ Cloudflare Worker (xem worker/ebook-worker.js) nhận email rồi tự gửi tài liệu. Ưu tiên hơn formAction.
+    endpoint: "",
     formAction: "",
     emailField: "email",
     nameField: "",
@@ -399,14 +401,15 @@ if (hoverOk && !reduce) {
 (function ebook() {
   const E = SITE.ebook || {}, sec = $("#ebook"); if (!sec) return;
   const action = (E.formAction || "").trim();
-  const valid = /^https:\/\//i.test(action);
+  const endpoint = (E.endpoint || "").trim(), viaApi = /^https:\/\//i.test(endpoint);
+  const valid = viaApi || /^https:\/\//i.test(action);
   // Mục luôn hiện cùng form email. Có formAction thật → gửi tới dịch vụ email. Chưa có → form không thu gì và nói rõ điều đó.
   sec.hidden = false;
   ["#navEbook", "#footEbook"].forEach(id => { const a = $(id); if (a) a.hidden = false; });
   const form = $("#ebookForm"), email = $("#ebEmail"), consent = $("#ebConsent"), msg = $("#ebMsg");
   const T = {
-    en: { bad: "Please enter a valid email address.", consent: "Please tick the consent box to continue.", sent: "Request sent. Check your inbox (and spam folder) to confirm and receive the material.", pending: "The sign-up form is being set up and is not collecting emails yet. Please check back soon." },
-    vi: { bad: "Vui lòng nhập email hợp lệ.", consent: "Vui lòng tick ô đồng ý để tiếp tục.", sent: "Đã gửi đăng ký. Hãy kiểm tra hộp thư (và thư rác) để xác nhận và nhận tài liệu.", pending: "Biểu mẫu đang được thiết lập và chưa nhận đăng ký. Vui lòng quay lại sau." },
+    en: { bad: "Please enter a valid email address.", consent: "Please tick the consent box to continue.", fail: "Could not send right now. Please try again in a moment.", sending: "Sending…", sent: "Request sent. Check your inbox (and spam folder) to confirm and receive the material.", pending: "The sign-up form is being set up and is not collecting emails yet. Please check back soon." },
+    vi: { bad: "Vui lòng nhập email hợp lệ.", consent: "Vui lòng tick ô đồng ý để tiếp tục.", fail: "Chưa gửi được lúc này. Vui lòng thử lại sau ít phút.", sending: "Đang gửi…", sent: "Đã gửi đăng ký. Hãy kiểm tra hộp thư (và thư rác) để xác nhận và nhận tài liệu.", pending: "Biểu mẫu đang được thiết lập và chưa nhận đăng ký. Vui lòng quay lại sau." },
   };
   const t = () => T[I18N.lang] || T.en;
   if (valid) form.action = action;
@@ -426,6 +429,13 @@ if (hoverOk && !reduce) {
     email.classList.remove("err");
     if (!consent.checked) { e.preventDefault(); say("consent", true); consent.focus(); return; }
     if (!valid) { e.preventDefault(); say("pending", true); return; }            // chưa có dịch vụ email: không thu và không giả vờ thành công
+    if (viaApi) {
+      e.preventDefault(); say("sending", false);
+      fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: v, lang: I18N.lang }) })
+        .then(r => { if (!r.ok) throw 0; say("sent", false); form.reset(); })
+        .catch(() => say("fail", true));
+      return;
+    }
     say("sent", false);                                                          // form gửi sang tab mới của dịch vụ email
   });
 })();
