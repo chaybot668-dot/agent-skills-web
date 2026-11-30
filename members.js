@@ -21,7 +21,7 @@
   ];
   /* THANH TOÁN payOS (qua Supabase Edge Function): bật enabled = true SAU KHI đã deploy 2 hàm và đăng ký webhook (xem supabase/HUONG-DAN.md).
      Giá khi thanh toán do MÁY CHỦ quyết định; giá hiển thị lấy từ bảng public.offer, cùng một nguồn với máy chủ. */
-  const PAYMENTS = { enabled: false, fn: "create-payment" };
+  const PAYMENTS = { enabled: true, fn: "create-payment" };
   /* Chế độ thử: mở trang với ?paytest=1 thì CHỈ phiên đó thấy nút thanh toán, khách bình thường vẫn thấy "Sắp mở".
      Khi sẵn sàng bán thật, đổi enabled thành true. (Đây chỉ là cách ẩn nút trong giai đoạn thử, không phải bảo mật.) */
   let testPay = false;
