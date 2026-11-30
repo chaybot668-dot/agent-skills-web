@@ -195,7 +195,7 @@
     const no = ["n1", "n2", "n3"].map(k => `<li><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>${esc(t(k))}</span></li>`).join("");
     const noPay = mode === "member" && (!payOn() || lang() !== "vi") ? `<p class="mb-fine">${esc(t(payOn() ? "intlNote" : "payNote"))}</p>` : "";
     const promo = promoOn() ? `<div class="mb-promo"><span>${esc(t("promoEnds"))}</span>${countdown()}</div>` : (timeUp() ? `<p class="mb-fine">${esc(t("ended"))}</p>` : "");
-    const ackBox = mode === "member" ? `<div class="mb-ack-w"><label class="mb-ack"><input type="checkbox" id="mbAck"${ack ? " checked" : ""}><span>${esc(t("ackLabel"))}</span></label><p class="mb-ack-err" role="alert" hidden>${esc(t("ackNeed"))}</p></div>` : "";
+    const ackBox = mode === "member" ? `<div class="mb-ack-w"><label class="mb-ack"><input type="checkbox" id="mbAck"${ack ? " checked" : ""}><span>${esc(t("ackLabel"))}</span></label><p class="mb-ack-err" role="alert" hidden>${esc(t("ackNeed"))}</p>${payErr ? `<p class="mb-err" id="mbPayErr" role="alert">${esc(payErr)}</p>` : ""}</div>` : "";
     return `<section class="mb-sec mb-up" id="mbPlans">
       <p class="eyebrow">${esc(t("upEy"))}</p>
       <h2 class="mb-h2 mb-up-h">${esc(fill(t("upH"), { x: perDay(featured()) }))}</h2><p class="mb-lead2">${esc(t("upLead"))}</p>
@@ -313,22 +313,26 @@
     const txt = (d > 0 ? d + (lang() === "vi" ? " ngày " : "d ") : "") + f(h) + ":" + f(m) + ":" + f(s);
     els.forEach(e => { e.textContent = txt; });
   }
-  let paying = false, payBanner = null;
+  let paying = false, payBanner = null, payErr = "", payFrom = "plan";
   async function startPay(btn) {
-    if (paying) return; paying = true;
+    if (paying) return; paying = true; payErr = ""; err = ""; payFrom = btn.closest(".mb-up-plan") ? "plan" : "card";
     const old = btn.textContent; btn.disabled = true; btn.textContent = t("creating");
     try {
       const { data, error } = await sb.functions.invoke(PAYMENTS.fn, { body: { item: btn.dataset.pay } });
       if (error || !data || !data.checkoutUrl) {
-        let code = ""; try { code = (await ((error && error.context) || {}).json()).error || ""; } catch (e2) { }
-        throw new Error(code || "x");
+        let code = "", detail = ""; try { const jb = await ((error && error.context) || {}).json(); code = jb.error || ""; detail = jb.detail ? String(jb.detail).slice(0, 120) : ""; } catch (e2) { }
+        const ex = new Error(code || "x"); ex.detail = detail; throw ex;
       }
       const it = btn.dataset.pay, plan = PLANS.find(p => p.id === it), prod = it.startsWith("prod:") ? products.find(p => p.id === it.slice(5)) : null;
       const expected = plan ? priceNow(plan).vi : (prod ? prod.price_vnd : null);
       if (expected != null && Number(data.amount) !== Number(expected)) throw new Error("price_mismatch");   // máy chủ và trang lệch giá: KHÔNG chuyển sang trả tiền
       location.href = data.checkoutUrl;           // sang trang thanh toán của payOS; sau khi trả tiền payOS đưa khách về account.html?order=...
     } catch (e) {
-      paying = false; err = e.message === "already_owned" ? t("alreadyOwned") : e.message === "price_mismatch" ? t("priceMismatch") : t("payErr"); paint();
+      paying = false;
+      const base = e.message === "already_owned" ? t("alreadyOwned") : e.message === "price_mismatch" ? t("priceMismatch") : t("payErr");
+      payErr = base + (e.message && e.message !== "x" && e.message !== "already_owned" && e.message !== "price_mismatch" ? " [" + e.message + (e.detail ? ": " + e.detail : "") + "]" : "");
+      err = payErr; paint();
+      setTimeout(() => { const el = payFrom === "plan" ? $("#mbPayErr") : $(".mb-err", root); if (el) el.scrollIntoView({ block: "center", behavior: "smooth" }); }, 60);
     }
   }
   root.addEventListener("click", e => {   // Mua / Chọn gói: phải tích xác nhận không hoàn tiền trước, rồi mới tạo đơn
