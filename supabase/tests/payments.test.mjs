@@ -11,7 +11,9 @@ assert.equal(cp.planAmount("y1", offer, 100, T("2026-12-20T10:00:00+07:00")), 12
 assert.equal(cp.planAmount("y1", offer, 99, T("2026-12-20T10:00:00+07:00")), 368000, "còn đúng 1 suất");
 assert.equal(cp.planAmount("m3", offer, 0, T("2027-01-01T00:00:01+07:00")), 668000, "quá hạn -> giá niêm yết");
 assert.equal(cp.planAmount("m3", offer, 0, T("2026-12-31T23:59:00+07:00")), 268000, "phút cuối ngày vẫn còn ưu đãi");
-assert.equal(cp.planAmount("y1", { ...offer, promo_end: null }, 0), 1268000, "không có ưu đãi -> giá niêm yết");
+assert.equal(cp.planAmount("y1", { ...offer, promo_end: null }, 0), 368000, "chưa đặt hạn khuyến mãi -> giá bán hiện hành (khớp giao diện)");
+assert.equal(cp.planAmount("m3", { ...offer, promo_end: null, promo_cap: null }, 99999), 268000, "không hạn, không suất -> giá bán hiện hành");
+assert.equal(cp.planAmount("y1", { ...offer, promo_end: "2026-01-01" }, 0, T("2026-06-01T00:00:00+07:00")), 1268000, "có hạn đã qua -> giá niêm yết");
 assert.equal(cp.planAmount("y1", { ...offer, promo_cap: null }, 5000, T("2026-12-20T00:00:00+07:00")), 368000, "không giới hạn suất");
 assert.throws(() => cp.planAmount("zzz", offer, 0));
 // --- mã đơn: số nguyên an toàn, khác nhau ---

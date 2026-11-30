@@ -31,11 +31,15 @@ export function promoActive(o: Offer, claimed: number, now = Date.now()): boolea
   const cap = o.promo_cap ?? 0;
   return cap <= 0 || claimed < cap;
 }
+// QUY TẮC GIÁ (phải GIỐNG HỆT giao diện, hàm priceNow trong members.js):
+//  - Chưa đặt promo_end  -> không có khuyến mãi theo hạn: giá bán hiện hành là giá "sale".
+//  - Có promo_end        -> còn hạn và còn suất: giá "sale"; hết hạn hoặc hết suất: giá niêm yết "list".
 export function planAmount(plan: string, o: Offer, claimed: number, now = Date.now()): number {
-  const on = promoActive(o, claimed, now);
-  if (plan === "m3") return on ? o.price_m3_sale : o.price_m3_list;
-  if (plan === "y1") return on ? o.price_y1_sale : o.price_y1_list;
-  throw new Error("unknown plan");
+  if (plan !== "m3" && plan !== "y1") throw new Error("unknown plan");
+  const sale = plan === "m3" ? o.price_m3_sale : o.price_y1_sale;
+  const list = plan === "m3" ? o.price_m3_list : o.price_y1_list;
+  if (!o.promo_end) return sale;
+  return promoActive(o, claimed, now) ? sale : list;
 }
 // orderCode: số nguyên duy nhất, nhỏ hơn 9.007e15 (Date.now() ~1.8e12, nhân 1000 cộng ngẫu nhiên)
 export function newOrderCode(now = Date.now(), rnd = Math.random()): number {
