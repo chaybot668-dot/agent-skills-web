@@ -42,7 +42,7 @@ if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matche
 d.setAttribute('data-theme',t);d.style.colorScheme=t;
 var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#F4F1E9':'#08090A';})();
 </script>
-<link rel="stylesheet" href="style.css?v=20261130q">
+<link rel="stylesheet" href="style.css?v=20261130z">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"WISTONE CAPITAL","url":"https://wistonecapital.com/","logo":"https://wistonecapital.com/img/icon-512.png","description":"Wistone Capital provides investment knowledge, educational resources, platform reviews and insights for long-term investors.","knowsAbout":["Investment education","Long-term investing","Portfolio management","Asset allocation","Wealth building","Financial knowledge"]}
@@ -62,12 +62,12 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
     </a>
     <nav class="menu" id="menu" aria-label="Primary">
       <a href="#home" data-i18n data-vi="Trang chủ">Home</a>
-      <a href="#journey" data-i18n data-vi="Thư viện đầu tư">Investment Library</a>
-      <a href="#approach" data-i18n data-vi="Tài nguyên">Resources</a>
-      <a href="#achievements" data-i18n data-vi="Xếp hạng nền tảng">Platform Rankings</a>
-      <a href="#founder" data-i18n data-vi="Giới thiệu">About</a>
+      <a href="#library" data-i18n data-vi="Thư viện đầu tư">Investment Library</a>
+      <a href="#resources" data-i18n data-vi="Tài nguyên">Resources</a>
+      <a href="#rankings" data-i18n data-vi="Xếp hạng nền tảng">Platform Rankings</a>
+      <a href="#about" data-i18n data-vi="Giới thiệu">About</a>
       <a href="#community" id="navCommunity" hidden data-i18n data-vi="Cộng đồng">Community</a>
-      <a href="#connect" class="btn btn-primary menu-cta" data-i18n data-vi="Liên hệ">Contact</a>
+      <a href="account.html" class="btn btn-primary menu-cta" data-acct data-i18n data-vi="Đăng nhập">Sign in</a>
     </nav>
     <div class="nav-end">
       <ul class="soc-row nav-soc" id="navSocial" aria-label="Social media" hidden></ul>
@@ -79,7 +79,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
           <li role="option" data-lang="vi" tabindex="-1"><span class="lc">VI</span><span class="ln">Tiếng Việt</span><svg class="lang-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li>
         </ul>
       </div>
-      <a href="#connect" class="btn btn-primary btn-sm nav-cta" data-i18n data-vi="Liên hệ">Contact</a>
+      <a href="account.html" class="btn btn-primary btn-sm nav-cta" data-acct data-i18n data-vi="Đăng nhập">Sign in</a>
       <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     </div>
   </div>
@@ -101,8 +101,8 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
       <h1 class="reveal" data-i18n data-vi="Xây dựng tri thức. Xây dựng tài sản. <em>Xây dựng tương lai.</em>">Build knowledge. Build wealth. <em>Build your future.</em></h1>
       <p class="lead reveal" data-i18n data-vi="WISTONE CAPITAL là nền tảng chia sẻ tri thức và tài nguyên đầu tư, giúp bạn phát triển tư duy tài chính, tiếp cận những kiến thức có giá trị và xây dựng hành trình đầu tư dài hạn một cách có hệ thống.">WISTONE CAPITAL is a platform for sharing investment knowledge and resources, helping you develop financial thinking, access valuable knowledge and build a long-term investment journey in a systematic way.</p>
       <div class="cta-row reveal">
-        <a href="#approach" class="btn btn-primary btn-lg"><span data-i18n data-vi="Khám phá tài nguyên">Explore Resources</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a href="#connect" class="btn btn-ghost btn-lg" data-i18n data-vi="Tham gia cộng đồng">Join the Community</a>
+        <a href="#resources" class="btn btn-primary btn-lg"><span data-i18n data-vi="Khám phá tài nguyên">Explore Resources</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#contact" class="btn btn-ghost btn-lg" data-i18n data-vi="Tham gia cộng đồng">Join the Community</a>
       </div>
       <p class="fine reveal" data-i18n data-vi="Đừng chỉ tìm kiếm lợi nhuận. Hãy xây dựng năng lực tạo ra giá trị lâu dài.">Don’t just look for returns. Build the ability to create lasting value.</p>
       <ul class="tags reveal" aria-label="Focus areas">
@@ -127,7 +127,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
 </section>
 
 <!-- ============ 03 ECOSYSTEM · 3 PILLARS ============ -->
-<section class="section" id="about">
+<section class="section" id="ecosystem">
   <div class="amb amb-r" aria-hidden="true"></div>
   <div class="container">
     <header class="sec-head reveal">
@@ -140,19 +140,19 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h12v16H6a2 2 0 00-2 2V5zM4 21V9M9 7h5M9 11h5"/></svg></div>
         <h3 data-i18n data-vi="01 · Thư viện đầu tư">01 · Investment Library</h3>
         <p data-i18n data-vi="Thư viện tài liệu đầu tư. Các tài liệu, báo cáo, hướng dẫn, checklist, biểu mẫu và tài nguyên phục vụ quá trình nghiên cứu và phát triển tư duy đầu tư.">Investment library. Documents, reports, guides, checklists, templates and resources that support research and the development of an investment mindset.</p>
-        <a href="#journey" class="text-link" data-i18n data-vi="Khám phá thư viện">Explore Library</a>
+        <a href="#library" class="text-link" data-i18n data-vi="Khám phá thư viện">Explore Library</a>
       </article>
       <article class="card glass reveal">
         <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
         <h3 data-i18n data-vi="02 · Tài nguyên đầu tư">02 · Investment Resources</h3>
         <p data-i18n data-vi="Tài nguyên và công cụ đầu tư. Kiến thức về quản lý tài sản, phân bổ vốn, nghiên cứu thị trường, đánh giá doanh nghiệp và xây dựng chiến lược đầu tư dài hạn.">Investment resources and tools. Knowledge on wealth management, capital allocation, market research, business evaluation and building a long-term investment strategy.</p>
-        <a href="#approach" class="text-link" data-i18n data-vi="Khám phá tài nguyên">Discover Resources</a>
+        <a href="#resources" class="text-link" data-i18n data-vi="Khám phá tài nguyên">Discover Resources</a>
       </article>
       <article class="card glass reveal">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3zM9 12l2 2 4-4"/></svg></div>
         <h3 data-i18n data-vi="03 · Xếp hạng nền tảng">03 · Platform Rankings</h3>
         <p data-i18n data-vi="Tổng hợp và đánh giá các nền tảng đầu tư. Thông tin so sánh về sàn giao dịch, công ty môi giới và nền tảng đầu tư theo các tiêu chí như pháp lý, chi phí, sản phẩm, bảo mật, trải nghiệm và khả năng hỗ trợ nhà đầu tư.">Compiling and reviewing investment platforms. Comparative information on exchanges, brokers and platforms by regulation, cost, products, security, experience and investor support.</p>
-        <a href="#achievements" class="text-link" data-i18n data-vi="Khám phá xếp hạng">Explore Rankings</a>
+        <a href="#rankings" class="text-link" data-i18n data-vi="Khám phá xếp hạng">Explore Rankings</a>
       </article>
     </div>
   </div>
@@ -178,12 +178,12 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
       <figure class="reveal-img ph-fig"><img src="img/ph-shadow.webp" srcset="img/ph-shadow-320.webp 320w, img/ph-shadow.webp 640w" sizes="(max-width:960px) 62vw, 20vw" alt="Pawn casting the shadow of a queen" width="640" height="853" loading="lazy" decoding="async"><figcaption data-i18n data-vi="Tư duy dài hạn">Long-term Thinking</figcaption></figure>
       <figure class="reveal-img ph-fig"><img src="img/ph-mirror.webp" srcset="img/ph-mirror-320.webp 320w, img/ph-mirror.webp 640w" sizes="(max-width:960px) 62vw, 20vw" alt="Pawn reflected as a king in a mirror" width="640" height="853" loading="lazy" decoding="async"><figcaption data-i18n data-vi="Tư duy nhà đầu tư">Investor Mindset</figcaption></figure>
     </div>
-    <div class="sec-cta reveal"><a href="#connect" class="btn btn-primary btn-lg" data-i18n data-vi="Tham gia cộng đồng">Join the Community</a></div>
+    <div class="sec-cta reveal"><a href="#contact" class="btn btn-primary btn-lg" data-i18n data-vi="Tham gia cộng đồng">Join the Community</a></div>
   </div>
 </section>
 
 <!-- ============ 05 INVESTMENT LIBRARY ============ -->
-<section class="section alt" id="journey">
+<section class="section alt" id="library">
   <div class="amb amb-r" aria-hidden="true"></div>
   <div class="container">
     <header class="sec-head reveal">
@@ -204,7 +204,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
 </section>
 
 <!-- ============ 06 INVESTMENT RESOURCES · 5 STEPS + FREE RESOURCES ============ -->
-<section class="section method" id="approach">
+<section class="section method" id="resources">
   <div class="container">
     <header class="sec-head reveal">
       <p class="eyebrow" data-i18n data-vi="Tài nguyên đầu tư">Investment Resources</p>
@@ -258,7 +258,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
         </article></div>
       </li>
     </ol>
-    <div class="eb-in ebook-inline eb-cta" id="ebook">
+    <div class="eb-in ebook-inline eb-cta" id="free-resources">
       <div class="eb-copy">
         <p class="eyebrow reveal" data-i18n data-vi="Tài liệu miễn phí">Free resources</p>
         <h2 class="reveal" data-i18n data-vi="Nhận <em>tài liệu</em> miễn phí.">Get free <em>resources</em>.</h2>
@@ -277,7 +277,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
 </section>
 
 <!-- ============ 07 PLATFORM RANKINGS ============ -->
-<section class="section alt" id="achievements">
+<section class="section alt" id="rankings">
   <div class="amb amb-l" aria-hidden="true"></div>
   <div class="container">
     <header class="sec-head reveal">
@@ -317,7 +317,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
 </section>
 
 <!-- ============ 08 ABOUT · INTRODUCTION ============ -->
-<section class="section founder" id="founder">
+<section class="section founder" id="about">
   <div class="container fs-wrap">
     <header class="fs-open">
       <p class="eyebrow reveal" data-i18n data-vi="Giới thiệu WISTONE CAPITAL">About WISTONE CAPITAL</p>
@@ -416,8 +416,8 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
       <h3 data-i18n data-vi="Cùng phát triển. Đầu tư khôn ngoan.">Grow together. Invest wisely.</h3>
       <p data-i18n data-vi="Một cộng đồng được xây dựng không phải để chạy theo những biến động ngắn hạn, mà để cùng nhau học hỏi, chia sẻ kinh nghiệm, mở rộng góc nhìn và nâng cao năng lực quản lý tài sản.">A community built not to chase short-term swings, but to learn together, share experience, widen perspectives and improve the ability to manage assets.</p>
       <div class="cta-row">
-        <a href="#connect" class="btn btn-primary btn-lg" id="fsCommunity"><span data-i18n data-vi="Tham gia cộng đồng">Join the community</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a href="#approach" class="btn btn-ghost btn-lg" data-i18n data-vi="Khám phá tài nguyên">Explore resources</a>
+        <a href="#contact" class="btn btn-primary btn-lg" id="fsCommunity"><span data-i18n data-vi="Tham gia cộng đồng">Join the community</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#resources" class="btn btn-ghost btn-lg" data-i18n data-vi="Khám phá tài nguyên">Explore resources</a>
       </div>
       <p class="fs-final" data-i18n data-vi="Chúng ta có thể bắt đầu từ những điểm khác nhau, nhưng cùng hướng đến một mục tiêu: trở thành những nhà đầu tư hiểu biết hơn và kỷ luật hơn mỗi ngày.">We may start from different points, but we share one goal: to become more knowledgeable and more disciplined investors every day.</p>
     </div>
@@ -437,7 +437,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
 </section>
 
 <!-- ============ 10 CONNECT ============ -->
-<section class="section connect" id="connect">
+<section class="section connect" id="contact">
   <div class="connect-art" aria-hidden="true"></div>
   <div class="container connect-in">
     <div class="cn-copy">
@@ -445,8 +445,8 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
       <h2 class="cn-h reveal" data-i18n data-vi="Tri thức của bạn. Tài sản của bạn. <em>Tương lai của bạn.</em>">Your knowledge. Your assets. <em>Your future.</em></h2>
       <p class="lead reveal" data-i18n data-vi="Hành trình xây dựng giá trị tài chính bắt đầu từ những kiến thức bạn tích lũy hôm nay.">The journey of building financial value begins with the knowledge you gather today.</p>
       <div class="cta-row reveal" id="ctaLinks">
-        <a href="#ebook" class="btn btn-primary btn-lg" data-i18n data-vi="Bắt đầu hành trình">Start Your Journey</a>
-        <a href="#approach" class="btn btn-ghost btn-lg" data-i18n data-vi="Khám phá tài nguyên đầu tư">Explore Investment Resources</a>
+        <a href="#free-resources" class="btn btn-primary btn-lg" data-i18n data-vi="Bắt đầu hành trình">Start Your Journey</a>
+        <a href="#resources" class="btn btn-ghost btn-lg" data-i18n data-vi="Khám phá tài nguyên đầu tư">Explore Investment Resources</a>
         <a href="#contact-form" class="btn btn-ghost btn-lg" id="ctaContact" data-i18n data-vi="Liên hệ chúng tôi">Contact Us</a>
         <a class="btn btn-ghost btn-lg btn-tg" data-link="telegram" hidden target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.5 4.5 2.9 11.7c-.9.4-.9 1.1-.2 1.3l4.7 1.5 1.8 5.6c.2.6.4.8.8.8.5 0 .7-.2 1-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3-14.1c.3-1.3-.5-1.8-1.2-1.4z" fill="currentColor" stroke="none"/></svg><span data-i18n data-vi="Kết nối qua Telegram">Connect on Telegram</span></a>
         <a class="btn btn-ghost btn-lg" data-link="community" hidden target="_blank" rel="noopener noreferrer" data-i18n data-vi="Tham gia cộng đồng">Join the Community</a>
@@ -491,12 +491,12 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
       <nav class="foot-nav" aria-label="Footer">
         <h3 data-i18n data-vi="Điều hướng">Navigate</h3>
         <a href="#home" data-i18n data-vi="Trang chủ">Home</a>
-        <a href="#journey" data-i18n data-vi="Thư viện đầu tư">Investment Library</a>
-        <a href="#approach" data-i18n data-vi="Tài nguyên">Resources</a>
-        <a href="#achievements" data-i18n data-vi="Xếp hạng nền tảng">Platform Rankings</a>
-        <a href="#founder" data-i18n data-vi="Giới thiệu">About</a>
+        <a href="#library" data-i18n data-vi="Thư viện đầu tư">Investment Library</a>
+        <a href="#resources" data-i18n data-vi="Tài nguyên">Resources</a>
+        <a href="#rankings" data-i18n data-vi="Xếp hạng nền tảng">Platform Rankings</a>
+        <a href="#about" data-i18n data-vi="Giới thiệu">About</a>
         <a href="#community" id="footCommunity" hidden data-i18n data-vi="Cộng đồng">Community</a>
-        <a href="#connect" data-i18n data-vi="Liên hệ">Contact</a>
+        <a href="#contact" data-i18n data-vi="Liên hệ">Contact</a>
         <a href="account.html" data-i18n data-vi="Khu thành viên">Member area</a>
         <a href="privacy.html" data-i18n data-vi="Quyền riêng tư">Privacy</a>
         <a href="terms.html" data-i18n data-vi="Điều khoản">Terms</a>
@@ -534,7 +534,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
   <img id="lbImg" alt="">
 </div>
 
-<script src="script.js?v=20261130q"></script>
-<script src="library.js?v=20261130q"></script>
+<script src="script.js?v=20261130z"></script>
+<script src="library.js?v=20261130z"></script>
 </body>
 </html>

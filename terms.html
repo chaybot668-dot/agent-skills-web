@@ -42,7 +42,7 @@ if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matche
 d.setAttribute('data-theme',t);d.style.colorScheme=t;
 var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#F4F1E9':'#08090A';})();
 </script>
-<link rel="stylesheet" href="style.css?v=20261130q">
+<link rel="stylesheet" href="style.css?v=20261130z">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"WISTONE CAPITAL","url":"https://wistonecapital.com/","logo":"https://wistonecapital.com/img/icon-512.png","description":"Wistone Capital provides investment knowledge, educational resources, platform reviews and insights for long-term investors.","knowsAbout":["Investment education","Long-term investing","Portfolio management","Asset allocation","Wealth building","Financial knowledge"]}
@@ -62,12 +62,12 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
     </a>
     <nav class="menu" id="menu" aria-label="Primary">
       <a href="index.html" data-i18n data-vi="Trang chủ">Home</a>
-      <a href="index.html#journey" data-i18n data-vi="Thư viện đầu tư">Investment Library</a>
-      <a href="index.html#approach" data-i18n data-vi="Tài nguyên">Resources</a>
-      <a href="index.html#achievements" data-i18n data-vi="Xếp hạng nền tảng">Platform Rankings</a>
-      <a href="index.html#founder" data-i18n data-vi="Giới thiệu">About</a>
+      <a href="index.html#library" data-i18n data-vi="Thư viện đầu tư">Investment Library</a>
+      <a href="index.html#resources" data-i18n data-vi="Tài nguyên">Resources</a>
+      <a href="index.html#rankings" data-i18n data-vi="Xếp hạng nền tảng">Platform Rankings</a>
+      <a href="index.html#about" data-i18n data-vi="Giới thiệu">About</a>
       <a href="index.html#community" id="navCommunity" hidden data-i18n data-vi="Cộng đồng">Community</a>
-      <a href="index.html#connect" class="btn btn-primary menu-cta" data-i18n data-vi="Liên hệ">Contact</a>
+      <a href="account.html" class="btn btn-primary menu-cta" data-acct data-i18n data-vi="Đăng nhập">Sign in</a>
     </nav>
     <div class="nav-end">
       <ul class="soc-row nav-soc" id="navSocial" aria-label="Social media" hidden></ul>
@@ -79,7 +79,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
           <li role="option" data-lang="vi" tabindex="-1"><span class="lc">VI</span><span class="ln">Tiếng Việt</span><svg class="lang-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li>
         </ul>
       </div>
-      <a href="index.html#connect" class="btn btn-primary btn-sm nav-cta" data-i18n data-vi="Liên hệ">Contact</a>
+      <a href="account.html" class="btn btn-primary btn-sm nav-cta" data-acct data-i18n data-vi="Đăng nhập">Sign in</a>
       <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     </div>
   </div>
@@ -105,7 +105,9 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
       <p data-i18n data-vi="Khi mua, bạn nhận quyền xem tài liệu cho mục đích cá nhân, không chuyển nhượng. Bạn không được sao chép, tải xuống bằng cách vượt qua hệ thống bảo vệ, chia sẻ, đăng lại, bán lại hoặc phát tán tài liệu hay ảnh chụp, bản ghi màn hình của tài liệu. Tài liệu có gắn email tài khoản của bạn để truy ra nguồn nếu bị phát tán.">When you buy, you receive a personal, non-transferable right to view the document. You may not copy, download by bypassing the protections, share, repost, resell or distribute the document or screenshots or screen recordings of it. Documents are marked with your account email so that the source can be traced if they are leaked.</p>
       <p data-i18n data-vi="Chúng tôi có thể tạm khóa hoặc chấm dứt quyền truy cập nếu bạn vi phạm các điều khoản này.">We may suspend or end access if you breach these terms.</p>
       <h3 class="lg-h" data-i18n data-vi="4. Giá và hoàn tiền">4. Pricing and refunds</h3>
-      <p data-i18n data-vi="Giá, phương thức thanh toán và điều kiện hoàn tiền được hiển thị ở bước thanh toán, trước khi bạn trả tiền.">Prices, payment methods and refund conditions are shown at checkout, before you pay.</p>
+      <p data-i18n data-vi="Giá và phương thức thanh toán được hiển thị ở bước thanh toán, trước khi bạn trả tiền. Giá khuyến mãi (nếu có) chỉ áp dụng trong thời hạn và số suất được nêu rõ trên trang; khi hết hạn hoặc hết suất, giá trở lại giá niêm yết.">Prices and payment methods are shown at checkout, before you pay. Promotional prices (if any) apply only for the period and number of spots stated on the page; when they end or run out, the price returns to the list price.</p>
+      <p data-i18n data-vi="Chính sách hoàn tiền: mọi giao dịch mua tài liệu và gói thành viên là cuối cùng và không được hoàn tiền sau khi quyền truy cập đã được mở, vì đây là sản phẩm số được cung cấp ngay. Bạn xác nhận điều này bằng cách tích ô đồng ý trước khi thanh toán.">Refund policy: every purchase of a document or membership plan is final and non-refundable once access has been opened, because these are digital products delivered immediately. You confirm this by ticking the agreement box before paying.</p>
+      <p data-i18n data-vi="Ngoại lệ duy nhất: (a) trường hợp pháp luật hiện hành bắt buộc hoàn tiền; (b) lỗi thanh toán do phía chúng tôi gây ra, ví dụ bị trừ tiền hai lần, hoặc bạn đã thanh toán nhưng không được mở quyền truy cập và chúng tôi không khắc phục được. Nếu bạn ở nơi có quyền hủy hoặc hoàn tiền theo luật bảo vệ người tiêu dùng, các quyền đó không bị ảnh hưởng bởi điều khoản này.">Only exceptions: (a) where applicable law requires a refund; (b) a payment error on our side, for example a double charge, or you paid but access was not opened and we could not fix it. If you live where consumer-protection law gives you cancellation or refund rights, those rights are not affected by these terms.</p>
       <h3 class="lg-h" data-i18n data-vi="5. Liên kết bên thứ ba">5. Third-party links</h3>
       <p data-i18n data-vi="Một số trang có liên kết giới thiệu đến sàn giao dịch hoặc dịch vụ bên thứ ba. Chúng tôi có thể nhận thù lao khi bạn đăng ký qua các liên kết đó. Chúng tôi không kiểm soát và không chịu trách nhiệm về dịch vụ của bên thứ ba.">Some pages contain referral links to exchanges or third-party services. We may receive compensation if you sign up through them. We do not control and are not responsible for third-party services.</p>
       <h3 class="lg-h" data-i18n data-vi="6. Quyền sở hữu trí tuệ">6. Intellectual property</h3>
@@ -139,12 +141,12 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
       <nav class="foot-nav" aria-label="Footer">
         <h3 data-i18n data-vi="Điều hướng">Navigate</h3>
         <a href="index.html" data-i18n data-vi="Trang chủ">Home</a>
-        <a href="index.html#journey" data-i18n data-vi="Thư viện đầu tư">Investment Library</a>
-        <a href="index.html#approach" data-i18n data-vi="Tài nguyên">Resources</a>
-        <a href="index.html#achievements" data-i18n data-vi="Xếp hạng nền tảng">Platform Rankings</a>
-        <a href="index.html#founder" data-i18n data-vi="Giới thiệu">About</a>
+        <a href="index.html#library" data-i18n data-vi="Thư viện đầu tư">Investment Library</a>
+        <a href="index.html#resources" data-i18n data-vi="Tài nguyên">Resources</a>
+        <a href="index.html#rankings" data-i18n data-vi="Xếp hạng nền tảng">Platform Rankings</a>
+        <a href="index.html#about" data-i18n data-vi="Giới thiệu">About</a>
         <a href="index.html#community" id="footCommunity" hidden data-i18n data-vi="Cộng đồng">Community</a>
-        <a href="index.html#connect" data-i18n data-vi="Liên hệ">Contact</a>
+        <a href="index.html#contact" data-i18n data-vi="Liên hệ">Contact</a>
         <a href="account.html" data-i18n data-vi="Khu thành viên">Member area</a>
         <a href="privacy.html" data-i18n data-vi="Quyền riêng tư">Privacy</a>
         <a href="terms.html" data-i18n data-vi="Điều khoản">Terms</a>
@@ -172,7 +174,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
   <img id="lbImg" alt="">
 </div>
 
-<script src="script.js?v=20261130q"></script>
+<script src="script.js?v=20261130z"></script>
 
 </body>
 </html>
