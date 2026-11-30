@@ -81,7 +81,7 @@ const I18N = {
   lang: "en",
 };
 (function i18n() {
-  const set = l => {
+  const set = (l, explicit) => {
     I18N.lang = l;
     document.documentElement.lang = l;
     // quét lại mỗi lần đổi: phần tử được nhân bản sau khi tải (dải ảnh chạy vòng) vẫn đổi ngôn ngữ đúng
@@ -91,10 +91,17 @@ const I18N = {
     });
     $("#toTop").setAttribute("aria-label", l === "vi" ? "Lên đầu trang" : "Back to Top");
     $("#burger").setAttribute("aria-label", l === "vi" ? "Mở menu" : "Open menu");
-    store.set("lang", l);
+    // Chỉ ghi nhớ khi KHÁCH CHỦ ĐỘNG chọn; ngôn ngữ tự nhận diện không được lưu (để lần sau vẫn theo trình duyệt)
+    if (explicit) { store.set("lang", l); store.set("langSrc", "user"); }
   };
-  const saved = store.get("lang");
-  set(saved || (/^vi/i.test(navigator.language || "") ? "vi" : "en"));
+  // Tự nhận diện theo thứ tự ưu tiên ngôn ngữ của trình duyệt: gặp tiếng Việt hoặc tiếng Anh trước thì dùng ngôn ngữ đó; không có thì tiếng Anh
+  const detect = () => {
+    const list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    for (const x of list) { const c = String(x).toLowerCase(); if (c.startsWith("vi")) return "vi"; if (c.startsWith("en")) return "en"; }
+    return "en";
+  };
+  const saved = store.get("lang"), chosen = store.get("langSrc") === "user" && (saved === "vi" || saved === "en");
+  set(chosen ? saved : detect(), false);   // giá trị lưu cũ từ bản trước (không có langSrc) bị bỏ qua vì đó là kết quả tự nhận diện
   I18N.set = set;
 })();
 
@@ -133,7 +140,7 @@ const I18N = {
   const isOpen = () => dd.classList.contains("open");
   const open = () => { dd.classList.add("open"); btn.setAttribute("aria-expanded", "true"); (opts.find(o => o.dataset.lang === I18N.lang) || opts[0]).focus(); };
   const close = back => { dd.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); if (back) btn.focus(); };
-  const pick = o => { if (o.dataset.lang !== I18N.lang) I18N.set(o.dataset.lang); sync(); close(true); };
+  const pick = o => { if (o.dataset.lang !== I18N.lang) I18N.set(o.dataset.lang, true); sync(); close(true); };
   btn.addEventListener("click", () => isOpen() ? close() : open());
   btn.addEventListener("keydown", e => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); open(); } });
   opts.forEach(o => o.addEventListener("click", () => pick(o)));
