@@ -2164,3 +2164,15 @@ html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-be
 .ad-dlg::backdrop{background:rgba(0,0,0,.65)}
 .ad-dact{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
 @media(max-width:640px){.ad-t{font-size:.8rem}.ad-dact .btn{flex:1}}
+
+/* ===== Trang bán hàng tiếng Anh: 3 gói, so sánh, chi phí của việc chờ ===== */
+.mb-up-plans.is-3{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+@media(min-width:981px){.mb-up-plans.is-3{grid-template-columns:1fr 1fr 1.18fr}}
+.mb-loss{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:780px}
+.mb-loss li{padding:14px 18px;border-left:2px solid #e0735f;background:rgba(224,115,95,.06);border-radius:0 12px 12px 0;line-height:1.65;color:var(--text-2)}
+.mb-loss li b{color:var(--heading)}
+.mb-cmp-t tr.is-best td{background:rgba(var(--accent-rgb),.08)}
+.mb-cmp-t td b{color:var(--heading)}
+.mb-tl.is-4{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.mb-faq-up{display:grid;gap:10px;max-width:780px;margin-top:26px}
+.ad-three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}.ad-three fieldset{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:12px;margin:0}.ad-three legend{padding:0 8px;color:var(--heading);font-weight:600}

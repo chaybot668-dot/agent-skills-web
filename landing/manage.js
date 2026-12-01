@@ -21,7 +21,7 @@
 
   if (!window.supabase) { root.innerHTML = `<div class="mb-box"><p>Không tải được thư viện Supabase.</p></div>`; return; }
   const sb = window.supabase.createClient(AUTH.url, AUTH.anonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
-  let session = null, isAdmin = false, tab = "overview", products = [], orders = [], members = [], offer = null, stats = null, claimed = null;
+  let session = null, isAdmin = false, tab = "overview", products = [], orders = [], members = [], waitlist = [], offer = null, stats = null, claimed = null;
   let msg = null, busy = false, pdfjs = null, editId = null, dFilter = "all", dQ = "", oFilter = "all";
 
   const note = (type, text) => { msg = { type, text }; const m = $("#adMsg"); if (m) { m.className = "ad-msg is-" + type; m.textContent = text; m.hidden = false; m.scrollIntoView({ block: "nearest", behavior: "smooth" }); } };
@@ -45,7 +45,7 @@
     const card = (v, l) => `<div class="ad-card"><b>${esc(v)}</b><span>${esc(l)}</span></div>`;
     const act = products.filter(p => p.active).length;
     const recent = orders.slice(0, 8).map(o => `<tr><td>${esc(o.order_code)}</td><td>${esc(o.email || "")}</td><td>${esc(o.item)}</td><td>${esc(vnd(o.amount))}</td><td><span class="ad-st st-${esc(o.status)}">${esc(STATUS[o.status] || o.status)}</span></td><td>${esc(dt(o.created_at))}</td></tr>`).join("");
-    return `<div class="ad-cards">${card(vnd(s.revenue_total || 0), "Doanh thu (đơn đã trả)")}${card(vnd(s.revenue_30d || 0), "Doanh thu 30 ngày")}${card(s.orders_paid || 0, "Đơn đã trả")}${card(s.members_active || 0, "Thành viên đang hoạt động")}${card(`${act}/${products.length}`, "Tài liệu đang bán / tổng")}${card(s.orders_pending || 0, "Đơn chờ trả (24h)")}</div>
+    return `<div class="ad-cards">${card(vnd(s.revenue_total || 0), "Doanh thu (đơn đã trả)")}${card(vnd(s.revenue_30d || 0), "Doanh thu 30 ngày")}${card(s.orders_paid || 0, "Đơn đã trả")}${card(s.members_active || 0, "Thành viên đang hoạt động")}${card(`${act}/${products.length}`, "Tài liệu đang bán / tổng")}${card(s.orders_pending || 0, "Đơn chờ trả (24h)")}${s.waitlist != null ? card(s.waitlist, "Danh sách chờ (khách tiếng Anh)") : ""}</div>
       ${s.orders_issue ? `<p class="ad-msg is-err">Có ${s.orders_issue} đơn lỗi hoặc lệch tiền, hãy xem tab Đơn hàng.</p>` : ""}
       <div class="ad-qa"><button type="button" class="btn btn-primary" data-go="docs-new">+ Thêm tài liệu mới</button><button type="button" class="btn btn-ghost" data-go="offer">Chỉnh giá và khuyến mãi</button></div>
       <h2 class="mb-h2">Đơn gần đây</h2>${recent ? `<div class="ad-tw"><table class="ad-t"><thead><tr><th>Mã đơn</th><th>Email</th><th>Mua</th><th>Số tiền</th><th>Trạng thái</th><th>Thời gian</th></tr></thead><tbody>${recent}</tbody></table></div>` : `<p class="mb-empty">Chưa có đơn.</p>`}`;
@@ -69,6 +69,9 @@
       <form id="adOffer" class="ad-form" novalidate>
         <h3 class="ad-h3">Gói 3 tháng</h3><div class="ad-two">${num("oM3S", "Giá bán (VND)", o.price_m3_sale)}${num("oM3L", "Giá niêm yết (VND)", o.price_m3_list)}</div>
         <h3 class="ad-h3">Gói 12 tháng</h3><div class="ad-two">${num("oY1S", "Giá bán (VND)", o.price_y1_sale)}${num("oY1L", "Giá niêm yết (VND)", o.price_y1_list)}</div>
+        <h3 class="ad-h3">Khách nói tiếng Anh (USD, số nguyên đô la)</h3>
+        <p class="mb-fine">Giá niêm yết để trống nếu không có. Chỉ khi có khuyến mãi theo hạn và có giá niêm yết thì trang mới hiện giá gạch.</p>
+        <div class="ad-three">${["3", "6", "1"].map(k => { const id = k === "1" ? "y1" : "m" + k; const nm = k === "1" ? "12 tháng" : k + " tháng"; return `<fieldset><legend>${nm}</legend><label>Giá bán<input type="number" id="oU${k}S" min="1" step="1" value="${esc(o["usd_" + id + "_sale"] == null ? "" : o["usd_" + id + "_sale"])}"></label><label>Giá niêm yết<input type="number" id="oU${k}L" min="1" step="1" value="${esc(o["usd_" + id + "_list"] == null ? "" : o["usd_" + id + "_list"])}"></label></fieldset>`; }).join("")}</div>
         <h3 class="ad-h3">Khuyến mãi theo hạn (tùy chọn)</h3>
         <div class="ad-two"><label>Ngày kết thúc (giờ Việt Nam)<input type="date" id="oEnd" value="${esc(o.promo_end || "")}"><small>Để trống = không có khuyến mãi theo hạn. Khi đặt ngày: còn hạn thì thu GIÁ BÁN, hết hạn hoặc hết suất thì thu GIÁ NIÊM YẾT.</small></label>
         <label>Số suất ưu đãi<input type="number" id="oCap" min="0" step="1" value="${esc(o.promo_cap || "")}" inputmode="numeric"><small>Để trống hoặc 0 = không giới hạn. Đếm theo số gói đã cấp.</small></label></div>
@@ -81,6 +84,7 @@
     return `<h2 class="mb-h2">Cấp quyền thủ công</h2>
       <form id="adGrant" class="ad-form ad-inline" novalidate><label>Email khách<input type="email" id="gEmail" required></label><label>Quyền<select id="gProd">${grantOpts}</select></label><label>Số ngày (trống = vĩnh viễn)<input type="number" id="gDays" min="1" placeholder="90 hoặc 365 cho gói"></label><button type="submit" class="btn btn-primary">Cấp quyền</button></form>
       <p class="mb-fine">Khách phải đăng nhập Google ít nhất một lần để có tài khoản.</p>
+      <h2 class="mb-h2">Danh sách chờ thanh toán quốc tế (${waitlist.length})</h2>${waitlist.length ? `<div class="ad-tw"><table class="ad-t"><thead><tr><th>Email</th><th>Gói quan tâm</th><th>Đăng ký lúc</th></tr></thead><tbody>${waitlist.map(w => `<tr><td>${esc(w.email)}</td><td>${esc({ m3: "3 tháng", m6: "6 tháng", y1: "12 tháng" }[w.plan] || w.plan)}</td><td>${esc(dt(w.created_at))}</td></tr>`).join("")}</tbody></table></div>` : `<p class="mb-empty">Chưa có ai.</p>`}
       <h2 class="mb-h2">Quyền đã cấp (${members.length})</h2>${members.length ? `<div class="ad-tw"><table class="ad-t"><thead><tr><th>Email</th><th>Quyền</th><th>Nguồn</th><th>Hết hạn</th><th>Ngày cấp</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="mb-empty">Chưa có quyền nào được cấp.</p>`}`;
   }
   function vOrders() {
@@ -99,7 +103,8 @@
       <label>Tên tiếng Anh<input type="text" id="adTe" maxlength="120" value="${esc(p.title_en || "")}"></label>
       <label>Mô tả tiếng Việt<textarea id="adDv" rows="2" maxlength="300">${esc(p.desc_vi || "")}</textarea></label>
       <label>Mô tả tiếng Anh<textarea id="adDe" rows="2" maxlength="300">${esc(p.desc_en || "")}</textarea></label>
-      <div class="ad-two"><label>Giá (VND)<input type="number" id="adPrice" min="1000" step="1000" inputmode="numeric" required value="${esc(p.price_vnd || "")}"></label><label>Số trang<input type="number" id="adPages" min="1" placeholder="tự đếm khi chọn tệp" value="${esc(p.pages || "")}"></label></div>
+      <div class="ad-two"><label>Giá (VND)<input type="number" id="adPrice" min="1000" step="1000" inputmode="numeric" required value="${esc(p.price_vnd || "")}"></label><label>Giá USD (khách tiếng Anh, tùy chọn)<input type="number" id="adUsd" min="1" step="1" inputmode="numeric" value="${esc(p.price_usd || "")}"></label></div>
+      <label>Số trang<input type="number" id="adPages" min="1" placeholder="tự đếm khi chọn tệp" value="${esc(p.pages || "")}"></label>
       <div class="ad-two"><label>Nhóm<select id="adCat">${opt(CATS, p.category)}</select></label><label>Cấp độ<select id="adLvl">${opt(LEVELS, p.level)}</select></label></div>
       <label>Thứ tự hiển thị (nhỏ hơn hiện trước)<input type="number" id="adSort" step="1" value="${esc(add ? products.length + 1 : p.sort)}"></label>
       <label class="ad-chk"><input type="checkbox" id="adActive"${add || p.active ? " checked" : ""}> Đang bán (bỏ chọn để ẩn khỏi kho)</label>
@@ -167,14 +172,15 @@
     if (session) {
       const r = await sb.rpc("is_admin"); isAdmin = !!(r && r.data === true);
       if (isAdmin) {
-        const [p, o, of, st, mb, cl] = await Promise.all([
+        const [p, o, of, st, mb, cl, wl] = await Promise.all([
           sb.from("products").select("*").neq("id", "plan-all").order("sort", { ascending: true }),
           sb.from("orders").select("order_code,email,item,amount,status,created_at,paid_at").order("created_at", { ascending: false }).limit(200),
           sb.from("offer").select("*").eq("id", 1).maybeSingle(),
-          sb.rpc("admin_stats"), sb.rpc("admin_members"), sb.rpc("offer_claimed"),
+          sb.rpc("admin_stats"), sb.rpc("admin_members"), sb.rpc("offer_claimed"), sb.rpc("admin_waitlist"),
         ]);
         products = p.data || []; orders = o.data || []; offer = (of && of.data) || null;
         stats = st && !st.error ? st.data : null; members = mb && !mb.error && Array.isArray(mb.data) ? mb.data : [];
+        waitlist = wl && !wl.error && Array.isArray(wl.data) ? wl.data : [];
         claimed = cl && !cl.error && typeof cl.data === "number" ? cl.data : null;
         if (st && st.error) msg = msg || { type: "warn", text: "Chưa có thống kê và danh sách khách: hãy chạy supabase/schema-v7-admin-plus.sql." };
       }
@@ -191,7 +197,7 @@
     if (!tv) return dlgMsg("err", "Hãy nhập tên tiếng Việt.");
     if (!Number.isInteger(price) || price < 1000) return dlgMsg("err", "Giá phải là số nguyên từ 1.000 đ trở lên.");
     busy = true; const btn = $("#adGo"); btn.disabled = true; btn.textContent = "Đang xử lý…";
-    const fields = { title_vi: tv, title_en: $("#adTe").value.trim() || tv, desc_vi: $("#adDv").value.trim() || null, desc_en: $("#adDe").value.trim() || null, price_vnd: price, pages: Number($("#adPages").value) || null, category: $("#adCat").value, level: $("#adLvl").value, active: $("#adActive").checked, sort: Number($("#adSort").value) || 0 };
+    const fields = { title_vi: tv, title_en: $("#adTe").value.trim() || tv, desc_vi: $("#adDv").value.trim() || null, desc_en: $("#adDe").value.trim() || null, price_vnd: price, price_usd: Number($("#adUsd").value) || null, pages: Number($("#adPages").value) || null, category: $("#adCat").value, level: $("#adLvl").value, active: $("#adActive").checked, sort: Number($("#adSort").value) || 0 };
     let id = old ? old.id : slug(tv), path = old ? old.file_path : null;
     try {
       if (add) {
@@ -262,8 +268,13 @@
     for (const k of ["price_m3_sale", "price_m3_list", "price_y1_sale", "price_y1_list"]) if (!Number.isInteger(v[k]) || v[k] < 1000) return note("err", "Mỗi mức giá phải là số nguyên từ 1.000 đ trở lên.");
     if (v.price_m3_sale > v.price_m3_list || v.price_y1_sale > v.price_y1_list) return note("err", "Giá bán không được cao hơn giá niêm yết.");
     if (v.promo_end && !/^\d{4}-\d{2}-\d{2}$/.test(v.promo_end)) return note("err", "Ngày kết thúc không hợp lệ.");
+    const un = id => { const x = $(id).value.trim(); return x === "" ? null : Number(x); };
+    const usdv = { usd_m3_sale: un("#oU3S"), usd_m3_list: un("#oU3L"), usd_m6_sale: un("#oU6S"), usd_m6_list: un("#oU6L"), usd_y1_sale: un("#oU1S"), usd_y1_list: un("#oU1L") };
+    for (const k of ["usd_m3_sale", "usd_m6_sale", "usd_y1_sale"]) if (!Number.isInteger(usdv[k]) || usdv[k] < 1) return note("err", "Giá USD bán phải là số nguyên dương.");
+    for (const p of ["m3", "m6", "y1"]) { const l = usdv["usd_" + p + "_list"]; if (l != null && (!Number.isInteger(l) || l < usdv["usd_" + p + "_sale"])) return note("err", "Giá USD niêm yết (nếu có) phải là số nguyên và không thấp hơn giá bán."); }
+    Object.assign(v, usdv);
     const r = await sb.from("offer").update(v).eq("id", 1);
-    if (r.error) return note("err", "Lưu thất bại: " + r.error.message + ". Bạn đã chạy schema-v7-admin-plus.sql chưa?");
+    if (r.error) return note("err", "Lưu thất bại: " + r.error.message + ". Bạn đã chạy schema-v7 và schema-v8-international.sql chưa?");
     msg = { type: "ok", text: "Đã lưu giá và khuyến mãi. Khách thấy thay đổi ngay." }; await load();
   }
   function csv() {

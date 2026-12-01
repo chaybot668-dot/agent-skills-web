@@ -105,3 +105,10 @@ Chạy `supabase/schema-v7-admin-plus.sql` một lần trong SQL Editor (sau v6)
 - **Khách và quyền:** danh sách quyền đã cấp kèm email, cấp thủ công, thu hồi.
 - **Đơn hàng:** 200 đơn gần nhất, lọc theo trạng thái, tải CSV.
 
+## 11. Giao diện và giá cho khách nói tiếng Anh (USD)
+Chạy `supabase/schema-v8-international.sql` một lần trong SQL Editor. Khách có trình duyệt tiếng Anh thấy trang bán hàng viết riêng, 3 gói: **3 tháng 39 USD, 6 tháng 69 USD, 12 tháng 99 USD** (mặc định, sửa được trong trang quản trị, mục Giá và khuyến mãi).
+- **Chưa có cổng thanh toán quốc tế:** khách đăng nhập bấm "Notify me" để vào danh sách chờ; bạn xem danh sách ở trang quản trị, mục Khách và quyền.
+- **Khi đã có cổng (Lemon Squeezy, Paddle hoặc Stripe Payment Link):** điền đường dẫn thanh toán của từng gói vào `INTL.checkout` trong `landing/members.js`. Nên bán dưới dạng **thanh toán một lần**, không phải đăng ký định kỳ (trang cam kết "không tự gia hạn").
+- Mở khóa cho khách quốc tế hiện làm **thủ công** (trang quản trị, Cấp quyền, "Gói thành viên", 90 / 183 / 365 ngày) cho tới khi có hàm nhận thông báo của cổng đó.
+- Khuyến mãi theo hạn dùng chung ngày kết thúc và số suất với bản tiếng Việt. Chỉ hiện giá gạch khi bạn điền **giá niêm yết USD** và có khuyến mãi thật đang chạy.
+
