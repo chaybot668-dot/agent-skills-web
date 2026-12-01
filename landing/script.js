@@ -75,8 +75,8 @@ const store = {
 /* ---------- i18n (EN / VI) ---------- */
 const I18N = {
   msg: {
-    en: { fill: "Please complete the highlighted fields.", ok: "Thank you — your message has been sent.", fail: "Could not send. Please try again.", sending: "Sending…" },
-    vi: { fill: "Vui lòng điền đầy đủ các trường được đánh dấu.", ok: "Cảm ơn bạn — tin nhắn đã được gửi.", fail: "Chưa gửi được. Vui lòng thử lại.", sending: "Đang gửi…" },
+    en: { fill: "Please complete the highlighted fields.", ok: "Thank you — your message has been sent.", mail: "Your email app should now open with the message ready. Press Send there to deliver it. Nothing has been sent yet.", fail: "Could not send. Please try again.", sending: "Sending…" },
+    vi: { fill: "Vui lòng điền đầy đủ các trường được đánh dấu.", ok: "Cảm ơn bạn — tin nhắn đã được gửi.", mail: "Ứng dụng email của bạn sẽ mở với nội dung đã soạn sẵn. Hãy bấm Gửi trong đó để hoàn tất. Hiện CHƯA có gì được gửi đi.", fail: "Chưa gửi được. Vui lòng thử lại.", sending: "Đang gửi…" },
   },
   lang: "en",
 };
@@ -402,9 +402,10 @@ if (hoverOk && !reduce) {
         arr.push({ ...d, time: new Date().toISOString() });
         store.set("contact_demo", JSON.stringify(arr));
       }
-      const demoOnly = !endpoint && !email;
-      msg.textContent = demoOnly ? (I18N.lang === "vi" ? "Chế độ thử nghiệm: tin nhắn CHƯA được gửi đi (chỉ lưu tạm trên trình duyệt)." : "Demo mode: your message was NOT sent (stored in this browser only).") : m.ok;
-      msg.classList.add(demoOnly ? "bad" : "ok"); form.reset();
+      const demoOnly = !endpoint && !email, viaMail = !endpoint && !!email;
+      msg.textContent = demoOnly ? (I18N.lang === "vi" ? "Chế độ thử nghiệm: tin nhắn CHƯA được gửi đi (chỉ lưu tạm trên trình duyệt)." : "Demo mode: your message was NOT sent (stored in this browser only).") : viaMail ? m.mail : m.ok;
+      msg.classList.add(demoOnly || viaMail ? "bad" : "ok");
+      if (endpoint) form.reset();   // chỉ xóa nội dung khi máy chủ đã nhận thật; các trường hợp khác giữ lại để người dùng không mất tin nhắn
     } catch {
       msg.textContent = m.fail; msg.classList.add("bad");
     } finally { btn.disabled = false; }

@@ -2421,3 +2421,7 @@ a.mb-ladder-n:hover{border-bottom-color:var(--tt)}
 @keyframes spotBtn{50%{transform:scale(1.045);filter:brightness(1.2)}}
 @media(prefers-reduced-motion:reduce){.mb-up-plan.is-spot,.mb-up-plan.is-spot .btn{animation:none!important}.mb-up-plan.is-spot{outline:3px solid rgba(179,136,255,.8);outline-offset:3px}}
 .mb-up-plan{scroll-margin-top:96px}
+
+/* Tiêu đề chính của trang con là <h1> nhưng giữ đúng kích thước và nhịp chữ của tiêu đề mục trước đây */
+.page-h1{font-size:var(--fs-h2);font-weight:600;line-height:var(--lh-head);letter-spacing:var(--ls-head)}
+html[lang=vi] .page-h1{line-height:var(--lh-head)}
