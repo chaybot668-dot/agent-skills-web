@@ -107,7 +107,7 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
       } else grantErr = new Error("unknown item");
       if (grantErr) {   // mở khóa lỗi: hoàn đơn về PENDING để lần sau cấp lại, tránh khách trả tiền mà không được mở
         await admin.from("orders").update({ status: "PENDING", paid_at: null }).eq("order_code", orderCode);
-        return { http: 500, body: { status: "error", detail: "grant_failed" } };
+        return { http: 500, body: { status: "error", detail: "grant_failed: " + String((grantErr as any)?.message || grantErr).slice(0, 100) } };
       }
       return { http: 200, body: { status: "paid" } };
     };
