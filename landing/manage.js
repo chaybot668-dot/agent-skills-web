@@ -81,7 +81,7 @@
   }
   function vMembers() {
     const rows = members.map(m => `<tr><td>${esc(m.email)}</td><td>${esc(m.product_title)}</td><td>${esc(m.source || "")}</td><td>${esc(dday(m.expires_at))}</td><td>${esc(dt(m.created_at))}</td><td><button type="button" class="btn btn-ghost btn-sm" data-revoke="${esc(m.id)}">Thu hồi</button></td></tr>`).join("");
-    const grantOpts = `<option value="plan-all">Gói thành viên (toàn bộ kho)</option>` + products.map(p => `<option value="${esc(p.id)}">${esc(p.title_vi)}</option>`).join("");
+    const grantOpts = `<option value="plan-all">Gói thành viên (toàn bộ kho)</option><option value="plan-forum">Supreme (diễn đàn Supreme Lounge)</option>` + products.map(p => `<option value="${esc(p.id)}">${esc(p.title_vi)}</option>`).join("");
     return `<h2 class="mb-h2">Cấp quyền thủ công</h2>
       <form id="adGrant" class="ad-form ad-inline" novalidate><label>Email khách<input type="email" id="gEmail" required></label><label>Quyền<select id="gProd">${grantOpts}</select></label><label>Số ngày (trống = vĩnh viễn)<input type="number" id="gDays" min="1" placeholder="90 hoặc 365 cho gói"></label><button type="submit" class="btn btn-primary">Cấp quyền</button></form>
       <p class="mb-fine">Khách phải đăng nhập Google ít nhất một lần để có tài khoản.</p>
@@ -174,7 +174,7 @@
       const r = await sb.rpc("is_admin"); isAdmin = !!(r && r.data === true);
       if (isAdmin) {
         const [p, o, of, st, mb, cl, wl] = await Promise.all([
-          sb.from("products").select("*").neq("id", "plan-all").order("sort", { ascending: true }),
+          sb.from("products").select("*").not("id", "in", "(plan-all,plan-forum)").order("sort", { ascending: true }),
           sb.from("orders").select("*").order("created_at", { ascending: false }).limit(200),
           sb.from("offer").select("*").eq("id", 1).maybeSingle(),
           sb.rpc("admin_stats"), sb.rpc("admin_members"), sb.rpc("offer_claimed"), sb.rpc("admin_waitlist"),

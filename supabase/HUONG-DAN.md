@@ -140,3 +140,29 @@ Khách trả bằng thẻ hoặc tài khoản PayPal; trả xong **tự động 
 - PayPal có thể xảy ra tranh chấp hoặc hoàn tiền do ngân hàng của khách (chargeback) dù chính sách của bạn là không hoàn tiền. Lưu lại email và thời điểm mở khóa của từng đơn để phản hồi.
 - Thuế (VAT/GST, thuế thu nhập) là trách nhiệm của bạn; nên hỏi kế toán trước khi bán cho khách nước ngoài.
 - Việc tài khoản PayPal Business ở Việt Nam có nhận được tiền thật và rút về ngân hàng hay không cần kiểm tra thực tế trên tài khoản của bạn.
+
+## 13. Hạng thành viên (Silver / Gold / Diamond)
+Chạy `supabase/schema-v10-tiers.sql` một lần. Hạng hiện trên trang tài khoản, theo độ dài gói đã mua (3 tháng: Silver, 6 tháng: Gold, 12 tháng: Diamond). Hạng do cơ sở dữ liệu tự gán khi cấp hoặc gia hạn gói, không cần deploy lại hàm thanh toán. Hiện tại hạng chỉ là địa vị hiển thị; mọi gói đều mở toàn bộ thư viện.
+
+## 14. Supreme Lounge (diễn đàn riêng, đặc quyền cao nhất)
+Một diễn đàn nhỏ: thông báo từ bạn và thảo luận giữa các thành viên. Chỉ người có quyền **Supreme** mới vào được, quyền này tách hẳn khỏi các gói thư viện.
+
+**Cài đặt**
+1. SQL Editor: chạy `supabase/schema-v11-forum.sql` một lần. (Nếu báo chưa bật pg_cron thì vẫn ổn, xem mục "Dọn dẹp" bên dưới.)
+2. Trang web có sẵn `forum.html`. Khách đăng nhập nhưng chưa có quyền sẽ thấy màn hình khóa và nút "Báo cho tôi khi mở đăng ký". Những người bấm nút đó hiện trong trang quản trị, mục Khách và quyền (cột gói ghi `sp`).
+
+**Cấp quyền Supreme (hiện làm tay)**
+- Trang quản trị, tab Khách và quyền, ô Cấp quyền: chọn **Supreme (diễn đàn Supreme Lounge)**, nhập email và số ngày (để trống = không hết hạn). Hết hạn thì tự mất quyền vào.
+- Để chính bạn đăng thông báo: tài khoản email bạn đã nằm trong bảng quản trị nên vào diễn đàn là có ô "Đăng thông báo", ghim, và xóa được mọi bài.
+
+**Quy tắc đã cài trong cơ sở dữ liệu (không thể lách bằng giao diện)**
+- Chỉ người có quyền Supreme còn hạn hoặc admin đọc và đăng được.
+- Chỉ admin đăng thông báo và ghim bài. Tên hiển thị lấy từ hồ sơ Google (không lộ email); bài của admin luôn ghi "WISTONE CAPITAL" kèm nhãn Staff.
+- Mỗi người tối đa 5 bài trong 60 giây; mỗi bài 1 đến 3000 ký tự; nội dung luôn hiển thị là chữ thuần nên không chèn được mã.
+
+**Dọn dẹp 30 ngày**
+- Bài của thành viên quá 30 ngày bị **ẩn ngay** với mọi người, và bị xóa hẳn mỗi ngày lúc 3 giờ sáng UTC nếu pg_cron bật được (Supabase, Database, Extensions, bật `pg_cron`, rồi chạy lại file SQL).
+- Nếu không bật pg_cron: mỗi lần có thành viên mở diễn đàn trong một phiên, trang tự gọi hàm dọn dẹp, nên dữ liệu vẫn được xóa.
+- **Bài của admin không bao giờ bị dọn.** Chủ đề nào admin đã trả lời cũng được giữ lại để không mất ngữ cảnh.
+
+**Chưa có thanh toán tự động cho Supreme.** Cần bạn quyết định giá và thời hạn trước (xem phần trao đổi), rồi tôi nối vào payOS và PayPal.
