@@ -125,6 +125,7 @@ const I18N = {
   } catch { }
   if (!signedIn) return;
   $$("[data-acct]").forEach(a => { a.dataset.vi = "Tài khoản"; a.dataset.en = "Account"; a.innerHTML = I18N.lang === "vi" ? "Tài khoản" : "Account"; });
+  try { const tk = localStorage.getItem("wc_tier"); if (/^(m3|m6|y1)$/.test(tk || "")) $$("[data-acct]").forEach(a => { a.dataset.tier = tk; }); } catch { }   // hạng thành viên (do trang tài khoản lưu) chỉ để tô màu nút
 })();
 
 /* ---------- Language dropdown (dùng lại I18N.set; chỉ thay phần giao diện chọn ngôn ngữ) ---------- */
