@@ -476,19 +476,19 @@
     }
   }
   async function captureOrder(code, token) {   // khách đã duyệt trên PayPal và quay về: máy chủ chốt thanh toán rồi mới mở khóa
-    payBanner = { k: "payWait", c: code }; paint();
+    payBanner = { k: "payWait", c: code }; paint(); let info = "";
     for (let i = 0; i < 4; i++) {
       try {
         const { data, error } = await sb.functions.invoke(PAYPAL.fn, { body: { action: "capture", orderCode: code, token } });
-        let st = data && data.status;
-        if (error) { try { const jb = await ((error && error.context) || {}).json(); st = jb.status || st; } catch (e2) { } }
+        let st = data && data.status; info = st ? st + (data.detail ? ": " + data.detail : "") : info;
+        if (error) { try { const jb = await ((error && error.context) || {}).json(); st = jb.status || st; info = (jb.status || jb.error || "error") + (jb.detail || jb.reason ? ": " + (jb.detail || jb.reason) : ""); } catch (e2) { info = "http_error"; } }
         if (st === "paid") { await load(); payBanner = { k: "payOk", c: code }; paint(); return; }
         if (st === "declined") { payBanner = { k: "ppDeclined", c: code }; paint(); return; }
         if (st === "issue") { payBanner = { k: "payIssue", c: code }; paint(); return; }
       } catch (e) { }
       await new Promise(res => setTimeout(res, 3000));
     }
-    payBanner = { k: "paySlow", c: code }; paint();
+    payBanner = { k: "paySlow", c: code + (info ? " (" + String(info).slice(0, 80) + ")" : "") }; paint();
   }
   async function pollOrder(code) {      // sau khi payOS đưa khách về: chờ máy chủ nhận thông báo rồi mở khóa
     payBanner = { k: "payWait", c: code }; paint();
