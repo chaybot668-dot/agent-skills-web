@@ -207,6 +207,15 @@
   const tierOK = p => (RANK[p.min_tier] || 0) <= (RANK[tierNow()] || 0);
   const canRead = p => !p.sample && (owned.has(p.id) || (hasAll() && tierOK(p)));
   const tierLockedDoc = p => hasAll() && !owned.has(p.id) && !p.sample && !tierOK(p);
+  function spotlightBest() {
+    const el = $(".mb-up-plan.is-best", root); if (!el) return;
+    const calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fits = el.getBoundingClientRect().height < innerHeight - 140;   // thẻ vừa màn hình thì căn giữa, cao hơn thì căn lên đầu để thấy giá và đặc quyền
+    el.scrollIntoView({ block: fits ? "center" : "start", behavior: calm ? "auto" : "smooth" });
+    el.classList.remove("is-spot"); void el.offsetWidth; el.classList.add("is-spot");
+    clearTimeout(spotTimer); spotTimer = setTimeout(() => el.classList.remove("is-spot"), 2800);
+  }
+  let spotTimer = 0;
   const ackText = () => esc(t("ackLabel")) + ` <a href="terms.html" target="_blank" rel="noopener">${esc(t("termsLink"))}</a>`;
   const fprice = () => (lang() === "vi" ? fm(priceNow(featured())) : usd(enPrice(enOf("y1"))));
   const fday = () => (lang() === "vi" ? perDay(featured()) : fill(t("perDay"), { x: usd2(enPrice(enOf("y1")) / 365) }));
@@ -312,13 +321,14 @@
       <h2 class="mb-h2 mb-up-h">Get the whole library for about ${esc(usd2(p12 / 365))} a day.</h2>
       <p class="mb-lead2">One payment. Full access to every guide, framework and template in the member library for the length of your plan, including everything we add while it is active.</p>
       ${promo}
+      ${ackBox}
       <ul class="mb-up-plans is-3">${PLANS_EN.map(p => enCard(p, mode)).join("")}</ul>
+      ${noPay}
       ${privTable(PLANS_EN, id => usd2(enPrice(enOf(id)) / enOf(id).months) + "/mo")}
       ${saveQ > 0 ? `<p class="mb-gap">Choose 12 months and pay <b>${esc(usd(saveQ))} less</b> than renewing the 3-month plan four times (${esc(usd(quarterly))}). That is ${esc(usd2(p12 / 12))} a month instead of ${esc(usd2(p3 / 3))}.</p>` : ""}
       <h3 class="mb-h3">What waiting costs you</h3><ul class="mb-loss">${loss}</ul>
       <h3 class="mb-h3">Compare the plans</h3>
       <div class="ad-tw"><table class="ad-t mb-cmp-t"><thead><tr><th>Plan</th><th>Total</th><th>Per month</th><th>Per day</th><th>Cost vs shorter plans</th></tr></thead><tbody>${rows}</tbody></table></div>
-      ${ackBox}${noPay}
       <h3 class="mb-h3">A suggested path through the year</h3><ol class="mb-tl is-4">${path}</ol><p class="mb-fine">This is a suggested learning path. No document guarantees an investment result.</p>
       <h3 class="mb-h3">Clear before you buy</h3>
       <div class="mb-clear"><div><h4>What you get</h4><ul class="mb-yn mb-yes">${yes}</ul></div><div><h4>What you do not get</h4><ul class="mb-yn mb-no">${no}</ul></div></div>
@@ -380,13 +390,14 @@
       <p class="eyebrow">${esc(t("upEy"))}</p>
       <h2 class="mb-h2 mb-up-h">${esc(fill(t("upH"), { x: fday() }))}</h2><p class="mb-lead2">${esc(t("upLead"))}</p>
       ${promo}
+      ${ackBox}
       <ul class="mb-up-plans${plans.length === 3 ? " is-3" : ""}">${plans.map(p => planCard(p, mode)).join("")}</ul>
+      ${noPay}
       ${privTable(plans, id => vnd1k(priceNow(PLANS.find(p => p.id === id)).vi / PLANS.find(p => p.id === id).months) + "/tháng")}
       ${saveQ > 0 ? `<p class="mb-gap">Chọn 12 tháng để trả <b>ít hơn ${esc(vnd(saveQ))}</b> so với gia hạn gói 3 tháng 4 lần (${esc(vnd(quarterly))}). Chỉ ${esc(vnd1k(p12 / 12))} mỗi tháng thay vì ${esc(vnd1k(p3 / 3))}.</p>` : ""}
       <h3 class="mb-h3">Chờ thêm sẽ khiến bạn mất gì</h3><ul class="mb-loss">${loss}</ul>
       <h3 class="mb-h3">So sánh các gói</h3>
       <div class="ad-tw"><table class="ad-t mb-cmp-t"><thead><tr><th>Gói</th><th>Tổng</th><th>Mỗi tháng</th><th>Mỗi ngày</th><th>So với gói ngắn hơn</th></tr></thead><tbody>${rows}</tbody></table></div>
-      ${ackBox}${noPay}
       <h3 class="mb-h3">Lộ trình gợi ý trong một năm</h3><ol class="mb-tl is-4">${path}</ol><p class="mb-fine">Đây là lộ trình học gợi ý. Không tài liệu nào bảo đảm kết quả đầu tư.</p>
       <h3 class="mb-h3">Rõ ràng trước khi bạn mua</h3>
       <div class="mb-clear"><div><h4>Bạn nhận được</h4><ul class="mb-yn mb-yes">${yes}</ul></div><div><h4>Bạn không nhận được</h4><ul class="mb-yn mb-no">${no}</ul></div></div>
@@ -513,7 +524,7 @@
     $$("[data-open]", root).forEach(b => b.addEventListener("click", () => openDoc(b.dataset.open)));
     $$(".mb-chip", root).forEach(b => b.addEventListener("click", () => { fCat = b.dataset.cat; paint(); }));
     $$(".mb-buy", root).forEach(a => a.classList.toggle("is-locked", !ack));
-    const ak = $("#mbAck"); if (ak) ak.addEventListener("change", () => { ack = ak.checked; $$(".mb-buy", root).forEach(a => a.classList.toggle("is-locked", !ack)); const m = $(".mb-ack-err", root); if (m) m.hidden = true; });
+    const ak = $("#mbAck"); if (ak) ak.addEventListener("change", () => { ack = ak.checked; $$(".mb-buy", root).forEach(a => a.classList.toggle("is-locked", !ack)); const m = $(".mb-ack-err", root); if (m) m.hidden = true; if (ack) spotlightBest(); });
     tick(); if (!tickTimer && $$(".mb-count", root).length) tickTimer = setInterval(tick, 1000);
     const q = $("#mbQ"); if (q) { q.addEventListener("input", () => { fQ = q.value; paintGrid(); }); if (keepQ) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }
   }

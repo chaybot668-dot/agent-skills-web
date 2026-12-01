@@ -2405,3 +2405,19 @@ a.mb-ladder-n:hover{border-bottom-color:var(--tt)}
 .mb-upg[data-t="y1"]{color:#150f24!important}
 [data-theme="light"] .mb-upg[data-t]{color:#fff!important}
 @media(min-width:981px){.mb-up-plans.is-3{align-items:center}}
+
+/* Ô đồng ý nằm ngay trên các thẻ gói; tích xong thẻ Kim cương bừng sáng thêm một lần */
+.mb-up .mb-ack-w{margin:6px 0 26px;max-width:none}
+.mb-up .mb-ack{padding:14px 18px;font-size:.95rem;line-height:1.5;border-color:var(--line-hi);background:linear-gradient(100deg,rgba(var(--accent-rgb),.1),transparent 70%)}
+.mb-up .mb-ack a{color:var(--accent-strong);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.mb-up .mb-ack input{width:20px;height:20px;margin-top:1px;flex:none}
+.mb-up-plan.is-spot{animation:spotBest 2.6s ease-out 1}
+.mb-up-plan.is-spot .btn{animation:spotBtn .9s ease-in-out 3,tierShift 5s linear infinite alternate}
+@keyframes spotBest{
+  0%{box-shadow:0 0 0 0 rgba(125,249,255,0)}
+  18%{box-shadow:0 0 0 6px rgba(125,249,255,.6),0 0 100px 14px rgba(179,136,255,.9);filter:brightness(1.2) saturate(1.25)}
+  50%{box-shadow:0 0 0 14px rgba(255,210,122,.28),0 0 130px 28px rgba(179,136,255,.6);filter:brightness(1.12)}
+  100%{box-shadow:0 0 0 0 rgba(179,136,255,0),0 34px 80px -34px rgba(179,136,255,.85);filter:none}}
+@keyframes spotBtn{50%{transform:scale(1.045);filter:brightness(1.2)}}
+@media(prefers-reduced-motion:reduce){.mb-up-plan.is-spot,.mb-up-plan.is-spot .btn{animation:none!important}.mb-up-plan.is-spot{outline:3px solid rgba(179,136,255,.8);outline-offset:3px}}
+.mb-up-plan{scroll-margin-top:96px}
