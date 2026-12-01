@@ -11,6 +11,7 @@
   const norm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "d").toLowerCase();
   const slug = s => norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "tai-lieu";
   const vnd = n => (n == null || n === "" ? "" : Number(n).toLocaleString("vi-VN") + " đ");
+  const money = (n, c) => (c === "USD" ? "$" + Number(n).toLocaleString("en-US", { maximumFractionDigits: 2 }) : vnd(n));
   const dt = d => (d ? new Date(d).toLocaleString("vi-VN") : "");
   const dday = d => (d ? new Date(d).toLocaleDateString("vi-VN") : "Vĩnh viễn");
   const CATS = [["foundation", "Nền tảng"], ["strategy", "Chiến lược"], ["risk", "Quản trị rủi ro"], ["tools", "Công cụ và mẫu biểu"]];
@@ -44,8 +45,8 @@
     const s = stats || {};
     const card = (v, l) => `<div class="ad-card"><b>${esc(v)}</b><span>${esc(l)}</span></div>`;
     const act = products.filter(p => p.active).length;
-    const recent = orders.slice(0, 8).map(o => `<tr><td>${esc(o.order_code)}</td><td>${esc(o.email || "")}</td><td>${esc(o.item)}</td><td>${esc(vnd(o.amount))}</td><td><span class="ad-st st-${esc(o.status)}">${esc(STATUS[o.status] || o.status)}</span></td><td>${esc(dt(o.created_at))}</td></tr>`).join("");
-    return `<div class="ad-cards">${card(vnd(s.revenue_total || 0), "Doanh thu (đơn đã trả)")}${card(vnd(s.revenue_30d || 0), "Doanh thu 30 ngày")}${card(s.orders_paid || 0, "Đơn đã trả")}${card(s.members_active || 0, "Thành viên đang hoạt động")}${card(`${act}/${products.length}`, "Tài liệu đang bán / tổng")}${card(s.orders_pending || 0, "Đơn chờ trả (24h)")}${s.waitlist != null ? card(s.waitlist, "Danh sách chờ (khách tiếng Anh)") : ""}</div>
+    const recent = orders.slice(0, 8).map(o => `<tr><td>${esc(o.order_code)}</td><td>${esc(o.email || "")}</td><td>${esc(o.item)}</td><td>${esc(money(o.amount, o.currency))}</td><td><span class="ad-st st-${esc(o.status)}">${esc(STATUS[o.status] || o.status)}</span></td><td>${esc(dt(o.created_at))}</td></tr>`).join("");
+    return `<div class="ad-cards">${card(vnd(s.revenue_total || 0), "Doanh thu (đơn đã trả)")}${card(vnd(s.revenue_30d || 0), "Doanh thu 30 ngày")}${s.revenue_usd_total != null ? card(money(s.revenue_usd_total || 0, "USD"), "Doanh thu USD (PayPal)") + card(money(s.revenue_usd_30d || 0, "USD"), "USD 30 ngày") : ""}${card(s.orders_paid || 0, "Đơn đã trả")}${card(s.members_active || 0, "Thành viên đang hoạt động")}${card(`${act}/${products.length}`, "Tài liệu đang bán / tổng")}${card(s.orders_pending || 0, "Đơn chờ trả (24h)")}${s.waitlist != null ? card(s.waitlist, "Danh sách chờ (khách tiếng Anh)") : ""}</div>
       ${s.orders_issue ? `<p class="ad-msg is-err">Có ${s.orders_issue} đơn lỗi hoặc lệch tiền, hãy xem tab Đơn hàng.</p>` : ""}
       <div class="ad-qa"><button type="button" class="btn btn-primary" data-go="docs-new">+ Thêm tài liệu mới</button><button type="button" class="btn btn-ghost" data-go="offer">Chỉnh giá và khuyến mãi</button></div>
       <h2 class="mb-h2">Đơn gần đây</h2>${recent ? `<div class="ad-tw"><table class="ad-t"><thead><tr><th>Mã đơn</th><th>Email</th><th>Mua</th><th>Số tiền</th><th>Trạng thái</th><th>Thời gian</th></tr></thead><tbody>${recent}</tbody></table></div>` : `<p class="mb-empty">Chưa có đơn.</p>`}`;
@@ -89,7 +90,7 @@
   }
   function vOrders() {
     const list = orders.filter(o => oFilter === "all" || o.status === oFilter);
-    const rows = list.map(o => `<tr><td>${esc(o.order_code)}</td><td>${esc(o.email || "")}</td><td>${esc(o.item)}</td><td>${esc(vnd(o.amount))}</td><td><span class="ad-st st-${esc(o.status)}">${esc(STATUS[o.status] || o.status)}</span></td><td>${esc(dt(o.created_at))}</td><td>${esc(dt(o.paid_at))}</td></tr>`).join("");
+    const rows = list.map(o => `<tr><td>${esc(o.order_code)}</td><td>${esc(o.email || "")}</td><td>${esc(o.item)}</td><td>${esc(money(o.amount, o.currency))}</td><td><span class="ad-st st-${esc(o.status)}">${esc(STATUS[o.status] || o.status)}</span></td><td>${esc(dt(o.created_at))}</td><td>${esc(dt(o.paid_at))}</td></tr>`).join("");
     return `<div class="ad-bar"><select id="oF"><option value="all">Tất cả trạng thái</option>${Object.entries(STATUS).map(([k, v]) => `<option value="${k}"${oFilter === k ? " selected" : ""}>${esc(v)}</option>`).join("")}</select><button type="button" class="btn btn-ghost" id="oCsv">Tải CSV</button></div>
       ${list.length ? `<div class="ad-tw"><table class="ad-t"><thead><tr><th>Mã đơn</th><th>Email</th><th>Mua</th><th>Số tiền</th><th>Trạng thái</th><th>Tạo lúc</th><th>Trả lúc</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="mb-empty">Không có đơn.</p>`}<p class="mb-fine">Hiển thị tối đa 200 đơn gần nhất.</p>`;
   }
@@ -174,7 +175,7 @@
       if (isAdmin) {
         const [p, o, of, st, mb, cl, wl] = await Promise.all([
           sb.from("products").select("*").neq("id", "plan-all").order("sort", { ascending: true }),
-          sb.from("orders").select("order_code,email,item,amount,status,created_at,paid_at").order("created_at", { ascending: false }).limit(200),
+          sb.from("orders").select("*").order("created_at", { ascending: false }).limit(200),
           sb.from("offer").select("*").eq("id", 1).maybeSingle(),
           sb.rpc("admin_stats"), sb.rpc("admin_members"), sb.rpc("offer_claimed"), sb.rpc("admin_waitlist"),
         ]);
@@ -278,7 +279,7 @@
     msg = { type: "ok", text: "Đã lưu giá và khuyến mãi. Khách thấy thay đổi ngay." }; await load();
   }
   function csv() {
-    const head = ["order_code", "email", "item", "amount", "status", "created_at", "paid_at"];
+    const head = ["order_code", "email", "item", "amount", "currency", "provider", "status", "created_at", "paid_at"];
     const q = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
     const lines = [head.join(",")].concat(orders.filter(o => oFilter === "all" || o.status === oFilter).map(o => head.map(h => q(o[h])).join(",")));
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + lines.join("\n")], { type: "text/csv;charset=utf-8" })); a.download = "wistone-orders.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
