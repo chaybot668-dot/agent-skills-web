@@ -2425,3 +2425,9 @@ a.mb-ladder-n:hover{border-bottom-color:var(--tt)}
 /* Tiêu đề chính của trang con là <h1> nhưng giữ đúng kích thước và nhịp chữ của tiêu đề mục trước đây */
 .page-h1{font-size:var(--fs-h2);font-weight:600;line-height:var(--lh-head);letter-spacing:var(--ls-head)}
 html[lang=vi] .page-h1{line-height:var(--lh-head)}
+
+/* Trợ năng: vùng cuộn ngang có viền tiêu điểm; liên kết trong đoạn văn phân biệt bằng gạch chân (không chỉ bằng màu) */
+.ad-tw:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.mb-fine a,.mb-policy a{text-decoration:underline;text-underline-offset:3px}
+.mb-step.is-up{opacity:.85}
+.mb-step small{color:var(--text-2)}
