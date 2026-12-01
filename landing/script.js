@@ -125,7 +125,11 @@ const I18N = {
   } catch { }
   if (!signedIn) return;
   $$("[data-acct]").forEach(a => { a.dataset.vi = "Tài khoản"; a.dataset.en = "Account"; a.innerHTML = I18N.lang === "vi" ? "Tài khoản" : "Account"; });
-  try { const tk = localStorage.getItem("wc_tier"); if (/^(m3|m6|y1)$/.test(tk || "")) $$("[data-acct]").forEach(a => { a.dataset.tier = tk; }); } catch { }   // hạng thành viên (do trang tài khoản lưu) chỉ để tô màu nút
+  try {
+    const tk = localStorage.getItem("wc_tier"), un = Number(localStorage.getItem("wc_fm_unread") || 0);
+    if (/^(m3|m6|y1|admin)$/.test(tk || "")) $$("[data-acct]").forEach(a => { a.dataset.tier = tk; if (tk === "admin") { a.dataset.vi = "ADMIN"; a.dataset.en = "ADMIN"; a.textContent = "ADMIN"; } });
+    if (un > 0) $$("[data-acct]").forEach(a => { a.dataset.unread = String(un); });
+  } catch { }   // hạng thành viên (do trang tài khoản lưu) chỉ để tô màu nút
 })();
 
 /* ---------- Language dropdown (dùng lại I18N.set; chỉ thay phần giao diện chọn ngôn ngữ) ---------- */

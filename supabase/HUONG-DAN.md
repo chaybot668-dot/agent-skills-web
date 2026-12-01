@@ -166,3 +166,19 @@ Một diễn đàn nhỏ: thông báo từ bạn và thảo luận giữa các t
 - **Bài của admin không bao giờ bị dọn.** Chủ đề nào admin đã trả lời cũng được giữ lại để không mất ngữ cảnh.
 
 **Chưa có thanh toán tự động cho Supreme.** Cần bạn quyết định giá và thời hạn trước (xem phần trao đổi), rồi tôi nối vào payOS và PayPal.
+
+## 15. Quản trị viên (ADMIN) và công cụ đăng bài
+Chạy `supabase/schema-v12-admin-posts.sql` một lần, **sau** v10 và v11. File này:
+- Thêm email quản trị mặc định (ghi ngay trong file v12, dòng `insert into public.admins`). Đăng nhập Google bằng đúng email đó là có mọi quyền quản trị. Thêm admin khác: thêm một dòng tương tự vào bảng `admins`.
+- Tạo kho ảnh riêng tư `forum-images` (chỉ thành viên Supreme và admin xem được; chỉ admin tải lên).
+- Thêm tag @everyone và thông báo chưa đọc.
+
+**ADMIN có gì khác mọi người:** nút Tài khoản trên thanh điều hướng đổi thành **ADMIN** (trắng, vàng, đỏ rực, viền xoay); trang tài khoản có thẻ ADMIN nổi nhất, mở toàn bộ tài liệu và diễn đàn không cần gói; mọi bài của bạn trong diễn đàn mang nhãn **ADMIN** và viền đỏ vàng.
+
+**Đăng bài:** vào trang tài khoản, bấm **Create a post** (hoặc mở `forum.html#post`).
+1. Nhập tiêu đề và nội dung. Hỗ trợ **in đậm** bằng `**chữ**`; liên kết bắt đầu bằng `https://` tự thành link.
+2. Bấm **Add images**: kéo thả hoặc chọn tối đa 4 ảnh JPG, PNG hoặc WebP. Ảnh tự nén (cạnh dài tối đa 1600 px) trước khi tải lên.
+3. Bấm **Preview** để xem trước. Ô **@everyone** bật sẵn: mọi thành viên Supreme thấy banner "ADMIN đã gắn tag bạn", chấm đỏ trên nút Tài khoản và nhãn @everyone cho tới khi họ mở bài.
+4. Bấm **Publish**. Bài đã đăng sửa được (tiêu đề, nội dung), ghim hoặc xóa. Xóa bài sẽ xóa luôn ảnh trong kho.
+
+**Lưu ý:** "mọi người" ở đây là **thành viên Supreme** (người duy nhất đọc được diễn đàn). Hệ thống chưa gửi email hay thông báo đẩy; nhắc nhở hiện trong website khi họ mở trang. Bài của admin không bao giờ bị dọn sau 30 ngày.

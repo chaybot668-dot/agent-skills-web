@@ -97,4 +97,46 @@ assert.equal((await as(3, () => db.query("delete from public.forum_posts where i
 await db.exec(`insert into public.forum_waitlist (user_id, email) values ('${U(3)}','nonmember@x.com')`);
 const wl = (await as(1, () => db.query("select * from public.admin_waitlist()"))).rows; assert.ok(wl.some((x) => x.plan === "sp"));
 await fails(as(2, () => db.query("select * from public.admin_waitlist()")), /not allowed/);
+// ===== v12: ảnh, tag @everyone, thông báo chưa đọc, admin mặc định =====
+await db.exec(`create schema if not exists storage;
+ create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
+ create table storage.objects (id bigint generated always as identity primary key, bucket_id text, name text);
+ alter table storage.objects enable row level security;`);
+const sql12 = fs.readFileSync(new URL("../schema-v12-admin-posts.sql", import.meta.url), "utf8");
+await db.exec(sql12); await db.exec(sql12);   // chạy lại an toàn
+const defAdmin = sql12.match(/insert into public\.admins \(email\) values \('([^']+)'\)/)[1];
+assert.equal((await db.query("select count(*)::int c from public.admins where email = $1", [defAdmin])).rows[0].c, 1, "admin mặc định đã được thêm, đúng một dòng");
+assert.equal((await db.query("select public from storage.buckets where id='forum-images'")).rows[0].public, false, "kho ảnh riêng tư");
+const insX = (n, row) => as(n, () => db.query(`insert into public.forum_posts (user_id, kind, parent_id, title, body, images, notify) values ($1,$2,$3,$4,$5,$6,$7) returning *`, [U(n), row.kind, row.parent ?? null, row.title ?? null, row.body ?? "b", row.images ?? [], row.notify ?? false]));
+// admin: ảnh + tag
+r = (await insX(1, { kind: "announce", title: "Post with pics", body: "x", images: [`${U(1)}/1.webp`, `${U(1)}/2.webp`], notify: true })).rows[0];
+assert.deepEqual(r.images, [`${U(1)}/1.webp`, `${U(1)}/2.webp`]); assert.equal(r.notify, true); const N1 = r.id;
+await fails(insX(1, { kind: "announce", title: "t", images: ["a", "b", "c", "d", "e"].map((x) => `${U(1)}/${x}.webp`) }), /Tối đa 4 ảnh/);
+await fails(insX(1, { kind: "announce", title: "t", images: [`${U(2)}/other.webp`] }), /Đường dẫn ảnh/);
+await fails(insX(1, { kind: "announce", title: "t", images: [`${U(1)}/../x.webp`] }), /Đường dẫn ảnh/);
+await fails(insX(1, { kind: "announce", title: "t", images: [`${U(1)}/a b.webp`] }), /Đường dẫn ảnh/);
+// thành viên: ảnh và tag bị xóa sạch (không lách được)
+await db.exec(`delete from public.forum_posts where user_id = '${U(2)}'`);
+r = (await insX(2, { kind: "thread", title: "member thread", images: [`${U(2)}/me.webp`], notify: true })).rows[0];
+assert.deepEqual(r.images, []); assert.equal(r.notify, false);
+// admin trả lời không gắn tag dù yêu cầu
+r = (await insX(1, { kind: "reply", parent: N1, body: "r", notify: true })).rows[0]; assert.equal(r.notify, false);
+// thông báo chưa đọc
+const un = async (n) => (await as(n, () => db.query("select * from public.forum_unread()"))).rows;
+assert.ok((await un(2)).some((x) => x.id === N1), "thành viên thấy thông báo chưa đọc");
+assert.equal((await un(1)).length, 0, "admin không tự nhận thông báo của mình");
+assert.equal((await un(3)).length, 0, "người ngoài không thấy gì"); assert.equal((await un(4)).length, 0, "quyền hết hạn không thấy gì");
+await as(2, () => db.query("insert into public.forum_post_reads (user_id, post_id) values ($1,$2)", [U(2), N1]));
+assert.ok(!(await un(2)).some((x) => x.id === N1), "đã mở thì hết nhắc");
+assert.ok((await un(5)).some((x) => x.id === N1), "người khác vẫn được nhắc");
+await fails(as(3, () => db.query("insert into public.forum_post_reads (user_id, post_id) values ($1,$2)", [U(3), N1])), /row-level security/);
+await fails(as(2, () => db.query("insert into public.forum_post_reads (user_id, post_id) values ($1,$2)", [U(5), N1])), /row-level security/);
+// bài quá 30 ngày không còn nhắc
+await db.exec(`alter table public.forum_posts disable trigger forum_before_insert; insert into public.forum_posts (user_id, kind, title, body, notify, keep, is_staff, author_name, created_at) values ('${U(1)}','announce','Old tagged','b',true,true,true,'WISTONE CAPITAL', now() - interval '40 days'); alter table public.forum_posts enable trigger forum_before_insert;`);
+assert.ok(!(await un(5)).some((x) => x.title === "Old tagged"));
+// sửa bài: admin sửa được tiêu đề/nội dung, không đổi được ảnh/tag; nội dung rỗng bị từ chối
+await as(1, () => db.query("update public.forum_posts set title = 'Edited', body = ' new body ', images = '{}', notify = false where id = $1", [N1]));
+r = (await db.query("select * from public.forum_posts where id = $1", [N1])).rows[0];
+assert.equal(r.title, "Edited"); assert.equal(r.body, "new body"); assert.equal(r.images.length, 2); assert.equal(r.notify, true);
+await fails(as(1, () => db.query("update public.forum_posts set body = '   ' where id = $1", [N1])), /1 đến 3000/);
 console.log("forum SQL OK");
