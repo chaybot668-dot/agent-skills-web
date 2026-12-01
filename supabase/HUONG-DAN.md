@@ -108,7 +108,35 @@ Chạy `supabase/schema-v7-admin-plus.sql` một lần trong SQL Editor (sau v6)
 ## 11. Giao diện và giá cho khách nói tiếng Anh (USD)
 Chạy `supabase/schema-v8-international.sql` một lần trong SQL Editor. Khách có trình duyệt tiếng Anh thấy trang bán hàng viết riêng, 3 gói: **3 tháng 39 USD, 6 tháng 69 USD, 12 tháng 99 USD** (mặc định, sửa được trong trang quản trị, mục Giá và khuyến mãi).
 - **Chưa có cổng thanh toán quốc tế:** khách đăng nhập bấm "Notify me" để vào danh sách chờ; bạn xem danh sách ở trang quản trị, mục Khách và quyền.
-- **Khi đã có cổng (Lemon Squeezy, Paddle hoặc Stripe Payment Link):** điền đường dẫn thanh toán của từng gói vào `INTL.checkout` trong `landing/members.js`. Nên bán dưới dạng **thanh toán một lần**, không phải đăng ký định kỳ (trang cam kết "không tự gia hạn").
-- Mở khóa cho khách quốc tế hiện làm **thủ công** (trang quản trị, Cấp quyền, "Gói thành viên", 90 / 183 / 365 ngày) cho tới khi có hàm nhận thông báo của cổng đó.
+- **Thanh toán quốc tế bằng PayPal:** xem mục 12 (tự động mở khóa, không cần làm tay).
 - Khuyến mãi theo hạn dùng chung ngày kết thúc và số suất với bản tiếng Việt. Chỉ hiện giá gạch khi bạn điền **giá niêm yết USD** và có khuyến mãi thật đang chạy.
 
+
+## 12. Thanh toán PayPal (USD) cho khách tiếng Anh
+Khách trả bằng thẻ hoặc tài khoản PayPal; trả xong **tự động mở khóa**. Gói bán là thanh toán một lần (không tự gia hạn).
+
+**Bước 1. Tài khoản và khóa**
+1. Tạo tài khoản **PayPal Business** (paypal.com, đăng ký Business). Cần hoàn tất xác minh danh tính và ngân hàng thì mới nhận tiền thật.
+2. Vào https://developer.paypal.com, Apps & Credentials, tạo một ứng dụng loại Merchant ở chế độ **Sandbox** để thử trước. Lấy `Client ID` và `Secret`.
+3. **Không gửi hai giá trị này vào khung chat.** Điền thẳng vào Supabase: Edge Functions, Secrets: `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`. (Chưa đặt `PAYPAL_ENV` nghĩa là đang chạy sandbox thử nghiệm.)
+
+**Bước 2. Cơ sở dữ liệu và hàm**
+1. SQL Editor: chạy `supabase/schema-v9-paypal.sql` một lần (thêm cột cổng, loại tiền, giá USD cho tài liệu lẻ, thống kê doanh thu USD).
+2. Edge Functions: tạo hàm tên đúng `paypal-pay`, dán nội dung `supabase/functions/paypal-pay/index.ts`, **tắt "Verify JWT"**, Deploy.
+
+**Bước 3. Thử ở sandbox (chưa mất tiền thật)**
+1. Mở `https://wistonecapital.com/account.html?paytest=1` bằng trình duyệt tiếng Anh, đăng nhập, chọn gói, tích ô xác nhận, bấm mua.
+2. Đăng nhập PayPal bằng tài khoản người mua **sandbox** (tạo ở developer.paypal.com, Sandbox, Accounts) và duyệt.
+3. Quay về trang tài khoản: phải thấy "Payment received", và tab Đơn hàng trong trang quản trị có đơn USD ở trạng thái "Đã trả".
+
+**Bước 4. Chạy thật**
+1. Trong ứng dụng PayPal, chuyển sang **Live**, lấy Client ID và Secret thật, cập nhật hai secret ở trên và đặt `PAYPAL_ENV` = `live` (đúng chữ thường).
+2. Trong `landing/members.js` đổi `const PAYPAL = { enabled: false` thành `enabled: true`, rồi nhờ cập nhật trang.
+3. Tự mua một gói giá thấp bằng thẻ thật để kiểm tra trọn vẹn một lần.
+
+**Cần biết**
+- Tiền chỉ bị trừ khi máy chủ chốt thanh toán thành công; khách đóng trang giữa chừng thì không mất tiền.
+- Giá luôn do máy chủ quyết định (bảng offer), trình duyệt không đổi được. Số tiền và loại tiền PayPal trả về được đối chiếu trước khi mở khóa.
+- PayPal có thể xảy ra tranh chấp hoặc hoàn tiền do ngân hàng của khách (chargeback) dù chính sách của bạn là không hoàn tiền. Lưu lại email và thời điểm mở khóa của từng đơn để phản hồi.
+- Thuế (VAT/GST, thuế thu nhập) là trách nhiệm của bạn; nên hỏi kế toán trước khi bán cho khách nước ngoài.
+- Việc tài khoản PayPal Business ở Việt Nam có nhận được tiền thật và rút về ngân hàng hay không cần kiểm tra thực tế trên tài khoản của bạn.

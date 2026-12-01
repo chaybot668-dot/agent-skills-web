@@ -37,6 +37,8 @@
   let testPay = false;
   try { if (new URLSearchParams(location.search).get("paytest") === "1") sessionStorage.setItem("wc_paytest", "1"); testPay = sessionStorage.getItem("wc_paytest") === "1"; } catch (e) { }
   const payOn = () => PAYMENTS.enabled || testPay;
+  const PAYPAL = { enabled: false, fn: "paypal-pay" };   // bật true khi đã deploy hàm paypal-pay và thử xong ở sandbox; ?paytest=1 để thử riêng
+  const ppOn = () => PAYPAL.enabled || testPay;
   const ALL_ID = "plan-all";   // dòng quyền đặc biệt: người có dòng này (còn hạn) mở được toàn bộ kho
   /* KHUYẾN MÃI THẬT (không có đồng hồ giả, không có số suất giả):
      end  = "YYYY-MM-DD" ngày kết thúc THẬT (giờ Việt Nam). Để "" = không có khuyến mãi: chỉ hiện giá bán, không gạch giá, không đếm ngược.
@@ -134,7 +136,8 @@
   Object.assign(T.vi, {"creating": "Đang tạo đơn…", "priceMismatch": "Giá vừa thay đổi. Vui lòng tải lại trang rồi thử lại. Chưa có khoản nào bị trừ.", "payErr": "Không tạo được đơn thanh toán. Vui lòng thử lại.", "alreadyOwned": "Bạn đã sở hữu tài liệu này.", "intlSoon": "Thanh toán quốc tế sắp mở", "intlNote": "Hiện thanh toán qua chuyển khoản ngân hàng Việt Nam (VND). Thanh toán quốc tế sẽ mở sau.", "payWait": "Đang xác nhận thanh toán của bạn… Vui lòng không đóng trang.", "payOk": "Thanh toán thành công. Quyền truy cập của bạn đã được mở.", "paySlow": "Thanh toán của bạn đang được xử lý. Quyền truy cập sẽ mở trong ít phút. Nếu quá lâu, hãy liên hệ chúng tôi kèm mã đơn {c}.", "payCancel": "Bạn đã hủy thanh toán.", "payIssue": "Đơn {c} có vấn đề. Vui lòng liên hệ chúng tôi kèm mã đơn này."});
   Object.assign(T.en, {"creating": "Creating order…", "priceMismatch": "The price just changed. Please reload the page and try again. You have not been charged.", "payErr": "Could not create the payment order. Please try again.", "alreadyOwned": "You already own this document.", "intlSoon": "International payments coming soon", "intlNote": "Payment is currently by Vietnamese bank transfer (VND). International payments will open later.", "payWait": "Confirming your payment… Please do not close this page.", "payOk": "Payment received. Your access is now open.", "paySlow": "Your payment is being processed. Access will open within a few minutes. If it takes too long, contact us with order code {c}.", "payCancel": "You cancelled the payment.", "payIssue": "Order {c} has a problem. Please contact us with this order code."});
   Object.assign(T.en, {"eyebrow": "Member area", "h1": "The investing library for people who think in decades.", "lead": "Plain-English guides, frameworks and templates on capital allocation, risk and market cycles, written for education. Sign in to read what you own and see what else is inside.", "b1t": "Frameworks, not hot takes", "b1d": "Step-by-step guides for allocating capital, sizing risk and reading market cycles.", "b2t": "Read anywhere, safely", "b2d": "A secure online viewer on any device. Your email is faintly marked on every page.", "b3t": "Buy one or unlock all", "b3d": "Pick the single document you need, or open the entire library with a plan.", "b4t": "A library that keeps growing", "b4d": "New documents are added over time. While your plan is active, they open automatically.", "s1t": "Sign in", "s1d": "One click with Google. No new password.", "s2t": "Choose your access", "s2d": "A single document, or a plan for the whole library.", "s3t": "Start reading", "s3d": "Access opens for the exact email you signed in with.", "waitOk": "You are on the list. We will let you know as soon as checkout opens."});
-  Object.assign(T.vi, {"waitOk": "Bạn đã vào danh sách chờ."});
+  Object.assign(T.vi, {"waitOk": "Bạn đã vào danh sách chờ.", "ppDeclined": "PayPal đã từ chối khoản thanh toán (đơn {c}). Chưa có khoản nào bị trừ. Vui lòng thử phương thức khác."});
+  Object.assign(T.en, {"ppDeclined": "PayPal declined the payment (order {c}). You have not been charged. Please try another payment method."});
   const t = k => (T[lang()] || T.en)[k];
   const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => o[k]);
   const money = (vnd, usd) => {
@@ -213,9 +216,11 @@
     try { const x = new URL(u); x.searchParams.set(INTL.emailParam, session.user.email || ""); return x.href; } catch (e) { return u; }
   };
   const anyIntl = () => PLANS_EN.some(p => intlUrl(p));
+  const enPay = () => ppOn() || anyIntl();
   function enCta(pl, mode) {
     const best = pl.id === "y1", cls = best ? "btn-primary" : "btn-ghost";
     if (mode === "guest") return `<button type="button" class="btn ${cls} js-google">Sign in to choose</button>`;
+    if (ppOn()) return `<button type="button" class="btn ${cls} mb-buy" data-pp="${pl.id}">${esc(hasAll() ? "Renew" : "Get")} ${pl.months} months · ${esc(usd(enPrice(pl)))}</button>`;
     const u = intlUrl(pl);
     if (u) return `<a class="btn ${cls} mb-buy" data-intl="${pl.id}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(hasAll() ? "Renew" : "Get")} ${pl.months} months · ${esc(usd(enPrice(pl)))}</a>`;
     if (waitPlan === pl.id) return `<button type="button" class="btn btn-ghost" disabled>On the list: ${pl.months} months ✓</button>`;
@@ -260,8 +265,8 @@
       ["What happens when my plan ends?", "Plan access ends at expiry. Documents you bought separately stay yours. You can renew at any time."],
       ["Which currency and payment methods?", "Prices are in US dollars. Payment methods are shown at checkout, before you pay."],
     ].map(([q, a]) => `<details class="mb-q"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
-    const ackBox = mode === "member" && anyIntl() ? `<div class="mb-ack-w"><label class="mb-ack"><input type="checkbox" id="mbAck"${ack ? " checked" : ""}><span>${esc(t("ackLabel"))}</span></label><p class="mb-ack-err" role="alert" hidden>${esc(t("ackNeed"))}</p>${payErr ? `<p class="mb-err" id="mbPayErr" role="alert">${esc(payErr)}</p>` : ""}</div>` : (payErr ? `<p class="mb-err" id="mbPayErr" role="alert">${esc(payErr)}</p>` : "");
-    const noPay = mode === "member" && !anyIntl() ? `<p class="mb-fine">${esc(waitPlan ? "You are on the waiting list. We will let you know as soon as international checkout (USD) opens." : "International checkout (USD) opens soon. Tap Notify me on the plan you want and we will let you know the moment it does.")}</p>` : "";
+    const ackBox = mode === "member" && enPay() ? `<div class="mb-ack-w"><label class="mb-ack"><input type="checkbox" id="mbAck"${ack ? " checked" : ""}><span>${esc(t("ackLabel"))}</span></label><p class="mb-ack-err" role="alert" hidden>${esc(t("ackNeed"))}</p>${payErr ? `<p class="mb-err" id="mbPayErr" role="alert">${esc(payErr)}</p>` : ""}</div>` : (payErr ? `<p class="mb-err" id="mbPayErr" role="alert">${esc(payErr)}</p>` : "");
+    const noPay = mode === "member" && !enPay() ? `<p class="mb-fine">${esc(waitPlan ? "You are on the waiting list. We will let you know as soon as international checkout (USD) opens." : "International checkout (USD) opens soon. Tap Notify me on the plan you want and we will let you know the moment it does.")}</p>` : "";
     return `<section class="mb-sec mb-up" id="mbPlans">
       <p class="eyebrow">Become a member</p>
       <h2 class="mb-h2 mb-up-h">Get the whole library for about ${esc(usd2(p12 / 365))} a day.</h2>
@@ -342,6 +347,7 @@
     if (has) action = `<button type="button" class="btn btn-primary" data-open="${esc(p.id)}">${esc(t("read"))}</button>`;
     else if (p.sample) action = `<button type="button" class="btn btn-ghost" disabled>${esc(t("soon"))}</button>`;
     else if (payOn() && lang() === "vi" && p.price_vnd > 0) action = `<button type="button" class="btn btn-primary mb-buy" data-pay="prod:${esc(p.id)}">${esc(t("buy"))}</button>`;
+    else if (ppOn() && lang() === "en" && Number(p.price_usd) > 0) action = `<button type="button" class="btn btn-primary mb-buy" data-pp="prod:${esc(p.id)}">${esc(t("buy"))}</button>`;
     else action = `<button type="button" class="btn btn-ghost" disabled>${esc(t(payOn() && lang() !== "vi" ? "intlSoon" : "soon"))}</button>`;
     const lvl = p.level && LEVELS[p.level] ? LEVELS[p.level][lang()] : "";
     return `<article class="mb-card${has ? " is-owned" : ""}">
@@ -437,6 +443,7 @@
     e.preventDefault();
     if (!ack) { const box = $("#mbAck"); if (box) { box.scrollIntoView({ block: "center" }); box.focus(); const m = $(".mb-ack-err", root); if (m) m.hidden = false; } return; }
     if (a.dataset.pay) startPay(a);
+    else if (a.dataset.pp) startPP(a);
     else if (a.dataset.intl) window.open(a.href, "_blank", "noopener");
   });
   root.addEventListener("click", e => { const w = e.target.closest("[data-wait]"); if (w) joinWait(w.dataset.wait); });
@@ -445,6 +452,43 @@
     const r = await sb.from("waitlist").upsert({ user_id: session.user.id, email: session.user.email, plan }, { onConflict: "user_id" });
     if (r.error) { payErr = "Could not save your spot. Please try again."; err = payErr; paint(); return; }
     waitPlan = plan; payBanner = { k: "waitOk", c: "" }; err = ""; payErr = ""; paint();
+  }
+  async function startPP(btn) {      // PayPal (USD): máy chủ tạo đơn với giá của máy chủ, rồi chuyển khách sang PayPal
+    if (paying) return; paying = true; payErr = ""; err = ""; payFrom = btn.closest(".mb-up-plan") ? "plan" : "card";
+    btn.disabled = true; btn.textContent = t("creating");
+    try {
+      const { data, error } = await sb.functions.invoke(PAYPAL.fn, { body: { action: "create", item: btn.dataset.pp } });
+      if (error || !data || !data.approveUrl) {
+        let code = "", detail = ""; try { const jb = await ((error && error.context) || {}).json(); code = jb.error || ""; detail = jb.detail ? String(jb.detail).slice(0, 120) : ""; } catch (e2) { }
+        const ex = new Error(code || "x"); ex.detail = detail; throw ex;
+      }
+      const it = btn.dataset.pp, plan = enOf(it), prod = it.startsWith("prod:") ? products.find(p => p.id === it.slice(5)) : null;
+      const expected = plan ? enPrice(plan) : (prod ? Number(prod.price_usd) : null);
+      if (expected != null && Number(data.amount) !== Number(expected)) throw new Error("price_mismatch");   // lệch giá: KHÔNG chuyển sang PayPal
+      if (!/^https:\/\/[a-z0-9.-]*paypal\.com\//i.test(data.approveUrl)) throw new Error("bad_url");
+      location.href = data.approveUrl;
+    } catch (e) {
+      paying = false;
+      const base = e.message === "already_owned" ? t("alreadyOwned") : e.message === "price_mismatch" ? t("priceMismatch") : t("payErr");
+      payErr = base + (e.message && e.message !== "x" && e.message !== "already_owned" && e.message !== "price_mismatch" ? " [" + e.message + (e.detail ? ": " + e.detail : "") + "]" : "");
+      err = payErr; paint();
+      setTimeout(() => { const el = payFrom === "plan" ? $("#mbPayErr") : $(".mb-err", root); if (el) el.scrollIntoView({ block: "center", behavior: "smooth" }); }, 60);
+    }
+  }
+  async function captureOrder(code, token) {   // khách đã duyệt trên PayPal và quay về: máy chủ chốt thanh toán rồi mới mở khóa
+    payBanner = { k: "payWait", c: code }; paint();
+    for (let i = 0; i < 4; i++) {
+      try {
+        const { data, error } = await sb.functions.invoke(PAYPAL.fn, { body: { action: "capture", orderCode: code, token } });
+        let st = data && data.status;
+        if (error) { try { const jb = await ((error && error.context) || {}).json(); st = jb.status || st; } catch (e2) { } }
+        if (st === "paid") { await load(); payBanner = { k: "payOk", c: code }; paint(); return; }
+        if (st === "declined") { payBanner = { k: "ppDeclined", c: code }; paint(); return; }
+        if (st === "issue") { payBanner = { k: "payIssue", c: code }; paint(); return; }
+      } catch (e) { }
+      await new Promise(res => setTimeout(res, 3000));
+    }
+    payBanner = { k: "paySlow", c: code }; paint();
   }
   async function pollOrder(code) {      // sau khi payOS đưa khách về: chờ máy chủ nhận thông báo rồi mở khóa
     payBanner = { k: "payWait", c: code }; paint();
@@ -561,9 +605,10 @@
   sb.auth.onAuthStateChange(ev => { if (ev === "SIGNED_IN" || ev === "SIGNED_OUT" || ev === "TOKEN_REFRESHED") load(); });
   paint();
   load().then(() => {
-    const q = new URLSearchParams(location.search), oc = q.get("order"), cx = q.get("cancel");
-    if (oc || cx) { try { history.replaceState(null, "", location.pathname); } catch (e) { } }
+    const q = new URLSearchParams(location.search), oc = q.get("order"), cx = q.get("cancel") || q.get("pp_cancel"), pc = q.get("pp"), pt = q.get("token");
+    if (oc || cx || pc) { try { history.replaceState(null, "", location.pathname); } catch (e) { } }
     if (session && cx) { payBanner = { k: "payCancel", c: "" }; paint(); }
     else if (session && /^\d{6,20}$/.test(oc || "")) pollOrder(+oc);
+    else if (session && /^\d{6,20}$/.test(pc || "") && /^[A-Z0-9]{5,36}$/.test(pt || "")) captureOrder(+pc, pt);
   });
 })();
