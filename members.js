@@ -136,8 +136,8 @@
   Object.assign(T.vi, {"creating": "Đang tạo đơn…", "priceMismatch": "Giá vừa thay đổi. Vui lòng tải lại trang rồi thử lại. Chưa có khoản nào bị trừ.", "payErr": "Không tạo được đơn thanh toán. Vui lòng thử lại.", "alreadyOwned": "Bạn đã sở hữu tài liệu này.", "intlSoon": "Thanh toán quốc tế sắp mở", "intlNote": "Hiện thanh toán qua chuyển khoản ngân hàng Việt Nam (VND). Thanh toán quốc tế sẽ mở sau.", "payWait": "Đang xác nhận thanh toán của bạn… Vui lòng không đóng trang.", "payOk": "Thanh toán thành công. Quyền truy cập của bạn đã được mở.", "paySlow": "Thanh toán của bạn đang được xử lý. Quyền truy cập sẽ mở trong ít phút. Nếu quá lâu, hãy liên hệ chúng tôi kèm mã đơn {c}.", "payCancel": "Bạn đã hủy thanh toán.", "payIssue": "Đơn {c} có vấn đề. Vui lòng liên hệ chúng tôi kèm mã đơn này."});
   Object.assign(T.en, {"creating": "Creating order…", "priceMismatch": "The price just changed. Please reload the page and try again. You have not been charged.", "payErr": "Could not create the payment order. Please try again.", "alreadyOwned": "You already own this document.", "intlSoon": "International payments coming soon", "intlNote": "Payment is currently by Vietnamese bank transfer (VND). International payments will open later.", "payWait": "Confirming your payment… Please do not close this page.", "payOk": "Payment received. Your access is now open.", "paySlow": "Your payment is being processed. Access will open within a few minutes. If it takes too long, contact us with order code {c}.", "payCancel": "You cancelled the payment.", "payIssue": "Order {c} has a problem. Please contact us with this order code."});
   Object.assign(T.en, {"eyebrow": "Member area", "h1": "The investing library for people who think in decades.", "lead": "Plain-English guides, frameworks and templates on capital allocation, risk and market cycles, written for education. Sign in to read what you own and see what else is inside.", "b1t": "Frameworks, not hot takes", "b1d": "Step-by-step guides for allocating capital, sizing risk and reading market cycles.", "b2t": "Read anywhere, safely", "b2d": "A secure online viewer on any device. Your email is faintly marked on every page.", "b3t": "Buy one or unlock all", "b3d": "Pick the single document you need, or open the entire library with a plan.", "b4t": "A library that keeps growing", "b4d": "New documents are added over time. While your plan is active, they open automatically.", "s1t": "Sign in", "s1d": "One click with Google. No new password.", "s2t": "Choose your access", "s2d": "A single document, or a plan for the whole library.", "s3t": "Start reading", "s3d": "Access opens for the exact email you signed in with.", "waitOk": "You are on the list. We will let you know as soon as checkout opens."});
-  Object.assign(T.vi, {"waitOk": "Bạn đã vào danh sách chờ.", "ppDeclined": "PayPal đã từ chối khoản thanh toán (đơn {c}). Chưa có khoản nào bị trừ. Vui lòng thử phương thức khác."});
-  Object.assign(T.en, {"ppDeclined": "PayPal declined the payment (order {c}). You have not been charged. Please try another payment method."});
+  Object.assign(T.vi, {"waitOk": "Bạn đã vào danh sách chờ.", "ppWaiting": "PayPal đang giữ khoản thanh toán của bạn để xử lý. Quyền truy cập sẽ tự mở khi PayPal hoàn tất. Bạn không cần thanh toán lại.", "ppDeclined": "PayPal đã từ chối khoản thanh toán (đơn {c}). Chưa có khoản nào bị trừ. Vui lòng thử phương thức khác."});
+  Object.assign(T.en, {"ppWaiting": "PayPal is holding your payment for processing. Your access will open automatically once PayPal completes it. You do not need to pay again.", "ppDeclined": "PayPal declined the payment (order {c}). You have not been charged. Please try another payment method."});
   const t = k => (T[lang()] || T.en)[k];
   const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => o[k]);
   const money = (vnd, usd) => {
@@ -466,6 +466,7 @@
       const expected = plan ? enPrice(plan) : (prod ? Number(prod.price_usd) : null);
       if (expected != null && Number(data.amount) !== Number(expected)) throw new Error("price_mismatch");   // lệch giá: KHÔNG chuyển sang PayPal
       if (!/^https:\/\/[a-z0-9.-]*paypal\.com\//i.test(data.approveUrl)) throw new Error("bad_url");
+      try { localStorage.setItem("wc_pp_wait", String(Date.now())); } catch (e3) { }   // nhớ rằng có đơn PayPal chưa chốt, để kiểm tra lại khi khách quay lại
       location.href = data.approveUrl;
     } catch (e) {
       paying = false;
@@ -475,20 +476,31 @@
       setTimeout(() => { const el = payFrom === "plan" ? $("#mbPayErr") : $(".mb-err", root); if (el) el.scrollIntoView({ block: "center", behavior: "smooth" }); }, 60);
     }
   }
+  async function syncPP() {   // đơn PayPal đã duyệt nhưng chưa mở khóa (đóng trang giữa chừng, hoặc PayPal giữ tiền rồi mới hoàn tất)
+    let flag = ""; try { flag = localStorage.getItem("wc_pp_wait") || ""; } catch (e) { }
+    if (!flag || !session || !ppOn() || Date.now() - Number(flag) > 3 * 864e5) return;
+    try {
+      const { data } = await sb.functions.invoke(PAYPAL.fn, { body: { action: "sync" } });
+      if (!data || data.status !== "synced") return;
+      if (data.paid > 0) { try { localStorage.removeItem("wc_pp_wait"); } catch (e) { } await load(); payBanner = { k: "payOk", c: "" }; paint(); }
+      else if (data.waiting > 0) { payBanner = { k: "ppWaiting", c: "" }; paint(); }
+      else { try { localStorage.removeItem("wc_pp_wait"); } catch (e) { } }
+    } catch (e) { }
+  }
   async function captureOrder(code, token) {   // khách đã duyệt trên PayPal và quay về: máy chủ chốt thanh toán rồi mới mở khóa
-    payBanner = { k: "payWait", c: code }; paint();
+    payBanner = { k: "payWait", c: code }; paint(); let info = "";
     for (let i = 0; i < 4; i++) {
       try {
         const { data, error } = await sb.functions.invoke(PAYPAL.fn, { body: { action: "capture", orderCode: code, token } });
-        let st = data && data.status;
-        if (error) { try { const jb = await ((error && error.context) || {}).json(); st = jb.status || st; } catch (e2) { } }
+        let st = data && data.status; info = st ? st + (data.detail ? ": " + data.detail : "") : info;
+        if (error) { try { const jb = await ((error && error.context) || {}).json(); st = jb.status || st; info = (jb.status || jb.error || "error") + (jb.detail || jb.reason ? ": " + (jb.detail || jb.reason) : ""); } catch (e2) { info = "http_error"; } }
         if (st === "paid") { await load(); payBanner = { k: "payOk", c: code }; paint(); return; }
         if (st === "declined") { payBanner = { k: "ppDeclined", c: code }; paint(); return; }
         if (st === "issue") { payBanner = { k: "payIssue", c: code }; paint(); return; }
       } catch (e) { }
       await new Promise(res => setTimeout(res, 3000));
     }
-    payBanner = { k: "paySlow", c: code }; paint();
+    payBanner = { k: "paySlow", c: code + (info ? " (" + String(info).slice(0, 80) + ")" : "") }; paint();
   }
   async function pollOrder(code) {      // sau khi payOS đưa khách về: chờ máy chủ nhận thông báo rồi mở khóa
     payBanner = { k: "payWait", c: code }; paint();
@@ -609,6 +621,7 @@
     if (oc || cx || pc) { try { history.replaceState(null, "", location.pathname); } catch (e) { } }
     if (session && cx) { payBanner = { k: "payCancel", c: "" }; paint(); }
     else if (session && /^\d{6,20}$/.test(oc || "")) pollOrder(+oc);
-    else if (session && /^\d{6,20}$/.test(pc || "") && /^[A-Z0-9]{5,36}$/.test(pt || "")) captureOrder(+pc, pt);
+    else if (session && /^\d{6,20}$/.test(pc || "") && /^[A-Z0-9]{5,36}$/.test(pt || "")) captureOrder(+pc, pt).then(syncPP);
+    else syncPP();
   });
 })();
