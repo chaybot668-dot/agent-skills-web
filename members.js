@@ -136,6 +136,12 @@
   Object.assign(T.vi, {"creating": "Đang tạo đơn…", "priceMismatch": "Giá vừa thay đổi. Vui lòng tải lại trang rồi thử lại. Chưa có khoản nào bị trừ.", "payErr": "Không tạo được đơn thanh toán. Vui lòng thử lại.", "alreadyOwned": "Bạn đã sở hữu tài liệu này.", "intlSoon": "Thanh toán quốc tế sắp mở", "intlNote": "Hiện thanh toán qua chuyển khoản ngân hàng Việt Nam (VND). Thanh toán quốc tế sẽ mở sau.", "payWait": "Đang xác nhận thanh toán của bạn… Vui lòng không đóng trang.", "payOk": "Thanh toán thành công. Quyền truy cập của bạn đã được mở.", "paySlow": "Thanh toán của bạn đang được xử lý. Quyền truy cập sẽ mở trong ít phút. Nếu quá lâu, hãy liên hệ chúng tôi kèm mã đơn {c}.", "payCancel": "Bạn đã hủy thanh toán.", "payIssue": "Đơn {c} có vấn đề. Vui lòng liên hệ chúng tôi kèm mã đơn này."});
   Object.assign(T.en, {"creating": "Creating order…", "priceMismatch": "The price just changed. Please reload the page and try again. You have not been charged.", "payErr": "Could not create the payment order. Please try again.", "alreadyOwned": "You already own this document.", "intlSoon": "International payments coming soon", "intlNote": "Payment is currently by Vietnamese bank transfer (VND). International payments will open later.", "payWait": "Confirming your payment… Please do not close this page.", "payOk": "Payment received. Your access is now open.", "paySlow": "Your payment is being processed. Access will open within a few minutes. If it takes too long, contact us with order code {c}.", "payCancel": "You cancelled the payment.", "payIssue": "Order {c} has a problem. Please contact us with this order code."});
   Object.assign(T.en, {"eyebrow": "Member area", "h1": "The investing library for people who think in decades.", "lead": "Plain-English guides, frameworks and templates on capital allocation, risk and market cycles, written for education. Sign in to read what you own and see what else is inside.", "b1t": "Frameworks, not hot takes", "b1d": "Step-by-step guides for allocating capital, sizing risk and reading market cycles.", "b2t": "Read anywhere, safely", "b2d": "A secure online viewer on any device. Your email is faintly marked on every page.", "b3t": "Buy one or unlock all", "b3d": "Pick the single document you need, or open the entire library with a plan.", "b4t": "A library that keeps growing", "b4d": "New documents are added over time. While your plan is active, they open automatically.", "s1t": "Sign in", "s1d": "One click with Google. No new password.", "s2t": "Choose your access", "s2d": "A single document, or a plan for the whole library.", "s3t": "Start reading", "s3d": "Access opens for the exact email you signed in with.", "waitOk": "You are on the list. We will let you know as soon as checkout opens."});
+  Object.assign(T.vi, {"rk_admin": "ADMIN", "adminT": "Quản trị viên", "adminD": "Toàn quyền: mọi tài liệu, diễn đàn, đơn hàng, thành viên và giá bán.", "adminPanel": "Bảng điều khiển", "adminPost": "Đăng bài mới", "adminForum": "Vào Supreme Lounge", "adminFull": "Bạn là ADMIN: toàn quyền với mọi phần của website, không giới hạn thời gian.", "tagged": "ADMIN đã gắn tag bạn trong {n} bài chưa xem", "taggedGo": "Xem ngay"});
+  Object.assign(T.en, {"rk_admin": "ADMIN", "adminT": "Administrator", "adminD": "Full control: every document, the forum, orders, members and pricing.", "adminPanel": "Control panel", "adminPost": "Create a post", "adminForum": "Enter the Supreme Lounge", "adminFull": "You are the ADMIN: full control over every part of the website, with no time limit.", "tagged": "ADMIN tagged you in {n} unread post(s)", "taggedGo": "Read now"});
+  Object.assign(T.vi, {"spT": "Supreme Lounge", "spD": "Diễn đàn riêng: thông báo từ WISTONE CAPITAL và thảo luận giữa các thành viên Supreme.", "spEnter": "Vào Supreme Lounge", "spLocked": "Chỉ dành cho thành viên Supreme", "spLearn": "Xem chi tiết", "spPill": "Supreme"});
+  Object.assign(T.en, {"spT": "Supreme Lounge", "spD": "A private forum: announcements from WISTONE CAPITAL and discussion between Supreme members.", "spEnter": "Enter the Supreme Lounge", "spLocked": "Reserved for Supreme members", "spLearn": "Learn more", "spPill": "Supreme"});
+  Object.assign(T.vi, {"rk_none": "Khám phá", "rk_m3": "Bạc", "rk_m6": "Vàng", "rk_y1": "Kim cương", "rkMember": "Thành viên {r}", "rkExplorer": "Chưa có gói", "rkLadder": "Hạng thành viên", "rkDur_none": "Chưa có gói", "rkDur_m3": "3 tháng", "rkDur_m6": "6 tháng", "rkDur_y1": "12 tháng", "rkNext": "Hạng kế tiếp", "rkTop": "Bạn đang ở hạng cao nhất.", "rkHere": "Hạng của bạn", "rkNote": "Hạng thể hiện theo độ dài gói bạn đã mua. Mọi gói đều mở toàn bộ kho tài liệu.", "rkUp": "Nâng lên"});
+  Object.assign(T.en, {"rk_none": "Explorer", "rk_m3": "Silver", "rk_m6": "Gold", "rk_y1": "Diamond", "rkMember": "{r} Member", "rkExplorer": "No plan yet", "rkLadder": "Membership ranks", "rkDur_none": "No plan", "rkDur_m3": "3 months", "rkDur_m6": "6 months", "rkDur_y1": "12 months", "rkNext": "Next rank", "rkTop": "You hold the highest rank.", "rkHere": "Your rank", "rkNote": "Rank reflects the length of your plan. Every plan opens the whole library.", "rkUp": "Upgrade"});
   Object.assign(T.vi, {"waitOk": "Bạn đã vào danh sách chờ.", "ppWaiting": "PayPal đang giữ khoản thanh toán của bạn để xử lý. Quyền truy cập sẽ tự mở khi PayPal hoàn tất. Bạn không cần thanh toán lại.", "ppDeclined": "PayPal đã từ chối khoản thanh toán (đơn {c}). Chưa có khoản nào bị trừ. Vui lòng thử phương thức khác."});
   Object.assign(T.en, {"ppWaiting": "PayPal is holding your payment for processing. Your access will open automatically once PayPal completes it. You do not need to pay again.", "ppDeclined": "PayPal declined the payment (order {c}). You have not been charged. Please try another payment method."});
   const t = k => (T[lang()] || T.en)[k];
@@ -173,7 +179,22 @@
   const pctOff = pl => Math.round((1 - pv(pl.sale) / pv(pl.list)) * 100);
   const perDay = pl => { const v = pv(priceNow(pl)) / pl.days; return fill(t("perDay"), { x: lang() === "vi" ? (Math.round(v / 100) * 100).toLocaleString("vi-VN") + " đ" : "$" + v.toFixed(2) }); };
   const perMonth = pl => { const v = pv(priceNow(pl)) / pl.months; return fill(t("perMonth"), { x: lang() === "vi" ? (Math.round(v / 1000) * 1000).toLocaleString("vi-VN") + " đ" : "$" + v.toFixed(2) }); };
+  let isAdminUser = false, unreadTags = [];
   const hasAll = () => owned.has(ALL_ID);
+  const hasForum = () => owned.has("plan-forum");   // quyền Supreme (diễn đàn), tách khỏi gói thư viện
+  /* ---------- HẠNG THÀNH VIÊN: none < m3 (Silver) < m6 (Gold) < y1 (Diamond). Hạng do máy chủ lưu (cột tier); thiếu thì ước lượng theo thời hạn còn lại. ---------- */
+  const TIERS = ["none", "m3", "m6", "y1"];
+  const GEM = { admin: '<path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5L15.5 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>', none: '<circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/>', m3: '<path d="M12 4l7 8-7 8-7-8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>', m6: '<path d="M7 4h10l4 6-9 11L3 10z M3 10h18 M9 4l3 6 3-6 M12 10v11" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>', y1: '<path d="M7 3h10l4.5 6L12 22 2.5 9z M2.5 9h19 M9 3L7 9l5 13 5-13-2-6 M7 9h10" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M19.5 2.5v3M18 4h3M4.5 15v2.4M3.3 16.2h2.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>' };
+  const gem = (k, sz) => `<svg class="mb-gem" viewBox="0 0 24 24" width="${sz || 18}" height="${sz || 18}" aria-hidden="true">${GEM[k]}</svg>`;
+  function tierNow() {
+    if (isAdminUser) return "admin";
+    const r = owned.get(ALL_ID); if (!r) return "none";
+    if (TIERS.indexOf(r.tier) > 0) return r.tier;
+    if (!r.expires_at) return "y1";
+    const d = (new Date(r.expires_at).getTime() - Date.now()) / 864e5;
+    return d <= 100 ? "m3" : d <= 190 ? "m6" : "y1";
+  }
+  const rkName = k => t("rk_" + k);
   const fprice = () => (lang() === "vi" ? fm(priceNow(featured())) : usd(enPrice(enOf("y1"))));
   const fday = () => (lang() === "vi" ? perDay(featured()) : fill(t("perDay"), { x: usd2(enPrice(enOf("y1")) / 365) }));
   const featured = () => PLANS.find(p => p.id === "y1") || PLANS[PLANS.length - 1];
@@ -196,7 +217,7 @@
     const was = showStrike() ? `<p class="mb-up-was"><span class="sr-only">${esc(t("listPrice"))}: </span><del>${esc(fm(pl.list))}</del><span class="mb-off">${esc(t("save"))} ${pctOff(pl)}%</span></p>` : "";
     const revert = promoOn() && best ? `<p class="mb-revert">${esc(fill(t("revert"), { p: fm(pl.list) }))}</p>` : "";
     return `<li class="mb-up-plan${best ? " is-best" : ""}">${best ? `<span class="mb-ribbon">${esc(t("best"))}</span>` : ""}
-      ${tag}<h3>${esc(name)}</h3>${was}
+      ${tag}<h3>${esc(name)}</h3><p class="mb-rank-chip" data-t="${pl.id}">${gem(pl.id, 14)}<span>${esc(rkName(pl.id))}</span></p>${was}
       <p class="mb-up-price">${esc(fm(priceNow(pl)))}<small> / ${esc(per)}</small></p>
       <p class="mb-up-day">${best ? `<b>${esc(perDay(pl))}</b> · ` : ""}${esc(perMonth(pl))}</p>${revert}${best ? seatsHtml(mode) : ""}
       <ul class="mb-up-list">${inc}</ul>${cta}</li>`;
@@ -233,7 +254,7 @@
     const was = enStrike(pl) ? `<p class="mb-up-was"><span class="sr-only">List price: </span><del>${esc(usd(pl.list))}</del><span class="mb-off">Save ${Math.round((1 - pl.sale / pl.list) * 100)}%</span></p>` : "";
     const revert = best && promoOn() && pl.list != null ? `<p class="mb-revert">After the offer ends, this plan is ${esc(usd(pl.list))}.</p>` : "";
     return `<li class="mb-up-plan${best ? " is-best" : ""}">${best ? `<span class="mb-ribbon">Best value</span>` : ""}${tag}
-      <h3>${pl.months} months</h3>${was}
+      <h3>${pl.months} months</h3><p class="mb-rank-chip" data-t="${pl.id}">${gem(pl.id, 14)}<span>${esc(rkName(pl.id))}</span></p>${was}
       <p class="mb-up-price">${esc(usd(price))}<small> one-time</small></p>
       <p class="mb-up-day">${best ? `<b>about ${esc(usd2(price / pl.days))} a day</b> · ` : ""}${esc(usd2(price / pl.months))} a month</p>${revert}${best ? seatsHtml(mode) : ""}
       <ul class="mb-up-list">${perks}</ul>${enCta(pl, mode)}</li>`;
@@ -363,6 +384,27 @@
     const q = norm(fQ);
     return catalog().filter(p => hasAll() || !owned.has(p.id) || p.sample).filter(p => (fCat === "all" || p.category === fCat) && (!q || norm((p.title_vi || "") + " " + (p.title_en || "") + " " + (p.desc_vi || "") + " " + (p.desc_en || "")).includes(q)));
   }
+  function ladderHtml(cur) {
+    if (cur === "admin") return "";
+    const steps = TIERS.filter(k => lang() === "en" || k !== "m6" || cur === "m6");   // bản tiếng Việt không bán gói 6 tháng nên không bày hạng Vàng, trừ khi bạn đang giữ
+    const ci = steps.indexOf(cur), next = steps[ci + 1];
+    const li = steps.map((k, i) => `<li class="mb-step ${i < ci ? "is-done" : i === ci ? "is-on" : "is-up"}" data-t="${k}"${i === ci ? ' aria-current="step"' : ""}><span class="mb-step-g">${gem(k, 22)}</span><b>${esc(rkName(k))}</b><small>${esc(t("rkDur_" + k))}</small>${i === ci ? `<span class="mb-here">${esc(t("rkHere"))}</span>` : ""}</li>`).join("");
+    const foot = next ? `<a class="mb-ladder-n" href="#mbPlans" data-t="${next}">${esc(t("rkNext"))}: <b>${esc(rkName(next))}</b> · ${esc(t("rkDur_" + next))} <span aria-hidden="true">→</span></a>` : `<p class="mb-ladder-n is-top" data-t="${cur}">${esc(t("rkTop"))}</p>`;
+    return `<section class="mb-sec mb-ladder-w" aria-label="${esc(t("rkLadder"))}"><h2 class="mb-h2">${esc(t("rkLadder"))}</h2><ol class="mb-ladder">${li}</ol>${foot}<p class="mb-fine">${esc(t("rkNote"))}</p></section>`;
+  }
+  const CROWN = '<svg class="mb-crown" viewBox="0 0 32 24" width="22" height="17" aria-hidden="true"><path d="M3 8l6 5 7-9 7 9 6-5-3 13H6z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>';
+  function adminCard() {
+    if (!isAdminUser) return "";
+    return `<section class="mb-sec"><div class="mb-admincard"><span class="mb-ad-i">${gem("admin", 30)}</span><span class="mb-ad-t"><b>${esc(t("adminT"))}</b><small>${esc(t("adminD"))}</small></span><span class="mb-ad-b"><a href="admin.html" class="mb-ad-btn">${esc(t("adminPanel"))}</a><a href="forum.html#post" class="mb-ad-btn is-alt">${esc(t("adminPost"))}</a><a href="forum.html" class="mb-ad-btn is-alt">${esc(t("adminForum"))}</a></span></div></section>`;
+  }
+  function taggedBox() {
+    if (!unreadTags.length) return "";
+    return `<a class="mb-tagged" href="forum.html"><span class="mb-tag-i">@</span><span><b>${esc(fill(t("tagged"), { n: unreadTags.length }))}</b><small>${esc(unreadTags.slice(0, 3).map(u => u.title || "").join(" · "))}</small></span><span class="mb-tag-b">${esc(t("taggedGo"))} →</span></a>`;
+  }
+  function supremeCard() {
+    const on = hasForum();
+    return `<section class="mb-sec"><a class="mb-supreme${on ? " is-on" : ""}" href="forum.html"><span class="mb-sp-i">${CROWN}</span><span class="mb-sp-t"><b>${esc(t("spT"))}</b><small>${esc(on ? t("spD") : t("spLocked") + ". " + t("spD"))}</small></span><span class="mb-sp-b">${esc(on ? t("spEnter") : t("spLearn"))} →</span></a></section>`;
+  }
   function memberView() {
     const email = session.user.email || "";
     const initial = (email[0] || "?").toUpperCase();
@@ -370,14 +412,19 @@
     const mine = hasAll() ? [] : products.filter(p => owned.has(p.id));
     const cats = CATS.filter(c => all.some(p => p.category === c.id));
     const list = filtered();
-    return `<div class="mb-dash">
-      <header class="mb-top"><div class="mb-who"><span class="mb-av" aria-hidden="true">${esc(initial)}</span><div><p class="mb-hello">${esc(t("hello"))}</p><p class="mb-mail">${esc(email)}</p></div></div>
-        <div class="mb-stats"><div><b>${hasAll() ? all.length : mine.length}</b><span>${esc(t("unlocked"))}</span></div><div><b>${hasAll() ? 0 : Math.max(0, all.length - mine.length)}</b><span>${esc(t("locked"))}</span></div><div><b>${esc(hasAll() ? t("plan") : t("noPlan"))}</b><span>${esc(t("yourPlan"))}</span></div></div>
+    const tk = tierNow(), spark = (tk === "y1" || tk === "admin") ? '<i class="mb-sp s1"></i><i class="mb-sp s2"></i><i class="mb-sp s3"></i><i class="mb-sp s4"></i><i class="mb-sp s5"></i>' : "";
+    return `<div class="mb-dash" data-tier="${tk}">
+      <header class="mb-top">${spark}<div class="mb-who"><span class="mb-av" aria-hidden="true">${esc(initial)}</span><div><p class="mb-hello">${esc(t("hello"))}</p><p class="mb-mail">${esc(email)}</p><p class="mb-rank" data-t="${tk}">${gem(tk, 16)}<span>${esc(tk === "none" ? t("rkExplorer") : tk === "admin" ? t("rk_admin") : fill(t("rkMember"), { r: rkName(tk) }))}</span></p>${hasForum() ? `<p class="mb-rank mb-rank-sp">${CROWN}<span>${esc(t("spPill"))}</span></p>` : ""}</div></div>
+        <div class="mb-stats"><div><b>${hasAll() ? all.length : mine.length}</b><span>${esc(t("unlocked"))}</span></div><div><b>${hasAll() ? 0 : Math.max(0, all.length - mine.length)}</b><span>${esc(t("locked"))}</span></div><div><b class="mb-rk-name">${esc(rkName(tk))}</b><span>${esc(t("yourPlan"))}</span></div></div>
         <button type="button" class="btn btn-ghost btn-sm" id="acOut">${esc(t("out"))}</button></header>
       ${payBanner ? `<div class="mb-pay-b is-${payBanner.k}" role="status">${esc(fill(t(payBanner.k), { c: payBanner.c }))}</div>` : ""}
+      ${taggedBox()}
       ${err ? `<p class="mb-err" role="alert">${esc(err)}</p>` : ""}
-      ${hasAll() ? `<div class="mb-member-on"><b>${esc(t("memT"))}</b><span>${owned.get(ALL_ID).expires_at ? esc(t("memUntil")) + " " + esc(fmtDate(owned.get(ALL_ID).expires_at)) : esc(t("memNone"))}</span></div>`
+      ${hasAll() ? `<div class="mb-member-on"><b>${esc(isAdminUser ? t("rk_admin") : fill(t("rkMember"), { r: rkName(tk) }))}</b><span>${isAdminUser ? esc(t("adminFull")) : owned.get(ALL_ID).expires_at ? esc(t("memUntil")) + " " + esc(fmtDate(owned.get(ALL_ID).expires_at)) : esc(t("memNone"))}</span></div>`
         : `<a class="mb-banner" href="#mbPlans"><span>${esc(t("banner"))} <b>${esc(fprice())}</b> <small>(${esc(fday())})</small>${promoOn() ? ` <small class="mb-count-w">· ${esc(t("promoEnds"))} ${countdown()}</small>` : ""}</span><span class="mb-banner-b">${esc(t("bannerBtn"))} →</span></a>`}
+      ${adminCard()}
+      ${ladderHtml(tk)}
+      ${supremeCard()}
       ${hasAll() ? "" : `<section class="mb-sec"><h2 class="mb-h2">${esc(t("mine"))}</h2>${mine.length ? `<div class="mb-grid">${mine.map(cardHtml).join("")}</div>` : `<p class="mb-empty">${esc(t("mineEmpty"))}</p>`}</section>`}
       <section class="mb-sec"><h2 class="mb-h2">${esc(t("browse"))}</h2>
         ${!real && SHOW_SAMPLES ? `<p class="mb-sample-note">${esc(t("sampleNote"))}</p>` : ""}
@@ -550,13 +597,18 @@
     if (session) {
       const [p, e] = await Promise.all([
         sb.from("products").select("*").eq("active", true).order("sort", { ascending: true }),
-        sb.from("entitlements").select("product_id,expires_at"),
+        sb.from("entitlements").select("*"),
       ]);
       if (p.error || e.error) err = t("loadErr");
       products = p.data || [];
       const now = Date.now();
       (e.data || []).forEach(r => { if (!r.expires_at || new Date(r.expires_at).getTime() > now) owned.set(r.product_id, r); });
-    }
+      try { const a = await sb.rpc("is_admin"); isAdminUser = !!(a && a.data === true); } catch (e2) { isAdminUser = false; }
+      if (isAdminUser) { owned.set(ALL_ID, { product_id: ALL_ID, expires_at: null, tier: "admin" }); owned.set("plan-forum", { product_id: "plan-forum", expires_at: null }); }   // quản trị viên: mở mọi thứ
+      unreadTags = [];
+      if (hasForum()) { try { const u = await sb.rpc("forum_unread"); unreadTags = u && !u.error && Array.isArray(u.data) ? u.data : []; } catch (e3) { } }
+    } else { isAdminUser = false; unreadTags = []; }
+    try { const tk = session ? tierNow() : "none"; if (tk !== "none") localStorage.setItem("wc_tier", tk); else localStorage.removeItem("wc_tier"); localStorage.setItem("wc_fm_unread", String(unreadTags.length)); document.querySelectorAll("[data-acct]").forEach(a => { if (tk !== "none") a.dataset.tier = tk; else a.removeAttribute("data-tier"); if (tk === "admin") a.textContent = "ADMIN"; if (unreadTags.length) a.dataset.unread = String(unreadTags.length); else a.removeAttribute("data-unread"); }); } catch (e) { }
     waitPlan = null;
     if (session) { try { const w = await sb.from("waitlist").select("plan").maybeSingle(); waitPlan = w && w.data ? w.data.plan : null; } catch (e) { } }
     if (session && PROMO.cap > 0) {   // số suất đã dùng đếm từ dữ liệu thật; lỗi thì không hiện số (không đoán)

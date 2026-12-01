@@ -46,7 +46,7 @@
     const card = (v, l) => `<div class="ad-card"><b>${esc(v)}</b><span>${esc(l)}</span></div>`;
     const act = products.filter(p => p.active).length;
     const recent = orders.slice(0, 8).map(o => `<tr><td>${esc(o.order_code)}</td><td>${esc(o.email || "")}</td><td>${esc(o.item)}</td><td>${esc(money(o.amount, o.currency))}</td><td><span class="ad-st st-${esc(o.status)}">${esc(STATUS[o.status] || o.status)}</span></td><td>${esc(dt(o.created_at))}</td></tr>`).join("");
-    return `<div class="ad-cards">${card(vnd(s.revenue_total || 0), "Doanh thu (đơn đã trả)")}${card(vnd(s.revenue_30d || 0), "Doanh thu 30 ngày")}${s.revenue_usd_total != null ? card(money(s.revenue_usd_total || 0, "USD"), "Doanh thu USD (PayPal)") + card(money(s.revenue_usd_30d || 0, "USD"), "USD 30 ngày") : ""}${card(s.orders_paid || 0, "Đơn đã trả")}${card(s.members_active || 0, "Thành viên đang hoạt động")}${card(`${act}/${products.length}`, "Tài liệu đang bán / tổng")}${card(s.orders_pending || 0, "Đơn chờ trả (24h)")}${s.waitlist != null ? card(s.waitlist, "Danh sách chờ (khách tiếng Anh)") : ""}</div>
+    return `<div class="ad-quick"><a class="ad-qbtn" href="forum.html#post">Đăng bài mới trong Supreme Lounge</a><a class="ad-qbtn is-alt" href="forum.html">Mở diễn đàn</a><a class="ad-qbtn is-alt" href="account.html">Trang tài khoản của tôi</a></div><div class="ad-cards">${card(vnd(s.revenue_total || 0), "Doanh thu (đơn đã trả)")}${card(vnd(s.revenue_30d || 0), "Doanh thu 30 ngày")}${s.revenue_usd_total != null ? card(money(s.revenue_usd_total || 0, "USD"), "Doanh thu USD (PayPal)") + card(money(s.revenue_usd_30d || 0, "USD"), "USD 30 ngày") : ""}${card(s.orders_paid || 0, "Đơn đã trả")}${card(s.members_active || 0, "Thành viên đang hoạt động")}${card(`${act}/${products.length}`, "Tài liệu đang bán / tổng")}${card(s.orders_pending || 0, "Đơn chờ trả (24h)")}${s.waitlist != null ? card(s.waitlist, "Danh sách chờ (khách tiếng Anh)") : ""}</div>
       ${s.orders_issue ? `<p class="ad-msg is-err">Có ${s.orders_issue} đơn lỗi hoặc lệch tiền, hãy xem tab Đơn hàng.</p>` : ""}
       <div class="ad-qa"><button type="button" class="btn btn-primary" data-go="docs-new">+ Thêm tài liệu mới</button><button type="button" class="btn btn-ghost" data-go="offer">Chỉnh giá và khuyến mãi</button></div>
       <h2 class="mb-h2">Đơn gần đây</h2>${recent ? `<div class="ad-tw"><table class="ad-t"><thead><tr><th>Mã đơn</th><th>Email</th><th>Mua</th><th>Số tiền</th><th>Trạng thái</th><th>Thời gian</th></tr></thead><tbody>${recent}</tbody></table></div>` : `<p class="mb-empty">Chưa có đơn.</p>`}`;
@@ -81,7 +81,7 @@
   }
   function vMembers() {
     const rows = members.map(m => `<tr><td>${esc(m.email)}</td><td>${esc(m.product_title)}</td><td>${esc(m.source || "")}</td><td>${esc(dday(m.expires_at))}</td><td>${esc(dt(m.created_at))}</td><td><button type="button" class="btn btn-ghost btn-sm" data-revoke="${esc(m.id)}">Thu hồi</button></td></tr>`).join("");
-    const grantOpts = `<option value="plan-all">Gói thành viên (toàn bộ kho)</option>` + products.map(p => `<option value="${esc(p.id)}">${esc(p.title_vi)}</option>`).join("");
+    const grantOpts = `<option value="plan-all">Gói thành viên (toàn bộ kho)</option><option value="plan-forum">Supreme (diễn đàn Supreme Lounge)</option>` + products.map(p => `<option value="${esc(p.id)}">${esc(p.title_vi)}</option>`).join("");
     return `<h2 class="mb-h2">Cấp quyền thủ công</h2>
       <form id="adGrant" class="ad-form ad-inline" novalidate><label>Email khách<input type="email" id="gEmail" required></label><label>Quyền<select id="gProd">${grantOpts}</select></label><label>Số ngày (trống = vĩnh viễn)<input type="number" id="gDays" min="1" placeholder="90 hoặc 365 cho gói"></label><button type="submit" class="btn btn-primary">Cấp quyền</button></form>
       <p class="mb-fine">Khách phải đăng nhập Google ít nhất một lần để có tài khoản.</p>
@@ -174,7 +174,7 @@
       const r = await sb.rpc("is_admin"); isAdmin = !!(r && r.data === true);
       if (isAdmin) {
         const [p, o, of, st, mb, cl, wl] = await Promise.all([
-          sb.from("products").select("*").neq("id", "plan-all").order("sort", { ascending: true }),
+          sb.from("products").select("*").not("id", "in", "(plan-all,plan-forum)").order("sort", { ascending: true }),
           sb.from("orders").select("*").order("created_at", { ascending: false }).limit(200),
           sb.from("offer").select("*").eq("id", 1).maybeSingle(),
           sb.rpc("admin_stats"), sb.rpc("admin_members"), sb.rpc("offer_claimed"), sb.rpc("admin_waitlist"),
