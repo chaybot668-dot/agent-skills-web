@@ -55,9 +55,10 @@
     const q = norm(dQ);
     return products.filter(p => (dFilter === "all" || (dFilter === "on" ? p.active : !p.active)) && (!q || norm(p.title_vi + " " + p.title_en + " " + p.id).includes(q)));
   }
+  const hasTierCol = () => products.some(p => "min_tier" in p);
   function vDocs() {
     const list = filteredDocs();
-    const rows = list.map((p, i) => `<tr><td><b>${esc(p.title_vi)}</b><br><small>${esc(p.id)} · ${esc(p.file_path)}${p.pages ? " · " + esc(p.pages) + " trang" : ""}</small></td><td>${esc(vnd(p.price_vnd))}</td><td>${esc(catName(p.category))}</td><td><span class="ad-st ${p.active ? "st-PAID" : "st-OFF"}">${p.active ? "Đang bán" : "Đang ẩn"}</span></td><td>${esc(p.sort)}</td>
+    const rows = list.map((p, i) => `<tr><td><b>${esc(p.title_vi)}</b><br><small>${esc(p.id)} · ${esc(p.file_path)}${p.pages ? " · " + esc(p.pages) + " trang" : ""}</small></td><td>${esc(vnd(p.price_vnd))}</td><td>${esc(catName(p.category))}${p.min_tier ? `<br><span class="ad-st st-PAID">${p.min_tier === "y1" ? "Chỉ Diamond" : "Gold trở lên"}</span>` : ""}</td><td><span class="ad-st ${p.active ? "st-PAID" : "st-OFF"}">${p.active ? "Đang bán" : "Đang ẩn"}</span></td><td>${esc(p.sort)}</td>
       <td class="ad-act"><button type="button" class="btn btn-ghost btn-sm" data-edit="${esc(p.id)}">Sửa</button><button type="button" class="btn btn-ghost btn-sm" data-view="${esc(p.id)}">Xem thử</button><button type="button" class="btn btn-ghost btn-sm" data-toggle="${esc(p.id)}">${p.active ? "Ẩn" : "Hiện"}</button><button type="button" class="btn btn-ghost btn-sm" data-up="${esc(p.id)}" aria-label="Lên">↑</button><button type="button" class="btn btn-ghost btn-sm" data-down="${esc(p.id)}" aria-label="Xuống">↓</button><button type="button" class="btn btn-ghost btn-sm" data-del="${esc(p.id)}">Xóa</button></td></tr>`).join("");
     return `<div class="ad-bar"><input type="search" id="dQ" placeholder="Tìm theo tên hoặc mã" value="${esc(dQ)}"><select id="dF"><option value="all"${dFilter === "all" ? " selected" : ""}>Tất cả</option><option value="on"${dFilter === "on" ? " selected" : ""}>Đang bán</option><option value="off"${dFilter === "off" ? " selected" : ""}>Đang ẩn</option></select><button type="button" class="btn btn-primary" id="dNew">+ Thêm tài liệu</button></div>
       ${list.length ? `<div class="ad-tw"><table class="ad-t"><thead><tr><th>Tài liệu</th><th>Giá</th><th>Nhóm</th><th>Trạng thái</th><th>Thứ tự</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="mb-empty">Không có tài liệu phù hợp.</p>`}
@@ -69,10 +70,13 @@
     return `<p class="ad-msg is-ok" id="adOfferState">${esc(offerStatus())}</p>
       <form id="adOffer" class="ad-form" novalidate>
         <h3 class="ad-h3">Gói 3 tháng</h3><div class="ad-two">${num("oM3S", "Giá bán (VND)", o.price_m3_sale)}${num("oM3L", "Giá niêm yết (VND)", o.price_m3_list)}</div>
+        ${"price_m6_sale" in o ? `<h3 class="ad-h3">Gói 6 tháng</h3><div class="ad-two">${num("oM6S", "Giá bán (VND)", o.price_m6_sale)}${num("oM6L", "Giá niêm yết (VND)", o.price_m6_list)}</div>` : `<p class="mb-fine">Chạy supabase/schema-v14-vnd-6month.sql để thêm gói 6 tháng bằng VND (và deploy lại create-payment, payos-webhook).</p>`}
         <h3 class="ad-h3">Gói 12 tháng</h3><div class="ad-two">${num("oY1S", "Giá bán (VND)", o.price_y1_sale)}${num("oY1L", "Giá niêm yết (VND)", o.price_y1_list)}</div>
         <h3 class="ad-h3">Khách nói tiếng Anh (USD, số nguyên đô la)</h3>
         <p class="mb-fine">Giá niêm yết để trống nếu không có. Chỉ khi có khuyến mãi theo hạn và có giá niêm yết thì trang mới hiện giá gạch.</p>
         <div class="ad-three">${["3", "6", "1"].map(k => { const id = k === "1" ? "y1" : "m" + k; const nm = k === "1" ? "12 tháng" : k + " tháng"; return `<fieldset><legend>${nm}</legend><label>Giá bán<input type="number" id="oU${k}S" min="1" step="1" value="${esc(o["usd_" + id + "_sale"] == null ? "" : o["usd_" + id + "_sale"])}"></label><label>Giá niêm yết<input type="number" id="oU${k}L" min="1" step="1" value="${esc(o["usd_" + id + "_list"] == null ? "" : o["usd_" + id + "_list"])}"></label></fieldset>`; }).join("")}</div>
+        <h3 class="ad-h3">Thanh toán PayPal cho khách tiếng Anh</h3>
+        ${"paypal_on" in o ? `<label class="ad-sw"><input type="checkbox" id="oPP"${o.paypal_on ? " checked" : ""}> <span><b>Bật thanh toán PayPal cho khách</b><small>Tắt: khách tiếng Anh chỉ thấy nút "Notify me". Bật khi đã đặt khóa PayPal Live và đã tự mua thử một đơn. Bạn luôn thử được bằng đường dẫn có ?paytest=1.</small></span></label>` : `<p class="mb-fine">Chạy supabase/schema-v13-paypal-switch.sql để có công tắc này.</p>`}
         <h3 class="ad-h3">Khuyến mãi theo hạn (tùy chọn)</h3>
         <div class="ad-two"><label>Ngày kết thúc (giờ Việt Nam)<input type="date" id="oEnd" value="${esc(o.promo_end || "")}"><small>Để trống = không có khuyến mãi theo hạn. Khi đặt ngày: còn hạn thì thu GIÁ BÁN, hết hạn hoặc hết suất thì thu GIÁ NIÊM YẾT.</small></label>
         <label>Số suất ưu đãi<input type="number" id="oCap" min="0" step="1" value="${esc(o.promo_cap || "")}" inputmode="numeric"><small>Để trống hoặc 0 = không giới hạn. Đếm theo số gói đã cấp.</small></label></div>
@@ -107,6 +111,7 @@
       <div class="ad-two"><label>Giá (VND)<input type="number" id="adPrice" min="1000" step="1000" inputmode="numeric" required value="${esc(p.price_vnd || "")}"></label><label>Giá USD (khách tiếng Anh, tùy chọn)<input type="number" id="adUsd" min="1" step="1" inputmode="numeric" value="${esc(p.price_usd || "")}"></label></div>
       <label>Số trang<input type="number" id="adPages" min="1" placeholder="tự đếm khi chọn tệp" value="${esc(p.pages || "")}"></label>
       <div class="ad-two"><label>Nhóm<select id="adCat">${opt(CATS, p.category)}</select></label><label>Cấp độ<select id="adLvl">${opt(LEVELS, p.level)}</select></label></div>
+      ${hasTierCol() ? `<label>Cấp truy cập (tài liệu cấp cao)<select id="adMin">${opt([["", "Tất cả các gói"], ["m6", "Gold trở lên (gói 6 và 12 tháng)"], ["y1", "Chỉ Diamond (gói 12 tháng)"]], p.min_tier || "")}</select><small>Máy chủ kiểm soát: gói thấp hơn không đọc được tệp, kể cả khi biết đường dẫn. Người mua lẻ vẫn đọc được tài liệu họ đã mua.</small></label>` : `<p class="mb-fine">Chạy supabase/schema-v15-tiered-docs.sql để đặt cấp truy cập cho tài liệu.</p>`}
       <label>Thứ tự hiển thị (nhỏ hơn hiện trước)<input type="number" id="adSort" step="1" value="${esc(add ? products.length + 1 : p.sort)}"></label>
       <label class="ad-chk"><input type="checkbox" id="adActive"${add || p.active ? " checked" : ""}> Đang bán (bỏ chọn để ẩn khỏi kho)</label>
       <p id="adDlgMsg" class="ad-msg" hidden role="alert"></p>
@@ -199,6 +204,7 @@
     if (!Number.isInteger(price) || price < 1000) return dlgMsg("err", "Giá phải là số nguyên từ 1.000 đ trở lên.");
     busy = true; const btn = $("#adGo"); btn.disabled = true; btn.textContent = "Đang xử lý…";
     const fields = { title_vi: tv, title_en: $("#adTe").value.trim() || tv, desc_vi: $("#adDv").value.trim() || null, desc_en: $("#adDe").value.trim() || null, price_vnd: price, price_usd: Number($("#adUsd").value) || null, pages: Number($("#adPages").value) || null, category: $("#adCat").value, level: $("#adLvl").value, active: $("#adActive").checked, sort: Number($("#adSort").value) || 0 };
+    if ($("#adMin")) fields.min_tier = $("#adMin").value || null;
     let id = old ? old.id : slug(tv), path = old ? old.file_path : null;
     try {
       if (add) {
@@ -274,6 +280,12 @@
     for (const k of ["usd_m3_sale", "usd_m6_sale", "usd_y1_sale"]) if (!Number.isInteger(usdv[k]) || usdv[k] < 1) return note("err", "Giá USD bán phải là số nguyên dương.");
     for (const p of ["m3", "m6", "y1"]) { const l = usdv["usd_" + p + "_list"]; if (l != null && (!Number.isInteger(l) || l < usdv["usd_" + p + "_sale"])) return note("err", "Giá USD niêm yết (nếu có) phải là số nguyên và không thấp hơn giá bán."); }
     Object.assign(v, usdv);
+    if ($("#oM6S")) {
+      v.price_m6_sale = n("#oM6S"); v.price_m6_list = n("#oM6L");
+      if (!Number.isInteger(v.price_m6_sale) || v.price_m6_sale < 1000 || !Number.isInteger(v.price_m6_list) || v.price_m6_list < 1000) return note("err", "Giá gói 6 tháng phải là số nguyên từ 1.000 đ trở lên.");
+      if (v.price_m6_sale > v.price_m6_list) return note("err", "Giá bán gói 6 tháng không được cao hơn giá niêm yết.");
+    }
+    if ($("#oPP")) v.paypal_on = $("#oPP").checked;
     const r = await sb.from("offer").update(v).eq("id", 1);
     if (r.error) return note("err", "Lưu thất bại: " + r.error.message + ". Bạn đã chạy schema-v7 và schema-v8-international.sql chưa?");
     msg = { type: "ok", text: "Đã lưu giá và khuyến mãi. Khách thấy thay đổi ngay." }; await load();

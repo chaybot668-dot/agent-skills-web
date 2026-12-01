@@ -19,9 +19,9 @@ export function requestSigString(p: { amount: number; cancelUrl: string; descrip
 
 export type Offer = {
   promo_end: string | null; promo_cap: number | null;
-  price_m3_sale: number; price_m3_list: number; price_y1_sale: number; price_y1_list: number;
+  price_m3_sale: number; price_m3_list: number; price_m6_sale?: number | null; price_m6_list?: number | null; price_y1_sale: number; price_y1_list: number;
 };
-export const PLAN_DAYS: Record<string, number> = { m3: 90, y1: 365 };
+export const PLAN_DAYS: Record<string, number> = { m3: 90, m6: 183, y1: 365 };
 
 // Khuyến mãi đang chạy khi: có ngày kết thúc (giờ VN) chưa qua, và (không giới hạn suất hoặc còn suất).
 export function promoActive(o: Offer, claimed: number, now = Date.now()): boolean {
@@ -35,9 +35,10 @@ export function promoActive(o: Offer, claimed: number, now = Date.now()): boolea
 //  - Chưa đặt promo_end  -> không có khuyến mãi theo hạn: giá bán hiện hành là giá "sale".
 //  - Có promo_end        -> còn hạn và còn suất: giá "sale"; hết hạn hoặc hết suất: giá niêm yết "list".
 export function planAmount(plan: string, o: Offer, claimed: number, now = Date.now()): number {
-  if (plan !== "m3" && plan !== "y1") throw new Error("unknown plan");
-  const sale = plan === "m3" ? o.price_m3_sale : o.price_y1_sale;
-  const list = plan === "m3" ? o.price_m3_list : o.price_y1_list;
+  if (!(plan in PLAN_DAYS)) throw new Error("unknown plan");
+  const sale = (plan === "m3" ? o.price_m3_sale : plan === "m6" ? o.price_m6_sale : o.price_y1_sale) as number;
+  const list = (plan === "m3" ? o.price_m3_list : plan === "m6" ? o.price_m6_list : o.price_y1_list) as number;
+  if (!Number.isInteger(sale) || !Number.isInteger(list)) throw new Error("price not configured");   // ví dụ gói 6 tháng khi chưa chạy schema-v14
   if (!o.promo_end) return sale;
   return promoActive(o, claimed, now) ? sale : list;
 }
@@ -73,7 +74,7 @@ export async function handler(req: Request): Promise<Response> {
       if (oe || !offer) return json({ error: "offer_not_configured" }, 500);
       const { count } = await admin.from("entitlements").select("id", { count: "exact", head: true }).eq("product_id", "plan-all");
       amount = planAmount(item, offer as Offer, count ?? 0);
-      label = item === "m3" ? "Goi thanh vien 3 thang" : "Goi thanh vien 12 thang";
+      label = item === "m3" ? "Goi thanh vien 3 thang" : item === "m6" ? "Goi thanh vien 6 thang" : "Goi thanh vien 12 thang";
     } else if (item.startsWith("prod:")) {
       const pid = item.slice(5);
       const { data: p } = await admin.from("products").select("id,title_vi,price_vnd,active").eq("id", pid).single();

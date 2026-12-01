@@ -182,3 +182,33 @@ Chạy `supabase/schema-v12-admin-posts.sql` một lần, **sau** v10 và v11. F
 4. Bấm **Publish**. Bài đã đăng sửa được (tiêu đề, nội dung), ghim hoặc xóa. Xóa bài sẽ xóa luôn ảnh trong kho.
 
 **Lưu ý:** "mọi người" ở đây là **thành viên Supreme** (người duy nhất đọc được diễn đàn). Hệ thống chưa gửi email hay thông báo đẩy; nhắc nhở hiện trong website khi họ mở trang. Bài của admin không bao giờ bị dọn sau 30 ngày.
+
+## 16. Gói 6 tháng và mức giá VND mới (bản tiếng Việt giống bản tiếng Anh)
+Bản tiếng Việt giờ có 3 gói, 3 hạng: **Bạc (3 tháng), Vàng (6 tháng), Kim cương (12 tháng)**, cùng cấu trúc với bản tiếng Anh (thẻ gói theo màu hạng, thẻ Kim cương to nhất, bảng so sánh, câu hỏi thường gặp).
+
+**Thứ tự làm (quan trọng):**
+1. Supabase, Edge Functions: dán lại code mới của **create-payment** và **payos-webhook** (đã hỗ trợ gói 6 tháng), Deploy (giữ Verify JWT tắt).
+2. SQL Editor: chạy `supabase/schema-v14-vnd-6month.sql`. File này thêm giá 6 tháng và đặt lại mức giá mới. Chạy lại không ghi đè giá bạn đã chỉnh.
+3. Chưa làm bước 1 và 2 thì web tiếng Việt vẫn chạy bình thường với 2 gói (3 và 12 tháng), không có lỗi.
+
+**Mức giá mới (sửa được trong trang quản trị, tab Giá và khuyến mãi):**
+| Gói | Giá bán | Niêm yết (chỉ dùng khi bạn đặt hạn khuyến mãi thật) |
+|---|---|---|
+| 3 tháng (Bạc) | 249.000 đ | 299.000 đ |
+| 6 tháng (Vàng) | 449.000 đ | 549.000 đ |
+| 12 tháng (Kim cương) | 799.000 đ | 999.000 đ |
+Chưa đặt ngày kết thúc khuyến mãi thì khách trả giá bán và trang **không** hiện giá gạch hay đồng hồ đếm ngược.
+
+**Ô đồng ý** đã rút gọn còn một dòng: "Tôi chấp nhận mọi điều khoản, chính sách và quy định hoàn tiền" kèm liên kết Điều khoản.
+
+**Công tắc PayPal:** chạy `schema-v13-paypal-switch.sql`, rồi trong trang quản trị, tab Giá và khuyến mãi, bật "Bật thanh toán PayPal cho khách". Mặc định TẮT (khách tiếng Anh chỉ thấy "Notify me"). Bạn luôn thử được với `account.html?paytest=1`.
+
+## 17. Tài liệu cấp cao theo hạng
+Chạy `supabase/schema-v15-tiered-docs.sql` một lần (sau v10). Rồi trong trang quản trị, tab Tài liệu, sửa một tài liệu, chọn **Cấp truy cập**:
+- **Tất cả các gói:** mọi thành viên có gói đều đọc (như trước).
+- **Gold trở lên:** gói 6 tháng và 12 tháng.
+- **Chỉ Diamond:** chỉ gói 12 tháng.
+
+Máy chủ kiểm soát việc này: gói thấp hơn không tải được tệp PDF kể cả khi biết đường dẫn. Người mua **lẻ** một tài liệu vẫn đọc được tài liệu đó. Admin đọc được tất cả. Gói cũ chưa có hạng được coi là Bạc (an toàn).
+
+Đặc quyền Kim cương hiển thị trên trang bán hàng là các điều có thật: tài liệu cấp cao chỉ dành cho Kim cương, gồm cả tài liệu cấp Vàng, nhận diện nổi bật nhất, giá mỗi tháng thấp nhất khóa trong 12 tháng. Khi chưa có tài liệu cấp Kim cương nào, trang nói thẳng "chưa có", không bịa số.

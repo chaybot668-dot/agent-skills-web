@@ -33,7 +33,7 @@ export async function verifyWebhook(body: any, checksumKey: string): Promise<boo
   const expect = await hmacHex(checksumKey, dataSigString(body.data));
   return safeEqual(expect, String(body.signature).toLowerCase());
 }
-export const PLAN_DAYS: Record<string, number> = { m3: 90, y1: 365 };
+export const PLAN_DAYS: Record<string, number> = { m3: 90, m6: 183, y1: 365 };
 
 // Tính ngày hết hạn mới: nếu còn hạn thì cộng thêm vào ngày hết hạn hiện tại (gia hạn), nếu không thì tính từ bây giờ.
 export function newExpiry(existing: string | null | undefined, days: number, now = Date.now()): string {

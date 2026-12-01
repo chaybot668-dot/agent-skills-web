@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import * as cp from "../functions/create-payment/index.ts";
 import * as wh from "../functions/payos-webhook/index.ts";
 
-const offer = { promo_end: "2026-12-31", promo_cap: 100, price_m3_sale: 268000, price_m3_list: 668000, price_y1_sale: 368000, price_y1_list: 1268000 };
+const offer = { promo_end: "2026-12-31", promo_cap: 100, price_m3_sale: 268000, price_m3_list: 668000, price_m6_sale: 449000, price_m6_list: 549000, price_y1_sale: 368000, price_y1_list: 1268000 };
 const T = (iso) => new Date(iso).getTime();
 // --- giá do máy chủ quyết định ---
 assert.equal(cp.planAmount("y1", offer, 37, T("2026-12-20T10:00:00+07:00")), 368000, "đang ưu đãi");
@@ -16,6 +16,12 @@ assert.equal(cp.planAmount("m3", { ...offer, promo_end: null, promo_cap: null },
 assert.equal(cp.planAmount("y1", { ...offer, promo_end: "2026-01-01" }, 0, T("2026-06-01T00:00:00+07:00")), 1268000, "có hạn đã qua -> giá niêm yết");
 assert.equal(cp.planAmount("y1", { ...offer, promo_cap: null }, 5000, T("2026-12-20T00:00:00+07:00")), 368000, "không giới hạn suất");
 assert.throws(() => cp.planAmount("zzz", offer, 0));
+// gói 6 tháng (VND)
+assert.equal(cp.planAmount("m6", offer, 10, T("2026-12-20T10:00:00+07:00")), 449000, "6 tháng đang ưu đãi");
+assert.equal(cp.planAmount("m6", offer, 100, T("2026-12-20T10:00:00+07:00")), 549000, "6 tháng hết suất -> niêm yết");
+assert.equal(cp.planAmount("m6", { ...offer, promo_end: null }, 0), 449000, "6 tháng không hạn -> giá bán");
+assert.throws(() => cp.planAmount("m6", { ...offer, price_m6_sale: undefined, price_m6_list: undefined }, 0), /not configured/, "chưa chạy v14 -> không bán 6 tháng với giá lạ");
+assert.equal(cp.PLAN_DAYS.m6, 183); assert.equal(wh.PLAN_DAYS.m6, 183, "webhook cấp đúng 183 ngày cho gói 6 tháng");
 // --- mã đơn: số nguyên an toàn, khác nhau ---
 const codes = new Set(); const t0 = Date.now(); for (let i = 0; i < 2000; i++) codes.add(cp.newOrderCode(t0 + i, Math.random()));
 for (const c of codes) { assert.ok(Number.isSafeInteger(c)); }

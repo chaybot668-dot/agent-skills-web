@@ -16,8 +16,9 @@
   /* GÓI THÀNH VIÊN. list = giá niêm yết, sale = giá bán thật. Chỉ hiện giá gạch khi giá niêm yết là giá bạn THỰC SỰ từng/đang áp dụng.
      buy để trống = nút hiện "Sắp mở"; điền đường dẫn thanh toán thật khi sẵn sàng. USD là quy đổi gần đúng, hãy chỉnh theo cổng thanh toán. */
   const PLANS = [
-    { id: "m3", days: 90, months: 3, list: { vi: 668000, en: 26 }, sale: { vi: 268000, en: 10 } },
-    { id: "y1", days: 365, months: 12, list: { vi: 1268000, en: 49 }, sale: { vi: 368000, en: 14 } },
+    { id: "m3", days: 90, months: 3, list: { vi: 299000, en: 12 }, sale: { vi: 249000, en: 10 } },
+    { id: "m6", days: 183, months: 6, list: { vi: 549000, en: 22 }, sale: { vi: 449000, en: 18 } },
+    { id: "y1", days: 365, months: 12, list: { vi: 999000, en: 40 }, sale: { vi: 799000, en: 32 } },
   ];
   /* GÓI CHO KHÁCH NÓI TIẾNG ANH (USD). sale = giá bán; list = giá niêm yết (null = không có, không hiện giá gạch).
      Giá sửa được trong trang quản trị (bảng public.offer); các số dưới đây chỉ là mặc định khi chưa có bảng. */
@@ -37,8 +38,8 @@
   let testPay = false;
   try { if (new URLSearchParams(location.search).get("paytest") === "1") sessionStorage.setItem("wc_paytest", "1"); testPay = sessionStorage.getItem("wc_paytest") === "1"; } catch (e) { }
   const payOn = () => PAYMENTS.enabled || testPay;
-  const PAYPAL = { enabled: false, fn: "paypal-pay" };   // bật true khi đã deploy hàm paypal-pay và thử xong ở sandbox; ?paytest=1 để thử riêng
-  const ppOn = () => PAYPAL.enabled || testPay;
+  const PAYPAL = { enabled: false, remote: false, fn: "paypal-pay" };   // bật true khi đã deploy hàm paypal-pay và thử xong ở sandbox; ?paytest=1 để thử riêng
+  const ppOn = () => PAYPAL.enabled || PAYPAL.remote || testPay;
   const ALL_ID = "plan-all";   // dòng quyền đặc biệt: người có dòng này (còn hạn) mở được toàn bộ kho
   /* KHUYẾN MÃI THẬT (không có đồng hồ giả, không có số suất giả):
      end  = "YYYY-MM-DD" ngày kết thúc THẬT (giờ Việt Nam). Để "" = không có khuyến mãi: chỉ hiện giá bán, không gạch giá, không đếm ngược.
@@ -131,11 +132,17 @@
   };
   Object.assign(T.vi, {"upEy": "Trở thành thành viên", "upH": "Mở toàn bộ kho tri thức với gói 12 tháng: chỉ {x}.", "upLead": "Một khoản nhỏ mỗi ngày để học đều đặn. Tri thức tích lũy theo thời gian, và trong suốt thời hạn gói bạn mở được toàn bộ kho.", "offer": "Ưu đãi ra mắt", "offerUntil": "đến", "save": "Tiết kiệm", "listPrice": "Giá niêm yết", "best": "Giá trị tốt nhất", "pn3": "Gói 3 tháng", "pn12": "Gói 12 tháng", "per3": "3 tháng", "per12": "12 tháng", "pickPlan": "Chọn gói", "renew": "Gia hạn gói", "signToPick": "Đăng nhập để chọn gói", "payNote": "Thanh toán sẽ mở sớm. Nút chọn gói sẽ sáng lên khi sẵn sàng.", "inc1": "Toàn bộ tài liệu trong kho thành viên", "inc2": "Tài liệu mới thêm vào kho trong thời hạn gói đều mở cho bạn", "inc3": "Trình xem bảo mật, đọc trên mọi thiết bị", "inc4": "Tài liệu bạn đã mua lẻ vẫn thuộc về bạn", "tlT": "Học đều quan trọng hơn học nhiều", "tl1t": "Tháng 1", "tl1d": "Dựng nền: ngân sách, quỹ khẩn cấp và các quy tắc cốt lõi.", "tl3t": "Tháng 3", "tl3d": "Có quy trình: phân bổ vốn, quản trị rủi ro và nhật ký đầu tư.", "tl12t": "Tháng 12", "tl12d": "Thành thói quen: tri thức tích lũy, quyết định bình tĩnh qua nhiều chu kỳ thị trường.", "tlNote": "Đây là lộ trình học gợi ý. Không tài liệu nào bảo đảm kết quả đầu tư.", "clearT": "Minh bạch trước khi bạn mua", "yesT": "Bạn nhận được", "noT": "Bạn không nhận được", "y1": "Toàn bộ tài liệu của kho trong thời hạn gói", "y2": "Quyền đọc trên trình xem bảo mật", "y3": "Tài liệu mới được bổ sung theo thời gian", "n1": "Tín hiệu mua bán hoặc lời khuyên đầu tư cá nhân", "n2": "Bất kỳ cam kết nào về lợi nhuận hay kết quả đầu tư", "n3": "Quyền tải tệp về máy hay chia sẻ cho người khác", "refundYes": "Hoàn tiền trong {n} ngày nếu bạn không hài lòng.", "refundNo": "Giá, phương thức thanh toán và điều kiện hoàn tiền hiển thị ở bước thanh toán, trước khi bạn trả tiền.", "u1": "Hết hạn gói thì sao?", "ua1": "Quyền theo gói kết thúc khi hết hạn. Tài liệu bạn đã mua lẻ vẫn giữ nguyên. Bạn có thể gia hạn bất cứ lúc nào.", "cmpSum": "Tổng giá lẻ của {n} tài liệu hiện có là {x}. Gói 12 tháng chỉ {y}, và còn nhận thêm tài liệu mới.", "xsell": "Hoặc mở toàn bộ kho cả năm: chỉ", "banner": "Gói 12 tháng mở toàn bộ kho, chỉ", "bannerBtn": "Xem gói", "memT": "Bạn đang là thành viên", "memUntil": "Quyền truy cập toàn bộ kho đến", "memNone": "Quyền truy cập toàn bộ kho không giới hạn thời gian", "plan": "Thành viên", "yourPlan": "Gói của bạn", "endT": "Thích tài liệu này?", "endD": "Gói 12 tháng mở toàn bộ kho, chỉ", "endBtn": "Xem gói thành viên", "perDay": "khoảng {x} mỗi ngày", "perMonth": "khoảng {x} mỗi tháng", "gap": "Gói 12 tháng chỉ hơn gói 3 tháng {x}, nhưng dài hơn thêm 9 tháng."});
   Object.assign(T.en, {"upEy": "Become a member", "upH": "Unlock the whole knowledge library with the 12-month plan: {x}.", "upLead": "A small daily amount for steady learning. Knowledge compounds over time, and throughout your plan you can open the entire library.", "offer": "Launch offer", "offerUntil": "until", "save": "Save", "listPrice": "List price", "best": "Best value", "pn3": "3-month plan", "pn12": "12-month plan", "per3": "3 months", "per12": "12 months", "pickPlan": "Choose plan", "renew": "Renew plan", "signToPick": "Sign in to choose a plan", "payNote": "Payments will open soon. The plan buttons will light up when ready.", "inc1": "The entire member library", "inc2": "New documents added during your plan are open to you", "inc3": "Secure viewer, readable on any device", "inc4": "Documents you bought separately stay yours", "tlT": "Steady beats a lot", "tl1t": "Month 1", "tl1d": "Build the base: budgeting, an emergency fund and the core rules.", "tl3t": "Month 3", "tl3d": "Have a process: capital allocation, risk management and an investing journal.", "tl12t": "Month 12", "tl12d": "Make it a habit: knowledge that compounds and calm decisions through market cycles.", "tlNote": "This is a suggested learning path. No document guarantees an investment result.", "clearT": "Clear before you buy", "yesT": "What you get", "noT": "What you do not get", "y1": "The whole library for the length of your plan", "y2": "Reading access in the secure viewer", "y3": "New documents added over time", "n1": "Buy or sell signals or personal investment advice", "n2": "Any promise of profit or investment results", "n3": "The right to download files or share them with others", "refundYes": "Money back within {n} days if you are not satisfied.", "refundNo": "Price, payment methods and refund conditions are shown at checkout, before you pay.", "u1": "What happens when my plan ends?", "ua1": "Plan access ends at expiry. Documents you bought separately stay yours. You can renew at any time.", "cmpSum": "The documents currently available add up to {x} bought one by one ({n} documents). The 12-month plan is just {y}, and it also adds new documents.", "xsell": "Or unlock the whole library for a year: just", "banner": "The 12-month plan unlocks the whole library, just", "bannerBtn": "See plans", "memT": "You are a member", "memUntil": "Access to the whole library until", "memNone": "Access to the whole library with no end date", "plan": "Member", "yourPlan": "Your plan", "endT": "Enjoying this document?", "endD": "The 12-month plan unlocks the whole library, just", "endBtn": "See membership plans", "perDay": "about {x} a day", "perMonth": "about {x} a month", "gap": "The 12-month plan costs just {x} more than the 3-month plan, for 9 extra months."});
-  Object.assign(T.vi, {"promoEnds": "Ưu đãi ra mắt kết thúc sau", "ended": "Ưu đãi đã kết thúc. Giá hiện tại là giá niêm yết.", "seatsLeft": "Còn {n}/{c} suất ưu đãi", "seatsCap": "Giới hạn {c} suất ưu đãi", "seatsGone": "Đã hết suất ưu đãi", "revert": "Sau ưu đãi, giá trở lại {p}.", "refundPolicy": "Chính sách hoàn tiền: không hoàn tiền sau khi quyền truy cập được mở, vì đây là sản phẩm số cung cấp ngay. Ngoại lệ duy nhất: trường hợp pháp luật bắt buộc, hoặc lỗi thanh toán do chúng tôi gây ra (ví dụ bị trừ tiền hai lần, hoặc đã trả tiền nhưng không được mở quyền và chúng tôi không khắc phục được).", "termsLink": "Xem Điều khoản", "ackLabel": "Tôi hiểu đây là sản phẩm số, quyền truy cập mở ngay và không hoàn tiền (trừ các ngoại lệ nêu trong Điều khoản).", "ackNeed": "Vui lòng tích ô xác nhận trước khi thanh toán.", "nr": "Không hoàn tiền"});
-  Object.assign(T.en, {"promoEnds": "Launch offer ends in", "ended": "The offer has ended. Today's price is the list price.", "seatsLeft": "{n} of {c} offer spots left", "seatsCap": "Limited to {c} offer spots", "seatsGone": "Offer spots are gone", "revert": "After the offer, the price returns to {p}.", "refundPolicy": "Refund policy: no refunds once access has been opened, because this is a digital product delivered immediately. The only exceptions: where the law requires it, or a payment error on our side (for example a double charge, or you paid but access was not opened and we could not fix it).", "termsLink": "See Terms", "ackLabel": "I understand this is a digital product, access opens immediately and it is non-refundable (except the exceptions in the Terms).", "ackNeed": "Please tick the confirmation box before paying.", "nr": "Non-refundable"});
+  Object.assign(T.vi, {"promoEnds": "Ưu đãi ra mắt kết thúc sau", "ended": "Ưu đãi đã kết thúc. Giá hiện tại là giá niêm yết.", "seatsLeft": "Còn {n}/{c} suất ưu đãi", "seatsCap": "Giới hạn {c} suất ưu đãi", "seatsGone": "Đã hết suất ưu đãi", "revert": "Sau ưu đãi, giá trở lại {p}.", "refundPolicy": "Sản phẩm số mở ngay khi thanh toán nên không hoàn tiền, trừ khi pháp luật yêu cầu hoặc do lỗi thanh toán từ phía chúng tôi.", "termsLink": "Xem Điều khoản", "ackLabel": "Tôi chấp nhận mọi điều khoản, chính sách và quy định hoàn tiền.", "ackNeed": "Vui lòng tích đồng ý để tiếp tục.", "nr": "Không hoàn tiền"});
+  Object.assign(T.en, {"promoEnds": "Launch offer ends in", "ended": "The offer has ended. Today's price is the list price.", "seatsLeft": "{n} of {c} offer spots left", "seatsCap": "Limited to {c} offer spots", "seatsGone": "Offer spots are gone", "revert": "After the offer, the price returns to {p}.", "refundPolicy": "Digital product, access opens immediately: no refunds, except where the law requires it or if we made a payment error.", "termsLink": "See Terms", "ackLabel": "I accept all terms, policies and the refund policy.", "ackNeed": "Please tick the box to continue.", "nr": "Non-refundable"});
   Object.assign(T.vi, {"creating": "Đang tạo đơn…", "priceMismatch": "Giá vừa thay đổi. Vui lòng tải lại trang rồi thử lại. Chưa có khoản nào bị trừ.", "payErr": "Không tạo được đơn thanh toán. Vui lòng thử lại.", "alreadyOwned": "Bạn đã sở hữu tài liệu này.", "intlSoon": "Thanh toán quốc tế sắp mở", "intlNote": "Hiện thanh toán qua chuyển khoản ngân hàng Việt Nam (VND). Thanh toán quốc tế sẽ mở sau.", "payWait": "Đang xác nhận thanh toán của bạn… Vui lòng không đóng trang.", "payOk": "Thanh toán thành công. Quyền truy cập của bạn đã được mở.", "paySlow": "Thanh toán của bạn đang được xử lý. Quyền truy cập sẽ mở trong ít phút. Nếu quá lâu, hãy liên hệ chúng tôi kèm mã đơn {c}.", "payCancel": "Bạn đã hủy thanh toán.", "payIssue": "Đơn {c} có vấn đề. Vui lòng liên hệ chúng tôi kèm mã đơn này."});
   Object.assign(T.en, {"creating": "Creating order…", "priceMismatch": "The price just changed. Please reload the page and try again. You have not been charged.", "payErr": "Could not create the payment order. Please try again.", "alreadyOwned": "You already own this document.", "intlSoon": "International payments coming soon", "intlNote": "Payment is currently by Vietnamese bank transfer (VND). International payments will open later.", "payWait": "Confirming your payment… Please do not close this page.", "payOk": "Payment received. Your access is now open.", "paySlow": "Your payment is being processed. Access will open within a few minutes. If it takes too long, contact us with order code {c}.", "payCancel": "You cancelled the payment.", "payIssue": "Order {c} has a problem. Please contact us with this order code."});
   Object.assign(T.en, {"eyebrow": "Member area", "h1": "The investing library for people who think in decades.", "lead": "Plain-English guides, frameworks and templates on capital allocation, risk and market cycles, written for education. Sign in to read what you own and see what else is inside.", "b1t": "Frameworks, not hot takes", "b1d": "Step-by-step guides for allocating capital, sizing risk and reading market cycles.", "b2t": "Read anywhere, safely", "b2d": "A secure online viewer on any device. Your email is faintly marked on every page.", "b3t": "Buy one or unlock all", "b3d": "Pick the single document you need, or open the entire library with a plan.", "b4t": "A library that keeps growing", "b4d": "New documents are added over time. While your plan is active, they open automatically.", "s1t": "Sign in", "s1d": "One click with Google. No new password.", "s2t": "Choose your access", "s2d": "A single document, or a plan for the whole library.", "s3t": "Start reading", "s3d": "Access opens for the exact email you signed in with.", "waitOk": "You are on the list. We will let you know as soon as checkout opens."});
+  Object.assign(T.vi, {"upTo": "Nâng lên hạng {r}", "only_y1": "Chỉ dành cho Kim cương", "only_m6": "Từ hạng Vàng trở lên", "privT": "Đặc quyền Kim cương", "privCmp": "Mỗi hạng mở ra điều gì", "privDocs": "Tài liệu tiêu chuẩn", "privGold": "Tài liệu cấp Vàng", "privDia": "Tài liệu cấp cao chỉ dành cho Kim cương", "privView": "Trình xem bảo mật trên mọi thiết bị", "privLook": "Nhận diện hạng trên tài khoản và menu", "privMo": "Giá mỗi tháng", "diaN": "Hiện có {n} tài liệu cấp Kim cương.", "diaNone": "Chưa có tài liệu cấp Kim cương nào được đăng; chúng sẽ xuất hiện ở đây khi có.", "look_m3": "Ánh bạc", "look_m6": "Quầng vàng", "look_y1": "Viền ngũ sắc chuyển động"});
+  Object.assign(T.en, {"upTo": "Upgrade to {r}", "only_y1": "Diamond only", "only_m6": "Gold and above", "privT": "Diamond privileges", "privCmp": "What each rank unlocks", "privDocs": "Standard documents", "privGold": "Gold-level documents", "privDia": "Advanced Diamond-only documents", "privView": "Secure viewer on any device", "privLook": "Rank identity on your account and menu", "privMo": "Price per month", "diaN": "{n} Diamond-level document(s) available now.", "diaNone": "No Diamond-level documents have been published yet; they will appear here when they are.", "look_m3": "Silver shine", "look_m6": "Gold glow", "look_y1": "Animated iridescent border"});
+  Object.assign(T.vi, {"pn6": "Gói 6 tháng", "per6": "6 tháng"});
+  Object.assign(T.en, {"pn6": "6-month plan", "per6": "6 months"});
+  Object.assign(T.vi, {"payDown": "Thanh toán đang tạm thời không khả dụng. Vui lòng thử lại sau ít phút.", "fit_m3": "Dùng thử toàn bộ thư viện để xem có hợp với bạn.", "fit_m6": "Đủ dài để hình thành một nhịp học đều đặn.", "fit_y1": "Trọn một năm để thành thói quen, giá mỗi tháng thấp nhất.", "rankOn": "Hạng {r} trên tài khoản của bạn", "saveMo": "Tiết kiệm {p}% mỗi tháng so với gói 3 tháng"});
+  Object.assign(T.en, {"payDown": "Payment is temporarily unavailable. Please try again in a few minutes.", "fit_m3": "Try the whole library and see if it fits you.", "fit_m6": "Long enough to build a steady learning routine.", "fit_y1": "A full year to make it a habit, at the lowest price per month.", "rankOn": "{r} rank on your account", "saveMo": "Save {p}% per month vs the 3-month plan"});
   Object.assign(T.vi, {"rk_admin": "ADMIN", "adminT": "Quản trị viên", "adminD": "Toàn quyền: mọi tài liệu, diễn đàn, đơn hàng, thành viên và giá bán.", "adminPanel": "Bảng điều khiển", "adminPost": "Đăng bài mới", "adminForum": "Vào Supreme Lounge", "adminFull": "Bạn là ADMIN: toàn quyền với mọi phần của website, không giới hạn thời gian.", "tagged": "ADMIN đã gắn tag bạn trong {n} bài chưa xem", "taggedGo": "Xem ngay"});
   Object.assign(T.en, {"rk_admin": "ADMIN", "adminT": "Administrator", "adminD": "Full control: every document, the forum, orders, members and pricing.", "adminPanel": "Control panel", "adminPost": "Create a post", "adminForum": "Enter the Supreme Lounge", "adminFull": "You are the ADMIN: full control over every part of the website, with no time limit.", "tagged": "ADMIN tagged you in {n} unread post(s)", "taggedGo": "Read now"});
   Object.assign(T.vi, {"spT": "Supreme Lounge", "spD": "Diễn đàn riêng: thông báo từ WISTONE CAPITAL và thảo luận giữa các thành viên Supreme.", "spEnter": "Vào Supreme Lounge", "spLocked": "Chỉ dành cho thành viên Supreme", "spLearn": "Xem chi tiết", "spPill": "Supreme"});
@@ -195,9 +202,16 @@
     return d <= 100 ? "m3" : d <= 190 ? "m6" : "y1";
   }
   const rkName = k => t("rk_" + k);
+  /* Tài liệu cấp cao: min_tier = "m6" (Gold trở lên) hoặc "y1" (chỉ Diamond). Máy chủ cưỡng chế (schema-v15); đây chỉ là hiển thị. Mua lẻ thì đọc được đúng tài liệu đã mua. */
+  const RANK = { none: 0, m3: 1, m6: 2, y1: 3, admin: 9 };
+  const tierOK = p => (RANK[p.min_tier] || 0) <= (RANK[tierNow()] || 0);
+  const canRead = p => !p.sample && (owned.has(p.id) || (hasAll() && tierOK(p)));
+  const tierLockedDoc = p => hasAll() && !owned.has(p.id) && !p.sample && !tierOK(p);
+  const ackText = () => esc(t("ackLabel")) + ` <a href="terms.html" target="_blank" rel="noopener">${esc(t("termsLink"))}</a>`;
   const fprice = () => (lang() === "vi" ? fm(priceNow(featured())) : usd(enPrice(enOf("y1"))));
   const fday = () => (lang() === "vi" ? perDay(featured()) : fill(t("perDay"), { x: usd2(enPrice(enOf("y1")) / 365) }));
   const featured = () => PLANS.find(p => p.id === "y1") || PLANS[PLANS.length - 1];
+  const viPlans = () => PLANS.filter(p => p.id !== "m6" || vi6);
   const countdown = () => `<b class="mb-count" aria-live="off"></b>`;
   const seatsHtml = mode => {
     if (!(PROMO.cap > 0) || !(promoOn() || seatsGone())) return "";
@@ -206,21 +220,24 @@
     return `<p class="mb-seats"><span>${esc(fill(t("seatsCap"), { c: PROMO.cap }))}</span></p>`;
   };
   function planCard(pl, mode) {
-    const best = pl.id === "y1", name = t(pl.id === "m3" ? "pn3" : "pn12"), per = t(pl.id === "m3" ? "per3" : "per12");
+    const best = pl.id === "y1", name = t("pn" + pl.months), per = t("per" + pl.months);
     const payable = payOn() && lang() === "vi";
     let cta;
     if (mode === "guest") cta = `<button type="button" class="btn ${best ? "btn-primary" : "btn-ghost"} js-google">${esc(t("signToPick"))}</button>`;
     else if (payable) cta = `<button type="button" class="btn btn-primary mb-buy" data-pay="${pl.id}">${esc(t(hasAll() ? "renew" : "pickPlan"))} · ${esc(fm(priceNow(pl)))}</button>`;
     else cta = `<button type="button" class="btn btn-ghost" disabled>${esc(t(payOn() ? "intlSoon" : "soon"))}</button>`;
-    const inc = ["inc1", "inc2", "inc3", "inc4"].map(k => `<li>${CHECK}<span>${esc(t(k))}</span></li>`).join("");
+    const incList = (pl.id === "m3" ? ["Toàn bộ tài liệu tiêu chuẩn trong kho thành viên", "Tài liệu mới thêm vào kho trong thời hạn gói đều mở cho bạn", "Trình xem bảo mật, đọc trên mọi thiết bị", "Tài liệu bạn đã mua lẻ vẫn thuộc về bạn"] : pl.id === "m6" ? ["Toàn bộ tài liệu tiêu chuẩn trong kho thành viên", "Tài liệu cấp Vàng", "Tài liệu mới thêm vào kho trong thời hạn gói đều mở cho bạn", "Trình xem bảo mật, đọc trên mọi thiết bị", "Tài liệu bạn đã mua lẻ vẫn thuộc về bạn"] : ["Mọi tài liệu trong kho, gồm cả tài liệu cấp cao chỉ dành cho Kim cương", "Tài liệu mới thêm vào kho trong thời hạn gói đều mở cho bạn", "Trình xem bảo mật, đọc trên mọi thiết bị", "Tài liệu bạn đã mua lẻ vẫn thuộc về bạn"]).concat([fill(t("rankOn"), { r: rkName(pl.id) })]);
+    const inc = incList.map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join("");
     const tag = promoOn() ? `<p class="mb-up-tag">${esc(t("offer"))}</p>` : (endMs() > 0 ? `<p class="mb-up-tag is-off">${esc(t("ended").split(".")[0])}</p>` : "");
     const was = showStrike() ? `<p class="mb-up-was"><span class="sr-only">${esc(t("listPrice"))}: </span><del>${esc(fm(pl.list))}</del><span class="mb-off">${esc(t("save"))} ${pctOff(pl)}%</span></p>` : "";
     const revert = promoOn() && best ? `<p class="mb-revert">${esc(fill(t("revert"), { p: fm(pl.list) }))}</p>` : "";
-    return `<li class="mb-up-plan${best ? " is-best" : ""}">${best ? `<span class="mb-ribbon">${esc(t("best"))}</span>` : ""}
-      ${tag}<h3>${esc(name)}</h3><p class="mb-rank-chip" data-t="${pl.id}">${gem(pl.id, 14)}<span>${esc(rkName(pl.id))}</span></p>${was}
+    const p3 = priceNow(PLANS[0]).vi, price = priceNow(pl).vi, moPct = pl.id === "m3" ? 0 : Math.round((1 - (price / pl.months) / (p3 / 3)) * 100);
+    const save = moPct > 0 ? `<p class="mb-up-save">${esc(fill(t("saveMo"), { p: moPct }))}</p>` : "";
+    return `<li class="mb-up-plan${best ? " is-best" : ""}" data-t="${pl.id}">${best ? `<span class="mb-ribbon">${esc(t("best"))}</span>` : ""}
+      ${tag}<h3>${esc(name)}</h3><p class="mb-rank-chip" data-t="${pl.id}">${gem(pl.id, 14)}<span>${esc(rkName(pl.id))}</span></p><p class="mb-up-fit">${esc(t("fit_" + pl.id))}</p>${was}
       <p class="mb-up-price">${esc(fm(priceNow(pl)))}<small> / ${esc(per)}</small></p>
       <p class="mb-up-day">${best ? `<b>${esc(perDay(pl))}</b> · ` : ""}${esc(perMonth(pl))}</p>${revert}${best ? seatsHtml(mode) : ""}
-      <ul class="mb-up-list">${inc}</ul>${cta}</li>`;
+      ${save}<ul class="mb-up-list">${inc}</ul>${best ? privBox() : ""}${cta}</li>`;
   }
 
   /* ---------- TRANG BÁN HÀNG TIẾNG ANH (nội dung viết riêng, giá USD, 3 gói) ---------- */
@@ -249,15 +266,17 @@
   }
   function enCard(pl, mode) {
     const best = pl.id === "y1", price = enPrice(pl);
-    const perks = ["Every document in the member library", "New documents added during your plan", "Secure online viewer on any device", "Price locked for the full term"].map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join("");
+    const perks = (pl.id === "m3" ? ["Every standard document in the member library", "New documents added during your plan", "Secure online viewer on any device", "Price locked for the full term", fill(t("rankOn"), { r: rkName(pl.id) })] : pl.id === "m6" ? ["Every standard document in the member library", "Gold-level documents", "New documents added during your plan", "Secure online viewer on any device", "Price locked for the full term", fill(t("rankOn"), { r: rkName(pl.id) })] : ["Every document in the library, including Diamond-only advanced documents", "New documents added during your plan", "Secure online viewer on any device", "Price locked for the full term", fill(t("rankOn"), { r: rkName(pl.id) })]).map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join("");
     const tag = promoOn() && pl.list != null ? `<p class="mb-up-tag">Founding-member price</p>` : (enEnded() && pl.list != null ? `<p class="mb-up-tag is-off">Founding offer ended</p>` : "");
     const was = enStrike(pl) ? `<p class="mb-up-was"><span class="sr-only">List price: </span><del>${esc(usd(pl.list))}</del><span class="mb-off">Save ${Math.round((1 - pl.sale / pl.list) * 100)}%</span></p>` : "";
     const revert = best && promoOn() && pl.list != null ? `<p class="mb-revert">After the offer ends, this plan is ${esc(usd(pl.list))}.</p>` : "";
-    return `<li class="mb-up-plan${best ? " is-best" : ""}">${best ? `<span class="mb-ribbon">Best value</span>` : ""}${tag}
-      <h3>${pl.months} months</h3><p class="mb-rank-chip" data-t="${pl.id}">${gem(pl.id, 14)}<span>${esc(rkName(pl.id))}</span></p>${was}
+    const p3 = enPrice(enOf("m3")), moPct = pl.id === "m3" ? 0 : Math.round((1 - (price / pl.months) / (p3 / 3)) * 100);
+    const save = moPct > 0 ? `<p class="mb-up-save">${esc(fill(t("saveMo"), { p: moPct }))}</p>` : "";
+    return `<li class="mb-up-plan${best ? " is-best" : ""}" data-t="${pl.id}">${best ? `<span class="mb-ribbon">Best value</span>` : ""}${tag}
+      <h3>${pl.months} months</h3><p class="mb-rank-chip" data-t="${pl.id}">${gem(pl.id, 14)}<span>${esc(rkName(pl.id))}</span></p><p class="mb-up-fit">${esc(t("fit_" + pl.id))}</p>${was}
       <p class="mb-up-price">${esc(usd(price))}<small> one-time</small></p>
       <p class="mb-up-day">${best ? `<b>about ${esc(usd2(price / pl.days))} a day</b> · ` : ""}${esc(usd2(price / pl.months))} a month</p>${revert}${best ? seatsHtml(mode) : ""}
-      <ul class="mb-up-list">${perks}</ul>${enCta(pl, mode)}</li>`;
+      ${save}<ul class="mb-up-list">${perks}</ul>${best ? privBox() : ""}${enCta(pl, mode)}</li>`;
   }
   function upsellBlockEN(mode) {
     const m3 = enOf("m3"), m6 = enOf("m6"), y1 = enOf("y1"), p3 = enPrice(m3), p6 = enPrice(m6), p12 = enPrice(y1);
@@ -277,7 +296,7 @@
       .map(([pl, vs, pm, pd]) => `<tr${pl.id === "y1" ? ' class="is-best"' : ""}><td><b>${pl.months} months</b></td><td>${esc(usd(enPrice(pl)))}</td><td>${esc(pm)}</td><td>${esc(pd)}</td><td>${esc(vs)}</td></tr>`).join("");
     const path = [["Month 1", "Lay the base: budgeting, an emergency fund and the core rules."], ["Month 3", "Build a process: capital allocation, position sizing and a decision journal."], ["Month 6", "Stress-test it: market cycles, drawdowns and your own behavior."], ["Month 12", "Make it a habit: decisions you can explain, in any market."]]
       .map(([a, b]) => `<li class="mb-tl-i"><b>${a}</b><p>${esc(b)}</p></li>`).join("");
-    const yes = ["Every document in the member library for the whole term", "A secure viewer: read online, on any device", "New documents as we add them"].map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join("");
+    const yes = ["Every document available at your rank for the whole term", "A secure viewer: read online, on any device", "New documents as we add them"].map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join("");
     const no = ["Buy or sell signals or personal investment advice", "Any promise of profit or investment results", "Downloads, or the right to share documents with others"].map(x => `<li><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>${esc(x)}</span></li>`).join("");
     const faq = [
       ["Is this financial advice?", "No. Everything here is educational. We do not give personalized advice or signals, and investing involves risk, including the loss of some or all of your capital."],
@@ -286,7 +305,7 @@
       ["What happens when my plan ends?", "Plan access ends at expiry. Documents you bought separately stay yours. You can renew at any time."],
       ["Which currency and payment methods?", "Prices are in US dollars. Payment methods are shown at checkout, before you pay."],
     ].map(([q, a]) => `<details class="mb-q"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
-    const ackBox = mode === "member" && enPay() ? `<div class="mb-ack-w"><label class="mb-ack"><input type="checkbox" id="mbAck"${ack ? " checked" : ""}><span>${esc(t("ackLabel"))}</span></label><p class="mb-ack-err" role="alert" hidden>${esc(t("ackNeed"))}</p>${payErr ? `<p class="mb-err" id="mbPayErr" role="alert">${esc(payErr)}</p>` : ""}</div>` : (payErr ? `<p class="mb-err" id="mbPayErr" role="alert">${esc(payErr)}</p>` : "");
+    const ackBox = mode === "member" && enPay() ? `<div class="mb-ack-w"><label class="mb-ack"><input type="checkbox" id="mbAck"${ack ? " checked" : ""}><span>${ackText()}</span></label><p class="mb-ack-err" role="alert" hidden>${esc(t("ackNeed"))}</p>${payErr ? `<p class="mb-err" id="mbPayErr" role="alert">${esc(payErr)}</p>` : ""}</div>` : (payErr ? `<p class="mb-err" id="mbPayErr" role="alert">${esc(payErr)}</p>` : "");
     const noPay = mode === "member" && !enPay() ? `<p class="mb-fine">${esc(waitPlan ? "You are on the waiting list. We will let you know as soon as international checkout (USD) opens." : "International checkout (USD) opens soon. Tap Notify me on the plan you want and we will let you know the moment it does.")}</p>` : "";
     return `<section class="mb-sec mb-up" id="mbPlans">
       <p class="eyebrow">Become a member</p>
@@ -294,6 +313,7 @@
       <p class="mb-lead2">One payment. Full access to every guide, framework and template in the member library for the length of your plan, including everything we add while it is active.</p>
       ${promo}
       <ul class="mb-up-plans is-3">${PLANS_EN.map(p => enCard(p, mode)).join("")}</ul>
+      ${privTable(PLANS_EN, id => usd2(enPrice(enOf(id)) / enOf(id).months) + "/mo")}
       ${saveQ > 0 ? `<p class="mb-gap">Choose 12 months and pay <b>${esc(usd(saveQ))} less</b> than renewing the 3-month plan four times (${esc(usd(quarterly))}). That is ${esc(usd2(p12 / 12))} a month instead of ${esc(usd2(p3 / 3))}.</p>` : ""}
       <h3 class="mb-h3">What waiting costs you</h3><ul class="mb-loss">${loss}</ul>
       <h3 class="mb-h3">Compare the plans</h3>
@@ -306,30 +326,72 @@
       <div class="mb-faq mb-faq-up">${faq}</div>
     </section>`;
   }
+  const diaCount = () => products.filter(p => p.min_tier === "y1" && !p.sample).length;
+  function privBox() {   // hộp đặc quyền trong thẻ Diamond
+    const n = diaCount(), note = session ? (n > 0 ? fill(t("diaN"), { n }) : t("diaNone")) : "";
+    const L = lang() === "vi"
+      ? ["Mở tài liệu cấp cao chỉ dành cho Kim cương", "Gồm cả mọi tài liệu cấp Vàng", "Nhận diện nổi bật nhất: viền ngũ sắc chuyển động trên tài khoản và menu", "Giá mỗi tháng thấp nhất, khóa trong 12 tháng"]
+      : ["Open advanced documents reserved for Diamond", "Every Gold-level document included", "The most prominent identity: animated iridescent border on your account and menu", "Lowest price per month, locked for 12 months"];
+    return `<div class="mb-privs"><p class="mb-privs-t">${gem("y1", 16)}<b>${esc(t("privT"))}</b></p><ul>${L.map(x => `<li>${esc(x)}</li>`).join("")}</ul>${note ? `<p class="mb-privs-n">${esc(note)}</p>` : ""}</div>`;
+  }
+  function privTable(plans, price) {   // bảng "mỗi hạng mở ra điều gì"
+    const Y = '<span class="mb-yes-c" aria-label="yes">✓</span>', N = '<span class="mb-no-c" aria-label="no">—</span>', ids = plans.map(p => p.id);
+    const row = (label, f) => `<tr><td>${esc(label)}</td>${ids.map(id => `<td${id === "y1" ? ' class="is-best"' : ""}>${f(id)}</td>`).join("")}</tr>`;
+    return `<h3 class="mb-h3">${esc(t("privCmp"))}</h3><div class="ad-tw"><table class="ad-t mb-cmp-t mb-priv-t"><thead><tr><th></th>${plans.map(p => `<th data-t="${p.id}"${p.id === "y1" ? ' class="is-best"' : ""}>${gem(p.id, 14)} ${esc(rkName(p.id))}</th>`).join("")}</tr></thead><tbody>
+      ${row(t("privDocs"), () => Y)}${row(t("privGold"), id => (id === "m3" ? N : Y))}${row(t("privDia"), id => (id === "y1" ? Y : N))}${row(t("privView"), () => Y)}${row(t("privLook"), id => esc(t("look_" + id)))}${row(t("privMo"), id => `<b>${esc(price(id))}</b>`)}
+      </tbody></table></div>`;
+  }
+  const vnd = n => Number(n).toLocaleString("vi-VN") + " đ";
+  const vnd1k = n => vnd(Math.round(n / 1000) * 1000);
   function upsellBlock(mode) {
-    if (lang() === "en") return upsellBlockEN(mode);
-    const m3 = PLANS[0], y1 = PLANS[1], gap = money(priceNow(y1).vi - priceNow(m3).vi, priceNow(y1).en - priceNow(m3).en);
-    const real = products.filter(p => p.id !== ALL_ID && !p.sample);
-    const sum = real.reduce((s, p) => s + (Number(lang() === "vi" ? p.price_vnd : p.price_usd) || 0), 0);
-    const cmp = mode === "member" && real.length >= 2 && sum > pv(priceNow(y1))
-      ? `<p class="mb-cmp">${esc(fill(t("cmpSum"), { n: real.length, x: lang() === "vi" ? sum.toLocaleString("vi-VN") + " đ" : "$" + sum.toLocaleString("en-US"), y: fm(priceNow(y1)) }))}</p>` : "";
-    const tl = [["tl1t", "tl1d"], ["tl3t", "tl3d"], ["tl12t", "tl12d"]].map(([a, b]) => `<li class="mb-tl-i"><b>${esc(t(a))}</b><p>${esc(t(b))}</p></li>`).join("");
-    const yes = ["y1", "y2", "y3"].map(k => `<li>${CHECK}<span>${esc(t(k))}</span></li>`).join("");
-    const no = ["n1", "n2", "n3"].map(k => `<li><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>${esc(t(k))}</span></li>`).join("");
-    const noPay = mode === "member" && (!payOn() || lang() !== "vi") ? `<p class="mb-fine">${esc(t(payOn() ? "intlNote" : "payNote"))}</p>` : "";
+    return lang() === "en" ? upsellBlockEN(mode) : upsellBlockVI(mode);
+  }
+  function upsellBlockVI(mode) {
+    const plans = viPlans(), m3 = PLANS[0], m6 = PLANS[1], y1 = PLANS[2];
+    const p3 = priceNow(m3).vi, p6 = priceNow(m6).vi, p12 = priceNow(y1).vi;
+    const quarterly = p3 * 4, saveQ = quarterly - p12, pctQ = Math.round(saveQ / quarterly * 100), monthGap = p3 / 3 - p12 / 12, d6 = p6 - p3 * 2;
+    const real = products.filter(p => p.id !== ALL_ID && !p.sample), sum = real.reduce((s2, p) => s2 + (Number(p.price_vnd) || 0), 0);
+    const endTxt = PROMO.end ? new Date(PROMO.end + "T12:00:00+07:00").toLocaleDateString("vi-VN", { day: "numeric", month: "long", year: "numeric" }) : "";
     const promo = promoOn() ? `<div class="mb-promo"><span>${esc(t("promoEnds"))}</span>${countdown()}</div>` : (timeUp() ? `<p class="mb-fine">${esc(t("ended"))}</p>` : "");
-    const ackBox = mode === "member" ? `<div class="mb-ack-w"><label class="mb-ack"><input type="checkbox" id="mbAck"${ack ? " checked" : ""}><span>${esc(t("ackLabel"))}</span></label><p class="mb-ack-err" role="alert" hidden>${esc(t("ackNeed"))}</p>${payErr ? `<p class="mb-err" id="mbPayErr" role="alert">${esc(payErr)}</p>` : ""}</div>` : "";
+    const loss = [
+      saveQ > 0 ? `Mỗi tháng ở gói 3 tháng tốn thêm <b>${esc(vnd1k(monthGap))}</b> so với gói 12 tháng (${esc(vnd1k(p3 / 3))} so với ${esc(vnd1k(p12 / 12))}).` : "",
+      saveQ > 0 ? `Gia hạn gói 3 tháng 4 lần tốn <b>${esc(vnd(quarterly))}</b>. Gói 12 tháng là ${esc(vnd(p12))}: bạn giữ lại <b>${esc(vnd(saveQ))}</b> (${pctQ}%).` : "",
+      promoOn() && endTxt ? `Giá ưu đãi kết thúc ngày <b>${esc(endTxt)}</b>. Sau đó gói 12 tháng là ${esc(vnd(y1.list.vi))}.` : "",
+      real.length >= 2 && sum > p12 ? `Mua lẻ ${real.length} tài liệu hiện có cộng lại <b>${esc(vnd(sum))}</b>, cao hơn cả gói 12 tháng.` : "",
+      "Tri thức tích lũy theo thời gian. Mỗi tháng thiếu một quy trình rõ ràng là một tháng ra quyết định thiếu nền tảng.",
+    ].filter(Boolean).map(x => `<li>${x}</li>`).join("");
+    const rows = plans.map(pl => {
+      const pr = priceNow(pl).vi, vs = pl.id === "m3" ? "Mốc so sánh" : pl.id === "m6" ? (d6 === 0 ? "Bằng" : (d6 > 0 ? "+" : "-") + vnd(Math.abs(d6)) + " so với 2 gói 3 tháng") : "-" + vnd(saveQ) + " so với 4 gói 3 tháng";
+      return `<tr${pl.id === "y1" ? ' class="is-best"' : ""}><td><b>${pl.months} tháng</b></td><td>${esc(vnd(pr))}</td><td>${esc(vnd1k(pr / pl.months))}</td><td>${esc(vnd(Math.round(pr / pl.days / 100) * 100))}</td><td>${esc(vs)}</td></tr>`;
+    }).join("");
+    const path = [["Tháng 1", "Dựng nền: ngân sách, quỹ khẩn cấp và các nguyên tắc cốt lõi."], ["Tháng 3", "Có quy trình: phân bổ vốn, quy mô vị thế và nhật ký quyết định."], ["Tháng 6", "Thử sức bền: chu kỳ thị trường, mức sụt giảm và hành vi của chính bạn."], ["Tháng 12", "Thành thói quen: quyết định có thể giải thích được, trong mọi thị trường."]]
+      .map(([a2, b2]) => `<li class="mb-tl-i"><b>${a2}</b><p>${esc(b2)}</p></li>`).join("");
+    const yes = ["Toàn bộ tài liệu theo hạng của bạn suốt thời hạn gói", "Trình xem bảo mật: đọc trực tuyến trên mọi thiết bị", "Tài liệu mới được thêm trong thời gian bạn còn gói"].map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join("");
+    const no = ["Tín hiệu mua bán hoặc tư vấn đầu tư cá nhân", "Bất kỳ cam kết nào về lợi nhuận hay kết quả đầu tư", "Quyền tải tệp về hoặc chia sẻ tài liệu cho người khác"].map(x => `<li><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>${esc(x)}</span></li>`).join("");
+    const faq = [
+      ["Đây có phải lời khuyên đầu tư không?", "Không. Mọi nội dung chỉ nhằm mục đích giáo dục. Chúng tôi không đưa ra tư vấn cá nhân hay tín hiệu giao dịch, và đầu tư luôn có rủi ro, kể cả mất một phần hoặc toàn bộ vốn."],
+      ["Có tự động gia hạn không?", "Không. Mỗi gói trả một lần cho một thời hạn cố định và không tự gia hạn. Bạn gia hạn khi muốn."],
+      ["Gói hết hạn thì sao?", "Quyền xem theo gói kết thúc khi hết hạn. Tài liệu bạn mua lẻ vẫn thuộc về bạn. Bạn có thể gia hạn bất cứ lúc nào."],
+      ["Thanh toán bằng cách nào?", "Quét mã VietQR hoặc chuyển khoản ngân hàng (VND) qua cổng payOS. Hệ thống tự mở quyền ngay khi nhận được tiền."],
+    ].map(([q, a2]) => `<details class="mb-q"><summary>${esc(q)}</summary><p>${esc(a2)}</p></details>`).join("");
+    const ackBox = mode === "member" ? `<div class="mb-ack-w"><label class="mb-ack"><input type="checkbox" id="mbAck"${ack ? " checked" : ""}><span>${ackText()}</span></label><p class="mb-ack-err" role="alert" hidden>${esc(t("ackNeed"))}</p>${payErr ? `<p class="mb-err" id="mbPayErr" role="alert">${esc(payErr)}</p>` : ""}</div>` : "";
+    const noPay = mode === "member" && !payOn() ? `<p class="mb-fine">${esc(t("payNote"))}</p>` : "";
     return `<section class="mb-sec mb-up" id="mbPlans">
       <p class="eyebrow">${esc(t("upEy"))}</p>
       <h2 class="mb-h2 mb-up-h">${esc(fill(t("upH"), { x: fday() }))}</h2><p class="mb-lead2">${esc(t("upLead"))}</p>
       ${promo}
-      <ul class="mb-up-plans">${PLANS.map(p => planCard(p, mode)).join("")}</ul>
-      <p class="mb-gap">${esc(fill(t("gap"), { x: gap }))}</p>${cmp}${ackBox}${noPay}
-      <h3 class="mb-h3">${esc(t("tlT"))}</h3><ol class="mb-tl">${tl}</ol><p class="mb-fine">${esc(t("tlNote"))}</p>
-      <h3 class="mb-h3">${esc(t("clearT"))}</h3>
-      <div class="mb-clear"><div><h4>${esc(t("yesT"))}</h4><ul class="mb-yn mb-yes">${yes}</ul></div><div><h4>${esc(t("noT"))}</h4><ul class="mb-yn mb-no">${no}</ul></div></div>
+      <ul class="mb-up-plans${plans.length === 3 ? " is-3" : ""}">${plans.map(p => planCard(p, mode)).join("")}</ul>
+      ${privTable(plans, id => vnd1k(priceNow(PLANS.find(p => p.id === id)).vi / PLANS.find(p => p.id === id).months) + "/tháng")}
+      ${saveQ > 0 ? `<p class="mb-gap">Chọn 12 tháng để trả <b>ít hơn ${esc(vnd(saveQ))}</b> so với gia hạn gói 3 tháng 4 lần (${esc(vnd(quarterly))}). Chỉ ${esc(vnd1k(p12 / 12))} mỗi tháng thay vì ${esc(vnd1k(p3 / 3))}.</p>` : ""}
+      <h3 class="mb-h3">Chờ thêm sẽ khiến bạn mất gì</h3><ul class="mb-loss">${loss}</ul>
+      <h3 class="mb-h3">So sánh các gói</h3>
+      <div class="ad-tw"><table class="ad-t mb-cmp-t"><thead><tr><th>Gói</th><th>Tổng</th><th>Mỗi tháng</th><th>Mỗi ngày</th><th>So với gói ngắn hơn</th></tr></thead><tbody>${rows}</tbody></table></div>
+      ${ackBox}${noPay}
+      <h3 class="mb-h3">Lộ trình gợi ý trong một năm</h3><ol class="mb-tl is-4">${path}</ol><p class="mb-fine">Đây là lộ trình học gợi ý. Không tài liệu nào bảo đảm kết quả đầu tư.</p>
+      <h3 class="mb-h3">Rõ ràng trước khi bạn mua</h3>
+      <div class="mb-clear"><div><h4>Bạn nhận được</h4><ul class="mb-yn mb-yes">${yes}</ul></div><div><h4>Bạn không nhận được</h4><ul class="mb-yn mb-no">${no}</ul></div></div>
       <p class="mb-fine mb-policy">${esc(t("refundPolicy"))} <a href="terms.html">${esc(t("termsLink"))}</a></p>
-      <details class="mb-q"><summary>${esc(t("u1"))}</summary><p>${esc(t("ua1"))}</p></details>
+      <div class="mb-faq mb-faq-up">${faq}</div>
     </section>`;
   }
 
@@ -361,11 +423,12 @@
   /* ---------- GIAO DIỆN 2: ĐÃ ĐĂNG NHẬP ---------- */
   const catalog = () => (products.length ? products : (SHOW_SAMPLES ? SAMPLES.map(s => ({ ...s, sample: true })) : []));
   function cardHtml(p) {
-    const has = (owned.has(p.id) || hasAll()) && !p.sample, own = owned.get(p.id) || (hasAll() ? owned.get(ALL_ID) : null);
+    const has = canRead(p), tl = tierLockedDoc(p), own = owned.get(p.id) || (hasAll() ? owned.get(ALL_ID) : null);
     const title = lang() === "vi" ? p.title_vi : p.title_en, desc = lang() === "vi" ? p.desc_vi : p.desc_en;
     const cat = p.category && ICON[p.category] ? p.category : "foundation";
     let action;
     if (has) action = `<button type="button" class="btn btn-primary" data-open="${esc(p.id)}">${esc(t("read"))}</button>`;
+    else if (tl) action = `<a class="btn btn-primary mb-upg" href="#mbPlans" data-t="${esc(p.min_tier)}">${esc(fill(t("upTo"), { r: rkName(p.min_tier === "y1" ? "y1" : "m6") }))} →</a>`;
     else if (p.sample) action = `<button type="button" class="btn btn-ghost" disabled>${esc(t("soon"))}</button>`;
     else if (payOn() && lang() === "vi" && p.price_vnd > 0) action = `<button type="button" class="btn btn-primary mb-buy" data-pay="prod:${esc(p.id)}">${esc(t("buy"))}</button>`;
     else if (ppOn() && lang() === "en" && Number(p.price_usd) > 0) action = `<button type="button" class="btn btn-primary mb-buy" data-pp="prod:${esc(p.id)}">${esc(t("buy"))}</button>`;
@@ -373,12 +436,12 @@
     const lvl = p.level && LEVELS[p.level] ? LEVELS[p.level][lang()] : "";
     return `<article class="mb-card${has ? " is-owned" : ""}">
       <div class="mb-cover" aria-hidden="true"><svg viewBox="0 0 24 24">${ICON[cat]}</svg>${p.sample ? `<span class="mb-badge">${esc(t("sample"))}</span>` : ""}${has ? `<span class="mb-badge mb-badge-ok">${esc(t("unlocked"))}</span>` : `<span class="mb-lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>`}</div>
-      <div class="mb-card-b"><p class="mb-meta">${esc(catName(p.category))}${lvl ? " · " + esc(lvl) : ""}${p.pages ? " · " + esc(p.pages) + " " + esc(t("pages")) : ""}</p>
+      <div class="mb-card-b"><p class="mb-meta">${esc(catName(p.category))}${lvl ? " · " + esc(lvl) : ""}${p.pages ? " · " + esc(p.pages) + " " + esc(t("pages")) : ""}</p>${p.min_tier ? `<p class="mb-rank-chip mb-only" data-t="${esc(p.min_tier)}">${gem(p.min_tier, 14)}<span>${esc(t("only_" + p.min_tier))}</span></p>` : ""}
         <h3>${esc(title)}</h3>${desc ? `<p class="mb-desc">${esc(desc)}</p>` : ""}
         ${has && own && own.expires_at ? `<p class="mb-meta">${esc(t("until"))} ${esc(fmtDate(own.expires_at))}</p>` : ""}
-        <div class="mb-card-a">${has ? "" : `<span class="mb-price">${esc(money(p.price_vnd, p.price_usd))}</span>`}${action}</div>
-        ${has || p.sample ? "" : `<p class="mb-nr">${esc(t("nr"))}</p>`}
-        ${has ? "" : `<a class="mb-xsell" href="#mbPlans">${esc(t("xsell"))} <b>${esc(fprice())}</b> <small>(${esc(fday())})</small></a>`}</div></article>`;
+        <div class="mb-card-a">${has || tl ? "" : `<span class="mb-price">${esc(money(p.price_vnd, p.price_usd))}</span>`}${action}</div>
+        ${has || p.sample || tl ? "" : `<p class="mb-nr">${esc(t("nr"))}</p>`}
+        ${has || tl ? "" : `<a class="mb-xsell" href="#mbPlans">${esc(t("xsell"))} <b>${esc(fprice())}</b> <small>(${esc(fday())})</small></a>`}</div></article>`;
   }
   function filtered() {
     const q = norm(fQ);
@@ -415,7 +478,7 @@
     const tk = tierNow(), spark = (tk === "y1" || tk === "admin") ? '<i class="mb-sp s1"></i><i class="mb-sp s2"></i><i class="mb-sp s3"></i><i class="mb-sp s4"></i><i class="mb-sp s5"></i>' : "";
     return `<div class="mb-dash" data-tier="${tk}">
       <header class="mb-top">${spark}<div class="mb-who"><span class="mb-av" aria-hidden="true">${esc(initial)}</span><div><p class="mb-hello">${esc(t("hello"))}</p><p class="mb-mail">${esc(email)}</p><p class="mb-rank" data-t="${tk}">${gem(tk, 16)}<span>${esc(tk === "none" ? t("rkExplorer") : tk === "admin" ? t("rk_admin") : fill(t("rkMember"), { r: rkName(tk) }))}</span></p>${hasForum() ? `<p class="mb-rank mb-rank-sp">${CROWN}<span>${esc(t("spPill"))}</span></p>` : ""}</div></div>
-        <div class="mb-stats"><div><b>${hasAll() ? all.length : mine.length}</b><span>${esc(t("unlocked"))}</span></div><div><b>${hasAll() ? 0 : Math.max(0, all.length - mine.length)}</b><span>${esc(t("locked"))}</span></div><div><b class="mb-rk-name">${esc(rkName(tk))}</b><span>${esc(t("yourPlan"))}</span></div></div>
+        <div class="mb-stats"><div><b>${hasAll() ? all.filter(p => !tierLockedDoc(p)).length : mine.length}</b><span>${esc(t("unlocked"))}</span></div><div><b>${hasAll() ? all.filter(tierLockedDoc).length : Math.max(0, all.length - mine.length)}</b><span>${esc(t("locked"))}</span></div><div><b class="mb-rk-name">${esc(rkName(tk))}</b><span>${esc(t("yourPlan"))}</span></div></div>
         <button type="button" class="btn btn-ghost btn-sm" id="acOut">${esc(t("out"))}</button></header>
       ${payBanner ? `<div class="mb-pay-b is-${payBanner.k}" role="status">${esc(fill(t(payBanner.k), { c: payBanner.c }))}</div>` : ""}
       ${taggedBox()}
@@ -479,7 +542,7 @@
       location.href = data.checkoutUrl;           // sang trang thanh toán của payOS; sau khi trả tiền payOS đưa khách về account.html?order=...
     } catch (e) {
       paying = false;
-      const base = e.message === "already_owned" ? t("alreadyOwned") : e.message === "price_mismatch" ? t("priceMismatch") : t("payErr");
+      const base = e.message === "already_owned" ? t("alreadyOwned") : e.message === "price_mismatch" ? t("priceMismatch") : /^(payos|paypal|paypal_auth|server|offer_not_configured)$/.test(e.message) ? t("payDown") : t("payErr");
       payErr = base + (e.message && e.message !== "x" && e.message !== "already_owned" && e.message !== "price_mismatch" ? " [" + e.message + (e.detail ? ": " + e.detail : "") + "]" : "");
       err = payErr; paint();
       setTimeout(() => { const el = payFrom === "plan" ? $("#mbPayErr") : $(".mb-err", root); if (el) el.scrollIntoView({ block: "center", behavior: "smooth" }); }, 60);
@@ -516,7 +579,7 @@
       location.href = data.approveUrl;
     } catch (e) {
       paying = false;
-      const base = e.message === "already_owned" ? t("alreadyOwned") : e.message === "price_mismatch" ? t("priceMismatch") : t("payErr");
+      const base = e.message === "already_owned" ? t("alreadyOwned") : e.message === "price_mismatch" ? t("priceMismatch") : /^(payos|paypal|paypal_auth|server|offer_not_configured)$/.test(e.message) ? t("payDown") : t("payErr");
       payErr = base + (e.message && e.message !== "x" && e.message !== "already_owned" && e.message !== "price_mismatch" ? " [" + e.message + (e.detail ? ": " + e.detail : "") + "]" : "");
       err = payErr; paint();
       setTimeout(() => { const el = payFrom === "plan" ? $("#mbPayErr") : $(".mb-err", root); if (el) el.scrollIntoView({ block: "center", behavior: "smooth" }); }, 60);
@@ -575,13 +638,17 @@
     if (error) { err = error.message; paint(); }
   }
 
+  let vi6 = false;   // gói 6 tháng (VND) chỉ hiện khi bảng offer đã có giá 6 tháng
   function applyOffer(r) {
     const n = v => (Number.isFinite(+v) && +v > 0 ? +v : null);
     if (n(r.price_m3_sale)) PLANS[0].sale.vi = +r.price_m3_sale;
     if (n(r.price_m3_list)) PLANS[0].list.vi = +r.price_m3_list;
-    if (n(r.price_y1_sale)) PLANS[1].sale.vi = +r.price_y1_sale;
-    if (n(r.price_y1_list)) PLANS[1].list.vi = +r.price_y1_list;
+    if (n(r.price_y1_sale)) PLANS[2].sale.vi = +r.price_y1_sale;
+    if (n(r.price_y1_list)) PLANS[2].list.vi = +r.price_y1_list;
+    vi6 = n(r.price_m6_sale) != null && n(r.price_m6_list) != null;
+    if (vi6) { PLANS[1].sale.vi = +r.price_m6_sale; PLANS[1].list.vi = +r.price_m6_list; }
     ["m3", "m6", "y1"].forEach(id => { const pl = enOf(id); const s = +r["usd_" + id + "_sale"], l = +r["usd_" + id + "_list"]; if (s > 0) pl.sale = s; pl.list = l > 0 ? l : null; });
+    PAYPAL.remote = r.paypal_on === true;   // bật trong trang quản trị, mục Giá và khuyến mãi
     PROMO.end = r.promo_end ? String(r.promo_end).slice(0, 10) : "";
     PROMO.cap = n(r.promo_cap) || 0;
   }
@@ -621,7 +688,7 @@
   const viewer = $("#acViewer"), vPages = $("#acvPages"), vTitle = $("#acvTitle");
   let pdfjs = null;
   async function openDoc(id) {
-    const p = products.find(x => x.id === id); if (!p) return;
+    const p = products.find(x => x.id === id); if (!p || !canRead(p)) return;
     viewer.hidden = false; document.body.style.overflow = "hidden";
     vTitle.textContent = lang() === "vi" ? p.title_vi : p.title_en;
     vPages.innerHTML = `<p class="acv-msg">${esc(t("loading"))}</p>`;
