@@ -179,7 +179,7 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
       const since = new Date(Date.now() - 3 * 864e5).toISOString();
       const { data: pend } = await admin.from("orders").select("*").eq("user_id", user.id).eq("provider", "paypal").eq("status", "PENDING").gte("created_at", since);
       const list = (pend || []).filter((o: any) => o.provider_ref).slice(0, 5);
-      let paid = 0, waiting = 0;
+      let paid = 0, waiting = 0, error = "";
       if (list.length) {
         const bearer = await getToken();
         for (const o of list) {
@@ -187,9 +187,10 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
           if (!g.ok || !g.data?.purchase_units?.[0]?.payments?.captures?.[0]) continue;   // chưa được khách duyệt hoặc chưa chốt: không đụng vào
           const r = await settle(o, g.data);
           if (r.body.status === "paid") paid++; else if (r.body.status === "pending") waiting++;
+          else error = String(r.body.detail || r.body.reason || r.body.status);
         }
       }
-      return json({ status: "synced", paid, waiting });
+      return json({ status: "synced", paid, waiting, error });
     }
     return json({ error: "bad_action" }, 400);
   } catch (e) {

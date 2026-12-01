@@ -466,7 +466,6 @@
       const expected = plan ? enPrice(plan) : (prod ? Number(prod.price_usd) : null);
       if (expected != null && Number(data.amount) !== Number(expected)) throw new Error("price_mismatch");   // lệch giá: KHÔNG chuyển sang PayPal
       if (!/^https:\/\/[a-z0-9.-]*paypal\.com\//i.test(data.approveUrl)) throw new Error("bad_url");
-      try { localStorage.setItem("wc_pp_wait", String(Date.now())); } catch (e3) { }   // nhớ rằng có đơn PayPal chưa chốt, để kiểm tra lại khi khách quay lại
       location.href = data.approveUrl;
     } catch (e) {
       paying = false;
@@ -476,15 +475,15 @@
       setTimeout(() => { const el = payFrom === "plan" ? $("#mbPayErr") : $(".mb-err", root); if (el) el.scrollIntoView({ block: "center", behavior: "smooth" }); }, 60);
     }
   }
-  async function syncPP() {   // đơn PayPal đã duyệt nhưng chưa mở khóa (đóng trang giữa chừng, hoặc PayPal giữ tiền rồi mới hoàn tất)
-    let flag = ""; try { flag = localStorage.getItem("wc_pp_wait") || ""; } catch (e) { }
-    if (!flag || !session || !ppOn() || Date.now() - Number(flag) > 3 * 864e5) return;
+  async function syncPP() {   // đơn PayPal đã duyệt nhưng chưa mở khóa (đóng trang giữa chừng, hoặc PayPal giữ tiền rồi mới hoàn tất); mỗi lần mở trang kiểm tra một lần
+    if (!session || !ppOn() || lang() !== "en") return;
+    try { if (sessionStorage.getItem("wc_pp_sync") === String(session.user.id)) return; sessionStorage.setItem("wc_pp_sync", String(session.user.id)); } catch (e) { }
     try {
       const { data } = await sb.functions.invoke(PAYPAL.fn, { body: { action: "sync" } });
       if (!data || data.status !== "synced") return;
-      if (data.paid > 0) { try { localStorage.removeItem("wc_pp_wait"); } catch (e) { } await load(); payBanner = { k: "payOk", c: "" }; paint(); }
+      if (data.paid > 0) { await load(); payBanner = { k: "payOk", c: "" }; paint(); }
+      else if (data.error) { payBanner = { k: "paySlow", c: "(" + String(data.error).slice(0, 90) + ")" }; paint(); }
       else if (data.waiting > 0) { payBanner = { k: "ppWaiting", c: "" }; paint(); }
-      else { try { localStorage.removeItem("wc_pp_wait"); } catch (e) { } }
     } catch (e) { }
   }
   async function captureOrder(code, token) {   // khách đã duyệt trên PayPal và quay về: máy chủ chốt thanh toán rồi mới mở khóa

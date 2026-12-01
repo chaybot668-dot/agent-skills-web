@@ -174,12 +174,14 @@ const created = async (c, item = "y1") => { const r = await call({ action: "crea
 // 5b) sync: đơn đã được PayPal chốt nhưng web chưa mở khóa (khách đóng trang) -> mở khóa; đơn chưa duyệt -> không đụng; đơn người khác -> không đụng
 { const c = mk(); const a = await created(c); const b = await created(c, "m3");
   await c.pay.fetch("https://api-m.sandbox.paypal.com/v2/checkout/orders/" + a.id + "/capture", { method: "POST", body: "{}" });   // chỉ đơn a được duyệt và chốt ở PayPal
-  const r = await call({ action: "sync" }, c); assert.deepEqual(r.body, { status: "synced", paid: 1, waiting: 0 });
+  const r = await call({ action: "sync" }, c); assert.deepEqual(r.body, { status: "synced", paid: 1, waiting: 0, error: "" });
   assert.equal(c.db.orders[0].status, "PAID"); assert.equal(c.db.orders[1].status, "PENDING"); assert.equal(c.db.entitlements.length, 1);
   const r2 = await call({ action: "sync" }, c); assert.equal(r2.body.paid, 0, "chạy lại không cấp thêm"); assert.equal(c.db.entitlements.length, 1);
   const r3 = await call({ action: "sync" }, c, "tok-u2"); assert.equal(r3.body.paid, 0); }
 { const c = mk({}, {}, { capStatus: "PENDING" }); const a = await created(c); await c.pay.fetch("https://api-m.sandbox.paypal.com/v2/checkout/orders/" + a.id + "/capture", { method: "POST", body: "{}" });
-  const r = await call({ action: "sync" }, c); assert.deepEqual(r.body, { status: "synced", paid: 0, waiting: 1 }); assert.equal(c.db.entitlements.length, 0); }
+  const r = await call({ action: "sync" }, c); assert.deepEqual(r.body, { status: "synced", paid: 0, waiting: 1, error: "" }); assert.equal(c.db.entitlements.length, 0); }
+{ const c = mk({}, { failUpsert: true }); const a = await created(c); await c.pay.fetch("https://api-m.sandbox.paypal.com/v2/checkout/orders/" + a.id + "/capture", { method: "POST", body: "{}" });
+  const r = await call({ action: "sync" }, c); assert.equal(r.body.paid, 0); assert.match(r.body.error, /grant_failed/); assert.equal(c.db.orders[0].status, "PENDING"); }
 { const c = mk(); const r = await call({ action: "sync" }, c); assert.equal(r.body.status, "synced"); assert.equal(c.pay.calls.length, 0, "không có đơn chờ thì không gọi PayPal"); }
 // 6) cấp quyền lỗi -> hoàn đơn về PENDING để lần sau cấp lại (không mất tiền khách)
 { const o = { failUpsert: true }; const c = mk({}, o); const { code, id } = await created(c); const r = await call({ action: "capture", orderCode: code, token: id }, c);
