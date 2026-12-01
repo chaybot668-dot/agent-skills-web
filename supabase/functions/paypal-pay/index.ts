@@ -85,6 +85,33 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
       return { ok: r.ok, status: r.status, data: await r.json().catch(() => ({})) as any };
     };
 
+
+    // Đối chiếu kết quả PayPal rồi mới mở khóa. Dùng chung cho "capture" và "sync".
+    const settle = async (order: any, details: any): Promise<{ http: number; body: any }> => {
+      const orderCode = Number(order.order_code);
+      const chk = checkCapture(details, { orderCode, amount: Number(order.amount) });
+      if (chk.state === "pending") return { http: 200, body: { status: "pending" } };
+      if (chk.state === "declined") { await admin.from("orders").update({ status: "CREATE_FAILED" }).eq("order_code", orderCode).eq("status", "PENDING"); return { http: 200, body: { status: "declined" } }; }
+      if (chk.state === "mismatch") { await admin.from("orders").update({ status: "AMOUNT_MISMATCH" }).eq("order_code", orderCode).eq("status", "PENDING"); return { http: 409, body: { status: "issue", reason: chk.reason } }; }
+      // Chỉ một lần: PENDING -> PAID (an toàn khi bấm hai lần hoặc tải lại trang)
+      const { data: claimed } = await admin.from("orders").update({ status: "PAID", paid_at: new Date().toISOString() }).eq("order_code", orderCode).eq("status", "PENDING").select("*");
+      if (!claimed || claimed.length === 0) return { http: 200, body: { status: "paid" } };
+      let grantErr: unknown = null;
+      if (order.item in PLAN_DAYS) {
+        const { data: cur } = await admin.from("entitlements").select("expires_at").eq("user_id", order.user_id).eq("product_id", "plan-all").maybeSingle();
+        const r = await admin.from("entitlements").upsert({ user_id: order.user_id, product_id: "plan-all", source: "paypal", expires_at: newExpiry(cur?.expires_at, PLAN_DAYS[order.item]) }, { onConflict: "user_id,product_id" });
+        grantErr = r.error;
+      } else if (String(order.item).startsWith("prod:")) {
+        const r = await admin.from("entitlements").upsert({ user_id: order.user_id, product_id: String(order.item).slice(5), source: "paypal", expires_at: null }, { onConflict: "user_id,product_id" });
+        grantErr = r.error;
+      } else grantErr = new Error("unknown item");
+      if (grantErr) {   // mở khóa lỗi: hoàn đơn về PENDING để lần sau cấp lại, tránh khách trả tiền mà không được mở
+        await admin.from("orders").update({ status: "PENDING", paid_at: null }).eq("order_code", orderCode);
+        return { http: 500, body: { status: "error", detail: "grant_failed" } };
+      }
+      return { http: 200, body: { status: "paid" } };
+    };
+
     if (body.action === "create") {
       const item = String(body.item || "");
       let amount = 0, label = "";
@@ -138,33 +165,31 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
       let details = cap.data;
       if (!cap.ok) {   // đã chốt trước đó (khách tải lại trang): lấy chi tiết đơn để đối chiếu thay vì báo lỗi
         const already = JSON.stringify(cap.data || {}).includes("ORDER_ALREADY_CAPTURED");
+        if (JSON.stringify(cap.data || {}).includes("INSTRUMENT_DECLINED")) { await admin.from("orders").update({ status: "CREATE_FAILED" }).eq("order_code", orderCode).eq("status", "PENDING"); return json({ status: "declined" }); }
         if (!already) return json({ status: "error", detail: cap.data?.details?.[0]?.issue || cap.data?.name || cap.status }, 502);
         const g = await pp(`/v2/checkout/orders/${paypalId}`, { method: "GET" }, bearer);
         if (!g.ok) return json({ status: "error", detail: "get_order" }, 502);
         details = g.data;
       }
-      const chk = checkCapture(details, { orderCode, amount: Number(order.amount) });
-      if (chk.state === "pending") return json({ status: "pending" });
-      if (chk.state === "declined") { await admin.from("orders").update({ status: "CREATE_FAILED" }).eq("order_code", orderCode).eq("status", "PENDING"); return json({ status: "declined" }); }
-      if (chk.state === "mismatch") { await admin.from("orders").update({ status: "AMOUNT_MISMATCH" }).eq("order_code", orderCode).eq("status", "PENDING"); return json({ status: "issue", reason: chk.reason }, 409); }
+      const out = await settle(order, details);
+      return json(out.body, out.http);
+    }
 
-      // Chỉ một lần: PENDING -> PAID (an toàn khi bấm hai lần hoặc tải lại trang)
-      const { data: claimed } = await admin.from("orders").update({ status: "PAID", paid_at: new Date().toISOString() }).eq("order_code", orderCode).eq("status", "PENDING").select("*");
-      if (!claimed || claimed.length === 0) return json({ status: "paid" });
-      let grantErr: unknown = null;
-      if (order.item in PLAN_DAYS) {
-        const { data: cur } = await admin.from("entitlements").select("expires_at").eq("user_id", order.user_id).eq("product_id", "plan-all").maybeSingle();
-        const r = await admin.from("entitlements").upsert({ user_id: order.user_id, product_id: "plan-all", source: "paypal", expires_at: newExpiry(cur?.expires_at, PLAN_DAYS[order.item]) }, { onConflict: "user_id,product_id" });
-        grantErr = r.error;
-      } else if (String(order.item).startsWith("prod:")) {
-        const r = await admin.from("entitlements").upsert({ user_id: order.user_id, product_id: String(order.item).slice(5), source: "paypal", expires_at: null }, { onConflict: "user_id,product_id" });
-        grantErr = r.error;
-      } else grantErr = new Error("unknown item");
-      if (grantErr) {   // mở khóa lỗi: hoàn đơn về PENDING để lần chốt kế tiếp (nhận ORDER_ALREADY_CAPTURED) cấp lại, tránh khách trả tiền mà không được mở
-        await admin.from("orders").update({ status: "PENDING", paid_at: null }).eq("order_code", orderCode);
-        return json({ status: "error", detail: "grant_failed" }, 500);
+    if (body.action === "sync") {   // kiểm tra lại các đơn PayPal còn "chờ" của chính người này (khách đóng trang giữa chừng, hoặc PayPal giữ tiền rồi mới báo hoàn tất)
+      const since = new Date(Date.now() - 3 * 864e5).toISOString();
+      const { data: pend } = await admin.from("orders").select("*").eq("user_id", user.id).eq("provider", "paypal").eq("status", "PENDING").gte("created_at", since);
+      const list = (pend || []).filter((o: any) => o.provider_ref).slice(0, 5);
+      let paid = 0, waiting = 0;
+      if (list.length) {
+        const bearer = await getToken();
+        for (const o of list) {
+          const g = await pp(`/v2/checkout/orders/${o.provider_ref}`, { method: "GET" }, bearer);
+          if (!g.ok || !g.data?.purchase_units?.[0]?.payments?.captures?.[0]) continue;   // chưa được khách duyệt hoặc chưa chốt: không đụng vào
+          const r = await settle(o, g.data);
+          if (r.body.status === "paid") paid++; else if (r.body.status === "pending") waiting++;
+        }
       }
-      return json({ status: "paid" });
+      return json({ status: "synced", paid, waiting });
     }
     return json({ error: "bad_action" }, 400);
   } catch (e) {

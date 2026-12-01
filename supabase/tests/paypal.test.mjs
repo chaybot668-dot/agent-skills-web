@@ -38,7 +38,7 @@ function makeDb(init, opts = {}) {
     from(table) {
       const rows = db[table]; const st = { f: [], op: "select", payload: null, head: false, count: false, ret: false, conflict: null };
       const run = () => {
-        const m = rows.filter((r) => st.f.every(([k, v]) => r[k] === v));
+        const m = rows.filter((r) => st.f.every(([k, v, op]) => (op ? String(r[k]) >= String(v) : r[k] === v)));
         if (st.op === "insert") { if (opts.failInsert) return { data: null, error: { message: "x" } }; rows.push({ id: rows.length + 1, ...st.payload }); return { data: null, error: null }; }
         if (st.op === "update") { m.forEach((r) => Object.assign(r, st.payload)); return { data: st.ret ? m.map((r) => ({ ...r })) : null, error: null }; }
         if (st.op === "upsert") {
@@ -51,6 +51,7 @@ function makeDb(init, opts = {}) {
       const q = {
         select(_c, o) { if (st.op === "update") st.ret = true; if (o?.count) st.count = true; return q; },
         eq(k, v) { st.f.push([k, v]); return q; },
+        gte(k, v) { st.f.push([k, v, ">="]); return q; },
         insert(p) { st.op = "insert"; st.payload = p; return Promise.resolve(run()); },
         update(p) { st.op = "update"; st.payload = p; return q; },
         upsert(p, o) { st.op = "upsert"; st.payload = p; st.conflict = o.onConflict; return Promise.resolve(run()); },
@@ -83,7 +84,7 @@ function makePayPal(cfg = {}) {
       const full = () => ({ id: o.id, status: o.status, purchase_units: [{ reference_id: o.unit.reference_id, payments: o.cap ? { captures: [o.cap] } : undefined }] });
       if (m[2]) {
         if (o.status === "COMPLETED") return J(422, { name: "UNPROCESSABLE_ENTITY", details: [{ issue: "ORDER_ALREADY_CAPTURED" }] });
-        if (cfg.captureFail) return J(422, { name: "UNPROCESSABLE_ENTITY", details: [{ issue: "INSTRUMENT_DECLINED" }] });
+        if (cfg.captureFail) return J(422, { name: "UNPROCESSABLE_ENTITY", details: [{ issue: cfg.captureFail === true ? "INSTRUMENT_DECLINED" : cfg.captureFail }] });
         const amt = cfg.wrongAmount ? "1.00" : o.unit.amount.value;
         o.cap = { status: cfg.capStatus || "COMPLETED", amount: { currency_code: "USD", value: amt } }; o.status = o.cap.status === "DECLINED" ? "APPROVED" : "COMPLETED";
         return J(201, full());
@@ -166,8 +167,20 @@ const created = async (c, item = "y1") => { const r = await call({ action: "crea
   assert.equal(r.body.status, "declined"); assert.equal(c.db.entitlements.length, 0); }
 { const c = mk({}, {}, { capStatus: "PENDING" }); const { code, id } = await created(c); const r = await call({ action: "capture", orderCode: code, token: id }, c);
   assert.equal(r.body.status, "pending"); assert.equal(c.db.orders[0].status, "PENDING"); assert.equal(c.db.entitlements.length, 0); }
+{ const c = mk({}, {}, { captureFail: "ORDER_NOT_APPROVED" }); const { code, id } = await created(c); const r = await call({ action: "capture", orderCode: code, token: id }, c);
+  assert.equal(r.status, 502); assert.equal(r.body.status, "error"); assert.equal(r.body.detail, "ORDER_NOT_APPROVED"); assert.equal(c.db.orders[0].status, "PENDING", "đơn vẫn có thể thử lại"); }
 { const c = mk({}, {}, { captureFail: true }); const { code, id } = await created(c); const r = await call({ action: "capture", orderCode: code, token: id }, c);
-  assert.equal(r.status, 502); assert.equal(r.body.status, "error"); assert.equal(c.db.orders[0].status, "PENDING", "đơn vẫn có thể thử lại"); }
+  assert.equal(r.body.status, "declined"); assert.equal(c.db.entitlements.length, 0); }
+// 5b) sync: đơn đã được PayPal chốt nhưng web chưa mở khóa (khách đóng trang) -> mở khóa; đơn chưa duyệt -> không đụng; đơn người khác -> không đụng
+{ const c = mk(); const a = await created(c); const b = await created(c, "m3");
+  await c.pay.fetch("https://api-m.sandbox.paypal.com/v2/checkout/orders/" + a.id + "/capture", { method: "POST", body: "{}" });   // chỉ đơn a được duyệt và chốt ở PayPal
+  const r = await call({ action: "sync" }, c); assert.deepEqual(r.body, { status: "synced", paid: 1, waiting: 0 });
+  assert.equal(c.db.orders[0].status, "PAID"); assert.equal(c.db.orders[1].status, "PENDING"); assert.equal(c.db.entitlements.length, 1);
+  const r2 = await call({ action: "sync" }, c); assert.equal(r2.body.paid, 0, "chạy lại không cấp thêm"); assert.equal(c.db.entitlements.length, 1);
+  const r3 = await call({ action: "sync" }, c, "tok-u2"); assert.equal(r3.body.paid, 0); }
+{ const c = mk({}, {}, { capStatus: "PENDING" }); const a = await created(c); await c.pay.fetch("https://api-m.sandbox.paypal.com/v2/checkout/orders/" + a.id + "/capture", { method: "POST", body: "{}" });
+  const r = await call({ action: "sync" }, c); assert.deepEqual(r.body, { status: "synced", paid: 0, waiting: 1 }); assert.equal(c.db.entitlements.length, 0); }
+{ const c = mk(); const r = await call({ action: "sync" }, c); assert.equal(r.body.status, "synced"); assert.equal(c.pay.calls.length, 0, "không có đơn chờ thì không gọi PayPal"); }
 // 6) cấp quyền lỗi -> hoàn đơn về PENDING để lần sau cấp lại (không mất tiền khách)
 { const o = { failUpsert: true }; const c = mk({}, o); const { code, id } = await created(c); const r = await call({ action: "capture", orderCode: code, token: id }, c);
   assert.equal(r.status, 500); assert.equal(c.db.orders[0].status, "PENDING"); assert.equal(c.db.orders[0].paid_at, null);
