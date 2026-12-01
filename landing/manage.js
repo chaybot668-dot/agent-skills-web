@@ -298,5 +298,5 @@
   }
 
   sb.auth.onAuthStateChange(ev => { if (ev === "SIGNED_IN" || ev === "SIGNED_OUT") load(); });
-  root.innerHTML = `<div class="mb-box"><p>Đang tải…</p></div>`; load();
+  root.innerHTML = `<div class="mb-box"><h1 class="mb-h2 sr-only">Quản trị</h1><p>Đang tải…</p></div>`; load();
 })();

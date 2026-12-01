@@ -328,7 +328,7 @@
       ${saveQ > 0 ? `<p class="mb-gap">Choose 12 months and pay <b>${esc(usd(saveQ))} less</b> than renewing the 3-month plan four times (${esc(usd(quarterly))}). That is ${esc(usd2(p12 / 12))} a month instead of ${esc(usd2(p3 / 3))}.</p>` : ""}
       <h3 class="mb-h3">What waiting costs you</h3><ul class="mb-loss">${loss}</ul>
       <h3 class="mb-h3">Compare the plans</h3>
-      <div class="ad-tw" tabindex="0" role="region" aria-label="${esc(lang() === "vi" ? "Bảng" : "Table")}"><table class="ad-t mb-cmp-t"><thead><tr><th>Plan</th><th>Total</th><th>Per month</th><th>Per day</th><th>Cost vs shorter plans</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="ad-tw" tabindex="0" role="region" aria-label="Plan comparison"><table class="ad-t mb-cmp-t"><thead><tr><th>Plan</th><th>Total</th><th>Per month</th><th>Per day</th><th>Cost vs shorter plans</th></tr></thead><tbody>${rows}</tbody></table></div>
       <h3 class="mb-h3">A suggested path through the year</h3><ol class="mb-tl is-4">${path}</ol><p class="mb-fine">This is a suggested learning path. No document guarantees an investment result.</p>
       <h3 class="mb-h3">Clear before you buy</h3>
       <div class="mb-clear"><div><h4>What you get</h4><ul class="mb-yn mb-yes">${yes}</ul></div><div><h4>What you do not get</h4><ul class="mb-yn mb-no">${no}</ul></div></div>
@@ -347,7 +347,7 @@
   function privTable(plans, price) {   // bảng "mỗi hạng mở ra điều gì"
     const Y = '<span class="mb-yes-c" aria-label="yes">✓</span>', N = '<span class="mb-no-c" aria-label="no">—</span>', ids = plans.map(p => p.id);
     const row = (label, f) => `<tr><td>${esc(label)}</td>${ids.map(id => `<td${id === "y1" ? ' class="is-best"' : ""}>${f(id)}</td>`).join("")}</tr>`;
-    return `<h3 class="mb-h3">${esc(t("privCmp"))}</h3><div class="ad-tw" tabindex="0" role="region" aria-label="${esc(lang() === "vi" ? "Bảng" : "Table")}"><table class="ad-t mb-cmp-t mb-priv-t"><thead><tr><th><span class="sr-only">${esc(t("privCmp"))}</span></th>${plans.map(p => `<th data-t="${p.id}"${p.id === "y1" ? ' class="is-best"' : ""}>${gem(p.id, 14)} ${esc(rkName(p.id))}</th>`).join("")}</tr></thead><tbody>
+    return `<h3 class="mb-h3">${esc(t("privCmp"))}</h3><div class="ad-tw" tabindex="0" role="region" aria-label="${esc(t("privCmp"))}"><table class="ad-t mb-cmp-t mb-priv-t"><thead><tr><th><span class="sr-only">${esc(t("privCmp"))}</span></th>${plans.map(p => `<th data-t="${p.id}"${p.id === "y1" ? ' class="is-best"' : ""}>${gem(p.id, 14)} ${esc(rkName(p.id))}</th>`).join("")}</tr></thead><tbody>
       ${row(t("privDocs"), () => Y)}${row(t("privGold"), id => (id === "m3" ? N : Y))}${row(t("privDia"), id => (id === "y1" ? Y : N))}${row(t("privView"), () => Y)}${row(t("privLook"), id => esc(t("look_" + id)))}${row(t("privMo"), id => `<b>${esc(price(id))}</b>`)}
       </tbody></table></div>`;
   }
@@ -397,7 +397,7 @@
       ${saveQ > 0 ? `<p class="mb-gap">Chọn 12 tháng để trả <b>ít hơn ${esc(vnd(saveQ))}</b> so với gia hạn gói 3 tháng 4 lần (${esc(vnd(quarterly))}). Chỉ ${esc(vnd1k(p12 / 12))} mỗi tháng thay vì ${esc(vnd1k(p3 / 3))}.</p>` : ""}
       <h3 class="mb-h3">Chờ thêm sẽ khiến bạn mất gì</h3><ul class="mb-loss">${loss}</ul>
       <h3 class="mb-h3">So sánh các gói</h3>
-      <div class="ad-tw" tabindex="0" role="region" aria-label="${esc(lang() === "vi" ? "Bảng" : "Table")}"><table class="ad-t mb-cmp-t"><thead><tr><th>Gói</th><th>Tổng</th><th>Mỗi tháng</th><th>Mỗi ngày</th><th>So với gói ngắn hơn</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="ad-tw" tabindex="0" role="region" aria-label="So sánh các gói"><table class="ad-t mb-cmp-t"><thead><tr><th>Gói</th><th>Tổng</th><th>Mỗi tháng</th><th>Mỗi ngày</th><th>So với gói ngắn hơn</th></tr></thead><tbody>${rows}</tbody></table></div>
       <h3 class="mb-h3">Lộ trình gợi ý trong một năm</h3><ol class="mb-tl is-4">${path}</ol><p class="mb-fine">Đây là lộ trình học gợi ý. Không tài liệu nào bảo đảm kết quả đầu tư.</p>
       <h3 class="mb-h3">Rõ ràng trước khi bạn mua</h3>
       <div class="mb-clear"><div><h4>Bạn nhận được</h4><ul class="mb-yn mb-yes">${yes}</ul></div><div><h4>Bạn không nhận được</h4><ul class="mb-yn mb-no">${no}</ul></div></div>
