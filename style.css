@@ -2638,3 +2638,4 @@ html.py-lock{overflow:hidden}
 @keyframes spPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 65%,transparent),0 8px 22px color-mix(in srgb,var(--c) 40%,transparent)}70%,100%{box-shadow:0 0 0 16px transparent,0 8px 22px color-mix(in srgb,var(--c) 40%,transparent)}}
 @keyframes spShine{0%,55%{left:-70%}100%{left:130%}}
 @media(prefers-reduced-motion:reduce){.sp-buy,.sp-buy::after{animation:none}}
+.mb-up-plans + .mb-vch{max-width:520px;margin:18px auto 6px}
