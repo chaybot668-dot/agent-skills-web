@@ -229,3 +229,11 @@ html[data-theme=light] .lp-doc i{color:#064e3b;background:#d3f9e6}
 .lp-final-b.has-art::before{content:"";position:absolute;top:0;bottom:0;right:2%;width:30%;z-index:-1;background:url(img/lux/stairs.webp) center/cover no-repeat;opacity:.85;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%,#000 60%,transparent);mask-image:linear-gradient(90deg,transparent,#000 40%,#000 60%,transparent)}
 @media(max-width:760px){.lp-final-b.has-art::before{inset:0;width:auto;right:0;background:url(img/lux/stairs.webp) center bottom/cover no-repeat;opacity:.3;-webkit-mask-image:none;mask-image:none}}
 html[data-theme=light] .lp-final-b.has-art::before{opacity:.14}
+/* Ảnh nền cho mục lộ trình (bậc thang, bóng người leo) và bộ ba "cuộc chơi bên trong" */
+.lp-sec.has-bg{position:relative;overflow:hidden;isolation:isolate}
+.lp-sec.has-bg::before{content:"";position:absolute;top:0;bottom:0;right:0;width:min(46%,520px);z-index:-1;background:var(--bg-art) center/cover no-repeat;opacity:.5;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%,#000 70%,transparent);mask-image:linear-gradient(90deg,transparent,#000 45%,#000 70%,transparent)}
+html[data-theme=light] .lp-sec.has-bg::before{opacity:.1}
+@media(max-width:899px){.lp-sec.has-bg::before{width:100%;opacity:.16;-webkit-mask-image:none;mask-image:none}}
+@media(min-width:900px){.lp-lux.c3{grid-template-columns:repeat(3,1fr)}}
+.lp-lux.c3 .lp-lx:nth-child(3){grid-column:1/-1;aspect-ratio:16/8}
+@media(min-width:900px){.lp-lux.c3 .lp-lx:nth-child(3){grid-column:auto;aspect-ratio:3/4}}
