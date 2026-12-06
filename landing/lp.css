@@ -281,3 +281,8 @@ html[data-theme=light] .lp-fld input{background:#fff}
 html[data-theme=light] .lp-res b{background:var(--foil);-webkit-background-clip:text;background-clip:text}
 @media(max-width:520px){.lp-res{grid-template-columns:1fr 1fr}.lp-res>div:first-child{grid-column:1/-1}}
 .lp .menu-sup{white-space:nowrap}
+
+.lp-pd{margin:6px 0 0;color:var(--tx2);font-size:.9rem;line-height:1.55;min-height:3.1em}
+.lp-pm{margin:2px 0 0;font:600 .86rem var(--sans,inherit);color:var(--tx2)}
+.lp-psv{display:inline-block;margin:10px 0 0;padding:6px 12px;border-radius:99px;border:1px solid var(--ln);font:600 .74rem/1.2 var(--mono,monospace);color:var(--a2);background:rgba(255,255,255,.04)}
+.lp-psv[hidden]{display:none}

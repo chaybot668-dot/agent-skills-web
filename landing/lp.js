@@ -58,6 +58,7 @@
   const acp = $$("[data-ac]");
   if (acp.length) {
     const num = n => Number.isFinite(+n) && +n > 0 ? +n : 0;
+    const usdOf = (o, id) => num(o["usd_" + id + "_sale"]);
     fetch("https://qgmobyxanpfoclgpfwvm.supabase.co/rest/v1/offer?select=*&id=eq.1", { headers: { apikey: "sb_publishable_IWf00NPmxrOtepvJa9GQag_FQOj5-71" } })
       .then(r => r.ok ? r.json() : Promise.reject()).then(rows => {
         const o = rows && rows[0]; if (!o) return; const vi = document.documentElement.lang === "vi";
@@ -66,6 +67,10 @@
           const useUsd = !vi && usd > 0, s = useUsd ? usd : sale, l = useUsd ? usdl : list; if (!s) return;
           const f = n => useUsd ? "$" + n.toLocaleString("en-US") : n.toLocaleString("vi-VN") + " đ";
           $$("[data-acp]", c).forEach(b => b.textContent = f(s)); $$("[data-acl]", c).forEach(b => b.textContent = l > s ? f(l) : "");
+          const mo = +c.dataset.m || 1, base = (useUsd ? usdOf(o, "m3") : num(o.price_m3_sale)), perM = s / mo, step = useUsd ? 1 : 1000;
+          $$("[data-acm]", c).forEach(b => b.textContent = (vi ? "khoảng " : "about ") + f(Math.round(perM / step) * step) + (vi ? " mỗi tháng" : " per month"));
+          const sv = base > 0 && mo > 3 ? Math.round((1 - perM / (base / 3)) * 100) : 0;
+          $$("[data-acs]", c).forEach(b => { if (sv > 0) { b.hidden = false; b.textContent = (vi ? "Tiết kiệm " : "Save ") + sv + (vi ? "% mỗi tháng so với gói 3 tháng" : "% per month vs the 3-month plan"); } });
           c.hidden = false;
         });
         if (!acp.some(c => !c.hidden)) { const sec = document.getElementById("plans"); if (sec) sec.hidden = true; }
