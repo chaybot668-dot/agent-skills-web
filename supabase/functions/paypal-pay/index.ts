@@ -52,6 +52,15 @@ export function checkCapture(order: any, expected: { orderCode: number; amount: 
   return { state: "completed" };
 }
 
+// Tên miền được phép gọi: trang chính, www, academy, supreme (giống create-payment).
+export function allowedOrigin(origin: string | null, site: string): string {
+  try {
+    const host = new URL(site).host.replace(/^www\./, "");
+    const ok = [site, `https://${host}`, `https://www.${host}`, `https://academy.${host}`, `https://supreme.${host}`];
+    if (origin && ok.includes(origin.replace(/\/$/, ""))) return origin.replace(/\/$/, "");
+  } catch { /* dùng site */ }
+  return site;
+}
 function cors(origin: string) {
   return { "Access-Control-Allow-Origin": origin, "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS", "Vary": "Origin" };
 }
@@ -60,7 +69,7 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
   const env = deps.env || ((k: string) => (globalThis as any).Deno.env.get(k) as string | undefined);
   const doFetch = deps.fetch || fetch;
   const site = (env("SITE_URL") || "https://wistonecapital.com").replace(/\/$/, "");
-  const ch = cors(site);
+  const ch = cors(allowedOrigin(req.headers.get("Origin"), site));
   const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...ch, "Content-Type": "application/json" } });
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: ch });
   if (req.method !== "POST") return json({ error: "method" }, 405);

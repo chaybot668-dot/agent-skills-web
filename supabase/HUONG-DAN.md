@@ -212,3 +212,36 @@ Chạy `supabase/schema-v15-tiered-docs.sql` một lần (sau v10). Rồi trong 
 Máy chủ kiểm soát việc này: gói thấp hơn không tải được tệp PDF kể cả khi biết đường dẫn. Người mua **lẻ** một tài liệu vẫn đọc được tài liệu đó. Admin đọc được tất cả. Gói cũ chưa có hạng được coi là Bạc (an toàn).
 
 Đặc quyền Kim cương hiển thị trên trang bán hàng là các điều có thật: tài liệu cấp cao chỉ dành cho Kim cương, gồm cả tài liệu cấp Vàng, nhận diện nổi bật nhất, giá mỗi tháng thấp nhất khóa trong 12 tháng. Khi chưa có tài liệu cấp Kim cương nào, trang nói thẳng "chưa có", không bịa số.
+
+
+## 18. Tên miền phụ: academy và supreme
+Mục tiêu: đăng nhập xong vào **academy.wistonecapital.com** (khu học viên); khu Supreme ở **supreme.wistonecapital.com**; trang giới thiệu vẫn ở wistonecapital.com.
+
+**Vì sao cần Cloudflare Worker:** GitHub Pages chỉ cho một tên miền riêng mỗi site. Worker (miễn phí) cho hai tên miền phụ cùng đọc website hiện có: gốc `/` của academy mở `account.html`, gốc của supreme mở `forum.html`, mọi tệp khác chuyển tiếp nguyên vẹn. Không phải nhân đôi mã nguồn.
+
+Làm theo thứ tự (mọi thứ ở Cloudflare, tên miền đã nằm trong Cloudflare):
+1. **Workers & Pages > Create > Worker**, đặt tên `wistone-subdomains`, bấm Deploy, rồi Edit code, dán toàn bộ nội dung tệp `cloudflare/subdomain-worker.js`, Deploy.
+2. **DNS > Records**, thêm 2 bản ghi, **bật đám mây cam (Proxied)**:
+   - Type `A`, Name `academy`, IPv4 `192.0.2.1` (địa chỉ giữ chỗ, không dùng thật)
+   - Type `A`, Name `supreme`, IPv4 `192.0.2.1`
+3. Trong Worker vừa tạo, **Settings > Domains & Routes > Add > Route**, thêm 2 route: `academy.wistonecapital.com/*` và `supreme.wistonecapital.com/*`, Zone `wistonecapital.com`.
+4. **Supabase > Authentication > URL Configuration**: thêm vào *Redirect URLs* ba dòng `https://academy.wistonecapital.com/**`, `https://supreme.wistonecapital.com/**`, `https://wistonecapital.com/**`; đặt *Site URL* là `https://academy.wistonecapital.com`. (Google không cần sửa: Google vẫn chỉ trả về địa chỉ callback của Supabase.)
+5. **Supabase > Edge Functions > create-payment > Secrets**: thêm `ACADEMY_URL` = `https://academy.wistonecapital.com` để sau khi trả tiền khách quay về đúng khu học viên. Chỉ đặt biến này SAU khi academy đã mở được, nếu không khách trả tiền xong sẽ quay về trang lỗi. Rồi deploy lại `create-payment` (và `paypal-pay` nếu dùng).
+6. Mở thử https://academy.wistonecapital.com và https://supreme.wistonecapital.com. Nếu thấy trang đăng nhập và diễn đàn là xong.
+
+**Trang web tự bật chuyển khu, không cần sửa mã:** `wc-host.js` kiểm tra hai tên miền phụ có thật sự mở được không (nhớ kết quả 12 giờ). Chưa dựng xong thì mọi thứ vẫn chạy như cũ trên tên miền chính; dựng xong thì `account.html` tự chuyển sang academy, `forum.html` sang supreme, các nút "Khu thành viên", "Diễn đàn" trỏ đúng nơi, và đăng nhập Google quay về academy (đăng nhập từ cổng Supreme thì quay về Supreme).
+
+**Đăng nhập một lần dùng cho cả hai khu:** phiên được lưu ở cookie `.wistonecapital.com` (Secure, SameSite=Lax, chia nhỏ để không vượt 4KB). Khách đang đăng nhập bằng cách cũ **không phải đăng nhập lại** (phiên cũ tự chuyển sang). Lưu ý bảo mật cần biết: cookie này JavaScript đọc được như localStorage (mức rủi ro XSS không đổi), nhưng trình duyệt gửi nó kèm mọi yêu cầu tới `*.wistonecapital.com`. Worker đã bỏ cookie trước khi gọi trang gốc. Khuyến nghị thêm ở Cloudflare **Rules > Transform Rules > Modify Request Header > Remove** header `cookie` cho tên miền chính để GitHub không nhận cookie.
+
+**Hạn chế còn lại:** (a) Tên miền chính có `<link rel="canonical">` trỏ về `account.html` và `forum.html`; các trang này không cần xếp hạng tìm kiếm nên giữ nguyên. (b) Lần đầu mở bằng `www.wistonecapital.com` thì cần ~2 giây kiểm tra rồi mới chuyển (kết quả nhớ theo từng tên miền). (c) Chặn truy cập theo gói vẫn do Supabase cưỡng chế ở máy chủ (RLS), tên miền riêng chỉ là cách tổ chức, không phải lớp bảo mật.
+
+## 19. Mã giảm giá (voucher)
+1. Chạy `supabase/schema-v16-vouchers.sql` một lần trong SQL Editor (chạy lại an toàn, không đụng dữ liệu cũ).
+2. Deploy lại hàm `create-payment` (đã hiểu mã giảm giá và báo giá). Hàm `payos-webhook` **không cần sửa**: số tiền đơn đã là số sau giảm.
+3. Trang quản trị, tab **Mã giảm giá**: tạo mã (giảm % tối đa 90% hoặc số tiền cố định), giới hạn tổng lượt, số lần mỗi tài khoản, hạn dùng, gói được áp dụng. Không có nút xóa để giữ lịch sử đối soát: hãy **Tắt** mã.
+
+**Cách hoạt động và độ an toàn:** khách nhập mã ở trang gói (bản tiếng Việt); trang hỏi máy chủ giá sau giảm của từng gói (báo giá, chưa tạo đơn). Khi bấm mua, trình duyệt chỉ gửi gói và mã, **không gửi số tiền**; máy chủ tự tính lại và payOS nhận đúng số sau giảm (kiểm thử đã chứng minh). Sai mã khi đang tạo đơn thì báo lỗi, không lặng lẽ tính giá đầy đủ. Lượt dùng tính theo đơn ĐÃ TRẢ cộng đơn đang chờ trong 35 phút (chống dùng đúp); đơn lỗi hoặc quá hạn không chiếm lượt. Mỗi tài khoản nhập sai quá 10 lần trong 10 phút bị khóa tạm (chống dò mã). Giới hạn đã biết: hai người cùng bấm mua đúng lúc ở lượt cuối của một mã có thể cùng qua (chưa dùng khóa giao dịch); với mã giới hạn nhỏ, hãy đặt dư vài lượt. Mã chỉ áp dụng cho thanh toán VND qua payOS, chưa áp dụng cho PayPal (USD).
+
+## 20. Giao diện thanh toán quét mã QR
+Sau khi bấm mua, một cửa sổ thanh toán mở ngay trong trang (không chuyển sang trang lạ): mã VietQR tự vẽ từ dữ liệu payOS, tóm tắt đơn (giá gốc, mã giảm, tổng), thông tin chuyển khoản có nút Chép, đồng hồ đếm ngược theo đúng hạn của đơn (15 phút), tự kiểm tra trạng thái mỗi 3 giây. Chỉ khi máy chủ ghi đơn là **PAID** (do webhook payOS xác nhận có chữ ký) giao diện mới hiện "Thanh toán thành công". Hết hạn thì mờ mã, cho "Tạo mã mới"; chuyển khoản muộn vẫn được ghi nhận. Nếu payOS không trả mã QR, trang chuyển sang trang thanh toán của payOS như trước (không bao giờ vẽ mã giả). Mã QR dùng thư viện `qrcode-generator` (MIT) đặt sẵn trong `vendor/qrcode.js`, không gọi dịch vụ ngoài.
+Số tiền ở các gói có hiệu ứng chạy số khi cuộn tới và khi đổi giá (nhập mã); người bật "giảm chuyển động" của hệ điều hành thấy ngay giá cuối.

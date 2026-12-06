@@ -17,12 +17,12 @@
   const CATS = [["foundation", "Nền tảng"], ["strategy", "Chiến lược"], ["risk", "Quản trị rủi ro"], ["tools", "Công cụ và mẫu biểu"]];
   const LEVELS = [["beginner", "Cơ bản"], ["intermediate", "Trung cấp"], ["advanced", "Nâng cao"]];
   const catName = v => (CATS.find(c => c[0] === v) || [, v || ""])[1];
-  const TABS = [["overview", "Tổng quan"], ["docs", "Tài liệu"], ["offer", "Giá và khuyến mãi"], ["members", "Khách và quyền"], ["orders", "Đơn hàng"]];
+  const TABS = [["overview", "Tổng quan"], ["docs", "Tài liệu"], ["offer", "Giá và khuyến mãi"], ["members", "Khách và quyền"], ["orders", "Đơn hàng"], ["vouchers", "Mã giảm giá"]];
   const STATUS = { PAID: "Đã trả", PENDING: "Chờ trả", CREATE_FAILED: "Tạo đơn lỗi", AMOUNT_MISMATCH: "Lệch tiền" };
 
   if (!window.supabase) { root.innerHTML = `<div class="mb-box"><p>Không tải được thư viện Supabase.</p></div>`; return; }
-  const sb = window.supabase.createClient(AUTH.url, AUTH.anonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
-  let session = null, isAdmin = false, tab = "overview", products = [], orders = [], members = [], waitlist = [], offer = null, stats = null, claimed = null;
+  const sb = window.supabase.createClient(AUTH.url, AUTH.anonKey, { auth: Object.assign({ persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }, window.WC && WC.authStorage ? { storage: WC.authStorage } : {}) });
+  let session = null, isAdmin = false, tab = "overview", products = [], orders = [], members = [], waitlist = [], offer = null, stats = null, claimed = null, vouchers = null;
   let msg = null, busy = false, pdfjs = null, editId = null, dFilter = "all", dQ = "", oFilter = "all";
 
   const note = (type, text) => { msg = { type, text }; const m = $("#adMsg"); if (m) { m.className = "ad-msg is-" + type; m.textContent = text; m.hidden = false; m.scrollIntoView({ block: "nearest", behavior: "smooth" }); } };
@@ -93,6 +93,50 @@
       <h2 class="mb-h2">Danh sách chờ thanh toán quốc tế (${waitlist.length})</h2>${waitlist.length ? `<div class="ad-tw" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="ad-t"><thead><tr><th>Email</th><th>Gói quan tâm</th><th>Đăng ký lúc</th></tr></thead><tbody>${waitlist.map(w => `<tr><td>${esc(w.email)}</td><td>${esc({ m3: "3 tháng", m6: "6 tháng", y1: "12 tháng" }[w.plan] || w.plan)}</td><td>${esc(dt(w.created_at))}</td></tr>`).join("")}</tbody></table></div>` : `<p class="mb-empty">Chưa có ai.</p>`}
       <h2 class="mb-h2">Quyền đã cấp (${members.length})</h2>${members.length ? `<div class="ad-tw" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="ad-t"><thead><tr><th>Email</th><th>Quyền</th><th>Nguồn</th><th>Hết hạn</th><th>Ngày cấp</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="mb-empty">Chưa có quyền nào được cấp.</p>`}`;
   }
+  /* ---------- MÃ GIẢM GIÁ ---------- */
+  function vVouchers() {
+    if (vouchers === null) return `<h2 class="mb-h2 sr-only">Mã giảm giá</h2><p class="ad-msg is-warn">Chưa có bảng mã giảm giá: hãy chạy supabase/schema-v16-vouchers.sql trong SQL Editor, rồi tải lại trang.</p>`;
+    const used = c => orders.filter(o => o.voucher_code === c && o.status === "PAID").length;
+    const exp = v => (v.expires_at ? new Date(v.expires_at).getTime() <= Date.now() : false);
+    const PL = { m3: "3 tháng", m6: "6 tháng", y1: "12 tháng" };
+    const rows = vouchers.map(v => `<tr><td><b>${esc(v.code)}</b>${v.note ? `<br><small>${esc(v.note)}</small>` : ""}</td><td>${v.kind === "percent" ? esc(v.value) + "%" : esc(vnd(v.value))}</td><td>${esc(used(v.code))}${v.max_uses ? " / " + esc(v.max_uses) : " / không giới hạn"}</td><td>${esc(v.per_user)}</td><td>${v.plans && v.plans.length ? esc(v.plans.map(x => PL[x] || x).join(", ")) : "Mọi gói và tài liệu"}</td><td>${v.expires_at ? esc(dt(v.expires_at)) : "Không hết hạn"}</td><td><span class="ad-st ${v.active && !exp(v) ? "st-PAID" : "st-PENDING"}">${exp(v) ? "Hết hạn" : v.active ? "Đang bật" : "Đã tắt"}</span></td><td><button type="button" class="btn btn-ghost btn-sm" data-vtoggle="${esc(v.code)}">${v.active ? "Tắt" : "Bật"}</button></td></tr>`).join("");
+    return `<h2 class="mb-h2">Tạo mã giảm giá</h2>
+      <form id="adVch" class="ad-form" novalidate>
+        <div class="ad-two"><label>Mã (chữ không dấu, số, - hoặc _; 3–32 ký tự)<input id="vCode" maxlength="32" autocapitalize="characters" autocomplete="off" required placeholder="WISTONE10"></label>
+        <label>Kiểu giảm<select id="vKind"><option value="percent">Giảm theo phần trăm (tối đa 90%)</option><option value="amount">Giảm số tiền cố định (VND)</option></select></label></div>
+        <div class="ad-two"><label>Giá trị giảm<input id="vVal" type="number" min="1" step="1" required placeholder="10 hoặc 50000"></label>
+        <label>Tổng số lượt dùng (trống = không giới hạn)<input id="vMax" type="number" min="1" step="1"></label></div>
+        <div class="ad-two"><label>Số lần mỗi tài khoản được dùng<input id="vPer" type="number" min="1" step="1" value="1"></label>
+        <label>Hết hạn hết ngày (giờ Việt Nam, trống = không hết hạn)<input id="vEnd" type="date"></label></div>
+        <fieldset class="ad-fs"><legend>Áp dụng cho gói (không chọn = mọi gói và tài liệu lẻ)</legend><label class="ad-chk"><input type="checkbox" name="vPlan" value="m3"> 3 tháng</label> <label class="ad-chk"><input type="checkbox" name="vPlan" value="m6"> 6 tháng</label> <label class="ad-chk"><input type="checkbox" name="vPlan" value="y1"> 12 tháng</label></fieldset>
+        <label>Ghi chú nội bộ<input id="vNote" maxlength="120" placeholder="Ví dụ: tặng khách giới thiệu"></label>
+        <button type="submit" class="btn btn-primary">Tạo mã</button></form>
+      <h2 class="mb-h2">Các mã hiện có (${vouchers.length})</h2>
+      ${vouchers.length ? `<div class="ad-tw" tabindex="0" role="region" aria-label="Bảng mã giảm giá"><table class="ad-t"><thead><tr><th>Mã</th><th>Giảm</th><th>Đã dùng</th><th>Mỗi tài khoản</th><th>Áp dụng</th><th>Hết hạn</th><th>Trạng thái</th><th><span class="sr-only">Thao tác</span></th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="mb-empty">Chưa có mã nào.</p>`}
+      <p class="mb-fine">Lượt dùng chỉ tính đơn ĐÃ TRẢ TIỀN; đơn đang chờ trả tiền giữ chỗ 35 phút. Mã chỉ áp dụng cho thanh toán VND qua payOS. Để giữ lịch sử đối soát, không có nút xóa mã: hãy tắt mã.</p>`;
+  }
+  async function onVoucher(e) {
+    e.preventDefault(); if (busy) return;
+    const code = $("#vCode").value.trim().toUpperCase(), kind = $("#vKind").value, val = Number($("#vVal").value), max = $("#vMax").value.trim(), per = Number($("#vPer").value || 1), end = $("#vEnd").value;
+    const plans = $$('input[name="vPlan"]:checked', root).map(x => x.value);
+    if (!/^[A-Z0-9_-]{3,32}$/.test(code)) return note("err", "Mã chỉ gồm chữ không dấu, số, - hoặc _ và dài 3–32 ký tự.");
+    if (!Number.isInteger(val) || val < 1) return note("err", "Giá trị giảm phải là số nguyên dương.");
+    if (kind === "percent" && val > 90) return note("err", "Giảm theo phần trăm tối đa 90%.");
+    if (kind === "amount" && val < 1000) return note("err", "Số tiền giảm tối thiểu 1.000 đ.");
+    if (max !== "" && (!Number.isInteger(Number(max)) || Number(max) < 1)) return note("err", "Tổng số lượt phải là số nguyên dương.");
+    if (!Number.isInteger(per) || per < 1) return note("err", "Số lần mỗi tài khoản phải là số nguyên dương.");
+    busy = true;
+    const r = await sb.from("vouchers").insert({ code, kind, value: val, max_uses: max === "" ? null : Number(max), per_user: per, plans: plans.length ? plans : null, expires_at: end ? end + "T23:59:59+07:00" : null, note: $("#vNote").value.trim() || null });
+    busy = false;
+    if (r.error) return note("err", /duplicate|unique|23505/i.test(r.error.message) ? "Mã này đã tồn tại." : "Không tạo được mã: " + r.error.message);
+    msg = { type: "ok", text: `Đã tạo mã ${code}.` }; await load();
+  }
+  async function vToggle(code) {
+    const v = (vouchers || []).find(x => x.code === code); if (!v) return;
+    const r = await sb.from("vouchers").update({ active: !v.active }).eq("code", code);
+    if (r.error) return note("err", r.error.message);
+    msg = { type: "ok", text: `${v.active ? "Đã tắt" : "Đã bật"} mã ${code}.` }; await load();
+  }
   function vOrders() {
     const list = orders.filter(o => oFilter === "all" || o.status === oFilter);
     const rows = list.map(o => `<tr><td>${esc(o.order_code)}</td><td>${esc(o.email || "")}</td><td>${esc(o.item)}</td><td>${esc(money(o.amount, o.currency))}</td><td><span class="ad-st st-${esc(o.status)}">${esc(STATUS[o.status] || o.status)}</span></td><td>${esc(dt(o.created_at))}</td><td>${esc(dt(o.paid_at))}</td></tr>`).join("");
@@ -122,7 +166,7 @@
   function view() {
     if (!session) return `<div class="mb-box"><h1 class="mb-h2">Quản trị</h1><p>Đăng nhập bằng tài khoản Google quản trị để tiếp tục.</p><button type="button" class="btn btn-primary btn-lg" id="adLogin">Đăng nhập bằng Google</button></div>`;
     if (!isAdmin) return `<div class="mb-box"><h1 class="mb-h2">Không có quyền</h1><p>Tài khoản <b>${esc(session.user.email)}</b> không phải quản trị viên.</p><button type="button" class="btn btn-ghost" id="adOut">Đăng xuất</button></div>`;
-    const body = { overview: vOverview, docs: vDocs, offer: vOffer, members: vMembers, orders: vOrders }[tab]();
+    const body = { overview: vOverview, docs: vDocs, offer: vOffer, members: vMembers, orders: vOrders, vouchers: vVouchers }[tab]();
     return `<div class="ad-top"><h1 class="mb-h2">Quản trị WISTONE</h1><div><span class="ad-who">${esc(session.user.email)}</span><button type="button" class="btn btn-ghost btn-sm" id="adOut">Đăng xuất</button></div></div>
       <nav class="ad-tabs" aria-label="Mục quản trị">${TABS.map(([k, l]) => `<button type="button" class="ad-tab${tab === k ? " on" : ""}" data-tab="${k}" aria-pressed="${tab === k}">${esc(l)}</button>`).join("")}</nav>
       <p id="adMsg" class="ad-msg${msg ? " is-" + msg.type : ""}" ${msg ? "" : "hidden"} role="status">${msg ? esc(msg.text) : ""}</p>
@@ -154,6 +198,8 @@
     on("#adCancel", "click", () => { const d = $("#adDlg"); if (d && d.close) d.close(); });
     on("#adGrant", "submit", onGrant);
     on("#adOffer", "submit", onOffer);
+    on("#adVch", "submit", onVoucher);
+    on("[data-vtoggle]", "click", e => vToggle(e.currentTarget.dataset.vtoggle));
     if (keep != null) { const q = $("#dQ"); if (q) q.setSelectionRange(keep, keep); }
   }
 
@@ -179,12 +225,14 @@
     if (session) {
       const r = await sb.rpc("is_admin"); isAdmin = !!(r && r.data === true);
       if (isAdmin) {
-        const [p, o, of, st, mb, cl, wl] = await Promise.all([
+        const [p, o, of, st, mb, cl, wl, vc] = await Promise.all([
           sb.from("products").select("*").not("id", "in", "(plan-all,plan-forum)").order("sort", { ascending: true }),
           sb.from("orders").select("*").order("created_at", { ascending: false }).limit(200),
           sb.from("offer").select("*").eq("id", 1).maybeSingle(),
           sb.rpc("admin_stats"), sb.rpc("admin_members"), sb.rpc("offer_claimed"), sb.rpc("admin_waitlist"),
+          sb.from("vouchers").select("*").order("created_at", { ascending: false }),
         ]);
+        vouchers = vc && !vc.error && Array.isArray(vc.data) ? vc.data : null;
         products = p.data || []; orders = o.data || []; offer = (of && of.data) || null;
         stats = st && !st.error ? st.data : null; members = mb && !mb.error && Array.isArray(mb.data) ? mb.data : [];
         waitlist = wl && !wl.error && Array.isArray(wl.data) ? wl.data : [];

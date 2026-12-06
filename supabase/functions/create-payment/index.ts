@@ -47,64 +47,167 @@ export function newOrderCode(now = Date.now(), rnd = Math.random()): number {
   return now * 1000 + Math.floor(rnd * 1000);
 }
 
+// Tên miền được phép gọi hàm: trang chính, www, khu học viên (academy) và khu Supreme. Khác thì rơi về trang chính (trình duyệt sẽ chặn).
+export function allowedOrigin(origin: string | null, site: string): string {
+  try {
+    const host = new URL(site).host.replace(/^www\./, "");
+    const ok = [site, `https://${host}`, `https://www.${host}`, `https://academy.${host}`, `https://supreme.${host}`];
+    if (origin && ok.includes(origin.replace(/\/$/, ""))) return origin.replace(/\/$/, "");
+  } catch { /* dùng site */ }
+  return site;
+}
 function cors(origin: string) {
   return { "Access-Control-Allow-Origin": origin, "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS", "Vary": "Origin" };
 }
 
-export async function handler(req: Request): Promise<Response> {
-  const env = (k: string) => (globalThis as any).Deno.env.get(k) as string | undefined;
+// ---------- MÃ GIẢM GIÁ ----------
+export type Voucher = {
+  code: string; kind: "percent" | "amount"; value: number; max_uses: number | null; per_user: number; min_amount: number;
+  plans: string[] | null; starts_at: string | null; expires_at: string | null; active: boolean;
+};
+export const MIN_PAY = 1000;   // payOS: số tiền tối thiểu
+export function normalizeVoucherCode(s: unknown): string { return String(s ?? "").toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 32); }
+export type VoucherCheck = { ok: true; discount: number; total: number } | { ok: false; reason: string };
+// Kiểm tra mã và tính số tiền giảm. Thuần túy (không gọi mạng) để kiểm thử được.
+export function checkVoucher(v: Voucher | null | undefined, ctx: { item: string; base: number; now?: number; used: number; usedByUser: number }): VoucherCheck {
+  const now = ctx.now ?? Date.now();
+  if (!v || !v.active) return { ok: false, reason: "invalid" };
+  if (v.starts_at && new Date(v.starts_at).getTime() > now) return { ok: false, reason: "invalid" };
+  if (v.expires_at && new Date(v.expires_at).getTime() <= now) return { ok: false, reason: "expired" };
+  if (v.plans && v.plans.length && !v.plans.includes(ctx.item)) return { ok: false, reason: "plan_not_allowed" };
+  if (ctx.base < Math.max(v.min_amount || 0, MIN_PAY + 1)) return { ok: false, reason: "min_amount" };
+  if (v.max_uses != null && ctx.used >= v.max_uses) return { ok: false, reason: "exhausted" };
+  if (ctx.usedByUser >= (v.per_user || 1)) return { ok: false, reason: "user_limit" };
+  let d = v.kind === "percent" ? Math.floor((ctx.base * v.value) / 100) : v.value;
+  d = Math.min(d, ctx.base - MIN_PAY);   // luôn còn tối thiểu 1.000 đ để thanh toán được
+  if (!Number.isInteger(d) || d <= 0) return { ok: false, reason: "invalid" };
+  return { ok: true, discount: d, total: ctx.base - d };
+}
+
+export async function handler(req: Request, deps: { env?: (k: string) => string | undefined; fetch?: typeof fetch; createClient?: any } = {}): Promise<Response> {
+  const env = deps.env || ((k: string) => (globalThis as any).Deno.env.get(k) as string | undefined);
+  const doFetch = deps.fetch || fetch;
   const site = (env("SITE_URL") || "https://wistonecapital.com").replace(/\/$/, "");
-  const ch = cors(site);
+  const ch = cors(allowedOrigin(req.headers.get("Origin"), site));
+  const academy = (env("ACADEMY_URL") || site).replace(/\/$/, "");   // nơi khách quay về sau khi trả tiền; mặc định = trang chính cho tới khi tên miền phụ chạy
   const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...ch, "Content-Type": "application/json" } });
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: ch });
   if (req.method !== "POST") return json({ error: "method" }, 405);
   try {
-    const { createClient } = await import("npm:@supabase/supabase-js@2");
+    const createClient = deps.createClient || (await import("npm:@supabase/supabase-js@2")).createClient;
     const admin = createClient(env("SUPABASE_URL")!, env("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
     const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
     const { data: ud, error: ue } = await admin.auth.getUser(token);
     if (ue || !ud?.user) return json({ error: "not_signed_in" }, 401);
     const user = ud.user;
     const body = await req.json().catch(() => ({}));
-    const item = String(body.item || "");
+    const nowMs = Date.now();
 
-    let amount = 0, label = "";
-    if (item in PLAN_DAYS) {
-      const { data: offer, error: oe } = await admin.from("offer").select("*").eq("id", 1).single();
-      if (oe || !offer) return json({ error: "offer_not_configured" }, 500);
-      const { count } = await admin.from("entitlements").select("id", { count: "exact", head: true }).eq("product_id", "plan-all");
-      amount = planAmount(item, offer as Offer, count ?? 0);
-      label = item === "m3" ? "Goi thanh vien 3 thang" : item === "m6" ? "Goi thanh vien 6 thang" : "Goi thanh vien 12 thang";
-    } else if (item.startsWith("prod:")) {
-      const pid = item.slice(5);
-      const { data: p } = await admin.from("products").select("id,title_vi,price_vnd,active").eq("id", pid).single();
-      if (!p || !p.active || !(p.price_vnd > 0)) return json({ error: "product_unavailable" }, 400);
-      const { data: owned } = await admin.from("entitlements").select("id,expires_at").eq("user_id", user.id).eq("product_id", pid).maybeSingle();
-      if (owned && (!owned.expires_at || new Date(owned.expires_at).getTime() > Date.now())) return json({ error: "already_owned" }, 409);
-      amount = p.price_vnd; label = String(p.title_vi || pid).slice(0, 60);
-    } else return json({ error: "bad_item" }, 400);
-    if (!Number.isInteger(amount) || amount < 1000) return json({ error: "bad_amount" }, 500);
+    // Giá gốc của một mặt hàng, do MÁY CHỦ quyết định.
+    let offerCache: Offer | null = null, claimedCache = 0;
+    const baseOf = async (it: string): Promise<{ amount: number; label: string } | { error: string; status: number }> => {
+      if (it in PLAN_DAYS) {
+        if (!offerCache) {
+          const { data: offer, error: oe } = await admin.from("offer").select("*").eq("id", 1).single();
+          if (oe || !offer) return { error: "offer_not_configured", status: 500 };
+          const { count } = await admin.from("entitlements").select("id", { count: "exact", head: true }).eq("product_id", "plan-all");
+          offerCache = offer as Offer; claimedCache = count ?? 0;
+        }
+        let amount = 0; try { amount = planAmount(it, offerCache, claimedCache); } catch { return { error: "offer_not_configured", status: 500 }; }
+        return { amount, label: it === "m3" ? "Goi thanh vien 3 thang" : it === "m6" ? "Goi thanh vien 6 thang" : "Goi thanh vien 12 thang" };
+      }
+      if (it.startsWith("prod:")) {
+        const pid = it.slice(5);
+        const { data: p } = await admin.from("products").select("id,title_vi,price_vnd,active").eq("id", pid).single();
+        if (!p || !p.active || !(p.price_vnd > 0)) return { error: "product_unavailable", status: 400 };
+        const { data: owned } = await admin.from("entitlements").select("id,expires_at").eq("user_id", user.id).eq("product_id", pid).maybeSingle();
+        if (owned && (!owned.expires_at || new Date(owned.expires_at).getTime() > nowMs)) return { error: "already_owned", status: 409 };
+        return { amount: p.price_vnd, label: String(p.title_vi || pid).slice(0, 60) };
+      }
+      return { error: "bad_item", status: 400 };
+    };
+
+    // Kiểm tra mã giảm giá. Chống dò mã: mỗi tài khoản tối đa 10 lần nhập sai trong 10 phút.
+    const voucherFor = async (code: string, it: string, base: number): Promise<VoucherCheck | { ok: false; reason: "too_many" }> => {
+      const since = new Date(nowMs - 10 * 60_000).toISOString();
+      const { count: bad } = await admin.from("voucher_tries").select("id", { count: "exact", head: true }).eq("user_id", user.id).gte("at", since);
+      if ((bad ?? 0) >= 10) return { ok: false, reason: "too_many" };
+      const { data: v } = await admin.from("vouchers").select("*").eq("code", code).maybeSingle();
+      const hold = new Date(nowMs - 35 * 60_000).toISOString();   // đơn đang chờ trả tiền trong 35 phút vẫn giữ chỗ lượt dùng
+      const cnt = async (uid?: string) => {   // lượt đã dùng = đơn đã trả tiền + đơn còn chờ trả tiền trong 35 phút
+        const q = (status: string, since?: string) => {
+          let x = admin.from("orders").select("id", { count: "exact", head: true }).eq("voucher_code", code).eq("status", status);
+          if (uid) x = x.eq("user_id", uid);
+          if (since) x = x.gte("created_at", since);
+          return x;
+        };
+        const [a, b] = await Promise.all([q("PAID"), q("PENDING", hold)]);
+        return (a.count ?? 0) + (b.count ?? 0);
+      };
+      const used = v ? await cnt() : 0, usedByUser = v ? await cnt(user.id) : 0;
+      const r = checkVoucher(v as Voucher | null, { item: it, base, now: nowMs, used, usedByUser });
+      if (!r.ok && (r.reason === "invalid")) await admin.from("voucher_tries").insert({ user_id: user.id });
+      return r;
+    };
+
+    // --- chỉ báo giá (không tạo đơn): dùng cho ô nhập mã để khách thấy giá sau giảm ---
+    if (body.quote) {
+      const items: string[] = Array.isArray(body.items) ? body.items.map(String).filter((x: string) => x in PLAN_DAYS).slice(0, 5) : [];
+      const code = normalizeVoucherCode(body.voucher);
+      const out: Record<string, unknown> = {};
+      let reason = code ? "" : "empty";
+      for (const it of items) {
+        const b = await baseOf(it);
+        if ("error" in b) { out[it] = { error: b.error }; continue; }
+        if (!code) { out[it] = { base: b.amount, discount: 0, total: b.amount }; continue; }
+        const r = await voucherFor(code, it, b.amount);
+        if (r.ok) out[it] = { base: b.amount, discount: r.discount, total: r.total };
+        else { out[it] = { base: b.amount, discount: 0, total: b.amount, reason: r.reason }; if (!reason) reason = r.reason; }
+      }
+      const anyOk = Object.values(out).some((x: any) => x && x.discount > 0);
+      return json({ quote: out, code, valid: anyOk, reason: anyOk ? "" : reason || "invalid" });
+    }
+
+    const item = String(body.item || "");
+    const b = await baseOf(item);
+    if ("error" in b) return json({ error: b.error }, b.status);
+    let amount = b.amount; const label = b.label, listAmount = b.amount;
+    let vcode: string | null = null, discount = 0;
+    const wantCode = normalizeVoucherCode(body.voucher);
+    if (wantCode) {
+      const r = await voucherFor(wantCode, item, listAmount);
+      if (!r.ok) return json({ error: "voucher", reason: r.reason }, 400);   // mã không dùng được: KHÔNG lặng lẽ tính giá đầy đủ
+      vcode = wantCode; discount = r.discount; amount = r.total;
+    }
+    if (!Number.isInteger(amount) || amount < MIN_PAY) return json({ error: "bad_amount" }, 500);
 
     const orderCode = newOrderCode();
     const description = ("WS" + String(orderCode % 10_000_000)).slice(0, 9);
-    const { error: ie } = await admin.from("orders").insert({ order_code: orderCode, user_id: user.id, email: user.email, item, amount, status: "PENDING" });
+    const { error: ie } = await admin.from("orders").insert({ order_code: orderCode, user_id: user.id, email: user.email, item, amount, status: "PENDING", voucher_code: vcode, discount, list_amount: listAmount });
     if (ie) return json({ error: "order_insert" }, 500);
 
-    const returnUrl = `${site}/account.html?order=${orderCode}`, cancelUrl = `${site}/account.html?cancel=1`;
+    const returnUrl = `${academy}/account.html?order=${orderCode}`, cancelUrl = `${academy}/account.html?cancel=1`;
+    const expiredAt = Math.floor(Date.now() / 1000) + 15 * 60;   // 15 phút: đủ để quét mã, đồng hồ trên giao diện chạy theo đúng mốc này
     const payload = {
       orderCode, amount, description, cancelUrl, returnUrl, buyerEmail: user.email,
       items: [{ name: label, quantity: 1, price: amount }],
-      expiredAt: Math.floor(Date.now() / 1000) + 30 * 60,
+      expiredAt,
       signature: await hmacHex(env("PAYOS_CHECKSUM_KEY")!, requestSigString({ amount, cancelUrl, description, orderCode, returnUrl })),
     };
-    const r = await fetch(PAYOS_URL, { method: "POST", headers: { "Content-Type": "application/json", "x-client-id": env("PAYOS_CLIENT_ID")!, "x-api-key": env("PAYOS_API_KEY")! }, body: JSON.stringify(payload) });
+    const r = await doFetch(PAYOS_URL, { method: "POST", headers: { "Content-Type": "application/json", "x-client-id": env("PAYOS_CLIENT_ID")!, "x-api-key": env("PAYOS_API_KEY")! }, body: JSON.stringify(payload) });
     const out = await r.json().catch(() => ({}));
     if (!r.ok || out?.code !== "00" || !out?.data?.checkoutUrl) {
       await admin.from("orders").update({ status: "CREATE_FAILED" }).eq("order_code", orderCode);
       return json({ error: "payos", detail: out?.desc || r.status }, 502);
     }
     await admin.from("orders").update({ payos_ref: out.data.paymentLinkId || null }).eq("order_code", orderCode);
-    return json({ checkoutUrl: out.data.checkoutUrl, orderCode, amount });
+    const d = out.data;
+    // qrCode (chuỗi VietQR) và thông tin tài khoản để giao diện tự vẽ mã QR; checkoutUrl vẫn trả về làm phương án dự phòng.
+    return json({
+      checkoutUrl: d.checkoutUrl, orderCode, amount, listAmount, discount, voucher: vcode, expiresAt: expiredAt * 1000,
+      qrCode: typeof d.qrCode === "string" ? d.qrCode : "", bin: d.bin || "", accountNumber: d.accountNumber || "", accountName: d.accountName || "",
+      description: d.description || description, label,
+    });
   } catch (e) {
     return json({ error: "server", detail: String((e as Error)?.message || e) }, 500);
   }
