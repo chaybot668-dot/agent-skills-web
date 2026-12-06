@@ -2732,3 +2732,19 @@ html.py-lock{overflow:hidden}
 .sp-ln-i{display:grid;place-items:center;width:42px;height:42px;margin-bottom:10px;border-radius:12px;color:#7cc0ff;background:linear-gradient(145deg,rgba(77,163,255,.28),rgba(77,163,255,.05));box-shadow:0 0 0 1px rgba(77,163,255,.4) inset,0 8px 18px -8px #4da3ff}
 .sp-ln-c h4{margin:0 0 6px;font-size:.98rem;color:#fff}.sp-ln-c p{margin:0;font-size:.84rem;line-height:1.5;opacity:.8}
 @media(prefers-reduced-motion:reduce){.sp-ln-c{transition:none}}
+
+/* ---------- Academy: khối "Vào học" (lớp học Supreme) và nút Vào học trên đầu khu học viên ---------- */
+.mb-top-a{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mb-go-c{position:relative;overflow:hidden;isolation:isolate;display:grid;gap:18px;align-items:center;padding:clamp(22px,3vw,36px);border-radius:var(--r,20px);border:1px solid rgba(233,180,76,.38);background:linear-gradient(100deg,#0c0b09 35%,rgba(12,11,9,.7) 65%,rgba(12,11,9,.35)),#0c0b09;color:#efe6d6;box-shadow:0 40px 80px -50px rgba(233,180,76,.55)}
+.mb-go-c::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#b9771f,#e9b44c,#fff3cf,transparent)}
+.mb-go-art{position:absolute;inset:0;z-index:-1;background:url(img/sp/hero-king.webp) right 8% top 38%/auto 190% no-repeat;opacity:.5;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 75%);mask-image:linear-gradient(90deg,transparent 30%,#000 75%)}
+@media(min-width:860px){.mb-go-c{grid-template-columns:auto minmax(0,1fr) auto}}
+.mb-go-c .mb-sp-i{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;color:#e9b44c;background:rgba(233,180,76,.1);border:1px solid rgba(233,180,76,.45)}
+.mb-go-k{margin:0 0 6px;font:600 .72rem/1 var(--mono,monospace);letter-spacing:.18em;color:#e9b44c}.mb-go-k b{color:#fff3cf}
+.mb-go-t h2{margin:0 0 8px;font:700 clamp(1.4rem,2.6vw,2rem)/1.15 var(--display,inherit);color:#fff3cf}
+.mb-go-t p{margin:0;color:rgba(239,230,214,.78);max-width:620px}
+.mb-go-t .mb-go-s{margin-top:10px;font-size:.86rem;color:rgba(239,230,214,.58)}.mb-go-s b{color:rgba(239,230,214,.85)}
+.mb-go-b{display:flex;flex-wrap:wrap;gap:10px}
+.mb-go-b .btn-ghost{color:#efe6d6;border-color:rgba(233,180,76,.45)}
+.mb-go-b .mb-crown{width:18px;height:14px;vertical-align:-2px}
+@media(max-width:640px){.mb-go-b .btn{width:100%;justify-content:center}}

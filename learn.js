@@ -31,6 +31,11 @@
       cForum: "Thảo luận", cForumD: "Đăng bài, hỏi đáp và đọc thông báo từ đội ngũ ADMIN trong Supreme Lounge.", cForumB: "Vào thảo luận",
       cChat: "Nhóm chat Supreme", cChatD: "Trò chuyện nhanh với các thành viên khác trong nhóm riêng.", cChatB: "Mở nhóm chat", cChatNone: "Quản trị viên chưa cập nhật link nhóm chat.",
       risk: "Nội dung chỉ mang tính giáo dục và chia sẻ quan điểm của đội ngũ, không phải lời khuyên hay khuyến nghị mua bán, và không cam kết lợi nhuận. Video chỉ dành cho thành viên, không sao chép hay chia sẻ ra ngoài.",
+      newT: "Mới cập nhật", newN: "{n} bài trong 30 ngày", pathK: "LỘ TRÌNH HỌC", pathT: "Hành trình {n} Level", pathGo: "Vào lớp học", pathSee: "Xem lộ trình", lvlSum: "{n} bài · {m} phút",
+      meT: "Thi đua của tôi", meD: "Học xong mỗi bài để nhận EXP và lên cấp. Thành viên Supreme học toàn bộ lộ trình và vào cộng đồng.", meGo: "Xem Cấp & EXP",
+      annT: "Kênh thông báo", annAll: "Xem tất cả", annNone: "Chưa có thông báo nào. Bài mới sẽ hiện ở đây.", annLock: "Thông báo từ đội ngũ ADMIN chỉ dành cho thành viên Supreme.",
+      upK: "SUPREME", upL: ["Toàn bộ {n} bài trong lộ trình", "Supreme Lounge: thông báo và thảo luận", "Nhóm chat riêng của thành viên", "EXP, cấp và thi đua cùng cộng đồng"], upFrom: "Chỉ từ", upY: "/năm",
+      sbSite: "Về trang WISTONE", sbLang: "English", contK: "HỌC TIẾP", doneK: "Đã hoàn thành lộ trình", learning: "Đang học",
     },
     en: {
       title: "Supreme classroom", sub: "Learn through videos by the ADMIN team. One key idea per lesson; learn steadily until it becomes a habit.", back: "← Back to Supreme Lounge", loading: "Loading…", err: "Could not load the classroom. Please reload.",
@@ -51,12 +56,17 @@
       cForum: "Discussion", cForumD: "Post, ask questions and read announcements from the ADMIN team in the Supreme Lounge.", cForumB: "Open discussion",
       cChat: "Supreme group chat", cChatD: "Quick conversation with other members in a private group.", cChatB: "Open group chat", cChatNone: "The admin has not set the chat link yet.",
       risk: "Content is educational and shares the team's views; it is not advice or a recommendation to buy or sell, and no profit is promised. Videos are for members only and must not be copied or shared.",
+      newT: "Recently added", newN: "{n} lessons in 30 days", pathK: "LEARNING PATH", pathT: "A {n}-level journey", pathGo: "Open the classroom", pathSee: "See the path", lvlSum: "{n} lessons · {m} min",
+      meT: "My progress", meD: "Finish each lesson to earn EXP and rank up. Supreme members get the whole path and the community.", meGo: "See Rank & EXP",
+      annT: "Announcements", annAll: "See all", annNone: "No announcements yet. New posts will appear here.", annLock: "Announcements from the ADMIN team are for Supreme members only.",
+      upK: "SUPREME", upL: ["All {n} lessons in the path", "Supreme Lounge: announcements and discussion", "A private members' group chat", "EXP, ranks and progress with the community"], upFrom: "From", upY: "/year",
+      sbSite: "Back to WISTONE", sbLang: "Tiếng Việt", contK: "CONTINUE", doneK: "Path completed", learning: "In progress",
     },
   };
   const t = k => T[lang()][k];
   const configured = window.supabase && /^https:\/\//i.test(AUTH.url) && AUTH.anonKey;
   let sb = null; if (configured) sb = window.supabase.createClient(AUTH.url, AUTH.anonKey, { auth: Object.assign({ persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }, window.WC && WC.authStorage ? { storage: WC.authStorage } : {}) });
-  let session = null, ok = false, isAdm = false, lessons = [], prog = new Map(), state = "loading", media = "", vidErr = false, flash = "", chatUrl = "", modal = null, gate = 0, gateTimer = null;
+  let session = null, ok = false, isAdm = false, lessons = [], prog = new Map(), state = "loading", media = "", vidErr = false, flash = "", chatUrl = "", anns = [], modal = null, gate = 0, gateTimer = null;
 
   const I = p => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">${p}</svg>`;
   const ICON = {
@@ -82,7 +92,7 @@
   const mins = s => Math.max(1, Math.round((s || 0) / 60));
   const isFresh = l => Date.now() - new Date(l.created_at).getTime() < 30 * 864e5;
   const curId = () => { const m = /[#&]l=(\d+)/.exec(location.hash); return m ? Number(m[1]) : null; };
-  const curTab = () => { const m = /[#&]t=(exp|community|unlock)/.exec(location.hash); return m ? m[1] : "learn"; };
+  const curTab = () => { const m = /[#&]t=(exp|community|unlock|class)/.exec(location.hash); return m ? m[1] : "learn"; };
   let offer = null;
   const spCtx = () => ({ sb, session, lang, login: doLogin, reload: () => load() });
   function doLogin() { try { sessionStorage.setItem("wc_after", "learn.html"); } catch (e) { } return sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.WC && WC.loginReturn ? WC.loginReturn("supreme") : location.href.split("#")[0] } }); }
@@ -96,7 +106,8 @@
   function thumb(l, big) {
     const lk = !canWatch(l), num = `<span class="ln-th-n">${esc(fill(t("lvl"), { n: l.level }))} · ${lessons.filter(x => x.level === l.level).findIndex(x => x.id === l.id) + 1}</span>`;
     const lkUi = lk ? `<span class="ln-lock">${ICON.lock}</span>` : `<span class="ln-play">${ICON.play}</span>`;
-    return `<div class="ln-th${big ? " is-big" : ""}${lk ? " is-lk" : ""}"><i class="ln-th-bg" aria-hidden="true"></i>${num}${lkUi}${l.duration_s ? `<span class="ln-dur">${mins(l.duration_s)} ${esc(t("min"))}</span>` : ""}</div>`;
+    const art = `<img src="img/sp/th-${String(((Math.abs(Number(l.id) || 1) - 1) % 16) + 1).padStart(2, "0")}.webp" alt="" loading="lazy" decoding="async">`;
+    return `<div class="ln-th${big ? " is-big" : ""}${lk ? " is-lk" : ""}">${art}<i class="ln-th-bg" aria-hidden="true"></i>${num}${lkUi}${l.duration_s ? `<span class="ln-dur">${mins(l.duration_s)} ${esc(t("min"))}</span>` : ""}</div>`;
   }
   async function mediaFor(l) {
     vidErr = false; media = "";
@@ -133,26 +144,69 @@
     const n = steps.filter(s => s[0]).length; if (n === steps.length) return "";
     return `<section class="ln-ck" aria-label="${esc(t("ck"))}"><div class="ln-ckh"><h3>${esc(t("ck"))}</h3><span>${esc(fill(t("ckOf"), { a: n, b: steps.length }))}</span></div><ol>${steps.map(s => `<li class="${s[0] ? "is-on" : ""}"><i>${s[0] ? ICON.check : ""}</i><span>${esc(t(s[1]))}</span></li>`).join("")}</ol></section>`;
   }
+  const pctDone = () => { const openN = lessons.filter(canWatch).length, doneN = lessons.filter(l => isDone(l.id) && canWatch(l)).length; return { openN, doneN, pct: openN ? Math.round(doneN / openN * 100) : 0 }; };
+  const priceTag = () => offer && offer.open === true && Number(offer.usd_sp1) > 0 ? { usd: "$" + Number(offer.usd_sp1).toLocaleString("en-US"), vnd: Number(offer.rate) > 0 ? (Math.round(offer.usd_sp1 * offer.rate / 1000) * 1000).toLocaleString("vi-VN") + " đ" : "" } : null;
   function heroHtml() {
-    const total = lessons.length, doneN = lessons.filter(l => isDone(l.id) && canWatch(l)).length, openN = lessons.filter(canWatch).length, pct = openN ? Math.round(doneN / openN * 100) : 0, nt = session ? nextTarget() : null;
-    const left = session ? `<p class="ln-date">${esc(dateLabel())}</p><h2 class="ln-hi">${esc(greet())}, <span>${esc(userName())}</span></h2><p class="ln-hp">${openN ? esc(fill(t("prog"), { a: doneN, b: openN })) : ""}</p>${openN ? `<div class="ln-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><p class="ln-pct">${pct}%</p>` : ""}`
-      : `<p class="ln-date">${esc(dateLabel())}</p><h2 class="ln-hi">${esc(t("welcome"))}</h2><p class="ln-hp">${esc(t("welcomeD"))}</p><div class="ln-hcta">${signBtn()}</div>`;
-    const right = nt ? `<a class="ln-next" href="#l=${nt.lesson.id}" data-l="${nt.lesson.id}">${thumb(nt.lesson, true)}<div class="ln-nb"><span class="ln-k">${esc(t(nt.started ? "cont" : "start"))}</span><h3>${esc(nt.lesson.title)}</h3><span class="ln-go">${esc(t(nt.started ? "contBtn" : "startBtn"))} →</span></div></a>`
-      : session && total && openN ? `<div class="ln-next is-end"><div class="ln-nb"><h3>${esc(t("allDone"))}</h3><a class="ln-go" href="#l=${lessons[0].id}">${esc(t("review"))} →</a></div></div>` : "";
-    return `<section class="ln-hero"><div class="ln-hero-l">${left}</div>${right}</section>`;
+    const total = lessons.length, { openN, doneN, pct } = pctDone(), nt = session ? nextTarget() : (lessons.find(canWatch) ? { lesson: lessons.find(canWatch), started: false } : null);
+    const chips = `<div class="ln-hchips">${ok ? `<span class="ln-tag is-pro">${esc(t("sbMem"))}</span>` : `<span class="ln-tag is-free">${esc(t("sbFree"))}</span>`}<a class="ln-hlink" href="#lnPath" data-jump="lnPath">${esc(t("pathSee"))} ↓</a></div>`;
+    const left = session ? `<p class="ln-date">${esc(dateLabel())}</p><h2 class="ln-hi">${esc(greet())}, <span>${esc(userName())}</span></h2><p class="ln-hp">${openN ? esc(fill(t("prog"), { a: doneN, b: openN })) : esc(t("sub"))}</p>${chips}`
+      : `<p class="ln-date">${esc(dateLabel())}</p><h2 class="ln-hi">${esc(t("welcome"))}</h2><p class="ln-hp">${esc(t("welcomeD"))}</p><div class="ln-hcta">${signBtn()}</div>${chips}`;
+    let right = "";
+    if (nt) {
+      const l = nt.lesson;
+      right = `<div class="ln-feat"><a class="ln-feat-v" href="#l=${l.id}" data-l="${l.id}" aria-label="${esc(l.title)}">${thumb(l, true)}</a><div class="ln-nb"><span class="ln-k">${esc(t(nt.started ? "contK" : "start"))}</span><h3><a href="#l=${l.id}" data-l="${l.id}">${esc(l.title)}</a></h3><span class="ln-lvt">${esc(fill(t("lvl"), { n: l.level }))}</span><a class="ln-go" href="#l=${l.id}" data-l="${l.id}">${esc(t(nt.started ? "contBtn" : "startBtn"))} →</a>
+        ${session && openN ? `<div class="ln-fp"><span>${esc(fill(t("prog"), { a: doneN, b: openN }))}</span><em>${esc(t("learning"))}</em><b>${pct}%</b></div><div class="ln-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>` : ""}</div></div>`;
+    } else if (session && total && openN) right = `<div class="ln-feat is-end"><div class="ln-nb"><span class="ln-k">${esc(t("doneK"))}</span><h3>${esc(t("allDone"))}</h3><a class="ln-go" href="#l=${lessons[0].id}" data-l="${lessons[0].id}">${esc(t("review"))} →</a></div></div>`;
+    return `<section class="ln-hero"><i class="ln-hero-art" aria-hidden="true"></i><div class="ln-hero-l">${left}</div>${right}</section>`;
   }
   function upsell() {
     if (ok) return ""; const n = lessons.filter(l => !l.free).length; if (!n) return "";
     const pr = offer && offer.open === true && Number(offer.usd_sp1) > 0 ? `<p class="ln-upp">${esc(fill(t("upP"), { a: "$" + Number(offer.usd_sp1).toLocaleString("en-US"), b: Number(offer.usd_spl) > 0 ? "$" + Number(offer.usd_spl).toLocaleString("en-US") : "—", v: Number(offer.rate) > 0 ? (Math.round(offer.usd_sp1 * offer.rate / 1000) * 1000).toLocaleString("vi-VN") : "…" }))}</p>` : "";
     return `<section class="ln-up"><span class="ln-up-i">${ICON.lock}</span><div><h3>${esc(t("upT"))}</h3><p>${esc(fill(t("upD"), { n }))}</p>${pr}</div>${unlockBtn("upB")}</section>`;
   }
+  function statsHtml() {
+    const levels = [...new Set(lessons.map(l => l.level))], hours = lessons.reduce((s, l) => s + (l.duration_s || 0), 0) / 3600, fresh = lessons.filter(isFresh).length;
+    return `<ul class="ln-stats">${[[ICON.stack, levels.length, "sLevel", "sLevelD"], [ICON.film, lessons.length, "sLessons", "sLessonsD"], [ICON.clock, hours.toFixed(1).replace(/\.0$/, ""), "sHours", "sHoursD"], [ICON.spark, fresh, "sNew", "sNewD"]].map(s => `<li><span class="ln-si">${s[0]}</span><b>${esc(s[1])}</b><span class="ln-sk">${esc(t(s[2]))}</span><span class="ln-sd">${esc(t(s[3]))}</span></li>`).join("")}</ul>`;
+  }
+  function meHtml() {
+    const exp = totalExp(), r = rankOf(exp), nx = RANKS[r], lo = RANKS[r - 1], pct = nx ? Math.round((exp - lo) / (nx - lo) * 100) : 100;
+    return `<section class="ln-me"><div class="ln-me-t"><h2 class="ln-h2">${esc(t("meT"))}</h2><p class="ln-hp">${esc(t("meD"))}</p></div>
+      ${session ? `<div class="ln-me-r"><div class="ln-badge" aria-hidden="true">${r}</div><div class="ln-me-x"><p class="ln-k">${esc(fill(t("xRank"), { n: r }))} · ${esc(rankName(r))}</p><div class="ln-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><p class="ln-fine">${exp} EXP · ${nx ? esc(fill(t("xTo"), { n: nx - exp, m: r + 1 })) : esc(t("xMax"))}</p></div></div>` : ""}
+      <div class="ln-me-a">${ok ? `<a class="fm-btn fm-btn-ghost" href="#t=exp" data-tab="exp">${esc(t("meGo"))} →</a>` : unlockBtn("sbUp")}</div></section>`;
+  }
+  function newHtml() {
+    const list = [...lessons].sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).slice(0, 12); if (!list.length) return "";
+    const n = lessons.filter(isFresh).length, fmt = d => new Date(d).toLocaleDateString(lang() === "vi" ? "vi-VN" : "en-GB", { day: "2-digit", month: "2-digit" });
+    return `<section class="ln-new" aria-labelledby="lnNewT"><div class="ln-sech"><h2 class="ln-h2" id="lnNewT">${esc(t("newT"))}</h2><span class="ln-k">${esc(fill(t("newN"), { n }))}</span><span class="ln-arr"><button type="button" data-scroll="-1" aria-label="‹">‹</button><button type="button" data-scroll="1" aria-label="›">›</button></span></div>
+      <div class="ln-rail" tabindex="0">${list.map(l => { const lk = !canWatch(l); return `<a class="ln-rc${lk ? " is-lk" : ""}" href="#l=${l.id}" data-l="${l.id}">${thumb(l)}<h4>${esc(l.title)}</h4><p>${lk ? `<span class="ln-tag is-pro">${esc(t("pro"))}</span>` : isFresh(l) ? `<span class="ln-tag is-new">${esc(t("fresh"))}</span>` : l.free && !ok ? `<span class="ln-tag is-free">${esc(t("free"))}</span>` : ""}<time>${esc(fmt(l.created_at))}</time></p></a>`; }).join("")}</div></section>`;
+  }
+  function pathHtml() {
+    const levels = [...new Set(lessons.map(l => l.level))].sort((a, b) => a - b), nt = session ? nextTarget() : null, curLv = nt ? nt.lesson.level : levels[0];
+    const lv = n => { const ls = lessons.filter(l => l.level === n), a = ls.filter(l => isDone(l.id) && canWatch(l)).length, m = Math.round(ls.reduce((s, l) => s + (l.duration_s || 0), 0) / 60), lk = ls.every(l => !canWatch(l));
+      return `<li class="ln-pl${a === ls.length ? " is-done" : ""}"><span class="ln-pnum" aria-hidden="true">${a === ls.length ? ICON.check : n}</span><details class="ln-pd"${n === curLv ? " open" : ""}><summary><span class="ln-k">LEVEL ${String(n).padStart(2, "0")}${lk ? ` <span class="ln-tag is-pro">${esc(t("pro"))}</span>` : ""}</span><b>${esc(fill(t("lvl"), { n }))}</b><small>${esc(fill(t("lvlSum"), { n: ls.length, m }))} · ${esc(fill(t("lvlProg"), { a, b: ls.length }))}</small></summary>
+        <ol class="ln-rows">${ls.map((l, i) => { const w = canWatch(l), d = isDone(l.id) && w; return `<li><a href="#l=${l.id}" data-l="${l.id}" class="${d ? "is-done" : ""}${w ? "" : " is-lk"}"><i>${d ? ICON.check : String(i + 1).padStart(2, "0")}</i><span>${esc(l.title)}</span>${isFresh(l) ? `<em class="ln-tag is-new">${esc(t("fresh"))}</em>` : ""}<time>${l.duration_s ? esc(mins(l.duration_s) + "′") : ""}</time><b aria-hidden="true">${w ? ICON.play : ICON.lock}</b></a></li>`; }).join("")}</ol></details></li>`; };
+    return `<section class="ln-path" id="lnPath"><div class="ln-sech"><div><span class="ln-k">${esc(t("pathK"))}</span><h2 class="ln-h2">${esc(fill(t("pathT"), { n: levels.length }))}</h2></div><a class="ln-hlink" href="#t=class" data-tab="class">${esc(t("pathGo"))} →</a></div><ol class="ln-tl">${levels.map(lv).join("")}</ol></section>`;
+  }
+  function upBox() {
+    if (ok) return ""; const pt = priceTag();
+    return `<section class="ln-upbox"><i class="ln-upbox-art" aria-hidden="true"></i><span class="ln-tag is-pro">${esc(t("upK"))}</span><h3>${esc(t("upT"))}</h3><ul>${t("upL").map(x => `<li>${ICON.check}<span>${esc(fill(x, { n: lessons.length }))}</span></li>`).join("")}</ul>
+      ${pt ? `<p class="ln-upbox-p"><small>${esc(t("upFrom"))}</small> <b>${esc(pt.usd)}</b><small>${esc(t("upY"))}</small>${pt.vnd ? ` <span>≈ ${esc(pt.vnd)}</span>` : ""}</p>` : ""}${unlockBtn("plans", "fm-btn-gold ln-upbox-b")}</section>`;
+  }
+  function annHtml() {
+    const fmt = d => new Date(d).toLocaleDateString(lang() === "vi" ? "vi-VN" : "en-GB");
+    const body = !ok ? `<p class="ln-ann-e">${ICON.lock}<span>${esc(t("annLock"))}</span></p>` : anns.length ? `<ul class="ln-ann-l">${anns.map(a => `<li><a href="forum.html" data-flag="forum"><b>${esc(a.title || "")}</b><time>${esc(fmt(a.created_at))}</time></a></li>`).join("")}</ul>` : `<p class="ln-ann-e">${esc(t("annNone"))}</p>`;
+    return `<section class="ln-ann"><div class="ln-sech"><h3><span class="ln-ann-i">${ICON.forum}</span>${esc(t("annT"))}</h3>${ok ? `<a class="ln-hlink" href="forum.html" data-flag="forum">${esc(t("annAll"))} →</a>` : ""}</div>${body}</section>`;
+  }
   function learnTab() {
-    const total = lessons.length;
-    const levels = [...new Set(lessons.map(l => l.level))].sort((a, b) => a - b), hours = lessons.reduce((s, l) => s + (l.duration_s || 0), 0) / 3600, fresh = lessons.filter(isFresh).length;
-    const stats = `<ul class="ln-stats">${[[ICON.stack, levels.length, "sLevel", "sLevelD"], [ICON.film, total, "sLessons", "sLessonsD"], [ICON.clock, hours.toFixed(1).replace(/\.0$/, ""), "sHours", "sHoursD"], [ICON.spark, fresh, "sNew", "sNewD"]].map(s => `<li><span class="ln-si">${s[0]}</span><b>${esc(s[1])}</b><span class="ln-sk">${esc(t(s[2]))}</span><span class="ln-sd">${esc(t(s[3]))}</span></li>`).join("")}</ul>`;
+    if (!lessons.length) return `<p class="ln-empty">${esc(t(isAdm ? "emptyAdm" : "empty"))}</p>`;
+    return heroHtml() + statsHtml() + meHtml() + newHtml() + `<div class="ln-two"><div class="ln-two-l">${pathHtml()}</div><div class="ln-two-r">${upBox()}${annHtml()}${checklist()}</div></div>`;
+  }
+  function classTab() {
+    if (!lessons.length) return `<p class="ln-empty">${esc(t(isAdm ? "emptyAdm" : "empty"))}</p>`;
+    const levels = [...new Set(lessons.map(l => l.level))].sort((a, b) => a - b);
     const groups = levels.map(n => { const ls = lessons.filter(l => l.level === n), a = ls.filter(l => isDone(l.id) && canWatch(l)).length;
       return `<section class="ln-lv"><div class="ln-lh"><h3>${esc(fill(t("lvl"), { n }))}</h3><span>${esc(fill(t("lvlProg"), { a, b: ls.length }))}</span><i class="ln-lbar"><b style="width:${Math.round(a / ls.length * 100)}%"></b></i></div><div class="ln-grid">${ls.map(cardHtml).join("")}</div></section>`; }).join("");
-    return total ? heroHtml() + checklist() + stats + upsell() + groups : `<p class="ln-empty">${esc(t(isAdm ? "emptyAdm" : "empty"))}</p>`;
+    return `<header class="ln-ch"><span class="ln-k">${esc(t("pathK"))}</span><h2 class="ln-h2">${esc(t("title"))}</h2><p class="ln-hp">${esc(t("sub"))}</p></header>` + upsell() + groups;
   }
   function expTab() {
     const exp = totalExp(), r = rankOf(exp), nx = RANKS[r], lo = RANKS[r - 1], pct = nx ? Math.round((exp - lo) / (nx - lo) * 100) : 100;
@@ -173,29 +227,32 @@
 
   const HOMEI = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
   const BOOKI = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6v13.5" stroke="currentColor" stroke-width="1.8"/></svg>';
+  const BACKI = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const GLOBEI = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
   function sidebar(cur) {
     const nt = session ? nextTarget() : null;
     const it = (href, ic, label, on, extra, attrs) => `<a href="${href}" class="ln-sbi${on ? " is-cur" : ""}" ${on ? 'aria-current="page"' : ""} ${attrs || ""}>${ic}<span>${esc(label)}</span>${extra || ""}</a>`;
     const nm = userName(), mem = ok ? t("sbMem") : t("sbFree");
-    return `<aside class="ln-sb" aria-label="${esc(t("title"))}"><div class="ln-sbb"><img src="img/logo-96.webp" alt="" width="26" height="40"><div><b>WISTONE</b><span>${esc(t("sbBrand"))}</span></div></div>
+    return `<aside class="ln-sb" aria-label="${esc(t("title"))}"><div class="ln-sbb"><img src="img/logo-96.webp" alt="" width="26" height="40"><div><b>WISTONE</b><span>${esc(t("sbBrand"))}</span></div><button type="button" class="ln-sblang" data-act="lang" title="${esc(t("sbLang"))}">${GLOBEI}<span>${lang() === "vi" ? "EN" : "VI"}</span></button></div>
       <nav class="ln-sbn"><div class="ln-sbg">
         ${it("#", HOMEI, t("sbHome"), cur === "learn", "", 'data-tab="learn"')}
-        ${nt ? it("#l=" + nt.lesson.id, ICON.film, t("tLearn"), false, `<em class="ln-sbp">${esc(t("sbCont"))}</em>`, `data-l="${nt.lesson.id}"`) : ""}</div>
+        ${it("#t=class", ICON.film, t("tLearn"), cur === "class", nt ? `<em class="ln-sbp">${esc(t("sbCont"))}</em>` : "", 'data-tab="class"')}</div>
         <p class="ln-sbh">${esc(t("sbCm"))}</p><div class="ln-sbg">
-        ${it("forum.html", ICON.forum, t("sbForum"), false, "", "")}
+        ${it("forum.html", ICON.forum, t("sbForum"), false, "", 'data-flag="forum"')}
         ${it("#t=community", ICON.chat, t("sbChat"), cur === "community", "", 'data-tab="community"')}
         ${it("account.html", BOOKI, t("sbLib"), false, "", "")}</div>
         <p class="ln-sbh">${esc(t("sbComp"))}</p><div class="ln-sbg">
         ${it("#t=exp", ICON.spark, t("tExp"), cur === "exp", "", 'data-tab="exp"')}
+        ${it("index.html", BACKI, t("sbSite"), false, "", 'data-wc-pub="index.html"')}
         </div></nav>
-      <div class="ln-sbf">${ok ? "" : `<a class="ln-sbup${cur === "unlock" ? " is-cur" : ""}" href="#t=unlock" data-unlock>${esc(t("sbUp"))}</a>`}
-        ${session ? `<div class="ln-sbu"><i>${esc(nm.charAt(0).toUpperCase())}</i><div><b>${esc(nm)}</b><span class="${ok ? "is-pro" : ""}">${esc(mem)}</span></div><button type="button" class="ln-sbo" data-act="out" aria-label="${esc(t("out"))}">⎋</button></div>${isAdm ? `<a class="ln-sba" href="manage.html">${esc(t("adm"))}</a>` : ""}` : `<button type="button" class="fm-btn fm-btn-gold ln-sbin" data-act="in">${esc(t("signIn"))}</button>`}</div></aside>`;
+      <div class="ln-sbf">${ok ? "" : `<a class="ln-sbup${cur === "unlock" ? " is-cur" : ""}" href="#t=unlock" data-unlock>${CROWN}<span>${esc(t("sbUp"))}</span></a>`}
+        ${session ? `<div class="ln-sbu"><i>${esc(nm.charAt(0).toUpperCase())}</i><div><b>${esc(nm)}</b><span class="${ok ? "is-pro" : ""}">${esc(mem)}</span></div><button type="button" class="ln-sbo" data-act="out" aria-label="${esc(t("out"))}" title="${esc(t("out"))}">⎋</button></div>${isAdm ? `<a class="ln-sba" href="manage.html">${esc(t("adm"))}</a>` : ""}` : `<button type="button" class="fm-btn fm-btn-gold ln-sbin" data-act="in">${esc(t("signIn"))}</button>`}</div></aside>`;
   }
   function shell(inner, cur) { return `<div class="ln-app">${sidebar(cur)}<div class="ln-am"><h1 class="fm-title ln-sr">${esc(t("title"))}</h1>${inner}</div></div>`; }
   function unlockTab() { return `<section class="ln-unlock" aria-label="${esc(t("sbUp"))}"><div id="spJoin"></div></section>`; }
   function homeView() {
     const cur = curTab();
-    return `<div class="fm-wrap ln-wrap">${bg()}${shell((cur === "exp" ? expTab() : cur === "community" ? commTab() : cur === "unlock" ? unlockTab() : learnTab()) + risk(), cur)}</div>`;
+    return `<div class="fm-wrap ln-wrap">${bg()}${shell((cur === "exp" ? expTab() : cur === "community" ? commTab() : cur === "unlock" ? unlockTab() : cur === "class" ? classTab() : learnTab()) + risk(), cur)}</div>`;
   }
   function lessonView(l) {
     const lv = lessons.filter(x => x.level === l.level), i = lessons.findIndex(x => x.id === l.id), prev = lessons[i - 1], next = lessons[i + 1], d = isDone(l.id), watch = canWatch(l);
@@ -204,10 +261,10 @@
       : !session ? `<div class="ln-lkbox"><span class="ln-up-i">${ICON.play}</span><h3>${esc(t("lkG"))}</h3>${signBtn()}</div>`
       : vidErr ? `<p class="ln-verr">${esc(t("vidErr"))}</p>` : media;
     const act = watch && session ? `<button type="button" class="fm-btn ${d ? "fm-btn-ghost" : "fm-btn-gold"}" data-act="done" ${!d && gate > 0 ? "disabled" : ""}>${d ? ICON.check + esc(t("markUndo")) : esc(gate > 0 ? fill(t("markWait"), { s: gate }) : t("markDone"))}</button>${flash ? `<span class="ln-flash" role="status">${esc(flash)}</span>` : ""}` : "";
-    return `<div class="fm-wrap ln-wrap">${bg()}${head()}<p class="ln-crumb"><a href="#" data-home>${esc(t("title"))}</a> › ${esc(fill(t("lvl"), { n: l.level }))}</p>
+    return `<div class="fm-wrap ln-wrap">${bg()}${shell(`<p class="ln-crumb"><a href="#" data-home>${esc(t("title"))}</a> › ${esc(fill(t("lvl"), { n: l.level }))}</p>
       <div class="ln-play-grid"><div class="ln-main"><div class="ln-video${watch && session ? "" : " is-box"}">${player}</div>
         <div class="ln-meta"><h2>${esc(l.title)}</h2>${l.summary ? `<p>${esc(l.summary)}</p>` : ""}</div>
-        <div class="ln-act">${act}<span class="ln-pn">${prev ? `<a class="fm-btn fm-btn-ghost" href="#l=${prev.id}" data-l="${prev.id}">← ${esc(t("prev"))}</a>` : ""}${next ? `<a class="fm-btn fm-btn-gold" href="#l=${next.id}" data-l="${next.id}">${esc(t("next"))} →</a>` : ""}</span></div></div>${side}</div>${risk()}</div>`;
+        <div class="ln-act">${act}<span class="ln-pn">${prev ? `<a class="fm-btn fm-btn-ghost" href="#l=${prev.id}" data-l="${prev.id}">← ${esc(t("prev"))}</a>` : ""}${next ? `<a class="fm-btn fm-btn-gold" href="#l=${next.id}" data-l="${next.id}">${esc(t("next"))} →</a>` : ""}</span></div></div>${side}</div>${risk()}`, "class")}</div>`;
   }
   function modalHtml() {
     if (!modal) return "";
@@ -237,6 +294,8 @@
       if (ls.error) throw ls.error; lessons = ls.data || [];
       if (session) prog = new Map(((ps && ps.data) || []).map(p => [p.lesson_id, p]));
       if (ok && cs && cs.data) chatUrl = String(cs.data.value || "");
+      anns = [];
+      if (ok) { try { const an = await sb.from("forum_posts").select("id,title,created_at,pinned").eq("kind", "announce").is("parent_id", null).order("created_at", { ascending: false }).limit(4); anns = an && !an.error && Array.isArray(an.data) ? an.data : []; } catch (e) { anns = []; } }
       state = "ready";
       try { const o = await sb.from("supreme_offer").select("usd_sp1,usd_sp3,usd_spl,rate,open").eq("id", 1).maybeSingle(); offer = o && o.data || null; } catch (e) { offer = null; }
     } catch (e) { state = "error"; }
@@ -281,6 +340,9 @@
   const onClick = e => {
     const a = e.target.closest("[data-act]"), act = a && a.dataset.act, fl = e.target.closest("[data-flag]");
     if (fl) flag(fl.dataset.flag, 1);
+    const jp = e.target.closest("[data-jump]"); if (jp) { e.preventDefault(); const el = document.getElementById(jp.dataset.jump); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    const sc = e.target.closest("[data-scroll]"); if (sc) { const r = $(".ln-rail", root); if (r) r.scrollBy({ left: Number(sc.dataset.scroll) * Math.max(240, r.clientWidth * .8), behavior: "smooth" }); return; }
+    if (act === "lang") { const nl = lang() === "vi" ? "en" : "vi"; try { if (typeof I18N !== "undefined") I18N.set(nl, true); } catch (e2) { } const u = window.WC && WC.langSwitch && WC.langSwitch(nl); if (u) location.assign(u); return; }
     if (act === "in") doLogin();
     else if (act === "out") sb.auth.signOut();
     else if (act === "done") toggleDone();
