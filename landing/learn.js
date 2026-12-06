@@ -35,7 +35,7 @@
       meT: "Thi đua của tôi", meD: "Học xong mỗi bài để nhận EXP và lên cấp. Thành viên Supreme học toàn bộ lộ trình và vào cộng đồng.", meGo: "Xem Cấp & EXP",
       annT: "Kênh thông báo", annAll: "Xem tất cả", annNone: "Chưa có thông báo nào. Bài mới sẽ hiện ở đây.", annLock: "Thông báo từ đội ngũ ADMIN chỉ dành cho thành viên Supreme.",
       upK: "SUPREME", upL: ["Toàn bộ {n} bài trong lộ trình", "Supreme Lounge: thông báo và thảo luận", "Nhóm chat riêng của thành viên", "EXP, cấp và thi đua cùng cộng đồng"], upFrom: "Chỉ từ", upY: "/năm",
-      smpTag: "MẪU", smpNote: "Đây là các bài học MẪU để xem trước giao diện và cách khóa, mở khóa. Bài thật do đội ngũ ADMIN đăng sẽ tự thay thế.", smpVid: "VIDEO MẪU", smpVidD: "Video minh họa để xem trước. Video thật sẽ do đội ngũ ADMIN tải lên.", smpDone: "Bài mẫu: tiến độ không được lưu.", close: "Đóng",
+      smpTag: "MẪU", jGo: "Xem các gói", smpNote: "Đây là các bài học MẪU để xem trước giao diện và cách khóa, mở khóa. Bài thật do đội ngũ ADMIN đăng sẽ tự thay thế.", smpVid: "VIDEO MẪU", smpVidD: "Video minh họa để xem trước. Video thật sẽ do đội ngũ ADMIN tải lên.", smpDone: "Bài mẫu: tiến độ không được lưu.", close: "Đóng",
       libT: "Thư viện Academy", libD: "Tài liệu đầu tư của Academy: cẩm nang miễn phí cho mọi người và tài liệu chuyên sâu cho thành viên.", libFree: "Cẩm nang miễn phí", libFreeD: "Đọc ngay, không cần gói.", libMem: "Tài liệu thành viên Academy", libMemD: "Đọc trong trình xem bảo mật của Academy. Thành viên có gói mở được toàn bộ kho.", libRead: "Đọc", libOpen: "Đọc trong Academy", libLock: "Mở khóa trong Academy", libSmp: "Tài liệu MẪU để xem trước giao diện, chưa phải nội dung thật.", libPages: "trang", libOwn: "ĐÃ MỞ", libGo: "Xem các gói Academy",
       sbSite: "Về trang WISTONE", sbLang: "English", contK: "HỌC TIẾP", doneK: "Đã hoàn thành lộ trình", learning: "Đang học",
     },
@@ -62,7 +62,7 @@
       meT: "My progress", meD: "Finish each lesson to earn EXP and rank up. Supreme members get the whole path and the community.", meGo: "See Rank & EXP",
       annT: "Announcements", annAll: "See all", annNone: "No announcements yet. New posts will appear here.", annLock: "Announcements from the ADMIN team are for Supreme members only.",
       upK: "SUPREME", upL: ["All {n} lessons in the path", "Supreme Lounge: announcements and discussion", "A private members' group chat", "EXP, ranks and progress with the community"], upFrom: "From", upY: "/year",
-      smpTag: "SAMPLE", smpNote: "These are SAMPLE lessons to preview the layout and how locking works. Real lessons posted by the ADMIN team replace them automatically.", smpVid: "SAMPLE VIDEO", smpVidD: "An illustrative video for preview. Real videos will be uploaded by the ADMIN team.", smpDone: "Sample lesson: progress is not saved.", close: "Close",
+      smpTag: "SAMPLE", jGo: "See plans", smpNote: "These are SAMPLE lessons to preview the layout and how locking works. Real lessons posted by the ADMIN team replace them automatically.", smpVid: "SAMPLE VIDEO", smpVidD: "An illustrative video for preview. Real videos will be uploaded by the ADMIN team.", smpDone: "Sample lesson: progress is not saved.", close: "Close",
       libT: "Academy library", libD: "Academy investing documents: free guides for everyone and in-depth documents for members.", libFree: "Free guides", libFreeD: "Read now, no plan needed.", libMem: "Academy member documents", libMemD: "Read in Academy's secure viewer. Members with a plan open the whole library.", libRead: "Read", libOpen: "Read in Academy", libLock: "Unlock in Academy", libSmp: "SAMPLE documents to preview the layout, not real content yet.", libPages: "pages", libOwn: "UNLOCKED", libGo: "See Academy plans",
       sbSite: "Back to WISTONE", sbLang: "Tiếng Việt", contK: "CONTINUE", doneK: "Path completed", learning: "In progress",
     },
@@ -110,7 +110,7 @@
   const curTab = () => { const m = /[#&]t=(exp|community|unlock|class|library)/.exec(location.hash); return m ? m[1] : "learn"; };
   let offer = null;
   const spCtx = () => ({ sb, session, lang, login: doLogin, reload: () => load() });
-  function doLogin() { try { sessionStorage.setItem("wc_after", "learn.html"); } catch (e) { } return sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.WC && WC.loginReturn ? WC.loginReturn("supreme") : location.href.split("#")[0] } }); }
+  function doLogin() { try { sessionStorage.setItem("wc_after", "learn.html"); if (/^#(l=\d+|t=\w+)$/.test(location.hash)) sessionStorage.setItem("wc_lhash", location.hash); } catch (e) { } return sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.WC && WC.loginReturn ? WC.loginReturn("supreme") : location.href.split("#")[0] } }); }
   const byId = id => lessons.find(l => l.id === id);
   const flag = (k, v) => { try { if (v) localStorage.setItem("ln_" + k, "1"); else return localStorage.getItem("ln_" + k) === "1"; } catch (e) { } return false; };
   function nextTarget() {   // bài "học tiếp": mở gần nhất mà chưa xong, nếu không thì bài chưa xong đầu tiên
@@ -221,7 +221,7 @@
     const L = lang() === "vi" ? 1 : 2, hasAll = libOwned && libOwned.has("plan-all");
     const free = FREE_DOCS.map(d => `<a class="ln-doc" href="library.html#${d[0]}"><i class="ln-doc-i">PDF</i><b>${esc(d[L])}</b><span class="ln-tag is-free">${esc(t("free"))}</span><em>${esc(t("libRead"))} →</em></a>`).join("");
     const docs = libDocs && libDocs.length ? libDocs : SAMPLE_DOCS, smp = !(libDocs && libDocs.length);
-    const mem = docs.map((p, i) => { const own = !p.sample && (hasAll || (libOwned && libOwned.has(p.id))), title = lang() === "vi" ? p.title_vi : p.title_en, c = CAT[p.category] || CAT.foundation;
+    const mem = docs.map((p, i) => { const own = hasAll || (!p.sample && libOwned && libOwned.has(p.id)), title = lang() === "vi" ? p.title_vi : p.title_en, c = CAT[p.category] || CAT.foundation;
       return `<a class="ln-mdoc${own ? " is-own" : " is-lk"}" href="${own ? "account.html" : "account.html#mbPlans"}"><span class="ln-mdoc-c" style="--art:url(img/sp/th-${String((i * 3) % 16 + 1).padStart(2, "0")}.webp)">${p.sample ? `<span class="ln-tag is-new">${esc(t("smpTag"))}</span>` : ""}<span class="ln-mdoc-l">${own ? ICON.check : ICON.lock}</span></span><span class="ln-mdoc-b"><small>${esc(c[L - 1])}${p.pages ? " · " + esc(p.pages) + " " + esc(t("libPages")) : ""}</small><b>${esc(title || "")}</b><em>${esc(own ? t("libOpen") : t("libLock"))} →</em></span></a>`; }).join("");
     return `<header class="ln-ch ln-libh"><span class="ln-k">ACADEMY</span><h2 class="ln-h2">${esc(t("libT"))}</h2><p class="ln-hp">${esc(t("libD"))}</p></header>
       <section class="ln-libs"><div class="ln-sech"><div><h2 class="ln-h2">${esc(t("libMem"))}</h2><p class="ln-hp">${esc(t("libMemD"))}</p></div>${hasAll ? "" : `<a class="fm-btn fm-btn-gold" href="account.html#mbPlans">${esc(t("libGo"))} →</a>`}</div>${smp ? `<p class="ln-smp">${esc(t("libSmp"))}</p>` : ""}<div class="ln-mdocs">${mem}</div></section>
@@ -305,7 +305,7 @@
   }
   function modalHtml() {
     if (!modal) return "";
-    if (modal.join) return `<div class="ln-modal ln-jm" role="dialog" aria-modal="true" aria-label="${esc(t("sbUp"))}" data-modal><div class="ln-jmc"><button type="button" class="ln-jx" data-act="close" aria-label="${esc(t("close"))}">×</button>${modal.title ? `<div class="ln-jl"><span class="ln-up-i">${ICON.lock}</span><div><b>${esc(t("lkT"))}</b><small>${esc(modal.title)}</small></div></div>` : ""}<div id="spJoinM"></div></div></div>`;
+    if (modal.join) return `<div class="ln-modal ln-jm" role="dialog" aria-modal="true" aria-label="${esc(t("sbUp"))}" data-modal><div class="ln-jmc"><button type="button" class="ln-jx" data-act="close" aria-label="${esc(t("close"))}">×</button>${modal.title ? `<div class="ln-jl"><span class="ln-up-i">${ICON.lock}</span><div><b>${esc(t("lkT"))}</b><small>${esc(modal.title)}</small></div><button type="button" class="fm-btn fm-btn-gold ln-jgo" data-act="plans">${esc(t("jGo"))} ↓</button></div>` : ""}<div id="spJoinM"></div></div></div>`;
     return `<div class="ln-modal" role="dialog" aria-modal="true" aria-labelledby="lnMt" data-modal><div class="ln-mc"><div class="ln-badge is-big" aria-hidden="true">${modal.rank}</div><p class="ln-k" id="lnMt">${esc(t("luT"))}</p><h2>${esc(fill(t("luD"), { n: modal.rank, name: rankName(modal.rank) }))}</h2><p class="ln-hp">${esc(fill(t("gotExp"), { n: modal.gain }))} · ${esc(t("xTotal"))} ${modal.total}</p><button type="button" class="fm-btn fm-btn-gold" data-act="close">${esc(t("luB"))}</button></div></div>`;
   }
   function paint() {
@@ -314,6 +314,7 @@
     if (state === "error") { root.innerHTML = `<div class="fm-wrap ln-wrap">${bg()}<p class="ln-empty">${esc(t("err"))}</p></div>`; return; }
     const id = curId(), l = id && byId(id);
     root.innerHTML = l ? lessonView(l) : homeView(); host.innerHTML = modalHtml();
+    { const cu = root.querySelector(".ln-sbi.is-cur"), nv = cu && cu.closest(".ln-sbn"); if (nv && nv.scrollWidth > nv.clientWidth + 4) nv.scrollLeft = Math.max(0, cu.offsetLeft - nv.offsetLeft - 16); }
     document.documentElement.classList.toggle("ln-lockscroll", !!(modal && modal.join));
     if (modal && modal.join && window.WC && WC.supreme) WC.supreme.join(document.getElementById("spJoinM"), spCtx());
     if (!l && curTab() === "unlock" && window.WC && WC.supreme) WC.supreme.join(document.getElementById("spJoin"), spCtx());
@@ -323,7 +324,7 @@
   /* ---------- dữ liệu ---------- */
   async function load() {
     try {
-      const { data: s } = await sb.auth.getSession(); session = s && s.session; ok = false; isAdm = false; prog = new Map(); chatUrl = "";
+      const { data: s } = await sb.auth.getSession(); session = s && s.session; try { const h = sessionStorage.getItem("wc_lhash"); if (h) { sessionStorage.removeItem("wc_lhash"); if (session && (!location.hash || location.hash === "#")) history.replaceState(null, "", h); } } catch (e) { } ok = false; isAdm = false; prog = new Map(); chatUrl = "";
       if (session) {
         const [f, a] = await Promise.all([sb.rpc("forum_ok"), sb.rpc("is_admin")]); ok = !f.error && f.data === true; isAdm = !a.error && a.data === true;
       }
@@ -390,6 +391,7 @@
       const ll = e.target.closest("[data-l]"), lk = ll && byId(Number(ll.dataset.l)), un = e.target.closest("[data-unlock]");
       if ((lk && !canWatch(lk)) || (un && !un.classList.contains("ln-sbup"))) { e.preventDefault(); modal = { join: true, title: lk ? lk.title : "" }; paint(); return; }
     }
+    if (act === "plans") { const pl = document.querySelector("#spJoinM #spPlans"); if (pl) pl.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     if (act === "demo") { const d = e.target.closest(".ln-demo"); if (d) d.classList.toggle("is-on"); return; }
     if (act === "in") doLogin();
     else if (act === "out") sb.auth.signOut();

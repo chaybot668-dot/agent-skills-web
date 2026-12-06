@@ -89,6 +89,7 @@
     if (!prod || !active) return;
     (root || document).querySelectorAll('a[href]').forEach(a => {   // "Vào học": lớp học video luôn mở ở tên miền Supreme
       const lh = a.getAttribute("href") || ""; if (/^learn\.html(?:[?#].*)?$/.test(lh) && area !== "supreme") { a.setAttribute("href", origin("supreme") + "/" + lh); return; }
+      const lm = /^(?:\.\/)?(academy|supreme)\.html([?#].*)?$/.exec(lh); if (lm && area !== lm[1]) { a.setAttribute("href", origin(lm[1]) + "/" + (lm[2] || "")); return; }   // trang giới thiệu Academy/Supreme: mở thẳng ở tên miền riêng, không chuyển hai lần
       const m = RE.exec(a.getAttribute("href") || ""); if (!m) return;
       const to = m[1] === "account" ? "academy" : "supreme";
       if (area === to) { a.setAttribute("href", "/" + PAGE[to] + (m[2] || "")); return; }

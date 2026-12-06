@@ -16,7 +16,7 @@
   const T = {
     vi: {
       classT: "Vào lớp học video", classD: "Học theo lộ trình, theo dõi tiến độ từng bài.",
-      classT: "Open the video classroom", classD: "Learn on a path and track your progress lesson by lesson.", title: "Supreme Lounge", sub: "Nơi dành riêng cho thành viên Supreme: thông báo từ WISTONE CAPITAL và thảo luận giữa các thành viên.",
+      title: "Supreme Lounge", sub: "Nơi dành riêng cho thành viên Supreme: thông báo từ WISTONE CAPITAL và thảo luận giữa các thành viên.",
       loading: "Đang tải…", setup: "Diễn đàn chưa được cài đặt xong. Quản trị viên cần chạy supabase/schema-v11-forum.sql và schema-v12-admin-posts.sql.", loadErr: "Không tải được diễn đàn. Vui lòng thử lại.",
       lockT: "Supreme Lounge chỉ dành cho thành viên", lockG: "Đăng nhập để tiếp tục", signIn: "Đăng nhập bằng Google",
       lockN: "Tài khoản của bạn chưa có quyền Supreme. Chọn một gói bên dưới để mở khóa ngay.", lockD: "Đây là quyền truy cập riêng, tách biệt với các gói thư viện. Khi mở đăng ký, bạn sẽ đăng ký tại đây.",
@@ -35,7 +35,7 @@
       every: "@everyone", tagged: "ADMIN đã gắn tag bạn trong {n} bài chưa xem", tagOpen: "Mở", eEdit: "Sửa", eSave: "Lưu", eCancel: "Hủy", eDone: "Đã lưu.", zoomX: "Đóng"
     },
     en: {
-      title: "Supreme Lounge", sub: "A space reserved for Supreme members: announcements from WISTONE CAPITAL and discussion between members.",
+      classT: "Open the video classroom", classD: "Learn on a path and track your progress lesson by lesson.", title: "Supreme Lounge", sub: "A space reserved for Supreme members: announcements from WISTONE CAPITAL and discussion between members.",
       loading: "Loading…", setup: "The forum is not fully set up yet. An administrator needs to run supabase/schema-v11-forum.sql and schema-v12-admin-posts.sql.", loadErr: "Could not load the forum. Please try again.",
       lockT: "A space reserved for Supreme members", lockG: "Sign in to continue", signIn: "Sign in with Google",
       lockN: "Your account does not have Supreme access yet.", lockD: "This is a separate access, independent from the library plans. When registration opens, you will register here.",

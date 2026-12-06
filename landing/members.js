@@ -328,7 +328,7 @@
       real.length >= 2 && sum > p12 ? `Buying our current ${real.length} documents one by one adds up to <b>${esc(usd(sum))}</b>, more than the whole annual plan.` : "",
       "Knowledge compounds with time. Every month without a structured process is a month of decisions made without one.",
     ].filter(Boolean).map(x => `<li>${x}</li>`).join("");
-    const rows = [[m3, "Baseline", usd2(p3 / 3), usd2(p3 / 90)], [m6, d6 === 0 ? "Same" : (d6 > 0 ? "+" : "-") + usd(Math.abs(d6)) + (d6 > 0 ? " vs two 3-month plans" : " vs two 3-month plans"), usd2(p6 / 6), usd2(p6 / 183)], [y1, "-" + usd(saveQ) + " vs four 3-month plans", usd2(p12 / 12), usd2(p12 / 365)]]
+    const rows = [[m3, "Baseline", usd2(p3 / 3), usd2(p3 / 90)], [m6, d6 === 0 ? "Same" : (d6 > 0 ? "+" : "-") + usd(Math.abs(d6)) + (d6 > 0 ? " vs two 3-month plans" : " vs two 3-month plans"), usd2(p6 / 6), usd2(p6 / 183)], [y1, (saveQ === 0 ? "Same" : (saveQ > 0 ? "-" : "+") + usd(Math.abs(saveQ))) + " vs four 3-month plans", usd2(p12 / 12), usd2(p12 / 365)]]
       .map(([pl, vs, pm, pd]) => `<tr${pl.id === "y1" ? ' class="is-best"' : ""}><td><b>${pl.months} months</b></td><td>${esc(usd(enPrice(pl)))}</td><td>${esc(pm)}</td><td>${esc(pd)}</td><td>${esc(vs)}</td></tr>`).join("");
     const path = [["Month 1", "Lay the base: budgeting, an emergency fund and the core rules."], ["Month 3", "Build a process: capital allocation, position sizing and a decision journal."], ["Month 6", "Stress-test it: market cycles, drawdowns and your own behavior."], ["Month 12", "Make it a habit: decisions you can explain, in any market."]]
       .map(([a, b]) => `<li class="mb-tl-i"><b>${a}</b><p>${esc(b)}</p></li>`).join("");
@@ -398,7 +398,7 @@
       "Tri thức tích lũy theo thời gian. Mỗi tháng thiếu một quy trình rõ ràng là một tháng ra quyết định thiếu nền tảng.",
     ].filter(Boolean).map(x => `<li>${x}</li>`).join("");
     const rows = plans.map(pl => {
-      const pr = priceNow(pl).vi, vs = pl.id === "m3" ? "Mốc so sánh" : pl.id === "m6" ? (d6 === 0 ? "Bằng" : (d6 > 0 ? "+" : "-") + vnd(Math.abs(d6)) + " so với 2 gói 3 tháng") : "-" + vnd(saveQ) + " so với 4 gói 3 tháng";
+      const pr = priceNow(pl).vi, vs = pl.id === "m3" ? "Mốc so sánh" : pl.id === "m6" ? (d6 === 0 ? "Bằng" : (d6 > 0 ? "+" : "-") + vnd(Math.abs(d6)) + " so với 2 gói 3 tháng") : (saveQ === 0 ? "Bằng" : (saveQ > 0 ? "-" : "+") + vnd(Math.abs(saveQ))) + " so với 4 gói 3 tháng";
       return `<tr${pl.id === "y1" ? ' class="is-best"' : ""}><td><b>${pl.months} tháng</b></td><td>${esc(vnd(pr))}</td><td>${esc(vnd1k(pr / pl.months))}</td><td>${esc(vnd(Math.round(pr / pl.days / 100) * 100))}</td><td>${esc(vs)}</td></tr>`;
     }).join("");
     const path = [["Tháng 1", "Dựng nền: ngân sách, quỹ khẩn cấp và các nguyên tắc cốt lõi."], ["Tháng 3", "Có quy trình: phân bổ vốn, quy mô vị thế và nhật ký quyết định."], ["Tháng 6", "Thử sức bền: chu kỳ thị trường, mức sụt giảm và hành vi của chính bạn."], ["Tháng 12", "Thành thói quen: quyết định có thể giải thích được, trong mọi thị trường."]]
