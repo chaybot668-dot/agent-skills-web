@@ -92,7 +92,7 @@ const I18N = {
     $("#toTop").setAttribute("aria-label", l === "vi" ? "Lên đầu trang" : "Back to Top");
     $("#burger").setAttribute("aria-label", l === "vi" ? "Mở menu" : "Open menu");
     // Chỉ ghi nhớ khi KHÁCH CHỦ ĐỘNG chọn; ngôn ngữ tự nhận diện không được lưu (để lần sau vẫn theo trình duyệt)
-    if (explicit) { store.set("lang", l); store.set("langSrc", "user"); }
+    if (explicit) { store.set("lang", l); store.set("langSrc", "user"); try { window.WC && WC.langSave && WC.langSave(l); } catch { } }
   };
   // Tự nhận diện theo thứ tự ưu tiên ngôn ngữ của trình duyệt: gặp tiếng Việt hoặc tiếng Anh trước thì dùng ngôn ngữ đó; không có thì tiếng Anh
   const detect = () => {
@@ -101,7 +101,8 @@ const I18N = {
     return "en";
   };
   const saved = store.get("lang"), chosen = store.get("langSrc") === "user" && (saved === "vi" || saved === "en");
-  set(chosen ? saved : detect(), false);   // giá trị lưu cũ từ bản trước (không có langSrc) bị bỏ qua vì đó là kết quả tự nhận diện
+  const pref = (window.WC && WC.langPref && WC.langPref()) || "";   // tên miền vn./en. quyết định ngôn ngữ; academy/supreme theo cookie dùng chung
+  set(pref || (chosen ? saved : detect()), false);   // giá trị lưu cũ từ bản trước (không có langSrc) bị bỏ qua vì đó là kết quả tự nhận diện
   I18N.set = set;
 })();
 
@@ -145,7 +146,7 @@ const I18N = {
   const isOpen = () => dd.classList.contains("open");
   const open = () => { dd.classList.add("open"); btn.setAttribute("aria-expanded", "true"); (opts.find(o => o.dataset.lang === I18N.lang) || opts[0]).focus(); };
   const close = back => { dd.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); if (back) btn.focus(); };
-  const pick = o => { if (o.dataset.lang !== I18N.lang) I18N.set(o.dataset.lang, true); sync(); close(true); };
+  const pick = o => { if (o.dataset.lang !== I18N.lang) { I18N.set(o.dataset.lang, true); const u = window.WC && WC.langSwitch && WC.langSwitch(o.dataset.lang); if (u) { location.assign(u); return; } } sync(); close(true); };
   btn.addEventListener("click", () => isOpen() ? close() : open());
   btn.addEventListener("keydown", e => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); open(); } });
   opts.forEach(o => o.addEventListener("click", () => pick(o)));

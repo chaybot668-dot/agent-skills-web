@@ -245,3 +245,15 @@ Làm theo thứ tự (mọi thứ ở Cloudflare, tên miền đã nằm trong C
 ## 20. Giao diện thanh toán quét mã QR
 Sau khi bấm mua, một cửa sổ thanh toán mở ngay trong trang (không chuyển sang trang lạ): mã VietQR tự vẽ từ dữ liệu payOS, tóm tắt đơn (giá gốc, mã giảm, tổng), thông tin chuyển khoản có nút Chép, đồng hồ đếm ngược theo đúng hạn của đơn (15 phút), tự kiểm tra trạng thái mỗi 3 giây. Chỉ khi máy chủ ghi đơn là **PAID** (do webhook payOS xác nhận có chữ ký) giao diện mới hiện "Thanh toán thành công". Hết hạn thì mờ mã, cho "Tạo mã mới"; chuyển khoản muộn vẫn được ghi nhận. Nếu payOS không trả mã QR, trang chuyển sang trang thanh toán của payOS như trước (không bao giờ vẽ mã giả). Mã QR dùng thư viện `qrcode-generator` (MIT) đặt sẵn trong `vendor/qrcode.js`, không gọi dịch vụ ngoài.
 Số tiền ở các gói có hiệu ứng chạy số khi cuộn tới và khi đổi giá (nhập mã); người bật "giảm chuyển động" của hệ điều hành thấy ngay giá cuối.
+
+## 21. Tên miền theo ngôn ngữ: vn và en, và mã TUHAOVIETNAM
+
+**Tên miền theo ngôn ngữ.** `vn.wistonecapital.com` luôn hiện tiếng Việt, `en.wistonecapital.com` luôn hiện tiếng Anh. Khách vào tên miền chính sẽ được chuyển sang đúng tên miền theo lựa chọn của khách hoặc theo ngôn ngữ trình duyệt, nhưng CHỈ khi hai tên miền này đã truy cập được (trang tự kiểm tra, chưa dựng thì mọi thứ chạy như cũ). Khách bấm đổi ngôn ngữ thì sang tên miền kia; ngôn ngữ được nhớ chung cho academy và supreme.
+
+Cách dựng, làm giống academy:
+1. Cloudflare > Workers & Pages > `wistone-subdomains` > Edit code: dán toàn bộ nội dung `cloudflare/subdomain-worker.js` mới, bấm Deploy.
+2. Cloudflare > DNS > Add record, làm hai lần: Type `AAAA`, Name `vn` (rồi `en`), IPv6 `100::`, Proxy status **Proxied** (đám mây cam), Save. (Nếu academy của bạn dùng kiểu bản ghi khác, dùng đúng kiểu đó.)
+3. Worker > Settings > Domains & Routes > Add > Route: `vn.wistonecapital.com/*` rồi `en.wistonecapital.com/*`, Zone `wistonecapital.com`.
+4. Kiểm tra: mở `https://vn.wistonecapital.com` (phải ra trang chủ tiếng Việt) và `https://en.wistonecapital.com` (tiếng Anh).
+
+**Mã TUHAOVIETNAM** (giảm 68%, mọi gói và PDF, thanh toán VND, mỗi tài khoản 1 lần): chạy `supabase/schema-v17-voucher-tuhaovietnam.sql` trong SQL Editor. Mã chỉ áp dụng cho thanh toán VND qua payOS, nên phù hợp với khách Việt. Tắt/bật mã tại trang quản trị > Mã giảm giá.
