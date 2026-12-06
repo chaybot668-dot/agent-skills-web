@@ -2434,3 +2434,6 @@ html[lang=vi] .page-h1{line-height:var(--lh-head)}
 
 /* Giữ chiều cao tối thiểu cho vùng nội dung do JavaScript dựng (thư viện, tài khoản, diễn đàn) để chân trang không nằm trong màn hình đầu rồi bị đẩy xuống khi nội dung tải xong (giảm CLS) */
 .lib-page{min-height:100vh;min-height:100svh}
+/* Giữ đúng kích thước và độ giãn chữ trước khi đổi thẻ tiêu đề (h2 -> h1 cho tiêu đề trang, h3 -> h2 cho mục pháp lý) */
+@media(max-width:374px){.page-h1{font-size:1.75rem}}
+.lg-h{letter-spacing:-.012em}
