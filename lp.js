@@ -22,6 +22,10 @@
   const sticky = $(".lp-sticky"), hero = $(".lp-hero");
   if (sticky && hero && "IntersectionObserver" in window) new IntersectionObserver(es => sticky.classList.toggle("is-on", !es[0].isIntersecting)).observe(hero);
 
+  const top = document.getElementById("lpTop");
+  if (top) { addEventListener("scroll", () => top.classList.toggle("is-on", scrollY > 900), { passive: true }); top.addEventListener("click", () => scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" })); }
+  function countUp(el, to, pre) { if (reduce || !("requestAnimationFrame" in window)) { el.textContent = pre + to.toLocaleString("en-US"); return; } const t0 = performance.now(), from = Math.round(to * .6); (function f(t) { const k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3); el.textContent = pre + Math.round(from + (to - from) * e).toLocaleString("en-US"); if (k < 1) requestAnimationFrame(f); })(t0); }
+
   /* giá Supreme: đọc bảng công khai supreme_offer; lỗi thì giữ giá mặc định ghi sẵn trong trang */
   const plans = $$("[data-usd]");
   if (plans.length) {
@@ -31,7 +35,7 @@
         const o = rows && rows[0]; if (!o) return;
         plans.forEach(p => {
           const usd = Number(o["usd_" + p.dataset.usd]); if (!(usd > 0)) return;
-          const b = p.querySelector(".lp-price b"); if (b) b.textContent = "$" + fmt(usd);
+          const b = p.querySelector(".lp-price b"); if (b) countUp(b, usd, "$");
           const v = p.querySelector("[data-vnd]"); if (v && o.rate > 0) v.textContent = "≈ " + fmt(Math.round(usd * o.rate / 1000) * 1000) + " đ";
         });
         if (o.open === false) $$("[data-join]").forEach(a => { a.setAttribute("aria-disabled", "true"); a.textContent = document.documentElement.lang === "vi" ? "Tạm đóng đăng ký" : "Registration closed"; a.removeAttribute("href"); });
