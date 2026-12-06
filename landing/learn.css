@@ -147,7 +147,7 @@
 @media(max-width:899px){.ln-hero::before{opacity:.2;background-position:center}}
 /* Tab EXP: bậc thang vàng gợi cảm giác lên cấp */
 .ln-xp{position:relative;overflow:hidden;isolation:isolate}
-.ln-xp::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/lux/stairs.webp) right bottom/cover no-repeat;opacity:.22;-webkit-mask-image:linear-gradient(90deg,transparent 35%,#000);mask-image:linear-gradient(90deg,transparent 35%,#000)}
+.ln-xp::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/sp/stairs-gold.webp) right bottom/cover no-repeat;opacity:.22;-webkit-mask-image:linear-gradient(90deg,transparent 35%,#000);mask-image:linear-gradient(90deg,transparent 35%,#000)}
 
 /* Khung ứng dụng: thanh bên trái như một lớp học thật (bố cục theo mẫu, màu và nội dung của WISTONE) */
 .ln-page .container{max-width:1360px}
