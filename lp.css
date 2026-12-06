@@ -226,8 +226,8 @@ html[data-theme=light] .lp-doc i{color:#064e3b;background:#d3f9e6}
 @media(prefers-reduced-motion:reduce){.lp-lx,.lp-lx img,.lp-doc{transition:none}}
 /* Bậc thang vàng: ảnh nền khối kêu gọi cuối trang Supreme */
 .lp-final-b.has-art{overflow:hidden;isolation:isolate}
-.lp-final-b.has-art::before{content:"";position:absolute;top:0;bottom:0;right:2%;width:30%;z-index:-1;background:url(img/lux/stairs.webp) center/cover no-repeat;opacity:.85;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%,#000 60%,transparent);mask-image:linear-gradient(90deg,transparent,#000 40%,#000 60%,transparent)}
-@media(max-width:760px){.lp-final-b.has-art::before{inset:0;width:auto;right:0;background:url(img/lux/stairs.webp) center bottom/cover no-repeat;opacity:.3;-webkit-mask-image:none;mask-image:none}}
+.lp-final-b.has-art::before{content:"";position:absolute;top:0;bottom:0;right:2%;width:30%;z-index:-1;background:url(img/sp/stairs-gold.webp) center/cover no-repeat;opacity:.85;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%,#000 60%,transparent);mask-image:linear-gradient(90deg,transparent,#000 40%,#000 60%,transparent)}
+@media(max-width:760px){.lp-final-b.has-art::before{inset:0;width:auto;right:0;background:url(img/sp/stairs-gold.webp) center bottom/100% auto no-repeat;opacity:.22;-webkit-mask-image:none;mask-image:none}}
 html[data-theme=light] .lp-final-b.has-art::before{opacity:.14}
 /* Ảnh nền cho mục lộ trình (bậc thang, bóng người leo) và bộ ba "cuộc chơi bên trong" */
 .lp-sec.has-bg{position:relative;overflow:hidden;isolation:isolate}
@@ -286,3 +286,9 @@ html[data-theme=light] .lp-res b{background:var(--foil);-webkit-background-clip:
 .lp-pm{margin:2px 0 0;font:600 .86rem var(--sans,inherit);color:var(--tx2)}
 .lp-psv{display:inline-block;margin:10px 0 0;padding:6px 12px;border-radius:99px;border:1px solid var(--ln);font:600 .74rem/1.2 var(--mono,monospace);color:var(--a2);background:rgba(255,255,255,.04)}
 .lp-psv[hidden]{display:none}
+
+/* ảnh nền minh họa của từng khu: mờ dần cả 4 cạnh, không còn mép cắt thẳng */
+.lp-sec.has-bg::before{-webkit-mask-image:radial-gradient(ellipse 62% 58% at 58% 50%,#000 30%,rgba(0,0,0,.55) 55%,transparent 78%)!important;mask-image:radial-gradient(ellipse 62% 58% at 58% 50%,#000 30%,rgba(0,0,0,.55) 55%,transparent 78%)!important}
+.lp-sec.has-bg.l::before{-webkit-mask-image:radial-gradient(ellipse 62% 58% at 42% 50%,#000 30%,rgba(0,0,0,.55) 55%,transparent 78%)!important;mask-image:radial-gradient(ellipse 62% 58% at 42% 50%,#000 30%,rgba(0,0,0,.55) 55%,transparent 78%)!important}
+@media(max-width:899px){.lp-sec.has-bg::before,.lp-sec.has-bg.l::before{-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 70%,transparent)!important;mask-image:linear-gradient(180deg,transparent,#000 22%,#000 70%,transparent)!important}}
+body:has(.lp) #toTop{display:none!important}   /* trang giới thiệu đã có nút lên đầu trang riêng (lp-top) */

@@ -2748,3 +2748,6 @@ html.py-lock{overflow:hidden}
 .mb-go-b .btn-ghost{color:#efe6d6;border-color:rgba(233,180,76,.45)}
 .mb-go-b .mb-crown{width:18px;height:14px;vertical-align:-2px}
 @media(max-width:640px){.mb-go-b .btn{width:100%;justify-content:center}}
+/* vệt sáng của thẻ không được lộ ra ngoài thẻ (thẻ có overflow:visible, ví dụ lộ trình 5 bước) */
+.mt-card.glass{overflow:hidden}
+@media(max-width:767px){.connect-art{background-image:url(img/connect-pawn-420.webp);background-size:cover;background-position:center 30%}}   /* ảnh dọc cho khung dọc: không phóng to ảnh ngang đến vỡ hạt */
