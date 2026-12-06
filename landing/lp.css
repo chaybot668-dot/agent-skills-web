@@ -231,9 +231,25 @@ html[data-theme=light] .lp-doc i{color:#064e3b;background:#d3f9e6}
 html[data-theme=light] .lp-final-b.has-art::before{opacity:.14}
 /* Ảnh nền cho mục lộ trình (bậc thang, bóng người leo) và bộ ba "cuộc chơi bên trong" */
 .lp-sec.has-bg{position:relative;overflow:hidden;isolation:isolate}
-.lp-sec.has-bg::before{content:"";position:absolute;top:0;bottom:0;right:0;width:min(46%,520px);z-index:-1;background:var(--bg-art) center/cover no-repeat;opacity:.5;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%,#000 70%,transparent);mask-image:linear-gradient(90deg,transparent,#000 45%,#000 70%,transparent)}
+.lp-sec.has-bg::before{content:"";position:absolute;top:-8%;bottom:-8%;right:0;width:min(46%,520px);z-index:-1;background:var(--bg-art) center/cover no-repeat;opacity:.5;transform:translate3d(0,var(--py,0px),0) scale(1.08);will-change:transform;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%,#000 70%,transparent);mask-image:linear-gradient(90deg,transparent,#000 45%,#000 70%,transparent)}
 html[data-theme=light] .lp-sec.has-bg::before{opacity:.1}
 @media(max-width:899px){.lp-sec.has-bg::before{width:100%;opacity:.16;-webkit-mask-image:none;mask-image:none}}
 @media(min-width:900px){.lp-lux.c3{grid-template-columns:repeat(3,1fr)}}
 .lp-lux.c3 .lp-lx:nth-child(3){grid-column:1/-1;aspect-ratio:16/8}
 @media(min-width:900px){.lp-lux.c3 .lp-lx:nth-child(3){grid-column:auto;aspect-ratio:3/4}}
+
+/* Chiều sâu: thị sai khi cuộn, nghiêng 3D cho ảnh, ảnh co về khi hiện ra */
+.lp-hero-art{transform:translate3d(0,var(--py,0px),0) scale(1.12);will-change:transform}
+.lp-sec.has-bg.l::before{right:auto;left:0;-webkit-mask-image:linear-gradient(270deg,transparent,#000 45%,#000 70%,transparent);mask-image:linear-gradient(270deg,transparent,#000 45%,#000 70%,transparent)}
+.lp-sec.has-bg.dim::before{opacity:.28}
+.lp-sec.has-bg.gs::before{filter:grayscale(1) brightness(.85) contrast(1.05);opacity:.4}
+.lp-lx{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));will-change:transform}
+.lp-lx:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px)}
+.lp-lx img{transform:scale(1.16)}
+.lp-lx.is-in img{transform:scale(1)}
+.lp-lx.is-in:hover img{transform:scale(1.07)}
+.lp-lx::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(260px circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.16),transparent 60%);opacity:0;transition:opacity .4s}
+.lp-lx:hover::after{opacity:1}
+.lp-lx figcaption{z-index:1}
+@media(prefers-reduced-motion:reduce){.lp-hero-art,.lp-sec.has-bg::before{transform:none!important}.lp-lx,.lp-lx:hover{transform:none}.lp-lx img{transform:none}}
+.lp-sec.has-bg.l::before{opacity:.3}
