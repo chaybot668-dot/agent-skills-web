@@ -18,6 +18,8 @@
   const LEVELS = [["beginner", "Cơ bản"], ["intermediate", "Trung cấp"], ["advanced", "Nâng cao"]];
   const catName = v => (CATS.find(c => c[0] === v) || [, v || ""])[1];
   const TABS = [["overview", "Tổng quan"], ["docs", "Tài liệu"], ["offer", "Giá và khuyến mãi"], ["members", "Khách và quyền"], ["orders", "Đơn hàng"], ["lessons", "Bài học Supreme"], ["vouchers", "Mã giảm giá"]];
+  const TICON = { overview: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>`, docs: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg>`, offer: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8zM7.5 7.5h.01"/></svg>`, members: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 10a4 4 0 100-8 4 4 0 000 8zM22 20v-2a4 4 0 00-3-3.9M16 2.1a4 4 0 010 7.8"/></svg>`, orders: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>`, lessons: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7l-7 5 7 5zM1 5h15v14H1z"/></svg>`, vouchers: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>`, out: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>` };
+  const TDESC = { overview: "Doanh thu, đơn hàng và lối tắt các việc hay làm.", docs: "Tải lên, sửa giá, ẩn hiện tài liệu PDF trong kho Academy.", offer: "Giá các gói thành viên và khuyến mãi theo hạn.", members: "Cấp, thu hồi quyền và danh sách chờ.", orders: "Theo dõi đơn payOS và PayPal, tải CSV đối soát.", lessons: "Đăng, sửa, sắp xếp video bài học của lớp Supreme.", vouchers: "Tạo và bật tắt mã giảm giá." };
   const STATUS = { PAID: "Đã trả", PENDING: "Chờ trả", CREATE_FAILED: "Tạo đơn lỗi", AMOUNT_MISMATCH: "Lệch tiền" };
 
   if (!window.supabase) { root.innerHTML = `<div class="mb-box"><p>Không tải được thư viện Supabase.</p></div>`; return; }
@@ -138,40 +140,132 @@
     msg = { type: "ok", text: `Đã tạo mã ${code}.` }; await load();
   }
   /* ---------- BÀI HỌC VIDEO SUPREME ---------- */
+  let lQ = "", lLv = "all", lEdit = null, lMedia = null;
+  const PROV = { youtube: "YouTube", vimeo: "Vimeo", storage: "Tệp tải lên" };
+  const thumbOf = id => `img/sp/th-${String(((id - 1) % 16 + 16) % 16 + 1).padStart(2, "0")}.webp`;
   function vLessons() {
     if (lessons === null) return `<h2 class="mb-h2 sr-only">Bài học Supreme</h2><p class="ad-msg is-warn">Chưa có bảng bài học: hãy chạy supabase/schema-v22-supreme-learn.sql trong SQL Editor, rồi tải lại trang.</p>`;
-    const rows = lessons.map(l => `<tr><td>${l.level}.${l.pos}</td><td><b>${esc(l.title)}</b></td><td>${l.free ? "Miễn phí xem thử" : "Chỉ Supreme"} · ${l.exp} EXP</td><td>${l.duration_s ? Math.round(l.duration_s / 60) + " phút" : ""}</td><td><span class="ad-st ${l.published ? "st-PAID" : "st-PENDING"}">${l.published ? "Đang hiện" : "Bản nháp"}</span></td><td><button type="button" class="btn btn-ghost" data-lpub="${l.id}">${l.published ? "Ẩn" : "Hiện"}</button> <button type="button" class="btn btn-ghost" data-lfree="${l.id}">${l.free ? "Khóa lại" : "Cho xem thử"}</button> <button type="button" class="btn btn-ghost" data-ldel="${l.id}">Xóa</button></td></tr>`).join("");
-    return `<h2 class="mb-h2">Bài học video Supreme (${lessons.length})</h2><p class="mb-fine">Mọi người xem được tên bài và lộ trình tại learn.html; video của bài khóa chỉ thành viên Supreme còn hạn xem được, bài "Miễn phí xem thử" thì ai đăng nhập cũng xem. Bài ở trạng thái Bản nháp chỉ admin thấy. Video nên đặt YouTube "Không công khai" hoặc Vimeo rồi dán đường dẫn vào ô bên dưới.</p>
-      <form class="ad-form" id="adLesson" novalidate><div class="ad-two"><label>Level (1 đến 20)<input id="lLv" type="number" min="1" max="20" value="1"></label><label>Thứ tự trong level (nhỏ hiện trước)<input id="lPos" type="number" min="0" value="${(lessons.filter(x => x.level === 1).length + 1)}"></label></div>
-        <label>Tiêu đề bài<input id="lTitle" maxlength="160" placeholder="Ví dụ: Dùng indicator tìm vùng giá trị"></label>
-        <label>Mô tả ngắn (không bắt buộc)<textarea id="lSum" rows="3" maxlength="1200"></textarea></label>
-        <div class="ad-two"><label>Nguồn video<select id="lProv"><option value="youtube">YouTube (dán đường dẫn hoặc mã)</option><option value="vimeo">Vimeo (dán đường dẫn hoặc số)</option><option value="storage">Kho riêng supreme-videos (đường dẫn tệp)</option></select></label><label>Đường dẫn / mã video<input id="lRef" maxlength="300" placeholder="https://youtu.be/..."></label></div>
-        <div class="ad-two"><label>Thời lượng (phút)<input id="lMin" type="number" min="0" max="600" value="10"></label><label>EXP khi học xong (0 đến 1000)<input id="lExp" type="number" min="0" max="1000" value="50"></label></div>
-        <div class="ad-two"><label class="ad-chk"><input id="lFree" type="checkbox"> Miễn phí xem thử (ai đăng nhập cũng xem)</label><label class="ad-chk"><input id="lPub" type="checkbox" checked> Hiện ngay</label></div>
-        <button type="submit" class="btn btn-primary">Thêm bài</button></form>
-      <form class="ad-form" id="adChat" novalidate><label>Link nhóm chat Supreme (Telegram, Zalo, Discord... chỉ thành viên còn hạn thấy)<input id="cUrl" maxlength="300" placeholder="https://t.me/+xxxx" value="${esc(chatUrl)}"></label><button type="submit" class="btn btn-primary">Lưu link nhóm chat</button></form>
-      ${lessons.length ? `<div class="ad-tw" tabindex="0" role="region" aria-label="Bảng bài học"><table class="ad-t"><thead><tr><th>Level.Số</th><th>Bài</th><th>Nguồn</th><th>Thời lượng</th><th>Trạng thái</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="mb-fine">Chưa có bài nào.</p>`}`;
+    const q = norm(lQ);
+    const list = lessons.filter(l => (lLv === "all" || String(l.level) === lLv) && (!q || norm(l.title + " " + l.summary).includes(q)));
+    const levels = [...new Set(lessons.map(l => l.level))].sort((a, b) => a - b);
+    const pub = lessons.filter(l => l.published).length, free = lessons.filter(l => l.free).length, mins = Math.round(lessons.reduce((s, l) => s + (l.duration_s || 0), 0) / 60);
+    const card = (v, l, c) => `<div class="ad-card${c ? " " + c : ""}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`;
+    const groups = [...new Set(list.map(l => l.level))].sort((a, b) => a - b).map(lv => {
+      const ls = list.filter(l => l.level === lv), all = lessons.filter(l => l.level === lv);
+      return `<section class="ad-lv"><header class="ad-lvh"><h3>Level ${lv}</h3><span>${all.length} bài · ${Math.round(all.reduce((s, l) => s + (l.duration_s || 0), 0) / 60)} phút · ${all.reduce((s, l) => s + (l.exp || 0), 0)} EXP</span><button type="button" class="btn btn-ghost btn-sm" data-lnew="${lv}">+ Thêm vào level ${lv}</button></header>
+        <ol class="ad-ll">${ls.map(l => { const i = all.indexOf(l); return `<li class="ad-li${l.published ? "" : " is-draft"}">
+          <span class="ad-li-th" style="background-image:url(${thumbOf(l.id)})"><i>${i + 1}</i></span>
+          <div class="ad-li-b"><b>${esc(l.title)}</b><small>${l.duration_s ? Math.round(l.duration_s / 60) + " phút · " : ""}${l.exp} EXP${l.summary ? " · " + esc(l.summary.slice(0, 90)) + (l.summary.length > 90 ? "…" : "") : ""}</small>
+            <div class="ad-li-t"><span class="ad-st ${l.published ? "st-PAID" : "st-PENDING"}">${l.published ? "Đang hiện" : "Bản nháp"}</span><span class="ad-st ${l.free ? "st-free" : "st-sup"}">${l.free ? "Xem thử miễn phí" : "Chỉ Supreme"}</span></div></div>
+          <div class="ad-li-a"><button type="button" class="ad-ib" data-lmv="${l.id}" data-d="-1" aria-label="Đưa lên"${i === 0 ? " disabled" : ""}>↑</button><button type="button" class="ad-ib" data-lmv="${l.id}" data-d="1" aria-label="Đưa xuống"${i === all.length - 1 ? " disabled" : ""}>↓</button>
+            <button type="button" class="btn btn-primary btn-sm" data-ledit="${l.id}">Sửa</button><a class="btn btn-ghost btn-sm" href="learn.html#l=${l.id}" target="_blank" rel="noopener">Xem</a>
+            <button type="button" class="btn btn-ghost btn-sm" data-lpub="${l.id}">${l.published ? "Ẩn" : "Hiện"}</button><button type="button" class="btn btn-ghost btn-sm" data-lfree="${l.id}">${l.free ? "Khóa lại" : "Cho xem thử"}</button><button type="button" class="btn btn-ghost btn-sm ad-danger" data-ldel="${l.id}">Xóa</button></div></li>`; }).join("")}</ol></section>`;
+    }).join("");
+    return `<div class="ad-cards ad-cards-sm">${card(lessons.length, "Tổng số bài")}${card(pub, "Đang hiện")}${card(lessons.length - pub, "Bản nháp")}${card(free, "Bài xem thử")}${card(levels.length, "Level")}${card(mins + " phút", "Tổng thời lượng")}</div>
+      <div class="ad-bar"><input type="search" id="lQ" aria-label="Tìm bài học" placeholder="Tìm bài theo tên hoặc mô tả" value="${esc(lQ)}"><select id="lF" aria-label="Lọc theo level"><option value="all">Mọi level</option>${levels.map(v => `<option value="${v}"${lLv === String(v) ? " selected" : ""}>Level ${v}</option>`).join("")}</select><button type="button" class="btn btn-primary" data-lnew="${levels.length ? levels[levels.length - 1] : 1}">+ Thêm bài học</button><a class="btn btn-ghost" href="learn.html" target="_blank" rel="noopener">Mở lớp học</a></div>
+      ${lessons.length ? (groups || `<p class="mb-empty">Không có bài phù hợp.</p>`) : `<div class="ad-empty"><b>Chưa có bài học nào</b><p>Lớp học đang hiện 10 bài MẪU để khách xem trước giao diện. Khi bạn đăng bài đầu tiên, bài mẫu tự ẩn và lớp học chỉ hiện bài thật.</p><button type="button" class="btn btn-primary btn-lg" data-lnew="1">+ Đăng bài đầu tiên</button></div>`}
+      <details class="ad-fold"${chatUrl ? "" : " open"}><summary>Link nhóm chat Supreme ${chatUrl ? `<span class="ad-st st-PAID">Đã đặt</span>` : `<span class="ad-st st-PENDING">Chưa đặt</span>`}</summary>
+        <form class="ad-form" id="adChat" novalidate><label>Telegram, Zalo, Discord… (chỉ thành viên Supreme còn hạn thấy)<input id="cUrl" maxlength="300" placeholder="https://t.me/+xxxx" value="${esc(chatUrl)}"></label><button type="submit" class="btn btn-primary">Lưu link nhóm chat</button></form></details>
+      <p class="mb-fine">Mọi người thấy tên bài và lộ trình; video bài khóa chỉ thành viên Supreme còn hạn xem được, bài "Xem thử miễn phí" thì ai đăng nhập cũng xem. Bản nháp chỉ admin thấy. Có thể dán link YouTube (nên để chế độ "Không công khai"), Vimeo, hoặc tải tệp video lên kho riêng của Supabase.</p>
+      ${lessonDlg()}`;
+  }
+  function lessonDlg() {
+    const l = (lessons || []).find(x => x.id === lEdit) || {}, add = !l.id, m = lMedia || {};
+    const prov = m.provider || "youtube", lv = l.level || Number(lEdit && lEdit.lv) || 1;
+    const nextPos = (lessons || []).filter(x => x.level === lv).reduce((a, x) => Math.max(a, x.pos), 0) + 1;
+    return `<dialog id="lDlg" class="ad-dlg ad-ldlg"><form id="adLesson" class="ad-form" novalidate method="dialog">
+      <div class="ad-dlgh"><h2 class="mb-h2">${add ? "Thêm bài học" : "Sửa bài học"}</h2><button type="button" class="ad-x" id="lCancelX" aria-label="Đóng">×</button></div>
+      <label>Tiêu đề bài<input id="lTitle" type="text" maxlength="160" required placeholder="Ví dụ: Dùng indicator tìm vùng giá trị" value="${esc(l.title || "")}"></label>
+      <label>Mô tả ngắn (hiện dưới video)<textarea id="lSum" rows="3" maxlength="1200">${esc(l.summary || "")}</textarea></label>
+      <fieldset class="ad-fs ad-vsrc"><legend>Video</legend>
+        <div class="ad-seg" role="radiogroup" aria-label="Nguồn video">${Object.entries(PROV).map(([k, v]) => `<label><input type="radio" name="lProv" value="${k}"${prov === k ? " checked" : ""}><span>${v}</span></label>`).join("")}</div>
+        <label class="ad-src-url"${prov === "storage" ? " hidden" : ""}>Đường dẫn hoặc mã video<input id="lRef" type="text" maxlength="300" placeholder="https://youtu.be/... hoặc https://vimeo.com/..." value="${esc(prov !== "storage" ? (prov === "youtube" && m.ref ? "https://youtu.be/" + m.ref : prov === "vimeo" && m.ref ? "https://vimeo.com/" + m.ref : "") : "")}"></label>
+        <div class="ad-src-file"${prov === "storage" ? "" : " hidden"}>
+          <label class="ad-drop"><input id="lFile" type="file" accept="video/mp4,video/webm,video/quicktime"><b>Chọn tệp video</b><span>MP4 hoặc WebM. Gói Supabase miễn phí giới hạn khoảng 50 MB mỗi tệp; video dài nên dùng YouTube "Không công khai".</span></label>
+          ${m.provider === "storage" && m.ref ? `<p class="mb-fine">Tệp hiện tại: <code>${esc(m.ref)}</code>. Chọn tệp mới nếu muốn thay.</p>` : ""}
+          <div class="ad-prog" id="lProg" hidden><i></i><span>Đang tải lên…</span></div></div>
+        <div class="ad-prev" id="lPrev"></div></fieldset>
+      <div class="ad-three"><label>Level (1–20)<input id="lLv" type="number" min="1" max="20" value="${lv}"></label><label>Thứ tự trong level<input id="lPos" type="number" min="0" value="${add ? nextPos : l.pos}"></label><label>Thời lượng (phút)<input id="lMin" type="number" min="0" max="600" step="1" value="${add ? 10 : Math.round((l.duration_s || 0) / 60)}"></label></div>
+      <div class="ad-two"><label>EXP khi học xong (0–1000)<input id="lExp" type="number" min="0" max="1000" value="${add ? 50 : l.exp}"></label><div class="ad-sws"><label class="ad-chk"><input id="lFree" type="checkbox"${l.free ? " checked" : ""}> Xem thử miễn phí</label><label class="ad-chk"><input id="lPub" type="checkbox"${add || l.published ? " checked" : ""}> Hiện ngay cho học viên</label></div></div>
+      <p id="lDlgMsg" class="ad-msg" hidden role="alert"></p>
+      <div class="ad-dact">${add ? "" : `<a class="btn btn-ghost" href="learn.html#l=${l.id}" target="_blank" rel="noopener">Xem trên lớp học</a>`}<button type="button" class="btn btn-ghost" id="lCancel">Hủy</button><button type="submit" class="btn btn-primary btn-lg" id="lGo">${add ? "Đăng bài" : "Lưu thay đổi"}</button></div></form></dialog>`;
   }
   function parseRef(prov, raw) {
     raw = String(raw || "").trim();
-    if (prov === "youtube") { const m = /(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{6,20})/.exec(raw) || /^([\w-]{6,20})$/.exec(raw); return m ? m[1] : ""; }
+    if (prov === "youtube") { const m = /(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{6,20})/.exec(raw) || /^([\w-]{6,20})$/.exec(raw); return m ? m[1] : ""; }
     if (prov === "vimeo") { const m = /vimeo\.com\/(?:.*\/)?(\d{5,12})/.exec(raw) || /^(\d{5,12})$/.exec(raw); return m ? m[1] : ""; }
     return /^[\w\-./]{3,300}$/.test(raw) && !raw.includes("..") ? raw : "";
   }
+  function lMsg(type, text) { const m = $("#lDlgMsg"); if (m) { m.className = "ad-msg is-" + type; m.textContent = text; m.hidden = false; } }
+  const curProv = () => { const r = $('input[name="lProv"]:checked', root); return r ? r.value : "youtube"; };
+  function lPreview() {
+    const box = $("#lPrev"); if (!box) return; const prov = curProv();
+    if (prov === "storage") { box.innerHTML = ""; return; }
+    const ref = parseRef(prov, $("#lRef").value);
+    box.innerHTML = ref ? `<div class="ad-embed"><iframe src="${prov === "youtube" ? "https://www.youtube-nocookie.com/embed/" + ref : "https://player.vimeo.com/video/" + ref}" title="Xem trước video" allow="encrypted-media; picture-in-picture; fullscreen" loading="lazy"></iframe></div>` : ($("#lRef").value.trim() ? `<p class="mb-fine">Chưa nhận ra ${prov === "youtube" ? "mã YouTube" : "số Vimeo"} trong đường dẫn này.</p>` : "");
+  }
+  async function openLesson(id, lv) {
+    lMedia = null; lEdit = id || { lv };
+    if (id) { const r = await sb.from("supreme_lesson_media").select("provider,ref").eq("lesson_id", id).maybeSingle(); lMedia = r && !r.error ? r.data : null; }
+    paint();
+    const d = $("#lDlg"); if (d && d.showModal) d.showModal(); else if (d) d.setAttribute("open", "");
+    lPreview(); const t = $("#lTitle"); if (t) t.focus();
+  }
+  function closeLesson() { const d = $("#lDlg"); if (d && d.close) d.close(); lEdit = null; lMedia = null; }
+  function onFileVid() {
+    const f = $("#lFile").files[0]; if (!f) return;
+    if (!/^video\//.test(f.type)) return lMsg("err", "Tệp phải là video (MP4 hoặc WebM).");
+    if (f.size > 50 * 1024 * 1024) lMsg("warn", `Tệp nặng ${(f.size / 1048576).toFixed(0)} MB. Gói Supabase miễn phí thường chặn tệp trên 50 MB; nếu tải lỗi, hãy nén video hoặc dùng YouTube "Không công khai".`);
+    if (!$("#lTitle").value.trim()) $("#lTitle").value = f.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").trim().slice(0, 160);
+    try { const v = document.createElement("video"), u = URL.createObjectURL(f); v.preload = "metadata"; v.onloadedmetadata = () => { if (isFinite(v.duration) && v.duration > 0) $("#lMin").value = Math.max(1, Math.round(v.duration / 60)); URL.revokeObjectURL(u); }; v.src = u; } catch (e) { }
+  }
   async function onLesson(e) {
     e.preventDefault(); if (busy) return;
-    const prov = $("#lProv").value, ref = parseRef(prov, $("#lRef").value), title = $("#lTitle").value.trim(), lv = Number($("#lLv").value), pos = Number($("#lPos").value), min = Number($("#lMin").value || 0);
-    if (title.length < 3) return note("err", "Tiêu đề phải từ 3 ký tự.");
-    if (!ref) return note("err", prov === "youtube" ? "Chưa nhận ra mã YouTube. Hãy dán đường dẫn dạng https://youtu.be/xxxx." : prov === "vimeo" ? "Chưa nhận ra số Vimeo. Hãy dán đường dẫn dạng https://vimeo.com/123456789." : "Đường dẫn tệp không hợp lệ.");
-    if (!Number.isInteger(lv) || lv < 1 || lv > 20 || !Number.isInteger(pos) || pos < 0) return note("err", "Level từ 1 đến 20 và thứ tự là số nguyên không âm.");
-    const exp = Number($("#lExp").value); if (!Number.isInteger(exp) || exp < 0 || exp > 1000) return note("err", "EXP là số nguyên từ 0 đến 1000.");
+    const old = (lessons || []).find(x => x.id === lEdit), add = !old;
+    const prov = curProv(), title = $("#lTitle").value.trim(), lv = Number($("#lLv").value), pos = Number($("#lPos").value), min = Number($("#lMin").value || 0), exp = Number($("#lExp").value);
+    const file = prov === "storage" ? $("#lFile").files[0] : null;
+    let ref = prov === "storage" ? (file ? "" : (lMedia && lMedia.provider === "storage" ? lMedia.ref : "")) : parseRef(prov, $("#lRef").value);
+    if (title.length < 3) return lMsg("err", "Tiêu đề phải từ 3 ký tự.");
+    if (prov !== "storage" && !ref) return lMsg("err", prov === "youtube" ? "Chưa nhận ra mã YouTube. Hãy dán đường dẫn dạng https://youtu.be/xxxx." : "Chưa nhận ra số Vimeo. Hãy dán đường dẫn dạng https://vimeo.com/123456789.");
+    if (prov === "storage" && !file && !ref) return lMsg("err", "Hãy chọn tệp video để tải lên.");
+    if (file && !/^video\//.test(file.type)) return lMsg("err", "Tệp phải là video (MP4 hoặc WebM).");
+    if (!Number.isInteger(lv) || lv < 1 || lv > 20 || !Number.isInteger(pos) || pos < 0) return lMsg("err", "Level từ 1 đến 20 và thứ tự là số nguyên không âm.");
+    if (!Number.isInteger(exp) || exp < 0 || exp > 1000) return lMsg("err", "EXP là số nguyên từ 0 đến 1000.");
+    busy = true; const btn = $("#lGo"); btn.disabled = true; btn.textContent = file ? "Đang tải video…" : "Đang lưu…";
+    const fail = t => { busy = false; btn.disabled = false; btn.textContent = add ? "Đăng bài" : "Lưu thay đổi"; const p = $("#lProg"); if (p) p.hidden = true; lMsg("err", t); };
+    if (file) {
+      const p = $("#lProg"); if (p) p.hidden = false;
+      const ext = (file.name.match(/\.(mp4|webm|mov|m4v)$/i) || [, "mp4"])[1].toLowerCase();
+      const path = `lessons/${Date.now().toString(36)}-${slug(title)}.${ext}`;
+      const up = await sb.storage.from("supreme-videos").upload(path, file, { contentType: file.type, upsert: false });
+      if (up.error) return fail("Không tải được video lên: " + up.error.message + (/size|large|413/i.test(up.error.message) ? " (tệp vượt giới hạn dung lượng của gói Supabase)" : ""));
+      ref = path;
+    }
+    const fields = { level: lv, pos, title, summary: $("#lSum").value.trim(), duration_s: Math.max(0, Math.min(36000, Math.round(min * 60))), free: $("#lFree").checked, exp, published: $("#lPub").checked };
+    let id = old && old.id;
+    if (add) {
+      const r = await sb.from("supreme_lessons").insert(fields).select("id").single();
+      if (r.error || !r.data) return fail("Không thêm được bài: " + (r.error ? r.error.message : ""));
+      id = r.data.id;
+    } else {
+      const r = await sb.from("supreme_lessons").update(fields).eq("id", id);
+      if (r.error) return fail("Không lưu được bài: " + r.error.message);
+    }
+    const m = await sb.from("supreme_lesson_media").upsert({ lesson_id: id, provider: prov, ref }, { onConflict: "lesson_id" });
+    if (m.error) { if (add) await sb.from("supreme_lessons").delete().eq("id", id); return fail("Không lưu được video: " + m.error.message); }
+    if (!add && lMedia && lMedia.provider === "storage" && lMedia.ref && lMedia.ref !== ref) await sb.storage.from("supreme-videos").remove([lMedia.ref]);
+    busy = false; closeLesson();
+    msg = { type: "ok", text: add ? `Đã đăng bài "${title}".` : `Đã lưu bài "${title}".` }; await load();
+  }
+  async function lMove(id, d) {
+    if (busy) return; const l = (lessons || []).find(x => x.id === id); if (!l) return;
+    const all = lessons.filter(x => x.level === l.level), i = all.indexOf(l), j = i + d; if (j < 0 || j >= all.length) return;
+    [all[i], all[j]] = [all[j], all[i]];
     busy = true;
-    const r = await sb.from("supreme_lessons").insert({ level: lv, pos, title, summary: $("#lSum").value.trim(), duration_s: Math.max(0, Math.min(36000, Math.round(min * 60))), free: $("#lFree").checked, exp, published: $("#lPub").checked }).select("id").single();
-    if (r.error || !r.data) { busy = false; return note("err", "Không thêm được bài: " + (r.error ? r.error.message : "")); }
-    const m = await sb.from("supreme_lesson_media").insert({ lesson_id: r.data.id, provider: prov, ref });
-    if (m.error) { await sb.from("supreme_lessons").delete().eq("id", r.data.id); busy = false; return note("err", "Không lưu được video: " + m.error.message); }
-    busy = false;
-    msg = { type: "ok", text: `Đã thêm bài "${title}".` }; await load();
+    const ch = all.map((x, k) => ({ x, pos: k + 1 })).filter(o => o.x.pos !== o.pos);
+    const rs = await Promise.all(ch.map(o => sb.from("supreme_lessons").update({ pos: o.pos }).eq("id", o.x.id)));
+    busy = false; const er = rs.find(r => r.error); if (er) return note("err", er.error.message);
+    msg = { type: "ok", text: "Đã đổi thứ tự bài." }; await load();
   }
   async function lToggle(id) {
     const l = (lessons || []).find(x => x.id === id); if (!l) return;
@@ -192,7 +286,9 @@
   }
   async function lDel(id) {
     const l = (lessons || []).find(x => x.id === id); if (!l || !confirm(`Xóa bài "${l.title}"? Tiến độ học của thành viên ở bài này cũng bị xóa. Không hoàn tác được.`)) return;
+    const md = await sb.from("supreme_lesson_media").select("provider,ref").eq("lesson_id", id).maybeSingle();
     const r = await sb.from("supreme_lessons").delete().eq("id", id); if (r.error) return note("err", r.error.message);
+    if (md && md.data && md.data.provider === "storage") await sb.storage.from("supreme-videos").remove([md.data.ref]);
     msg = { type: "ok", text: "Đã xóa bài." }; await load();
   }
   async function vToggle(code) {
@@ -231,19 +327,24 @@
     if (!session) return `<div class="mb-box"><h1 class="mb-h2">Quản trị</h1><p>Đăng nhập bằng tài khoản Google quản trị để tiếp tục.</p><button type="button" class="btn btn-primary btn-lg" id="adLogin">Đăng nhập bằng Google</button></div>`;
     if (!isAdmin) return `<div class="mb-box"><h1 class="mb-h2">Không có quyền</h1><p>Tài khoản <b>${esc(session.user.email)}</b> không phải quản trị viên.</p><button type="button" class="btn btn-ghost" id="adOut">Đăng xuất</button></div>`;
     const body = { overview: vOverview, docs: vDocs, offer: vOffer, members: vMembers, orders: vOrders, vouchers: vVouchers, lessons: vLessons }[tab]();
-    return `<div class="ad-top"><h1 class="mb-h2">Quản trị WISTONE</h1><div><span class="ad-who">${esc(session.user.email)}</span><button type="button" class="btn btn-ghost btn-sm" id="adOut">Đăng xuất</button></div></div>
-      <nav class="ad-tabs" aria-label="Mục quản trị">${TABS.map(([k, l]) => `<button type="button" class="ad-tab${tab === k ? " on" : ""}" data-tab="${k}" aria-pressed="${tab === k}">${esc(l)}</button>`).join("")}</nav>
+    const cur = TABS.find(t => t[0] === tab) || TABS[0];
+    return `<div class="ad-shell"><aside class="ad-side"><a class="ad-brand" href="account.html"><img src="img/logo-96.webp" alt="" width="22" height="34"><span><b>WISTONE</b><i>Quản trị</i></span></a>
+        <nav class="ad-tabs" aria-label="Mục quản trị">${TABS.map(([k, l]) => `<button type="button" class="ad-tab${tab === k ? " on" : ""}" data-tab="${k}" aria-pressed="${tab === k}">${TICON[k] || ""}<span>${esc(l)}</span>${k === "lessons" && lessons ? `<em>${lessons.length}</em>` : ""}</button>`).join("")}</nav>
+        <div class="ad-me"><span class="ad-av">${esc((session.user.email || "?")[0].toUpperCase())}</span><span class="ad-who">${esc(session.user.email)}</span><button type="button" class="ad-out" id="adOut" aria-label="Đăng xuất" title="Đăng xuất">${TICON.out}</button></div>
+        <div class="ad-links"><a href="learn.html">Lớp học Supreme</a><a href="forum.html">Diễn đàn</a><a href="account.html">Khu thành viên</a></div></aside>
+      <div class="ad-main"><header class="ad-mh"><span class="ad-k">BẢNG QUẢN TRỊ</span><h1>${esc(cur[1])}</h1><p>${esc(TDESC[cur[0]] || "")}</p></header>
       <p id="adMsg" class="ad-msg${msg ? " is-" + msg.type : ""}" ${msg ? "" : "hidden"} role="status">${msg ? esc(msg.text) : ""}</p>
-      <div class="ad-body">${body}</div>${dialogHtml()}`;
+      <div class="ad-body">${body}</div></div></div>${dialogHtml()}`;
   }
 
   function paint() {
     const keep = document.activeElement && (document.activeElement.id === "dQ") ? document.activeElement.selectionStart : null;
     root.innerHTML = view();
+    { const at = $(".ad-tab.on", root), tb = at && at.parentNode; if (tb && tb.scrollWidth > tb.clientWidth) tb.scrollLeft = at.offsetLeft - tb.offsetLeft - 12; }
     const on = (sel, ev, fn) => $$(sel, root).forEach(e => e.addEventListener(ev, fn));
     on("#adLogin", "click", () => sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: new URL(AUTH.redirectPath, location.href).href } }));
     on("#adOut", "click", async () => { await sb.auth.signOut(); });
-    on("[data-tab]", "click", e => { tab = e.currentTarget.dataset.tab; msg = null; paint(); });
+    on("[data-tab]", "click", e => { tab = e.currentTarget.dataset.tab; msg = null; try { history.replaceState(null, "", "#" + tab); } catch (x) { } paint(); window.scrollTo(0, 0); });
     on("[data-go]", "click", e => { const g = e.currentTarget.dataset.go; if (g === "docs-new") { tab = "docs"; paint(); openDlg(null); } else { tab = g; paint(); } });
     on("#dNew", "click", () => openDlg(null));
     on("[data-edit]", "click", e => openDlg(e.currentTarget.dataset.edit));
@@ -266,6 +367,16 @@
     on("#vKind", "change", e => { const f = e.currentTarget.value === "fixed"; $("#vFixed").hidden = !f; $("#vPlans").hidden = f; $("#vValW").hidden = f; });
     on("[data-vtoggle]", "click", e => vToggle(e.currentTarget.dataset.vtoggle));
     on("#adLesson", "submit", onLesson);
+    on("[data-lnew]", "click", e => openLesson(null, Number(e.currentTarget.dataset.lnew) || 1));
+    on("[data-ledit]", "click", e => openLesson(Number(e.currentTarget.dataset.ledit)));
+    on("[data-lmv]", "click", e => lMove(Number(e.currentTarget.dataset.lmv), Number(e.currentTarget.dataset.d)));
+    on("#lCancel", "click", closeLesson); on("#lCancelX", "click", closeLesson);
+    on("#lDlg", "close", () => { lEdit = null; lMedia = null; });
+    on('input[name="lProv"]', "change", () => { const s = curProv() === "storage"; $(".ad-src-url").hidden = s; $(".ad-src-file").hidden = !s; lPreview(); });
+    on("#lRef", "input", lPreview);
+    on("#lFile", "change", onFileVid);
+    on("#lQ", "input", e => { lQ = e.target.value; paint(); const q = $("#lQ"); if (q) { q.focus(); q.setSelectionRange(lQ.length, lQ.length); } });
+    on("#lF", "change", e => { lLv = e.target.value; paint(); });
     on("[data-lpub]", "click", e => lToggle(Number(e.currentTarget.dataset.lpub)));
     on("#adChat", "submit", onChat);
     on("[data-lfree]", "click", e => lFree(Number(e.currentTarget.dataset.lfree)));
@@ -420,6 +531,8 @@
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + lines.join("\n")], { type: "text/csv;charset=utf-8" })); a.download = "wistone-orders.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }
 
+  { const h = (location.hash || "").slice(1); if (TABS.some(t => t[0] === h)) tab = h; }
+  window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (TABS.some(t => t[0] === h) && h !== tab) { tab = h; msg = null; paint(); } });
   sb.auth.onAuthStateChange(ev => { if (ev === "SIGNED_IN" || ev === "SIGNED_OUT") load(); });
   root.innerHTML = `<div class="mb-box"><h1 class="mb-h2 sr-only">Quản trị</h1><p>Đang tải…</p></div>`; load();
 })();
