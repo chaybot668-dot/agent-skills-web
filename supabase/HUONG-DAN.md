@@ -263,3 +263,13 @@ Thứ tự làm:
 2. Deploy lại hàm `create-payment` (bản mới hiểu mã giá cố định), vẫn để Verify JWT tắt như cũ.
 3. Chạy BƯỚC 1 của `supabase/schema-v18-vnd-parity.sql` để xem trước giá gốc mới (USD × tỷ giá) và tỷ lệ giảm tương ứng. Đồng ý thì mới bỏ dấu `/*` `*/` ở BƯỚC 2 và chạy. Bước 2 sửa giá thật của gói 6 tháng, 12 tháng và các PDF.
 Tắt/bật mã tại trang quản trị > Mã giảm giá.
+
+## 22. Supreme Lounge (3 gói: 1 năm, 3 năm, trọn đời)
+
+1. Supabase > SQL Editor: dán và chạy toàn bộ `supabase/schema-v19-supreme.sql`. Nếu trước đó đã chạy bản cũ (giá trọn đời 3568), chạy thêm: `update public.supreme_offer set usd_spl = 1268, updated_at = now() where id = 1;`
+2. Deploy lại 2 Edge Function: `create-payment` (dán `functions/create-payment/index.ts`) và `payos-webhook` (dán `functions/payos-webhook/index.ts`).
+3. (Tùy chọn) Secret `SUPREME_URL` = địa chỉ trang Supreme (ví dụ https://supreme.wistonecapital.com) để payOS đưa khách về đúng chỗ.
+4. Giá: bảng `supreme_offer` (usd_sp1 368, usd_sp3 568, usd_spl 1268, rate 26000, open). Đổi tỷ giá hoặc đóng đăng ký bằng `update` bảng này.
+5. Cấp tay (khách chuyển khoản trực tiếp): `select public.grant_supreme('email@gmail.com', 'sp1');` (sp1 | sp3 | spl).
+6. Mã giảm giá cho Supreme: cột `plans` của mã phải liệt kê rõ `sp1`, `sp3` hoặc `spl`.
+7. Các buổi hướng dẫn và chỉ báo được giao thủ công; hệ thống chỉ mở quyền vào Lounge.
