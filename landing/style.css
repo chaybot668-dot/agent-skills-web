@@ -2541,7 +2541,7 @@ html.py-lock{overflow:hidden}
 
 /* Ô nhập mã giảm giá */
 .mb-vch{margin:14px 0 4px;max-width:780px}
-.mb-vch-t{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:4px 0;border:0;background:none;color:var(--accent);font:600 .92rem/1.3 var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.mb-vch-t{display:block;padding:4px 0;color:var(--heading);font:700 .95rem/1.3 var(--sans);cursor:pointer}
 .mb-vch-f{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 0}
 .mb-vch-f[hidden]{display:none}
 .mb-vch-f input{flex:1 1 220px;min-height:46px;padding:10px 14px;border:1px solid var(--input-line,var(--line));border-radius:12px;background:var(--input-bg,var(--card));color:var(--text);font:600 1rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase}
@@ -2576,3 +2576,4 @@ html.py-lock{overflow:hidden}
 .py-cancel{background:none;border:0;padding:6px 10px;min-height:32px;color:var(--text-2);font:500 .82rem/1 var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .py-cancel:hover{color:var(--heading)}
 .py-open{color:var(--accent);font-weight:600;text-decoration:underline}
+.ad-fs[hidden],.ad-form label[hidden]{display:none}

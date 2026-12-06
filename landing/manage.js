@@ -103,12 +103,13 @@
     return `<h2 class="mb-h2">Tạo mã giảm giá</h2>
       <form id="adVch" class="ad-form" novalidate>
         <div class="ad-two"><label>Mã (chữ không dấu, số, - hoặc _; 3–32 ký tự)<input id="vCode" maxlength="32" autocapitalize="characters" autocomplete="off" required placeholder="WISTONE10"></label>
-        <label>Kiểu giảm<select id="vKind"><option value="percent">Giảm theo phần trăm (tối đa 90%)</option><option value="amount">Giảm số tiền cố định (VND)</option></select></label></div>
-        <div class="ad-two"><label>Giá trị giảm<input id="vVal" type="number" min="1" step="1" required placeholder="10 hoặc 50000"></label>
+        <label>Kiểu giảm<select id="vKind"><option value="percent">Giảm theo phần trăm (tối đa 90%)</option><option value="amount">Giảm số tiền cố định (VND)</option><option value="fixed">Giá cố định theo gói (đưa giá gói về đúng mức bạn đặt)</option></select></label></div>
+        <fieldset class="ad-fs" id="vFixed" hidden><legend>Giá phải trả sau khi nhập mã (VND). Để trống gói nào thì mã không áp dụng cho gói đó</legend><div class="ad-two"><label>Gói 3 tháng<input id="vFx3" type="number" min="1000" step="1000" inputmode="numeric"></label><label>Gói 6 tháng<input id="vFx6" type="number" min="1000" step="1000" inputmode="numeric"></label></div><label>Gói 12 tháng<input id="vFx12" type="number" min="1000" step="1000" inputmode="numeric"></label></fieldset>
+        <div class="ad-two"><label id="vValW">Giá trị giảm (% hoặc số tiền VND)<input id="vVal" type="number" min="1" step="1" placeholder="10 hoặc 50000"></label>
         <label>Tổng số lượt dùng (trống = không giới hạn)<input id="vMax" type="number" min="1" step="1"></label></div>
         <div class="ad-two"><label>Số lần mỗi tài khoản được dùng<input id="vPer" type="number" min="1" step="1" value="1"></label>
         <label>Hết hạn hết ngày (giờ Việt Nam, trống = không hết hạn)<input id="vEnd" type="date"></label></div>
-        <fieldset class="ad-fs"><legend>Áp dụng cho gói (không chọn = mọi gói và tài liệu lẻ)</legend><label class="ad-chk"><input type="checkbox" name="vPlan" value="m3"> 3 tháng</label> <label class="ad-chk"><input type="checkbox" name="vPlan" value="m6"> 6 tháng</label> <label class="ad-chk"><input type="checkbox" name="vPlan" value="y1"> 12 tháng</label></fieldset>
+        <fieldset class="ad-fs" id="vPlans"><legend>Áp dụng cho gói (không chọn = mọi gói và tài liệu lẻ)</legend><label class="ad-chk"><input type="checkbox" name="vPlan" value="m3"> 3 tháng</label> <label class="ad-chk"><input type="checkbox" name="vPlan" value="m6"> 6 tháng</label> <label class="ad-chk"><input type="checkbox" name="vPlan" value="y1"> 12 tháng</label></fieldset>
         <label>Ghi chú nội bộ<input id="vNote" maxlength="120" placeholder="Ví dụ: tặng khách giới thiệu"></label>
         <button type="submit" class="btn btn-primary">Tạo mã</button></form>
       <h2 class="mb-h2">Các mã hiện có (${vouchers.length})</h2>
@@ -120,13 +121,18 @@
     const code = $("#vCode").value.trim().toUpperCase(), kind = $("#vKind").value, val = Number($("#vVal").value), max = $("#vMax").value.trim(), per = Number($("#vPer").value || 1), end = $("#vEnd").value;
     const plans = $$('input[name="vPlan"]:checked', root).map(x => x.value);
     if (!/^[A-Z0-9_-]{3,32}$/.test(code)) return note("err", "Mã chỉ gồm chữ không dấu, số, - hoặc _ và dài 3–32 ký tự.");
-    if (!Number.isInteger(val) || val < 1) return note("err", "Giá trị giảm phải là số nguyên dương.");
+    let planPrices = null, fixedPlans = null;
+    if (kind === "fixed") {
+      planPrices = {}; for (const [id, sel] of [["m3", "#vFx3"], ["m6", "#vFx6"], ["y1", "#vFx12"]]) { const raw = $(sel).value.trim(); if (raw === "") continue; const n = Number(raw); if (!Number.isInteger(n) || n < 1000) return note("err", "Giá cố định phải là số nguyên từ 1.000 đ trở lên."); planPrices[id] = n; }
+      fixedPlans = Object.keys(planPrices); if (!fixedPlans.length) return note("err", "Nhập giá cố định cho ít nhất một gói.");
+    }
+    if (kind !== "fixed" && (!Number.isInteger(val) || val < 1)) return note("err", "Giá trị giảm phải là số nguyên dương.");
     if (kind === "percent" && val > 90) return note("err", "Giảm theo phần trăm tối đa 90%.");
     if (kind === "amount" && val < 1000) return note("err", "Số tiền giảm tối thiểu 1.000 đ.");
     if (max !== "" && (!Number.isInteger(Number(max)) || Number(max) < 1)) return note("err", "Tổng số lượt phải là số nguyên dương.");
     if (!Number.isInteger(per) || per < 1) return note("err", "Số lần mỗi tài khoản phải là số nguyên dương.");
     busy = true;
-    const r = await sb.from("vouchers").insert({ code, kind, value: val, max_uses: max === "" ? null : Number(max), per_user: per, plans: plans.length ? plans : null, expires_at: end ? end + "T23:59:59+07:00" : null, note: $("#vNote").value.trim() || null });
+    const r = await sb.from("vouchers").insert({ code, kind, value: kind === "fixed" ? 1 : val, plan_prices: planPrices, max_uses: max === "" ? null : Number(max), per_user: per, plans: kind === "fixed" ? fixedPlans : (plans.length ? plans : null), expires_at: end ? end + "T23:59:59+07:00" : null, note: $("#vNote").value.trim() || null });
     busy = false;
     if (r.error) return note("err", /duplicate|unique|23505/i.test(r.error.message) ? "Mã này đã tồn tại." : "Không tạo được mã: " + r.error.message);
     msg = { type: "ok", text: `Đã tạo mã ${code}.` }; await load();
@@ -199,6 +205,7 @@
     on("#adGrant", "submit", onGrant);
     on("#adOffer", "submit", onOffer);
     on("#adVch", "submit", onVoucher);
+    on("#vKind", "change", e => { const f = e.currentTarget.value === "fixed"; $("#vFixed").hidden = !f; $("#vPlans").hidden = f; $("#vValW").hidden = f; });
     on("[data-vtoggle]", "click", e => vToggle(e.currentTarget.dataset.vtoggle));
     if (keep != null) { const q = $("#dQ"); if (q) q.setSelectionRange(keep, keep); }
   }
