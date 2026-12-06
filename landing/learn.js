@@ -35,6 +35,8 @@
       meT: "Thi đua của tôi", meD: "Học xong mỗi bài để nhận EXP và lên cấp. Thành viên Supreme học toàn bộ lộ trình và vào cộng đồng.", meGo: "Xem Cấp & EXP",
       annT: "Kênh thông báo", annAll: "Xem tất cả", annNone: "Chưa có thông báo nào. Bài mới sẽ hiện ở đây.", annLock: "Thông báo từ đội ngũ ADMIN chỉ dành cho thành viên Supreme.",
       upK: "SUPREME", upL: ["Toàn bộ {n} bài trong lộ trình", "Supreme Lounge: thông báo và thảo luận", "Nhóm chat riêng của thành viên", "EXP, cấp và thi đua cùng cộng đồng"], upFrom: "Chỉ từ", upY: "/năm",
+      smpTag: "MẪU", smpNote: "Đây là các bài học MẪU để xem trước giao diện và cách khóa, mở khóa. Bài thật do đội ngũ ADMIN đăng sẽ tự thay thế.", smpVid: "VIDEO MẪU", smpVidD: "Video minh họa để xem trước. Video thật sẽ do đội ngũ ADMIN tải lên.", smpDone: "Bài mẫu: tiến độ không được lưu.", close: "Đóng",
+      libT: "Thư viện Academy", libD: "Tài liệu đầu tư của Academy: cẩm nang miễn phí cho mọi người và tài liệu chuyên sâu cho thành viên.", libFree: "Cẩm nang miễn phí", libFreeD: "Đọc ngay, không cần gói.", libMem: "Tài liệu thành viên Academy", libMemD: "Đọc trong trình xem bảo mật của Academy. Thành viên có gói mở được toàn bộ kho.", libRead: "Đọc", libOpen: "Đọc trong Academy", libLock: "Mở khóa trong Academy", libSmp: "Tài liệu MẪU để xem trước giao diện, chưa phải nội dung thật.", libPages: "trang", libOwn: "ĐÃ MỞ", libGo: "Xem các gói Academy",
       sbSite: "Về trang WISTONE", sbLang: "English", contK: "HỌC TIẾP", doneK: "Đã hoàn thành lộ trình", learning: "Đang học",
     },
     en: {
@@ -60,6 +62,8 @@
       meT: "My progress", meD: "Finish each lesson to earn EXP and rank up. Supreme members get the whole path and the community.", meGo: "See Rank & EXP",
       annT: "Announcements", annAll: "See all", annNone: "No announcements yet. New posts will appear here.", annLock: "Announcements from the ADMIN team are for Supreme members only.",
       upK: "SUPREME", upL: ["All {n} lessons in the path", "Supreme Lounge: announcements and discussion", "A private members' group chat", "EXP, ranks and progress with the community"], upFrom: "From", upY: "/year",
+      smpTag: "SAMPLE", smpNote: "These are SAMPLE lessons to preview the layout and how locking works. Real lessons posted by the ADMIN team replace them automatically.", smpVid: "SAMPLE VIDEO", smpVidD: "An illustrative video for preview. Real videos will be uploaded by the ADMIN team.", smpDone: "Sample lesson: progress is not saved.", close: "Close",
+      libT: "Academy library", libD: "Academy investing documents: free guides for everyone and in-depth documents for members.", libFree: "Free guides", libFreeD: "Read now, no plan needed.", libMem: "Academy member documents", libMemD: "Read in Academy's secure viewer. Members with a plan open the whole library.", libRead: "Read", libOpen: "Read in Academy", libLock: "Unlock in Academy", libSmp: "SAMPLE documents to preview the layout, not real content yet.", libPages: "pages", libOwn: "UNLOCKED", libGo: "See Academy plans",
       sbSite: "Back to WISTONE", sbLang: "Tiếng Việt", contK: "CONTINUE", doneK: "Path completed", learning: "In progress",
     },
   };
@@ -68,6 +72,17 @@
   let sb = null; if (configured) sb = window.supabase.createClient(AUTH.url, AUTH.anonKey, { auth: Object.assign({ persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }, window.WC && WC.authStorage ? { storage: WC.authStorage } : {}) });
   let session = null, ok = false, isAdm = false, lessons = [], prog = new Map(), state = "loading", media = "", vidErr = false, flash = "", chatUrl = "", anns = [], modal = null, gate = 0, gateTimer = null;
 
+  /* BÀI HỌC MẪU: chỉ hiện khi bảng supreme_lessons chưa có bài nào (để xem trước giao diện); có bài thật là tự biến mất. Không ghi tiến độ cho bài mẫu. */
+  const SAMPLE_LESSONS = [
+    [1, "Bài 1 - Vì sao kỷ luật quan trọng hơn kiến thức", 12, true], [1, "Bài 2 - Lãi kép: kẻ thù của sự nóng vội", 9, true], [1, "Bài 3 - Quỹ khẩn cấp trước, đầu tư sau", 11, true], [1, "Bài 4 - Đọc báo cáo tài chính trong 20 phút", 20, false],
+    [2, "Bài 5 - Dòng tiền tự do: thước đo giá trị thật", 18, false], [2, "Bài 6 - Dùng indicator tìm vùng giá trị", 22, false], [2, "Bài 7 - Quản trị rủi ro: quy mô vị thế", 15, false],
+    [3, "Bài 8 - Tâm lý đám đông và chu kỳ thị trường", 17, false], [3, "Bài 9 - Xây danh mục theo xu hướng tương lai", 21, false], [3, "Bài 10 - Nhật ký đầu tư và tự đánh giá", 10, false],
+  ].map((x, i) => ({ id: i + 1, level: x[0], pos: i, title: x[1], summary: "Bài học mẫu để xem trước giao diện lớp học Supreme.", duration_s: x[2] * 60, exp: 50, free: x[3], published: true, sample: true, created_at: new Date(Date.now() - i * 3 * 864e5).toISOString() }));
+  let sampleMode = false, libDocs = null, libOwned = null;
+  const FREE_DOCS = [["doc-quy-khan-cap", "Quỹ khẩn cấp", "Emergency fund"], ["doc-lai-kep-camnang", "Lãi kép", "Compound interest"], ["doc-lam-phat-camnang", "Lạm phát", "Inflation"], ["doc-ngan-sach-ca-nhan", "Ngân sách cá nhân", "Personal budget"], ["doc-dca-camnang", "DCA", "DCA"], ["doc-etf-camnang", "ETF", "ETF"], ["doc-quan-tri-rui-ro-camnang", "Quản trị rủi ro", "Risk management"], ["doc-tam-ly-camnang", "Tâm lý đầu tư", "Investor psychology"], ["doc-nhan-dien-lua-dao-camnang", "Nhận diện lừa đảo", "Spotting scams"], ["doc-da-dang-hoa-camnang", "Đa dạng hóa", "Diversification"]];
+  const SAMPLE_DOCS = [["foundation", 24, "Lộ trình tài chính cá nhân từ con số 0", "A personal finance roadmap from zero"], ["strategy", 32, "Xây danh mục dài hạn theo mục tiêu", "Building a long-term portfolio around goals"], ["risk", 28, "Quản trị rủi ro: sổ tay thực hành", "Risk management: a practical handbook"], ["tools", 12, "Bộ biểu mẫu theo dõi danh mục", "Portfolio tracking template pack"], ["strategy", 36, "Đọc chu kỳ thị trường qua dữ liệu lịch sử", "Reading market cycles through historical data"], ["foundation", 20, "Tâm lý đầu tư và hệ thống tự kiểm soát", "Investor psychology and a self-control system"]]
+    .map((x, i) => ({ id: "s" + (i + 1), category: x[0], pages: x[1], title_vi: x[2], title_en: x[3], sample: true }));
+  const CAT = { foundation: ["Nền tảng", "Foundations"], strategy: ["Chiến lược", "Strategy"], risk: ["Quản trị rủi ro", "Risk"], tools: ["Công cụ và mẫu biểu", "Tools"] };
   const I = p => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">${p}</svg>`;
   const ICON = {
     play: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',
@@ -92,7 +107,7 @@
   const mins = s => Math.max(1, Math.round((s || 0) / 60));
   const isFresh = l => Date.now() - new Date(l.created_at).getTime() < 30 * 864e5;
   const curId = () => { const m = /[#&]l=(\d+)/.exec(location.hash); return m ? Number(m[1]) : null; };
-  const curTab = () => { const m = /[#&]t=(exp|community|unlock|class)/.exec(location.hash); return m ? m[1] : "learn"; };
+  const curTab = () => { const m = /[#&]t=(exp|community|unlock|class|library)/.exec(location.hash); return m ? m[1] : "learn"; };
   let offer = null;
   const spCtx = () => ({ sb, session, lang, login: doLogin, reload: () => load() });
   function doLogin() { try { sessionStorage.setItem("wc_after", "learn.html"); } catch (e) { } return sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.WC && WC.loginReturn ? WC.loginReturn("supreme") : location.href.split("#")[0] } }); }
@@ -111,6 +126,7 @@
   }
   async function mediaFor(l) {
     vidErr = false; media = "";
+    if (l.sample) { if (canWatch(l)) media = `<div class="ln-demo" style="--art:url(img/sp/th-${String(((l.id - 1) % 16) + 1).padStart(2, "0")}.webp)"><span class="ln-tag is-pro">${esc(t("smpVid"))}</span><button type="button" class="ln-demo-p" data-act="demo" aria-label="${esc(t("smpVid"))}">${ICON.play}</button><p>${esc(t("smpVidD"))}</p><div class="ln-demo-bar"><i></i><span>00:00 / ${String(Math.round(l.duration_s / 60)).padStart(2, "0")}:00</span></div></div>`; return; }
     if (!canWatch(l) || !session) return;
     try {
       const r = await sb.from("supreme_lesson_media").select("provider,ref").eq("lesson_id", l.id).maybeSingle();
@@ -127,7 +143,7 @@
 
   /* ---------- giao diện ---------- */
   const bg = () => '<div class="fm-bg" aria-hidden="true"><i class="fm-aur a1"></i><i class="fm-aur a2"></i></div>';
-  const head = () => `<header class="fm-head"><div class="fm-crest">${CROWN}</div><div class="fm-head-t"><h1 class="fm-title">${esc(t("title"))}</h1><p class="fm-sub">${esc(t("sub"))}</p></div><div class="fm-head-r">${isAdm ? `<a class="fm-link" href="manage.html">${esc(t("adm"))}</a>` : ""}${session ? `<button type="button" class="fm-link" data-act="out">${esc(t("out"))}</button>` : ""}</div></header>`;
+  const head = () => `<header class="fm-head"><div class="fm-crest">${CROWN}</div><div class="fm-head-t"><h1 class="fm-title">${esc(t("title"))}</h1><p class="fm-sub">${esc(t("sub"))}</p></div><div class="fm-head-r">${isAdm ? `<a class="fm-link" href="admin.html#lessons">${esc(t("adm"))}</a>` : ""}${session ? `<button type="button" class="fm-link" data-act="out">${esc(t("out"))}</button>` : ""}</div></header>`;
   const risk = () => `<p class="ln-risk">${esc(t("risk"))}</p>`;
   const tabs = cur => `<nav class="ln-tabs" aria-label="${esc(t("title"))}">${[["learn", "tLearn", "#"], ["exp", "tExp", "#t=exp"], ["community", "tComm", "#t=community"]].map(x => `<a href="${x[2]}" data-tab="${x[0]}" class="${cur === x[0] ? "is-cur" : ""}" ${cur === x[0] ? 'aria-current="page"' : ""}>${esc(t(x[1]))}</a>`).join("")}</nav>`;
   function greet() { const h = new Date().getHours(); return t(h < 11 ? "gm" : h < 14 ? "gn" : h < 18 ? "ga" : "ge"); }
@@ -199,14 +215,35 @@
   }
   function learnTab() {
     if (!lessons.length) return `<p class="ln-empty">${esc(t(isAdm ? "emptyAdm" : "empty"))}</p>`;
-    return heroHtml() + statsHtml() + meHtml() + newHtml() + `<div class="ln-two"><div class="ln-two-l">${pathHtml()}</div><div class="ln-two-r">${upBox()}${annHtml()}${checklist()}</div></div>`;
+    return (sampleMode ? `<p class="ln-smp">${esc(t("smpNote"))}</p>` : "") + heroHtml() + statsHtml() + meHtml() + newHtml() + `<div class="ln-two"><div class="ln-two-l">${pathHtml()}</div><div class="ln-two-r">${upBox()}${annHtml()}${checklist()}</div></div>`;
+  }
+  function libraryTab() {
+    const L = lang() === "vi" ? 1 : 2, hasAll = libOwned && libOwned.has("plan-all");
+    const free = FREE_DOCS.map(d => `<a class="ln-doc" href="library.html#${d[0]}"><i class="ln-doc-i">PDF</i><b>${esc(d[L])}</b><span class="ln-tag is-free">${esc(t("free"))}</span><em>${esc(t("libRead"))} →</em></a>`).join("");
+    const docs = libDocs && libDocs.length ? libDocs : SAMPLE_DOCS, smp = !(libDocs && libDocs.length);
+    const mem = docs.map((p, i) => { const own = !p.sample && (hasAll || (libOwned && libOwned.has(p.id))), title = lang() === "vi" ? p.title_vi : p.title_en, c = CAT[p.category] || CAT.foundation;
+      return `<a class="ln-mdoc${own ? " is-own" : " is-lk"}" href="${own ? "account.html" : "account.html#mbPlans"}"><span class="ln-mdoc-c" style="--art:url(img/sp/th-${String((i * 3) % 16 + 1).padStart(2, "0")}.webp)">${p.sample ? `<span class="ln-tag is-new">${esc(t("smpTag"))}</span>` : ""}<span class="ln-mdoc-l">${own ? ICON.check : ICON.lock}</span></span><span class="ln-mdoc-b"><small>${esc(c[L - 1])}${p.pages ? " · " + esc(p.pages) + " " + esc(t("libPages")) : ""}</small><b>${esc(title || "")}</b><em>${esc(own ? t("libOpen") : t("libLock"))} →</em></span></a>`; }).join("");
+    return `<header class="ln-ch ln-libh"><span class="ln-k">ACADEMY</span><h2 class="ln-h2">${esc(t("libT"))}</h2><p class="ln-hp">${esc(t("libD"))}</p></header>
+      <section class="ln-libs"><div class="ln-sech"><div><h2 class="ln-h2">${esc(t("libMem"))}</h2><p class="ln-hp">${esc(t("libMemD"))}</p></div>${hasAll ? "" : `<a class="fm-btn fm-btn-gold" href="account.html#mbPlans">${esc(t("libGo"))} →</a>`}</div>${smp ? `<p class="ln-smp">${esc(t("libSmp"))}</p>` : ""}<div class="ln-mdocs">${mem}</div></section>
+      <section class="ln-libs"><div class="ln-sech"><div><h2 class="ln-h2">${esc(t("libFree"))}</h2><p class="ln-hp">${esc(t("libFreeD"))}</p></div></div><div class="ln-docs">${free}</div></section>`;
+  }
+  async function loadLib() {
+    if (libDocs !== null) return; libDocs = []; libOwned = new Set();
+    if (!session) { paint(); return; }
+    try {
+      const [p, en] = await Promise.all([sb.from("products").select("id,title_vi,title_en,category,pages,sort").eq("active", true).order("sort", { ascending: true }), sb.from("entitlements").select("product_id,expires_at")]);
+      libDocs = p && !p.error && Array.isArray(p.data) ? p.data : [];
+      ((en && en.data) || []).forEach(r => { if (!r.expires_at || new Date(r.expires_at).getTime() > Date.now()) libOwned.add(r.product_id); });
+      if (isAdm) libOwned.add("plan-all");
+    } catch (e) { }
+    paint();
   }
   function classTab() {
     if (!lessons.length) return `<p class="ln-empty">${esc(t(isAdm ? "emptyAdm" : "empty"))}</p>`;
     const levels = [...new Set(lessons.map(l => l.level))].sort((a, b) => a - b);
     const groups = levels.map(n => { const ls = lessons.filter(l => l.level === n), a = ls.filter(l => isDone(l.id) && canWatch(l)).length;
       return `<section class="ln-lv"><div class="ln-lh"><h3>${esc(fill(t("lvl"), { n }))}</h3><span>${esc(fill(t("lvlProg"), { a, b: ls.length }))}</span><i class="ln-lbar"><b style="width:${Math.round(a / ls.length * 100)}%"></b></i></div><div class="ln-grid">${ls.map(cardHtml).join("")}</div></section>`; }).join("");
-    return `<header class="ln-ch"><span class="ln-k">${esc(t("pathK"))}</span><h2 class="ln-h2">${esc(t("title"))}</h2><p class="ln-hp">${esc(t("sub"))}</p></header>` + upsell() + groups;
+    return (sampleMode ? `<p class="ln-smp">${esc(t("smpNote"))}</p>` : "") + `<header class="ln-ch"><span class="ln-k">${esc(t("pathK"))}</span><h2 class="ln-h2">${esc(t("title"))}</h2><p class="ln-hp">${esc(t("sub"))}</p></header>` + upsell() + groups;
   }
   function expTab() {
     const exp = totalExp(), r = rankOf(exp), nx = RANKS[r], lo = RANKS[r - 1], pct = nx ? Math.round((exp - lo) / (nx - lo) * 100) : 100;
@@ -240,19 +277,19 @@
         <p class="ln-sbh">${esc(t("sbCm"))}</p><div class="ln-sbg">
         ${it("forum.html", ICON.forum, t("sbForum"), false, "", 'data-flag="forum"')}
         ${it("#t=community", ICON.chat, t("sbChat"), cur === "community", "", 'data-tab="community"')}
-        ${it("account.html", BOOKI, t("sbLib"), false, "", "")}</div>
+        ${it("#t=library", BOOKI, t("sbLib"), cur === "library", "", 'data-tab="library"')}</div>
         <p class="ln-sbh">${esc(t("sbComp"))}</p><div class="ln-sbg">
         ${it("#t=exp", ICON.spark, t("tExp"), cur === "exp", "", 'data-tab="exp"')}
         ${it("index.html", BACKI, t("sbSite"), false, "", 'data-wc-pub="index.html"')}
         </div></nav>
       <div class="ln-sbf">${ok ? "" : `<a class="ln-sbup${cur === "unlock" ? " is-cur" : ""}" href="#t=unlock" data-unlock>${CROWN}<span>${esc(t("sbUp"))}</span></a>`}
-        ${session ? `<div class="ln-sbu"><i>${esc(nm.charAt(0).toUpperCase())}</i><div><b>${esc(nm)}</b><span class="${ok ? "is-pro" : ""}">${esc(mem)}</span></div><button type="button" class="ln-sbo" data-act="out" aria-label="${esc(t("out"))}" title="${esc(t("out"))}">⎋</button></div>${isAdm ? `<a class="ln-sba" href="manage.html">${esc(t("adm"))}</a>` : ""}` : `<button type="button" class="fm-btn fm-btn-gold ln-sbin" data-act="in">${esc(t("signIn"))}</button>`}</div></aside>`;
+        ${session ? `<div class="ln-sbu"><i>${esc(nm.charAt(0).toUpperCase())}</i><div><b>${esc(nm)}</b><span class="${ok ? "is-pro" : ""}">${esc(mem)}</span></div><button type="button" class="ln-sbo" data-act="out" aria-label="${esc(t("out"))}" title="${esc(t("out"))}">⎋</button></div>${isAdm ? `<a class="ln-sba" href="admin.html#lessons">${esc(t("adm"))}</a>` : ""}` : `<button type="button" class="fm-btn fm-btn-gold ln-sbin" data-act="in">${esc(t("signIn"))}</button>`}</div></aside>`;
   }
   function shell(inner, cur) { return `<div class="ln-app">${sidebar(cur)}<div class="ln-am"><h1 class="fm-title ln-sr">${esc(t("title"))}</h1>${inner}</div></div>`; }
   function unlockTab() { return `<section class="ln-unlock" aria-label="${esc(t("sbUp"))}"><div id="spJoin"></div></section>`; }
   function homeView() {
     const cur = curTab();
-    return `<div class="fm-wrap ln-wrap">${bg()}${shell((cur === "exp" ? expTab() : cur === "community" ? commTab() : cur === "unlock" ? unlockTab() : cur === "class" ? classTab() : learnTab()) + risk(), cur)}</div>`;
+    return `<div class="fm-wrap ln-wrap">${bg()}${shell((cur === "exp" ? expTab() : cur === "community" ? commTab() : cur === "unlock" ? unlockTab() : cur === "class" ? classTab() : cur === "library" ? libraryTab() : learnTab()) + risk(), cur)}</div>`;
   }
   function lessonView(l) {
     const lv = lessons.filter(x => x.level === l.level), i = lessons.findIndex(x => x.id === l.id), prev = lessons[i - 1], next = lessons[i + 1], d = isDone(l.id), watch = canWatch(l);
@@ -268,6 +305,7 @@
   }
   function modalHtml() {
     if (!modal) return "";
+    if (modal.join) return `<div class="ln-modal ln-jm" role="dialog" aria-modal="true" aria-label="${esc(t("sbUp"))}" data-modal><div class="ln-jmc"><button type="button" class="ln-jx" data-act="close" aria-label="${esc(t("close"))}">×</button>${modal.title ? `<div class="ln-jl"><span class="ln-up-i">${ICON.lock}</span><div><b>${esc(t("lkT"))}</b><small>${esc(modal.title)}</small></div></div>` : ""}<div id="spJoinM"></div></div></div>`;
     return `<div class="ln-modal" role="dialog" aria-modal="true" aria-labelledby="lnMt" data-modal><div class="ln-mc"><div class="ln-badge is-big" aria-hidden="true">${modal.rank}</div><p class="ln-k" id="lnMt">${esc(t("luT"))}</p><h2>${esc(fill(t("luD"), { n: modal.rank, name: rankName(modal.rank) }))}</h2><p class="ln-hp">${esc(fill(t("gotExp"), { n: modal.gain }))} · ${esc(t("xTotal"))} ${modal.total}</p><button type="button" class="fm-btn fm-btn-gold" data-act="close">${esc(t("luB"))}</button></div></div>`;
   }
   function paint() {
@@ -276,8 +314,10 @@
     if (state === "error") { root.innerHTML = `<div class="fm-wrap ln-wrap">${bg()}<p class="ln-empty">${esc(t("err"))}</p></div>`; return; }
     const id = curId(), l = id && byId(id);
     root.innerHTML = l ? lessonView(l) : homeView(); host.innerHTML = modalHtml();
+    document.documentElement.classList.toggle("ln-lockscroll", !!(modal && modal.join));
+    if (modal && modal.join && window.WC && WC.supreme) WC.supreme.join(document.getElementById("spJoinM"), spCtx());
     if (!l && curTab() === "unlock" && window.WC && WC.supreme) WC.supreme.join(document.getElementById("spJoin"), spCtx());
-    const c = $('[data-act="close"]', host); if (c) c.focus();
+    const c = $('[data-act="close"]', host); if (c && !(modal && modal.join && modal.focused)) { c.focus(); if (modal && modal.join) modal.focused = true; }
   }
 
   /* ---------- dữ liệu ---------- */
@@ -292,6 +332,7 @@
       if (ok) jobs.push(sb.from("supreme_settings").select("value").eq("key", "chat_url").maybeSingle());
       const [ls, ps, cs] = await Promise.all(jobs);
       if (ls.error) throw ls.error; lessons = ls.data || [];
+      sampleMode = !lessons.length; if (sampleMode) lessons = SAMPLE_LESSONS.map(x => ({ ...x }));
       if (session) prog = new Map(((ps && ps.data) || []).map(p => [p.lesson_id, p]));
       if (ok && cs && cs.data) chatUrl = String(cs.data.value || "");
       anns = [];
@@ -306,7 +347,7 @@
   }
   function startGate(l) {
     clearInterval(gateTimer); gate = 0;
-    if (!l || !session || !canWatch(l) || isDone(l.id)) return;
+    if (!l || !session || !canWatch(l) || isDone(l.id) || l.sample) return;
     gate = Math.max(5, Math.min(120, Math.round((l.duration_s || 0) * 0.3)));
     gateTimer = setInterval(() => {
       gate = Math.max(0, gate - 1); const b = $('[data-act="done"]', root); if (!b) return clearInterval(gateTimer);
@@ -317,16 +358,18 @@
     const id = curId(), l = id && byId(id);
     clearInterval(gateTimer); gate = 0; flash = "";
     if (l) { await mediaFor(l); startGate(l); touch(l); }
+    if (curTab() === "library") loadLib();
     paint();
     if (l || curTab() !== "learn") window.scrollTo({ top: Math.max(0, root.offsetTop - 70), behavior: "smooth" });
   }
   async function touch(l) {   // ghi nhận "đã mở bài" để biết học tiếp ở đâu; lỗi ghi không chặn việc xem
-    if (!session || !canWatch(l)) return; const cur = prog.get(l.id);
+    if (!session || !canWatch(l) || l.sample) return; const cur = prog.get(l.id);
     const row = { user_id: session.user.id, lesson_id: l.id, done: !!(cur && cur.done), opened_at: new Date().toISOString() };
     prog.set(l.id, row); try { await sb.from("supreme_progress").upsert(row, { onConflict: "user_id,lesson_id" }); } catch (e) { }
   }
   async function toggleDone() {
     const l = byId(curId()); if (!l || !session || !canWatch(l)) return; const cur = prog.get(l.id), done = !(cur && cur.done);
+    if (l.sample) { flash = t("smpDone"); paint(); setTimeout(() => { flash = ""; const f = $(".ln-flash", root); if (f) f.remove(); }, 2500); return; }
     if (done && gate > 0) return;
     const before = totalExp(), row = { user_id: session.user.id, lesson_id: l.id, done, opened_at: (cur && cur.opened_at) || new Date().toISOString() };
     const r = await sb.from("supreme_progress").upsert(row, { onConflict: "user_id,lesson_id" });
@@ -336,13 +379,18 @@
     }
     paint(); setTimeout(() => { flash = ""; const f = $(".ln-flash", root); if (f) f.remove(); }, 2500);
   }
-  function closeModal() { modal = null; paint(); }
+  function closeModal() { const wasJoin = modal && modal.join; modal = null; paint(); if (wasJoin && ok) route(); }
   const onClick = e => {
     const a = e.target.closest("[data-act]"), act = a && a.dataset.act, fl = e.target.closest("[data-flag]");
     if (fl) flag(fl.dataset.flag, 1);
     const jp = e.target.closest("[data-jump]"); if (jp) { e.preventDefault(); const el = document.getElementById(jp.dataset.jump); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     const sc = e.target.closest("[data-scroll]"); if (sc) { const r = $(".ln-rail", root); if (r) r.scrollBy({ left: Number(sc.dataset.scroll) * Math.max(240, r.clientWidth * .8), behavior: "smooth" }); return; }
     if (act === "lang") { const nl = lang() === "vi" ? "en" : "vi"; try { if (typeof I18N !== "undefined") I18N.set(nl, true); } catch (e2) { } const u = window.WC && WC.langSwitch && WC.langSwitch(nl); if (u) location.assign(u); return; }
+    if (!ok) {   // người chưa có quyền: bấm bài khóa hoặc nút mở khóa thì bật bảng đăng ký Supreme ngay tại chỗ
+      const ll = e.target.closest("[data-l]"), lk = ll && byId(Number(ll.dataset.l)), un = e.target.closest("[data-unlock]");
+      if ((lk && !canWatch(lk)) || (un && !un.classList.contains("ln-sbup"))) { e.preventDefault(); modal = { join: true, title: lk ? lk.title : "" }; paint(); return; }
+    }
+    if (act === "demo") { const d = e.target.closest(".ln-demo"); if (d) d.classList.toggle("is-on"); return; }
     if (act === "in") doLogin();
     else if (act === "out") sb.auth.signOut();
     else if (act === "done") toggleDone();
