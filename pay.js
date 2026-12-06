@@ -38,11 +38,11 @@
       scan: "Quét mã bằng ứng dụng ngân hàng", scanSub: "Mở ứng dụng ngân hàng, chọn quét mã QR rồi xác nhận. Số tiền và nội dung đã được điền sẵn.",
       left: "Mã hết hạn sau", min: "phút", waiting: "Đang chờ bạn thanh toán…", checking: "Đang kiểm tra giao dịch", secure: "Thanh toán an toàn qua payOS. Chúng tôi không lưu thông tin thẻ hay tài khoản của bạn.",
       order: "Đơn hàng", listPrice: "Giá gốc", voucher: "Mã giảm giá", total: "Cần thanh toán", acc: "Chủ tài khoản", accNo: "Số tài khoản", bank: "Ngân hàng", amount: "Số tiền", content: "Nội dung chuyển khoản",
-      copy: "Chép", copied: "Đã chép", exact: "Nhập đúng số tiền và nội dung để hệ thống tự nhận.", open: "Mở trang thanh toán payOS", cancel: "Hủy thanh toán",
+      copy: "Chép", copied: "Đã chép", planTag: "Gói bạn đã chọn", warnT: "KHÔNG sửa nội dung chuyển khoản", warnD: "Hệ thống nhận dạng đơn hàng và tự mở khóa dựa trên đúng nội dung này. Nếu bạn sửa, xóa hoặc thêm chữ, hệ thống sẽ không nhận ra khoản thanh toán và không mở khóa được. Hãy quét mã QR hoặc bấm Chép rồi dán nguyên văn. Số tiền cũng phải đúng.", open: "Mở trang thanh toán payOS", cancel: "Hủy thanh toán",
       okT: "Thanh toán thành công", okD: "Quyền truy cập của bạn đã được mở. Cảm ơn bạn đã tin tưởng WISTONE CAPITAL.", okBtn: "Vào xem tài liệu",
       exT: "Mã thanh toán đã hết hạn", exD: "Chưa nhận được tiền cho đơn này. Nếu bạn đã chuyển khoản, vui lòng chờ ít phút: hệ thống sẽ tự mở quyền khi nhận được tiền.", exBtn: "Tạo mã mới",
       misT: "Cần kiểm tra thủ công", misD: "Số tiền nhận được không khớp với đơn hàng. Quyền chưa được mở. Vui lòng liên hệ hỗ trợ kèm mã đơn.",
-      noQr: "Chưa lấy được mã QR. Hãy mở trang thanh toán payOS bên dưới để thanh toán.", code: "Mã đơn", step1: "Mở ứng dụng ngân hàng", step2: "Quét mã QR", step3: "Xác nhận thanh toán",
+      noQr: "Chưa lấy được mã QR. Hãy mở trang thanh toán payOS để thanh toán:", code: "Mã đơn", step1: "Mở ứng dụng ngân hàng", step2: "Quét mã QR", step3: "Xác nhận thanh toán",
       alt: "Mã QR thanh toán VietQR", netErr: "Mạng không ổn định, đang thử lại…", late: "Đã hết hạn nhưng vẫn đang kiểm tra giao dịch muộn…",
     },
     en: {
@@ -50,11 +50,11 @@
       scan: "Scan with your banking app", scanSub: "Open your banking app, choose scan QR and confirm. The amount and reference are filled in for you.",
       left: "Code expires in", min: "min", waiting: "Waiting for your payment…", checking: "Checking your transfer", secure: "Secure payment through payOS. We never store your card or account details.",
       order: "Order", listPrice: "List price", voucher: "Voucher", total: "Amount due", acc: "Account name", accNo: "Account number", bank: "Bank", amount: "Amount", content: "Transfer reference",
-      copy: "Copy", copied: "Copied", exact: "Enter the exact amount and reference so we can match your payment.", open: "Open the payOS payment page", cancel: "Cancel payment",
+      copy: "Copy", copied: "Copied", planTag: "Your selected plan", warnT: "Do NOT change the transfer reference", warnD: "Our system identifies your order and unlocks access from this exact reference. If you edit, delete or add anything, we cannot recognise the payment and access will not unlock. Scan the QR or use Copy and paste it exactly. The amount must match too.", open: "Open the payOS payment page", cancel: "Cancel payment",
       okT: "Payment received", okD: "Your access is now open. Thank you for choosing WISTONE CAPITAL.", okBtn: "Go to my documents",
       exT: "This payment code has expired", exD: "We have not received money for this order. If you already transferred, please wait a few minutes: access opens automatically once we receive it.", exBtn: "Create a new code",
       misT: "Needs a manual check", misD: "The amount received does not match the order. Access has not been opened. Please contact support with your order code.",
-      noQr: "We could not load the QR code. Open the payOS payment page below to pay.", code: "Order code", step1: "Open your banking app", step2: "Scan the QR code", step3: "Confirm payment",
+      noQr: "We could not load the QR code. Open the payOS payment page to pay:", code: "Order code", step1: "Open your banking app", step2: "Scan the QR code", step3: "Confirm payment",
       alt: "VietQR payment code", netErr: "Connection unstable, retrying…", late: "Expired, but still checking for a late transfer…",
     },
   };
@@ -74,6 +74,7 @@
   }
   WC.qrSvg = qrSvg;
 
+  const planName = (label, lg) => { const m = /^Goi thanh vien(?: (\d+) thang)?$/i.exec(String(label || "")); return m ? (lg === "en" ? (m[1] ? m[1] + "-month membership" : "Membership") : "Gói thành viên" + (m[1] ? " " + m[1] + " tháng" : "")) : String(label || ""); };
   const fmtVnd = n => Number(n).toLocaleString("vi-VN") + " đ";
   const mmss = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
   const RING = 2 * Math.PI * 26;
@@ -91,24 +92,24 @@
     const rows = [
       d.accountName ? ["acc", d.accountName, false] : null, d.accountNumber ? ["accNo", d.accountNumber, true] : null, bank ? ["bank", bank, false] : null,
       ["amount", fmtVnd(d.amount), true, String(d.amount)], d.description ? ["content", d.description, true] : null,
-    ].filter(Boolean).map(([k, v, cp, raw]) => `<div class="py-row"><dt>${esc(tx(k))}</dt><dd><span class="py-v${k === "accNo" || k === "content" ? " is-mono" : ""}">${esc(v)}</span>${cp ? `<button type="button" class="py-copy" data-copy="${esc(raw || v)}" aria-label="${esc(tx("copy") + ": " + tx(k))}">${esc(tx("copy"))}</button>` : ""}</dd></div>`).join("");
+    ].filter(Boolean).map(([k, v, cp, raw]) => `<div class="py-row${k === "content" ? " is-hot" : k === "acc" || k === "accNo" || k === "amount" ? " is-key" : ""}"><dt>${esc(tx(k))}</dt><dd><span class="py-v${k === "accNo" || k === "content" ? " is-mono" : ""}">${esc(v)}</span>${cp ? `<button type="button" class="py-copy" data-copy="${esc(raw || v)}" aria-label="${esc(tx("copy") + ": " + tx(k))}">${esc(tx("copy"))}</button>` : ""}</dd></div>`).join("");
     const discount = Number(d.discount) > 0;
     ov.innerHTML = `<div class="py-modal" role="dialog" aria-modal="true" aria-labelledby="pyT" tabindex="-1">
       <header class="py-head"><div><p class="py-brand">WISTONE CAPITAL</p><h2 id="pyT">${esc(tx("title"))}</h2></div><button type="button" class="py-x" data-close aria-label="${esc(tx("close"))}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
       <ol class="py-steps" aria-label="${esc(tx("s1") + " / " + tx("s2") + " / " + tx("s3"))}"><li class="is-done"><i>1</i><span>${esc(tx("s1"))}</span></li><li class="is-now" data-step="2"><i>2</i><span>${esc(tx("s2"))}</span></li><li data-step="3"><i>3</i><span>${esc(tx("s3"))}</span></li></ol>
       <div class="py-body">
         <section class="py-left" aria-labelledby="pyS"><h3 id="pyS" class="py-h">${esc(tx("scan"))}</h3><p class="py-sub">${esc(tx("scanSub"))}</p>
-          <div class="py-qr${hasQr && qr ? "" : " is-none"}">${hasQr && qr ? `<div class="py-qr-f">${qr}<i class="py-scanline" aria-hidden="true"></i><span class="py-c c1"></span><span class="py-c c2"></span><span class="py-c c3"></span><span class="py-c c4"></span></div>` : `<p class="py-noqr">${esc(tx("noQr"))}</p>`}
+          <div class="py-qr${hasQr && qr ? "" : " is-none"}">${hasQr && qr ? `<div class="py-qr-f">${qr}<i class="py-scanline" aria-hidden="true"></i><span class="py-c c1"></span><span class="py-c c2"></span><span class="py-c c3"></span><span class="py-c c4"></span></div>` : `<p class="py-noqr">${esc(tx("noQr"))}${d.checkoutUrl ? ` <a class="py-open" href="${esc(d.checkoutUrl)}" target="_blank" rel="noopener noreferrer">${esc(tx("open"))}</a>` : ""}</p>`}
             <div class="py-over py-over-ex" hidden><b>${esc(tx("exT"))}</b></div></div>
           <div class="py-timer"><svg viewBox="0 0 60 60" width="56" height="56" aria-hidden="true"><circle cx="30" cy="30" r="26" class="py-ring-bg"/><circle cx="30" cy="30" r="26" class="py-ring" style="stroke-dasharray:${RING.toFixed(2)};stroke-dashoffset:0" transform="rotate(-90 30 30)"/></svg>
             <div><span class="py-tl">${esc(tx("left"))}</span><b class="py-time" role="timer" aria-live="off">${mmss(expiresAt - now0)}</b></div></div>
           <p class="py-live" role="status" aria-live="polite"><i class="py-dot" aria-hidden="true"></i><span class="py-live-t">${esc(tx("waiting"))}</span></p>
         </section>
         <section class="py-right" aria-label="${esc(tx("order"))}">
-          <div class="py-sum"><p class="py-item">${esc(d.label || "")}</p>${discount ? `<p class="py-line"><span>${esc(tx("listPrice"))}</span><del>${esc(fmtVnd(d.listAmount))}</del></p><p class="py-line is-off"><span>${esc(tx("voucher"))}${d.voucher ? ` <code>${esc(d.voucher)}</code>` : ""}</span><b>−${esc(fmtVnd(d.discount))}</b></p>` : ""}
+          <div class="py-sum"><p class="py-tag">${esc(tx("planTag"))}</p><p class="py-item"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".18"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${esc(planName(d.label, lang()))}</span></p>${discount ? `<p class="py-line"><span>${esc(tx("listPrice"))}</span><del>${esc(fmtVnd(d.listAmount))}</del></p><p class="py-line is-off"><span>${esc(tx("voucher"))}${d.voucher ? ` <code>${esc(d.voucher)}</code>` : ""}</span><b>−${esc(fmtVnd(d.discount))}</b></p>` : ""}
             <p class="py-total"><span>${esc(tx("total"))}</span><b class="mb-num py-num" data-val="${esc(d.amount)}"><span class="mb-num-v" aria-hidden="true">${esc(fmtVnd(d.amount))}</span><span class="sr-only">${esc(fmtVnd(d.amount))}</span></b></p></div>
-          <dl class="py-dl">${rows}</dl><p class="py-note">${esc(tx("exact"))}</p>
-          <div class="py-act">${d.checkoutUrl ? `<a class="btn btn-ghost py-open" href="${esc(d.checkoutUrl)}" target="_blank" rel="noopener noreferrer">${esc(tx("open"))}</a>` : ""}<button type="button" class="btn btn-ghost py-cancel" data-close>${esc(tx("cancel"))}</button></div>
+          <dl class="py-dl">${rows}</dl><div class="py-warn" role="note"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3l10 18H2L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18.3v.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><div><b>${esc(tx("warnT"))}</b><p>${esc(tx("warnD"))}</p></div></div>
+          <div class="py-act"><button type="button" class="py-cancel" data-close>${esc(tx("cancel"))}</button></div>
           <p class="py-secure"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>${esc(tx("secure"))} <span class="py-code">${esc(tx("code"))}: ${esc(code)}</span></p>
         </section>
       </div>

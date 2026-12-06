@@ -9,21 +9,25 @@
   "use strict";
   const ROOT = "wistonecapital.com", W = (window.WC = window.WC || {});
   const host = location.hostname.toLowerCase();
-  const area = host === "academy." + ROOT ? "academy" : host === "supreme." + ROOT ? "supreme" : (host === ROOT || host === "www." + ROOT) ? "main" : "";
+  const SUBS = ["academy", "supreme", "vn", "en"];   // vn / en: trang giới thiệu theo ngôn ngữ (tiếng Việt / tiếng Anh)
+  const sub = SUBS.find(s => host === s + "." + ROOT);
+  const area = sub || ((host === ROOT || host === "www." + ROOT) ? "main" : "");
   const prod = area !== "";
   const origin = a => "https://" + (a === "main" ? "" : a + ".") + ROOT;
-  const KEY = "wc_sub_ok", TTL_OK = 12 * 3600e3, TTL_BAD = 10 * 60e3;
+  const KEY = "wc_sub_ok", KEY_L = "wc_sub_lang", TTL_OK = 12 * 3600e3, TTL_BAD = 10 * 60e3;
   const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }, del(k) { try { localStorage.removeItem(k); } catch (e) { } } };
 
-  /* ---------- tên miền phụ có truy cập được không ---------- */
-  function cached() {
-    try { const o = JSON.parse(ls.get(KEY) || "null"); if (o && Date.now() - o.t < (o.ok ? TTL_OK : TTL_BAD)) return !!o.ok; } catch (e) { }
+  /* ---------- tên miền phụ có truy cập được không (hai nhóm kiểm tra riêng: khu academy/supreme và trang theo ngôn ngữ vn/en) ---------- */
+  function cached(key) {
+    try { const o = JSON.parse(ls.get(key || KEY) || "null"); if (o && Date.now() - o.t < (o.ok ? TTL_OK : TTL_BAD)) return !!o.ok; } catch (e) { }
     return null;
   }
   let active = area === "academy" || area === "supreme" ? true : cached() === true;
-  function probe(cb) {   // nạp tệp wc-ping.js (rỗng) từ cả hai tên miền phụ: chỉ khi nhận 200 và đúng là mã JS mới coi là sẵn sàng
-    let left = 2, ok = true; const done = r => { ok = ok && r; if (--left === 0) { ls.set(KEY, JSON.stringify({ ok, t: Date.now() })); cb(ok); } };
-    ["academy", "supreme"].forEach(a => {
+  let langActive = area === "vn" || area === "en" ? true : cached(KEY_L) === true;
+  function probe(cb, names, key) {   // nạp tệp wc-ping.js (rỗng) từ các tên miền phụ: chỉ khi nhận 200 và đúng là mã JS mới coi là sẵn sàng
+    names = names || ["academy", "supreme"]; key = key || KEY;
+    let left = names.length, ok = true; const done = r => { ok = ok && r; if (--left === 0) { ls.set(key, JSON.stringify({ ok, t: Date.now() })); cb(ok); } };
+    names.forEach(a => {
       const s = document.createElement("script"); s.src = origin(a) + "/wc-ping.js?t=" + Date.now(); s.async = true; let fin = false;
       const end = r => { if (fin) return; fin = true; s.remove(); done(r); };
       s.onload = () => end(true); s.onerror = () => end(false); setTimeout(() => end(false), 6000);
@@ -71,7 +75,7 @@
   let raf = 0; const sched = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; rewrite(); }); };
   function start() { rewrite(); if ("MutationObserver" in window && document.body) new MutationObserver(sched).observe(document.body, { childList: true, subtree: true }); }
   if (prod) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start(); }
-  if (area === "main" && cached() === null) {   // lần đầu (hoặc hết hạn nhớ): kiểm tra rồi mới bật
+  if ((area === "main" || area === "vn" || area === "en") && cached() === null) {   // lần đầu (hoặc hết hạn nhớ): kiểm tra rồi mới bật
     const run = () => probe(ok => { if (ok && !active) { active = true; go(); rewrite(); } });
     if (document.readyState === "complete") setTimeout(run, 800); else window.addEventListener("load", () => setTimeout(run, 800));
   }
@@ -108,4 +112,30 @@
     },
     removeItem(k) { const prev = +(ck(nm(k) + "_n") || 0); for (let i = 0; i < prev; i++) delCk(nm(k) + "_" + i); delCk(nm(k) + "_n"); ls.del(k); },
   } : undefined;
+
+  /* ---------- NGÔN NGỮ THEO TÊN MIỀN ----------
+     vn.wistonecapital.com luôn là tiếng Việt, en.wistonecapital.com luôn là tiếng Anh.
+     Khách vào tên miền chính: nếu hai tên miền ngôn ngữ ĐÃ truy cập được thì chuyển sang đúng tên miền theo lựa chọn của khách
+     (đã chọn thủ công) hoặc theo ngôn ngữ trình duyệt. Chưa dựng thì ở yên như cũ (không ai bị đưa tới trang hỏng).
+     Lựa chọn ngôn ngữ được ghi vào cookie dùng chung để academy/supreme hiển thị cùng ngôn ngữ. */
+  const LANGCK = "wcl", okL = v => (v === "vi" || v === "en" ? v : "");
+  const hostLang = area === "vn" ? "vi" : area === "en" ? "en" : "";
+  const detectLang = () => { const L = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""]; for (const x of L) { const c = String(x).toLowerCase(); if (c.startsWith("vi")) return "vi"; if (c.startsWith("en")) return "en"; } return "en"; };
+  const explicitLang = () => (ls.get("langSrc") === "user" ? okL(ls.get("lang")) : "");
+  const eligible = /^\/(?:(?:library|rankings|privacy|terms)\.html)?$/.test(path);   // chỉ các trang công khai; admin, tài khoản, diễn đàn không chuyển theo ngôn ngữ
+  W.langPref = () => (prod ? hostLang || explicitLang() || okL(ck(LANGCK)) : explicitLang());
+  W.langSave = l => { if (prod && okL(l)) setCk(LANGCK, l, 365); };
+  W.langSwitch = l => {   // địa chỉ cần chuyển tới khi khách chọn ngôn ngữ l; rỗng = ở yên trang này
+    if (!prod || !okL(l)) return "";
+    if (isLangHost() && l !== hostLang) return origin(l === "vi" ? "vn" : "en") + location.pathname + location.search + location.hash;
+    if (area === "main" && langActive && eligible) return origin(l === "vi" ? "vn" : "en") + location.pathname + location.search + location.hash;
+    return "";
+  };
+  function isLangHost() { return area === "vn" || area === "en"; }
+  function langGo() { if (area !== "main" || !langActive || !eligible) return; location.replace(origin((W.langPref() || detectLang()) === "vi" ? "vn" : "en") + location.pathname + location.search + location.hash); }
+  langGo();
+  if (area === "main" && eligible && cached(KEY_L) === null) {   // lần đầu: kiểm tra hai tên miền ngôn ngữ rồi mới bật
+    const runL = () => probe(ok => { if (ok && !langActive) { langActive = true; langGo(); } }, ["vn", "en"], KEY_L);
+    if (document.readyState === "complete") setTimeout(runL, 800); else window.addEventListener("load", () => setTimeout(runL, 800));
+  }
 })();

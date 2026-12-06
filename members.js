@@ -410,8 +410,8 @@
     const noPay = mode === "member" && !payOn() ? `<p class="mb-fine">${esc(t("payNote"))}</p>` : "";
     const vchBox = mode === "member" && payOn() ? `<div class="mb-vch" id="mbVch">${vch.applied
       ? `<span class="mb-vch-chip"><span>${esc(t("vchLabel"))}</span><code>${esc(vch.applied)}</code><button type="button" id="mbVchX">${esc(t("vchRemove"))}</button></span>`
-      : `<button type="button" class="mb-vch-t" id="mbVchT" aria-expanded="${vch.open}" aria-controls="mbVchF">${esc(t("vchAsk"))}</button>
-         <form class="mb-vch-f" id="mbVchF" novalidate${vch.open ? "" : " hidden"}><label class="sr-only" for="mbVc">${esc(t("vchLabel"))}</label><input id="mbVc" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="${esc(t("vchPh"))}"><button type="submit" class="btn btn-ghost"${vch.busy ? " disabled" : ""}>${esc(t("vchApply"))}</button></form>`}
+      : `<label class="mb-vch-t" id="mbVchT" for="mbVc">${esc(t("vchAsk"))}</label>
+         <form class="mb-vch-f" id="mbVchF" novalidate><input id="mbVc" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="${esc(t("vchPh"))}"><button type="submit" class="btn btn-ghost"${vch.busy ? " disabled" : ""}>${esc(t("vchApply"))}</button></form>`}
       <p class="mb-vch-m${vch.kind ? " is-" + vch.kind : ""}" role="status" aria-live="polite">${esc(vch.msg)}</p></div>` : "";
     return `<section class="mb-sec mb-up" id="mbPlans">
       <p class="eyebrow">${esc(t("upEy"))}</p>
