@@ -259,7 +259,7 @@
     const incList = (pl.id === "m3" ? ["Toàn bộ tài liệu tiêu chuẩn trong kho thành viên", "Tài liệu mới thêm vào kho trong thời hạn gói đều mở cho bạn", "Trình xem bảo mật, đọc trên mọi thiết bị", "Tài liệu bạn đã mua lẻ vẫn thuộc về bạn"] : pl.id === "m6" ? ["Toàn bộ tài liệu tiêu chuẩn trong kho thành viên", "Tài liệu cấp Vàng", "Tài liệu mới thêm vào kho trong thời hạn gói đều mở cho bạn", "Trình xem bảo mật, đọc trên mọi thiết bị", "Tài liệu bạn đã mua lẻ vẫn thuộc về bạn"] : ["Mọi tài liệu trong kho, gồm cả tài liệu cấp cao chỉ dành cho Kim cương", "Tài liệu mới thêm vào kho trong thời hạn gói đều mở cho bạn", "Trình xem bảo mật, đọc trên mọi thiết bị", "Tài liệu bạn đã mua lẻ vẫn thuộc về bạn"]).concat([fill(t("rankOn"), { r: rkName(pl.id) })]);
     const inc = incList.map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join("");
     const tag = promoOn() ? `<p class="mb-up-tag">${esc(t("offer"))}</p>` : (endMs() > 0 ? `<p class="mb-up-tag is-off">${esc(t("ended").split(".")[0])}</p>` : "");
-    const was = showStrike() ? `<p class="mb-up-was"><span class="sr-only">${esc(t("listPrice"))}: </span><del>${esc(fm(pl.list))}</del><span class="mb-off">${esc(t("save"))} ${pctOff(pl)}%</span></p>` : "";
+    const was = showStrike() && pl.list.vi > pl.sale.vi ? `<p class="mb-up-was"><span class="sr-only">${esc(t("listPrice"))}: </span><del>${esc(fm(pl.list))}</del><span class="mb-off">${esc(t("save"))} ${pctOff(pl)}%</span></p>` : "";
     const revert = promoOn() && best ? `<p class="mb-revert">${esc(fill(t("revert"), { p: fm(pl.list) }))}</p>` : "";
     const p3 = priceNow(PLANS[0]).vi, price = priceNow(pl).vi, moPct = pl.id === "m3" ? 0 : Math.round((1 - (price / pl.months) / (p3 / 3)) * 100);
     const save = moPct > 0 ? `<p class="mb-up-save">${esc(fill(t("saveMo"), { p: moPct }))}</p>` : "";
@@ -417,8 +417,9 @@
       <p class="eyebrow">${esc(t("upEy"))}</p>
       <h2 class="mb-h2 mb-up-h">${esc(fill(t("upH"), { x: fday() }))}</h2><p class="mb-lead2">${esc(t("upLead"))}</p>
       ${promo}
-      ${vchBox}${ackBox}
+      ${ackBox}
       <ul class="mb-up-plans${plans.length === 3 ? " is-3" : ""}">${plans.map(p => planCard(p, mode)).join("")}</ul>
+      ${vchBox}
       ${noPay}
       ${privTable(plans, id => vnd1k(priceNow(PLANS.find(p => p.id === id)).vi / PLANS.find(p => p.id === id).months) + "/tháng")}
       ${saveQ > 0 ? `<p class="mb-gap">Chọn 12 tháng để trả <b>ít hơn ${esc(vnd(saveQ))}</b> so với gia hạn gói 3 tháng 4 lần (${esc(vnd(quarterly))}). Chỉ ${esc(vnd1k(p12 / 12))} mỗi tháng thay vì ${esc(vnd1k(p3 / 3))}.</p>` : ""}
@@ -553,6 +554,7 @@
     $$(".mb-chip", root).forEach(b => b.addEventListener("click", () => { fCat = b.dataset.cat; paint(); }));
     $$(".mb-buy", root).forEach(a => a.classList.toggle("is-locked", !ack));
     const ak = $("#mbAck"); if (ak) ak.addEventListener("change", () => { ack = ak.checked; $$(".mb-buy", root).forEach(a => a.classList.toggle("is-locked", !ack)); const m = $(".mb-ack-err", root); if (m) m.hidden = true; if (ack) spotlightBest(); });
+    if (session && lang() === "vi" && payOn() && !vch.auto && !vch.applied) { vch.auto = true; applyVoucher(AUTO_VOUCHER, true); }   // tự gắn mã ưu đãi cho khách Việt (im lặng nếu mã hết hạn)
     tick(); if (!tickTimer && $$(".mb-count", root).length) tickTimer = setInterval(tick, 1000);
     const vt = $("#mbVchT"); if (vt) vt.addEventListener("click", () => { vch.open = !vch.open; const f = $("#mbVchF"); f.hidden = !vch.open; vt.setAttribute("aria-expanded", String(vch.open)); if (vch.open) $("#mbVc").focus(); });
     const vf = $("#mbVchF"); if (vf) vf.addEventListener("submit", e => { e.preventDefault(); if (!vch.busy) applyVoucher($("#mbVc").value); });
@@ -572,25 +574,26 @@
   }
   let paying = false, payBanner = null, payErr = "", payFrom = "plan";
   /* ---------- MÃ GIẢM GIÁ (chỉ thanh toán VND qua payOS). Máy chủ tính giá; giao diện chỉ hiển thị kết quả báo giá. ---------- */
-  const vch = { open: false, applied: "", quote: null, msg: "", kind: "", busy: false, refocus: false };
+  const AUTO_VOUCHER = "TUHAOVIETNAM";
+  const vch = { auto: false, open: false, applied: "", quote: null, msg: "", kind: "", busy: false, refocus: false };
   const vq = id => { const q = vch.quote && vch.quote[id]; return q && q.discount > 0 ? q : null; };
   const curVnd = pl => { const q = vq(pl.id); return q ? q.total : priceNow(pl).vi; };
   function clearVoucher(msg) { vch.applied = ""; vch.quote = null; vch.msg = msg || ""; vch.kind = msg ? "bad" : ""; }
-  async function applyVoucher(raw) {
+  async function applyVoucher(raw, silent) {
     const code = String(raw || "").toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 32);
-    vch.open = true; vch.refocus = true;
+    if (!silent) { vch.open = true; vch.refocus = true; }
     if (!code) { clearVoucher(t("vch_empty")); paint(); return; }
     vch.busy = true;
     try {
       const { data, error } = await sb.functions.invoke(PAYMENTS.fn, { body: { quote: true, items: viPlans().map(p => p.id), voucher: code } });
       if (error || !data || !data.quote) throw new Error("net");
-      if (!data.valid) { clearVoucher(t("vch_" + (data.reason || "invalid")) || t("vch_invalid")); }
+      if (!data.valid) { if (silent) { vch.busy = false; return; } clearVoucher(t("vch_" + (data.reason || "invalid")) || t("vch_invalid")); }
       else {
         vch.applied = code; vch.quote = data.quote; vch.kind = "ok";
         const n = Object.values(data.quote).filter(x => x && x.discount > 0).length;
         vch.msg = fill(t(n < viPlans().length ? "vchSome" : "vchOk"), { c: code });
       }
-    } catch (e) { clearVoucher(t("vch_net")); }
+    } catch (e) { if (silent) { vch.busy = false; return; } clearVoucher(t("vch_net")); }
     vch.busy = false; paint();
   }
   async function startPay(btn) {
