@@ -87,7 +87,8 @@
   function rewrite(root) {
     rewritePub(root);
     if (!prod || !active) return;
-    (root || document).querySelectorAll('a[href]').forEach(a => {
+    (root || document).querySelectorAll('a[href]').forEach(a => {   // "Vào học": lớp học video luôn mở ở tên miền Supreme
+      const lh = a.getAttribute("href") || ""; if (/^learn\.html(?:[?#].*)?$/.test(lh) && area !== "supreme") { a.setAttribute("href", origin("supreme") + "/" + lh); return; }
       const m = RE.exec(a.getAttribute("href") || ""); if (!m) return;
       const to = m[1] === "account" ? "academy" : "supreme";
       if (area === to) { a.setAttribute("href", "/" + PAGE[to] + (m[2] || "")); return; }
