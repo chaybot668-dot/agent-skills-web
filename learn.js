@@ -35,7 +35,7 @@
       meT: "Thi đua của tôi", meD: "Học xong mỗi bài để nhận EXP và lên cấp. Thành viên Supreme học toàn bộ lộ trình và vào cộng đồng.", meGo: "Xem Cấp & EXP",
       annT: "Kênh thông báo", annAll: "Xem tất cả", annNone: "Chưa có thông báo nào. Bài mới sẽ hiện ở đây.", annLock: "Thông báo từ đội ngũ ADMIN chỉ dành cho thành viên Supreme.",
       upK: "SUPREME", upL: ["Toàn bộ {n} bài trong lộ trình", "Supreme Lounge: thông báo và thảo luận", "Nhóm chat riêng của thành viên", "EXP, cấp và thi đua cùng cộng đồng"], upFrom: "Chỉ từ", upY: "/năm",
-      smpTag: "MẪU", jGo: "Xem các gói", smpNote: "Đây là các bài học MẪU để xem trước giao diện và cách khóa, mở khóa. Bài thật do đội ngũ ADMIN đăng sẽ tự thay thế.", smpVid: "VIDEO MẪU", smpVidD: "Video minh họa để xem trước. Video thật sẽ do đội ngũ ADMIN tải lên.", smpDone: "Bài mẫu: tiến độ không được lưu.", close: "Đóng",
+      smpTag: "MẪU", prof: "Sửa hồ sơ cá nhân", jGo: "Xem các gói", smpNote: "Đây là các bài học MẪU để xem trước giao diện và cách khóa, mở khóa. Bài thật do đội ngũ ADMIN đăng sẽ tự thay thế.", smpVid: "VIDEO MẪU", smpVidD: "Video minh họa để xem trước. Video thật sẽ do đội ngũ ADMIN tải lên.", smpDone: "Bài mẫu: tiến độ không được lưu.", close: "Đóng",
       libT: "Thư viện Academy", libD: "Tài liệu đầu tư của Academy: cẩm nang miễn phí cho mọi người và tài liệu chuyên sâu cho thành viên.", libFree: "Cẩm nang miễn phí", libFreeD: "Đọc ngay, không cần gói.", libMem: "Tài liệu thành viên Academy", libMemD: "Đọc trong trình xem bảo mật của Academy. Thành viên có gói mở được toàn bộ kho.", libRead: "Đọc", libOpen: "Đọc trong Academy", libLock: "Mở khóa trong Academy", libSmp: "Tài liệu MẪU để xem trước giao diện, chưa phải nội dung thật.", libPages: "trang", libOwn: "ĐÃ MỞ", libGo: "Xem các gói Academy",
       sbSite: "Về trang WISTONE", sbLang: "English", contK: "HỌC TIẾP", doneK: "Đã hoàn thành lộ trình", learning: "Đang học",
     },
@@ -62,7 +62,7 @@
       meT: "My progress", meD: "Finish each lesson to earn EXP and rank up. Supreme members get the whole path and the community.", meGo: "See Rank & EXP",
       annT: "Announcements", annAll: "See all", annNone: "No announcements yet. New posts will appear here.", annLock: "Announcements from the ADMIN team are for Supreme members only.",
       upK: "SUPREME", upL: ["All {n} lessons in the path", "Supreme Lounge: announcements and discussion", "A private members' group chat", "EXP, ranks and progress with the community"], upFrom: "From", upY: "/year",
-      smpTag: "SAMPLE", jGo: "See plans", smpNote: "These are SAMPLE lessons to preview the layout and how locking works. Real lessons posted by the ADMIN team replace them automatically.", smpVid: "SAMPLE VIDEO", smpVidD: "An illustrative video for preview. Real videos will be uploaded by the ADMIN team.", smpDone: "Sample lesson: progress is not saved.", close: "Close",
+      smpTag: "SAMPLE", prof: "Edit your profile", jGo: "See plans", smpNote: "These are SAMPLE lessons to preview the layout and how locking works. Real lessons posted by the ADMIN team replace them automatically.", smpVid: "SAMPLE VIDEO", smpVidD: "An illustrative video for preview. Real videos will be uploaded by the ADMIN team.", smpDone: "Sample lesson: progress is not saved.", close: "Close",
       libT: "Academy library", libD: "Academy investing documents: free guides for everyone and in-depth documents for members.", libFree: "Free guides", libFreeD: "Read now, no plan needed.", libMem: "Academy member documents", libMemD: "Read in Academy's secure viewer. Members with a plan open the whole library.", libRead: "Read", libOpen: "Read in Academy", libLock: "Unlock in Academy", libSmp: "SAMPLE documents to preview the layout, not real content yet.", libPages: "pages", libOwn: "UNLOCKED", libGo: "See Academy plans",
       sbSite: "Back to WISTONE", sbLang: "Tiếng Việt", contK: "CONTINUE", doneK: "Path completed", learning: "In progress",
     },
@@ -147,7 +147,9 @@
   const risk = () => `<p class="ln-risk">${esc(t("risk"))}</p>`;
   const tabs = cur => `<nav class="ln-tabs" aria-label="${esc(t("title"))}">${[["learn", "tLearn", "#"], ["exp", "tExp", "#t=exp"], ["community", "tComm", "#t=community"]].map(x => `<a href="${x[2]}" data-tab="${x[0]}" class="${cur === x[0] ? "is-cur" : ""}" ${cur === x[0] ? 'aria-current="page"' : ""}>${esc(t(x[1]))}</a>`).join("")}</nav>`;
   function greet() { const h = new Date().getHours(); return t(h < 11 ? "gm" : h < 14 ? "gn" : h < 18 ? "ga" : "ge"); }
-  function userName() { const u = session && session.user || {}, m = u.user_metadata || {}; return m.name || m.full_name || (u.email ? u.email.split("@")[0] : "") || t("guest"); }
+  const PF = () => (window.WC && WC.profile) || null;
+  function userName() { const pm = PF() && PF().me; if (pm && pm.display_name) return pm.display_name; const u = session && session.user || {}, m = u.user_metadata || {}; return m.name || m.full_name || (u.email ? u.email.split("@")[0] : "") || t("guest"); }
+  const myPerson = () => Object.assign({ user_id: session && session.user.id, display_name: userName(), is_admin: isAdm, exp: totalExp(), plan: ok ? "sp1" : null }, (PF() && PF().me && !PF().me._missing) ? { avatar_path: PF().me.avatar_path } : {}, (PF() && PF().myRank && PF().myRank.plan) ? { plan: PF().myRank.plan } : {});
   const dateLabel = () => new Date().toLocaleDateString(lang() === "vi" ? "vi-VN" : "en-GB", { weekday: "long", day: "2-digit", month: "2-digit" }).toUpperCase();
   const signBtn = () => `<button type="button" class="fm-btn fm-btn-gold" data-act="in">${esc(t("signIn"))}</button>`;
   const unlockBtn = (k, cls) => `<a class="fm-btn ${cls || "fm-btn-gold"}" href="#t=unlock" data-unlock>${ICON.lock}${esc(t(k || "upB"))}</a>`;
@@ -283,7 +285,7 @@
         ${it("index.html", BACKI, t("sbSite"), false, "", 'data-wc-pub="index.html"')}
         </div></nav>
       <div class="ln-sbf">${ok ? "" : `<a class="ln-sbup${cur === "unlock" ? " is-cur" : ""}" href="#t=unlock" data-unlock>${CROWN}<span>${esc(t("sbUp"))}</span></a>`}
-        ${session ? `<div class="ln-sbu"><i>${esc(nm.charAt(0).toUpperCase())}</i><div><b>${esc(nm)}</b><span class="${ok ? "is-pro" : ""}">${esc(mem)}</span></div><button type="button" class="ln-sbo" data-act="out" aria-label="${esc(t("out"))}" title="${esc(t("out"))}">⎋</button></div>${isAdm ? `<a class="ln-sba" href="admin.html#lessons">${esc(t("adm"))}</a>` : ""}` : `<button type="button" class="fm-btn fm-btn-gold ln-sbin" data-act="in">${esc(t("signIn"))}</button>`}</div></aside>`;
+        ${session ? `<div class="ln-sbu"><button type="button" class="ln-sbme" data-act="profile" title="${esc(t("prof"))}">${PF() ? PF().avatarHtml(myPerson(), 40) : `<i>${esc(nm.charAt(0).toUpperCase())}</i>`}<div><b class="pf-name ${PF() ? PF().rank(myPerson()).cls : ""}">${esc(nm)}</b><span class="${ok ? "is-pro" : ""}">${isAdm ? "ADMIN · " : ""}${esc(mem)}</span></div></button><button type="button" class="ln-sbo" data-act="out" aria-label="${esc(t("out"))}" title="${esc(t("out"))}">⎋</button></div>${isAdm ? `<a class="ln-sba" href="admin.html#lessons">${esc(t("adm"))}</a>` : ""}` : `<button type="button" class="fm-btn fm-btn-gold ln-sbin" data-act="in">${esc(t("signIn"))}</button>`}</div></aside>`;
   }
   function shell(inner, cur) { return `<div class="ln-app">${sidebar(cur)}<div class="ln-am"><h1 class="fm-title ln-sr">${esc(t("title"))}</h1>${inner}</div></div>`; }
   function unlockTab() { return `<section class="ln-unlock" aria-label="${esc(t("sbUp"))}"><div id="spJoin"></div></section>`; }
@@ -326,7 +328,8 @@
     try {
       const { data: s } = await sb.auth.getSession(); session = s && s.session; try { const h = sessionStorage.getItem("wc_lhash"); if (h) { sessionStorage.removeItem("wc_lhash"); if (session && (!location.hash || location.hash === "#")) history.replaceState(null, "", h); } } catch (e) { } ok = false; isAdm = false; prog = new Map(); chatUrl = "";
       if (session) {
-        const [f, a] = await Promise.all([sb.rpc("forum_ok"), sb.rpc("is_admin")]); ok = !f.error && f.data === true; isAdm = !a.error && a.data === true;
+        const [f, a, ms] = await Promise.all([sb.rpc("forum_ok"), sb.rpc("is_admin"), sb.rpc("my_supreme"), PF() ? PF().load(sb, session) : null]); ok = !f.error && f.data === true; isAdm = !a.error && a.data === true;
+        if (PF()) { PF().myRank = { is_admin: isAdm, plan: ms && !ms.error && ms.data && ms.data.active ? ms.data.plan : null }; if (!PF()._lnHooked) { PF()._lnHooked = true; PF().onChange(() => paint()); } }
       }
       const jobs = [sb.from("supreme_lessons").select("*").order("level").order("pos").order("id")];
       if (session) jobs.push(sb.from("supreme_progress").select("lesson_id,done,opened_at"));
@@ -394,6 +397,7 @@
     if (act === "plans") { const pl = document.querySelector("#spJoinM #spPlans"); if (pl) pl.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     if (act === "demo") { const d = e.target.closest(".ln-demo"); if (d) d.classList.toggle("is-on"); return; }
     if (act === "in") doLogin();
+    else if (act === "profile") { if (PF()) PF().edit(); }
     else if (act === "out") sb.auth.signOut();
     else if (act === "done") toggleDone();
     else if (act === "close") closeModal();

@@ -1,0 +1,158 @@
+/* WISTONE CAPITAL: hồ sơ cá nhân dùng chung cho khu thành viên, lớp học và Supreme Lounge.
+   - WC.profile.load(sb, session): đọc hồ sơ của mình (tên gọi, ảnh đại diện, giới thiệu).
+   - WC.profile.edit(): mở hộp sửa hồ sơ (tên, ảnh, nơi sống, giới thiệu). Ảnh được cắt vuông và nén 256px ngay trên máy trước khi tải lên.
+   - WC.profile.view(person): xem thẻ hồ sơ của người khác (chỉ đọc) kèm cấp, gói và huy hiệu.
+   - WC.profile.rank(person): tính lớp hiệu ứng (ADMIN, gói Supreme, cấp EXP) dùng chung cho mọi trang.
+   Quyền thật do máy chủ quyết định (bảng profiles + kho avatars, xem supabase/schema-v23-profiles.sql). */
+(function () {
+  "use strict";
+  const W = (window.WC = window.WC || {});
+  const URL0 = "https://qgmobyxanpfoclgpfwvm.supabase.co";
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const vi = () => document.documentElement.lang !== "en";
+  const T = k => (vi() ? VI : EN)[k] || k;
+  const VI = {
+    title: "Hồ sơ của tôi", photo: "Ảnh đại diện", pick: "Chọn ảnh", rm: "Bỏ ảnh", name: "Tên gọi", nameH: "2 đến 40 ký tự. Tên này hiện trong lớp học và Supreme Lounge.",
+    loc: "Nơi sống (tùy chọn)", bio: "Giới thiệu ngắn (tùy chọn)", bioH: "Tối đa 280 ký tự: bạn đầu tư theo phong cách nào, đang học gì…", email: "Email đăng nhập",
+    save: "Lưu hồ sơ", saving: "Đang lưu…", cancel: "Đóng", saved: "Đã lưu hồ sơ.", errName: "Tên gọi cần từ 2 đến 40 ký tự.", errImg: "Ảnh phải là JPG, PNG hoặc WebP.",
+    errSetup: "Hồ sơ chưa được bật trên máy chủ: quản trị viên cần chạy supabase/schema-v23-profiles.sql.", errSave: "Không lưu được: ", errUp: "Không tải được ảnh: ",
+    lv: "Cấp {n}", admin: "ADMIN", joined: "Tham gia {d}", noBio: "Chưa có lời giới thiệu.", edit: "Sửa hồ sơ", exp: "{n} EXP",
+    p_sp1: "Supreme", p_sp3: "Supreme Elite", p_spl: "Supreme Legacy", t_m3: "Academy Bạc", t_m6: "Academy Vàng", t_y1: "Academy Kim cương", member: "Thành viên",
+  };
+  const EN = {
+    title: "My profile", photo: "Profile photo", pick: "Choose photo", rm: "Remove photo", name: "Display name", nameH: "2 to 40 characters. Shown in the classroom and Supreme Lounge.",
+    loc: "Location (optional)", bio: "Short bio (optional)", bioH: "Up to 280 characters: your investing style, what you are learning…", email: "Sign-in email",
+    save: "Save profile", saving: "Saving…", cancel: "Close", saved: "Profile saved.", errName: "Display name must be 2 to 40 characters.", errImg: "Photo must be JPG, PNG or WebP.",
+    errSetup: "Profiles are not enabled on the server yet: an admin needs to run supabase/schema-v23-profiles.sql.", errSave: "Could not save: ", errUp: "Could not upload photo: ",
+    lv: "Level {n}", admin: "ADMIN", joined: "Joined {d}", noBio: "No bio yet.", edit: "Edit profile", exp: "{n} EXP",
+    p_sp1: "Supreme", p_sp3: "Supreme Elite", p_spl: "Supreme Legacy", t_m3: "Academy Silver", t_m6: "Academy Gold", t_y1: "Academy Diamond", member: "Member",
+  };
+  const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => o[k]);
+  const RANKS = [0, 100, 250, 450, 700, 1000, 1400, 1900];   // giống learn.js
+  const levelOf = exp => { let r = 1; RANKS.forEach((x, i) => { if ((exp || 0) >= x) r = i + 1; }); return r; };
+
+  let sb = null, session = null, me = null, listeners = [];
+  const avatarUrl = p => (p ? `${URL0}/storage/v1/object/public/avatars/${p.split("/").map(encodeURIComponent).join("/")}` : "");
+  const metaName = () => { const u = session && session.user || {}, m = u.user_metadata || {}; return m.full_name || m.name || (u.email ? u.email.split("@")[0] : ""); };
+  const myName = () => (me && me.display_name) || metaName();
+  const initial = n => (String(n || "?").trim().charAt(0) || "?").toUpperCase();
+
+  /* lớp hiệu ứng: admin > Legacy > Elite > Supreme > hạng Academy; cấp EXP tăng độ sáng */
+  function rank(p) {
+    p = p || {};
+    const lv = levelOf(p.exp || 0);
+    const role = p.is_admin ? "admin" : p.plan === "spl" ? "spl" : p.plan === "sp3" ? "sp3" : p.plan === "sp1" ? "sp1" : p.tier ? "t" + p.tier : "mem";
+    return { role, lv, cls: `rk-${role} lv-${lv}${lv >= 7 ? " lv-hi" : lv >= 4 ? " lv-mid" : ""}` };
+  }
+  function avatarHtml(p, size) {
+    const r = rank(p), url = avatarUrl(p && p.avatar_path), nm = (p && p.display_name) || "?";
+    return `<span class="pf-av ${r.cls}" style="--s:${size || 36}px" aria-hidden="true">${url ? `<img src="${esc(url)}" alt="" loading="lazy" decoding="async">` : `<i>${esc(initial(nm))}</i>`}</span>`;
+  }
+  function badges(p) {
+    const r = rank(p), out = [];
+    if (p.is_admin) out.push(`<em class="pf-b pf-b-admin">${CROWN}${esc(T("admin"))}</em>`);
+    if (p.plan) out.push(`<em class="pf-b pf-b-${esc(p.plan)}">${GEM}${esc(T("p_" + p.plan))}</em>`);
+    else if (p.tier) out.push(`<em class="pf-b pf-b-t${esc(p.tier)}">${esc(T("t_" + p.tier))}</em>`);
+    if (!p.is_admin) out.push(`<em class="pf-b pf-b-lv lv-${r.lv}">${esc(fill(T("lv"), { n: r.lv }))}</em>`);
+    return out.join("");
+  }
+  const CROWN = '<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="currentColor"/></svg>';
+  const GEM = '<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="currentColor" fill-opacity=".85"/></svg>';
+
+  async function load(client, sess) {
+    sb = client; session = sess; me = null;
+    if (!sb || !session) return null;
+    try { const r = await sb.from("profiles").select("*").eq("user_id", session.user.id).maybeSingle(); me = !r.error && r.data ? r.data : (r.error ? { _missing: /relation|does not exist|404|schema cache/i.test(r.error.message || "") } : null); } catch (e) { me = null; }
+    return me;
+  }
+  const onChange = fn => listeners.push(fn);
+  const emit = () => listeners.forEach(fn => { try { fn(me); } catch (e) { } });
+
+  /* cắt vuông giữa ảnh và nén 256px WebP (giảm dung lượng, tránh ảnh méo hay quá nặng) */
+  function squareBlob(file) {
+    return new Promise((res, rej) => {
+      const img = new Image(), u = URL.createObjectURL(file);
+      img.onload = () => { const s = Math.min(img.naturalWidth, img.naturalHeight), c = document.createElement("canvas"); c.width = c.height = 256;
+        c.getContext("2d").drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, 256, 256); URL.revokeObjectURL(u);
+        c.toBlob(b => (b ? res(b) : rej(new Error("encode"))), "image/webp", 0.86); };
+      img.onerror = () => { URL.revokeObjectURL(u); rej(new Error("decode")); };
+      img.src = u;
+    });
+  }
+
+  let host = null, lastFocus = null;
+  function mount(html) {
+    close(); lastFocus = document.activeElement;
+    host = document.createElement("div"); host.className = "pf-modal"; host.setAttribute("role", "dialog"); host.setAttribute("aria-modal", "true");
+    host.innerHTML = `<div class="pf-card">${html}</div>`;
+    document.body.appendChild(host); document.documentElement.classList.add("pf-lock");
+    host.addEventListener("click", e => { if (e.target === host || e.target.closest("[data-pf-x]")) close(); });
+    document.addEventListener("keydown", onKey);
+    const f = host.querySelector("input,button"); if (f) f.focus();
+  }
+  function onKey(e) { if (e.key === "Escape") close(); }
+  function close() { if (!host) return; host.remove(); host = null; document.documentElement.classList.remove("pf-lock"); document.removeEventListener("keydown", onKey); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+
+  function edit() {
+    if (!sb || !session) return;
+    const p = Object.assign({ display_name: myName(), bio: "", location: "", avatar_path: null }, me && !me._missing ? me : {});
+    let blob = null, removeAv = false;
+    const prev = () => { const box = host && host.querySelector(".pf-ed-av"); if (!box) return; const url = blob ? URL.createObjectURL(blob) : (!removeAv && avatarUrl(p.avatar_path)); box.innerHTML = url ? `<img src="${esc(url)}" alt="">` : `<i>${esc(initial(host.querySelector("#pfName").value))}</i>`; };
+    mount(`<button type="button" class="pf-x" data-pf-x aria-label="${esc(T("cancel"))}">×</button>
+      <h2 class="pf-h">${esc(T("title"))}</h2>
+      ${me && me._missing ? `<p class="pf-msg is-err">${esc(T("errSetup"))}</p>` : ""}
+      <form class="pf-form" novalidate>
+        <div class="pf-ed-top"><span class="pf-ed-av pf-av ${rank(Object.assign({}, p, W.profile.myRank || {})).cls}" style="--s:96px"></span>
+          <div class="pf-ed-btns"><b>${esc(T("photo"))}</b><label class="pf-btn pf-btn-gold"><input type="file" id="pfFile" accept="image/jpeg,image/png,image/webp" hidden>${esc(T("pick"))}</label><button type="button" class="pf-btn" id="pfRm">${esc(T("rm"))}</button></div></div>
+        <label>${esc(T("name"))}<input id="pfName" maxlength="40" required value="${esc(p.display_name || "")}"><small>${esc(T("nameH"))}</small></label>
+        <label>${esc(T("loc"))}<input id="pfLoc" maxlength="60" value="${esc(p.location || "")}"></label>
+        <label>${esc(T("bio"))}<textarea id="pfBio" rows="3" maxlength="280">${esc(p.bio || "")}</textarea><small>${esc(T("bioH"))}</small></label>
+        <label>${esc(T("email"))}<input value="${esc(session.user.email || "")}" disabled></label>
+        <p class="pf-msg" id="pfMsg" hidden role="status"></p>
+        <div class="pf-act"><button type="button" class="pf-btn" data-pf-x>${esc(T("cancel"))}</button><button type="submit" class="pf-btn pf-btn-gold" id="pfGo">${esc(T("save"))}</button></div>
+      </form>`);
+    prev();
+    const msg = (type, text) => { const m = host.querySelector("#pfMsg"); m.className = "pf-msg is-" + type; m.textContent = text; m.hidden = false; };
+    host.querySelector("#pfName").addEventListener("input", prev);
+    host.querySelector("#pfRm").addEventListener("click", () => { blob = null; removeAv = true; prev(); });
+    host.querySelector("#pfFile").addEventListener("change", async e => {
+      const f = e.target.files[0]; if (!f) return;
+      if (!/^image\/(jpeg|png|webp)$/.test(f.type)) return msg("err", T("errImg"));
+      try { blob = await squareBlob(f); removeAv = false; prev(); } catch (x) { msg("err", T("errImg")); }
+    });
+    host.querySelector("form").addEventListener("submit", async e => {
+      e.preventDefault();
+      const name = host.querySelector("#pfName").value.trim().replace(/\s+/g, " ");
+      if (name.length < 2 || name.length > 40) return msg("err", T("errName"));
+      const btn = host.querySelector("#pfGo"); btn.disabled = true; btn.textContent = T("saving");
+      const fail = t => { btn.disabled = false; btn.textContent = T("save"); msg("err", t); };
+      let path = removeAv ? null : p.avatar_path || null;
+      if (blob) {
+        path = `${session.user.id}/av-${Date.now().toString(36)}.webp`;
+        const up = await sb.storage.from("avatars").upload(path, blob, { contentType: "image/webp", upsert: true, cacheControl: "31536000" });
+        if (up.error) return fail(T("errUp") + up.error.message);
+      }
+      const row = { user_id: session.user.id, display_name: name, location: host.querySelector("#pfLoc").value.trim(), bio: host.querySelector("#pfBio").value.trim(), avatar_path: path };
+      const r = await sb.from("profiles").upsert(row, { onConflict: "user_id" }).select("*").single();
+      if (r.error) return fail(/relation|does not exist|schema cache/i.test(r.error.message) ? T("errSetup") : T("errSave") + r.error.message);
+      if (p.avatar_path && p.avatar_path !== path) sb.storage.from("avatars").remove([p.avatar_path]).catch(() => { });
+      me = r.data; msg("ok", T("saved")); btn.disabled = false; btn.textContent = T("save"); emit();
+      setTimeout(close, 700);
+    });
+  }
+
+  function view(p) {
+    if (!p) return;
+    if (session && p.user_id === session.user.id) return edit();
+    const r = rank(p), d = p.joined ? new Date(p.joined).toLocaleDateString(vi() ? "vi-VN" : "en-US", { month: "long", year: "numeric" }) : "";
+    mount(`<button type="button" class="pf-x" data-pf-x aria-label="${esc(T("cancel"))}">×</button>
+      <div class="pf-view ${r.cls}"><div class="pf-cover"></div>${avatarHtml(p, 104)}
+        <h2 class="pf-vn pf-name ${r.cls}">${esc(p.display_name || T("member"))}</h2>
+        <div class="pf-bs">${badges(p)}</div>
+        ${p.is_admin ? "" : `<p class="pf-exp">${esc(fill(T("exp"), { n: p.exp || 0 }))}</p>`}
+        <p class="pf-bio">${esc(p.bio || T("noBio"))}</p>
+        <p class="pf-meta">${p.location ? esc(p.location) + " · " : ""}${d ? esc(fill(T("joined"), { d })) : ""}</p></div>`);
+  }
+
+  W.profile = { load, edit, view, close, rank, levelOf, avatarHtml, badges, avatarUrl, onChange, name: myName, get me() { return me; }, myRank: null, esc };
+})();

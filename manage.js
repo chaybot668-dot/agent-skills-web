@@ -25,7 +25,7 @@
   if (!window.supabase) { root.innerHTML = `<div class="mb-box"><p>Không tải được thư viện Supabase.</p></div>`; return; }
   const sb = window.supabase.createClient(AUTH.url, AUTH.anonKey, { auth: Object.assign({ persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }, window.WC && WC.authStorage ? { storage: WC.authStorage } : {}) });
   let session = null, isAdmin = false, tab = "overview", products = [], orders = [], members = [], waitlist = [], offer = null, stats = null, claimed = null, lessons = null, vouchers = null, chatUrl = "";
-  let msg = null, busy = false, pdfjs = null, editId = null, dFilter = "all", dQ = "", oFilter = "all";
+  let adminName = "", msg = null, busy = false, pdfjs = null, editId = null, dFilter = "all", dQ = "", oFilter = "all";
 
   const note = (type, text) => { msg = { type, text }; const m = $("#adMsg"); if (m) { m.className = "ad-msg is-" + type; m.textContent = text; m.hidden = false; m.scrollIntoView({ block: "nearest", behavior: "smooth" }); } };
   const opt = (a, sel) => a.map(([v, l]) => `<option value="${v}"${v === sel ? " selected" : ""}>${esc(l)}</option>`).join("");
@@ -330,7 +330,7 @@
     const cur = TABS.find(t => t[0] === tab) || TABS[0];
     return `<div class="ad-shell"><aside class="ad-side"><a class="ad-brand" href="account.html"><img src="img/logo-96.webp" alt="" width="22" height="34"><span><b>WISTONE</b><i>Quản trị</i></span></a>
         <nav class="ad-tabs" aria-label="Mục quản trị">${TABS.map(([k, l]) => `<button type="button" class="ad-tab${tab === k ? " on" : ""}" data-tab="${k}" aria-pressed="${tab === k}">${TICON[k] || ""}<span>${esc(l)}</span>${k === "lessons" && lessons ? `<em>${lessons.length}</em>` : ""}</button>`).join("")}</nav>
-        <div class="ad-me"><span class="ad-av">${esc((session.user.email || "?")[0].toUpperCase())}</span><span class="ad-who">${esc(session.user.email)}</span><button type="button" class="ad-out" id="adOut" aria-label="Đăng xuất" title="Đăng xuất">${TICON.out}</button></div>
+        <div class="ad-me"><span class="ad-av">${esc((session.user.email || "?")[0].toUpperCase())}</span><span class="ad-who">${adminName ? `<b>${esc(adminName)}</b><br>` : ""}${esc(session.user.email)}</span><button type="button" class="ad-out" id="adOut" aria-label="Đăng xuất" title="Đăng xuất">${TICON.out}</button></div>
         <div class="ad-links"><a href="learn.html">Lớp học Supreme</a><a href="forum.html">Diễn đàn</a><a href="account.html">Khu thành viên</a></div></aside>
       <div class="ad-main"><header class="ad-mh"><span class="ad-k">BẢNG QUẢN TRỊ</span><h1>${esc(cur[1])}</h1><p>${esc(TDESC[cur[0]] || "")}</p></header>
       <p id="adMsg" class="ad-msg${msg ? " is-" + msg.type : ""}" ${msg ? "" : "hidden"} role="status">${msg ? esc(msg.text) : ""}</p>
@@ -415,6 +415,7 @@
           sb.from("supreme_lessons").select("*").order("level").order("pos").order("id"),
           sb.from("supreme_settings").select("*").eq("key", "chat_url").maybeSingle(),
         ]);
+        try { const pr = await sb.from("profiles").select("display_name").eq("user_id", session.user.id).maybeSingle(); adminName = pr && !pr.error && pr.data ? pr.data.display_name || "" : ""; } catch (e) { adminName = ""; }
         chatUrl = cfg && !cfg.error && cfg.data && cfg.data.value || "";
         lessons = lsn && !lsn.error && Array.isArray(lsn.data) ? lsn.data : null;
         vouchers = vc && !vc.error && Array.isArray(vc.data) ? vc.data : null;

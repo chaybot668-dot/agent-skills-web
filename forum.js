@@ -12,10 +12,11 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => o[k]);
   const root = $("#fmRoot"); if (!root) return;
+  let people = {};
 
   const T = {
     vi: {
-      classT: "Vào lớp học video", classD: "Học theo lộ trình, theo dõi tiến độ từng bài.",
+      classT: "Vào lớp học video", myProfile: "Hồ sơ của tôi", seeProfile: "Xem hồ sơ", classD: "Học theo lộ trình, theo dõi tiến độ từng bài.",
       title: "Supreme Lounge", sub: "Nơi dành riêng cho thành viên Supreme: thông báo từ WISTONE CAPITAL và thảo luận giữa các thành viên.",
       loading: "Đang tải…", setup: "Diễn đàn chưa được cài đặt xong. Quản trị viên cần chạy supabase/schema-v11-forum.sql và schema-v12-admin-posts.sql.", loadErr: "Không tải được diễn đàn. Vui lòng thử lại.",
       lockT: "Supreme Lounge chỉ dành cho thành viên", lockG: "Đăng nhập để tiếp tục", signIn: "Đăng nhập bằng Google",
@@ -35,7 +36,7 @@
       every: "@everyone", tagged: "ADMIN đã gắn tag bạn trong {n} bài chưa xem", tagOpen: "Mở", eEdit: "Sửa", eSave: "Lưu", eCancel: "Hủy", eDone: "Đã lưu.", zoomX: "Đóng"
     },
     en: {
-      classT: "Open the video classroom", classD: "Learn on a path and track your progress lesson by lesson.", title: "Supreme Lounge", sub: "A space reserved for Supreme members: announcements from WISTONE CAPITAL and discussion between members.",
+      classT: "Open the video classroom", myProfile: "My profile", seeProfile: "View profile", classD: "Learn on a path and track your progress lesson by lesson.", title: "Supreme Lounge", sub: "A space reserved for Supreme members: announcements from WISTONE CAPITAL and discussion between members.",
       loading: "Loading…", setup: "The forum is not fully set up yet. An administrator needs to run supabase/schema-v11-forum.sql and schema-v12-admin-posts.sql.", loadErr: "Could not load the forum. Please try again.",
       lockT: "A space reserved for Supreme members", lockG: "Sign in to continue", signIn: "Sign in with Google",
       lockN: "Your account does not have Supreme access yet.", lockD: "This is a separate access, independent from the library plans. When registration opens, you will register here.",
@@ -81,7 +82,15 @@
   const plain = s => esc(s).replace(/\n/g, "<br>");
   const rich = s => esc(s).replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>").replace(/(https:\/\/[^\s<>"']+)/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer nofollow">${u}</a>`).replace(/\n/g, "<br>");
   const bodyHtml = p => (p.is_staff ? rich(p.body) : plain(p.body));
-  const who = p => `<span class="fm-who${p.is_staff ? " is-staff" : ""}"><b>${esc(p.author_name)}</b>${p.is_staff ? `<i class="fm-badge fm-adm">${SHIELD}${esc(t("admin"))}</i>` : (p.author_tier ? `<i class="fm-tier" data-t="${esc(p.author_tier)}">${esc(t("rk_" + p.author_tier))}</i>` : "")}</span>`;
+  const P = () => (window.WC && WC.profile) || null;
+  const person = p => people[p.user_id] || { user_id: p.user_id, display_name: p.author_name, is_admin: p.is_staff, tier: p.author_tier, plan: null, exp: 0 };
+  const rkCls = p => (P() ? P().rank(person(p)).cls : "");
+  /* tên người viết: ảnh đại diện + tên có hiệu ứng theo cấp + huy hiệu. Trong dòng danh sách (vốn là một nút) thì không lồng nút. */
+  const who = (p, btn) => {
+    const pr = person(p), cls = rkCls(p), pf = P();
+    const inner = `${pf ? pf.avatarHtml(pr, btn ? 38 : 26) : ""}<span class="fm-who-t"><b class="pf-name ${cls}">${esc(pr.display_name || p.author_name)}</b><span class="fm-who-b">${pf ? pf.badges(pr) : (p.is_staff ? `<i class="fm-badge fm-adm">${SHIELD}${esc(t("admin"))}</i>` : "")}</span></span>`;
+    return `<span class="fm-who${p.is_staff ? " is-staff" : ""}">${btn ? `<button type="button" class="pf-who-btn" data-person="${esc(p.user_id)}" title="${esc(t("seeProfile"))}">${inner}</button>` : inner}</span>`;
+  };
   const repliesOf = id => posts.filter(p => p.parent_id === id).sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
   const lastAct = p => Math.max(new Date(p.created_at).getTime(), ...repliesOf(p.id).map(r => new Date(r.created_at).getTime()));
   const isUnread = id => unread.some(u => u.id === id);
@@ -179,7 +188,7 @@
   function chips(p) { return `${p.notify ? `<span class="fm-everyone" title="${esc(t("every"))}">${esc(t("every"))}</span>` : ""}`; }
   function rowHtml(p) {
     const n = repliesOf(p.id).length;
-    return `<li><button type="button" class="fm-row${p.pinned ? " is-pinned" : ""}${p.is_staff ? " is-staff" : ""}${isUnread(p.id) ? " is-unread" : ""}" data-open="${p.id}">
+    return `<li><button type="button" class="fm-row ${rkCls(p)}${p.pinned ? " is-pinned" : ""}${p.is_staff ? " is-staff" : ""}${isUnread(p.id) ? " is-unread" : ""}" data-open="${p.id}">
       <span class="fm-row-t">${p.pinned ? `<span class="fm-pin">${PIN}${esc(t("pinned"))}</span>` : ""}<b>${esc(p.title || "")}</b>${chips(p)}${(p.images || []).length ? `<span class="fm-has-img" aria-hidden="true">${IMG_ICON}</span>` : ""}</span>
       <span class="fm-row-m">${who(p)}<span>${esc(ago(p.created_at))}</span>${left(p)}<span class="fm-cnt">${esc(n === 1 ? t("reply1") : fill(t("replies"), { n }))}</span></span></button></li>`;
   }
@@ -196,9 +205,10 @@
         <textarea class="fm-in" name="body" maxlength="3000" rows="7">${esc(drafts["edit" + p.id] ? drafts["edit" + p.id].body : p.body)}</textarea>
         <div class="fm-comp-r"><button type="button" class="fm-btn fm-btn-ghost" data-act="cancel-edit">${esc(t("eCancel"))}</button><button type="submit" class="fm-btn fm-btn-gold"${busy ? " disabled" : ""}>${esc(t("eSave"))}</button></div>${err ? `<p class="fm-err" role="alert">${esc(err)}</p>` : ""}</form></article>`;
     }
-    return `<article class="fm-post${p.is_staff ? " is-staff" : ""}${opt && opt.root ? " is-root" : ""}" id="p${p.id}">
-      <header>${who(p)}<span class="fm-time">${esc(ago(p.created_at))}</span>${left(p)}${chips(p)}</header>
-      <div class="fm-body">${bodyHtml(p)}</div>${imgsHtml(p)}
+    const pr = person(p);
+    return `<article class="fm-post ${rkCls(p)}${p.is_staff ? " is-staff" : ""}${opt && opt.root ? " is-root" : ""}" id="p${p.id}">
+      <header>${who(p, true)}<span class="fm-time">${esc(ago(p.created_at))}</span>${left(p)}${chips(p)}</header>
+      <div class="fm-body">${bodyHtml(p)}</div>${imgsHtml(p)}${pr.is_admin ? `<p class="fm-sig"><span>${esc(pr.display_name || p.author_name)}</span><i>ADMIN · WISTONE CAPITAL</i></p>` : ""}
       <footer>${canEdit ? `<button type="button" class="fm-link" data-edit="${p.id}">${esc(t("eEdit"))}</button>` : ""}${isAdm && opt && opt.root ? `<button type="button" class="fm-link" data-pin="${p.id}">${esc(p.pinned ? t("unpin") : t("pinB"))}</button>` : ""}${canDel ? `<button type="button" class="fm-link fm-danger" data-del="${p.id}">${esc(t("delete"))}</button>` : ""}</footer></article>`;
   }
   function threadView() {
@@ -222,7 +232,7 @@
   function loungeView() {
     return `<div class="fm-wrap${isAdm ? " is-admin" : ""}">${bg()}
       <header class="fm-head"><div class="fm-crest">${CROWN}</div><div class="fm-head-t"><h1 class="fm-title">${esc(t("title"))}</h1><p class="fm-sub">${esc(t("sub"))}</p></div>
-        <div class="fm-head-r">${isAdm ? `<span class="fm-adm-big">${SHIELD}${esc(t("admin"))}</span>` : ""}${newCount > 0 ? `<span class="fm-new-chip">${esc(fill(t("newN"), { n: newCount }))}</span>` : ""}<button type="button" class="fm-link" data-act="out">${esc(t("out"))}</button></div></header>
+        <div class="fm-head-r">${isAdm ? `<span class="fm-adm-big">${SHIELD}${esc(t("admin"))}</span>` : ""}${newCount > 0 ? `<span class="fm-new-chip">${esc(fill(t("newN"), { n: newCount }))}</span>` : ""}${session && P() ? `<button type="button" class="fm-me" data-act="profile">${P().avatarHtml(people[session.user.id] || { display_name: P().name(), is_admin: isAdm }, 34)}<span>${esc(t("myProfile"))}</span></button>` : ""}<button type="button" class="fm-link" data-act="out">${esc(t("out"))}</button></div></header>
       <p class="fm-note">${esc(t("note"))}</p>
       <div id="spBar"></div>
       <a class="fm-class" href="learn.html"><span class="fm-class-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span><b>${esc(t("classT"))}</b><small>${esc(t("classD"))}</small></span><em aria-hidden="true">→</em></a>
@@ -245,7 +255,13 @@
     if (r.error) { err = t("loadErr"); return false; }
     posts = r.data || []; sig = posts.length + ":" + (posts[0] && posts[0].id) + ":" + posts.map(p => (p.pinned ? 1 : 0) + "" + (p.body || "").length).join("");
     await signImages();
+    await loadPeople();
     return true;
+  }
+  async function loadPeople() {
+    const ids = [...new Set(posts.map(p => p.user_id).concat(session ? [session.user.id] : []))].slice(0, 200);
+    try { const r = await sb.rpc("forum_people", { p_ids: ids }); if (!r.error && Array.isArray(r.data)) { people = {}; r.data.forEach(x => { people[x.user_id] = x; }); } } catch (e) { }
+    if (P() && session && people[session.user.id]) P().myRank = people[session.user.id];
   }
   async function loadUnread() {
     try { const r = await sb.rpc("forum_unread"); unread = r && !r.error && Array.isArray(r.data) ? r.data : []; } catch (e) { unread = []; }
@@ -258,6 +274,7 @@
     if (fo.error) { setupMissing = true; state = "ready"; paint(); return; }
     ok = fo.data === true; isAdm = !!(ad && ad.data === true); interest = !!(wl && wl.data);
     if (isAdm && location.hash === "#post") tab = "announce";   // từ nút "Đăng bài mới" trên trang tài khoản
+    if (P()) { await P().load(sb, session); if (!P()._fmHooked) { P()._fmHooked = true; P().onChange(async () => { if (ok) { await loadPeople(); paint(); } }); } }
     if (ok) {
       try { seenAt = Number(localStorage.getItem("fm_seen_" + session.user.id) || 0); } catch (e) { }
       await Promise.all([loadPosts(), loadUnread()]);
@@ -351,6 +368,8 @@
   }
 
   root.addEventListener("click", e => {
+    const pe = e.target.closest("[data-person]"); if (pe && P()) { const id = pe.dataset.person; P().view(people[id] || person(posts.find(x => x.user_id === id) || { user_id: id })); return; }
+    const pa = e.target.closest('[data-act="profile"]'); if (pa && P()) { P().edit(); return; }
     const el = e.target.closest("[data-open],[data-tab],[data-act],[data-del],[data-pin],[data-zoom],[data-rmimg],[data-edit]"); if (!el) return;
     if (el.dataset.open) { view.id = Number(el.dataset.open); err = ""; note = ""; editing = null; markRead(view.id); paint(); window.scrollTo({ top: root.offsetTop - 80, behavior: "smooth" }); }
     else if (el.dataset.tab) { tab = el.dataset.tab; view.id = null; err = ""; note = ""; paint(); }
