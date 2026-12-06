@@ -13,6 +13,7 @@
   const sub = SUBS.find(s => host === s + "." + ROOT);
   const area = sub || ((host === ROOT || host === "www." + ROOT) ? "main" : "");
   const prod = area !== "";
+  const inCore = area === "academy" || area === "supreme";   // khu học viên / Supreme
   const origin = a => "https://" + (a === "main" ? "" : a + ".") + ROOT;
   const KEY = "wc_sub_ok", KEY_L = "wc_sub_lang", TTL_OK = 12 * 3600e3, TTL_BAD = 10 * 60e3;
   const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }, del(k) { try { localStorage.removeItem(k); } catch (e) { } } };
@@ -52,10 +53,11 @@
   /* ---------- chuyển khu ---------- */
   const path = location.pathname.replace(/\/index\.html$/, "/");
   const target = () => {
-    if (!prod || !active) return "";
+    if (!prod || (!active && !inCore)) return "";
     const p = path.replace(/^\//, "");
     if (area !== "academy" && p === "account.html") return areaUrl("academy");
     if (area !== "supreme" && p === "forum.html") return areaUrl("supreme");
+    if (inCore && /^(library|rankings|privacy|terms)\.html$/.test(p)) return mainBase() + "/" + p;   // trang công khai không nằm ở academy/supreme
     return "";
   };
   function go() { const t = target(); if (t) location.replace(t + location.search + location.hash); }
@@ -63,7 +65,24 @@
 
   /* ---------- viết lại liên kết "Khu thành viên", "Diễn đàn" sang đúng tên miền ---------- */
   const RE = /^(?:\.\/)?(account|forum)\.html([?#].*)?$/;
+  const PUB = /^(?:\.\/)?(?:(index|library|rankings|privacy|terms)\.html)?([?#].*)?$/;   // trang công khai ở tên miền chính / vn / en
+  function mainBase() {   // nơi đặt trang công khai: tên miền ngôn ngữ nếu đã sẵn sàng, không thì tên miền chính
+    const l = typeof W.langPref === "function" ? (W.langPref() || detectLang()) : "";
+    return langActive && l ? origin(l === "vi" ? "vn" : "en") : origin("main");
+  }
+  function rewritePub(root) {   // khu academy/supreme: "Trang chủ", "Thư viện"... phải đưa khách ra trang chính, không ở lại academy
+    if (!inCore) return;
+    const base = mainBase();
+    (root || document).querySelectorAll("a[href]").forEach(a => {
+      const h = a.dataset.wcPub || a.getAttribute("href") || ""; if (!h || h.charAt(0) === "#") return;   // dataset.wcPub: liên kết gốc, để đổi lại được khi đổi ngôn ngữ
+      const m = PUB.exec(h); if (!m || (!m[1] && h !== "/" && h !== "./")) return;   // chỉ khi là tên trang công khai hoặc "/"
+      a.dataset.wcPub = h;
+      a.setAttribute("href", base + "/" + (m[1] && m[1] !== "index" ? m[1] + ".html" : "") + (m[2] || ""));
+    });
+  }
+  W.relink = () => { rewritePub(); rewrite(); };   // gọi lại khi đổi ngôn ngữ
   function rewrite(root) {
+    rewritePub(root);
     if (!prod || !active) return;
     (root || document).querySelectorAll('a[href]').forEach(a => {
       const m = RE.exec(a.getAttribute("href") || ""); if (!m) return;
@@ -134,8 +153,8 @@
   function isLangHost() { return area === "vn" || area === "en"; }
   function langGo() { if (area !== "main" || !langActive || !eligible) return; location.replace(origin((W.langPref() || detectLang()) === "vi" ? "vn" : "en") + location.pathname + location.search + location.hash); }
   langGo();
-  if (area === "main" && eligible && cached(KEY_L) === null) {   // lần đầu: kiểm tra hai tên miền ngôn ngữ rồi mới bật
-    const runL = () => probe(ok => { if (ok && !langActive) { langActive = true; langGo(); } }, ["vn", "en"], KEY_L);
+  if (((area === "main" && eligible) || inCore) && cached(KEY_L) === null) {   // lần đầu: kiểm tra hai tên miền ngôn ngữ rồi mới bật
+    const runL = () => probe(ok => { if (ok && !langActive) { langActive = true; langGo(); if (W.relink) W.relink(); } }, ["vn", "en"], KEY_L);
     if (document.readyState === "complete") setTimeout(runL, 800); else window.addEventListener("load", () => setTimeout(runL, 800));
   }
 })();

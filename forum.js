@@ -139,6 +139,7 @@
     return `<div class="fm-wrap is-locked">${bg()}
       <header class="fm-head"><div class="fm-crest">${CROWN}</div><div><h1 class="fm-title">${esc(t("title"))}</h1><p class="fm-sub">${esc(t("sub"))}</p></div></header>
       <div class="fm-lock"><div class="fm-lock-card">${CROWN}<h2>${esc(t("lockT"))}</h2><ul class="fm-feat"><li>${esc(t("f1"))}</li><li>${esc(t("f2"))}</li><li>${esc(t("f3"))}</li></ul>${cta}${err ? `<p class="fm-err" role="alert">${esc(err)}</p>` : ""}</div><div class="fm-ghosts" aria-hidden="true">${rows}</div></div>
+      <div id="spBar"></div><div id="spJoin"></div>
       ${session ? `<p class="fm-foot"><button type="button" class="fm-link" data-act="out">${esc(t("out"))}</button></p>` : ""}</div>`;
   }
 
@@ -222,6 +223,7 @@
       <header class="fm-head"><div class="fm-crest">${CROWN}</div><div class="fm-head-t"><h1 class="fm-title">${esc(t("title"))}</h1><p class="fm-sub">${esc(t("sub"))}</p></div>
         <div class="fm-head-r">${isAdm ? `<span class="fm-adm-big">${SHIELD}${esc(t("admin"))}</span>` : ""}${newCount > 0 ? `<span class="fm-new-chip">${esc(fill(t("newN"), { n: newCount }))}</span>` : ""}<button type="button" class="fm-link" data-act="out">${esc(t("out"))}</button></div></header>
       <p class="fm-note">${esc(t("note"))}</p>
+      <div id="spBar"></div>
       ${taggedBanner()}
       <div class="fm-main">${view.id ? threadView() : loungeBody()}</div></div>`;
   }
@@ -231,6 +233,7 @@
     if (setupMissing) { root.innerHTML = `<div class="fm-wrap">${bg()}<p class="fm-empty">${esc(t("setup"))}</p></div>`; return; }
     root.innerHTML = !session ? lockedView("guest") : !ok ? lockedView("nopass") : loungeView();
     $$(".js-login", root).forEach(b => b.addEventListener("click", login));
+    if (window.WC && WC.supreme) { const c = { sb, session, lang: () => lang, login, reload: load }; WC.supreme.join($("#spJoin", root), c); WC.supreme.bar($("#spBar", root), c); }
     const open = $("details.fm-new", root); if (open && drafts.thread && (drafts.thread.body || drafts.thread.title)) open.open = true;
   }
 

@@ -92,6 +92,7 @@ const I18N = {
     $("#toTop").setAttribute("aria-label", l === "vi" ? "Lên đầu trang" : "Back to Top");
     $("#burger").setAttribute("aria-label", l === "vi" ? "Mở menu" : "Open menu");
     // Chỉ ghi nhớ khi KHÁCH CHỦ ĐỘNG chọn; ngôn ngữ tự nhận diện không được lưu (để lần sau vẫn theo trình duyệt)
+    try { window.WC && WC.relink && WC.relink(); } catch { }   // liên kết "Trang chủ/Thư viện" ở academy theo ngôn ngữ mới
     if (explicit) { store.set("lang", l); store.set("langSrc", "user"); try { window.WC && WC.langSave && WC.langSave(l); } catch { } }
   };
   // Tự nhận diện theo thứ tự ưu tiên ngôn ngữ của trình duyệt: gặp tiếng Việt hoặc tiếng Anh trước thì dùng ngôn ngữ đó; không có thì tiếng Anh
