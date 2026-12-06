@@ -4,7 +4,10 @@
   "use strict";
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const app = document.documentElement.dataset.app || "";   // trang ứng dụng của khu này
-  if (app && (/[?&](order|code|error|error_description)=/.test(location.search) || /access_token|refresh_token/.test(location.hash))) { location.replace(app + location.search + location.hash); return; }
+  if (app && (/[?&](order|code|error|error_description)=/.test(location.search) || /access_token|refresh_token/.test(location.hash))) {
+    let dest = app; try { const w = sessionStorage.getItem("wc_after"); if (app === "forum.html" && /^(forum|learn)\.html$/.test(w || "")) dest = w; sessionStorage.removeItem("wc_after"); } catch (e) { }
+    location.replace(dest + location.search + location.hash); return;
+  }
 
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const items = $$("[data-rv]");
@@ -29,6 +32,21 @@
       c.addEventListener("pointerleave", () => { c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); });
     });
   }
+  /* máy tính lãi kép: chỉ là phép tính minh họa theo số người dùng nhập, không gửi đi đâu */
+  const cc = document.getElementById("lpCalc");
+  if (cc) {
+    const g = id => document.getElementById(id), vi = () => document.documentElement.lang === "vi";
+    const nf = n => Math.round(n).toLocaleString(vi() ? "vi-VN" : "en-US");
+    const calc = () => {
+      const p = Math.max(0, +g("cPrin").value || 0), a = Math.max(0, +g("cAdd").value || 0), r = Math.min(60, Math.max(0, +g("cRate").value || 0)) / 100, y = Math.min(60, Math.max(0, Math.round(+g("cYrs").value || 0)));
+      const i = r / 12; let v = p; for (let k = 0; k < y * 12; k++) v = v * (1 + i) + a;
+      const put = p + a * y * 12;
+      g("cOut").textContent = nf(v); g("cIn").textContent = nf(put); g("cGain").textContent = nf(Math.max(0, v - put));
+      g("cBar").style.width = (v > 0 ? Math.max(0, Math.min(100, (v - put) / v * 100)) : 0).toFixed(1) + "%";
+    };
+    cc.addEventListener("input", calc); calc();
+    new MutationObserver(calc).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  }
   const sticky = $(".lp-sticky"), hero = $(".lp-hero");
   if (sticky && hero && "IntersectionObserver" in window) new IntersectionObserver(es => sticky.classList.toggle("is-on", !es[0].isIntersecting)).observe(hero);
 
@@ -36,6 +54,28 @@
   if (top) { addEventListener("scroll", () => top.classList.toggle("is-on", scrollY > 900), { passive: true }); top.addEventListener("click", () => scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" })); }
   function countUp(el, to, pre) { if (reduce || !("requestAnimationFrame" in window)) { el.textContent = pre + to.toLocaleString("en-US"); return; } const t0 = performance.now(), from = Math.round(to * .6); (function f(t) { const k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3); el.textContent = pre + Math.round(from + (to - from) * e).toLocaleString("en-US"); if (k < 1) requestAnimationFrame(f); })(t0); }
 
+  /* giá Academy: đọc bảng công khai offer (cùng nguồn với trang thành viên). Lỗi hoặc thiếu giá thì ẩn thẻ, không hiện số đoán */
+  const acp = $$("[data-ac]");
+  if (acp.length) {
+    const num = n => Number.isFinite(+n) && +n > 0 ? +n : 0;
+    const usdOf = (o, id) => num(o["usd_" + id + "_sale"]);
+    fetch("https://qgmobyxanpfoclgpfwvm.supabase.co/rest/v1/offer?select=*&id=eq.1", { headers: { apikey: "sb_publishable_IWf00NPmxrOtepvJa9GQag_FQOj5-71" } })
+      .then(r => r.ok ? r.json() : Promise.reject()).then(rows => {
+        const o = rows && rows[0]; if (!o) return; const vi = document.documentElement.lang === "vi";
+        acp.forEach(c => {
+          const id = c.dataset.ac, sale = num(o["price_" + id + "_sale"]), list = num(o["price_" + id + "_list"]), usd = num(o["usd_" + id + "_sale"]), usdl = num(o["usd_" + id + "_list"]);
+          const useUsd = !vi && usd > 0, s = useUsd ? usd : sale, l = useUsd ? usdl : list; if (!s) return;
+          const f = n => useUsd ? "$" + n.toLocaleString("en-US") : n.toLocaleString("vi-VN") + " đ";
+          $$("[data-acp]", c).forEach(b => b.textContent = f(s)); $$("[data-acl]", c).forEach(b => b.textContent = l > s ? f(l) : "");
+          const mo = +c.dataset.m || 1, base = (useUsd ? usdOf(o, "m3") : num(o.price_m3_sale)), perM = s / mo, step = useUsd ? 1 : 1000;
+          $$("[data-acm]", c).forEach(b => b.textContent = (vi ? "khoảng " : "about ") + f(Math.round(perM / step) * step) + (vi ? " mỗi tháng" : " per month"));
+          const sv = base > 0 && mo > 3 ? Math.round((1 - perM / (base / 3)) * 100) : 0;
+          $$("[data-acs]", c).forEach(b => { if (sv > 0) { b.hidden = false; b.textContent = (vi ? "Tiết kiệm " : "Save ") + sv + (vi ? "% mỗi tháng so với gói 3 tháng" : "% per month vs the 3-month plan"); } });
+          c.hidden = false;
+        });
+        if (!acp.some(c => !c.hidden)) { const sec = document.getElementById("plans"); if (sec) sec.hidden = true; }
+      }).catch(() => { const sec = document.getElementById("plans"); if (sec) sec.hidden = true; });
+  }
   /* giá Supreme: đọc bảng công khai supreme_offer; lỗi thì giữ giá mặc định ghi sẵn trong trang */
   const plans = $$("[data-usd]");
   if (plans.length) {

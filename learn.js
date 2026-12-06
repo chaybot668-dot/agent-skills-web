@@ -14,14 +14,14 @@
   const T = {
     vi: {
       title: "Lớp học Supreme", sub: "Học qua video do đội ngũ ADMIN thực hiện. Mỗi bài một ý chính, học đều để thành thói quen.", back: "← Về Supreme Lounge", loading: "Đang tải…", err: "Không tải được lớp học. Vui lòng tải lại trang.",
-      tLearn: "Lớp học", tExp: "Cấp & EXP", tComm: "Cộng đồng",
+      tLearn: "Lớp học", tExp: "Cấp & EXP", tComm: "Cộng đồng", sbHome: "Trang chủ", sbCont: "Học tiếp", sbCm: "CỘNG ĐỒNG", sbForum: "Thảo luận", sbChat: "Nhóm chat", sbLib: "Thư viện Academy", sbComp: "THI ĐUA", sbAcad: "Academy", sbUp: "Nâng cấp SUPREME", sbMem: "SUPREME", sbFree: "MIỄN PHÍ", sbBrand: "LỚP HỌC SUPREME",
       signIn: "Đăng nhập bằng Google", out: "Đăng xuất", join: "Mở khóa Supreme", plans: "Xem các gói Supreme",
       gm: "Chào buổi sáng", gn: "Chào buổi trưa", ga: "Chào buổi chiều", ge: "Chào buổi tối", guest: "bạn", welcome: "Chào mừng đến lớp học Supreme", welcomeD: "Xem thử các bài miễn phí ngay bây giờ. Đăng nhập để lưu tiến độ và nhận EXP.",
       prog: "Bạn đã hoàn thành {a}/{b} bài", cont: "HỌC TIẾP", start: "BẮT ĐẦU", contBtn: "Học tiếp", startBtn: "Bắt đầu học", review: "Xem lại từ đầu", allDone: "Bạn đã hoàn thành toàn bộ bài học hiện có. Hãy quay lại khi có bài mới.",
       sLevel: "LEVEL", sLessons: "BÀI HỌC", sHours: "GIỜ VIDEO", sNew: "BÀI MỚI 30 NGÀY", sLevelD: "Lộ trình theo cấp", sLessonsD: "Trong lộ trình", sHoursD: "Tổng thời lượng", sNewD: "Cập nhật liên tục",
       lvl: "Level {n}", lvlProg: "{a}/{b} bài", fresh: "Mới", done: "Đã học", free: "Miễn phí", pro: "SUPREME", min: "phút", empty: "Nội dung đang được chuẩn bị. Bài học đầu tiên sẽ xuất hiện ở đây.", emptyAdm: "Chưa có bài học nào. Thêm bài trong Quản trị > Bài học Supreme.", adm: "Quản lý bài học",
       markDone: "Đánh dấu đã học", markWait: "Xem thêm {s} giây để đánh dấu", markUndo: "Bỏ đánh dấu", next: "Bài tiếp theo", prev: "Bài trước", list: "Danh sách bài", vidErr: "Không mở được video này. Hãy tải lại trang hoặc báo quản trị viên.", draft: "Bản nháp", gotExp: "+{n} EXP",
-      upT: "Mở khoá trọn lộ trình", upD: "Còn {n} bài giá trị đang khóa. Mở khóa Supreme để xem tiếp, nhận EXP và vào cộng đồng.", upB: "Mở khóa ngay",
+      upP: "Gói 1 năm từ {a} (≈ {v} đ) · trọn đời {b}. Thanh toán QR, mở khóa tự động.", upT: "Mở khoá trọn lộ trình", upD: "Còn {n} bài giá trị đang khóa. Mở khóa Supreme để xem tiếp, nhận EXP và vào cộng đồng.", upB: "Mở khóa ngay",
       lkT: "Bài này dành cho thành viên Supreme", lkD: "Bạn đang xem thử miễn phí. Mở khóa Supreme để xem tiếp bài này và toàn bộ lộ trình.", lkG: "Đăng nhập để xem bài miễn phí này", lkB: "Mở khóa để xem tiếp",
       ck: "Bắt đầu hành trình", ck1: "Đăng nhập tài khoản", ck2: "Xem một bài học", ck3: "Hoàn thành một bài để nhận EXP", ck4: "Ghé khu thảo luận", ck5: "Mở khóa Supreme", ck6: "Vào nhóm chat Supreme", ckOf: "{a}/{b} bước",
       xT: "Cấp & EXP", xRank: "CẤP {n}", xTo: "Còn {n} EXP để lên cấp {m}", xMax: "Bạn đã đạt cấp cao nhất", xTotal: "Tổng EXP", xLad: "Các cấp", xHist: "Bài đã hoàn thành", xNone: "Chưa có bài nào hoàn thành. Học xong một bài để nhận EXP.", xNote: "EXP tính từ các bài bạn tự đánh dấu hoàn thành. Hãy học thật, đừng đánh dấu cho có.",
@@ -34,14 +34,14 @@
     },
     en: {
       title: "Supreme classroom", sub: "Learn through videos by the ADMIN team. One key idea per lesson; learn steadily until it becomes a habit.", back: "← Back to Supreme Lounge", loading: "Loading…", err: "Could not load the classroom. Please reload.",
-      tLearn: "Classroom", tExp: "Rank & EXP", tComm: "Community",
+      tLearn: "Classroom", tExp: "Rank & EXP", tComm: "Community", sbHome: "Home", sbCont: "Continue", sbCm: "COMMUNITY", sbForum: "Discussion", sbChat: "Group chat", sbLib: "Academy library", sbComp: "COMPETE", sbAcad: "Academy", sbUp: "Upgrade to SUPREME", sbMem: "SUPREME", sbFree: "FREE", sbBrand: "SUPREME CLASSROOM",
       signIn: "Sign in with Google", out: "Sign out", join: "Unlock Supreme", plans: "See the Supreme plans",
       gm: "Good morning", gn: "Good day", ga: "Good afternoon", ge: "Good evening", guest: "there", welcome: "Welcome to the Supreme classroom", welcomeD: "Try the free lessons right now. Sign in to save progress and earn EXP.",
       prog: "You have completed {a}/{b} lessons", cont: "CONTINUE", start: "START", contBtn: "Continue", startBtn: "Start learning", review: "Review from the start", allDone: "You have completed every available lesson. Come back when new ones arrive.",
       sLevel: "LEVELS", sLessons: "LESSONS", sHours: "HOURS OF VIDEO", sNew: "NEW IN 30 DAYS", sLevelD: "A path by level", sLessonsD: "In the path", sHoursD: "Total length", sNewD: "Updated regularly",
       lvl: "Level {n}", lvlProg: "{a}/{b} lessons", fresh: "New", done: "Done", free: "Free", pro: "SUPREME", min: "min", empty: "Content is being prepared. The first lesson will appear here.", emptyAdm: "No lessons yet. Add them in Admin > Supreme lessons.", adm: "Manage lessons",
       markDone: "Mark as done", markWait: "Watch {s} more seconds to mark", markUndo: "Undo", next: "Next lesson", prev: "Previous", list: "Lesson list", vidErr: "This video could not be opened. Reload or tell the admin.", draft: "Draft", gotExp: "+{n} EXP",
-      upT: "Unlock the full path", upD: "{n} valuable lessons are still locked. Unlock Supreme to keep watching, earn EXP and join the community.", upB: "Unlock now",
+      upP: "1-year plan from {a} (≈ {v} VND) · lifetime {b}. Pay by QR, unlocks automatically.", upT: "Unlock the full path", upD: "{n} valuable lessons are still locked. Unlock Supreme to keep watching, earn EXP and join the community.", upB: "Unlock now",
       lkT: "This lesson is for Supreme members", lkD: "You are previewing for free. Unlock Supreme to keep watching this lesson and the whole path.", lkG: "Sign in to watch this free lesson", lkB: "Unlock to keep watching",
       ck: "Start your journey", ck1: "Sign in", ck2: "Watch a lesson", ck3: "Finish a lesson to earn EXP", ck4: "Visit the discussion", ck5: "Unlock Supreme", ck6: "Join the Supreme chat", ckOf: "{a}/{b} steps",
       xT: "Rank & EXP", xRank: "RANK {n}", xTo: "{n} EXP to rank {m}", xMax: "You have reached the top rank", xTotal: "Total EXP", xLad: "Ranks", xHist: "Completed lessons", xNone: "No lesson completed yet. Finish one to earn EXP.", xNote: "EXP comes from lessons you mark as done yourself. Learn for real; do not tick boxes for show.",
@@ -82,7 +82,10 @@
   const mins = s => Math.max(1, Math.round((s || 0) / 60));
   const isFresh = l => Date.now() - new Date(l.created_at).getTime() < 30 * 864e5;
   const curId = () => { const m = /[#&]l=(\d+)/.exec(location.hash); return m ? Number(m[1]) : null; };
-  const curTab = () => { const m = /[#&]t=(exp|community)/.exec(location.hash); return m ? m[1] : "learn"; };
+  const curTab = () => { const m = /[#&]t=(exp|community|unlock)/.exec(location.hash); return m ? m[1] : "learn"; };
+  let offer = null;
+  const spCtx = () => ({ sb, session, lang, login: doLogin, reload: () => load() });
+  function doLogin() { try { sessionStorage.setItem("wc_after", "learn.html"); } catch (e) { } return sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.WC && WC.loginReturn ? WC.loginReturn("supreme") : location.href.split("#")[0] } }); }
   const byId = id => lessons.find(l => l.id === id);
   const flag = (k, v) => { try { if (v) localStorage.setItem("ln_" + k, "1"); else return localStorage.getItem("ln_" + k) === "1"; } catch (e) { } return false; };
   function nextTarget() {   // bài "học tiếp": mở gần nhất mà chưa xong, nếu không thì bài chưa xong đầu tiên
@@ -120,7 +123,7 @@
   function userName() { const u = session && session.user || {}, m = u.user_metadata || {}; return m.name || m.full_name || (u.email ? u.email.split("@")[0] : "") || t("guest"); }
   const dateLabel = () => new Date().toLocaleDateString(lang() === "vi" ? "vi-VN" : "en-GB", { weekday: "long", day: "2-digit", month: "2-digit" }).toUpperCase();
   const signBtn = () => `<button type="button" class="fm-btn fm-btn-gold" data-act="in">${esc(t("signIn"))}</button>`;
-  const unlockBtn = (k, cls) => `<a class="fm-btn ${cls || "fm-btn-gold"}" href="forum.html" data-unlock>${ICON.lock}${esc(t(k || "upB"))}</a>`;
+  const unlockBtn = (k, cls) => `<a class="fm-btn ${cls || "fm-btn-gold"}" href="#t=unlock" data-unlock>${ICON.lock}${esc(t(k || "upB"))}</a>`;
   function cardHtml(l) {
     const d = isDone(l.id), lk = !canWatch(l);
     return `<a class="ln-card${d ? " is-done" : ""}${lk ? " is-lk" : ""}" href="#l=${l.id}" data-l="${l.id}">${thumb(l)}<div class="ln-cb"><div class="ln-tags">${!l.published ? `<span class="ln-tag is-draft">${esc(t("draft"))}</span>` : ""}${lk ? `<span class="ln-tag is-pro">${esc(t("pro"))}</span>` : l.free && !ok ? `<span class="ln-tag is-free">${esc(t("free"))}</span>` : ""}${isFresh(l) ? `<span class="ln-tag is-new">${esc(t("fresh"))}</span>` : ""}${d ? `<span class="ln-tag is-done">${ICON.check}${esc(t("done"))}</span>` : ""}</div><h4>${esc(l.title)}</h4></div></a>`;
@@ -140,7 +143,8 @@
   }
   function upsell() {
     if (ok) return ""; const n = lessons.filter(l => !l.free).length; if (!n) return "";
-    return `<section class="ln-up"><span class="ln-up-i">${ICON.lock}</span><div><h3>${esc(t("upT"))}</h3><p>${esc(fill(t("upD"), { n }))}</p></div>${unlockBtn("upB")}</section>`;
+    const pr = offer && offer.open === true && Number(offer.usd_sp1) > 0 ? `<p class="ln-upp">${esc(fill(t("upP"), { a: "$" + Number(offer.usd_sp1).toLocaleString("en-US"), b: Number(offer.usd_spl) > 0 ? "$" + Number(offer.usd_spl).toLocaleString("en-US") : "—", v: Number(offer.rate) > 0 ? (Math.round(offer.usd_sp1 * offer.rate / 1000) * 1000).toLocaleString("vi-VN") : "…" }))}</p>` : "";
+    return `<section class="ln-up"><span class="ln-up-i">${ICON.lock}</span><div><h3>${esc(t("upT"))}</h3><p>${esc(fill(t("upD"), { n }))}</p>${pr}</div>${unlockBtn("upB")}</section>`;
   }
   function learnTab() {
     const total = lessons.length;
@@ -166,9 +170,32 @@
     const chatB = !ok ? unlockBtn("lkB") : chatOk ? `<a class="fm-btn fm-btn-gold" href="${esc(chatUrl)}" target="_blank" rel="noopener noreferrer" data-flag="chat">${esc(t("cChatB"))}</a>` : `<p class="ln-fine">${esc(t("cChatNone"))}</p>`;
     return `<section class="ln-comm"><h2 class="ln-h2">${esc(t("cT"))}</h2><p class="ln-hp">${esc(t("cD"))}</p><div class="ln-cms">${card(ICON.forum, t("cForum"), t("cForumD"), forumB, !ok)}${card(ICON.chat, t("cChat"), t("cChatD"), chatB, !ok)}</div></section>`;
   }
+
+  const HOMEI = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+  const BOOKI = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6v13.5" stroke="currentColor" stroke-width="1.8"/></svg>';
+  function sidebar(cur) {
+    const nt = session ? nextTarget() : null;
+    const it = (href, ic, label, on, extra, attrs) => `<a href="${href}" class="ln-sbi${on ? " is-cur" : ""}" ${on ? 'aria-current="page"' : ""} ${attrs || ""}>${ic}<span>${esc(label)}</span>${extra || ""}</a>`;
+    const nm = userName(), mem = ok ? t("sbMem") : t("sbFree");
+    return `<aside class="ln-sb" aria-label="${esc(t("title"))}"><div class="ln-sbb"><img src="img/logo-96.webp" alt="" width="26" height="40"><div><b>WISTONE</b><span>${esc(t("sbBrand"))}</span></div></div>
+      <nav class="ln-sbn"><div class="ln-sbg">
+        ${it("#", HOMEI, t("sbHome"), cur === "learn", "", 'data-tab="learn"')}
+        ${nt ? it("#l=" + nt.lesson.id, ICON.film, t("tLearn"), false, `<em class="ln-sbp">${esc(t("sbCont"))}</em>`, `data-l="${nt.lesson.id}"`) : ""}</div>
+        <p class="ln-sbh">${esc(t("sbCm"))}</p><div class="ln-sbg">
+        ${it("forum.html", ICON.forum, t("sbForum"), false, "", "")}
+        ${it("#t=community", ICON.chat, t("sbChat"), cur === "community", "", 'data-tab="community"')}
+        ${it("account.html", BOOKI, t("sbLib"), false, "", "")}</div>
+        <p class="ln-sbh">${esc(t("sbComp"))}</p><div class="ln-sbg">
+        ${it("#t=exp", ICON.spark, t("tExp"), cur === "exp", "", 'data-tab="exp"')}
+        </div></nav>
+      <div class="ln-sbf">${ok ? "" : `<a class="ln-sbup${cur === "unlock" ? " is-cur" : ""}" href="#t=unlock" data-unlock>${esc(t("sbUp"))}</a>`}
+        ${session ? `<div class="ln-sbu"><i>${esc(nm.charAt(0).toUpperCase())}</i><div><b>${esc(nm)}</b><span class="${ok ? "is-pro" : ""}">${esc(mem)}</span></div><button type="button" class="ln-sbo" data-act="out" aria-label="${esc(t("out"))}">⎋</button></div>${isAdm ? `<a class="ln-sba" href="manage.html">${esc(t("adm"))}</a>` : ""}` : `<button type="button" class="fm-btn fm-btn-gold ln-sbin" data-act="in">${esc(t("signIn"))}</button>`}</div></aside>`;
+  }
+  function shell(inner, cur) { return `<div class="ln-app">${sidebar(cur)}<div class="ln-am"><h1 class="fm-title ln-sr">${esc(t("title"))}</h1>${inner}</div></div>`; }
+  function unlockTab() { return `<section class="ln-unlock" aria-label="${esc(t("sbUp"))}"><div id="spJoin"></div></section>`; }
   function homeView() {
     const cur = curTab();
-    return `<div class="fm-wrap ln-wrap">${bg()}${head()}${tabs(cur)}${cur === "exp" ? expTab() : cur === "community" ? commTab() : learnTab()}${risk()}</div>`;
+    return `<div class="fm-wrap ln-wrap">${bg()}${shell((cur === "exp" ? expTab() : cur === "community" ? commTab() : cur === "unlock" ? unlockTab() : learnTab()) + risk(), cur)}</div>`;
   }
   function lessonView(l) {
     const lv = lessons.filter(x => x.level === l.level), i = lessons.findIndex(x => x.id === l.id), prev = lessons[i - 1], next = lessons[i + 1], d = isDone(l.id), watch = canWatch(l);
@@ -192,6 +219,7 @@
     if (state === "error") { root.innerHTML = `<div class="fm-wrap ln-wrap">${bg()}<p class="ln-empty">${esc(t("err"))}</p></div>`; return; }
     const id = curId(), l = id && byId(id);
     root.innerHTML = l ? lessonView(l) : homeView(); host.innerHTML = modalHtml();
+    if (!l && curTab() === "unlock" && window.WC && WC.supreme) WC.supreme.join(document.getElementById("spJoin"), spCtx());
     const c = $('[data-act="close"]', host); if (c) c.focus();
   }
 
@@ -210,7 +238,11 @@
       if (session) prog = new Map(((ps && ps.data) || []).map(p => [p.lesson_id, p]));
       if (ok && cs && cs.data) chatUrl = String(cs.data.value || "");
       state = "ready";
+      try { const o = await sb.from("supreme_offer").select("usd_sp1,usd_sp3,usd_spl,rate,open").eq("id", 1).maybeSingle(); offer = o && o.data || null; } catch (e) { offer = null; }
     } catch (e) { state = "error"; }
+    if (state === "ready" && /[?&]order=/.test(location.search) && window.WC && WC.supreme) {   // quay về từ thanh toán: hiện trạng thái và mở khóa tự động
+      history.replaceState(null, "", location.pathname + location.search + "#t=unlock"); await route(); WC.supreme.checkReturn(spCtx()); return;
+    }
     await route();
   }
   function startGate(l) {
@@ -249,7 +281,7 @@
   const onClick = e => {
     const a = e.target.closest("[data-act]"), act = a && a.dataset.act, fl = e.target.closest("[data-flag]");
     if (fl) flag(fl.dataset.flag, 1);
-    if (act === "in") sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.WC && WC.loginReturn ? WC.loginReturn("supreme") : location.href.split("#")[0] } });
+    if (act === "in") doLogin();
     else if (act === "out") sb.auth.signOut();
     else if (act === "done") toggleDone();
     else if (act === "close") closeModal();

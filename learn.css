@@ -148,3 +148,55 @@
 /* Tab EXP: bậc thang vàng gợi cảm giác lên cấp */
 .ln-xp{position:relative;overflow:hidden;isolation:isolate}
 .ln-xp::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/lux/stairs.webp) right bottom/cover no-repeat;opacity:.22;-webkit-mask-image:linear-gradient(90deg,transparent 35%,#000);mask-image:linear-gradient(90deg,transparent 35%,#000)}
+
+/* Khung ứng dụng: thanh bên trái như một lớp học thật (bố cục theo mẫu, màu và nội dung của WISTONE) */
+.ln-page .container{max-width:1360px}
+.ln-app{display:grid;grid-template-columns:1fr;gap:18px;margin-top:18px}
+.ln-am{min-width:0}
+.ln-sb{display:flex;flex-direction:column;gap:14px;padding:14px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(233,180,76,.22);box-shadow:0 30px 60px -40px rgba(0,0,0,.8)}
+.ln-sbb{display:flex;align-items:center;gap:10px;padding:4px 6px 10px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ln-sbb img{width:26px;height:auto}
+.ln-sbb b{display:block;font:800 .98rem/1.1 var(--display,inherit);letter-spacing:.14em;color:var(--tx)}
+.ln-sbb span{display:block;margin-top:3px;font:600 .62rem/1 var(--mono,monospace);letter-spacing:.16em;color:var(--s2)}
+.ln-sbn{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.ln-sbn::-webkit-scrollbar{display:none}
+.ln-sbg{display:flex;gap:6px}
+.ln-sbh{display:none;margin:12px 8px 2px;font:600 .64rem/1 var(--mono,monospace);letter-spacing:.18em;color:var(--tx3,rgba(243,236,223,.5))}
+.ln-sbi{flex:none;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;color:var(--tx2,rgba(243,236,223,.74))!important;text-decoration:none;font:600 .92rem/1 var(--sans,inherit);border:1px solid transparent;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.ln-sbi svg{flex:none;opacity:.85}
+.ln-sbi:hover{background:rgba(255,255,255,.07);color:var(--tx)!important;transform:translateX(2px)}
+.ln-sbi.is-cur{color:var(--tx)!important;background:linear-gradient(135deg,rgba(233,180,76,.2),rgba(124,58,237,.14));border-color:rgba(233,180,76,.45);box-shadow:0 10px 26px -16px rgba(233,180,76,.6)}
+.ln-sbi.is-cur svg{color:#e9b44c;opacity:1}
+.ln-sbp{margin-left:auto;padding:4px 8px;border-radius:99px;font:700 .62rem/1 var(--sans,inherit);color:#08060a;background:var(--foil)}
+.ln-sbf{display:none}
+@media(min-width:1000px){
+  .ln-app{grid-template-columns:260px 1fr;gap:22px;align-items:start}
+  .ln-sb{position:sticky;top:92px;max-height:calc(100vh - 110px);overflow:auto}
+  .ln-sbn{flex-direction:column;overflow:visible;gap:2px}.ln-sbg{flex-direction:column}
+  .ln-sbh{display:block}.ln-sbi{flex:auto}
+  .ln-sbf{display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+}
+.ln-sbup{display:block;padding:13px 14px;border-radius:12px;text-align:center;font:700 .92rem/1 var(--sans,inherit);color:#08060a!important;text-decoration:none;background:var(--foil);box-shadow:0 14px 30px -14px rgba(233,180,76,.8);transition:transform .25s,box-shadow .25s}
+.ln-sbup:hover{transform:translateY(-2px);box-shadow:0 20px 38px -14px rgba(233,180,76,.9)}
+.ln-sbu{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(8,6,10,.5)}
+.ln-sbu i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font:700 .9rem var(--display,inherit);font-style:normal;color:#08060a;background:var(--foil)}
+.ln-sbu b{display:block;font:600 .86rem/1.2 var(--sans,inherit);color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:128px}
+.ln-sbu span{font:700 .6rem/1 var(--mono,monospace);letter-spacing:.14em;color:var(--tx3,rgba(243,236,223,.5))}.ln-sbu span.is-pro{color:#e9b44c}
+.ln-sbo{margin-left:auto;background:none;border:0;color:var(--tx2);font-size:1.1rem;cursor:pointer;padding:6px;border-radius:8px}.ln-sbo:hover{background:rgba(255,255,255,.08)}
+.ln-sba{font:600 .8rem var(--sans,inherit);color:var(--s2)!important;text-align:center}
+.ln-sbin{width:100%}
+@media(max-width:999px){.ln-sbf{display:none}.ln-sbb{display:none}.ln-sb{padding:8px}}
+.ln-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.ln-page .container{max-width:1420px}
+.ln-wrap.fm-wrap{padding:clamp(10px,1.4vw,16px)}
+.ln-sbi svg{width:20px;height:20px}
+.ln-sbi .ln-sbp{margin-left:auto;font-style:normal;color:#08060a!important;-webkit-text-fill-color:#08060a}
+.ln-sbi{min-height:44px}
+.ln-wrap.fm-wrap{max-width:1360px;width:100%;margin-inline:auto}
+.ln-app{grid-template-columns:minmax(0,1fr)}.ln-sb{min-width:0}
+@media(min-width:1000px){.ln-app{grid-template-columns:260px minmax(0,1fr)}}
+@media(max-width:999px){.ln-sbp{display:none}}
+
+/* Mở khóa ngay trong lớp học: bảng gói + thanh toán QR của Supreme */
+.ln-unlock{margin-top:4px}
+.ln-upp{margin:8px 0 0;font:600 .86rem/1.4 var(--sans,inherit);color:var(--s2)}
+.ln-sbup.is-cur{box-shadow:0 0 0 2px rgba(255,255,255,.55),0 14px 30px -14px rgba(233,180,76,.9)}

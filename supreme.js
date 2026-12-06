@@ -117,6 +117,7 @@
     if (!ctx.session) { ctx.login && ctx.login(); return; }
     if (!ack) { err = t("ackNeed"); render(); const a = host && host.querySelector(".sp-ack"); if (a) a.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
     busy = id; render();
+    try { sessionStorage.setItem("wc_after", /learn\.html$/.test(location.pathname) ? "learn.html" : "forum.html"); } catch (e2) { }
     try {
       const { data, error } = await sbOf().functions.invoke("create-payment", { body: { item: id, voucher: vch.applied || undefined } });
       if (error || !data || !data.checkoutUrl) {
