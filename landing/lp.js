@@ -29,6 +29,21 @@
       c.addEventListener("pointerleave", () => { c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); });
     });
   }
+  /* máy tính lãi kép: chỉ là phép tính minh họa theo số người dùng nhập, không gửi đi đâu */
+  const cc = document.getElementById("lpCalc");
+  if (cc) {
+    const g = id => document.getElementById(id), vi = () => document.documentElement.lang === "vi";
+    const nf = n => Math.round(n).toLocaleString(vi() ? "vi-VN" : "en-US");
+    const calc = () => {
+      const p = Math.max(0, +g("cPrin").value || 0), a = Math.max(0, +g("cAdd").value || 0), r = Math.min(60, Math.max(0, +g("cRate").value || 0)) / 100, y = Math.min(60, Math.max(0, Math.round(+g("cYrs").value || 0)));
+      const i = r / 12; let v = p; for (let k = 0; k < y * 12; k++) v = v * (1 + i) + a;
+      const put = p + a * y * 12;
+      g("cOut").textContent = nf(v); g("cIn").textContent = nf(put); g("cGain").textContent = nf(Math.max(0, v - put));
+      g("cBar").style.width = (v > 0 ? Math.max(0, Math.min(100, (v - put) / v * 100)) : 0).toFixed(1) + "%";
+    };
+    cc.addEventListener("input", calc); calc();
+    new MutationObserver(calc).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  }
   const sticky = $(".lp-sticky"), hero = $(".lp-hero");
   if (sticky && hero && "IntersectionObserver" in window) new IntersectionObserver(es => sticky.classList.toggle("is-on", !es[0].isIntersecting)).observe(hero);
 

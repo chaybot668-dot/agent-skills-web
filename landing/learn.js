@@ -14,7 +14,7 @@
   const T = {
     vi: {
       title: "Lớp học Supreme", sub: "Học qua video do đội ngũ ADMIN thực hiện. Mỗi bài một ý chính, học đều để thành thói quen.", back: "← Về Supreme Lounge", loading: "Đang tải…", err: "Không tải được lớp học. Vui lòng tải lại trang.",
-      tLearn: "Lớp học", tExp: "Cấp & EXP", tComm: "Cộng đồng",
+      tLearn: "Lớp học", tExp: "Cấp & EXP", tComm: "Cộng đồng", sbHome: "Trang chủ", sbCont: "Học tiếp", sbCm: "CỘNG ĐỒNG", sbForum: "Thảo luận", sbChat: "Nhóm chat", sbLib: "Thư viện", sbComp: "THI ĐUA", sbAcad: "Academy", sbUp: "Nâng cấp SUPREME", sbMem: "SUPREME", sbFree: "MIỄN PHÍ", sbBrand: "LỚP HỌC SUPREME",
       signIn: "Đăng nhập bằng Google", out: "Đăng xuất", join: "Mở khóa Supreme", plans: "Xem các gói Supreme",
       gm: "Chào buổi sáng", gn: "Chào buổi trưa", ga: "Chào buổi chiều", ge: "Chào buổi tối", guest: "bạn", welcome: "Chào mừng đến lớp học Supreme", welcomeD: "Xem thử các bài miễn phí ngay bây giờ. Đăng nhập để lưu tiến độ và nhận EXP.",
       prog: "Bạn đã hoàn thành {a}/{b} bài", cont: "HỌC TIẾP", start: "BẮT ĐẦU", contBtn: "Học tiếp", startBtn: "Bắt đầu học", review: "Xem lại từ đầu", allDone: "Bạn đã hoàn thành toàn bộ bài học hiện có. Hãy quay lại khi có bài mới.",
@@ -34,7 +34,7 @@
     },
     en: {
       title: "Supreme classroom", sub: "Learn through videos by the ADMIN team. One key idea per lesson; learn steadily until it becomes a habit.", back: "← Back to Supreme Lounge", loading: "Loading…", err: "Could not load the classroom. Please reload.",
-      tLearn: "Classroom", tExp: "Rank & EXP", tComm: "Community",
+      tLearn: "Classroom", tExp: "Rank & EXP", tComm: "Community", sbHome: "Home", sbCont: "Continue", sbCm: "COMMUNITY", sbForum: "Discussion", sbChat: "Group chat", sbLib: "Library", sbComp: "COMPETE", sbAcad: "Academy", sbUp: "Upgrade to SUPREME", sbMem: "SUPREME", sbFree: "FREE", sbBrand: "SUPREME CLASSROOM",
       signIn: "Sign in with Google", out: "Sign out", join: "Unlock Supreme", plans: "See the Supreme plans",
       gm: "Good morning", gn: "Good day", ga: "Good afternoon", ge: "Good evening", guest: "there", welcome: "Welcome to the Supreme classroom", welcomeD: "Try the free lessons right now. Sign in to save progress and earn EXP.",
       prog: "You have completed {a}/{b} lessons", cont: "CONTINUE", start: "START", contBtn: "Continue", startBtn: "Start learning", review: "Review from the start", allDone: "You have completed every available lesson. Come back when new ones arrive.",
@@ -166,9 +166,31 @@
     const chatB = !ok ? unlockBtn("lkB") : chatOk ? `<a class="fm-btn fm-btn-gold" href="${esc(chatUrl)}" target="_blank" rel="noopener noreferrer" data-flag="chat">${esc(t("cChatB"))}</a>` : `<p class="ln-fine">${esc(t("cChatNone"))}</p>`;
     return `<section class="ln-comm"><h2 class="ln-h2">${esc(t("cT"))}</h2><p class="ln-hp">${esc(t("cD"))}</p><div class="ln-cms">${card(ICON.forum, t("cForum"), t("cForumD"), forumB, !ok)}${card(ICON.chat, t("cChat"), t("cChatD"), chatB, !ok)}</div></section>`;
   }
+
+  const HOMEI = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+  const BOOKI = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6v13.5" stroke="currentColor" stroke-width="1.8"/></svg>';
+  function sidebar(cur) {
+    const nt = session ? nextTarget() : null;
+    const it = (href, ic, label, on, extra, attrs) => `<a href="${href}" class="ln-sbi${on ? " is-cur" : ""}" ${on ? 'aria-current="page"' : ""} ${attrs || ""}>${ic}<span>${esc(label)}</span>${extra || ""}</a>`;
+    const nm = userName(), mem = ok ? t("sbMem") : t("sbFree");
+    return `<aside class="ln-sb" aria-label="${esc(t("title"))}"><div class="ln-sbb"><img src="img/logo-96.webp" alt="" width="26" height="40"><div><b>WISTONE</b><span>${esc(t("sbBrand"))}</span></div></div>
+      <nav class="ln-sbn"><div class="ln-sbg">
+        ${it("#", HOMEI, t("sbHome"), cur === "learn", "", 'data-tab="learn"')}
+        ${nt ? it("#l=" + nt.lesson.id, ICON.film, t("tLearn"), false, `<em class="ln-sbp">${esc(t("sbCont"))}</em>`, `data-l="${nt.lesson.id}"`) : ""}</div>
+        <p class="ln-sbh">${esc(t("sbCm"))}</p><div class="ln-sbg">
+        ${it("forum.html", ICON.forum, t("sbForum"), false, "", "")}
+        ${it("#t=community", ICON.chat, t("sbChat"), cur === "community", "", 'data-tab="community"')}
+        ${it("library.html", BOOKI, t("sbLib"), false, "", "")}</div>
+        <p class="ln-sbh">${esc(t("sbComp"))}</p><div class="ln-sbg">
+        ${it("#t=exp", ICON.spark, t("tExp"), cur === "exp", "", 'data-tab="exp"')}
+        ${it("account.html", ICON.stack, t("sbAcad"), false, "", "")}</div></nav>
+      <div class="ln-sbf">${ok ? "" : `<a class="ln-sbup" href="forum.html" data-unlock>${esc(t("sbUp"))}</a>`}
+        ${session ? `<div class="ln-sbu"><i>${esc(nm.charAt(0).toUpperCase())}</i><div><b>${esc(nm)}</b><span class="${ok ? "is-pro" : ""}">${esc(mem)}</span></div><button type="button" class="ln-sbo" data-act="out" aria-label="${esc(t("out"))}">⎋</button></div>${isAdm ? `<a class="ln-sba" href="manage.html">${esc(t("adm"))}</a>` : ""}` : `<button type="button" class="fm-btn fm-btn-gold ln-sbin" data-act="in">${esc(t("signIn"))}</button>`}</div></aside>`;
+  }
+  function shell(inner, cur) { return `<div class="ln-app">${sidebar(cur)}<div class="ln-am"><h1 class="fm-title ln-sr">${esc(t("title"))}</h1>${inner}</div></div>`; }
   function homeView() {
     const cur = curTab();
-    return `<div class="fm-wrap ln-wrap">${bg()}${head()}${tabs(cur)}${cur === "exp" ? expTab() : cur === "community" ? commTab() : learnTab()}${risk()}</div>`;
+    return `<div class="fm-wrap ln-wrap">${bg()}${shell((cur === "exp" ? expTab() : cur === "community" ? commTab() : learnTab()) + risk(), cur)}</div>`;
   }
   function lessonView(l) {
     const lv = lessons.filter(x => x.level === l.level), i = lessons.findIndex(x => x.id === l.id), prev = lessons[i - 1], next = lessons[i + 1], d = isDone(l.id), watch = canWatch(l);
