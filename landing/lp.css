@@ -224,3 +224,8 @@ html[data-theme=light] .lp-hero-art{opacity:.16}
 html[data-theme=light] .lp-doc{background:#fff}
 html[data-theme=light] .lp-doc i{color:#064e3b;background:#d3f9e6}
 @media(prefers-reduced-motion:reduce){.lp-lx,.lp-lx img,.lp-doc{transition:none}}
+/* Bậc thang vàng: ảnh nền khối kêu gọi cuối trang Supreme */
+.lp-final-b.has-art{overflow:hidden;isolation:isolate}
+.lp-final-b.has-art::before{content:"";position:absolute;top:0;bottom:0;right:2%;width:30%;z-index:-1;background:url(img/lux/stairs.webp) center/cover no-repeat;opacity:.85;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%,#000 60%,transparent);mask-image:linear-gradient(90deg,transparent,#000 40%,#000 60%,transparent)}
+@media(max-width:760px){.lp-final-b.has-art::before{inset:0;width:auto;right:0;background:url(img/lux/stairs.webp) center bottom/cover no-repeat;opacity:.3;-webkit-mask-image:none;mask-image:none}}
+html[data-theme=light] .lp-final-b.has-art::before{opacity:.14}

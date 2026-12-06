@@ -145,3 +145,6 @@
 .ln-hero>*{position:relative;z-index:1}
 .ln-hi{text-shadow:0 2px 24px rgba(0,0,0,.6)}
 @media(max-width:899px){.ln-hero::before{opacity:.2;background-position:center}}
+/* Tab EXP: bậc thang vàng gợi cảm giác lên cấp */
+.ln-xp{position:relative;overflow:hidden;isolation:isolate}
+.ln-xp::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/lux/stairs.webp) right bottom/cover no-repeat;opacity:.22;-webkit-mask-image:linear-gradient(90deg,transparent 35%,#000);mask-image:linear-gradient(90deg,transparent 35%,#000)}
