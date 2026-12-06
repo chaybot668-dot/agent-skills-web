@@ -4,7 +4,10 @@
   "use strict";
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const app = document.documentElement.dataset.app || "";   // trang ứng dụng của khu này
-  if (app && (/[?&](order|code|error|error_description)=/.test(location.search) || /access_token|refresh_token/.test(location.hash))) { location.replace(app + location.search + location.hash); return; }
+  if (app && (/[?&](order|code|error|error_description)=/.test(location.search) || /access_token|refresh_token/.test(location.hash))) {
+    let dest = app; try { const w = sessionStorage.getItem("wc_after"); if (app === "forum.html" && /^(forum|learn)\.html$/.test(w || "")) dest = w; sessionStorage.removeItem("wc_after"); } catch (e) { }
+    location.replace(dest + location.search + location.hash); return;
+  }
 
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const items = $$("[data-rv]");
@@ -51,6 +54,23 @@
   if (top) { addEventListener("scroll", () => top.classList.toggle("is-on", scrollY > 900), { passive: true }); top.addEventListener("click", () => scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" })); }
   function countUp(el, to, pre) { if (reduce || !("requestAnimationFrame" in window)) { el.textContent = pre + to.toLocaleString("en-US"); return; } const t0 = performance.now(), from = Math.round(to * .6); (function f(t) { const k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3); el.textContent = pre + Math.round(from + (to - from) * e).toLocaleString("en-US"); if (k < 1) requestAnimationFrame(f); })(t0); }
 
+  /* giá Academy: đọc bảng công khai offer (cùng nguồn với trang thành viên). Lỗi hoặc thiếu giá thì ẩn thẻ, không hiện số đoán */
+  const acp = $$("[data-ac]");
+  if (acp.length) {
+    const num = n => Number.isFinite(+n) && +n > 0 ? +n : 0;
+    fetch("https://qgmobyxanpfoclgpfwvm.supabase.co/rest/v1/offer?select=*&id=eq.1", { headers: { apikey: "sb_publishable_IWf00NPmxrOtepvJa9GQag_FQOj5-71" } })
+      .then(r => r.ok ? r.json() : Promise.reject()).then(rows => {
+        const o = rows && rows[0]; if (!o) return; const vi = document.documentElement.lang === "vi";
+        acp.forEach(c => {
+          const id = c.dataset.ac, sale = num(o["price_" + id + "_sale"]), list = num(o["price_" + id + "_list"]), usd = num(o["usd_" + id + "_sale"]), usdl = num(o["usd_" + id + "_list"]);
+          const useUsd = !vi && usd > 0, s = useUsd ? usd : sale, l = useUsd ? usdl : list; if (!s) return;
+          const f = n => useUsd ? "$" + n.toLocaleString("en-US") : n.toLocaleString("vi-VN") + " đ";
+          $$("[data-acp]", c).forEach(b => b.textContent = f(s)); $$("[data-acl]", c).forEach(b => b.textContent = l > s ? f(l) : "");
+          c.hidden = false;
+        });
+        if (!acp.some(c => !c.hidden)) { const sec = document.getElementById("plans"); if (sec) sec.hidden = true; }
+      }).catch(() => { const sec = document.getElementById("plans"); if (sec) sec.hidden = true; });
+  }
   /* giá Supreme: đọc bảng công khai supreme_offer; lỗi thì giữ giá mặc định ghi sẵn trong trang */
   const plans = $$("[data-usd]");
   if (plans.length) {

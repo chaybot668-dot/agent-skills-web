@@ -195,3 +195,8 @@
 .ln-app{grid-template-columns:minmax(0,1fr)}.ln-sb{min-width:0}
 @media(min-width:1000px){.ln-app{grid-template-columns:260px minmax(0,1fr)}}
 @media(max-width:999px){.ln-sbp{display:none}}
+
+/* Mở khóa ngay trong lớp học: bảng gói + thanh toán QR của Supreme */
+.ln-unlock{margin-top:4px}
+.ln-upp{margin:8px 0 0;font:600 .86rem/1.4 var(--sans,inherit);color:var(--s2)}
+.ln-sbup.is-cur{box-shadow:0 0 0 2px rgba(255,255,255,.55),0 14px 30px -14px rgba(233,180,76,.9)}

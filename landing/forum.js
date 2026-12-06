@@ -267,7 +267,7 @@
     }
     state = "ready"; paint();
   }
-  async function login() { err = ""; const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.WC && WC.loginReturn ? WC.loginReturn("supreme") : new URL(AUTH.redirectPath, location.href).href } }); if (error) { err = error.message; paint(); } }
+  async function login() { err = ""; try { sessionStorage.setItem("wc_after", "forum.html"); } catch (e) { } const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.WC && WC.loginReturn ? WC.loginReturn("supreme") : new URL(AUTH.redirectPath, location.href).href } }); if (error) { err = error.message; paint(); } }
 
   async function markRead(id) {   // mở bài được gắn tag thì hết nhắc
     if (!isUnread(id)) return;
