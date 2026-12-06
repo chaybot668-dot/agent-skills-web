@@ -188,3 +188,9 @@
 @media(max-width:560px){.fm-imgs.n3{grid-template-columns:repeat(2,1fr)}.fm-admin-comp{padding:14px}.fm-tagged{padding:14px}}
 @keyframes fmAdm{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
 @media(prefers-reduced-motion:reduce){.fm-badge.fm-adm,.fm-adm-big,.fm-tagged{animation:none!important}.fm-img img{transition:none}}
+
+.fm-class{display:flex;align-items:center;gap:14px;margin:16px 0 0;padding:14px 18px;border-radius:14px;text-decoration:none;color:var(--tx);background:linear-gradient(100deg,rgba(124,58,237,.22),rgba(233,180,76,.14));border:1px solid rgba(233,180,76,.4);box-shadow:0 14px 34px -20px rgba(233,180,76,.5);transition:transform .25s,box-shadow .25s}
+.fm-class:hover{transform:translateY(-2px);box-shadow:0 20px 44px -18px rgba(233,180,76,.65)}
+.fm-class-i{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;color:var(--ink);background:var(--foil)}
+.fm-class b{display:block;font:700 1rem/1.2 var(--display,inherit)}.fm-class small{display:block;margin-top:3px;color:var(--tx2);font-size:.82rem}
+.fm-class em{margin-left:auto;font-style:normal;font-size:1.3rem;color:var(--s2)}

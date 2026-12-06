@@ -57,6 +57,7 @@
     const p = path.replace(/^\//, "");
     if (area !== "academy" && p === "account.html") return areaUrl("academy");
     if (area !== "supreme" && p === "forum.html") return areaUrl("supreme");
+    if (area !== "supreme" && p === "learn.html") return origin("supreme") + "/learn.html";
     if (inCore && /^(library|rankings|privacy|terms)\.html$/.test(p)) return mainBase() + "/" + p;   // trang công khai không nằm ở academy/supreme
     return "";
   };

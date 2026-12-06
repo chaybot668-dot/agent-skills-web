@@ -17,12 +17,12 @@
   const CATS = [["foundation", "Nền tảng"], ["strategy", "Chiến lược"], ["risk", "Quản trị rủi ro"], ["tools", "Công cụ và mẫu biểu"]];
   const LEVELS = [["beginner", "Cơ bản"], ["intermediate", "Trung cấp"], ["advanced", "Nâng cao"]];
   const catName = v => (CATS.find(c => c[0] === v) || [, v || ""])[1];
-  const TABS = [["overview", "Tổng quan"], ["docs", "Tài liệu"], ["offer", "Giá và khuyến mãi"], ["members", "Khách và quyền"], ["orders", "Đơn hàng"], ["vouchers", "Mã giảm giá"]];
+  const TABS = [["overview", "Tổng quan"], ["docs", "Tài liệu"], ["offer", "Giá và khuyến mãi"], ["members", "Khách và quyền"], ["orders", "Đơn hàng"], ["lessons", "Bài học Supreme"], ["vouchers", "Mã giảm giá"]];
   const STATUS = { PAID: "Đã trả", PENDING: "Chờ trả", CREATE_FAILED: "Tạo đơn lỗi", AMOUNT_MISMATCH: "Lệch tiền" };
 
   if (!window.supabase) { root.innerHTML = `<div class="mb-box"><p>Không tải được thư viện Supabase.</p></div>`; return; }
   const sb = window.supabase.createClient(AUTH.url, AUTH.anonKey, { auth: Object.assign({ persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }, window.WC && WC.authStorage ? { storage: WC.authStorage } : {}) });
-  let session = null, isAdmin = false, tab = "overview", products = [], orders = [], members = [], waitlist = [], offer = null, stats = null, claimed = null, vouchers = null;
+  let session = null, isAdmin = false, tab = "overview", products = [], orders = [], members = [], waitlist = [], offer = null, stats = null, claimed = null, lessons = null, vouchers = null, chatUrl = "";
   let msg = null, busy = false, pdfjs = null, editId = null, dFilter = "all", dQ = "", oFilter = "all";
 
   const note = (type, text) => { msg = { type, text }; const m = $("#adMsg"); if (m) { m.className = "ad-msg is-" + type; m.textContent = text; m.hidden = false; m.scrollIntoView({ block: "nearest", behavior: "smooth" }); } };
@@ -91,7 +91,7 @@
       <form id="adGrant" class="ad-form ad-inline" novalidate><label>Email khách<input type="email" id="gEmail" required></label><label>Quyền<select id="gProd">${grantOpts}</select></label><label>Số ngày (trống = vĩnh viễn)<input type="number" id="gDays" min="1" placeholder="90 hoặc 365 cho gói"></label><button type="submit" class="btn btn-primary">Cấp quyền</button></form>
       <p class="mb-fine">Khách phải đăng nhập Google ít nhất một lần để có tài khoản.</p>
       <h2 class="mb-h2">Danh sách chờ thanh toán quốc tế (${waitlist.length})</h2>${waitlist.length ? `<div class="ad-tw" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="ad-t"><thead><tr><th>Email</th><th>Gói quan tâm</th><th>Đăng ký lúc</th></tr></thead><tbody>${waitlist.map(w => `<tr><td>${esc(w.email)}</td><td>${esc({ m3: "3 tháng", m6: "6 tháng", y1: "12 tháng" }[w.plan] || w.plan)}</td><td>${esc(dt(w.created_at))}</td></tr>`).join("")}</tbody></table></div>` : `<p class="mb-empty">Chưa có ai.</p>`}
-      <h2 class="mb-h2">Quyền đã cấp (${members.length})</h2>${members.length ? `<div class="ad-tw" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="ad-t"><thead><tr><th>Email</th><th>Quyền</th><th>Nguồn</th><th>Hết hạn</th><th>Ngày cấp</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="mb-empty">Chưa có quyền nào được cấp.</p>`}`;
+      <h2 class="mb-h2">Quyền đã cấp (${members.length})</h2>${members.length ? `<div class="ad-tw" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="ad-t"><thead><tr><th>Email</th><th>Quyền</th><th>Quyền xem · EXP</th><th>Hết hạn</th><th>Ngày cấp</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="mb-empty">Chưa có quyền nào được cấp.</p>`}`;
   }
   /* ---------- MÃ GIẢM GIÁ ---------- */
   function vVouchers() {
@@ -137,6 +137,64 @@
     if (r.error) return note("err", /duplicate|unique|23505/i.test(r.error.message) ? "Mã này đã tồn tại." : "Không tạo được mã: " + r.error.message);
     msg = { type: "ok", text: `Đã tạo mã ${code}.` }; await load();
   }
+  /* ---------- BÀI HỌC VIDEO SUPREME ---------- */
+  function vLessons() {
+    if (lessons === null) return `<h2 class="mb-h2 sr-only">Bài học Supreme</h2><p class="ad-msg is-warn">Chưa có bảng bài học: hãy chạy supabase/schema-v22-supreme-learn.sql trong SQL Editor, rồi tải lại trang.</p>`;
+    const rows = lessons.map(l => `<tr><td>${l.level}.${l.pos}</td><td><b>${esc(l.title)}</b></td><td>${l.free ? "Miễn phí xem thử" : "Chỉ Supreme"} · ${l.exp} EXP</td><td>${l.duration_s ? Math.round(l.duration_s / 60) + " phút" : ""}</td><td><span class="ad-st ${l.published ? "st-PAID" : "st-PENDING"}">${l.published ? "Đang hiện" : "Bản nháp"}</span></td><td><button type="button" class="btn btn-ghost" data-lpub="${l.id}">${l.published ? "Ẩn" : "Hiện"}</button> <button type="button" class="btn btn-ghost" data-lfree="${l.id}">${l.free ? "Khóa lại" : "Cho xem thử"}</button> <button type="button" class="btn btn-ghost" data-ldel="${l.id}">Xóa</button></td></tr>`).join("");
+    return `<h2 class="mb-h2">Bài học video Supreme (${lessons.length})</h2><p class="mb-fine">Mọi người xem được tên bài và lộ trình tại learn.html; video của bài khóa chỉ thành viên Supreme còn hạn xem được, bài "Miễn phí xem thử" thì ai đăng nhập cũng xem. Bài ở trạng thái Bản nháp chỉ admin thấy. Video nên đặt YouTube "Không công khai" hoặc Vimeo rồi dán đường dẫn vào ô bên dưới.</p>
+      <form class="ad-form" id="adLesson" novalidate><div class="ad-two"><label>Level (1 đến 20)<input id="lLv" type="number" min="1" max="20" value="1"></label><label>Thứ tự trong level (nhỏ hiện trước)<input id="lPos" type="number" min="0" value="${(lessons.filter(x => x.level === 1).length + 1)}"></label></div>
+        <label>Tiêu đề bài<input id="lTitle" maxlength="160" placeholder="Ví dụ: Dùng indicator tìm vùng giá trị"></label>
+        <label>Mô tả ngắn (không bắt buộc)<textarea id="lSum" rows="3" maxlength="1200"></textarea></label>
+        <div class="ad-two"><label>Nguồn video<select id="lProv"><option value="youtube">YouTube (dán đường dẫn hoặc mã)</option><option value="vimeo">Vimeo (dán đường dẫn hoặc số)</option><option value="storage">Kho riêng supreme-videos (đường dẫn tệp)</option></select></label><label>Đường dẫn / mã video<input id="lRef" maxlength="300" placeholder="https://youtu.be/..."></label></div>
+        <div class="ad-two"><label>Thời lượng (phút)<input id="lMin" type="number" min="0" max="600" value="10"></label><label>EXP khi học xong (0 đến 1000)<input id="lExp" type="number" min="0" max="1000" value="50"></label></div>
+        <div class="ad-two"><label class="ad-chk"><input id="lFree" type="checkbox"> Miễn phí xem thử (ai đăng nhập cũng xem)</label><label class="ad-chk"><input id="lPub" type="checkbox" checked> Hiện ngay</label></div>
+        <button type="submit" class="btn btn-primary">Thêm bài</button></form>
+      <form class="ad-form" id="adChat" novalidate><label>Link nhóm chat Supreme (Telegram, Zalo, Discord... chỉ thành viên còn hạn thấy)<input id="cUrl" maxlength="300" placeholder="https://t.me/+xxxx" value="${esc(chatUrl)}"></label><button type="submit" class="btn btn-primary">Lưu link nhóm chat</button></form>
+      ${lessons.length ? `<div class="ad-tw" tabindex="0" role="region" aria-label="Bảng bài học"><table class="ad-t"><thead><tr><th>Level.Số</th><th>Bài</th><th>Nguồn</th><th>Thời lượng</th><th>Trạng thái</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="mb-fine">Chưa có bài nào.</p>`}`;
+  }
+  function parseRef(prov, raw) {
+    raw = String(raw || "").trim();
+    if (prov === "youtube") { const m = /(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{6,20})/.exec(raw) || /^([\w-]{6,20})$/.exec(raw); return m ? m[1] : ""; }
+    if (prov === "vimeo") { const m = /vimeo\.com\/(?:.*\/)?(\d{5,12})/.exec(raw) || /^(\d{5,12})$/.exec(raw); return m ? m[1] : ""; }
+    return /^[\w\-./]{3,300}$/.test(raw) && !raw.includes("..") ? raw : "";
+  }
+  async function onLesson(e) {
+    e.preventDefault(); if (busy) return;
+    const prov = $("#lProv").value, ref = parseRef(prov, $("#lRef").value), title = $("#lTitle").value.trim(), lv = Number($("#lLv").value), pos = Number($("#lPos").value), min = Number($("#lMin").value || 0);
+    if (title.length < 3) return note("err", "Tiêu đề phải từ 3 ký tự.");
+    if (!ref) return note("err", prov === "youtube" ? "Chưa nhận ra mã YouTube. Hãy dán đường dẫn dạng https://youtu.be/xxxx." : prov === "vimeo" ? "Chưa nhận ra số Vimeo. Hãy dán đường dẫn dạng https://vimeo.com/123456789." : "Đường dẫn tệp không hợp lệ.");
+    if (!Number.isInteger(lv) || lv < 1 || lv > 20 || !Number.isInteger(pos) || pos < 0) return note("err", "Level từ 1 đến 20 và thứ tự là số nguyên không âm.");
+    const exp = Number($("#lExp").value); if (!Number.isInteger(exp) || exp < 0 || exp > 1000) return note("err", "EXP là số nguyên từ 0 đến 1000.");
+    busy = true;
+    const r = await sb.from("supreme_lessons").insert({ level: lv, pos, title, summary: $("#lSum").value.trim(), duration_s: Math.max(0, Math.min(36000, Math.round(min * 60))), free: $("#lFree").checked, exp, published: $("#lPub").checked }).select("id").single();
+    if (r.error || !r.data) { busy = false; return note("err", "Không thêm được bài: " + (r.error ? r.error.message : "")); }
+    const m = await sb.from("supreme_lesson_media").insert({ lesson_id: r.data.id, provider: prov, ref });
+    if (m.error) { await sb.from("supreme_lessons").delete().eq("id", r.data.id); busy = false; return note("err", "Không lưu được video: " + m.error.message); }
+    busy = false;
+    msg = { type: "ok", text: `Đã thêm bài "${title}".` }; await load();
+  }
+  async function lToggle(id) {
+    const l = (lessons || []).find(x => x.id === id); if (!l) return;
+    const r = await sb.from("supreme_lessons").update({ published: !l.published }).eq("id", id); if (r.error) return note("err", r.error.message);
+    msg = { type: "ok", text: l.published ? "Đã ẩn bài." : "Đã hiện bài." }; await load();
+  }
+  async function lFree(id) {
+    const l = (lessons || []).find(x => x.id === id); if (!l) return;
+    const r = await sb.from("supreme_lessons").update({ free: !l.free }).eq("id", id); if (r.error) return note("err", r.error.message);
+    msg = { type: "ok", text: l.free ? "Đã khóa lại bài (chỉ thành viên Supreme xem)." : "Đã cho xem thử miễn phí." }; await load();
+  }
+  async function onChat(e) {
+    e.preventDefault(); if (busy) return; const v = $("#cUrl").value.trim();
+    if (v && !/^https:\/\/[^\s]{4,290}$/i.test(v)) return note("err", "Link nhóm chat phải bắt đầu bằng https://");
+    busy = true; const r = await sb.from("supreme_settings").upsert({ key: "chat_url", value: v }, { onConflict: "key" }); busy = false;
+    if (r.error) return note("err", "Không lưu được: " + r.error.message);
+    msg = { type: "ok", text: v ? "Đã lưu link nhóm chat." : "Đã xóa link nhóm chat." }; await load();
+  }
+  async function lDel(id) {
+    const l = (lessons || []).find(x => x.id === id); if (!l || !confirm(`Xóa bài "${l.title}"? Tiến độ học của thành viên ở bài này cũng bị xóa. Không hoàn tác được.`)) return;
+    const r = await sb.from("supreme_lessons").delete().eq("id", id); if (r.error) return note("err", r.error.message);
+    msg = { type: "ok", text: "Đã xóa bài." }; await load();
+  }
   async function vToggle(code) {
     const v = (vouchers || []).find(x => x.code === code); if (!v) return;
     const r = await sb.from("vouchers").update({ active: !v.active }).eq("code", code);
@@ -172,7 +230,7 @@
   function view() {
     if (!session) return `<div class="mb-box"><h1 class="mb-h2">Quản trị</h1><p>Đăng nhập bằng tài khoản Google quản trị để tiếp tục.</p><button type="button" class="btn btn-primary btn-lg" id="adLogin">Đăng nhập bằng Google</button></div>`;
     if (!isAdmin) return `<div class="mb-box"><h1 class="mb-h2">Không có quyền</h1><p>Tài khoản <b>${esc(session.user.email)}</b> không phải quản trị viên.</p><button type="button" class="btn btn-ghost" id="adOut">Đăng xuất</button></div>`;
-    const body = { overview: vOverview, docs: vDocs, offer: vOffer, members: vMembers, orders: vOrders, vouchers: vVouchers }[tab]();
+    const body = { overview: vOverview, docs: vDocs, offer: vOffer, members: vMembers, orders: vOrders, vouchers: vVouchers, lessons: vLessons }[tab]();
     return `<div class="ad-top"><h1 class="mb-h2">Quản trị WISTONE</h1><div><span class="ad-who">${esc(session.user.email)}</span><button type="button" class="btn btn-ghost btn-sm" id="adOut">Đăng xuất</button></div></div>
       <nav class="ad-tabs" aria-label="Mục quản trị">${TABS.map(([k, l]) => `<button type="button" class="ad-tab${tab === k ? " on" : ""}" data-tab="${k}" aria-pressed="${tab === k}">${esc(l)}</button>`).join("")}</nav>
       <p id="adMsg" class="ad-msg${msg ? " is-" + msg.type : ""}" ${msg ? "" : "hidden"} role="status">${msg ? esc(msg.text) : ""}</p>
@@ -207,6 +265,11 @@
     on("#adVch", "submit", onVoucher);
     on("#vKind", "change", e => { const f = e.currentTarget.value === "fixed"; $("#vFixed").hidden = !f; $("#vPlans").hidden = f; $("#vValW").hidden = f; });
     on("[data-vtoggle]", "click", e => vToggle(e.currentTarget.dataset.vtoggle));
+    on("#adLesson", "submit", onLesson);
+    on("[data-lpub]", "click", e => lToggle(Number(e.currentTarget.dataset.lpub)));
+    on("#adChat", "submit", onChat);
+    on("[data-lfree]", "click", e => lFree(Number(e.currentTarget.dataset.lfree)));
+    on("[data-ldel]", "click", e => lDel(Number(e.currentTarget.dataset.ldel)));
     if (keep != null) { const q = $("#dQ"); if (q) q.setSelectionRange(keep, keep); }
   }
 
@@ -232,13 +295,17 @@
     if (session) {
       const r = await sb.rpc("is_admin"); isAdmin = !!(r && r.data === true);
       if (isAdmin) {
-        const [p, o, of, st, mb, cl, wl, vc] = await Promise.all([
+        const [p, o, of, st, mb, cl, wl, vc, lsn, cfg] = await Promise.all([
           sb.from("products").select("*").not("id", "in", "(plan-all,plan-forum)").order("sort", { ascending: true }),
           sb.from("orders").select("*").order("created_at", { ascending: false }).limit(200),
           sb.from("offer").select("*").eq("id", 1).maybeSingle(),
           sb.rpc("admin_stats"), sb.rpc("admin_members"), sb.rpc("offer_claimed"), sb.rpc("admin_waitlist"),
           sb.from("vouchers").select("*").order("created_at", { ascending: false }),
+          sb.from("supreme_lessons").select("*").order("level").order("pos").order("id"),
+          sb.from("supreme_settings").select("*").eq("key", "chat_url").maybeSingle(),
         ]);
+        chatUrl = cfg && !cfg.error && cfg.data && cfg.data.value || "";
+        lessons = lsn && !lsn.error && Array.isArray(lsn.data) ? lsn.data : null;
         vouchers = vc && !vc.error && Array.isArray(vc.data) ? vc.data : null;
         products = p.data || []; orders = o.data || []; offer = (of && of.data) || null;
         stats = st && !st.error ? st.data : null; members = mb && !mb.error && Array.isArray(mb.data) ? mb.data : [];

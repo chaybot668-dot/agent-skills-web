@@ -273,3 +273,18 @@ Tắt/bật mã tại trang quản trị > Mã giảm giá.
 5. Cấp tay (khách chuyển khoản trực tiếp): `select public.grant_supreme('email@gmail.com', 'sp1');` (sp1 | sp3 | spl).
 6. Mã giảm giá cho Supreme: cột `plans` của mã phải liệt kê rõ `sp1`, `sp3` hoặc `spl`.
 7. Các buổi hướng dẫn và chỉ báo được giao thủ công; hệ thống chỉ mở quyền vào Lounge.
+
+## 23. Lớp học video Supreme (learn.html): bài xem thử miễn phí, bài khóa, EXP, cộng đồng
+
+Người chưa trả tiền vào được learn.html: thấy lộ trình, bài miễn phí xem được (khi đăng nhập), bài khóa có ổ khóa và nhãn PRO, bấm vào sẽ thấy nút "Mở khóa" dẫn tới các gói Supreme. Thành viên Supreme còn hạn xem tất cả, nhận EXP, lên cấp, vào thảo luận và nhóm chat.
+
+1. Supabase > SQL Editor: dán và chạy toàn bộ `supabase/schema-v22-supreme-learn.sql` (chạy lại được, không xóa dữ liệu). Phải có v11 (diễn đàn) và v19 (Supreme) trước.
+2. Trang quản trị > tab "Bài học Supreme":
+   - Thêm bài: level, thứ tự, tiêu đề, mô tả, nguồn video (dán đường dẫn YouTube "Không công khai" hoặc Vimeo), thời lượng, EXP khi học xong.
+   - Tick "Miễn phí xem thử" cho những bài bạn muốn người chưa trả tiền xem. Nút "Cho xem thử / Khóa lại" đổi sau này. Bài "Bản nháp" chỉ admin thấy.
+   - Ô "Link nhóm chat": dán link Telegram/Zalo/Discord (phải bắt đầu bằng https). Chỉ thành viên còn hạn thấy link.
+3. Bảo mật: đường dẫn video nằm ở bảng riêng `supreme_lesson_media`; máy chủ chỉ trả về cho thành viên còn hạn hoặc cho bài miễn phí (khách phải đăng nhập). Người chưa trả tiền không lấy được video bài khóa dù mở công cụ nhà phát triển.
+4. Giới hạn cần biết:
+   - EXP và cấp tính từ các bài người học TỰ đánh dấu hoàn thành (nút chỉ mở sau một khoảng thời gian xem). Đây là cơ chế khuyến khích, không phải chấm điểm; không dùng EXP để trao thưởng có giá trị tiền.
+   - Video nhúng YouTube/Vimeo "Không công khai" vẫn có thể bị người có đường link chia sẻ lại. Cần chống tải/chia sẻ chặt hơn thì dùng host video có chữ ký (Bunny, Mux...), chưa làm.
+   - Kho riêng `supreme-videos` của Supabase giới hạn dung lượng mỗi tệp theo gói.
