@@ -145,6 +145,8 @@
   Object.assign(T.en, {"payDown": "Payment is temporarily unavailable. Please try again in a few minutes.", "fit_m3": "Try the whole library and see if it fits you.", "fit_m6": "Long enough to build a steady learning routine.", "fit_y1": "A full year to make it a habit, at the lowest price per month.", "rankOn": "{r} rank on your account", "saveMo": "Save {p}% per month vs the 3-month plan"});
   Object.assign(T.vi, {"rk_admin": "ADMIN", "adminT": "Quản trị viên", "adminD": "Toàn quyền: mọi tài liệu, diễn đàn, đơn hàng, thành viên và giá bán.", "adminPanel": "Bảng điều khiển", "adminPost": "Đăng bài mới", "adminForum": "Vào Supreme Lounge", "adminFull": "Bạn là ADMIN: toàn quyền với mọi phần của website, không giới hạn thời gian.", "tagged": "ADMIN đã gắn tag bạn trong {n} bài chưa xem", "taggedGo": "Xem ngay"});
   Object.assign(T.en, {"rk_admin": "ADMIN", "adminT": "Administrator", "adminD": "Full control: every document, the forum, orders, members and pricing.", "adminPanel": "Control panel", "adminPost": "Create a post", "adminForum": "Enter the Supreme Lounge", "adminFull": "You are the ADMIN: full control over every part of the website, with no time limit.", "tagged": "ADMIN tagged you in {n} unread post(s)", "taggedGo": "Read now"});
+  Object.assign(T.vi, {"goT": "Lớp học Supreme", "goD": "Học qua video do đội ngũ ADMIN thực hiện. Mỗi bài một ý chính, học đều để thành thói quen.", "goBtn": "Vào học", "goUp": "Nâng cấp SUPREME"});
+  Object.assign(T.en, {"goT": "Supreme classroom", "goD": "Learn through videos by the ADMIN team. One key idea per lesson; learn steadily until it becomes a habit.", "goBtn": "Start learning", "goUp": "Upgrade to SUPREME"});
   Object.assign(T.vi, {"spT": "Supreme Lounge", "spD": "Diễn đàn riêng: thông báo từ WISTONE CAPITAL và thảo luận giữa các thành viên Supreme.", "spEnter": "Vào Supreme Lounge", "spLocked": "Chỉ dành cho thành viên Supreme", "spLearn": "Xem chi tiết", "spPill": "Supreme"});
   Object.assign(T.en, {"spT": "Supreme Lounge", "spD": "A private forum: announcements from WISTONE CAPITAL and discussion between Supreme members.", "spEnter": "Enter the Supreme Lounge", "spLocked": "Reserved for Supreme members", "spLearn": "Learn more", "spPill": "Supreme"});
   Object.assign(T.vi, {"rk_none": "Khám phá", "rk_m3": "Bạc", "rk_m6": "Vàng", "rk_y1": "Kim cương", "rkMember": "Thành viên {r}", "rkExplorer": "Chưa có gói", "rkLadder": "Hạng thành viên", "rkDur_none": "Chưa có gói", "rkDur_m3": "3 tháng", "rkDur_m6": "6 tháng", "rkDur_y1": "12 tháng", "rkNext": "Hạng kế tiếp", "rkTop": "Bạn đang ở hạng cao nhất.", "rkHere": "Hạng của bạn", "rkNote": "Hạng thể hiện theo độ dài gói bạn đã mua. Mọi gói đều mở toàn bộ kho tài liệu.", "rkUp": "Nâng lên"});
@@ -491,7 +493,7 @@
   }
   function ladderHtml(cur) {
     if (cur === "admin") return "";
-    const steps = TIERS.filter(k => lang() === "en" || k !== "m6" || cur === "m6");   // bản tiếng Việt không bán gói 6 tháng nên không bày hạng Vàng, trừ khi bạn đang giữ
+    const steps = TIERS.filter(k => lang() === "en" || k !== "m6" || vi6 || cur === "m6");   // bản tiếng Việt chỉ bày hạng Vàng khi gói 6 tháng đang bán (giá 6 tháng có trong bảng offer) hoặc bạn đang giữ
     const ci = steps.indexOf(cur), next = steps[ci + 1];
     const li = steps.map((k, i) => `<li class="mb-step ${i < ci ? "is-done" : i === ci ? "is-on" : "is-up"}" data-t="${k}"${i === ci ? ' aria-current="step"' : ""}><span class="mb-step-g">${gem(k, 22)}</span><b>${esc(rkName(k))}</b><small>${esc(t("rkDur_" + k))}</small>${i === ci ? `<span class="mb-here">${esc(t("rkHere"))}</span>` : ""}</li>`).join("");
     const foot = next ? `<a class="mb-ladder-n" href="#mbPlans" data-t="${next}">${esc(t("rkNext"))}: <b>${esc(rkName(next))}</b> · ${esc(t("rkDur_" + next))} <span aria-hidden="true">→</span></a>` : `<p class="mb-ladder-n is-top" data-t="${cur}">${esc(t("rkTop"))}</p>`;
@@ -506,9 +508,11 @@
     if (!unreadTags.length) return "";
     return `<a class="mb-tagged" href="forum.html"><span class="mb-tag-i">@</span><span><b>${esc(fill(t("tagged"), { n: unreadTags.length }))}</b><small>${esc(unreadTags.slice(0, 3).map(u => u.title || "").join(" · "))}</small></span><span class="mb-tag-b">${esc(t("taggedGo"))} →</span></a>`;
   }
-  function supremeCard() {
+  function supremeCard() {   // khối "Vào học": mở lớp học Supreme (tên miền supreme); chưa có quyền thì có thêm nút nâng cấp, có quyền thì vào Lounge
     const on = hasForum();
-    return `<section class="mb-sec"><a class="mb-supreme${on ? " is-on" : ""}" href="forum.html"><span class="mb-sp-i">${CROWN}</span><span class="mb-sp-t"><b>${esc(t("spT"))}</b><small>${esc(on ? t("spD") : t("spLocked") + ". " + t("spD"))}</small></span><span class="mb-sp-b">${esc(on ? t("spEnter") : t("spLearn"))} →</span></a></section>`;
+    return `<section class="mb-sec mb-go" aria-labelledby="mbGoT"><div class="mb-go-c"><i class="mb-go-art" aria-hidden="true"></i><span class="mb-sp-i">${CROWN}</span>
+      <div class="mb-go-t"><p class="mb-go-k">SUPREME${on ? ` · <b>${esc(t("spPill"))}</b>` : ""}</p><h2 id="mbGoT">${esc(t("goT"))}</h2><p>${esc(t("goD"))}</p><p class="mb-go-s"><b>${esc(t("spT"))}</b> · ${esc(on ? t("spD") : t("spLocked") + ". " + t("spD"))}</p></div>
+      <div class="mb-go-b"><a class="btn btn-primary btn-lg" href="learn.html">${esc(t("goBtn"))} →</a>${on ? `<a class="btn btn-ghost" href="forum.html">${esc(t("spEnter"))}</a>` : `<a class="btn btn-ghost" href="learn.html#t=unlock">${CROWN} ${esc(t("goUp"))}</a>`}</div></div></section>`;
   }
   function memberView() {
     const email = session.user.email || "";
@@ -522,7 +526,7 @@
       <h1 class="sr-only">${esc(t("eyebrow"))}</h1>
       <header class="mb-top">${spark}<div class="mb-who"><span class="mb-av" aria-hidden="true">${esc(initial)}</span><div><p class="mb-hello">${esc(t("hello"))}</p><p class="mb-mail">${esc(email)}</p><p class="mb-rank" data-t="${tk}">${gem(tk, 16)}<span>${esc(tk === "none" ? t("rkExplorer") : tk === "admin" ? t("rk_admin") : fill(t("rkMember"), { r: rkName(tk) }))}</span></p>${hasForum() ? `<p class="mb-rank mb-rank-sp">${CROWN}<span>${esc(t("spPill"))}</span></p>` : ""}</div></div>
         <div class="mb-stats"><div><b>${hasAll() ? all.filter(p => !tierLockedDoc(p)).length : mine.length}</b><span>${esc(t("unlocked"))}</span></div><div><b>${hasAll() ? all.filter(tierLockedDoc).length : Math.max(0, all.length - mine.length)}</b><span>${esc(t("locked"))}</span></div><div><b class="mb-rk-name">${esc(rkName(tk))}</b><span>${esc(t("yourPlan"))}</span></div></div>
-        <button type="button" class="btn btn-ghost btn-sm" id="acOut">${esc(t("out"))}</button></header>
+        <div class="mb-top-a"><a class="btn btn-primary btn-sm" href="learn.html">${esc(t("goBtn"))} →</a><button type="button" class="btn btn-ghost btn-sm" id="acOut">${esc(t("out"))}</button></div></header>
       ${payBanner ? `<div class="mb-pay-b is-${payBanner.k}" role="status">${esc(fill(t(payBanner.k), { c: payBanner.c }))}</div>` : ""}
       ${taggedBox()}
       ${err ? `<p class="mb-err" role="alert">${esc(err)}</p>` : ""}
@@ -530,7 +534,6 @@
         : `<a class="mb-banner" href="#mbPlans"><span>${esc(t("banner"))} <b>${esc(fprice())}</b> <small>(${esc(fday())})</small>${promoOn() ? ` <small class="mb-count-w">· ${esc(t("promoEnds"))} ${countdown()}</small>` : ""}</span><span class="mb-banner-b">${esc(t("bannerBtn"))} →</span></a>`}
       ${adminCard()}
       ${ladderHtml(tk)}
-      ${supremeCard()}
       ${hasAll() ? "" : `<section class="mb-sec"><h2 class="mb-h2">${esc(t("mine"))}</h2>${mine.length ? `<div class="mb-grid">${mine.map(cardHtml).join("")}</div>` : `<p class="mb-empty">${esc(t("mineEmpty"))}</p>`}</section>`}
       <section class="mb-sec"><h2 class="mb-h2">${esc(t("browse"))}</h2>
         ${!real && SHOW_SAMPLES ? `<p class="mb-sample-note">${esc(t("sampleNote"))}</p>` : ""}
@@ -541,6 +544,7 @@
           ${real ? `<p class="mb-fine">${esc(t("afterPay"))}</p>` : ""}` : `<p class="mb-empty">${esc(t("empty"))}</p>`}
       </section>
       ${upsellBlock("member")}
+      ${supremeCard()}
       <p class="mb-fine">${esc(t("disc"))}</p>
     </div>`;
   }

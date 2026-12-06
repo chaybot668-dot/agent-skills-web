@@ -295,3 +295,12 @@ Người chưa trả tiền vào được learn.html: thấy lộ trình, bài m
 1. Sau khi trang được cập nhật, vào Cloudflare > Workers & Pages > `wistone-subdomains` > Edit code: dán toàn bộ `cloudflare/subdomain-worker.js` mới (gốc "/" của supreme và academy giờ trỏ tới hai landing), bấm Deploy. KHÔNG làm bước này trước khi trang đã cập nhật, nếu không gốc tên miền sẽ báo lỗi.
 2. Không cần đổi gì ở Supabase: đăng nhập và thanh toán vẫn quay về gốc "/", landing tự chuyển tiếp (kèm `?order=`, `?code=`) sang trang ứng dụng.
 3. Nhãn khóa hiển thị "SUPREME" (không dùng "PRO"). Landing không có đếm ngược, số chỗ hay lời chứng thực giả; giá Supreme đọc trực tiếp từ bảng `supreme_offer`.
+
+## 25. Luồng Academy → Supreme (dashboard lớp học mới)
+
+Không cần chạy SQL, không cần deploy lại Edge Function, không cần sửa Cloudflare Worker. Chỉ cần cập nhật trang (gh-pages).
+- **Đăng nhập xong vào Academy:** như trước, đăng nhập Google quay về `academy.wistonecapital.com`. Mới: người đã đăng nhập mở gốc academy thì vào thẳng khu học viên (`account.html`), mở gốc supreme thì vào thẳng lớp học (`learn.html`). Muốn xem lại trang giới thiệu: thêm `?intro=1`.
+- **Khu học viên (Academy) theo thứ tự:** hạng thành viên (nay có cả hạng Vàng khi gói 6 tháng đang bán) → thư viện của tôi và kho tài liệu → các gói thanh toán (giá và logic thanh toán giữ nguyên) → khối **Lớp học Supreme** với nút **Vào học** (mở lớp học trên tên miền supreme) và **Nâng cấp SUPREME**. Đầu trang cũng có nút Vào học.
+- **Lớp học Supreme (`learn.html`)** dạng dashboard toàn màn hình trên máy tính: thanh bên (Trang chủ, Lớp học, Thảo luận, Nhóm chat, Thư viện Academy, Cấp & EXP, đổi ngôn ngữ), lời chào và bài học tiếp, thống kê, Thi đua của tôi, Mới cập nhật, Lộ trình học theo Level, khối nâng cấp, Kênh thông báo (5 thông báo ADMIN mới nhất, chỉ thành viên Supreme thấy). Trên điện thoại vẫn dùng thanh menu của website.
+- **Nâng cấp SUPREME** mở trang đăng ký Supreme ngay trong lớp học (`learn.html#t=unlock`), cùng nội dung chữ, giá và thanh toán QR như `forum.html`; giao diện làm lại theo tông đen–vàng.
+- Ảnh minh họa nằm ở `landing/img/sp/` (ảnh bìa bài học được gán theo số thứ tự bài, 16 ảnh xoay vòng).

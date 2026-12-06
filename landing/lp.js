@@ -8,6 +8,12 @@
     let dest = app; try { const w = sessionStorage.getItem("wc_after"); if (app === "forum.html" && /^(forum|learn)\.html$/.test(w || "")) dest = w; sessionStorage.removeItem("wc_after"); } catch (e) { }
     location.replace(dest + location.search + location.hash); return;
   }
+  /* đã đăng nhập (có phiên lưu sẵn): gốc academy mở thẳng khu học viên, gốc supreme mở thẳng lớp học. ?intro=1 để xem lại trang giới thiệu */
+  if (app && !/[?&]intro=1/.test(location.search)) {
+    let has = false;
+    try { const k = "sb-qgmobyxanpfoclgpfwvm-auth-token", st = window.WC && WC.authStorage, raw = st ? st.getItem(k) : localStorage.getItem(k), o = raw && JSON.parse(raw); has = !!(o && (o.refresh_token || (o.currentSession && o.currentSession.refresh_token))); } catch (e) { }
+    if (has) { location.replace(app === "forum.html" ? "learn.html" : app); return; }
+  }
 
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const items = $$("[data-rv]");
