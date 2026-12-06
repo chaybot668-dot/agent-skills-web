@@ -417,7 +417,7 @@
       <p class="eyebrow">${esc(t("upEy"))}</p>
       <h2 class="mb-h2 mb-up-h">${esc(fill(t("upH"), { x: fday() }))}</h2><p class="mb-lead2">${esc(t("upLead"))}</p>
       ${promo}
-      ${ackBox}${vchBox}
+      ${vchBox}${ackBox}
       <ul class="mb-up-plans${plans.length === 3 ? " is-3" : ""}">${plans.map(p => planCard(p, mode)).join("")}</ul>
       ${noPay}
       ${privTable(plans, id => vnd1k(priceNow(PLANS.find(p => p.id === id)).vi / PLANS.find(p => p.id === id).months) + "/tháng")}
