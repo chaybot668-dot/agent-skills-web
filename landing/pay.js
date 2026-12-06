@@ -74,7 +74,7 @@
   }
   WC.qrSvg = qrSvg;
 
-  const planName = (label, lg) => { const m = /^Goi thanh vien(?: (\d+) thang)?$/i.exec(String(label || "")); return m ? (lg === "en" ? (m[1] ? m[1] + "-month membership" : "Membership") : "Gói thành viên" + (m[1] ? " " + m[1] + " tháng" : "")) : String(label || ""); };
+  const planName = (label, lg) => { const sp = /^Supreme Lounge (\d+) nam$/i.exec(String(label || "")); if (sp) return lg === "en" ? "Supreme Lounge " + sp[1] + (sp[1] === "1" ? " year" : " years") : "Supreme Lounge " + sp[1] + " năm"; const m = /^Goi thanh vien(?: (\d+) thang)?$/i.exec(String(label || "")); return m ? (lg === "en" ? (m[1] ? m[1] + "-month membership" : "Membership") : "Gói thành viên" + (m[1] ? " " + m[1] + " tháng" : "")) : String(label || ""); };
   const fmtVnd = n => Number(n).toLocaleString("vi-VN") + " đ";
   const mmss = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
   const RING = 2 * Math.PI * 26;
@@ -129,7 +129,7 @@
       if (kind === "ok") {
         clearTimeout(pollT);
         const dn = q(".py-done"); dn.hidden = false; modal.classList.add("is-done");
-        q(".py-done-t").textContent = tx("okT"); q(".py-done-d").textContent = tx("okD"); const b = q(".py-done-b"); b.textContent = tx("okBtn");
+        q(".py-done-t").textContent = tx("okT"); q(".py-done-d").textContent = tx("okD"); const b = q(".py-done-b"); b.textContent = opts.okText ? opts.okText(lang) : tx("okBtn");
         q(".py-big").innerHTML = '<svg viewBox="0 0 52 52" width="72" height="72"><circle class="py-ck-c" cx="26" cy="26" r="24" fill="none" stroke-width="3"/><path class="py-ck-p" d="M15 27l8 8 15-17" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
         $$s(".py-steps li", ov).forEach(li => { li.classList.remove("is-now"); li.classList.add("is-done"); });
         dn.setAttribute("role", "status"); b.focus({ preventScroll: true });

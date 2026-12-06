@@ -1,0 +1,218 @@
+/* WISTONE CAPITAL — đăng ký Supreme Lounge (3 gói) và hiển thị gói đang dùng + số ngày còn lại.
+   Giá do MÁY CHỦ tính (bảng supreme_offer: USD x tỷ giá; hàm create-payment); trang này chỉ hiển thị và gửi tên gói + mã giảm giá.
+   Thanh toán VND qua payOS dùng cửa sổ QR WC.pay. Gói trọn đời: liên hệ (số tiền quá lớn cho một mã QR).
+   Dùng bởi forum.js: WC.supreme.join(el, ctx) cho trang đăng ký, WC.supreme.bar(el, ctx) cho thanh thành viên. */
+(function () {
+  "use strict";
+  const WC = (window.WC = window.WC || {});
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => o[k]);
+  const lang = () => (document.documentElement.lang === "vi" ? "vi" : "en");
+  const vnd = n => Number(n).toLocaleString("vi-VN") + " đ";
+  const usd = n => "$" + Number(n).toLocaleString("en-US");
+
+  const T = {
+    vi: {
+      eyebrow: "SUPREME LOUNGE", head: "Gia nhập Supreme Lounge", lead: "Cộng đồng đầu tư riêng của WISTONE CAPITAL: đi cùng đội ngũ ADMIN, học cách nhìn thị trường dài hạn và nhận công cụ phân tích dùng riêng cho thành viên.",
+      early: "Tham gia càng sớm, bạn nhận càng nhiều giá trị: mọi chia sẻ, tài liệu, chỉ báo và buổi hướng dẫn mới trong thời hạn gói đều thuộc về bạn.",
+      common: ["Vào Supreme Lounge: thông báo trực tiếp và thảo luận cùng thành viên", "Tham khảo các điểm vào lệnh mà ADMIN chia sẻ khi đầu tư", "Chia sẻ kinh nghiệm, góc nhìn, quan điểm và tầm nhìn dài hạn", "Tìm danh mục phù hợp xu hướng tương lai: bán dẫn, AI, phần cứng, y tế, chăm sóc sức khỏe", "Chỉ báo giao dịch (indicator) do đội ngũ ADMIN phát triển, để tìm vùng giá trị cho đầu tư và đầu cơ"],
+      plan: { sp1: { name: "Supreme", dur: "1 năm", key: "1 buổi hướng dẫn nhóm", ind: "Chỉ báo dùng trong 1 năm", sub: "Bắt đầu hành trình cùng Supreme" }, sp3: { name: "Supreme Elite", dur: "3 năm", key: "3 buổi hướng dẫn nhóm", ind: "Chỉ báo dùng trong 3 năm", sub: "Đồng hành dài hạn, tiết kiệm hơn mỗi năm" }, spl: { name: "Supreme Legacy", dur: "Trọn đời", key: "3 buổi hướng dẫn 1:1 áp dụng các tài liệu đầu tư", ind: "Chỉ báo dùng không giới hạn thời hạn", sub: "Cấp cao nhất, đặc quyền riêng" } },
+      ribbon: { sp3: "Giá trị tốt nhất mỗi năm", spl: "Đẳng cấp cao nhất" }, save: "Tiết kiệm khoảng {p}% mỗi năm so với gói 1 năm", perYear: "khoảng {v} mỗi năm",
+      approx: "quy đổi từ {u} theo tỷ giá {r} đ/USD, thanh toán bằng VND", reg: "Đăng ký", renew: "Gia hạn", pay: "Đăng ký · {p}", renewPay: "Gia hạn · {p}", contact: "Liên hệ để đăng ký", contactD: "Số tiền lớn nên xử lý trực tiếp: bạn liên hệ, chúng tôi hướng dẫn chuyển khoản và mở quyền thủ công.",
+      vAsk: "Có mã giảm giá?", vLabel: "Mã giảm giá", vPh: "Nhập mã giảm giá", vApply: "Áp dụng", vRemove: "Bỏ mã", vOk: "Đã áp dụng mã {c}.", vSome: "Đã áp dụng mã {c} cho các gói phù hợp; gói khác giữ nguyên giá.",
+      vInvalid: "Mã không hợp lệ.", vEmpty: "Hãy nhập mã giảm giá.", vExpired: "Mã đã hết hạn.", vExhausted: "Mã đã hết lượt dùng.", vUser: "Bạn đã dùng mã này rồi.", vPlan: "Mã không áp dụng cho gói Supreme này.", vMin: "Đơn chưa đủ điều kiện dùng mã.", vMany: "Nhập sai quá nhiều lần. Hãy thử lại sau 10 phút.", vNet: "Không kiểm tra được mã lúc này. Hãy thử lại.",
+      ack: "Tôi đã đọc và đồng ý với Điều khoản, Chính sách và quy định hoàn tiền, và hiểu rằng nội dung chỉ mang tính giáo dục, không phải khuyến nghị đầu tư.", terms: "Xem Điều khoản", ackNeed: "Hãy tích ô đồng ý trước khi đăng ký.",
+      risk: "Nội dung và chỉ báo trong Supreme Lounge dùng để học tập và chia sẻ quan điểm của đội ngũ, không phải lời khuyên hay khuyến nghị mua bán bất kỳ tài sản nào, và không cam kết lợi nhuận. Đầu tư luôn có rủi ro mất vốn. Chỉ báo chỉ lưu hành nội bộ, không sao chép hay chia sẻ ra ngoài.",
+      login: "Đăng nhập để đăng ký", loginD: "Bạn cần đăng nhập Google trước khi đăng ký.", closed: "Supreme Lounge đang tạm đóng đăng ký. Bạn có thể quay lại sau.", loadErr: "Chưa tải được bảng giá. Hãy tải lại trang.",
+      creating: "Đang tạo mã…", err: "Chưa tạo được đơn thanh toán. Hãy thử lại.", errDown: "Thanh toán đang bảo trì. Hãy thử lại sau ít phút.", errOwned: "Bạn đã có gói Supreme trọn đời.", errMismatch: "Giá hiển thị và giá máy chủ không khớp. Hãy tải lại trang.", errClosed: "Đăng ký đang tạm đóng.",
+      meTitle: "Gói Supreme của bạn", left: "Còn", days: "ngày", lifeT: "Trọn đời", lifeD: "Không giới hạn thời hạn", expires: "Hết hạn ngày {d}", expired: "Gói đã hết hạn", expiredD: "Gia hạn để tiếp tục dùng Supreme Lounge và chỉ báo.", soon: "Sắp hết hạn", renewSum: "Gia hạn hoặc nâng cấp gói", perks: "Đặc quyền của bạn",
+      checking: "Đang xác nhận thanh toán của bạn…", paidOk: "Thanh toán thành công. Gói Supreme của bạn đã được mở.", paidWait: "Chưa thấy xác nhận. Nếu bạn đã chuyển khoản, hệ thống sẽ tự mở khi nhận được tiền (thường trong vài phút).", doneBtn: "Vào Supreme Lounge",
+    },
+    en: {
+      eyebrow: "SUPREME LOUNGE", head: "Join the Supreme Lounge", lead: "WISTONE CAPITAL's private investing community: learn alongside the ADMIN team, build a long-term view of the market and receive analysis tools reserved for members.",
+      early: "The earlier you join, the more value you receive: every new share, document, indicator and session within your plan's term is yours.",
+      common: ["Access the Supreme Lounge: direct announcements and member discussion", "See the entry points the ADMIN shares when investing", "Shared experience, perspectives, views and long-term outlook", "Find a portfolio that fits future trends: semiconductors, AI, hardware, healthcare, wellness", "Trading indicators built by the ADMIN team, to find value zones for investing and speculating"],
+      plan: { sp1: { name: "Supreme", dur: "1 year", key: "1 group guidance session", ind: "Indicators for 1 year", sub: "Start your journey with Supreme" }, sp3: { name: "Supreme Elite", dur: "3 years", key: "3 group guidance sessions", ind: "Indicators for 3 years", sub: "Long-term companionship at a lower yearly cost" }, spl: { name: "Supreme Legacy", dur: "Lifetime", key: "3 one-on-one sessions applying the investing documents", ind: "Indicators with no time limit", sub: "The highest tier, with private privileges" } },
+      ribbon: { sp3: "Best value per year", spl: "Highest tier" }, save: "Save about {p}% per year vs the 1-year plan", perYear: "about {v} per year",
+      approx: "converted from {u} at {r} VND/USD, paid in VND", reg: "Join", renew: "Renew", pay: "Join · {p}", renewPay: "Renew · {p}", contact: "Contact us to join", contactD: "Because of the large amount we handle this directly: contact us and we will guide the transfer and open access manually.",
+      vAsk: "Have a discount code?", vLabel: "Discount code", vPh: "Enter discount code", vApply: "Apply", vRemove: "Remove", vOk: "Code {c} applied.", vSome: "Code {c} applied to eligible plans; other plans keep their price.",
+      vInvalid: "Invalid code.", vEmpty: "Please enter a code.", vExpired: "This code has expired.", vExhausted: "This code has no uses left.", vUser: "You have already used this code.", vPlan: "This code does not apply to this Supreme plan.", vMin: "This order does not qualify for the code.", vMany: "Too many wrong attempts. Try again in 10 minutes.", vNet: "Could not check the code right now. Please retry.",
+      ack: "I have read and agree to the Terms, Policy and refund rules, and understand the content is educational and not investment advice.", terms: "View Terms", ackNeed: "Please tick the agreement box before joining.",
+      risk: "Content and indicators in the Supreme Lounge are for learning and for sharing the team's views. They are not advice or a recommendation to buy or sell any asset, and no profit is promised. Investing always carries a risk of losing capital. Indicators are internal only and must not be copied or shared.",
+      login: "Sign in to join", loginD: "Please sign in with Google before joining.", closed: "Supreme Lounge registration is temporarily closed. Please check back later.", loadErr: "Could not load pricing. Please reload.",
+      creating: "Creating…", err: "Could not create the payment. Please retry.", errDown: "Payments are under maintenance. Please retry in a few minutes.", errOwned: "You already hold a lifetime Supreme plan.", errMismatch: "The displayed price and the server price differ. Please reload.", errClosed: "Registration is temporarily closed.",
+      meTitle: "Your Supreme plan", left: "", days: "days left", lifeT: "Lifetime", lifeD: "No time limit", expires: "Expires {d}", expired: "Your plan has expired", expiredD: "Renew to keep using the Supreme Lounge and the indicators.", soon: "Expiring soon", renewSum: "Renew or upgrade your plan", perks: "Your privileges",
+      checking: "Confirming your payment…", paidOk: "Payment received. Your Supreme plan is now open.", paidWait: "No confirmation yet. If you already transferred, access opens automatically once we receive it (usually within minutes).", doneBtn: "Enter the Supreme Lounge",
+    },
+  };
+  const t = k => T[lang()][k];
+  const REASON = { invalid: "vInvalid", empty: "vEmpty", expired: "vExpired", exhausted: "vExhausted", user_limit: "vUser", plan_not_allowed: "vPlan", min_amount: "vMin", too_many: "vMany" };
+  const TIER = { sp1: "one", sp3: "three", spl: "life" }, RANK = { sp1: 1, sp3: 2, spl: 3 }, DAYS = { sp1: 365, sp3: 1095 };
+  const GEM = {
+    one: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3l7 6-7 12L5 9z" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
+    three: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+    life: '<svg viewBox="0 0 32 24" width="26" height="20" aria-hidden="true"><path d="M3 8l6 5 7-9 7 9 6-5-3 13H6z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="3" cy="8" r="1.6" fill="currentColor"/><circle cx="16" cy="4" r="1.6" fill="currentColor"/><circle cx="29" cy="8" r="1.6" fill="currentColor"/></svg>',
+  };
+  const CHECK = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  /* ---------- trạng thái ---------- */
+  let ctx = null, host = null, offer = null, offerState = "idle", mine = undefined, shown = {}, ack = false, busy = "", err = "", banner = "";
+  const vch = { text: "", applied: "", quote: null, msg: "", kind: "", busy: false };
+  const sbOf = () => ctx && ctx.sb;
+  const vndOf = id => (offer ? Math.round((Number(offer["usd_" + id]) * Number(offer.rate)) / 1000) * 1000 : null);
+  const quoted = id => { const q = vch.quote && vch.quote[id]; return q && q.discount > 0 ? q : null; };
+  const priceOf = id => { const q = quoted(id); return q ? q.total : vndOf(id); };
+
+  async function loadOffer() {
+    if (offerState === "loading" || offerState === "ok") return;
+    offerState = "loading";
+    try { const r = await sbOf().from("supreme_offer").select("*").eq("id", 1).maybeSingle(); offer = r && r.data || null; offerState = offer ? "ok" : "err"; } catch (e) { offerState = "err"; }
+    render();
+  }
+  async function loadMine() {
+    if (!ctx || !ctx.session) { mine = null; return; }
+    try { const r = await sbOf().rpc("my_supreme"); mine = r && !r.error ? (r.data || null) : null; } catch (e) { mine = null; }
+  }
+
+  /* ---------- mã giảm giá ---------- */
+  const normCode = s => String(s || "").toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 32);
+  function clearV(msg, kind) { vch.applied = ""; vch.quote = null; vch.msg = msg || ""; vch.kind = msg ? (kind || "bad") : ""; }
+  async function applyV(raw) {
+    const code = normCode(raw); vch.text = code;
+    if (!code) { clearV(t("vEmpty")); render(); return; }
+    vch.busy = true; render();
+    try {
+      const { data, error } = await sbOf().functions.invoke("create-payment", { body: { quote: true, items: ["sp1", "sp3"], voucher: code } });
+      if (error || !data || !data.quote) throw new Error("net");
+      if (!data.valid) clearV(t(REASON[data.reason] || "vInvalid"));
+      else { const n = Object.values(data.quote).filter(x => x && x.discount > 0).length; vch.applied = code; vch.quote = data.quote; vch.kind = "ok"; vch.msg = fill(t(n < 2 ? "vSome" : "vOk"), { c: code }); }
+    } catch (e) { clearV(t("vNet")); }
+    vch.busy = false; render();
+  }
+
+  /* ---------- thanh toán ---------- */
+  async function buy(id) {
+    if (busy) return; err = "";
+    if (!ctx.session) { ctx.login && ctx.login(); return; }
+    if (!ack) { err = t("ackNeed"); render(); const a = host && host.querySelector(".sp-ack"); if (a) a.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
+    busy = id; render();
+    try {
+      const { data, error } = await sbOf().functions.invoke("create-payment", { body: { item: id, voucher: vch.applied || undefined } });
+      if (error || !data || !data.checkoutUrl) {
+        let code = "", detail = ""; try { const jb = await ((error && error.context) || {}).json(); code = jb.error || ""; detail = jb.reason ? String(jb.reason).slice(0, 40) : ""; } catch (e2) { }
+        const ex = new Error(code || "x"); ex.detail = detail; throw ex;
+      }
+      if (Number(data.amount) !== Number(priceOf(id))) throw new Error("price_mismatch");   // lệch giá: KHÔNG chuyển sang trả tiền
+      if (WC.pay && data.qrCode) {
+        busy = ""; render();
+        WC.pay.open({ data, sb: sbOf(), lang, okText: l => t("doneBtn"), onPaid: async () => { await new Promise(r => setTimeout(r, 900)); await refresh(); banner = "paidOk"; clearV(""); vch.text = ""; render(); ctx.reload && ctx.reload(); }, onRetry: () => buy(id) });
+        return;
+      }
+      location.href = data.checkoutUrl;   // không có mã QR: chuyển sang trang payOS (không giả lập thành công)
+    } catch (e) {
+      busy = "";
+      if (e.message === "voucher") { clearV(t(REASON[e.detail] || "vInvalid")); err = vch.msg; }
+      else err = e.message === "already_owned" ? t("errOwned") : e.message === "price_mismatch" ? t("errMismatch") : e.message === "supreme_closed" ? t("errClosed") : /^(payos|server|supreme_not_configured)$/.test(e.message) ? t("errDown") : t("err");
+      render();
+    }
+  }
+
+  /* ---------- giao diện: trang đăng ký ---------- */
+  function cardHtml(id, own) {
+    const P = T[lang()].plan[id], tier = TIER[id], v = vndOf(id), cur = priceOf(id), q = quoted(id), isLife = id === "spl";
+    const ribbon = T[lang()].ribbon[id] ? `<span class="sp-ribbon">${esc(T[lang()].ribbon[id])}</span>` : "";
+    let save = "";
+    if (id === "sp3" && offer) { const p = Math.round((1 - (Number(offer.usd_sp3) / 3) / Number(offer.usd_sp1)) * 100); if (p > 0) save = `<p class="sp-save">${esc(fill(t("save"), { p }))}</p>`; }
+    const priceHtml = v == null ? "" : `<p class="sp-price"><span class="mb-num sp-num" data-id="${id}" data-val="${cur}"><span class="mb-num-v" aria-hidden="true">${esc(vnd(cur))}</span><span class="sr-only">${esc(vnd(cur))}</span></span></p>${q ? `<p class="sp-was"><del>${esc(vnd(v))}</del><b>−${esc(vnd(q.discount))}</b></p>` : ""}<p class="sp-usd">${esc(fill(t("approx"), { u: usd(offer["usd_" + id]), r: Number(offer.rate).toLocaleString("vi-VN") }))}</p>`;
+    const perks = [`<li class="sp-key">${CHECK}<span>${esc(P.key)}</span></li>`, `<li class="sp-key">${CHECK}<span>${esc(P.ind)}</span></li>`].concat(T[lang()].common.map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`)).join("");
+    let act;
+    if (isLife) act = `<a class="btn sp-buy sp-contact" href="index.html#contact">${esc(t("contact"))}</a><p class="sp-cd">${esc(t("contactD"))}</p>`;
+    else act = `<button type="button" class="btn sp-buy" data-buy="${id}"${busy ? " disabled" : ""}>${esc(busy === id ? t("creating") : cur == null ? t(own ? "renew" : "reg") : fill(t(own ? "renewPay" : "pay"), { p: vnd(cur) }))}</button>`;
+    return `<article class="sp-card is-${tier}" data-id="${id}"><div class="sp-top"><span class="sp-gem">${GEM[tier]}</span><span class="sp-dur">${esc(P.dur)}</span>${ribbon}</div><h3 class="sp-name">${esc(P.name)}</h3><p class="sp-sub">${esc(P.sub)}</p>${priceHtml}${save}<ul class="sp-perks">${perks}</ul>${act}</article>`;
+  }
+  function voucherHtml() {
+    return `<div class="sp-v"><label class="sp-vt" for="spVc">${esc(t("vAsk"))}</label>${vch.applied
+      ? `<span class="sp-vchip"><span>${esc(t("vLabel"))}</span><code>${esc(vch.applied)}</code><button type="button" data-vx>${esc(t("vRemove"))}</button></span>`
+      : `<form class="sp-vf" data-vf novalidate><input id="spVc" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="${esc(t("vPh"))}" value="${esc(vch.text)}"><button type="submit" class="btn btn-ghost"${vch.busy ? " disabled" : ""}>${esc(t("vApply"))}</button></form>`}
+      <p class="sp-vm${vch.kind ? " is-" + vch.kind : ""}" role="status" aria-live="polite">${esc(vch.msg)}</p></div>`;
+  }
+  function joinHtml() {
+    const own = !!(mine && mine.plan);
+    let body;
+    if (offerState === "err") body = `<p class="sp-note is-bad" role="alert">${esc(t("loadErr"))}</p>`;
+    else if (offerState !== "ok") body = `<p class="sp-note">…</p>`;
+    else if (offer.open !== true) body = `<p class="sp-note">${esc(t("closed"))}</p>`;
+    else {
+      const rank = own ? RANK[mine.plan] || 0 : 0;
+      const ids = ["sp1", "sp3", "spl"];
+      body = `<div class="sp-plans">${ids.map(id => cardHtml(id, own)).join("")}</div>
+        ${ctx.session ? voucherHtml() : `<p class="sp-login"><button type="button" class="btn btn-primary" data-login>${esc(t("login"))}</button><span>${esc(t("loginD"))}</span></p>`}
+        <label class="sp-ack"><input type="checkbox" data-ack${ack ? " checked" : ""}><span>${esc(t("ack"))} <a href="terms.html" target="_blank" rel="noopener">${esc(t("terms"))}</a></span></label>
+        ${err ? `<p class="sp-err" role="alert">${esc(err)}</p>` : ""}`;
+    }
+    return `<section class="sp-join" aria-labelledby="spH"><header class="sp-head"><p class="sp-eyebrow">${esc(t("eyebrow"))}</p><h2 id="spH">${esc(t("head"))}</h2><p class="sp-lead">${esc(t("lead"))}</p><p class="sp-early">${esc(t("early"))}</p></header>${banner ? `<p class="sp-banner" role="status">${esc(t(banner))}</p>` : ""}${body}<p class="sp-risk">${esc(t("risk"))}</p></section>`;
+  }
+  function runNums() {
+    if (!host || !WC.countUp) return;
+    host.querySelectorAll(".sp-num").forEach(el => {
+      const id = el.dataset.id, to = Number(el.dataset.val), from = shown[id] == null ? Math.round(to * 0.6 / 1000) * 1000 : shown[id];
+      shown[id] = to; WC.countUp(el, to, { from, fmt: vnd, step: 1000, dur: 900 });
+    });
+  }
+  function render() {
+    if (!host || !host.isConnected) return;
+    const f = document.activeElement && document.activeElement.id === "spVc" ? document.activeElement : null; const keep = f ? [f.selectionStart, f.selectionEnd] : null;
+    host.innerHTML = joinHtml(); runNums();
+    if (keep) { const i = host.querySelector("#spVc"); if (i) { i.focus(); try { i.setSelectionRange(keep[0], keep[1]); } catch (e) { } } }
+  }
+  function onClick(e) {
+    const b = e.target.closest("[data-buy]"); if (b) { e.preventDefault(); buy(b.dataset.buy); return; }
+    if (e.target.closest("[data-vx]")) { clearV(""); vch.text = ""; render(); return; }
+    if (e.target.closest("[data-login]")) { ctx.login && ctx.login(); }
+  }
+  function onSubmit(e) { if (e.target.matches("[data-vf]")) { e.preventDefault(); const i = host.querySelector("#spVc"); applyV(i ? i.value : vch.text); } }
+  function onChange(e) { if (e.target.matches("[data-ack]")) { ack = e.target.checked; if (ack) err = ""; render(); } }
+  function onInput(e) { if (e.target.id === "spVc") vch.text = e.target.value; }
+
+  async function refresh() { await loadMine(); }
+  const wired = new WeakSet();
+  function join(el, c) {
+    ctx = c; host = el; if (!el) return;
+    if (!wired.has(el)) { wired.add(el); el.addEventListener("click", onClick); el.addEventListener("submit", onSubmit); el.addEventListener("change", onChange); el.addEventListener("input", onInput); }
+    render(); loadOffer();
+  }
+
+  /* ---------- thanh thành viên: gói, số ngày còn lại, đặc quyền ---------- */
+  function daysLeft(exp) { return Math.max(0, Math.ceil((new Date(exp).getTime() - Date.now()) / 864e5)); }
+  async function bar(el, c) {
+    ctx = c; if (!el) return;
+    if (mine === undefined) { await loadMine(); if (!el.isConnected) return; }
+    el.innerHTML = barHtml();
+    const n = el.querySelector(".sp-left-n"); if (n && WC.countUp) WC.countUp(n, Number(n.dataset.val), { from: 0, fmt: x => String(x), step: 1, dur: 1100 });
+    const rn = document.getElementById("spRenew");
+    if (rn) { rn.hidden = !(mine && mine.plan && !mine.lifetime); const s = rn.querySelector("summary"); if (s) s.textContent = t("renewSum"); }
+  }
+  function barHtml() {
+    if (!mine || !mine.plan) return "";
+    const id = mine.plan, P = T[lang()].plan[id], tier = TIER[id];
+    const total = DAYS[id] || 0, left = mine.lifetime ? null : daysLeft(mine.expires_at), live = mine.active !== false;
+    const pct = mine.lifetime ? 100 : Math.max(0, Math.min(100, total ? (left / Math.max(total, left)) * 100 : 0));
+    const state = mine.lifetime ? `<div class="sp-left"><b class="sp-inf" aria-hidden="true">∞</b><div><b>${esc(t("lifeT"))}</b><span>${esc(t("lifeD"))}</span></div></div>`
+      : live ? `<div class="sp-left"><b class="sp-left-n" data-val="${left}">${left}</b><div><b>${esc(lang() === "vi" ? t("left") + " " + t("days") : t("days"))}</b><span>${esc(fill(t("expires"), { d: new Date(mine.expires_at).toLocaleDateString(lang() === "vi" ? "vi-VN" : "en-GB") }))}${left <= 30 ? ` · <em>${esc(t("soon"))}</em>` : ""}</span></div></div>`
+      : `<div class="sp-left is-off"><div><b>${esc(t("expired"))}</b><span>${esc(t("expiredD"))}</span></div></div>`;
+    return `<section class="sp-me is-${tier}${live ? "" : " is-expired"}" aria-label="${esc(t("meTitle"))}"><div class="sp-me-h"><span class="sp-gem">${GEM[tier]}</span><div><p class="sp-eyebrow">${esc(t("meTitle"))}</p><h2>${esc(P.name)} · ${esc(P.dur)}</h2></div></div>${state}<div class="sp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}" aria-label="${esc(t("meTitle"))}"><i style="width:${pct.toFixed(1)}%"></i></div><p class="sp-me-k"><b>${esc(t("perks"))}:</b> ${esc(P.key)} · ${esc(P.ind)}</p></section>`;
+  }
+
+  /* ---------- quay về sau khi trả tiền bằng trang payOS (?order=...) ---------- */
+  async function checkReturn(c) {
+    ctx = c; const u = new URL(location.href), code = u.searchParams.get("order"); if (!code) return;
+    u.searchParams.delete("order"); try { history.replaceState(null, "", u.pathname + u.search + u.hash); } catch (e) { }
+    banner = "checking"; render();
+    for (let i = 0; i < 30; i++) {
+      try { const r = await sbOf().from("orders").select("status").eq("order_code", code).maybeSingle(); if (r && r.data && r.data.status === "PAID") { banner = "paidOk"; await refresh(); render(); ctx.reload && ctx.reload(); return; } } catch (e) { }
+      await new Promise(r => setTimeout(r, 3000));
+    }
+    banner = "paidWait"; render();
+  }
+  WC.supreme = { join, bar, refresh, checkReturn, _state: () => ({ offer, mine, vch }) };
+})();

@@ -65,6 +65,8 @@ export type Voucher = {
   code: string; kind: "percent" | "amount" | "fixed"; value: number; plan_prices?: Record<string, number> | null; max_uses: number | null; per_user: number; min_amount: number;
   plans: string[] | null; starts_at: string | null; expires_at: string | null; active: boolean;
 };
+export const SP_DAYS: Record<string, number | null> = { sp1: 365, sp3: 1095, spl: null };   // Supreme Lounge: 1 năm, 3 năm, trọn đời
+export const SP_LABEL: Record<string, string> = { sp1: "Supreme Lounge 1 nam", sp3: "Supreme Lounge 3 nam", spl: "Supreme Lounge tron doi" };
 export const MIN_PAY = 1000;   // payOS: số tiền tối thiểu
 export function normalizeVoucherCode(s: unknown): string { return String(s ?? "").toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 32); }
 export type VoucherCheck = { ok: true; discount: number; total: number } | { ok: false; reason: string };
@@ -75,6 +77,7 @@ export function checkVoucher(v: Voucher | null | undefined, ctx: { item: string;
   if (v.starts_at && new Date(v.starts_at).getTime() > now) return { ok: false, reason: "invalid" };
   if (v.expires_at && new Date(v.expires_at).getTime() <= now) return { ok: false, reason: "expired" };
   if (v.plans && v.plans.length && !v.plans.includes(ctx.item)) return { ok: false, reason: "plan_not_allowed" };
+  if (ctx.item in SP_DAYS && !(v.plans && v.plans.includes(ctx.item))) return { ok: false, reason: "plan_not_allowed" };   // Supreme chỉ giảm khi mã LIỆT KÊ rõ gói đó (mã chung không tự áp lên gói giá lớn)
   if (ctx.base < Math.max(v.min_amount || 0, MIN_PAY + 1)) return { ok: false, reason: "min_amount" };
   if (v.max_uses != null && ctx.used >= v.max_uses) return { ok: false, reason: "exhausted" };
   if (ctx.usedByUser >= (v.per_user || 1)) return { ok: false, reason: "user_limit" };
@@ -121,6 +124,18 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
         let amount = 0; try { amount = planAmount(it, offerCache, claimedCache); } catch { return { error: "offer_not_configured", status: 500 }; }
         return { amount, label: it === "m3" ? "Goi thanh vien 3 thang" : it === "m6" ? "Goi thanh vien 6 thang" : "Goi thanh vien 12 thang" };
       }
+      if (it in SP_DAYS) {   // Supreme Lounge: giá USD x tỷ giá do máy chủ giữ (bảng supreme_offer)
+        const { data: so, error: soe } = await admin.from("supreme_offer").select("*").eq("id", 1).maybeSingle();
+        if (soe || !so) return { error: "supreme_not_configured", status: 500 };
+        if (so.open !== true) return { error: "supreme_closed", status: 403 };
+        if (it === "spl") return { error: "contact", status: 400 };   // trọn đời: số tiền quá lớn cho QR, xử lý thủ công
+        const { data: cur } = await admin.from("entitlements").select("expires_at").eq("user_id", user.id).eq("product_id", "plan-forum").maybeSingle();
+        if (cur && cur.expires_at === null) return { error: "already_owned", status: 409 };   // đã trọn đời
+        const usd = Number(so[("usd_" + it) as keyof typeof so]), rate = Number(so.rate);
+        const amount = Math.round((usd * rate) / 1000) * 1000;
+        if (!(usd > 0) || !(rate > 0) || !(amount >= MIN_PAY)) return { error: "supreme_not_configured", status: 500 };
+        return { amount, label: SP_LABEL[it] };
+      }
       if (it.startsWith("prod:")) {
         const pid = it.slice(5);
         const { data: p } = await admin.from("products").select("id,title_vi,price_vnd,active").eq("id", pid).single();
@@ -157,7 +172,7 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
 
     // --- chỉ báo giá (không tạo đơn): dùng cho ô nhập mã để khách thấy giá sau giảm ---
     if (body.quote) {
-      const items: string[] = Array.isArray(body.items) ? body.items.map(String).filter((x: string) => x in PLAN_DAYS).slice(0, 5) : [];
+      const items: string[] = Array.isArray(body.items) ? body.items.map(String).filter((x: string) => x in PLAN_DAYS || x in SP_DAYS).slice(0, 5) : [];
       const code = normalizeVoucherCode(body.voucher);
       const out: Record<string, unknown> = {};
       let reason = code ? "" : "empty";
@@ -191,7 +206,8 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
     const { error: ie } = await admin.from("orders").insert({ order_code: orderCode, user_id: user.id, email: user.email, item, amount, status: "PENDING", voucher_code: vcode, discount, list_amount: listAmount });
     if (ie) return json({ error: "order_insert" }, 500);
 
-    const returnUrl = `${academy}/account.html?order=${orderCode}`, cancelUrl = `${academy}/account.html?cancel=1`;
+    const isSp = item in SP_DAYS, supreme = (env("SUPREME_URL") || site).replace(/\/$/, "");   // Supreme: quay về diễn đàn; còn lại về khu học viên
+    const returnUrl = isSp ? `${supreme}/forum.html?order=${orderCode}` : `${academy}/account.html?order=${orderCode}`, cancelUrl = isSp ? `${supreme}/forum.html?cancel=1` : `${academy}/account.html?cancel=1`;
     const expiredAt = Math.floor(Date.now() / 1000) + 15 * 60;   // 15 phút: đủ để quét mã, đồng hồ trên giao diện chạy theo đúng mốc này
     const payload = {
       orderCode, amount, description, cancelUrl, returnUrl, buyerEmail: user.email,

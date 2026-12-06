@@ -49,4 +49,26 @@ const now = T("2026-12-01T00:00:00Z");
 assert.equal(wh.newExpiry(null, 365, now), new Date(now + 365 * 864e5).toISOString(), "mới");
 assert.equal(wh.newExpiry("2026-11-01T00:00:00Z", 90, now), new Date(now + 90 * 864e5).toISOString(), "đã hết hạn -> tính từ bây giờ");
 assert.equal(wh.newExpiry("2027-03-01T00:00:00Z", 90, now), new Date(T("2027-03-01T00:00:00Z") + 90 * 864e5).toISOString(), "còn hạn -> cộng dồn");
+
+// --- Supreme Lounge: mở quyền 'plan-forum', hạng cao nhất được giữ, gia hạn cộng dồn ---
+function fake(init = {}) {
+  const db = { entitlements: [], supreme_members: [], ...init };
+  return { db, from(t) { const st = { f: [] }; const q = {
+    select() { return q; }, eq(k, v) { st.f.push([k, v]); return q; },
+    maybeSingle() { return Promise.resolve({ data: db[t].find(r => st.f.every(([k, v]) => r[k] === v)) ?? null, error: null }); },
+    upsert(p, o) { const ks = o.onConflict.split(","); const ex = db[t].find(r => ks.every(k => r[k] === p[k])); if (ex) Object.assign(ex, p); else db[t].push({ ...p }); return Promise.resolve({ error: null }); },
+  }; return q; } };
+}
+{ const f = fake(); assert.equal(await wh.grantForOrder(f, { user_id: "u", item: "sp1" }), null);
+  const e = f.db.entitlements[0]; assert.equal(e.product_id, "plan-forum"); const d = (new Date(e.expires_at) - Date.now()) / 864e5; assert.ok(d > 364.9 && d < 365.1, "1 năm = 365 ngày");
+  assert.equal(f.db.supreme_members[0].plan, "sp1");
+  assert.equal(await wh.grantForOrder(f, { user_id: "u", item: "sp3" }), null);
+  const d2 = (new Date(f.db.entitlements[0].expires_at) - Date.now()) / 864e5; assert.ok(d2 > 1459 && d2 < 1461, "cộng dồn 365 + 1095 ngày: " + d2);
+  assert.equal(f.db.supreme_members[0].plan, "sp3", "lên hạng 3 năm");
+  await wh.grantForOrder(f, { user_id: "u", item: "sp1" }); assert.equal(f.db.supreme_members[0].plan, "sp3", "mua gói thấp hơn không hạ hạng");
+  assert.equal(f.db.entitlements.length, 1, "không tạo quyền thư viện"); assert.ok(!f.db.entitlements.some(e => e.product_id === "plan-all")); }
+{ const f = fake({ entitlements: [{ user_id: "u", product_id: "plan-forum", expires_at: null }], supreme_members: [{ user_id: "u", plan: "spl" }] });
+  await wh.grantForOrder(f, { user_id: "u", item: "sp1" }); assert.equal(f.db.entitlements[0].expires_at, null, "đã trọn đời thì vẫn trọn đời"); assert.equal(f.db.supreme_members[0].plan, "spl"); }
+{ const f = fake(); await wh.grantForOrder(f, { user_id: "u", item: "m6" }); assert.equal(f.db.entitlements[0].product_id, "plan-all", "gói thư viện vẫn như cũ"); }
+{ const f = fake(); assert.ok(await wh.grantForOrder(f, { user_id: "u", item: "zzz" }), "mặt hàng lạ bị từ chối"); assert.ok((await wh.grantForOrder(f, { user_id: "u", item: "spl" })), "trọn đời không tự cấp qua webhook"); }
 console.log("TẤT CẢ KIỂM THỬ ĐẠT");

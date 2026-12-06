@@ -34,11 +34,40 @@ export async function verifyWebhook(body: any, checksumKey: string): Promise<boo
   return safeEqual(expect, String(body.signature).toLowerCase());
 }
 export const PLAN_DAYS: Record<string, number> = { m3: 90, m6: 183, y1: 365 };
+export const SP_DAYS: Record<string, number> = { sp1: 365, sp3: 1095 };   // Supreme Lounge qua payOS (trọn đời cấp tay bằng grant_supreme)
+const SP_RANK: Record<string, number> = { sp1: 1, sp3: 2, spl: 3 };
 
 // Tính ngày hết hạn mới: nếu còn hạn thì cộng thêm vào ngày hết hạn hiện tại (gia hạn), nếu không thì tính từ bây giờ.
 export function newExpiry(existing: string | null | undefined, days: number, now = Date.now()): string {
   const base = existing && new Date(existing).getTime() > now ? new Date(existing).getTime() : now;
   return new Date(base + days * 864e5).toISOString();
+}
+
+// Mở quyền theo mặt hàng của đơn đã trả tiền. Trả về lỗi (nếu có) để webhook hoàn đơn và payOS gửi lại.
+export async function grantForOrder(admin: any, order: { user_id: string; item: string }): Promise<unknown> {
+  let grantErr: unknown = null;
+  if (order.item in PLAN_DAYS) {
+    const { data: cur } = await admin.from("entitlements").select("expires_at").eq("user_id", order.user_id).eq("product_id", "plan-all").maybeSingle();
+    const exp = newExpiry(cur?.expires_at, PLAN_DAYS[order.item]);
+    const r = await admin.from("entitlements").upsert({ user_id: order.user_id, product_id: "plan-all", source: "payos", expires_at: exp }, { onConflict: "user_id,product_id" });
+    grantErr = r.error;
+  } else if (order.item in SP_DAYS) {   // Supreme: mở quyền diễn đàn 'plan-forum' (gia hạn cộng dồn), ghi nhớ hạng cao nhất
+    const { data: cur } = await admin.from("entitlements").select("expires_at").eq("user_id", order.user_id).eq("product_id", "plan-forum").maybeSingle();
+    const lifetime = !!cur && cur.expires_at === null;
+    const exp = lifetime ? null : newExpiry(cur?.expires_at, SP_DAYS[order.item]);
+    const r = await admin.from("entitlements").upsert({ user_id: order.user_id, product_id: "plan-forum", source: "payos", expires_at: exp }, { onConflict: "user_id,product_id" });
+    grantErr = r.error;
+    if (!grantErr) {
+      const { data: mem } = await admin.from("supreme_members").select("plan").eq("user_id", order.user_id).maybeSingle();
+      const keep = mem && (SP_RANK[mem.plan] || 0) > SP_RANK[order.item] ? mem.plan : order.item;
+      const m = await admin.from("supreme_members").upsert({ user_id: order.user_id, plan: keep, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
+      if (m.error) console.error("supreme_members upsert failed (khong chan cap quyen)", m.error);
+    }
+  } else if (String(order.item).startsWith("prod:")) {
+    const r = await admin.from("entitlements").upsert({ user_id: order.user_id, product_id: String(order.item).slice(5), source: "payos", expires_at: null }, { onConflict: "user_id,product_id" });
+    grantErr = r.error;
+  } else grantErr = new Error("unknown item");
+  return grantErr;
 }
 
 export async function handler(req: Request): Promise<Response> {
@@ -64,16 +93,7 @@ export async function handler(req: Request): Promise<Response> {
     const { data: claimed } = await admin.from("orders").update({ status: "PAID", paid_at: new Date().toISOString() }).eq("order_code", order.order_code).eq("status", "PENDING").select("*");
     if (!claimed || claimed.length === 0) return ok({ ok: true, note: "already_processed" });
 
-    let grantErr: unknown = null;
-    if (order.item in PLAN_DAYS) {
-      const { data: cur } = await admin.from("entitlements").select("expires_at").eq("user_id", order.user_id).eq("product_id", "plan-all").maybeSingle();
-      const exp = newExpiry(cur?.expires_at, PLAN_DAYS[order.item]);
-      const r = await admin.from("entitlements").upsert({ user_id: order.user_id, product_id: "plan-all", source: "payos", expires_at: exp }, { onConflict: "user_id,product_id" });
-      grantErr = r.error;
-    } else if (String(order.item).startsWith("prod:")) {
-      const r = await admin.from("entitlements").upsert({ user_id: order.user_id, product_id: String(order.item).slice(5), source: "payos", expires_at: null }, { onConflict: "user_id,product_id" });
-      grantErr = r.error;
-    } else grantErr = new Error("unknown item");
+    const grantErr = await grantForOrder(admin, order);
     if (grantErr) {   // cấp quyền lỗi: hoàn đơn về PENDING và trả 500 để payOS gửi lại, tránh khách trả tiền mà không được mở khóa
       await admin.from("orders").update({ status: "PENDING", paid_at: null }).eq("order_code", order.order_code);
       return ok({ error: "grant_failed" }, 500);
