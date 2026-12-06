@@ -15,12 +15,21 @@
     vi: {
       eyebrow: "SUPREME LOUNGE", head: "Gia nhập Supreme Lounge", lead: "Cộng đồng đầu tư riêng của WISTONE CAPITAL: đi cùng đội ngũ ADMIN, học cách nhìn thị trường dài hạn và nhận công cụ phân tích dùng riêng cho thành viên.",
       early: "Tham gia càng sớm, bạn nhận càng nhiều giá trị: mọi chia sẻ, tài liệu, chỉ báo và buổi hướng dẫn mới trong thời hạn gói đều thuộc về bạn.",
-      common: ["Vào Supreme Lounge: thông báo trực tiếp và thảo luận cùng thành viên", "Tham khảo các điểm vào lệnh mà ADMIN chia sẻ khi đầu tư", "Chia sẻ kinh nghiệm, góc nhìn, quan điểm và tầm nhìn dài hạn", "Tìm danh mục phù hợp xu hướng tương lai: bán dẫn, AI, phần cứng, y tế, chăm sóc sức khỏe", "Chỉ báo giao dịch (indicator) do đội ngũ ADMIN phát triển, để tìm vùng giá trị cho đầu tư và đầu cơ"],
+      common: ["Vào Supreme Lounge: thông báo trực tiếp và thảo luận cùng thành viên", "Tham khảo các điểm vào lệnh mà ADMIN chia sẻ khi đầu tư", "Chia sẻ kinh nghiệm, góc nhìn, quan điểm và tầm nhìn dài hạn", "Tìm danh mục phù hợp xu hướng tương lai: bán dẫn, AI, phần cứng, y tế, chăm sóc sức khỏe", "Chỉ báo giao dịch (indicator) do đội ngũ ADMIN phát triển, để tìm vùng giá trị cho đầu tư và đầu cơ", "Học qua nội dung video của đội ngũ ADMIN"],
       plan: { sp1: { name: "Supreme", dur: "1 năm", key: "1 buổi hướng dẫn nhóm", ind: "Chỉ báo dùng trong 1 năm", sub: "Bắt đầu hành trình cùng Supreme" }, sp3: { name: "Supreme Elite", dur: "3 năm", key: "3 buổi hướng dẫn nhóm", extra: "Tham gia cả buổi học nhóm của gói 1 năm", ind: "Chỉ báo dùng trong 3 năm", sub: "Đồng hành dài hạn, tiết kiệm hơn mỗi năm" }, spl: { name: "Supreme Legacy", dur: "Trọn đời", key: "3 buổi hướng dẫn 1:1 áp dụng các tài liệu đầu tư", extra: "Tham gia cả buổi học nhóm của gói 1 năm và 3 năm", ind: "Chỉ báo dùng không giới hạn thời hạn", sub: "Cấp cao nhất, đặc quyền riêng" } },
       ribbon: { sp3: "Giá trị tốt nhất mỗi năm", spl: "Đẳng cấp cao nhất" }, save: "Tiết kiệm khoảng {p}% mỗi năm so với gói 1 năm", perYear: "khoảng {v} mỗi năm",
       approx: "quy đổi từ {u} theo tỷ giá {r} đ/USD, thanh toán bằng VND", reg: "Đăng ký", renew: "Gia hạn", pay: "Đăng ký · {p}", renewPay: "Gia hạn · {p}", contact: "Liên hệ để đăng ký", contactD: "Số tiền lớn nên xử lý trực tiếp: bạn liên hệ, chúng tôi hướng dẫn chuyển khoản và mở quyền thủ công.",
       vAsk: "Có mã giảm giá?", vLabel: "Mã giảm giá", vPh: "Nhập mã giảm giá", vApply: "Áp dụng", vRemove: "Bỏ mã", vOk: "Đã áp dụng mã {c}.", vSome: "Đã áp dụng mã {c} cho các gói phù hợp; gói khác giữ nguyên giá.",
       vInvalid: "Mã không hợp lệ.", vEmpty: "Hãy nhập mã giảm giá.", vExpired: "Mã đã hết hạn.", vExhausted: "Mã đã hết lượt dùng.", vUser: "Bạn đã dùng mã này rồi.", vPlan: "Mã không áp dụng cho gói Supreme này.", vMin: "Đơn chưa đủ điều kiện dùng mã.", vMany: "Nhập sai quá nhiều lần. Hãy thử lại sau 10 phút.", vNet: "Không kiểm tra được mã lúc này. Hãy thử lại.",
+      stT: "Đặt hai con đường cạnh nhau", stS: "Tính trên bảng giá hiện tại. Mọi con số dưới đây là phép tính từ giá niêm yết ở trên, không phải lời hứa lợi nhuận.",
+      stGain: "Nếu bạn tham gia đúng gói", stLoss: "Nếu bạn chờ hoặc chọn gói chưa phù hợp",
+      stSave3: "Chọn Supreme Elite 3 năm thay vì mua gói 1 năm 3 lần", stSave10: "Chọn Supreme Legacy trọn đời thay vì gia hạn gói 1 năm liên tục trong 10 năm", stSave9: "Chọn Supreme Legacy thay vì gia hạn gói 3 năm 3 lần (9 năm)", stSaveU: "tiết kiệm",
+      stG1: "Gói Elite chỉ khoảng {v} mỗi năm, thấp hơn gói 1 năm {d} mỗi năm.", stG2: "Gói Legacy khoảng {v} mỗi ngày nếu bạn dùng 10 năm, và hòa vốn so với gói 1 năm liên tục sau {n} năm.", stG3: "Quyền lợi nhóm của gói thấp hơn được gộp sẵn khi bạn lên gói cao, không phải mua riêng.", stG4: "Mọi chia sẻ, tài liệu, chỉ báo và buổi hướng dẫn mới trong thời hạn đều thuộc về bạn.",
+      stL1: "Mua gói 1 năm rồi gia hạn 3 lần: bạn trả thêm {a} so với gói 3 năm.", stL2: "Gia hạn gói 1 năm liên tục 10 năm: bạn trả thêm {b} so với gói trọn đời.", stL3: "Mỗi năm chờ là một năm không có điểm vào của ADMIN, chỉ báo và buổi hướng dẫn.", stL4: "Bạn chỉ nhận chia sẻ và tài liệu mới kể từ ngày tham gia; thời gian chờ không quay lại được.", stL5: "Giá tính theo tỷ giá {r} đ/USD. Khi tỷ giá hoặc bảng giá thay đổi, mức mới áp dụng cho đơn sau đó.",
+      stCta: "Chọn gói phù hợp", stCtaD: "Mỗi lựa chọn bên dưới có đủ cảnh báo rủi ro và điều khoản rõ ràng.",
+      bnT: "Bạn học được gì trong Supreme Lounge", bnS: "Học bằng video, áp dụng bằng kỷ luật. Mục tiêu là giúp bạn hiểu thị trường, không phải hứa kết quả.",
+      bn: [["Học qua video", "Nội dung video bài bản do đội ngũ ADMIN thực hiện, học theo lộ trình."], ["Dùng indicator hiệu quả", "Học cách dùng indicator để tìm ra tài sản có giá trị thực."], ["Phân tích dòng tiền tự do", "Nhận phân tích tài sản theo dòng tiền tự do và xu hướng tương lai, để chuẩn bị cho chu kỳ giảm giá hoặc khủng hoảng."], ["Tránh bẫy FOMO", "Hiểu luật chơi của thị trường để không đu đỉnh khi giá tăng phi mã."], ["Kỷ luật hơn lòng tham và nỗi sợ", "Rèn thói quen kỷ luật để kiểm soát tham lam và sợ hãi của chính mình."]],
+      barT: "Tổng chi phí sau 9 năm", bar1: "Gia hạn gói 1 năm, 9 lần", bar3: "Gói 3 năm, 3 lần", barL: "Supreme Legacy, trả một lần",
       ack: "Tôi đã đọc và đồng ý với Điều khoản, Chính sách và quy định hoàn tiền, và hiểu rằng nội dung chỉ mang tính giáo dục, không phải khuyến nghị đầu tư.", terms: "Xem Điều khoản", ackNeed: "Hãy tích ô đồng ý trước khi đăng ký.",
       risk: "Nội dung và chỉ báo trong Supreme Lounge dùng để học tập và chia sẻ quan điểm của đội ngũ, không phải lời khuyên hay khuyến nghị mua bán bất kỳ tài sản nào, và không cam kết lợi nhuận. Đầu tư luôn có rủi ro mất vốn. Chỉ báo chỉ lưu hành nội bộ, không sao chép hay chia sẻ ra ngoài.",
       login: "Đăng nhập để đăng ký", loginD: "Bạn cần đăng nhập Google trước khi đăng ký.", closed: "Supreme Lounge đang tạm đóng đăng ký. Bạn có thể quay lại sau.", loadErr: "Chưa tải được bảng giá. Hãy tải lại trang.",
@@ -31,12 +40,21 @@
     en: {
       eyebrow: "SUPREME LOUNGE", head: "Join the Supreme Lounge", lead: "WISTONE CAPITAL's private investing community: learn alongside the ADMIN team, build a long-term view of the market and receive analysis tools reserved for members.",
       early: "The earlier you join, the more value you receive: every new share, document, indicator and session within your plan's term is yours.",
-      common: ["Access the Supreme Lounge: direct announcements and member discussion", "See the entry points the ADMIN shares when investing", "Shared experience, perspectives, views and long-term outlook", "Find a portfolio that fits future trends: semiconductors, AI, hardware, healthcare, wellness", "Trading indicators built by the ADMIN team, to find value zones for investing and speculating"],
+      common: ["Access the Supreme Lounge: direct announcements and member discussion", "See the entry points the ADMIN shares when investing", "Shared experience, perspectives, views and long-term outlook", "Find a portfolio that fits future trends: semiconductors, AI, hardware, healthcare, wellness", "Trading indicators built by the ADMIN team, to find value zones for investing and speculating", "Learn through the ADMIN team's video content"],
       plan: { sp1: { name: "Supreme", dur: "1 year", key: "1 group guidance session", ind: "Indicators for 1 year", sub: "Start your journey with Supreme" }, sp3: { name: "Supreme Elite", dur: "3 years", key: "3 group guidance sessions", extra: "Also join the group sessions of the 1-year plan", ind: "Indicators for 3 years", sub: "Long-term companionship at a lower yearly cost" }, spl: { name: "Supreme Legacy", dur: "Lifetime", key: "3 one-on-one sessions applying the investing documents", extra: "Also join the group sessions of the 1-year and 3-year plans", ind: "Indicators with no time limit", sub: "The highest tier, with private privileges" } },
       ribbon: { sp3: "Best value per year", spl: "Highest tier" }, save: "Save about {p}% per year vs the 1-year plan", perYear: "about {v} per year",
       approx: "converted from {u} at {r} VND/USD, paid in VND", reg: "Join", renew: "Renew", pay: "Join · {p}", renewPay: "Renew · {p}", contact: "Contact us to join", contactD: "Because of the large amount we handle this directly: contact us and we will guide the transfer and open access manually.",
       vAsk: "Have a discount code?", vLabel: "Discount code", vPh: "Enter discount code", vApply: "Apply", vRemove: "Remove", vOk: "Code {c} applied.", vSome: "Code {c} applied to eligible plans; other plans keep their price.",
       vInvalid: "Invalid code.", vEmpty: "Please enter a code.", vExpired: "This code has expired.", vExhausted: "This code has no uses left.", vUser: "You have already used this code.", vPlan: "This code does not apply to this Supreme plan.", vMin: "This order does not qualify for the code.", vMany: "Too many wrong attempts. Try again in 10 minutes.", vNet: "Could not check the code right now. Please retry.",
+      stT: "Put the two paths side by side", stS: "Based on the current price list. Every figure below is arithmetic on the prices above, not a promise of returns.",
+      stGain: "If you join with the right plan", stLoss: "If you wait or pick the wrong plan",
+      stSave3: "Choose Supreme Elite (3 years) instead of buying the 1-year plan 3 times", stSave10: "Choose Supreme Legacy instead of renewing the 1-year plan for 10 years", stSave9: "Choose Supreme Legacy instead of renewing the 3-year plan 3 times (9 years)", stSaveU: "saved",
+      stG1: "Elite costs about {v} a year, {d} a year less than the 1-year plan.", stG2: "Legacy is about {v} a day over 10 years and breaks even against renewing the 1-year plan after {n} years.", stG3: "Group-session benefits of lower plans are already included when you move up, no separate purchase.", stG4: "Every new share, document, indicator and session within your term is yours.",
+      stL1: "Buying the 1-year plan and renewing 3 times: you pay {a} more than the 3-year plan.", stL2: "Renewing the 1-year plan for 10 years: you pay {b} more than the lifetime plan.", stL3: "Every year of waiting is a year without the ADMIN's entry points, the indicators and the guidance sessions.", stL4: "You only receive new shares and documents from the day you join; waiting time does not come back.", stL5: "Prices follow the rate of {r} VND/USD. If the rate or the price list changes, the new level applies to later orders.",
+      stCta: "Choose your plan", stCtaD: "Every option below comes with clear risk warnings and terms.",
+      bnT: "What you learn inside the Supreme Lounge", bnS: "Learn by video, apply with discipline. The aim is to help you understand the market, not to promise results.",
+      bn: [["Learn by video", "Structured video content by the ADMIN team, taught as a path."], ["Use indicators well", "Learn to use indicators to find assets with real value."], ["Free-cash-flow analysis", "Receive asset analysis through free cash flow and future trends, to prepare for downtrends and market crises."], ["Avoid the FOMO trap", "Understand the rules of the game so you do not chase tops when prices surge."], ["Discipline over greed and fear", "Build the habit of discipline to control your own greed and fear."]],
+      barT: "Total cost after 9 years", bar1: "Renewing the 1-year plan, 9 times", bar3: "3-year plan, 3 times", barL: "Supreme Legacy, paid once",
       ack: "I have read and agree to the Terms, Policy and refund rules, and understand the content is educational and not investment advice.", terms: "View Terms", ackNeed: "Please tick the agreement box before joining.",
       risk: "Content and indicators in the Supreme Lounge are for learning and for sharing the team's views. They are not advice or a recommendation to buy or sell any asset, and no profit is promised. Investing always carries a risk of losing capital. Indicators are internal only and must not be copied or shared.",
       login: "Sign in to join", loginD: "Please sign in with Google before joining.", closed: "Supreme Lounge registration is temporarily closed. Please check back later.", loadErr: "Could not load pricing. Please reload.",
@@ -58,6 +76,9 @@
   /* ---------- trạng thái ---------- */
   let ctx = null, host = null, offer = null, offerState = "idle", mine = undefined, shown = {}, ack = false, busy = "", err = "", banner = "";
   const vch = { text: "", applied: "", quote: null, msg: "", kind: "", busy: false };
+  const seen = new Set();
+  const rvA = (k, d) => `data-rv="${k}" style="--d:${d || 0}ms"`;
+  const rvC = k => "sp-rv" + (seen.has(k) ? " is-in" : "");
   const sbOf = () => ctx && ctx.sb;
   const vndOf = id => (offer ? Math.round((Number(offer["usd_" + id]) * Number(offer.rate)) / 1000) * 1000 : null);
   const quoted = id => { const q = vch.quote && vch.quote[id]; return q && q.discount > 0 ? q : null; };
@@ -126,7 +147,57 @@
     const priceHtml = v == null ? "" : `<p class="sp-price"><span class="mb-num sp-num" data-id="${id}" data-val="${cur}"><span class="mb-num-v" aria-hidden="true">${esc(vnd(cur))}</span><span class="sr-only">${esc(vnd(cur))}</span></span></p>${q ? `<p class="sp-was"><del>${esc(vnd(v))}</del><b>−${esc(vnd(q.discount))}</b></p>` : ""}<p class="sp-usd">${esc(fill(t("approx"), { u: usd(offer["usd_" + id]), r: Number(offer.rate).toLocaleString("vi-VN") }))}</p>`;
     const perks = [`<li class="sp-key">${CHECK}<span>${esc(P.key)}</span></li>`].concat(P.extra ? [`<li class="sp-key">${CHECK}<span>${esc(P.extra)}</span></li>`] : []).concat([ `<li class="sp-key">${CHECK}<span>${esc(P.ind)}</span></li>`]).concat(T[lang()].common.map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`)).join("");
     const act = `<button type="button" class="btn sp-buy" data-buy="${id}"${busy ? " disabled" : ""}>${esc(busy === id ? t("creating") : t(own ? "renew" : "reg"))}</button>`;
-    return `<article class="sp-card is-${tier}" data-id="${id}"><div class="sp-top"><span class="sp-gem">${GEM[tier]}</span><span class="sp-dur">${esc(P.dur)}</span>${ribbon}</div><h3 class="sp-name">${esc(P.name)}</h3><p class="sp-sub">${esc(P.sub)}</p>${priceHtml}${save}<ul class="sp-perks">${perks}</ul>${act}</article>`;
+    return `<article class="sp-card is-${tier} ${rvC("c-" + id)}" data-id="${id}" ${rvA("c-" + id, { sp1: 0, sp3: 120, spl: 240 }[id])}><i class="sp-glow" aria-hidden="true"></i><div class="sp-top"><span class="sp-gem">${GEM[tier]}</span><span class="sp-dur">${esc(P.dur)}</span>${ribbon}</div><h3 class="sp-name">${esc(P.name)}</h3><p class="sp-sub">${esc(P.sub)}</p>${priceHtml}${save}<ul class="sp-perks">${perks}</ul>${act}</article>`;
+  }
+  const stNum = (key, v) => `<span class="mb-num sp-stn" data-k="${key}" data-val="${v}"><span class="mb-num-v" aria-hidden="true">${esc(vnd(v))}</span><span class="sr-only">${esc(vnd(v))}</span></span>`;
+  const BN_ICON = [
+    '<path d="M8 5.5v13l11-6.5z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+    '<path d="M4 18l5-6 4 3 7-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="6" r="1.6" fill="currentColor"/>',
+    '<path d="M3 12c3-6 6-6 9 0s6 6 9 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="currentColor"/>',
+    '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5L15.5 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+  ];
+  function learnHtml() {
+    const items = T[lang()].bn || [];
+    return `<section class="sp-learn ${rvC("learn")}" ${rvA("learn")} aria-labelledby="spLn"><h3 id="spLn">${esc(t("bnT"))}</h3><p class="sp-ln-s">${esc(t("bnS"))}</p><ul class="sp-ln-g">${items.map((x, i) => `<li class="sp-ln-c ${rvC("ln" + i)}" ${rvA("ln" + i, 90 * i)}><span class="sp-ln-i"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">${BN_ICON[i] || ""}</svg></span><h4>${esc(x[0])}</h4><p>${esc(x[1])}</p></li>`).join("")}</ul></section>`;
+  }
+  function stakesHtml() {
+    if (!offer || offer.open !== true) return "";
+    const p1 = priceOf("sp1"), p3 = priceOf("sp3"), pl = priceOf("spl");
+    if (!(p1 > 0 && p3 > 0 && pl > 0)) return "";
+    const a = 3 * p1 - p3, b = 10 * p1 - pl, c = 3 * p3 - pl, perY3 = Math.round(p3 / 3 / 1000) * 1000, dY = p1 - perY3, perDay = Math.round(pl / 3650 / 100) * 100, be = Math.ceil(pl / p1);
+    const cards = [[a, "stSave3", "three"], [b, "stSave10", "life"], [c, "stSave9", "life"]].filter(x => x[0] > 0)
+      .map((x, i) => `<div class="sp-sv is-${x[2]} ${rvC("sv" + i)}" ${rvA("sv" + i, 120 * i)}><p>${esc(t(x[1]))}</p><b>${stNum(x[1], x[0])}</b><span>${esc(t("stSaveU"))}</span></div>`).join("");
+    const g = [fill(t("stG1"), { v: vnd(perY3), d: vnd(dY) }), fill(t("stG2"), { v: vnd(perDay), n: be }), t("stG3"), t("stG4")];
+    const l = [a > 0 ? fill(t("stL1"), { a: vnd(a) }) : "", b > 0 ? fill(t("stL2"), { b: vnd(b) }) : "", t("stL3"), t("stL4"), fill(t("stL5"), { r: Number(offer.rate).toLocaleString("vi-VN") })].filter(Boolean);
+    const CROSS = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+    return `<section class="sp-stakes ${rvC("st")}" ${rvA("st")} aria-labelledby="spSt"><h3 id="spSt">${esc(t("stT"))}</h3><p class="sp-st-s">${esc(t("stS"))}</p>
+      <div class="sp-svs">${cards}</div>${barsHtml(p1, p3, pl)}
+      <div class="sp-vs"><div class="sp-gain"><h4>${esc(t("stGain"))}</h4><ul>${g.map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join("")}</ul></div>
+      <div class="sp-loss"><h4>${esc(t("stLoss"))}</h4><ul>${l.map(x => `<li>${CROSS}<span>${esc(x)}</span></li>`).join("")}</ul></div></div>
+      <p class="sp-st-cta"><a class="btn sp-buy sp-go" href="#spPlans" data-go>${esc(t("stCta"))}</a><span>${esc(t("stCtaD"))}</span></p></section>`;
+  }
+  function barsHtml(p1, p3, pl) {
+    const rows = [[t("bar1"), 9 * p1, "r"], [t("bar3"), 3 * p3, "b"], [t("barL"), pl, "g"]], mx = Math.max(...rows.map(r => r[1]));
+    return `<div class="sp-bars ${rvC("bars")}" ${rvA("bars")}><h4>${esc(t("barT"))}</h4>${rows.map((r, i) => `<div class="sp-bar-r is-${r[2]}"><span class="sp-bl">${esc(r[0])}</span><span class="sp-bt"><i style="--w:${(r[1] / mx * 100).toFixed(1)}%;--bd:${i * 140}ms"></i></span><b class="sp-bv">${esc(vnd(r[1]))}</b></div>`).join("")}</div>`;
+  }
+  let stShown = {}, stIo = null, rvIo = null;
+  function runReveal() {
+    if (!host) return; host.classList.add("sp-js");
+    const els = [...host.querySelectorAll(".sp-rv:not(.is-in)")]; if (!els.length) return;
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { els.forEach(e => { e.classList.add("is-in"); seen.add(e.dataset.rv); }); return; }
+    if (rvIo) rvIo.disconnect();
+    rvIo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-in"); seen.add(e.target.dataset.rv); rvIo.unobserve(e.target); } }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+    els.forEach(e => rvIo.observe(e));
+  }
+  function runStakes() {
+    if (!host) return;
+    const els = [...host.querySelectorAll(".sp-stn")]; if (!els.length) return;
+    const go = el => { const k = el.dataset.k, to = Number(el.dataset.val); if (stShown[k] === to) return; stShown[k] = to; WC.countUp ? WC.countUp(el, to, { from: 0, fmt: vnd, step: 1000, dur: 1600 }) : 0; };
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { els.forEach(el => { stShown[el.dataset.k] = Number(el.dataset.val); }); return; }
+    if (stIo) stIo.disconnect();
+    stIo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { go(e.target); stIo.unobserve(e.target); } }), { threshold: .4 });
+    els.forEach(el => { if (stShown[el.dataset.k] === Number(el.dataset.val)) return; stIo.observe(el); });
   }
   function voucherHtml() {
     return `<div class="sp-v"><label class="sp-vt" for="spVc">${esc(t("vAsk"))}</label>${vch.applied
@@ -143,12 +214,12 @@
     else {
       const rank = own ? RANK[mine.plan] || 0 : 0;
       const ids = ["sp1", "sp3", "spl"];
-      body = `<div class="sp-plans">${ids.map(id => cardHtml(id, own)).join("")}</div>
+      body = `${learnHtml()}${stakesHtml()}<div class="sp-plans" id="spPlans">${ids.map(id => cardHtml(id, own)).join("")}</div>
         ${ctx.session ? voucherHtml() : `<p class="sp-login"><button type="button" class="btn btn-primary" data-login>${esc(t("login"))}</button><span>${esc(t("loginD"))}</span></p>`}
         <label class="sp-ack"><input type="checkbox" data-ack${ack ? " checked" : ""}><span>${esc(t("ack"))} <a href="terms.html" target="_blank" rel="noopener">${esc(t("terms"))}</a></span></label>
         ${err ? `<p class="sp-err" role="alert">${esc(err)}</p>` : ""}`;
     }
-    return `<section class="sp-join" aria-labelledby="spH"><header class="sp-head"><p class="sp-eyebrow">${esc(t("eyebrow"))}</p><h2 id="spH">${esc(t("head"))}</h2><p class="sp-lead">${esc(t("lead"))}</p><p class="sp-early">${esc(t("early"))}</p></header>${banner ? `<p class="sp-banner" role="status">${esc(t(banner))}</p>` : ""}${body}<p class="sp-risk">${esc(t("risk"))}</p></section>`;
+    return `<section class="sp-join" aria-labelledby="spH"><header class="sp-head ${rvC("head")}" ${rvA("head")}><p class="sp-eyebrow">${esc(t("eyebrow"))}</p><h2 id="spH">${esc(t("head"))}</h2><p class="sp-lead">${esc(t("lead"))}</p><p class="sp-early">${esc(t("early"))}</p></header>${banner ? `<p class="sp-banner" role="status">${esc(t(banner))}</p>` : ""}${body}<p class="sp-risk">${esc(t("risk"))}</p></section>`;
   }
   function runNums() {
     if (!host || !WC.countUp) return;
@@ -160,13 +231,14 @@
   function render() {
     if (!host || !host.isConnected) return;
     const f = document.activeElement && document.activeElement.id === "spVc" ? document.activeElement : null; const keep = f ? [f.selectionStart, f.selectionEnd] : null;
-    host.innerHTML = joinHtml(); runNums();
+    host.innerHTML = joinHtml(); runNums(); runStakes(); runReveal();
     if (keep) { const i = host.querySelector("#spVc"); if (i) { i.focus(); try { i.setSelectionRange(keep[0], keep[1]); } catch (e) { } } }
   }
   function onClick(e) {
     const b = e.target.closest("[data-buy]"); if (b) { e.preventDefault(); buy(b.dataset.buy); return; }
     if (e.target.closest("[data-vx]")) { clearV(""); vch.text = ""; render(); return; }
-    if (e.target.closest("[data-login]")) { ctx.login && ctx.login(); }
+    if (e.target.closest("[data-login]")) { ctx.login && ctx.login(); return; }
+    const gt = e.target.closest("[data-go]"); if (gt) { e.preventDefault(); const pl = host.querySelector("#spPlans"); if (pl) pl.scrollIntoView({ behavior: "smooth", block: "start" }); }
   }
   function onSubmit(e) { if (e.target.matches("[data-vf]")) { e.preventDefault(); const i = host.querySelector("#spVc"); applyV(i ? i.value : vch.text); } }
   function onChange(e) { if (e.target.matches("[data-ack]")) { ack = e.target.checked; if (ack) err = ""; render(); } }
@@ -176,7 +248,12 @@
   const wired = new WeakSet();
   function join(el, c) {
     ctx = c; host = el; if (!el) return;
-    if (!wired.has(el)) { wired.add(el); el.addEventListener("click", onClick); el.addEventListener("submit", onSubmit); el.addEventListener("change", onChange); el.addEventListener("input", onInput); }
+    if (!wired.has(el)) { wired.add(el);
+      const fine = matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (fine) {
+        el.addEventListener("pointermove", e => { const c = e.target.closest && e.target.closest(".sp-card"); if (!c) return; const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; c.style.setProperty("--mx", x + "px"); c.style.setProperty("--my", y + "px"); c.style.setProperty("--ry", ((x / r.width - .5) * 5).toFixed(2) + "deg"); c.style.setProperty("--rx", ((.5 - y / r.height) * 4).toFixed(2) + "deg"); });
+        el.addEventListener("pointerout", e => { const c = e.target.closest && e.target.closest(".sp-card"); if (c && !c.contains(e.relatedTarget)) { c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); } });
+      } el.addEventListener("click", onClick); el.addEventListener("submit", onSubmit); el.addEventListener("change", onChange); el.addEventListener("input", onInput); }
     render(); loadOffer();
   }
 

@@ -186,7 +186,7 @@
   const priceNow = pl => (endMs() > 0 && !promoOn() ? pl.list : pl.sale);           // hết ưu đãi -> giá niêm yết
   const showStrike = () => promoOn() || (endMs() === 0 && PROMO.listConfirmed);
   const pctOff = pl => Math.round((1 - pv(pl.sale) / pv(pl.list)) * 100);
-  const perDay = pl => { const v = (lang() === "vi" ? curVnd(pl) : pv(priceNow(pl))) / pl.days; return fill(t("perDay"), { x: lang() === "vi" ? (Math.round(v / 100) * 100).toLocaleString("vi-VN") + " đ" : "$" + v.toFixed(2) }); };
+  const perDay = (pl, ov) => { const v = (lang() === "vi" ? (ov != null ? ov : curVnd(pl)) : pv(priceNow(pl))) / pl.days; return fill(t("perDay"), { x: lang() === "vi" ? (Math.round(v / 100) * 100).toLocaleString("vi-VN") + " đ" : "$" + v.toFixed(2) }); };
   const perMonth = pl => { const v = (lang() === "vi" ? curVnd(pl) : pv(priceNow(pl))) / pl.months; return fill(t("perMonth"), { x: lang() === "vi" ? (Math.round(v / 1000) * 1000).toLocaleString("vi-VN") + " đ" : "$" + v.toFixed(2) }); };
   let isAdminUser = false, unreadTags = [];
   const hasAll = () => owned.has(ALL_ID);
@@ -219,8 +219,11 @@
   }
   let spotTimer = 0;
   const ackText = () => esc(t("ackLabel")) + ` <a href="terms.html" target="_blank" rel="noopener">${esc(t("termsLink"))}</a>`;
-  const fprice = () => (lang() === "vi" ? fm(priceNow(featured())) : usd(enPrice(enOf("y1"))));
-  const fday = () => (lang() === "vi" ? perDay(featured()) : fill(t("perDay"), { x: usd2(enPrice(enOf("y1")) / 365) }));
+  /* Giá nổi bật cho khách Việt: giá SAU mã ưu đãi (TUHAOVIETNAM tự gắn khi đăng nhập). Số này CHỈ để hiển thị, máy chủ vẫn tự tính giá khi thanh toán. Giữ khớp với mã trong schema-v17/v21. */
+  const VI_PROMO = { m3: 249000, m6: 568000, y1: 688000 };
+  const viFeat = () => { const f = featured(), q = vq(f.id); return q ? q.total : (vch.failed || !VI_PROMO[f.id]) ? priceNow(f).vi : VI_PROMO[f.id]; };
+  const fprice = () => (lang() === "vi" ? vnd(viFeat()) : usd(enPrice(enOf("y1"))));
+  const fday = () => (lang() === "vi" ? perDay(featured(), viFeat()) : fill(t("perDay"), { x: usd2(enPrice(enOf("y1")) / 365) }));
   const featured = () => PLANS.find(p => p.id === "y1") || PLANS[PLANS.length - 1];
   const viPlans = () => PLANS.filter(p => p.id !== "m6" || vi6);
   const countdown = () => `<b class="mb-count" aria-live="off"></b>`;
@@ -575,7 +578,7 @@
   let paying = false, payBanner = null, payErr = "", payFrom = "plan";
   /* ---------- MÃ GIẢM GIÁ (chỉ thanh toán VND qua payOS). Máy chủ tính giá; giao diện chỉ hiển thị kết quả báo giá. ---------- */
   const AUTO_VOUCHER = "TUHAOVIETNAM";
-  const vch = { auto: false, open: false, applied: "", quote: null, msg: "", kind: "", busy: false, refocus: false };
+  const vch = { failed: false, auto: false, open: false, applied: "", quote: null, msg: "", kind: "", busy: false, refocus: false };
   const vq = id => { const q = vch.quote && vch.quote[id]; return q && q.discount > 0 ? q : null; };
   const curVnd = pl => { const q = vq(pl.id); return q ? q.total : priceNow(pl).vi; };
   function clearVoucher(msg) { vch.applied = ""; vch.quote = null; vch.msg = msg || ""; vch.kind = msg ? "bad" : ""; }
@@ -587,13 +590,13 @@
     try {
       const { data, error } = await sb.functions.invoke(PAYMENTS.fn, { body: { quote: true, items: viPlans().map(p => p.id), voucher: code } });
       if (error || !data || !data.quote) throw new Error("net");
-      if (!data.valid) { if (silent) { vch.busy = false; return; } clearVoucher(t("vch_" + (data.reason || "invalid")) || t("vch_invalid")); }
+      if (!data.valid) { if (silent) { vch.busy = false; vch.failed = true; return; } clearVoucher(t("vch_" + (data.reason || "invalid")) || t("vch_invalid")); }
       else {
         vch.applied = code; vch.quote = data.quote; vch.kind = "ok";
         const n = Object.values(data.quote).filter(x => x && x.discount > 0).length;
         vch.msg = fill(t(n < viPlans().length ? "vchSome" : "vchOk"), { c: code });
       }
-    } catch (e) { if (silent) { vch.busy = false; return; } clearVoucher(t("vch_net")); }
+    } catch (e) { if (silent) { vch.busy = false; vch.failed = true; return; } clearVoucher(t("vch_net")); }
     vch.busy = false; paint();
   }
   async function startPay(btn) {

@@ -15,7 +15,8 @@
 
   const T = {
     vi: {
-      title: "Supreme Lounge", sub: "Nơi dành riêng cho thành viên Supreme: thông báo từ WISTONE CAPITAL và thảo luận giữa các thành viên.",
+      classT: "Vào lớp học video", classD: "Học theo lộ trình, theo dõi tiến độ từng bài.",
+      classT: "Open the video classroom", classD: "Learn on a path and track your progress lesson by lesson.", title: "Supreme Lounge", sub: "Nơi dành riêng cho thành viên Supreme: thông báo từ WISTONE CAPITAL và thảo luận giữa các thành viên.",
       loading: "Đang tải…", setup: "Diễn đàn chưa được cài đặt xong. Quản trị viên cần chạy supabase/schema-v11-forum.sql và schema-v12-admin-posts.sql.", loadErr: "Không tải được diễn đàn. Vui lòng thử lại.",
       lockT: "Khu vực dành riêng cho thành viên Supreme", lockG: "Đăng nhập để tiếp tục", signIn: "Đăng nhập bằng Google",
       lockN: "Tài khoản của bạn chưa có quyền Supreme.", lockD: "Đây là quyền truy cập riêng, tách biệt với các gói thư viện. Khi mở đăng ký, bạn sẽ đăng ký tại đây.",
@@ -224,6 +225,7 @@
         <div class="fm-head-r">${isAdm ? `<span class="fm-adm-big">${SHIELD}${esc(t("admin"))}</span>` : ""}${newCount > 0 ? `<span class="fm-new-chip">${esc(fill(t("newN"), { n: newCount }))}</span>` : ""}<button type="button" class="fm-link" data-act="out">${esc(t("out"))}</button></div></header>
       <p class="fm-note">${esc(t("note"))}</p>
       <div id="spBar"></div>
+      <a class="fm-class" href="learn.html"><span class="fm-class-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span><b>${esc(t("classT"))}</b><small>${esc(t("classD"))}</small></span><em aria-hidden="true">→</em></a>
       ${taggedBanner()}
       <div class="fm-main">${view.id ? threadView() : loungeBody()}</div></div>`;
   }
