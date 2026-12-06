@@ -1,10 +1,19 @@
--- WISTONE CAPITAL: mã giảm giá riêng cho người Việt: TUHAOVIETNAM, giảm 68%.
--- Chạy trong Supabase > SQL Editor SAU KHI đã chạy schema-v16-vouchers.sql. An toàn khi chạy lại: không ghi đè mã đã có.
--- Phạm vi: mọi gói thành viên và mọi tài liệu PDF thanh toán bằng VND (payOS). Không giới hạn tổng lượt, mỗi tài khoản dùng 1 lần, không hết hạn.
--- Muốn đổi sau này: vào trang quản trị > Mã giảm giá để tắt/bật mã (không xóa để giữ lịch sử đối soát).
-insert into public.vouchers (code, kind, value, max_uses, per_user, plans, expires_at, active, note)
-values ('TUHAOVIETNAM', 'percent', 68, null, 1, null, null, true, 'Mã riêng cho người Việt, giảm 68%')
-on conflict (code) do nothing;
+-- WISTONE CAPITAL: mã TUHAOVIETNAM riêng cho người Việt: đưa giá gói 6 tháng về 568.000 đ và gói 12 tháng về 688.000 đ.
+-- Chạy trong Supabase > SQL Editor SAU KHI đã chạy schema-v16-vouchers.sql. An toàn khi chạy lại; KHÔNG xóa hay sửa dữ liệu cũ.
+-- Mã kiểu "giá cố định theo gói": dù giá niêm yết VND của gói là bao nhiêu, khách nhập mã sẽ trả đúng 568.000 đ (6 tháng) hoặc 688.000 đ (12 tháng).
+-- Mã không bao giờ làm TĂNG giá: nếu giá hiện tại đã thấp hơn mức cố định thì mã báo không áp dụng.
+-- Gói 3 tháng và tài liệu PDF lẻ KHÔNG thuộc mã này. Mỗi tài khoản dùng 1 lần, không giới hạn tổng lượt, không hết hạn.
+
+alter table public.vouchers add column if not exists plan_prices jsonb;   -- ví dụ {"m6":568000,"y1":688000}
+
+alter table public.vouchers drop constraint if exists vouchers_kind_check;
+alter table public.vouchers add constraint vouchers_kind_check check (kind in ('percent', 'amount', 'fixed'));
+
+-- Với kind = 'fixed', cột value không dùng tới (đặt 1 cho hợp lệ); giá nằm trong plan_prices.
+insert into public.vouchers (code, kind, value, max_uses, per_user, plans, plan_prices, expires_at, active, note)
+values ('TUHAOVIETNAM', 'fixed', 1, null, 1, '{m6,y1}', '{"m6":568000,"y1":688000}'::jsonb, null, true, 'Mã riêng cho người Việt: 6 tháng 568.000, 12 tháng 688.000')
+on conflict (code) do update set kind = excluded.kind, value = excluded.value, plans = excluded.plans, plan_prices = excluded.plan_prices, note = excluded.note;
+-- (nếu bạn đã chạy bản cũ giảm 68%, lệnh trên tự chuyển nó sang giá cố định; lượt đã dùng và đơn cũ giữ nguyên)
 
 -- Kiểm tra:
-select code, kind, value, max_uses, per_user, plans, expires_at, active from public.vouchers where code = 'TUHAOVIETNAM';
+select code, kind, plans, plan_prices, max_uses, per_user, expires_at, active from public.vouchers where code = 'TUHAOVIETNAM';

@@ -62,7 +62,7 @@ function cors(origin: string) {
 
 // ---------- MÃ GIẢM GIÁ ----------
 export type Voucher = {
-  code: string; kind: "percent" | "amount"; value: number; max_uses: number | null; per_user: number; min_amount: number;
+  code: string; kind: "percent" | "amount" | "fixed"; value: number; plan_prices?: Record<string, number> | null; max_uses: number | null; per_user: number; min_amount: number;
   plans: string[] | null; starts_at: string | null; expires_at: string | null; active: boolean;
 };
 export const MIN_PAY = 1000;   // payOS: số tiền tối thiểu
@@ -78,7 +78,12 @@ export function checkVoucher(v: Voucher | null | undefined, ctx: { item: string;
   if (ctx.base < Math.max(v.min_amount || 0, MIN_PAY + 1)) return { ok: false, reason: "min_amount" };
   if (v.max_uses != null && ctx.used >= v.max_uses) return { ok: false, reason: "exhausted" };
   if (ctx.usedByUser >= (v.per_user || 1)) return { ok: false, reason: "user_limit" };
-  let d = v.kind === "percent" ? Math.floor((ctx.base * v.value) / 100) : v.value;
+  let d: number;
+  if (v.kind === "fixed" || v.plan_prices) {   // giá cố định theo từng gói: đưa giá về đúng mức đã định (không bao giờ làm tăng giá)
+    const target = v.plan_prices ? Number(v.plan_prices[ctx.item]) : NaN;
+    if (!Number.isInteger(target) || target < MIN_PAY) return { ok: false, reason: "plan_not_allowed" };
+    d = ctx.base - target;
+  } else d = v.kind === "percent" ? Math.floor((ctx.base * v.value) / 100) : v.value;
   d = Math.min(d, ctx.base - MIN_PAY);   // luôn còn tối thiểu 1.000 đ để thanh toán được
   if (!Number.isInteger(d) || d <= 0) return { ok: false, reason: "invalid" };
   return { ok: true, discount: d, total: ctx.base - d };

@@ -9,6 +9,13 @@ assert.deepEqual(cp.checkVoucher(V(), ctx()), { ok: true, discount: 79900, total
 assert.deepEqual(cp.checkVoucher(V({ kind: "amount", value: 100000 }), ctx()), { ok: true, discount: 100000, total: 699000 }, "giảm số tiền cố định");
 assert.equal(cp.checkVoucher(V({ kind: "amount", value: 900000 }), ctx()).total, 1000, "không bao giờ về 0: còn tối thiểu 1.000đ");
 assert.equal(cp.checkVoucher(V({ kind: "percent", value: 33 }), ctx({ base: 299000 })).discount, 98670, "làm tròn xuống số nguyên đồng");
+{ const TH = V({ kind: "fixed", value: 1, plans: ["m6", "y1"], plan_prices: { m6: 568000, y1: 688000 } });
+  assert.deepEqual(cp.checkVoucher(TH, ctx({ item: "y1", base: 2475000 })), { ok: true, discount: 1787000, total: 688000 }, "giá cố định: gói 12 tháng về đúng 688.000");
+  assert.deepEqual(cp.checkVoucher(TH, ctx({ item: "m6", base: 1725000 })), { ok: true, discount: 1157000, total: 568000 }, "giá cố định: gói 6 tháng về đúng 568.000");
+  assert.equal(cp.checkVoucher(TH, ctx({ item: "m3", base: 975000 })).reason, "plan_not_allowed", "gói 3 tháng không thuộc mã");
+  assert.equal(cp.checkVoucher(TH, ctx({ item: "prod:abc", base: 299000 })).reason, "plan_not_allowed", "tài liệu lẻ không thuộc mã");
+  assert.equal(cp.checkVoucher(TH, ctx({ item: "y1", base: 650000 })).ok, false, "giá hiện tại đã thấp hơn mức cố định: mã không làm tăng giá");
+  assert.equal(cp.checkVoucher(TH, ctx({ item: "y1", base: 688000 })).ok, false, "bằng mức cố định: không có gì để giảm"); }
 assert.equal(cp.checkVoucher(null, ctx()).reason, "invalid");
 assert.equal(cp.checkVoucher(V({ active: false }), ctx()).reason, "invalid", "mã bị tắt trông giống mã không tồn tại");
 assert.equal(cp.checkVoucher(V({ starts_at: "2027-01-01T00:00:00Z" }), ctx()).reason, "invalid", "chưa tới ngày bắt đầu");

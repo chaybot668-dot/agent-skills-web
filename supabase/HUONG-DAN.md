@@ -256,4 +256,10 @@ Cách dựng, làm giống academy:
 3. Worker > Settings > Domains & Routes > Add > Route: `vn.wistonecapital.com/*` rồi `en.wistonecapital.com/*`, Zone `wistonecapital.com`.
 4. Kiểm tra: mở `https://vn.wistonecapital.com` (phải ra trang chủ tiếng Việt) và `https://en.wistonecapital.com` (tiếng Anh).
 
-**Mã TUHAOVIETNAM** (giảm 68%, mọi gói và PDF, thanh toán VND, mỗi tài khoản 1 lần): chạy `supabase/schema-v17-voucher-tuhaovietnam.sql` trong SQL Editor. Mã chỉ áp dụng cho thanh toán VND qua payOS, nên phù hợp với khách Việt. Tắt/bật mã tại trang quản trị > Mã giảm giá.
+**Mã TUHAOVIETNAM** (giá cố định theo gói: 6 tháng còn 568.000 đ, 12 tháng còn 688.000 đ; gói 3 tháng và PDF không thuộc mã; mỗi tài khoản 1 lần; chỉ thanh toán VND qua payOS).
+Một tỷ lệ phần trăm không thể đưa cả hai gói về đúng hai mức này, nên mã dùng "giá cố định": máy chủ đưa giá gói về đúng mức đã định, không bao giờ làm tăng giá.
+Thứ tự làm:
+1. Supabase > SQL Editor: chạy `supabase/schema-v17-voucher-tuhaovietnam.sql` (tạo mã).
+2. Deploy lại hàm `create-payment` (bản mới hiểu mã giá cố định), vẫn để Verify JWT tắt như cũ.
+3. Chạy BƯỚC 1 của `supabase/schema-v18-vnd-parity.sql` để xem trước giá gốc mới (USD × tỷ giá) và tỷ lệ giảm tương ứng. Đồng ý thì mới bỏ dấu `/*` `*/` ở BƯỚC 2 và chạy. Bước 2 sửa giá thật của gói 6 tháng, 12 tháng và các PDF.
+Tắt/bật mã tại trang quản trị > Mã giảm giá.
