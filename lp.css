@@ -1,10 +1,10 @@
 /* Landing page riêng cho khu Supreme và Academy (supreme.html, academy.html). Giao diện tối, tách khỏi trang chủ.
-   Supreme: đen, vàng ròng, tím ruby. Academy: xanh đêm, xanh ngọc, vàng nhạt. Font: Manrope (tiêu đề), Inter (nội dung), IBM Plex Mono (nhãn). */
+   Supreme: đen, vàng ròng, tím ruby. Academy: đen rêu, xanh ngọc lục bảo. Font: Manrope (tiêu đề), Inter (nội dung), IBM Plex Mono (nhãn). */
 .lp{--bg:#08060a;--bg2:#0e0818;--a1:#fff3cf;--a2:#e9b44c;--a3:#b9771f;--v1:#7c3aed;--v2:#4c1d95;--tx:#f3ecdf;--tx2:rgba(243,236,223,.74);--tx3:rgba(243,236,223,.5);--ln:rgba(233,180,76,.26);
   --foil:linear-gradient(115deg,#fff3cf 0%,#e9b44c 32%,#b9771f 55%,#f6d98a 78%,#fff3cf 100%);--glow:rgba(124,58,237,.35);
   position:relative;overflow:hidden;background:var(--bg);color:var(--tx);font-family:var(--sans,Inter,system-ui,sans-serif);line-height:1.6}
-.lp-ac{--bg:#050b14;--bg2:#08162a;--a1:#d6f6ff;--a2:#38bdf8;--a3:#0e7490;--v1:#0ea5e9;--v2:#0c4a6e;--ln:rgba(56,189,248,.28);--glow:rgba(14,165,233,.32);
-  --foil:linear-gradient(115deg,#e0f7ff 0%,#38bdf8 34%,#0e7490 58%,#7dd3fc 80%,#e0f7ff 100%)}
+.lp-ac{--bg:#040f0c;--bg2:#08201a;--a1:#e2fff0;--a2:#3ddc9a;--a3:#0f8a68;--v1:#10b981;--v2:#064e3b;--ln:rgba(61,220,154,.28);--glow:rgba(16,185,129,.30);
+  --foil:linear-gradient(115deg,#f2fff8 0%,#3ddc9a 34%,#0f8a68 58%,#b6f5d8 80%,#f2fff8 100%)}
 .lp *,.lp *::before,.lp *::after{box-sizing:border-box}
 .lp a{color:inherit}
 .lp-w{width:min(1180px,100% - 40px);margin:0 auto;position:relative;z-index:1}
@@ -48,7 +48,7 @@
 .lp-row b{font-weight:600;color:var(--tx)}.lp-row small{display:block;font-size:.76rem;color:var(--tx3)}
 .lp-tag{padding:4px 9px;border-radius:99px;font:700 .68rem/1 var(--mono,monospace);letter-spacing:.1em;color:#34d399;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4)}
 .lp-tag.pro{color:#d9c2ff;background:rgba(124,58,237,.22);border-color:rgba(167,139,250,.55)}
-.lp-ac .lp-tag.pro{color:#bae6fd;background:rgba(14,165,233,.2);border-color:rgba(56,189,248,.5)}
+.lp-ac .lp-tag.pro{color:#b6f5d8;background:rgba(16,185,129,.2);border-color:rgba(61,220,154,.5)}
 .lp-prog{height:7px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:6px 0 0}.lp-prog b{display:block;width:34%;height:100%;background:var(--foil);border-radius:inherit;box-shadow:0 0 14px var(--a2)}
 .lp-note{margin:12px 0 0;font-size:.72rem;color:var(--tx3)}
 
@@ -131,7 +131,7 @@
 .lp-risk{margin:0;padding:22px 0 90px;font-size:.78rem;line-height:1.6;color:var(--tx3);text-align:center}
 .lp-risk .lp-w{max-width:900px}
 .lp-sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;gap:10px;align-items:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(8,6,10,.92);backdrop-filter:blur(14px);border-top:1px solid var(--ln)}
-.lp-ac .lp-sticky{background:rgba(5,11,20,.92)}
+.lp-ac .lp-sticky{background:rgba(4,15,12,.92)}
 .lp-sticky .lp-btn{flex:1;min-height:46px}
 @media(max-width:760px){.lp-sticky.is-on{display:flex}}
 
@@ -156,8 +156,8 @@
 html[data-theme=light] .lp{--bg:#f7f2e8;--bg2:#efe7d6;--a2:#8f5f0f;--tx:#1d1710;--tx2:rgba(29,23,16,.78);--tx3:rgba(29,23,16,.6);--ln:rgba(143,95,15,.34);--glow:rgba(201,144,58,.26);
   --foil:linear-gradient(115deg,#6e4609 0%,#b9811f 38%,#d9a947 56%,#8f5f0f 100%);--bfoil:linear-gradient(115deg,#fbe7a8 0%,#e3b24a 48%,#c48a24 100%);
   --sf:rgba(255,255,255,.85);--sf2:rgba(255,255,255,.55);--bd:rgba(29,23,16,.1);--ink:#1d1203}
-html[data-theme=light] .lp-ac{--bg:#eef5fa;--bg2:#e0edf6;--a2:#0b6a8f;--ln:rgba(11,106,143,.32);--glow:rgba(14,165,233,.22);
-  --foil:linear-gradient(115deg,#0a4d6b 0%,#0e86b3 40%,#38bdf8 58%,#0b6a8f 100%);--bfoil:linear-gradient(115deg,#d6f2ff 0%,#6fcbf5 48%,#2aa6dc 100%)}
+html[data-theme=light] .lp-ac{--bg:#eef7f3;--bg2:#e0f0e8;--a2:#0a7a58;--ln:rgba(10,122,88,.32);--glow:rgba(16,185,129,.2);
+  --foil:linear-gradient(115deg,#064e3b 0%,#0a8f66 40%,#3ddc9a 58%,#0a7a58 100%);--bfoil:linear-gradient(115deg,#d3f9e6 0%,#6fe0b0 48%,#22b27c 100%)}
 .lp-btn-gold{background:var(--bfoil);background-size:200% 100%;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important}
 html[data-theme=light] .lp h1,html[data-theme=light] .lp h2,html[data-theme=light] .lp h3,html[data-theme=light] .lp .lp-card h3,html[data-theme=light] .lp .lp-step h3,html[data-theme=light] .lp .lp-plan h3,html[data-theme=light] .lp .lp-faq summary{color:var(--tx);-webkit-text-fill-color:var(--tx)}
 html[data-theme=light] .lp .split>.w>.wi,html[data-theme=light] .lp .split .wi{-webkit-text-fill-color:var(--tx);color:var(--tx)}
@@ -176,14 +176,14 @@ html[data-theme=light] .lp-cmp td,html[data-theme=light] .lp-cmp th{border-color
 html[data-theme=light] .lp-cmp td:last-child,html[data-theme=light] .lp-cmp th:last-child{background:rgba(201,144,58,.08)}
 html[data-theme=light] .lp-cmp .y,html[data-theme=light] .lp-tag{color:#0b7a53}html[data-theme=light] .lp-tag{background:rgba(11,122,83,.1);border-color:rgba(11,122,83,.4)}
 html[data-theme=light] .lp-tag.pro{color:#4c1d95;background:rgba(124,58,237,.1);border-color:rgba(124,58,237,.4)}
-html[data-theme=light] .lp-ac .lp-tag.pro{color:#0c4a6e;background:rgba(14,165,233,.12);border-color:rgba(14,165,233,.45)}
+html[data-theme=light] .lp-ac .lp-tag.pro{color:#064e3b;background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.45)}
 html[data-theme=light] .lp-list svg{color:#0b7a53}
 html[data-theme=light] .lp-prog{background:rgba(29,23,16,.1)}
 html[data-theme=light] .lp-ic{background:linear-gradient(145deg,rgba(201,144,58,.2),rgba(201,144,58,.04));box-shadow:0 0 0 1px var(--ln) inset}
 html[data-theme=light] .lp-faq summary::after{border-color:var(--ln)}
 html[data-theme=light] .lp-step::before{background:var(--bg)}
 html[data-theme=light] .lp-sticky{background:rgba(247,242,232,.94)}
-html[data-theme=light] .lp-ac .lp-sticky{background:rgba(238,245,250,.94)}
+html[data-theme=light] .lp-ac .lp-sticky{background:rgba(238,247,243,.94)}
 html[data-theme=light] .lp-card::after{opacity:0}
 html[data-theme=light] .lp-card:hover::after{opacity:.9}
 html[data-theme=light] .lp-ribbon{color:var(--ink);background:var(--bfoil)}
@@ -199,3 +199,57 @@ html[data-theme=light] .lp-top{background:rgba(255,255,255,.9)}
 .lp-btn-gold{background-size:100% 100%;animation:none}
 .lp-btn-gold::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);background-size:250% 100%;background-repeat:no-repeat;animation:lp-sweep 3.8s ease-in-out infinite}
 @keyframes lp-sweep{from{background-position:150% 0}to{background-position:-50% 0}}
+
+/* Ảnh nền hero và bộ sưu tập hình ảnh */
+.lp-hero-art{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center 30%;opacity:.5;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent 100%);mask-image:linear-gradient(180deg,#000 40%,transparent 100%)}
+.lp-hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 8%,transparent 70%),radial-gradient(80% 80% at 80% 30%,transparent,var(--bg) 100%)}
+html[data-theme=light] .lp-hero-art{opacity:.16}
+.lp-lux{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:900px){.lp-lux{grid-template-columns:repeat(4,1fr);gap:18px}}
+.lp-lx{position:relative;margin:0;aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:1px solid var(--ln);isolation:isolate;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s,border-color .5s}
+.lp-lx img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(.9) brightness(.86)}
+.lp-lx::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 38%,rgba(0,0,0,.88))}
+.lp-lx figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 16px 18px;color:#f6f1e6}
+.lp-lx figcaption b{display:block;font:700 1.02rem/1.25 var(--display,inherit)}
+.lp-lx figcaption span{display:block;margin-top:4px;font-size:.82rem;line-height:1.45;color:rgba(246,241,230,.8)}
+.lp-lx:hover{transform:translateY(-6px);border-color:var(--a2);box-shadow:0 30px 60px -28px var(--glow)}
+.lp-lx:hover img{transform:scale(1.07);filter:saturate(1.05) brightness(1)}
+.lp-docs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:760px){.lp-docs{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1040px){.lp-docs{grid-template-columns:repeat(4,1fr)}}
+.lp-doc{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;border:1px solid var(--ln);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));transition:transform .3s,border-color .3s}
+.lp-doc:hover{transform:translateY(-3px);border-color:var(--a2)}
+.lp-doc i{flex:none;display:grid;place-items:center;width:38px;height:46px;border-radius:6px;font:700 .62rem var(--mono,monospace);font-style:normal;letter-spacing:.06em;color:var(--a1);background:linear-gradient(160deg,var(--v2),rgba(0,0,0,.3));border:1px solid var(--ln)}
+.lp-doc b{font:600 .92rem/1.35 var(--sans,inherit)}
+html[data-theme=light] .lp-doc{background:#fff}
+html[data-theme=light] .lp-doc i{color:#064e3b;background:#d3f9e6}
+@media(prefers-reduced-motion:reduce){.lp-lx,.lp-lx img,.lp-doc{transition:none}}
+/* Bậc thang vàng: ảnh nền khối kêu gọi cuối trang Supreme */
+.lp-final-b.has-art{overflow:hidden;isolation:isolate}
+.lp-final-b.has-art::before{content:"";position:absolute;top:0;bottom:0;right:2%;width:30%;z-index:-1;background:url(img/lux/stairs.webp) center/cover no-repeat;opacity:.85;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%,#000 60%,transparent);mask-image:linear-gradient(90deg,transparent,#000 40%,#000 60%,transparent)}
+@media(max-width:760px){.lp-final-b.has-art::before{inset:0;width:auto;right:0;background:url(img/lux/stairs.webp) center bottom/cover no-repeat;opacity:.3;-webkit-mask-image:none;mask-image:none}}
+html[data-theme=light] .lp-final-b.has-art::before{opacity:.14}
+/* Ảnh nền cho mục lộ trình (bậc thang, bóng người leo) và bộ ba "cuộc chơi bên trong" */
+.lp-sec.has-bg{position:relative;overflow:hidden;isolation:isolate}
+.lp-sec.has-bg::before{content:"";position:absolute;top:-8%;bottom:-8%;right:0;width:min(46%,520px);z-index:-1;background:var(--bg-art) center/cover no-repeat;opacity:.5;transform:translate3d(0,var(--py,0px),0) scale(1.08);will-change:transform;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%,#000 70%,transparent);mask-image:linear-gradient(90deg,transparent,#000 45%,#000 70%,transparent)}
+html[data-theme=light] .lp-sec.has-bg::before{opacity:.1}
+@media(max-width:899px){.lp-sec.has-bg::before{width:100%;opacity:.16;-webkit-mask-image:none;mask-image:none}}
+@media(min-width:900px){.lp-lux.c3{grid-template-columns:repeat(3,1fr)}}
+.lp-lux.c3 .lp-lx:nth-child(3){grid-column:1/-1;aspect-ratio:16/8}
+@media(min-width:900px){.lp-lux.c3 .lp-lx:nth-child(3){grid-column:auto;aspect-ratio:3/4}}
+
+/* Chiều sâu: thị sai khi cuộn, nghiêng 3D cho ảnh, ảnh co về khi hiện ra */
+.lp-hero-art{transform:translate3d(0,var(--py,0px),0) scale(1.12);will-change:transform}
+.lp-sec.has-bg.l::before{right:auto;left:0;-webkit-mask-image:linear-gradient(270deg,transparent,#000 45%,#000 70%,transparent);mask-image:linear-gradient(270deg,transparent,#000 45%,#000 70%,transparent)}
+.lp-sec.has-bg.dim::before{opacity:.28}
+.lp-sec.has-bg.gs::before{filter:grayscale(1) brightness(.85) contrast(1.05);opacity:.4}
+.lp-lx{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));will-change:transform}
+.lp-lx:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px)}
+.lp-lx img{transform:scale(1.16)}
+.lp-lx.is-in img{transform:scale(1)}
+.lp-lx.is-in:hover img{transform:scale(1.07)}
+.lp-lx::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(260px circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.16),transparent 60%);opacity:0;transition:opacity .4s}
+.lp-lx:hover::after{opacity:1}
+.lp-lx figcaption{z-index:1}
+@media(prefers-reduced-motion:reduce){.lp-hero-art,.lp-sec.has-bg::before{transform:none!important}.lp-lx,.lp-lx:hover{transform:none}.lp-lx img{transform:none}}
+.lp-sec.has-bg.l::before{opacity:.3}

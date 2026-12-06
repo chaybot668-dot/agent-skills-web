@@ -138,3 +138,13 @@
 @media(prefers-reduced-motion:reduce){.ln-badge.is-big,.ln-mc{animation:none}}
 .ln-modal .fm-btn{font:600 .95rem/1 var(--sans,inherit);padding:13px 26px;border-radius:999px;border:0;cursor:pointer;color:var(--ink);background:var(--foil);box-shadow:0 12px 30px -10px rgba(233,180,76,.8)}
 .ln-modal .ln-hp{margin:0}
+
+/* Ảnh nền cho lớp học Supreme: quân tốt đội bóng vương miện, đen và vàng */
+.ln-hero{position:relative;overflow:hidden;isolation:isolate}
+.ln-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/lux/crown.webp) right center/cover no-repeat;opacity:.34;-webkit-mask-image:linear-gradient(90deg,transparent 18%,#000 85%);mask-image:linear-gradient(90deg,transparent 18%,#000 85%)}
+.ln-hero>*{position:relative;z-index:1}
+.ln-hi{text-shadow:0 2px 24px rgba(0,0,0,.6)}
+@media(max-width:899px){.ln-hero::before{opacity:.2;background-position:center}}
+/* Tab EXP: bậc thang vàng gợi cảm giác lên cấp */
+.ln-xp{position:relative;overflow:hidden;isolation:isolate}
+.ln-xp::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/lux/stairs.webp) right bottom/cover no-repeat;opacity:.22;-webkit-mask-image:linear-gradient(90deg,transparent 35%,#000);mask-image:linear-gradient(90deg,transparent 35%,#000)}

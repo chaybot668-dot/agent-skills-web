@@ -19,6 +19,16 @@
   }
   function $(s) { return document.querySelector(s); }
 
+  /* chiều sâu: thị sai nền khi cuộn, nghiêng 3D và ánh sáng theo con trỏ cho thẻ ảnh */
+  if (!reduce) {
+    const px = $$(".lp-hero-art, .lp-sec.has-bg"); let tk = false;
+    const upd = () => { tk = false; const vh = innerHeight; px.forEach(e => { const r = e.getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) return; e.style.setProperty("--py", Math.round(((r.top + r.height / 2) / vh - .5) * -56) + "px"); }); };
+    addEventListener("scroll", () => { if (!tk) { tk = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
+    if (matchMedia("(hover:hover)").matches) $$(".lp-lx").forEach(c => {
+      c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; c.style.setProperty("--ry", ((x - .5) * 9).toFixed(2) + "deg"); c.style.setProperty("--rx", ((.5 - y) * 7).toFixed(2) + "deg"); c.style.setProperty("--gx", (x * 100) + "%"); c.style.setProperty("--gy", (y * 100) + "%"); });
+      c.addEventListener("pointerleave", () => { c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); });
+    });
+  }
   const sticky = $(".lp-sticky"), hero = $(".lp-hero");
   if (sticky && hero && "IntersectionObserver" in window) new IntersectionObserver(es => sticky.classList.toggle("is-on", !es[0].isIntersecting)).observe(hero);
 
