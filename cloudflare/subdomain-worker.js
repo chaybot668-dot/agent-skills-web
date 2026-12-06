@@ -1,6 +1,6 @@
 /* WISTONE CAPITAL: Cloudflare Worker phục vụ các tên miền phụ từ CÙNG một website trên GitHub Pages.
-     academy.wistonecapital.com  ->  mở trang account.html ở gốc "/"   (khu học viên)
-     supreme.wistonecapital.com  ->  mở trang forum.html  ở gốc "/"   (khu Supreme)
+     academy.wistonecapital.com  ->  mở landing academy.html ở gốc "/" (khu vực học viên: account.html)
+     supreme.wistonecapital.com  ->  mở landing supreme.html ở gốc "/" (khu Supreme: forum.html, learn.html)
      vn.wistonecapital.com       ->  trang chủ ở gốc "/" (giao diện tiếng Việt; ngôn ngữ do trang tự chọn theo tên miền)
      en.wistonecapital.com       ->  trang chủ ở gốc "/" (giao diện tiếng Anh)
    Mọi đường dẫn khác (style.css, img/..., library.html...) được chuyển tiếp nguyên vẹn tới trang chính.
@@ -9,8 +9,8 @@
 const ORIGIN = "https://wistonecapital.com";
 // Giá trị: trang mở ở gốc "/" của tên miền đó. Chuỗi rỗng = để nguyên (trang chủ).
 const HOME = {
-  "academy.wistonecapital.com": "/account.html",
-  "supreme.wistonecapital.com": "/forum.html",
+  "academy.wistonecapital.com": "/academy.html",
+  "supreme.wistonecapital.com": "/supreme.html",
   "vn.wistonecapital.com": "",
   "en.wistonecapital.com": "",
 };

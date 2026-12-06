@@ -288,3 +288,10 @@ Người chưa trả tiền vào được learn.html: thấy lộ trình, bài m
    - EXP và cấp tính từ các bài người học TỰ đánh dấu hoàn thành (nút chỉ mở sau một khoảng thời gian xem). Đây là cơ chế khuyến khích, không phải chấm điểm; không dùng EXP để trao thưởng có giá trị tiền.
    - Video nhúng YouTube/Vimeo "Không công khai" vẫn có thể bị người có đường link chia sẻ lại. Cần chống tải/chia sẻ chặt hơn thì dùng host video có chữ ký (Bunny, Mux...), chưa làm.
    - Kho riêng `supreme-videos` của Supabase giới hạn dung lượng mỗi tệp theo gói.
+
+## 24. Landing riêng cho supreme. và academy. (làm khi bạn nói "cập nhật")
+
+`supreme.wistonecapital.com` và `academy.wistonecapital.com` giờ mở trang giới thiệu riêng (`supreme.html`, `academy.html`), tách khỏi trang chủ. Ứng dụng nằm ở `/forum.html` (Supreme Lounge), `/learn.html` (lớp học) và `/account.html` (khu học viên) trên cùng tên miền phụ đó.
+1. Sau khi trang được cập nhật, vào Cloudflare > Workers & Pages > `wistone-subdomains` > Edit code: dán toàn bộ `cloudflare/subdomain-worker.js` mới (gốc "/" của supreme và academy giờ trỏ tới hai landing), bấm Deploy. KHÔNG làm bước này trước khi trang đã cập nhật, nếu không gốc tên miền sẽ báo lỗi.
+2. Không cần đổi gì ở Supabase: đăng nhập và thanh toán vẫn quay về gốc "/", landing tự chuyển tiếp (kèm `?order=`, `?code=`) sang trang ứng dụng.
+3. Nhãn khóa hiển thị "SUPREME" (không dùng "PRO"). Landing không có đếm ngược, số chỗ hay lời chứng thực giả; giá Supreme đọc trực tiếp từ bảng `supreme_offer`.

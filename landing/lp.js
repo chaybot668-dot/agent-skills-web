@@ -1,0 +1,40 @@
+/* Landing Supreme / Academy: hiện dần khi cuộn, ánh sáng theo con trỏ, thanh nút cố định trên điện thoại, giá Supreme lấy từ máy chủ.
+   Không có đếm ngược, số lượng chỗ hay lời chứng thực giả. Khách quay về từ thanh toán hoặc đăng nhập (?order=, ?code=, #access_token) được chuyển tiếp sang trang ứng dụng. */
+(function () {
+  "use strict";
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const app = document.documentElement.dataset.app || "";   // trang ứng dụng của khu này
+  if (app && (/[?&](order|code|error|error_description)=/.test(location.search) || /access_token|refresh_token/.test(location.hash))) { location.replace(app + location.search + location.hash); return; }
+
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const items = $$("[data-rv]");
+  if (reduce || !("IntersectionObserver" in window)) items.forEach(e => e.classList.add("is-in"));
+  else { const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } }), { threshold: .12, rootMargin: "0px 0px -40px 0px" }); items.forEach(e => io.observe(e)); }
+
+  $$(".lp-card").forEach(c => c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px"); }));
+  const mock = $(".lp-mock"); if (mock && !reduce) {
+    const hero = mock.closest(".lp-hero");
+    hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; mock.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 6}deg)`; mock.style.animation = "none"; });
+    hero.addEventListener("pointerleave", () => { mock.style.transform = ""; mock.style.animation = ""; });
+  }
+  function $(s) { return document.querySelector(s); }
+
+  const sticky = $(".lp-sticky"), hero = $(".lp-hero");
+  if (sticky && hero && "IntersectionObserver" in window) new IntersectionObserver(es => sticky.classList.toggle("is-on", !es[0].isIntersecting)).observe(hero);
+
+  /* giá Supreme: đọc bảng công khai supreme_offer; lỗi thì giữ giá mặc định ghi sẵn trong trang */
+  const plans = $$("[data-usd]");
+  if (plans.length) {
+    const fmt = n => n.toLocaleString("en-US");
+    fetch("https://qgmobyxanpfoclgpfwvm.supabase.co/rest/v1/supreme_offer?select=usd_sp1,usd_sp3,usd_spl,rate,open&id=eq.1", { headers: { apikey: "sb_publishable_IWf00NPmxrOtepvJa9GQag_FQOj5-71" } })
+      .then(r => r.ok ? r.json() : Promise.reject()).then(rows => {
+        const o = rows && rows[0]; if (!o) return;
+        plans.forEach(p => {
+          const usd = Number(o["usd_" + p.dataset.usd]); if (!(usd > 0)) return;
+          const b = $("b", p); if (b) b.textContent = "$" + fmt(usd);
+          const v = p.querySelector("[data-vnd]"); if (v && o.rate > 0) v.textContent = "≈ " + fmt(Math.round(usd * o.rate / 1000) * 1000) + " đ";
+        });
+        if (o.open === false) $$("[data-join]").forEach(a => { a.setAttribute("aria-disabled", "true"); a.textContent = document.documentElement.lang === "vi" ? "Tạm đóng đăng ký" : "Registration closed"; a.removeAttribute("href"); });
+      }).catch(() => { });
+  }
+})();

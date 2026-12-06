@@ -41,7 +41,7 @@
   function areaUrl(a, rest) {   // rest: phần sau tên trang, ví dụ "?order=1" hoặc "#post"
     rest = rest || "";
     if (!prod || !active) return (PAGE[a] || "index.html") + rest;
-    return origin(a) + "/" + rest;      // gốc của tên miền phụ chính là trang chủ của khu đó
+    return origin(a) + "/" + (PAGE[a] || "") + rest;      // gốc "/" của tên miền phụ là landing (supreme.html, academy.html); trang ứng dụng nằm ở account.html, forum.html
   }
   W.host = { prod, area, active: () => active, areaUrl, origin };
   /* nơi quay lại sau khi đăng nhập Google: học viên vào khu academy; đăng nhập từ cổng Supreme thì quay lại Supreme */
@@ -55,6 +55,8 @@
   const target = () => {
     if (!prod || (!active && !inCore)) return "";
     const p = path.replace(/^\//, "");
+    if (area !== "academy" && p === "academy.html") return origin("academy") + "/";
+    if (area !== "supreme" && p === "supreme.html") return origin("supreme") + "/";
     if (area !== "academy" && p === "account.html") return areaUrl("academy");
     if (area !== "supreme" && p === "forum.html") return areaUrl("supreme");
     if (area !== "supreme" && p === "learn.html") return origin("supreme") + "/learn.html";
@@ -88,8 +90,8 @@
     (root || document).querySelectorAll('a[href]').forEach(a => {
       const m = RE.exec(a.getAttribute("href") || ""); if (!m) return;
       const to = m[1] === "account" ? "academy" : "supreme";
-      if (area === to) { a.setAttribute("href", "/" + (m[2] || "")); return; }
-      a.setAttribute("href", origin(to) + "/" + (m[2] || ""));
+      if (area === to) { a.setAttribute("href", "/" + PAGE[to] + (m[2] || "")); return; }
+      a.setAttribute("href", origin(to) + "/" + PAGE[to] + (m[2] || ""));
     });
   }
   let raf = 0; const sched = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; rewrite(); }); };
