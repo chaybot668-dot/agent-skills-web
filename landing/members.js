@@ -143,8 +143,8 @@
   Object.assign(T.en, {"pn6": "6-month plan", "per6": "6 months"});
   Object.assign(T.vi, {"payDown": "Thanh toán đang tạm thời không khả dụng. Vui lòng thử lại sau ít phút.", "fit_m3": "Dùng thử toàn bộ thư viện để xem có hợp với bạn.", "fit_m6": "Đủ dài để hình thành một nhịp học đều đặn.", "fit_y1": "Trọn một năm để thành thói quen, giá mỗi tháng thấp nhất.", "rankOn": "Hạng {r} trên tài khoản của bạn", "saveMo": "Tiết kiệm {p}% mỗi tháng so với gói 3 tháng"});
   Object.assign(T.en, {"payDown": "Payment is temporarily unavailable. Please try again in a few minutes.", "fit_m3": "Try the whole library and see if it fits you.", "fit_m6": "Long enough to build a steady learning routine.", "fit_y1": "A full year to make it a habit, at the lowest price per month.", "rankOn": "{r} rank on your account", "saveMo": "Save {p}% per month vs the 3-month plan"});
-  Object.assign(T.vi, {"rk_admin": "ADMIN", "adminT": "Quản trị viên", "adminD": "Toàn quyền: mọi tài liệu, diễn đàn, đơn hàng, thành viên và giá bán.", "adminPanel": "Bảng điều khiển", "adminPost": "Đăng bài mới", "adminForum": "Vào Supreme Lounge", "adminFull": "Bạn là ADMIN: toàn quyền với mọi phần của website, không giới hạn thời gian.", "tagged": "ADMIN đã gắn tag bạn trong {n} bài chưa xem", "taggedGo": "Xem ngay"});
-  Object.assign(T.en, {"rk_admin": "ADMIN", "adminT": "Administrator", "adminD": "Full control: every document, the forum, orders, members and pricing.", "adminPanel": "Control panel", "adminPost": "Create a post", "adminForum": "Enter the Supreme Lounge", "adminFull": "You are the ADMIN: full control over every part of the website, with no time limit.", "tagged": "ADMIN tagged you in {n} unread post(s)", "taggedGo": "Read now"});
+  Object.assign(T.vi, {"editProf": "Sửa hồ sơ", "adminLessons": "Quản lý bài học", "rk_admin": "ADMIN", "adminT": "Quản trị viên", "adminD": "Toàn quyền: mọi tài liệu, diễn đàn, đơn hàng, thành viên và giá bán.", "adminPanel": "Bảng điều khiển", "adminPost": "Đăng bài mới", "adminForum": "Vào Supreme Lounge", "adminFull": "Bạn là ADMIN: toàn quyền với mọi phần của website, không giới hạn thời gian.", "tagged": "ADMIN đã gắn tag bạn trong {n} bài chưa xem", "taggedGo": "Xem ngay"});
+  Object.assign(T.en, {"editProf": "Edit profile", "adminLessons": "Manage lessons", "rk_admin": "ADMIN", "adminT": "Administrator", "adminD": "Full control: every document, the forum, orders, members and pricing.", "adminPanel": "Control panel", "adminPost": "Create a post", "adminForum": "Enter the Supreme Lounge", "adminFull": "You are the ADMIN: full control over every part of the website, with no time limit.", "tagged": "ADMIN tagged you in {n} unread post(s)", "taggedGo": "Read now"});
   Object.assign(T.vi, {"goT": "Lớp học Supreme", "goD": "Học qua video do đội ngũ ADMIN thực hiện. Mỗi bài một ý chính, học đều để thành thói quen.", "goBtn": "Vào học", "goUp": "Nâng cấp SUPREME"});
   Object.assign(T.en, {"goT": "Supreme classroom", "goD": "Learn through videos by the ADMIN team. One key idea per lesson; learn steadily until it becomes a habit.", "goBtn": "Start learning", "goUp": "Upgrade to SUPREME"});
   Object.assign(T.vi, {"spT": "Supreme Lounge", "spD": "Diễn đàn riêng: thông báo từ WISTONE CAPITAL và thảo luận giữa các thành viên Supreme.", "spEnter": "Vào Supreme Lounge", "spLocked": "Chỉ dành cho thành viên Supreme", "spLearn": "Xem chi tiết", "spPill": "Supreme"});
@@ -502,7 +502,7 @@
   const CROWN = '<svg class="mb-crown" viewBox="0 0 32 24" width="22" height="17" aria-hidden="true"><path d="M3 8l6 5 7-9 7 9 6-5-3 13H6z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>';
   function adminCard() {
     if (!isAdminUser) return "";
-    return `<section class="mb-sec"><div class="mb-admincard"><span class="mb-ad-i">${gem("admin", 30)}</span><span class="mb-ad-t"><b>${esc(t("adminT"))}</b><small>${esc(t("adminD"))}</small></span><span class="mb-ad-b"><a href="admin.html" class="mb-ad-btn">${esc(t("adminPanel"))}</a><a href="forum.html#post" class="mb-ad-btn is-alt">${esc(t("adminPost"))}</a><a href="forum.html" class="mb-ad-btn is-alt">${esc(t("adminForum"))}</a></span></div></section>`;
+    return `<section class="mb-sec"><div class="mb-admincard"><span class="mb-ad-i">${gem("admin", 30)}</span><span class="mb-ad-t"><b>${esc(t("adminT"))}</b><small>${esc(t("adminD"))}</small></span><span class="mb-ad-b"><a href="admin.html#lessons" class="mb-ad-btn is-alt">${esc(t("adminLessons"))}</a><a href="admin.html" class="mb-ad-btn">${esc(t("adminPanel"))}</a><a href="forum.html#post" class="mb-ad-btn is-alt">${esc(t("adminPost"))}</a><a href="forum.html" class="mb-ad-btn is-alt">${esc(t("adminForum"))}</a></span></div></section>`;
   }
   function taggedBox() {
     if (!unreadTags.length) return "";
@@ -524,9 +524,9 @@
     const tk = tierNow(), spark = (tk === "y1" || tk === "admin") ? '<i class="mb-sp s1"></i><i class="mb-sp s2"></i><i class="mb-sp s3"></i><i class="mb-sp s4"></i><i class="mb-sp s5"></i>' : "";
     return `<div class="mb-dash" data-tier="${tk}">
       <h1 class="sr-only">${esc(t("eyebrow"))}</h1>
-      <header class="mb-top">${spark}<div class="mb-who"><span class="mb-av" aria-hidden="true">${esc(initial)}</span><div><p class="mb-hello">${esc(t("hello"))}</p><p class="mb-mail">${esc(email)}</p><p class="mb-rank" data-t="${tk}">${gem(tk, 16)}<span>${esc(tk === "none" ? t("rkExplorer") : tk === "admin" ? t("rk_admin") : fill(t("rkMember"), { r: rkName(tk) }))}</span></p>${hasForum() ? `<p class="mb-rank mb-rank-sp">${CROWN}<span>${esc(t("spPill"))}</span></p>` : ""}</div></div>
+      <header class="mb-top">${spark}<div class="mb-who"><button type="button" class="mb-avb" id="acProf" title="${esc(t("editProf"))}">${window.WC && WC.profile ? WC.profile.avatarHtml({ display_name: WC.profile.name() || email, avatar_path: WC.profile.me && WC.profile.me.avatar_path, is_admin: isAdminUser, tier: tk === "admin" ? null : tk === "none" ? null : tk }, 56) : `<span class="mb-av" aria-hidden="true">${esc(initial)}</span>`}</button><div><p class="mb-hello">${esc(t("hello"))}${window.WC && WC.profile && WC.profile.name() ? ", <b class=\"pf-name " + (isAdminUser ? "rk-admin" : "") + "\">" + esc(WC.profile.name()) + "</b>" : ""}</p><p class="mb-mail">${esc(email)}</p><p class="mb-rank" data-t="${tk}">${gem(tk, 16)}<span>${esc(tk === "none" ? t("rkExplorer") : tk === "admin" ? t("rk_admin") : fill(t("rkMember"), { r: rkName(tk) }))}</span></p>${hasForum() ? `<p class="mb-rank mb-rank-sp">${CROWN}<span>${esc(t("spPill"))}</span></p>` : ""}<p class="mb-editw"><button type="button" class="mb-editp" id="acProf2">✎ ${esc(t("editProf"))}</button></p></div></div>
         <div class="mb-stats"><div><b>${hasAll() ? all.filter(p => !tierLockedDoc(p)).length : mine.length}</b><span>${esc(t("unlocked"))}</span></div><div><b>${hasAll() ? all.filter(tierLockedDoc).length : Math.max(0, all.length - mine.length)}</b><span>${esc(t("locked"))}</span></div><div><b class="mb-rk-name">${esc(rkName(tk))}</b><span>${esc(t("yourPlan"))}</span></div></div>
-        <div class="mb-top-a"><a class="btn btn-primary btn-sm" href="learn.html">${esc(t("goBtn"))} →</a><button type="button" class="btn btn-ghost btn-sm" id="acOut">${esc(t("out"))}</button></div></header>
+        <div class="mb-top-a"><a class="btn btn-primary btn-sm" href="learn.html">${esc(t("goBtn"))} →</a>${isAdminUser ? `<a class="btn btn-ghost btn-sm" href="admin.html#lessons">${esc(t("adminLessons"))}</a>` : ""}<button type="button" class="btn btn-ghost btn-sm" id="acOut">${esc(t("out"))}</button></div></header>
       ${payBanner ? `<div class="mb-pay-b is-${payBanner.k}" role="status">${esc(fill(t(payBanner.k), { c: payBanner.c }))}</div>` : ""}
       ${taggedBox()}
       ${err ? `<p class="mb-err" role="alert">${esc(err)}</p>` : ""}
@@ -557,6 +557,7 @@
     root.classList.toggle("is-guest", !session); root.classList.toggle("is-member", !!session);
     $$(".js-google", root).forEach(b => b.addEventListener("click", login));
     const out = $("#acOut"); if (out) out.addEventListener("click", async () => { await sb.auth.signOut(); });
+    ["#acProf", "#acProf2"].forEach(id => { const b = $(id); if (b) b.addEventListener("click", () => { if (window.WC && WC.profile) WC.profile.edit(); }); });
     $$("[data-open]", root).forEach(b => b.addEventListener("click", () => openDoc(b.dataset.open)));
     $$(".mb-chip", root).forEach(b => b.addEventListener("click", () => { fCat = b.dataset.cat; paint(); }));
     $$(".mb-buy", root).forEach(a => a.classList.toggle("is-locked", !ack));
@@ -753,6 +754,7 @@
       const now = Date.now();
       (e.data || []).forEach(r => { if (!r.expires_at || new Date(r.expires_at).getTime() > now) owned.set(r.product_id, r); });
       try { const a = await sb.rpc("is_admin"); isAdminUser = !!(a && a.data === true); } catch (e2) { isAdminUser = false; }
+      if (window.WC && WC.profile) { await WC.profile.load(sb, session); if (!WC.profile._mbHooked) { WC.profile._mbHooked = true; WC.profile.onChange(() => paint()); } }
       if (isAdminUser) { owned.set(ALL_ID, { product_id: ALL_ID, expires_at: null, tier: "admin" }); owned.set("plan-forum", { product_id: "plan-forum", expires_at: null }); }   // quản trị viên: mở mọi thứ
       unreadTags = [];
       if (hasForum()) { try { const u = await sb.rpc("forum_unread"); unreadTags = u && !u.error && Array.isArray(u.data) ? u.data : []; } catch (e3) { } }

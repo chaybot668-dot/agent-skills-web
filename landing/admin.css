@@ -139,3 +139,4 @@ body.ad-app{--ag:#e9b44c;--ag2:#f6d98a;--ab:#0a0909;--ab2:#110f0b;--ab3:#17130d;
 .ad-app .ad-tab em{-webkit-text-fill-color:currentColor!important;background-clip:border-box!important;-webkit-background-clip:border-box!important}
 @media(max-width:999px){.ad-app .ad-tabs{flex-wrap:nowrap!important}}
 @media(max-width:720px){.ad-li-a{gap:5px}.ad-li-a .btn-sm{padding:7px 10px;font-size:.68rem;letter-spacing:.04em}.ad-ib{width:30px;height:30px}.ad-app .ad-cards-sm{grid-template-columns:repeat(3,minmax(0,1fr))}.ad-app .ad-cards-sm .ad-card{padding:10px 12px}.ad-app .ad-cards-sm .ad-card b{font-size:1.05rem}.ad-app .ad-cards-sm .ad-card span{font-size:.72rem}}
+.ad-app .ad-who b{color:#f6d98a;font-weight:700}
