@@ -16,7 +16,7 @@
       eyebrow: "SUPREME LOUNGE", head: "Gia nhập Supreme Lounge", lead: "Cộng đồng đầu tư riêng của WISTONE CAPITAL: đi cùng đội ngũ ADMIN, học cách nhìn thị trường dài hạn và nhận công cụ phân tích dùng riêng cho thành viên.",
       early: "Tham gia càng sớm, bạn nhận càng nhiều giá trị: mọi chia sẻ, tài liệu, chỉ báo và buổi hướng dẫn mới trong thời hạn gói đều thuộc về bạn.",
       common: ["Vào Supreme Lounge: thông báo trực tiếp và thảo luận cùng thành viên", "Tham khảo các điểm vào lệnh mà ADMIN chia sẻ khi đầu tư", "Chia sẻ kinh nghiệm, góc nhìn, quan điểm và tầm nhìn dài hạn", "Tìm danh mục phù hợp xu hướng tương lai: bán dẫn, AI, phần cứng, y tế, chăm sóc sức khỏe", "Chỉ báo giao dịch (indicator) do đội ngũ ADMIN phát triển, để tìm vùng giá trị cho đầu tư và đầu cơ"],
-      plan: { sp1: { name: "Supreme", dur: "1 năm", key: "1 buổi hướng dẫn nhóm", ind: "Chỉ báo dùng trong 1 năm", sub: "Bắt đầu hành trình cùng Supreme" }, sp3: { name: "Supreme Elite", dur: "3 năm", key: "3 buổi hướng dẫn nhóm", ind: "Chỉ báo dùng trong 3 năm", sub: "Đồng hành dài hạn, tiết kiệm hơn mỗi năm" }, spl: { name: "Supreme Legacy", dur: "Trọn đời", key: "3 buổi hướng dẫn 1:1 áp dụng các tài liệu đầu tư", ind: "Chỉ báo dùng không giới hạn thời hạn", sub: "Cấp cao nhất, đặc quyền riêng" } },
+      plan: { sp1: { name: "Supreme", dur: "1 năm", key: "1 buổi hướng dẫn nhóm", ind: "Chỉ báo dùng trong 1 năm", sub: "Bắt đầu hành trình cùng Supreme" }, sp3: { name: "Supreme Elite", dur: "3 năm", key: "3 buổi hướng dẫn nhóm", extra: "Tham gia cả buổi học nhóm của gói 1 năm", ind: "Chỉ báo dùng trong 3 năm", sub: "Đồng hành dài hạn, tiết kiệm hơn mỗi năm" }, spl: { name: "Supreme Legacy", dur: "Trọn đời", key: "3 buổi hướng dẫn 1:1 áp dụng các tài liệu đầu tư", extra: "Tham gia cả buổi học nhóm của gói 1 năm và 3 năm", ind: "Chỉ báo dùng không giới hạn thời hạn", sub: "Cấp cao nhất, đặc quyền riêng" } },
       ribbon: { sp3: "Giá trị tốt nhất mỗi năm", spl: "Đẳng cấp cao nhất" }, save: "Tiết kiệm khoảng {p}% mỗi năm so với gói 1 năm", perYear: "khoảng {v} mỗi năm",
       approx: "quy đổi từ {u} theo tỷ giá {r} đ/USD, thanh toán bằng VND", reg: "Đăng ký", renew: "Gia hạn", pay: "Đăng ký · {p}", renewPay: "Gia hạn · {p}", contact: "Liên hệ để đăng ký", contactD: "Số tiền lớn nên xử lý trực tiếp: bạn liên hệ, chúng tôi hướng dẫn chuyển khoản và mở quyền thủ công.",
       vAsk: "Có mã giảm giá?", vLabel: "Mã giảm giá", vPh: "Nhập mã giảm giá", vApply: "Áp dụng", vRemove: "Bỏ mã", vOk: "Đã áp dụng mã {c}.", vSome: "Đã áp dụng mã {c} cho các gói phù hợp; gói khác giữ nguyên giá.",
@@ -32,7 +32,7 @@
       eyebrow: "SUPREME LOUNGE", head: "Join the Supreme Lounge", lead: "WISTONE CAPITAL's private investing community: learn alongside the ADMIN team, build a long-term view of the market and receive analysis tools reserved for members.",
       early: "The earlier you join, the more value you receive: every new share, document, indicator and session within your plan's term is yours.",
       common: ["Access the Supreme Lounge: direct announcements and member discussion", "See the entry points the ADMIN shares when investing", "Shared experience, perspectives, views and long-term outlook", "Find a portfolio that fits future trends: semiconductors, AI, hardware, healthcare, wellness", "Trading indicators built by the ADMIN team, to find value zones for investing and speculating"],
-      plan: { sp1: { name: "Supreme", dur: "1 year", key: "1 group guidance session", ind: "Indicators for 1 year", sub: "Start your journey with Supreme" }, sp3: { name: "Supreme Elite", dur: "3 years", key: "3 group guidance sessions", ind: "Indicators for 3 years", sub: "Long-term companionship at a lower yearly cost" }, spl: { name: "Supreme Legacy", dur: "Lifetime", key: "3 one-on-one sessions applying the investing documents", ind: "Indicators with no time limit", sub: "The highest tier, with private privileges" } },
+      plan: { sp1: { name: "Supreme", dur: "1 year", key: "1 group guidance session", ind: "Indicators for 1 year", sub: "Start your journey with Supreme" }, sp3: { name: "Supreme Elite", dur: "3 years", key: "3 group guidance sessions", extra: "Also join the group sessions of the 1-year plan", ind: "Indicators for 3 years", sub: "Long-term companionship at a lower yearly cost" }, spl: { name: "Supreme Legacy", dur: "Lifetime", key: "3 one-on-one sessions applying the investing documents", extra: "Also join the group sessions of the 1-year and 3-year plans", ind: "Indicators with no time limit", sub: "The highest tier, with private privileges" } },
       ribbon: { sp3: "Best value per year", spl: "Highest tier" }, save: "Save about {p}% per year vs the 1-year plan", perYear: "about {v} per year",
       approx: "converted from {u} at {r} VND/USD, paid in VND", reg: "Join", renew: "Renew", pay: "Join · {p}", renewPay: "Renew · {p}", contact: "Contact us to join", contactD: "Because of the large amount we handle this directly: contact us and we will guide the transfer and open access manually.",
       vAsk: "Have a discount code?", vLabel: "Discount code", vPh: "Enter discount code", vApply: "Apply", vRemove: "Remove", vOk: "Code {c} applied.", vSome: "Code {c} applied to eligible plans; other plans keep their price.",
@@ -82,7 +82,7 @@
     if (!code) { clearV(t("vEmpty")); render(); return; }
     vch.busy = true; render();
     try {
-      const { data, error } = await sbOf().functions.invoke("create-payment", { body: { quote: true, items: ["sp1", "sp3"], voucher: code } });
+      const { data, error } = await sbOf().functions.invoke("create-payment", { body: { quote: true, items: ["sp1", "sp3", "spl"], voucher: code } });
       if (error || !data || !data.quote) throw new Error("net");
       if (!data.valid) clearV(t(REASON[data.reason] || "vInvalid"));
       else { const n = Object.values(data.quote).filter(x => x && x.discount > 0).length; vch.applied = code; vch.quote = data.quote; vch.kind = "ok"; vch.msg = fill(t(n < 2 ? "vSome" : "vOk"), { c: code }); }
@@ -119,15 +119,13 @@
 
   /* ---------- giao diện: trang đăng ký ---------- */
   function cardHtml(id, own) {
-    const P = T[lang()].plan[id], tier = TIER[id], v = vndOf(id), cur = priceOf(id), q = quoted(id), isLife = id === "spl";
+    const P = T[lang()].plan[id], tier = TIER[id], v = vndOf(id), cur = priceOf(id), q = quoted(id);
     const ribbon = T[lang()].ribbon[id] ? `<span class="sp-ribbon">${esc(T[lang()].ribbon[id])}</span>` : "";
     let save = "";
     if (id === "sp3" && offer) { const p = Math.round((1 - (Number(offer.usd_sp3) / 3) / Number(offer.usd_sp1)) * 100); if (p > 0) save = `<p class="sp-save">${esc(fill(t("save"), { p }))}</p>`; }
     const priceHtml = v == null ? "" : `<p class="sp-price"><span class="mb-num sp-num" data-id="${id}" data-val="${cur}"><span class="mb-num-v" aria-hidden="true">${esc(vnd(cur))}</span><span class="sr-only">${esc(vnd(cur))}</span></span></p>${q ? `<p class="sp-was"><del>${esc(vnd(v))}</del><b>−${esc(vnd(q.discount))}</b></p>` : ""}<p class="sp-usd">${esc(fill(t("approx"), { u: usd(offer["usd_" + id]), r: Number(offer.rate).toLocaleString("vi-VN") }))}</p>`;
-    const perks = [`<li class="sp-key">${CHECK}<span>${esc(P.key)}</span></li>`, `<li class="sp-key">${CHECK}<span>${esc(P.ind)}</span></li>`].concat(T[lang()].common.map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`)).join("");
-    let act;
-    if (isLife) act = `<a class="btn sp-buy sp-contact" href="index.html#contact">${esc(t("contact"))}</a><p class="sp-cd">${esc(t("contactD"))}</p>`;
-    else act = `<button type="button" class="btn sp-buy" data-buy="${id}"${busy ? " disabled" : ""}>${esc(busy === id ? t("creating") : cur == null ? t(own ? "renew" : "reg") : fill(t(own ? "renewPay" : "pay"), { p: vnd(cur) }))}</button>`;
+    const perks = [`<li class="sp-key">${CHECK}<span>${esc(P.key)}</span></li>`].concat(P.extra ? [`<li class="sp-key">${CHECK}<span>${esc(P.extra)}</span></li>`] : []).concat([ `<li class="sp-key">${CHECK}<span>${esc(P.ind)}</span></li>`]).concat(T[lang()].common.map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`)).join("");
+    const act = `<button type="button" class="btn sp-buy" data-buy="${id}"${busy ? " disabled" : ""}>${esc(busy === id ? t("creating") : t(own ? "renew" : "reg"))}</button>`;
     return `<article class="sp-card is-${tier}" data-id="${id}"><div class="sp-top"><span class="sp-gem">${GEM[tier]}</span><span class="sp-dur">${esc(P.dur)}</span>${ribbon}</div><h3 class="sp-name">${esc(P.name)}</h3><p class="sp-sub">${esc(P.sub)}</p>${priceHtml}${save}<ul class="sp-perks">${perks}</ul>${act}</article>`;
   }
   function voucherHtml() {
@@ -200,7 +198,7 @@
     const state = mine.lifetime ? `<div class="sp-left"><b class="sp-inf" aria-hidden="true">∞</b><div><b>${esc(t("lifeT"))}</b><span>${esc(t("lifeD"))}</span></div></div>`
       : live ? `<div class="sp-left"><b class="sp-left-n" data-val="${left}">${left}</b><div><b>${esc(lang() === "vi" ? t("left") + " " + t("days") : t("days"))}</b><span>${esc(fill(t("expires"), { d: new Date(mine.expires_at).toLocaleDateString(lang() === "vi" ? "vi-VN" : "en-GB") }))}${left <= 30 ? ` · <em>${esc(t("soon"))}</em>` : ""}</span></div></div>`
       : `<div class="sp-left is-off"><div><b>${esc(t("expired"))}</b><span>${esc(t("expiredD"))}</span></div></div>`;
-    return `<section class="sp-me is-${tier}${live ? "" : " is-expired"}" aria-label="${esc(t("meTitle"))}"><div class="sp-me-h"><span class="sp-gem">${GEM[tier]}</span><div><p class="sp-eyebrow">${esc(t("meTitle"))}</p><h2>${esc(P.name)} · ${esc(P.dur)}</h2></div></div>${state}<div class="sp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}" aria-label="${esc(t("meTitle"))}"><i style="width:${pct.toFixed(1)}%"></i></div><p class="sp-me-k"><b>${esc(t("perks"))}:</b> ${esc(P.key)} · ${esc(P.ind)}</p></section>`;
+    return `<section class="sp-me is-${tier}${live ? "" : " is-expired"}" aria-label="${esc(t("meTitle"))}"><div class="sp-me-h"><span class="sp-gem">${GEM[tier]}</span><div><p class="sp-eyebrow">${esc(t("meTitle"))}</p><h2>${esc(P.name)} · ${esc(P.dur)}</h2></div></div>${state}<div class="sp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}" aria-label="${esc(t("meTitle"))}"><i style="width:${pct.toFixed(1)}%"></i></div><p class="sp-me-k"><b>${esc(t("perks"))}:</b> ${esc(P.key)}${P.extra ? " · " + esc(P.extra) : ""} · ${esc(P.ind)}</p></section>`;
   }
 
   /* ---------- quay về sau khi trả tiền bằng trang payOS (?order=...) ---------- */

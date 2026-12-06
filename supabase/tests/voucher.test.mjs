@@ -139,7 +139,7 @@ const mk = (extra = {}) => makeDb({ offer: [offerRow], vouchers: [V({ code: "WIS
   assert.equal(res.status, 502); assert.equal(d.db.orders[0].status, "CREATE_FAILED");
   const r = await call(d, { item: "y1", voucher: "WISTONE10" }); assert.equal(r.res.status, 200, "đơn lỗi không chiếm lượt"); }
 // 11) Supreme Lounge: giá USD x tỷ giá do máy chủ tính; trọn đời là liên hệ; mã chung KHÔNG tự áp lên Supreme
-const spOffer = { id: 1, usd_sp1: 368, usd_sp3: 568, usd_spl: 3568, rate: 26000, open: true };
+const spOffer = { id: 1, usd_sp1: 368, usd_sp3: 568, usd_spl: 1268, rate: 26000, open: true };
 const mkSp = (extra = {}) => mk({ supreme_offer: [spOffer], vouchers: [V({ code: "ALLPLANS", plans: null, per_user: 5 }), V({ code: "SP10", plans: ["sp1", "sp3"], per_user: 5 }), V({ code: "WISTONE10", plans: ["m6", "y1"] })], ...extra });
 { const d = mkSp(); const { res, json, log } = await call(d, { item: "sp1" });
   assert.equal(res.status, 200); assert.equal(json.amount, 9568000, "368 USD x 26.000"); assert.equal(json.label, "Supreme Lounge 1 nam");
@@ -147,7 +147,7 @@ const mkSp = (extra = {}) => mk({ supreme_offer: [spOffer], vouchers: [V({ code:
   assert.equal(d.db.orders[0].item, "sp1"); assert.equal(d.db.orders[0].amount, 9568000); }
 { const d = mkSp(); const { json } = await call(d, { item: "sp3" }); assert.equal(json.amount, 14768000, "568 USD x 26.000"); }
 { const d = mkSp({ supreme_offer: [{ ...spOffer, rate: 26500 }] }); const { json } = await call(d, { item: "sp1" }); assert.equal(json.amount, 9752000, "đổi tỷ giá trong bảng là giá đổi theo, làm tròn 1.000"); }
-{ const d = mkSp(); const { res, json } = await call(d, { item: "spl" }); assert.equal(res.status, 400); assert.equal(json.error, "contact", "trọn đời: không tạo đơn QR"); assert.equal(d.db.orders.length, 0); }
+{ const d = mkSp(); const { json } = await call(d, { item: "spl" }); assert.equal(json.amount, 32968000, "1.268 USD x 26.000"); assert.equal(d.db.orders.length, 1, "trọn đời tạo đơn QR"); }
 { const d = mkSp({ supreme_offer: [{ ...spOffer, open: false }] }); const { res, json } = await call(d, { item: "sp1" }); assert.equal(res.status, 403); assert.equal(json.error, "supreme_closed"); assert.equal(d.db.orders.length, 0); }
 { const d = mkSp({ supreme_offer: [] }); const { res, json } = await call(d, { item: "sp1" }); assert.equal(res.status, 500); assert.equal(json.error, "supreme_not_configured"); }
 { const d = mkSp({ entitlements: [{ user_id: "u1", product_id: "plan-forum", expires_at: null }] }); const { res, json } = await call(d, { item: "sp1" }); assert.equal(res.status, 409); assert.equal(json.error, "already_owned", "đã trọn đời thì không bán thêm"); }
@@ -157,7 +157,7 @@ const mkSp = (extra = {}) => mk({ supreme_offer: [spOffer], vouchers: [V({ code:
   const r3 = await call(d, { item: "sp1", voucher: "SP10" }); assert.equal(r3.res.status, 200); assert.equal(r3.json.discount, 956800); assert.equal(r3.json.amount, 8611200, "mã liệt kê rõ sp1: giảm 10%");
   assert.equal(r3.log[0].amount, 8611200, "payOS nhận số tiền sau giảm"); }
 { const d = mkSp(); const { json } = await call(d, { quote: true, items: ["m6", "sp1", "sp3", "spl"], voucher: "SP10" });
-  assert.equal(json.quote.sp1.total, 8611200); assert.equal(json.quote.sp3.discount, 1476800); assert.equal(json.quote.m6.discount, 0); assert.equal(json.quote.spl.error, "contact"); }
+  assert.equal(json.quote.sp1.total, 8611200); assert.equal(json.quote.sp3.discount, 1476800); assert.equal(json.quote.m6.discount, 0); assert.equal(json.quote.spl.total, 32968000); assert.equal(json.quote.spl.discount, 0); }
 // mã giá cố định không tự áp lên Supreme
 assert.equal(cp.checkVoucher(V({ kind: "fixed", value: 1, plans: ["m6", "y1"], plan_prices: { m6: 568000, y1: 688000, sp1: 1000 } }), ctx({ item: "sp1", base: 9568000 })).reason, "plan_not_allowed");
 console.log("voucher tests OK");

@@ -34,7 +34,7 @@ export async function verifyWebhook(body: any, checksumKey: string): Promise<boo
   return safeEqual(expect, String(body.signature).toLowerCase());
 }
 export const PLAN_DAYS: Record<string, number> = { m3: 90, m6: 183, y1: 365 };
-export const SP_DAYS: Record<string, number> = { sp1: 365, sp3: 1095 };   // Supreme Lounge qua payOS (trọn đời cấp tay bằng grant_supreme)
+export const SP_DAYS: Record<string, number | null> = { sp1: 365, sp3: 1095, spl: null };   // Supreme Lounge qua payOS; spl = trọn đời (không hạn)
 const SP_RANK: Record<string, number> = { sp1: 1, sp3: 2, spl: 3 };
 
 // Tính ngày hết hạn mới: nếu còn hạn thì cộng thêm vào ngày hết hạn hiện tại (gia hạn), nếu không thì tính từ bây giờ.
@@ -54,7 +54,7 @@ export async function grantForOrder(admin: any, order: { user_id: string; item: 
   } else if (order.item in SP_DAYS) {   // Supreme: mở quyền diễn đàn 'plan-forum' (gia hạn cộng dồn), ghi nhớ hạng cao nhất
     const { data: cur } = await admin.from("entitlements").select("expires_at").eq("user_id", order.user_id).eq("product_id", "plan-forum").maybeSingle();
     const lifetime = !!cur && cur.expires_at === null;
-    const exp = lifetime ? null : newExpiry(cur?.expires_at, SP_DAYS[order.item]);
+    const exp = lifetime || SP_DAYS[order.item] == null ? null : newExpiry(cur?.expires_at, SP_DAYS[order.item] as number);
     const r = await admin.from("entitlements").upsert({ user_id: order.user_id, product_id: "plan-forum", source: "payos", expires_at: exp }, { onConflict: "user_id,product_id" });
     grantErr = r.error;
     if (!grantErr) {

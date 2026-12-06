@@ -2600,7 +2600,7 @@ html.py-lock{overflow:hidden}
 .sp-plans{display:grid;grid-template-columns:1fr;gap:16px;align-items:stretch}
 @media(min-width:900px){.sp-plans{grid-template-columns:1fr 1.08fr 1fr}}
 .sp-card{--c:#34d399;position:relative;display:flex;flex-direction:column;padding:22px 20px;border-radius:18px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 10%,#0d1117),#0d1117 60%);color:#e8edf3;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.sp-card.is-one{--c:#34d399}.sp-card.is-three{--c:#a78bfa;box-shadow:0 14px 40px rgba(167,139,250,.22)}
+.sp-card.is-one{--c:#34d399}.sp-card.is-three{--c:#4da3ff;box-shadow:0 14px 40px rgba(77,163,255,.22)}
 .sp-card.is-life{--c:#f5c542;background:linear-gradient(160deg,#2a2108,#0d1117 55%);box-shadow:0 14px 44px rgba(245,197,66,.25);border-width:2px}
 .sp-top{display:flex;align-items:center;gap:10px;color:var(--c);margin-bottom:6px}
 .sp-dur{font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.78rem}
@@ -2624,10 +2624,17 @@ html.py-lock{overflow:hidden}
 .sp-risk{max-width:760px;margin:20px auto 0;font-size:.76rem;opacity:.6;line-height:1.5;text-align:center}
 .sp-note{text-align:center;padding:24px;opacity:.8}
 .sp-me{--c:#34d399;max-width:1120px;margin:16px auto;padding:16px 18px;border-radius:16px;border:1px solid color-mix(in srgb,var(--c) 50%,transparent);background:linear-gradient(120deg,color-mix(in srgb,var(--c) 14%,#0d1117),#0d1117);color:#e8edf3}
-.sp-me.is-three{--c:#a78bfa}.sp-me.is-life{--c:#f5c542}.sp-me.is-expired{--c:#f87171}
+.sp-me.is-three{--c:#4da3ff}.sp-me.is-life{--c:#f5c542}.sp-me.is-expired{--c:#f87171}
 .sp-me-h{display:flex;gap:12px;align-items:center;color:var(--c)}.sp-me-h h2{margin:0;font-size:1.15rem;color:#e8edf3}.sp-me-h .sp-eyebrow{margin:0}
 .sp-left{display:flex;gap:12px;align-items:center;margin:12px 0 8px}.sp-left>div{display:flex;flex-direction:column}.sp-left span{font-size:.84rem;opacity:.75}.sp-left em{color:#fbbf24;font-style:normal;font-weight:700}
 .sp-left-n,.sp-inf{font-size:2.4rem;line-height:1;font-weight:800;color:var(--c);font-variant-numeric:tabular-nums}
 .sp-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}.sp-bar i{display:block;height:100%;background:var(--c);border-radius:inherit}
 .sp-me-k{margin:10px 0 0;font-size:.84rem;opacity:.85}
 .sp-head h2{color:#f6e7b4}.sp-head,.sp-note,.sp-vt,.sp-vm,.sp-ack,.sp-login{color:#e8edf3}.sp-ack a{color:#f5c542}
+.sp-buy{position:relative;overflow:hidden;padding:15px 18px;font-size:1.05rem;letter-spacing:.03em;cursor:pointer;border-radius:12px;box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 70%,transparent),0 8px 22px color-mix(in srgb,var(--c) 40%,transparent);animation:spPulse 2s ease-out infinite;transition:transform .18s}
+.sp-buy::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:spShine 2.8s ease-in-out infinite}
+.sp-buy:hover:not(:disabled){transform:translateY(-2px) scale(1.03)}.sp-buy:disabled{animation:none;opacity:.7}
+.sp-card.is-three .sp-buy,.sp-card.is-life .sp-buy{animation-duration:1.6s}
+@keyframes spPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 65%,transparent),0 8px 22px color-mix(in srgb,var(--c) 40%,transparent)}70%,100%{box-shadow:0 0 0 16px transparent,0 8px 22px color-mix(in srgb,var(--c) 40%,transparent)}}
+@keyframes spShine{0%,55%{left:-70%}100%{left:130%}}
+@media(prefers-reduced-motion:reduce){.sp-buy,.sp-buy::after{animation:none}}

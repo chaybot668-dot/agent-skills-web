@@ -13,7 +13,7 @@ create table if not exists public.supreme_offer (
   id         integer primary key default 1 check (id = 1),
   usd_sp1    integer not null default 368  check (usd_sp1 > 0),
   usd_sp3    integer not null default 568  check (usd_sp3 > 0),
-  usd_spl    integer not null default 3568 check (usd_spl > 0),
+  usd_spl    integer not null default 1268 check (usd_spl > 0),
   rate       integer not null default 26000 check (rate > 0),    -- VND cho 1 USD
   open       boolean not null default true,                      -- false: tạm đóng đăng ký (khách thấy "chưa mở")
   updated_at timestamptz not null default now()
@@ -84,3 +84,6 @@ revoke all on function public.grant_supreme(text, text) from public, anon, authe
 
 -- Kiểm tra:
 select * from public.supreme_offer;
+
+-- Nếu bạn ĐÃ chạy bản cũ (giá trọn đời 3568), chạy dòng dưới để đổi giá trọn đời thành 1268 USD:
+-- update public.supreme_offer set usd_spl = 1268, updated_at = now() where id = 1;

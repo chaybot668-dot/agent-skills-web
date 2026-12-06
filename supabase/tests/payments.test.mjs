@@ -70,5 +70,6 @@ function fake(init = {}) {
 { const f = fake({ entitlements: [{ user_id: "u", product_id: "plan-forum", expires_at: null }], supreme_members: [{ user_id: "u", plan: "spl" }] });
   await wh.grantForOrder(f, { user_id: "u", item: "sp1" }); assert.equal(f.db.entitlements[0].expires_at, null, "đã trọn đời thì vẫn trọn đời"); assert.equal(f.db.supreme_members[0].plan, "spl"); }
 { const f = fake(); await wh.grantForOrder(f, { user_id: "u", item: "m6" }); assert.equal(f.db.entitlements[0].product_id, "plan-all", "gói thư viện vẫn như cũ"); }
-{ const f = fake(); assert.ok(await wh.grantForOrder(f, { user_id: "u", item: "zzz" }), "mặt hàng lạ bị từ chối"); assert.ok((await wh.grantForOrder(f, { user_id: "u", item: "spl" })), "trọn đời không tự cấp qua webhook"); }
+{ const f = fake(); assert.ok(await wh.grantForOrder(f, { user_id: "u", item: "zzz" }), "mặt hàng lạ bị từ chối"); }
+{ const f = fake(); assert.ok(!(await wh.grantForOrder(f, { user_id: "u", item: "spl" }))); assert.equal(f.db.entitlements[0].expires_at, null, "mua trọn đời: không hạn"); assert.equal(f.db.supreme_members[0].plan, "spl"); }
 console.log("TẤT CẢ KIỂM THỬ ĐẠT");

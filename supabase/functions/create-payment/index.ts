@@ -128,7 +128,6 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
         const { data: so, error: soe } = await admin.from("supreme_offer").select("*").eq("id", 1).maybeSingle();
         if (soe || !so) return { error: "supreme_not_configured", status: 500 };
         if (so.open !== true) return { error: "supreme_closed", status: 403 };
-        if (it === "spl") return { error: "contact", status: 400 };   // trọn đời: số tiền quá lớn cho QR, xử lý thủ công
         const { data: cur } = await admin.from("entitlements").select("expires_at").eq("user_id", user.id).eq("product_id", "plan-forum").maybeSingle();
         if (cur && cur.expires_at === null) return { error: "already_owned", status: 409 };   // đã trọn đời
         const usd = Number(so[("usd_" + it) as keyof typeof so]), rate = Number(so.rate);
