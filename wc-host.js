@@ -1,0 +1,111 @@
+/* WISTONE CAPITAL — tên miền phụ và phiên đăng nhập dùng chung.
+     wistonecapital.com          trang giới thiệu, thư viện công khai
+     academy.wistonecapital.com  khu học viên (đăng nhập xong vào đây)
+     supreme.wistonecapital.com  khu Supreme (diễn đàn riêng)
+   AN TOÀN KHI CHƯA CẤU HÌNH: trang chỉ chuyển sang tên miền phụ khi tên miền phụ THỰC SỰ truy cập được (có kiểm tra trước, kết quả nhớ 12 giờ).
+   Chưa dựng Cloudflare Worker thì mọi thứ vẫn chạy như cũ trên tên miền chính; không ai bị đưa tới trang hỏng.
+   Ngoài tên miền thật (localhost, github.io, xem thử) không làm gì cả. Hướng dẫn: supabase/HUONG-DAN.md mục 18. */
+(function () {
+  "use strict";
+  const ROOT = "wistonecapital.com", W = (window.WC = window.WC || {});
+  const host = location.hostname.toLowerCase();
+  const area = host === "academy." + ROOT ? "academy" : host === "supreme." + ROOT ? "supreme" : (host === ROOT || host === "www." + ROOT) ? "main" : "";
+  const prod = area !== "";
+  const origin = a => "https://" + (a === "main" ? "" : a + ".") + ROOT;
+  const KEY = "wc_sub_ok", TTL_OK = 12 * 3600e3, TTL_BAD = 10 * 60e3;
+  const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }, del(k) { try { localStorage.removeItem(k); } catch (e) { } } };
+
+  /* ---------- tên miền phụ có truy cập được không ---------- */
+  function cached() {
+    try { const o = JSON.parse(ls.get(KEY) || "null"); if (o && Date.now() - o.t < (o.ok ? TTL_OK : TTL_BAD)) return !!o.ok; } catch (e) { }
+    return null;
+  }
+  let active = area === "academy" || area === "supreme" ? true : cached() === true;
+  function probe(cb) {   // nạp tệp wc-ping.js (rỗng) từ cả hai tên miền phụ: chỉ khi nhận 200 và đúng là mã JS mới coi là sẵn sàng
+    let left = 2, ok = true; const done = r => { ok = ok && r; if (--left === 0) { ls.set(KEY, JSON.stringify({ ok, t: Date.now() })); cb(ok); } };
+    ["academy", "supreme"].forEach(a => {
+      const s = document.createElement("script"); s.src = origin(a) + "/wc-ping.js?t=" + Date.now(); s.async = true; let fin = false;
+      const end = r => { if (fin) return; fin = true; s.remove(); done(r); };
+      s.onload = () => end(true); s.onerror = () => end(false); setTimeout(() => end(false), 6000);
+      document.head.appendChild(s);
+    });
+  }
+
+  /* ---------- địa chỉ từng khu ---------- */
+  const PAGE = { academy: "account.html", supreme: "forum.html" };
+  function areaUrl(a, rest) {   // rest: phần sau tên trang, ví dụ "?order=1" hoặc "#post"
+    rest = rest || "";
+    if (!prod || !active) return (PAGE[a] || "index.html") + rest;
+    return origin(a) + "/" + rest;      // gốc của tên miền phụ chính là trang chủ của khu đó
+  }
+  W.host = { prod, area, active: () => active, areaUrl, origin };
+  /* nơi quay lại sau khi đăng nhập Google: học viên vào khu academy; đăng nhập từ cổng Supreme thì quay lại Supreme */
+  W.loginReturn = function (kind) {
+    const a = kind === "supreme" ? "supreme" : "academy";
+    return prod && active ? origin(a) + "/" : new URL(PAGE[a], location.href).href;
+  };
+
+  /* ---------- chuyển khu ---------- */
+  const path = location.pathname.replace(/\/index\.html$/, "/");
+  const target = () => {
+    if (!prod || !active) return "";
+    const p = path.replace(/^\//, "");
+    if (area !== "academy" && p === "account.html") return areaUrl("academy");
+    if (area !== "supreme" && p === "forum.html") return areaUrl("supreme");
+    return "";
+  };
+  function go() { const t = target(); if (t) location.replace(t + location.search + location.hash); }
+  go();   // đã biết tên miền phụ sẵn sàng: chuyển ngay, trước khi trang kịp vẽ
+
+  /* ---------- viết lại liên kết "Khu thành viên", "Diễn đàn" sang đúng tên miền ---------- */
+  const RE = /^(?:\.\/)?(account|forum)\.html([?#].*)?$/;
+  function rewrite(root) {
+    if (!prod || !active) return;
+    (root || document).querySelectorAll('a[href]').forEach(a => {
+      const m = RE.exec(a.getAttribute("href") || ""); if (!m) return;
+      const to = m[1] === "account" ? "academy" : "supreme";
+      if (area === to) { a.setAttribute("href", "/" + (m[2] || "")); return; }
+      a.setAttribute("href", origin(to) + "/" + (m[2] || ""));
+    });
+  }
+  let raf = 0; const sched = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; rewrite(); }); };
+  function start() { rewrite(); if ("MutationObserver" in window && document.body) new MutationObserver(sched).observe(document.body, { childList: true, subtree: true }); }
+  if (prod) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start(); }
+  if (area === "main" && cached() === null) {   // lần đầu (hoặc hết hạn nhớ): kiểm tra rồi mới bật
+    const run = () => probe(ok => { if (ok && !active) { active = true; go(); rewrite(); } });
+    if (document.readyState === "complete") setTimeout(run, 800); else window.addEventListener("load", () => setTimeout(run, 800));
+  }
+
+  /* ---------- LƯU PHIÊN ĐĂNG NHẬP DÙNG CHUNG GIỮA CÁC TÊN MIỀN PHỤ ----------
+     Đăng nhập một lần ở academy thì supreme cũng đã đăng nhập. Phiên được lưu thành cookie trên .wistonecapital.com
+     (SameSite=Lax, Secure), chia nhỏ để không vượt 4KB, mã hoá base64url để không phình kích thước.
+     Phiên cũ đang nằm trong localStorage được chuyển sang tự động (không bắt đăng nhập lại).
+     Lưu ý: cookie này đọc được bằng JavaScript như localStorage (giống mức rủi ro XSS); khác biệt là trình duyệt gửi nó kèm mọi request tới *.wistonecapital.com. */
+  const CH = 3000, ATTR = "; Domain=." + ROOT + "; Path=/; SameSite=Lax; Secure";
+  const h32 = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
+  const b64 = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const unb64 = s => decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/"))));
+  const ck = n => { const m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)")); return m ? m[1] : null; };
+  const setCk = (n, v, days) => { document.cookie = n + "=" + v + ATTR + "; Max-Age=" + Math.round(days * 86400); };
+  const delCk = n => { document.cookie = n + "=; Max-Age=0" + ATTR; };
+  const nm = k => "wcs" + h32(k);
+  W.authStorage = prod ? {
+    getItem(k) {
+      try {
+        const n = ck(nm(k) + "_n");
+        if (n) { let s = ""; for (let i = 0; i < +n; i++) { const c = ck(nm(k) + "_" + i); if (c == null) { s = null; break; } s += c; } if (s != null) return unb64(s); }
+      } catch (e) { }
+      const old = ls.get(k);                               // phiên cũ chưa chuyển sang cookie
+      if (old != null) { try { this.setItem(k, old); } catch (e) { } }
+      return old;
+    },
+    setItem(k, v) {
+      const enc = b64(String(v)), parts = []; for (let i = 0; i < enc.length; i += CH) parts.push(enc.slice(i, i + CH));
+      const prev = +(ck(nm(k) + "_n") || 0);
+      parts.forEach((p, i) => setCk(nm(k) + "_" + i, p, 400)); setCk(nm(k) + "_n", String(parts.length), 400);
+      for (let i = parts.length; i < prev; i++) delCk(nm(k) + "_" + i);
+      ls.del(k);                                           // đã có bản dùng chung, bỏ bản cũ cho gọn
+    },
+    removeItem(k) { const prev = +(ck(nm(k) + "_n") || 0); for (let i = 0; i < prev; i++) delCk(nm(k) + "_" + i); delCk(nm(k) + "_n"); ls.del(k); },
+  } : undefined;
+})();
