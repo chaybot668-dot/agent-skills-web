@@ -25,7 +25,7 @@
       gT: "Mỗi bậc Supreme đều tặng kèm Academy cùng thời hạn", gS: "Đăng ký Supreme là mở luôn toàn bộ kho tài liệu Academy, không phải mua riêng. Bậc càng cao, quà càng lớn.", gN: { sp1: "1 năm", sp3: "3 năm", spl: "Trọn đời" },
       crT: "Đang học Academy? Phần chưa dùng được trừ thẳng khi nâng cấp", crS: "Giá trị Academy còn lại được tính theo từng ngày bạn chưa dùng, trên đúng số tiền bạn đã trả, rồi trừ vào giá Supreme. Không mất ngày nào.",
       crMe: "Academy của bạn còn {d} ngày, trị giá {v}", crMeD: "Khoản này đã được trừ sẵn vào giá từng gói bên dưới. Sau khi nâng cấp, Academy của bạn chuyển thành quà tặng theo gói Supreme đã chọn.",
-      crRow: "Bù trừ Academy còn {d} ngày", crBase: "Giá gói",
+      crRow: "Bù trừ Academy còn {d} ngày", crBase: "Giá gói", crHow: "Xem cách tính", crPart: "Gói {p} mua ngày {d}, đã trả {v}: còn {u}/{n} ngày chưa dùng", crFree: "{n} ngày còn lại được tặng hoặc cấp tay nên không quy ra tiền", crPl: { m3: "3 tháng", m6: "6 tháng", y1: "12 tháng" },
       lockAt: "Có ở {n}", incl: "Mọi quyền lợi của {n}, cộng thêm:", base: "6 quyền lợi nền tảng", baseAll: "Bao gồm 6 quyền lợi nền tảng",
       perDay: "≈ {v} mỗi ngày", upT: "Chỉ thêm {d} để lên Supreme Elite", upD: "Thêm 2 năm, thêm 2 buổi hướng dẫn nhóm và chỉ báo dùng 3 năm.", lifeBe: "Rẻ hơn gia hạn gói 1 năm từ năm thứ {n}", only: "CHỈ CÓ Ở BẬC III",
       ribbon: { sp3: "Giá trị tốt nhất mỗi năm", spl: "Đẳng cấp cao nhất" }, save: "Tiết kiệm khoảng {p}% mỗi năm so với gói 1 năm", perYear: "khoảng {v} mỗi năm",
@@ -61,7 +61,7 @@
       gT: "Every Supreme tier includes Academy for the same term", gS: "Joining Supreme also unlocks the whole Academy library, no separate purchase. The higher the tier, the bigger the gift.", gN: { sp1: "1 year", sp3: "3 years", spl: "Lifetime" },
       crT: "Already on Academy? Your unused days are deducted when you upgrade", crS: "The remaining value of your Academy plan is worked out per unused day, on the amount you actually paid, and taken off the Supreme price. No day is lost.",
       crMe: "Your Academy has {d} days left, worth {v}", crMeD: "This is already deducted from each plan price below. After you upgrade, your Academy becomes the gift that comes with your Supreme plan.",
-      crRow: "Academy credit, {d} days left", crBase: "Plan price",
+      crRow: "Academy credit, {d} days left", crBase: "Plan price", crHow: "How it is worked out", crPart: "{p} plan bought on {d}, paid {v}: {u}/{n} days unused", crFree: "{n} remaining days were gifted or granted, so they are not converted to money", crPl: { m3: "3-month", m6: "6-month", y1: "12-month" },
       lockAt: "In {n}", incl: "Everything in {n}, plus:", base: "6 core benefits", baseAll: "Includes the 6 core benefits",
       perDay: "≈ {v} per day", upT: "Only {d} more for Supreme Elite", upD: "Two more years, two more group sessions and indicators for 3 years.", lifeBe: "Cheaper than renewing the 1-year plan from year {n}", only: "ONLY IN TIER III",
       ribbon: { sp3: "Best value per year", spl: "Highest tier" }, save: "Save about {p}% per year vs the 1-year plan", perYear: "about {v} per year",
@@ -199,7 +199,15 @@
     const N = T[lang()].gN, me = acad && acad.credit > 0;
     return `<section class="sp-gifts ${rvC("gifts")}" ${rvA("gifts")} aria-labelledby="spGf"><div class="sp-gf-h"><span class="sp-gift-i" aria-hidden="true">${GIFT}</span><div><h3 id="spGf">${esc(t("gT"))}</h3><p>${esc(t("gS"))}</p></div></div>
       <ol class="sp-gf-l">${["sp1", "sp3", "spl"].map((id, k) => { const gv = giftVal(id); return `<li class="is-${TIER[id]}"><i>${["I", "II", "III"][k]}</i><span><small>${esc(T[lang()].plan[id].name)}</small><b>Academy · ${esc(N[id])}</b><em>${esc(id === "spl" ? t("giftL") : gv ? fill(t("giftV"), { v: vnd(gv) }) : "")}</em></span></li>`; }).join("")}</ol>
-      <div class="sp-cred${me ? " is-me" : ""}"><b>${esc(me ? fill(t("crMe"), { d: Math.floor(acad.days), v: vnd(acad.credit) }) : t("crT"))}</b><span>${esc(me ? t("crMeD") : t("crS"))}</span></div></section>`;
+      <div class="sp-cred${me ? " is-me" : ""}"><b>${esc(me ? fill(t("crMe"), { d: Math.floor(acad.days), v: vnd(acad.credit) }) : t("crT"))}</b><span>${esc(me ? t("crMeD") : t("crS"))}</span>${me ? credDetail() : ""}</div></section>`;
+  }
+  function credDetail() {
+    const parts = (acad && Array.isArray(acad.parts)) ? acad.parts : [], loc = lang() === "vi" ? "vi-VN" : "en-GB";
+    const money = x => x.currency === "USD" ? usd(x.paid) : vnd(x.paid);
+    const li = parts.map(x => `<li><span>${esc(fill(t("crPart"), { p: T[lang()].crPl[x.item] || x.item, d: new Date(x.paid_at).toLocaleDateString(loc), v: money(x), u: Math.floor(x.unused), n: x.days }))}</span><b>${esc(vnd(x.value))}</b></li>`);
+    const free = Math.floor((acad.left || 0) - (acad.days || 0));
+    if (free >= 1) li.push(`<li class="is-free"><span>${esc(fill(t("crFree"), { n: free }))}</span><b>0 đ</b></li>`);
+    return li.length ? `<details class="sp-cred-d"><summary>${esc(t("crHow"))}</summary><ul>${li.join("")}</ul></details>` : "";
   }
   function cardHtml(id, own) {
     const P = T[lang()].plan[id], L = T[lang()].tier[id], R = T[lang()].rows, V = T[lang()].val[id], tier = TIER[id], v = vndOf(id), pay = priceOf(id), cur = listOf(id), q = quoted(id), cr = creditOf(id);

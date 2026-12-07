@@ -97,7 +97,8 @@ export function checkVoucher(v: Voucher | null | undefined, ctx: { item: string;
 // Các đơn nối tiếp nhau (gia hạn cộng dồn) nên dựng lại dòng thời gian NGƯỢC từ ngày hết hạn hiện tại: đơn mới nhất là đoạn cuối.
 // Phần thời hạn không đến từ đơn trả tiền (tặng, cấp tay) không được quy ra tiền. Làm tròn XUỐNG tới 1.000 đ.
 export type AcadOrder = { item: string; amount: number; currency?: string | null; paid_at: string; list_amount?: number | null; discount?: number | null };
-export type AcadCredit = { amount: number; days: number; left: number };
+export type AcadPart = { item: string; paid_at: string; paid: number; currency: string; days: number; unused: number; value: number };
+export type AcadCredit = { amount: number; days: number; left: number; parts?: AcadPart[] };
 export function academyCredit(orders: AcadOrder[], expiresAt: string | null | undefined, now: number, usdRate: number): AcadCredit {
   const none = { amount: 0, days: 0, left: 0 };
   if (!expiresAt) return none;   // không có Academy, hoặc Academy trọn đời (không quy đổi)
@@ -106,7 +107,7 @@ export function academyCredit(orders: AcadOrder[], expiresAt: string | null | un
   const left = (E - now) / 864e5;
   const list = orders.filter((o) => o && o.item in PLAN_DAYS && o.paid_at && Number(o.amount) > 0)
     .sort((a, b) => new Date(b.paid_at).getTime() - new Date(a.paid_at).getTime());
-  let end = E, value = 0, covered = 0;
+  let end = E, value = 0, covered = 0; const parts: AcadPart[] = [];
   for (const o of list) {
     if (!(end > now)) break;
     const span = PLAN_DAYS[o.item] * 864e5, start = end - span;
@@ -117,11 +118,11 @@ export function academyCredit(orders: AcadOrder[], expiresAt: string | null | un
     const la = Number(o.list_amount), dc = Number(o.discount) || 0;
     if (la > 0 && la - dc > 0) paid = Math.min(paid, la - dc);
     const vnd = String(o.currency || "VND").toUpperCase() === "USD" ? paid * usdRate : paid;
-    if (rem > 0 && vnd > 0) { value += (vnd * rem) / span; covered += rem; }
+    if (rem > 0 && vnd > 0) { value += (vnd * rem) / span; covered += rem; parts.push({ item: o.item, paid_at: o.paid_at, paid: paid, currency: String(o.currency || "VND").toUpperCase(), days: PLAN_DAYS[o.item], unused: Math.round((rem / 864e5) * 10) / 10, value: Math.floor((vnd * rem) / span) }); }
     end = start;
   }
   const amount = Math.floor(value / 1000) * 1000;
-  return { amount: amount > 0 ? amount : 0, days: amount > 0 ? Math.round((covered / 864e5) * 1e4) / 1e4 : 0, left: Math.round(left * 1e4) / 1e4 };
+  return { amount: amount > 0 ? amount : 0, days: amount > 0 ? Math.round((covered / 864e5) * 1e4) / 1e4 : 0, left: Math.round(left * 1e4) / 1e4, parts };
 }
 // Áp phần bù trừ lên số tiền (sau mã giảm giá). Luôn còn tối thiểu MIN_PAY để thanh toán được.
 export const PENDING_HOLD_MS = 16 * 60_000;   // mã QR payOS hết hạn sau 15 phút; giữ thêm 1 phút cho chắc
@@ -260,7 +261,7 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
         else { out[it] = withCredit(it, { base: b.amount, discount: 0, total: b.amount, reason: r.reason }); if (!reason) reason = r.reason; }
       }
       const anyOk = Object.values(out).some((x: any) => x && x.discount > 0);
-      const academy = cr ? { credit: cr.amount, days: cr.days, left: cr.left } : null;
+      const academy = cr ? { credit: cr.amount, days: cr.days, left: cr.left, parts: cr.parts || [] } : null;   // chi tiết từng đơn: khách tự đối chiếu được
       return json({ quote: out, code, valid: anyOk, reason: anyOk ? "" : reason || "invalid", academy });
     }
 
