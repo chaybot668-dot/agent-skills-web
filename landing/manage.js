@@ -164,7 +164,7 @@
         <div class="ad-two">${num("chT1m", "Mốc khá: đơn tối thiểu (VND)", S.t1_min, 0, 1000000000)}${num("chT2r", "Mốc cao nhất: số tài liệu", S.t2_reads, 2, 200, "Phải lớn hơn mốc khá")}</div>
         <div class="ad-two">${num("chT2a", "Mốc cao nhất: số tiền giảm (VND)", S.t2_amount, 1000, 100000000)}${num("chT2m", "Mốc cao nhất: đơn tối thiểu (VND)", S.t2_min, 0, 1000000000)}</div>
         <div class="ad-two">${num("chDays", "Hạn dùng mã (ngày)", S.valid_days, 1, 365)}${num("chCap", "Tối đa tài liệu được tính mỗi ngày", S.daily_cap, 1, 100)}</div>
-        ${S.quiz_n != null ? `<div class="ad-two">${num("chQn", "Số câu mỗi đề", S.quiz_n, 1, 20, "Mỗi tài liệu có 7 đến 10 câu trong ngân hàng")}${num("chQp", "Điểm cần đạt (%)", S.quiz_pass, 50, 100, "95% với đề dưới 20 câu nghĩa là phải đúng hết")}</div>
+        ${S.quiz_n != null ? `<div class="ad-two">${num("chQn", "Số câu mỗi đề", S.quiz_n, 1, 20, "Mỗi tài liệu có 12 đến 14 câu trong ngân hàng")}${num("chQp", "Điểm cần đạt (%)", S.quiz_pass, 50, 100, "Đề 10 câu, 90% nghĩa là đúng ít nhất 9 câu")}</div>
         <div class="ad-two">${num("chQc", "Chờ sau khi trượt (giây)", S.quiz_cooldown, 0, 3600)}${num("chQd", "Tối đa lượt làm mỗi ngày", S.quiz_daily, 1, 500)}</div>` : ""}
         <div class="ad-dact"><button type="submit" class="btn btn-primary btn-lg" id="chGo">Lưu cài đặt</button></div>
       </form>`;

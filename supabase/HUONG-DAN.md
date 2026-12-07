@@ -321,3 +321,8 @@ Quy tắc:
 - Hàm **paypal-pay** mới: khi chưa đặt `PAYPAL_ENV = live` (đang ở chế độ thử, tiền ảo), chỉ tài khoản ADMIN tạo và chốt được đơn PayPal. Đơn thử được đánh dấu `sandbox = true` và không bao giờ được quy ra tiền khi nâng cấp Supreme.
 - Dán lại code **paypal-pay** và Deploy (giữ Verify JWT tắt).
 - Đơn thử cũ (trước khi vá): chạy `supabase/fix-paypal-sandbox-dominik.sql` sau khi xác nhận đó là tiền ảo.
+
+## v31. Bài kiểm tra 10 câu, đạt 90%
+1. SQL Editor: chạy `supabase/schema-v31-quiz-10-cau.sql` (thêm 254 câu hỏi để mọi tài liệu có ít nhất 12 câu mỗi ngôn ngữ, rồi đặt đề 10 câu, cần đúng 90% tức 9/10). Chạy lại vẫn an toàn.
+2. Kết quả cuối có 2 bảng: `it_nhat` phải là 12 trở lên, và `quiz_n | quiz_pass` là `10 | 90`.
+3. Có thể chỉnh lại số câu và tỉ lệ đạt trong trang Quản trị > Thử thách.
