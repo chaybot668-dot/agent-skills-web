@@ -17,19 +17,25 @@
       early: "Vào càng sớm, bạn nhận càng nhiều: mọi chia sẻ, tài liệu, chỉ báo và buổi hướng dẫn mới trong suốt thời hạn gói đều thuộc về bạn. Thời gian đã qua thì không lấy lại được.",
       common: ["Vào Supreme Lounge: nhận thông báo trực tiếp và thảo luận cùng các thành viên", "Xem các điểm vào lệnh ADMIN chia sẻ khi chính họ đầu tư", "Kinh nghiệm, góc nhìn và tầm nhìn dài hạn được chia sẻ thường xuyên", "Định hướng danh mục theo xu hướng tương lai: bán dẫn, AI, phần cứng, y tế, chăm sóc sức khỏe", "Chỉ báo (indicator) do đội ngũ ADMIN phát triển, giúp tìm vùng giá trị cho đầu tư và đầu cơ", "Lớp học video theo lộ trình của đội ngũ ADMIN"],
       plan: { sp1: { name: "Supreme", dur: "1 năm", key: "1 buổi hướng dẫn nhóm", ind: "Chỉ báo dùng trong 1 năm", sub: "Bước vào cộng đồng, bắt đầu học có hệ thống" }, sp3: { name: "Supreme Elite", dur: "3 năm", key: "3 buổi hướng dẫn nhóm", extra: "Tham gia cả buổi học nhóm của gói 1 năm", ind: "Chỉ báo dùng trong 3 năm", sub: "Đủ dài để đi qua một chu kỳ thị trường, chi phí mỗi năm thấp hơn" }, spl: { name: "Supreme Legacy", dur: "Trọn đời", key: "3 buổi hướng dẫn 1:1 áp dụng các tài liệu đầu tư", extra: "Tham gia cả buổi học nhóm của gói 1 năm và 3 năm", ind: "Chỉ báo dùng không giới hạn thời hạn", sub: "Trả một lần, đồng hành trọn đời, có buổi hướng dẫn 1:1" } },
+      tier: { sp1: { lv: "BẬC I", step: "Khởi đầu", motto: "Mỗi vị vua từng là một quân tốt dám bước lên.", alt: "Quân tốt mạ vàng in bóng vương miện", cta: "Bắt đầu hành trình" }, sp3: { lv: "BẬC II", step: "Bứt phá", motto: "Vàng không vội. Giá trị được tôi luyện qua thời gian.", alt: "Thỏi vàng nằm trên đá thô", cta: "Chọn Supreme Elite" }, spl: { lv: "BẬC III", step: "Di sản", motto: "Người đi đến cuối ván cờ là người viết nên di sản.", alt: "Quân vua đứng giữa luồng sáng trên bàn cờ", cta: "Sở hữu Supreme Legacy" } },
+      ladT: "Chọn tầm vóc của bạn", ladS: "Ba bậc, một hướng đi lên. Bậc càng cao, quyền lợi càng sâu và chi phí mỗi năm càng thấp.",
+      rows: { grp: "Hướng dẫn nhóm", one: "Hướng dẫn 1:1", ind: "Chỉ báo của ADMIN", term: "Thời hạn Lounge", keep: "Không bao giờ phải gia hạn" },
+      val: { sp1: { grp: "1 buổi", ind: "1 năm", term: "1 năm" }, sp3: { grp: "3 buổi + buổi của gói 1 năm", ind: "3 năm", term: "3 năm" }, spl: { grp: "Mọi buổi của gói 1 năm và 3 năm", one: "3 buổi áp dụng tài liệu đầu tư", ind: "Không giới hạn", term: "Trọn đời", keep: "Trả một lần duy nhất" } },
+      lockAt: "Có ở {n}", incl: "Mọi quyền lợi của {n}, cộng thêm:", base: "6 quyền lợi nền tảng", baseAll: "Bao gồm 6 quyền lợi nền tảng",
+      perDay: "≈ {v} mỗi ngày", upT: "Chỉ thêm {d} để lên Supreme Elite", upD: "Thêm 2 năm, thêm 2 buổi hướng dẫn nhóm và chỉ báo dùng 3 năm.", lifeBe: "Rẻ hơn gia hạn gói 1 năm từ năm thứ {n}", only: "CHỈ CÓ Ở BẬC III",
       ribbon: { sp3: "Giá trị tốt nhất mỗi năm", spl: "Đẳng cấp cao nhất" }, save: "Tiết kiệm khoảng {p}% mỗi năm so với gói 1 năm", perYear: "khoảng {v} mỗi năm",
       approx: "quy đổi từ {u} theo tỷ giá {r} đ/USD, thanh toán bằng VND", reg: "Đăng ký", renew: "Gia hạn", pay: "Đăng ký · {p}", renewPay: "Gia hạn · {p}", contact: "Liên hệ để đăng ký", contactD: "Số tiền lớn nên xử lý trực tiếp: bạn liên hệ, chúng tôi hướng dẫn chuyển khoản và mở quyền thủ công.",
       vAsk: "Có mã giảm giá?", vLabel: "Mã giảm giá", vPh: "Nhập mã giảm giá", vApply: "Áp dụng", vRemove: "Bỏ mã", vOk: "Đã áp dụng mã {c}.", vSome: "Đã áp dụng mã {c} cho các gói phù hợp; gói khác giữ nguyên giá.",
       vInvalid: "Mã không hợp lệ.", vEmpty: "Hãy nhập mã giảm giá.", vExpired: "Mã đã hết hạn.", vExhausted: "Mã đã hết lượt dùng.", vUser: "Bạn đã dùng mã này rồi.", vPlan: "Mã không áp dụng cho gói Supreme này.", vMin: "Đơn chưa đủ điều kiện dùng mã.", vMany: "Nhập sai quá nhiều lần. Hãy thử lại sau 10 phút.", vNet: "Không kiểm tra được mã lúc này. Hãy thử lại.",
       stT: "Cùng một mục tiêu, hai con đường", stS: "Tính trên bảng giá hiện tại. Các con số dưới đây chỉ là phép tính từ giá niêm yết, không phải lời hứa lợi nhuận.",
       stGain: "Khi bạn chọn đúng gói ngay từ đầu", stLoss: "Khi bạn chần chừ, hoặc chọn gói ngắn rồi gia hạn mãi",
-      stSave3: "Chọn Supreme Elite 3 năm thay vì mua gói 1 năm 3 lần", stSave10: "Chọn Supreme Legacy trọn đời thay vì gia hạn gói 1 năm liên tục trong 10 năm", stSave9: "Chọn Supreme Legacy thay vì gia hạn gói 3 năm 3 lần (9 năm)", stSaveU: "tiết kiệm",
+      stSave3: "Chọn Supreme Elite 3 năm thay vì mua gói 1 năm 3 lần", stSave10: "Chọn Supreme Legacy trọn đời thay vì gia hạn gói 1 năm liên tục trong 10 năm", stSave9: "Chọn Supreme Legacy thay vì gia hạn gói 3 năm 4 lần (12 năm)", stSaveU: "tiết kiệm",
       stG1: "Gói Elite chỉ khoảng {v} mỗi năm, thấp hơn gói 1 năm {d} mỗi năm.", stG2: "Gói Legacy khoảng {v} mỗi ngày nếu bạn dùng 10 năm, và hòa vốn so với gói 1 năm liên tục sau {n} năm.", stG3: "Quyền lợi nhóm của gói thấp hơn được gộp sẵn khi bạn lên gói cao, không phải mua riêng.", stG4: "Mọi chia sẻ, tài liệu, chỉ báo và buổi hướng dẫn mới trong thời hạn đều thuộc về bạn.",
       stL1: "Mua gói 1 năm rồi gia hạn 3 lần: bạn trả thêm {a} so với gói 3 năm.", stL2: "Gia hạn gói 1 năm liên tục 10 năm: bạn trả thêm {b} so với gói trọn đời.", stL3: "Mỗi năm chờ là một năm không có điểm vào của ADMIN, chỉ báo và buổi hướng dẫn.", stL4: "Bạn chỉ nhận chia sẻ và tài liệu mới kể từ ngày tham gia; thời gian chờ không quay lại được.", stL5: "Giá tính theo tỷ giá {r} đ/USD. Khi tỷ giá hoặc bảng giá thay đổi, mức mới áp dụng cho đơn sau đó.",
       stCta: "Chọn gói của bạn", stCtaD: "Mỗi gói đều ghi rõ quyền lợi, điều khoản và cảnh báo rủi ro.",
       bnT: "Bạn sẽ thay đổi điều gì khi vào Supreme", bnS: "Học bằng video, áp dụng bằng kỷ luật. Mục tiêu là giúp bạn hiểu thị trường và tự ra quyết định tốt hơn, không phải hứa kết quả.",
       bn: [["Học có lộ trình", "Video bài bản của đội ngũ ADMIN, đi từ nền tảng đến chiến lược, học đến đâu chắc đến đó."], ["Dùng indicator đúng cách", "Biết dùng chỉ báo để lọc ra tài sản có giá trị thật, thay vì chạy theo biểu đồ."], ["Đọc dòng tiền tự do", "Phân tích tài sản qua dòng tiền tự do và xu hướng tương lai, để chuẩn bị trước cho chu kỳ giảm hoặc khủng hoảng."], ["Thoát bẫy FOMO", "Hiểu luật chơi để không mua đỉnh khi giá tăng nóng và không bán đáy khi đám đông hoảng loạn."], ["Làm chủ tham lam và sợ hãi", "Rèn kỷ luật mỗi ngày để cảm xúc không quyết định thay bạn."]],
-      barT: "Tổng chi phí sau 9 năm", bar1: "Gia hạn gói 1 năm, 9 lần", bar3: "Gói 3 năm, 3 lần", barL: "Supreme Legacy, trả một lần",
+      barT: "Tổng chi phí sau 12 năm", bar1: "Gia hạn gói 1 năm, 12 lần", bar3: "Gói 3 năm, 4 lần", barL: "Supreme Legacy, trả một lần",
       ack: "Tôi đã đọc và đồng ý với Điều khoản, Chính sách và quy định hoàn tiền, và hiểu rằng nội dung chỉ mang tính giáo dục, không phải khuyến nghị đầu tư.", terms: "Xem Điều khoản", ackNeed: "Hãy tích ô đồng ý trước khi đăng ký.",
       risk: "Nội dung và chỉ báo trong Supreme Lounge dùng để học tập và chia sẻ quan điểm của đội ngũ, không phải lời khuyên hay khuyến nghị mua bán bất kỳ tài sản nào, và không cam kết lợi nhuận. Đầu tư luôn có rủi ro mất vốn. Chỉ báo chỉ lưu hành nội bộ, không sao chép hay chia sẻ ra ngoài.",
       login: "Đăng nhập để đăng ký", loginD: "Bạn cần đăng nhập Google trước khi đăng ký.", closed: "Supreme Lounge đang tạm đóng đăng ký. Bạn có thể quay lại sau.", loadErr: "Chưa tải được bảng giá. Hãy tải lại trang.",
@@ -42,19 +48,25 @@
       early: "The earlier you join, the more you receive: every new share, document, indicator and session during your plan is yours. Time that has passed does not come back.",
       common: ["Access the Supreme Lounge: direct announcements and member discussion", "See the entry points the ADMIN shares when investing", "Shared experience, perspectives, views and long-term outlook", "Find a portfolio that fits future trends: semiconductors, AI, hardware, healthcare, wellness", "Trading indicators built by the ADMIN team, to find value zones for investing and speculating", "Learn through the ADMIN team's video content"],
       plan: { sp1: { name: "Supreme", dur: "1 year", key: "1 group guidance session", ind: "Indicators for 1 year", sub: "Step into the community and start learning with a system" }, sp3: { name: "Supreme Elite", dur: "3 years", key: "3 group guidance sessions", extra: "Also join the group sessions of the 1-year plan", ind: "Indicators for 3 years", sub: "Long enough to go through a market cycle, at a lower yearly cost" }, spl: { name: "Supreme Legacy", dur: "Lifetime", key: "3 one-on-one sessions applying the investing documents", extra: "Also join the group sessions of the 1-year and 3-year plans", ind: "Indicators with no time limit", sub: "Pay once, stay for life, with one-on-one sessions" } },
+      tier: { sp1: { lv: "TIER I", step: "Begin", motto: "Every king was once a pawn that dared to step forward.", alt: "A gold pawn casting a crown-shaped shadow", cta: "Start the journey" }, sp3: { lv: "TIER II", step: "Break through", motto: "Gold is never in a hurry. Value is forged over time.", alt: "A gold bar resting on raw stone", cta: "Choose Supreme Elite" }, spl: { lv: "TIER III", step: "Legacy", motto: "Whoever reaches the end of the game writes the legacy.", alt: "A king standing in a beam of light on a chessboard", cta: "Own Supreme Legacy" } },
+      ladT: "Choose your stature", ladS: "Three tiers, one direction: up. The higher the tier, the deeper the benefits and the lower the cost per year.",
+      rows: { grp: "Group guidance", one: "One-on-one guidance", ind: "ADMIN indicators", term: "Lounge access", keep: "Never renew again" },
+      val: { sp1: { grp: "1 session", ind: "1 year", term: "1 year" }, sp3: { grp: "3 sessions + the 1-year sessions", ind: "3 years", term: "3 years" }, spl: { grp: "Every 1-year and 3-year session", one: "3 sessions applying the investing documents", ind: "No time limit", term: "Lifetime", keep: "Pay once, only once" } },
+      lockAt: "In {n}", incl: "Everything in {n}, plus:", base: "6 core benefits", baseAll: "Includes the 6 core benefits",
+      perDay: "≈ {v} per day", upT: "Only {d} more for Supreme Elite", upD: "Two more years, two more group sessions and indicators for 3 years.", lifeBe: "Cheaper than renewing the 1-year plan from year {n}", only: "ONLY IN TIER III",
       ribbon: { sp3: "Best value per year", spl: "Highest tier" }, save: "Save about {p}% per year vs the 1-year plan", perYear: "about {v} per year",
       approx: "converted from {u} at {r} VND/USD, paid in VND", reg: "Join", renew: "Renew", pay: "Join · {p}", renewPay: "Renew · {p}", contact: "Contact us to join", contactD: "Because of the large amount we handle this directly: contact us and we will guide the transfer and open access manually.",
       vAsk: "Have a discount code?", vLabel: "Discount code", vPh: "Enter discount code", vApply: "Apply", vRemove: "Remove", vOk: "Code {c} applied.", vSome: "Code {c} applied to eligible plans; other plans keep their price.",
       vInvalid: "Invalid code.", vEmpty: "Please enter a code.", vExpired: "This code has expired.", vExhausted: "This code has no uses left.", vUser: "You have already used this code.", vPlan: "This code does not apply to this Supreme plan.", vMin: "This order does not qualify for the code.", vMany: "Too many wrong attempts. Try again in 10 minutes.", vNet: "Could not check the code right now. Please retry.",
       stT: "Same goal, two paths", stS: "Based on the current price list. Every figure below is arithmetic on the prices above, not a promise of returns.",
       stGain: "When you pick the right plan from the start", stLoss: "When you wait, or pick a short plan and keep renewing",
-      stSave3: "Choose Supreme Elite (3 years) instead of buying the 1-year plan 3 times", stSave10: "Choose Supreme Legacy instead of renewing the 1-year plan for 10 years", stSave9: "Choose Supreme Legacy instead of renewing the 3-year plan 3 times (9 years)", stSaveU: "saved",
+      stSave3: "Choose Supreme Elite (3 years) instead of buying the 1-year plan 3 times", stSave10: "Choose Supreme Legacy instead of renewing the 1-year plan for 10 years", stSave9: "Choose Supreme Legacy instead of renewing the 3-year plan 4 times (12 years)", stSaveU: "saved",
       stG1: "Elite costs about {v} a year, {d} a year less than the 1-year plan.", stG2: "Legacy is about {v} a day over 10 years and breaks even against renewing the 1-year plan after {n} years.", stG3: "Group-session benefits of lower plans are already included when you move up, no separate purchase.", stG4: "Every new share, document, indicator and session within your term is yours.",
       stL1: "Buying the 1-year plan and renewing 3 times: you pay {a} more than the 3-year plan.", stL2: "Renewing the 1-year plan for 10 years: you pay {b} more than the lifetime plan.", stL3: "Every year of waiting is a year without the ADMIN's entry points, the indicators and the guidance sessions.", stL4: "You only receive new shares and documents from the day you join; waiting time does not come back.", stL5: "Prices follow the rate of {r} VND/USD. If the rate or the price list changes, the new level applies to later orders.",
       stCta: "Choose your plan", stCtaD: "Every plan states its benefits, terms and risk warnings clearly.",
       bnT: "What changes for you inside Supreme", bnS: "Learn by video, apply with discipline. The aim is to help you understand the market, not to promise results.",
       bn: [["Learn by video", "Structured video content by the ADMIN team, taught as a path."], ["Use indicators well", "Learn to use indicators to find assets with real value."], ["Free-cash-flow analysis", "Receive asset analysis through free cash flow and future trends, to prepare for downtrends and market crises."], ["Avoid the FOMO trap", "Understand the rules of the game so you do not chase tops when prices surge."], ["Discipline over greed and fear", "Build the habit of discipline to control your own greed and fear."]],
-      barT: "Total cost after 9 years", bar1: "Renewing the 1-year plan, 9 times", bar3: "3-year plan, 3 times", barL: "Supreme Legacy, paid once",
+      barT: "Total cost after 12 years", bar1: "Renewing the 1-year plan, 12 times", bar3: "3-year plan, 4 times", barL: "Supreme Legacy, paid once",
       ack: "I have read and agree to the Terms, Policy and refund rules, and understand the content is educational and not investment advice.", terms: "View Terms", ackNeed: "Please tick the agreement box before joining.",
       risk: "Content and indicators in the Supreme Lounge are for learning and for sharing the team's views. They are not advice or a recommendation to buy or sell any asset, and no profit is promised. Investing always carries a risk of losing capital. Indicators are internal only and must not be copied or shared.",
       login: "Sign in to join", loginD: "Please sign in with Google before joining.", closed: "Supreme Lounge registration is temporarily closed. Please check back later.", loadErr: "Could not load pricing. Please reload.",
@@ -141,15 +153,32 @@
   }
 
   /* ---------- giao diện: trang đăng ký ---------- */
+  const LOCK = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>';
+  const IMG = { sp1: "img/sp/tier-1.webp", sp3: "img/sp/tier-2.webp", spl: "img/sp/tier-3.webp" };
+  function ladderHtml() {
+    const L = T[lang()].tier;
+    return `<div class="sp-ladder ${rvC("lad")}" ${rvA("lad")}><h3>${esc(t("ladT"))}</h3><p>${esc(t("ladS"))}</p><ol>${["sp1", "sp3", "spl"].map((id, k) => `<li class="is-${TIER[id]}"><i>${["I", "II", "III"][k]}</i><span><b>${esc(L[id].step)}</b><em>${esc(T[lang()].plan[id].name)}</em></span></li>`).join("")}</ol></div>`;
+  }
   function cardHtml(id, own) {
-    const P = T[lang()].plan[id], tier = TIER[id], v = vndOf(id), cur = priceOf(id), q = quoted(id);
+    const P = T[lang()].plan[id], L = T[lang()].tier[id], R = T[lang()].rows, V = T[lang()].val[id], tier = TIER[id], v = vndOf(id), cur = priceOf(id), q = quoted(id);
     const ribbon = T[lang()].ribbon[id] ? `<span class="sp-ribbon">${esc(T[lang()].ribbon[id])}</span>` : "";
     let save = "";
     if (id === "sp3" && offer) { const p = Math.round((1 - (Number(offer.usd_sp3) / 3) / Number(offer.usd_sp1)) * 100); if (p > 0) save = `<p class="sp-save">${esc(fill(t("save"), { p }))}</p>`; }
-    const priceHtml = v == null ? "" : `<p class="sp-price"><span class="mb-num sp-num" data-id="${id}" data-val="${cur}"><span class="mb-num-v" aria-hidden="true">${esc(vnd(cur))}</span><span class="sr-only">${esc(vnd(cur))}</span></span></p>${q ? `<p class="sp-was"><del>${esc(vnd(v))}</del><b>−${esc(vnd(q.discount))}</b></p>` : ""}<p class="sp-usd">${esc(fill(t("approx"), { u: usd(offer["usd_" + id]), r: Number(offer.rate).toLocaleString("vi-VN") }))}</p>`;
-    const perks = [`<li class="sp-key">${CHECK}<span>${esc(P.key)}</span></li>`].concat(P.extra ? [`<li class="sp-key">${CHECK}<span>${esc(P.extra)}</span></li>`] : []).concat([ `<li class="sp-key">${CHECK}<span>${esc(P.ind)}</span></li>`]).concat(T[lang()].common.map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`)).join("");
-    const act = `<button type="button" class="btn sp-buy" data-buy="${id}"${busy ? " disabled" : ""}>${esc(busy === id ? t("creating") : t(own ? "renew" : "reg"))}</button>`;
-    return `<article class="sp-card is-${tier} ${rvC("c-" + id)}" data-id="${id}" ${rvA("c-" + id, { sp1: 0, sp3: 120, spl: 240 }[id])}><i class="sp-glow" aria-hidden="true"></i><div class="sp-top"><span class="sp-gem">${GEM[tier]}</span><span class="sp-dur">${esc(P.dur)}</span>${ribbon}</div><h3 class="sp-name">${esc(P.name)}</h3><p class="sp-sub">${esc(P.sub)}</p>${priceHtml}${save}<ul class="sp-perks">${perks}</ul>${act}</article>`;
+    if (id === "spl" && offer) { const p1 = priceOf("sp1"); if (p1 > 0 && cur > 0) save = `<p class="sp-save">${esc(fill(t("lifeBe"), { n: Math.ceil(cur / p1) }))}</p>`; }
+    const pd = v != null && DAYS[id] ? `<span class="sp-pd">${esc(fill(t("perDay"), { v: vnd(Math.round(cur / DAYS[id] / 100) * 100) }))}</span>` : "";
+    const priceHtml = v == null ? "" : `<p class="sp-price"><span class="mb-num sp-num" data-id="${id}" data-val="${cur}"><span class="mb-num-v" aria-hidden="true">${esc(vnd(cur))}</span><span class="sr-only">${esc(vnd(cur))}</span></span></p>${q ? `<p class="sp-was"><del>${esc(vnd(v))}</del><b>−${esc(vnd(q.discount))}</b></p>` : ""}<p class="sp-usd">${pd}${esc(fill(t("approx"), { u: usd(offer["usd_" + id]), r: Number(offer.rate).toLocaleString("vi-VN") }))}</p>`;
+    const lockName = T[lang()].plan.spl.name;
+    const row = k => V[k] ? `<li class="sp-row${k === "one" || k === "keep" ? " is-x" : ""}">${CHECK}<span><small>${esc(R[k])}</small><b>${esc(V[k])}</b></span></li>`
+      : `<li class="sp-row is-lock">${LOCK}<span><small>${esc(R[k])}</small><b>${esc(fill(t("lockAt"), { n: lockName }))}</b></span></li>`;
+    const rows = ["grp", "one", "ind", "term", "keep"].map(row).join("");
+    const below = id === "sp3" ? T[lang()].plan.sp1.name : id === "spl" ? T[lang()].plan.sp3.name : "";
+    const base = `<details class="sp-base"><summary>${esc(id === "sp1" ? t("base") : t("baseAll"))}</summary><ul class="sp-perks">${T[lang()].common.map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join("")}</ul></details>`;
+    const up = id === "sp1" && priceOf("sp3") > cur ? `<p class="sp-up"><b>${esc(fill(t("upT"), { d: vnd(priceOf("sp3") - cur) }))}</b><span>${esc(t("upD"))}</span></p>` : "";
+    const act = `<button type="button" class="btn sp-buy" data-buy="${id}"${busy ? " disabled" : ""}>${esc(busy === id ? t("creating") : own ? t("renew") : L.cta)}</button>`;
+    return `<article class="sp-card is-${tier} ${rvC("c-" + id)}" data-id="${id}" ${rvA("c-" + id, { sp1: 0, sp3: 120, spl: 240 }[id])}><i class="sp-glow" aria-hidden="true"></i>
+      <figure class="sp-art"><img src="${IMG[id]}" alt="${esc(L.alt)}" width="760" height="400" decoding="async"><span class="sp-lv">${esc(L.lv)}</span><figcaption>${esc(L.motto)}</figcaption></figure>
+      <div class="sp-top"><span class="sp-gem">${GEM[tier]}</span><span class="sp-dur">${esc(P.dur)}</span>${ribbon}</div><h3 class="sp-name">${esc(P.name)}</h3><p class="sp-sub">${esc(P.sub)}</p>${priceHtml}${save}
+      ${below ? `<p class="sp-inc">${esc(fill(t("incl"), { n: below }))}</p>` : ""}<ul class="sp-rows">${rows}</ul>${base}${up}${act}</article>`;
   }
   const stNum = (key, v) => `<span class="mb-num sp-stn" data-k="${key}" data-val="${v}"><span class="mb-num-v" aria-hidden="true">${esc(vnd(v))}</span><span class="sr-only">${esc(vnd(v))}</span></span>`;
   const BN_ICON = [
@@ -167,7 +196,7 @@
     if (!offer || offer.open !== true) return "";
     const p1 = priceOf("sp1"), p3 = priceOf("sp3"), pl = priceOf("spl");
     if (!(p1 > 0 && p3 > 0 && pl > 0)) return "";
-    const a = 3 * p1 - p3, b = 10 * p1 - pl, c = 3 * p3 - pl, perY3 = Math.round(p3 / 3 / 1000) * 1000, dY = p1 - perY3, perDay = Math.round(pl / 3650 / 100) * 100, be = Math.ceil(pl / p1);
+    const a = 3 * p1 - p3, b = 10 * p1 - pl, c = 4 * p3 - pl, perY3 = Math.round(p3 / 3 / 1000) * 1000, dY = p1 - perY3, perDay = Math.round(pl / 3650 / 100) * 100, be = Math.ceil(pl / p1);
     const cards = [[a, "stSave3", "three"], [b, "stSave10", "life"], [c, "stSave9", "life"]].filter(x => x[0] > 0)
       .map((x, i) => `<div class="sp-sv is-${x[2]} ${rvC("sv" + i)}" ${rvA("sv" + i, 120 * i)}><p>${esc(t(x[1]))}</p><b>${stNum(x[1], x[0])}</b><span>${esc(t("stSaveU"))}</span></div>`).join("");
     const g = [fill(t("stG1"), { v: vnd(perY3), d: vnd(dY) }), fill(t("stG2"), { v: vnd(perDay), n: be }), t("stG3"), t("stG4")];
@@ -180,7 +209,7 @@
       <p class="sp-st-cta"><a class="btn sp-buy sp-go" href="#spPlans" data-go>${esc(t("stCta"))}</a><span>${esc(t("stCtaD"))}</span></p></section>`;
   }
   function barsHtml(p1, p3, pl) {
-    const rows = [[t("bar1"), 9 * p1, "r"], [t("bar3"), 3 * p3, "b"], [t("barL"), pl, "g"]], mx = Math.max(...rows.map(r => r[1]));
+    const rows = [[t("bar1"), 12 * p1, "r"], [t("bar3"), 4 * p3, "b"], [t("barL"), pl, "g"]], mx = Math.max(...rows.map(r => r[1]));
     return `<div class="sp-bars ${rvC("bars")}" ${rvA("bars")}><h4>${esc(t("barT"))}</h4>${rows.map((r, i) => `<div class="sp-bar-r is-${r[2]}"><span class="sp-bl">${esc(r[0])}</span><span class="sp-bt"><i style="--w:${(r[1] / mx * 100).toFixed(1)}%;--bd:${i * 140}ms"></i></span><b class="sp-bv">${esc(vnd(r[1]))}</b></div>`).join("")}</div>`;
   }
   let stShown = {}, stIo = null, rvIo = null;
@@ -216,7 +245,7 @@
     else {
       const rank = own ? RANK[mine.plan] || 0 : 0;
       const ids = ["sp1", "sp3", "spl"];
-      body = `${learnHtml()}${stakesHtml()}<div class="sp-plans" id="spPlans">${ids.map(id => cardHtml(id, own)).join("")}</div>
+      body = `${learnHtml()}${stakesHtml()}${ladderHtml()}<div class="sp-plans" id="spPlans">${ids.map(id => cardHtml(id, own)).join("")}</div>
         ${ctx.session ? voucherHtml() : `<p class="sp-login"><button type="button" class="btn btn-primary" data-login>${esc(t("login"))}</button><span>${esc(t("loginD"))}</span></p>`}
         <label class="sp-ack"><input type="checkbox" data-ack${ack ? " checked" : ""}><span>${esc(t("ack"))} <a href="terms.html" target="_blank" rel="noopener">${esc(t("terms"))}</a></span></label>
         ${err ? `<p class="sp-err" role="alert">${esc(err)}</p>` : ""}`;
