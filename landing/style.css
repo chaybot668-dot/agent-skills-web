@@ -2941,3 +2941,14 @@ html[data-theme=light] .ch{color:var(--ivory)}
 .lr-sup-free:hover{text-decoration:underline}
 .lr-sup-n{margin:14px 0 0;font-size:.78rem;opacity:.7}
 @media (max-width:600px){.lr-sup-a .btn{width:100%;justify-content:center}}
+
+/* SUPREME CLASSROOM: nút riêng ở khu học viên, khác hẳn nút "Vào học" ở cả nền sáng (Vào học đen) lẫn nền tối (Vào học vàng phẳng):
+   dải màu vàng lửa chuyển động, vệt sáng lướt qua, viền sáng và quầng phát sáng, có biểu tượng vương miện. */
+.btn.cta-sup{position:relative;isolation:isolate;overflow:hidden;white-space:nowrap;letter-spacing:.08em;font-weight:800;color:#1a0d02!important;-webkit-text-fill-color:#1a0d02;text-shadow:0 1px 0 rgba(255,255,255,.35);background:linear-gradient(110deg,#ffe9a8 0%,#ffc247 22%,#ff8a2b 48%,#ff5f3a 62%,#ffc247 82%,#fff0c2 100%)!important;background-size:220% 100%!important;border:1px solid rgba(255,240,200,.85)!important;box-shadow:0 0 0 3px rgba(255,138,43,.18),0 0 26px -2px rgba(255,120,40,.75),0 12px 30px -10px rgba(255,95,58,.7)!important;animation:sup-flow 5s ease-in-out infinite,sup-pulse 2.4s ease-in-out infinite}
+.btn.cta-sup::before{content:"";display:inline-block;vertical-align:-3px;margin-right:-2px;width:17px;height:17px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 18h18l-1.6-10-4.9 4.4L12 5l-2.5 7.4L4.6 8z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 18h18l-1.6-10-4.9 4.4L12 5l-2.5 7.4L4.6 8z'/%3E%3C/svg%3E") center/contain no-repeat}
+.btn.cta-sup::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-40%;width:35%;z-index:-1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:sup-sweep 3.2s ease-in-out infinite}
+.btn.cta-sup:hover{box-shadow:0 0 0 4px rgba(255,138,43,.28),0 0 40px 0 rgba(255,120,40,.9),0 16px 36px -10px rgba(255,95,58,.85)!important}
+@keyframes sup-flow{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+@keyframes sup-pulse{0%,100%{filter:saturate(1) brightness(1)}50%{filter:saturate(1.15) brightness(1.06)}}
+@keyframes sup-sweep{0%,55%{left:-40%}100%{left:130%}}
+@media(prefers-reduced-motion:reduce){.btn.cta-sup,.btn.cta-sup::after{animation:none}}

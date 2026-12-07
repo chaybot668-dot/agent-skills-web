@@ -319,3 +319,20 @@ html.ln-lockscroll{overflow:hidden}
 .ln-sbme>div{min-width:0}
 
 .ln-lad li.ln-lad-top{border-color:rgba(255,211,107,.8)!important;background:linear-gradient(90deg,rgba(255,211,107,.22),rgba(255,159,69,.08))!important;box-shadow:0 0 22px -6px rgba(255,200,90,.6)}.ln-lad li.ln-lad-top i{background:linear-gradient(135deg,#fff7dc,#ffd36b,#ff9f45)!important;color:#1a1206!important}.ln-lad li.ln-lad-top span{color:#ffe7a8;font-weight:800}
+
+/* ---------- Thanh bên neo theo màn hình (như ứng dụng): thẻ tài khoản luôn ở góc dưới bên trái; nội dung chính phủ kín màn hình rộng ---------- */
+@media(min-width:1000px){
+  .ln-body .ln-sb{position:sticky;top:0;height:100vh;height:100dvh;min-height:0;overflow:hidden;align-self:start;gap:10px}
+  .ln-body .ln-sbn{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(233,180,76,.25) transparent;margin:0 -6px;padding:0 6px}
+  .ln-body .ln-sbn::-webkit-scrollbar{display:block;width:6px}.ln-body .ln-sbn::-webkit-scrollbar-thumb{background:rgba(233,180,76,.25);border-radius:6px}
+  .ln-body .ln-sbf{flex:none;margin-top:0}
+  .ln-body .ln-wrap.fm-wrap{overflow:clip}   /* overflow:hidden biến khung thành vùng cuộn riêng làm hỏng sticky; clip thì không */
+  .ln-body .ln-am{max-width:none;margin:0;padding-inline:clamp(22px,2.4vw,52px)}
+}
+@media(min-width:1000px) and (max-height:640px){.ln-body .ln-sbh{margin-top:8px}.ln-body .ln-sbi{min-height:38px;padding-block:7px}}
+@media(min-width:1700px){.ln-body .ln-hero{grid-template-columns:minmax(0,1fr) minmax(480px,760px)}.ln-body .ln-hero h2,.ln-body .ln-hero .ln-ht{font-size:clamp(2.6rem,2.6vw,3.4rem)}}
+/* Trang bài học: video không cao quá màn hình (như YouTube), danh sách bài rộng hơn trên màn hình lớn */
+@media(min-width:1000px){.ln-body .ln-play-grid,.ln-body .ln-crumb{max-width:max(100%, calc((100vh - 170px) * 16 / 9 + 344px));max-width:min(100%, calc((100vh - 170px) * 16 / 9 + 344px));margin-inline:auto}}
+@media(min-width:1700px){.ln-body .ln-play-grid,.ln-body .ln-crumb{max-width:min(100%, calc((100vh - 170px) * 16 / 9 + 424px))}}
+@media(min-width:1700px){.ln-body .ln-play-grid{grid-template-columns:minmax(0,1fr) 400px!important}}
+@media(min-width:1000px){.ln-body .ln-mdocs{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}
