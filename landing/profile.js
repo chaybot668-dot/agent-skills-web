@@ -16,7 +16,7 @@
     loc: "Nơi sống (tùy chọn)", bio: "Giới thiệu ngắn (tùy chọn)", bioH: "Tối đa 280 ký tự: bạn đầu tư theo phong cách nào, đang học gì…", email: "Email đăng nhập",
     save: "Lưu hồ sơ", saving: "Đang lưu…", cancel: "Đóng", saved: "Đã lưu hồ sơ.", errName: "Tên gọi cần từ 2 đến 40 ký tự.", errImg: "Ảnh phải là JPG, PNG hoặc WebP.",
     errSetup: "Hồ sơ chưa được bật trên máy chủ: quản trị viên cần chạy supabase/schema-v23-profiles.sql.", errSave: "Không lưu được: ", errUp: "Không tải được ảnh: ",
-    lv: "Cấp {n}", admin: "ADMIN", admNameH: "Tên và ảnh của ADMIN được cố định: WISTONE và logo thương hiệu.", lvNames: ["Người mới", "Học việc", "Người quan sát", "Có kỷ luật", "Săn giá trị", "Chiến lược gia", "Bậc thầy dòng tiền", "Đại sư", "Huyền thoại"], joined: "Tham gia {d}", noBio: "Chưa có lời giới thiệu.", edit: "Sửa hồ sơ", exp: "{n} EXP",
+    lv: "Cấp {n}", admin: "ADMIN", admNameH: "Tên và ảnh của ADMIN được cố định: WISTONE và logo thương hiệu.", lvTop: "Tối Thượng", lvTopT: "Cấp riêng của ADMIN, cao hơn mọi cấp thành viên", lvNames: ["Người mới", "Học việc", "Người quan sát", "Có kỷ luật", "Săn giá trị", "Chiến lược gia", "Bậc thầy dòng tiền", "Đại sư", "Huyền thoại"], joined: "Tham gia {d}", noBio: "Chưa có lời giới thiệu.", edit: "Sửa hồ sơ", exp: "{n} EXP",
     p_sp1: "Supreme", p_sp3: "Supreme Elite", p_spl: "Supreme Legacy", t_m3: "Academy Bạc", t_m6: "Academy Vàng", t_y1: "Academy Kim cương", member: "Thành viên",
   };
   const EN = {
@@ -24,14 +24,14 @@
     loc: "Location (optional)", bio: "Short bio (optional)", bioH: "Up to 280 characters: your investing style, what you are learning…", email: "Sign-in email",
     save: "Save profile", saving: "Saving…", cancel: "Close", saved: "Profile saved.", errName: "Display name must be 2 to 40 characters.", errImg: "Photo must be JPG, PNG or WebP.",
     errSetup: "Profiles are not enabled on the server yet: an admin needs to run supabase/schema-v23-profiles.sql.", errSave: "Could not save: ", errUp: "Could not upload photo: ",
-    lv: "Level {n}", admin: "ADMIN", admNameH: "The ADMIN name and photo are fixed: WISTONE and the brand logo.", lvNames: ["Newcomer", "Apprentice", "Observer", "Disciplined", "Value hunter", "Strategist", "Cash-flow master", "Grandmaster", "Legend"], joined: "Joined {d}", noBio: "No bio yet.", edit: "Edit profile", exp: "{n} EXP",
+    lv: "Level {n}", admin: "ADMIN", admNameH: "The ADMIN name and photo are fixed: WISTONE and the brand logo.", lvTop: "Supreme Founder", lvTopT: "ADMIN-only rank, above every member level", lvNames: ["Newcomer", "Apprentice", "Observer", "Disciplined", "Value hunter", "Strategist", "Cash-flow master", "Grandmaster", "Legend"], joined: "Joined {d}", noBio: "No bio yet.", edit: "Edit profile", exp: "{n} EXP",
     p_sp1: "Supreme", p_sp3: "Supreme Elite", p_spl: "Supreme Legacy", t_m3: "Academy Silver", t_m6: "Academy Gold", t_y1: "Academy Diamond", member: "Member",
   };
   const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => o[k]);
   /* 9 cấp. EXP = bài học hoàn thành + điểm tương tác Lounge (máy chủ tính, có giới hạn mỗi ngày). Cấp 9 rất khó: 8.000 EXP. Giống learn.js */
   const RANKS = [0, 100, 300, 600, 1000, 1600, 2500, 4000, 8000];
   const ADMIN_NAME = "WISTONE", LOGO = "img/admin-avatar.webp";
-  const lvName = n => (T("lvNames")[n - 1]) || "";
+  const lvName = n => (n >= 10 ? T("lvTop") : (T("lvNames")[n - 1]) || "");
   const levelOf = exp => { let r = 1; RANKS.forEach((x, i) => { if ((exp || 0) >= x) r = i + 1; }); return r; };
 
   let sb = null, session = null, me = null, listeners = [];
@@ -60,6 +60,7 @@
     if (p.is_admin) out.push(`<em class="pf-b pf-b-admin">${CROWN}${esc(T("admin"))}</em>`);
     if (!p.is_admin && p.plan) out.push(`<em class="pf-b pf-b-${esc(p.plan)}">${p.plan === "spl" ? DIAMOND : GEM}${esc(T("p_" + p.plan))}</em>`);
     if (!p.is_admin && p.tier) out.push(`<em class="pf-b pf-b-t${esc(p.tier)}">${BOOK}${esc(T("t_" + p.tier))}</em>`);
+    if (p.is_admin) out.push(`<em class="pf-b pf-b-lv lv-top" title="${esc(T("lvTopT"))}">${STAR}${esc(T("lvTop"))}${STAR}</em>`);
     if (!p.is_admin) out.push(`<em class="pf-b pf-b-lv lv-${r.lv}" title="${esc(fill(T("lv"), { n: r.lv }))} · ${esc(fill(T("exp"), { n: p.exp || 0 }))}">${r.lv >= 9 ? STAR : ""}${esc(lvName(r.lv))}</em>`);
     return out.join("");
   }
@@ -161,7 +162,7 @@
       <div class="pf-view ${r.cls}"><div class="pf-cover"></div>${avatarHtml(p, 104)}
         <h2 class="pf-vn pf-name ${r.cls}">${esc(disp(p))}</h2>
         <div class="pf-bs">${badges(p)}</div>
-        ${p.is_admin ? "" : `<p class="pf-exp">${esc(fill(T("lv"), { n: r.lv }))} · ${esc(lvName(r.lv))} · ${esc(fill(T("exp"), { n: p.exp || 0 }))}</p>`}
+        ${p.is_admin ? `<p class="pf-exp">${esc(T("lvTopT"))}</p>` : `<p class="pf-exp">${esc(fill(T("lv"), { n: r.lv }))} · ${esc(lvName(r.lv))} · ${esc(fill(T("exp"), { n: p.exp || 0 }))}</p>`}
         <p class="pf-bio">${esc(p.bio || T("noBio"))}</p>
         <p class="pf-meta">${p.location ? esc(p.location) + " · " : ""}${d ? esc(fill(T("joined"), { d })) : ""}</p></div>`);
   }

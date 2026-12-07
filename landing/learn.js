@@ -254,7 +254,7 @@
     const hist = lessons.filter(l => isDone(l.id) && canWatch(l));
     return `<section class="ln-xp"><div class="ln-xp-h"><div class="ln-badge" aria-hidden="true">${r}</div><div><p class="ln-k">${esc(fill(t("xRank"), { n: r }))}</p><h2>${esc(rankName(r))}</h2><p class="ln-hp">${nx ? esc(fill(t("xTo"), { n: nx - exp, m: r + 1 })) : esc(t("xMax"))}</p></div><div class="ln-xp-n"><b>${exp}</b><span>${esc(t("xTotal"))}</span></div></div>
       <div class="ln-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
-      <h3 class="ln-h3">${esc(t("xLad"))}</h3><ol class="ln-lad">${RANKS.map((x, i) => `<li class="${exp >= x ? "is-on" : ""}${i + 1 === r ? " is-cur" : ""}"><i>${i + 1}</i><span>${esc(rankName(i + 1))}</span><em>${x} EXP</em></li>`).join("")}</ol>
+      <h3 class="ln-h3">${esc(t("xLad"))}</h3><ol class="ln-lad">${RANKS.map((x, i) => `<li class="${exp >= x ? "is-on" : ""}${i + 1 === r ? " is-cur" : ""}"><i>${i + 1}</i><span>${esc(rankName(i + 1))}</span><em>${x} EXP</em></li>`).join("")}${isAdm ? `<li class="is-on is-cur ln-lad-top"><i>★</i><span>${esc(PF() ? PF().lvName(10) || (document.documentElement.lang === "en" ? "Supreme Founder" : "Tối Thượng") : "Tối Thượng")}</span><em>ADMIN</em></li>` : ""}</ol>
       <h3 class="ln-h3">${esc(t("xHist"))}</h3>${hist.length ? `<ul class="ln-hist">${hist.map(l => `<li><a href="#l=${l.id}" data-l="${l.id}">${esc(l.title)}</a><b>${esc(fill(t("gotExp"), { n: expOf(l) }))}</b></li>`).join("")}</ul>` : `<p class="ln-hp">${esc(t("xNone"))}</p>`}
       <p class="ln-fine">${esc(t("xNote"))}</p></section>`;
   }
