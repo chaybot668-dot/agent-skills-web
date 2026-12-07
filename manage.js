@@ -442,7 +442,11 @@
 
   function paint() {
     const keep = document.activeElement && (document.activeElement.id === "dQ") ? document.activeElement.selectionStart : null;
-    root.innerHTML = view();
+    let html;
+    try { html = view(); }
+    catch (e) { console.error(e); if (tab !== "overview") { const bad = (TABS.find(t => t[0] === tab) || [, tab])[1]; tab = "overview"; msg = { type: "err", text: `Mục "${bad}" gặp lỗi hiển thị: ${e && e.message || e}. Chụp màn hình dòng này gửi kỹ thuật.` }; return paint(); }
+      root.innerHTML = `<div class="mb-box"><p><b>Trang quản trị gặp lỗi hiển thị.</b></p><p class="mb-fine">${esc(e && e.message || e)}</p></div>`; return; }
+    root.innerHTML = html;
     { const at = $(".ad-tab.on", root), tb = at && at.parentNode; if (tb && tb.scrollWidth > tb.clientWidth) tb.scrollLeft = at.offsetLeft - tb.offsetLeft - 12; }
     const on = (sel, ev, fn) => $$(sel, root).forEach(e => e.addEventListener(ev, fn));
     on("#adLogin", "click", () => sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: new URL(AUTH.redirectPath, location.href).href } }));
@@ -640,5 +644,6 @@
   { const h = (location.hash || "").slice(1); if (TABS.some(t => t[0] === h)) tab = h; }
   window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (TABS.some(t => t[0] === h) && h !== tab) { tab = h; msg = null; paint(); } });
   sb.auth.onAuthStateChange(ev => { if (ev === "SIGNED_IN" || ev === "SIGNED_OUT") load(); });
-  root.innerHTML = `<div class="mb-box"><h1 class="mb-h2 sr-only">Quản trị</h1><p>Đang tải…</p></div>`; load();
+  root.innerHTML = `<div class="mb-box"><h1 class="mb-h2 sr-only">Quản trị</h1><p>Đang tải…</p></div>`;
+  load().catch(e => { console.error(e); root.innerHTML = `<div class="mb-box"><p><b>Không tải được dữ liệu quản trị.</b> Hãy tải lại trang.</p><p class="mb-fine">${esc(e && e.message || e)}</p></div>`; });
 })();
