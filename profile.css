@@ -149,5 +149,5 @@ html.pf-lock{overflow:hidden}
 .fm-row.combo{outline:1px solid color-mix(in srgb,var(--ac) 45%,transparent);outline-offset:-4px}
 .pf-view.combo .pf-cover{box-shadow:inset 0 -3px 0 var(--ac)}
 /* ADMIN dùng logo thương hiệu làm ảnh đại diện */
-.pf-av img.pf-logo{object-fit:contain;padding:14%;background:radial-gradient(circle at 50% 40%,#2a1f0c,#0b0906)}
+.pf-av img.pf-logo{object-fit:cover;padding:0;aspect-ratio:1;min-height:0;border-color:#0b0a08}
 .fm-sig img{width:22px;height:22px;border-radius:50%;object-fit:contain}

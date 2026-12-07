@@ -30,7 +30,7 @@
   const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => o[k]);
   /* 9 cấp. EXP = bài học hoàn thành + điểm tương tác Lounge (máy chủ tính, có giới hạn mỗi ngày). Cấp 9 rất khó: 8.000 EXP. Giống learn.js */
   const RANKS = [0, 100, 300, 600, 1000, 1600, 2500, 4000, 8000];
-  const ADMIN_NAME = "WISTONE", LOGO = "img/logo-96.webp";
+  const ADMIN_NAME = "WISTONE", LOGO = "img/admin-avatar.webp";
   const lvName = n => (T("lvNames")[n - 1]) || "";
   const levelOf = exp => { let r = 1; RANKS.forEach((x, i) => { if ((exp || 0) >= x) r = i + 1; }); return r; };
 
