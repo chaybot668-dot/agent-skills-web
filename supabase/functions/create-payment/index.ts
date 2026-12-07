@@ -105,7 +105,7 @@ export function academyCredit(orders: AcadOrder[], expiresAt: string | null | un
   const E = new Date(expiresAt).getTime();
   if (!(E > now)) return none;
   const left = (E - now) / 864e5;
-  const list = orders.filter((o) => o && o.item in PLAN_DAYS && o.paid_at && Number(o.amount) > 0)
+  const list = orders.filter((o) => o && o.item in PLAN_DAYS && o.paid_at && Number(o.amount) > 0 && !(o as any).sandbox)   // đơn PayPal thử (tiền ảo) không quy ra tiền
     .sort((a, b) => new Date(b.paid_at).getTime() - new Date(a.paid_at).getTime());
   let end = E, value = 0, covered = 0; const parts: AcadPart[] = [];
   for (const o of list) {
@@ -231,7 +231,7 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
         const { data: lastSp } = await admin.from("orders").select("paid_at").eq("user_id", user.id).eq("status", "PAID").in("item", Object.keys(SP_DAYS)).order("paid_at", { ascending: false }).limit(1);
         const { data: mem } = await admin.from("supreme_members").select("updated_at").eq("user_id", user.id).maybeSingle();
         const cut = Math.max(lastSp && lastSp[0]?.paid_at ? new Date(lastSp[0].paid_at).getTime() : 0, mem?.updated_at ? new Date(mem.updated_at).getTime() : 0);
-        let q = admin.from("orders").select("item,amount,currency,paid_at,list_amount,discount").eq("user_id", user.id).eq("status", "PAID").in("item", Object.keys(PLAN_DAYS));
+        let q = admin.from("orders").select("item,amount,currency,paid_at,list_amount,discount,sandbox").eq("user_id", user.id).eq("status", "PAID").in("item", Object.keys(PLAN_DAYS));
         if (cut > 0) q = q.gt("paid_at", new Date(cut).toISOString());
         const { data: ords } = await q;
         const { data: so } = await admin.from("supreme_offer").select("rate").eq("id", 1).maybeSingle();

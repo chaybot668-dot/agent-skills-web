@@ -182,6 +182,11 @@ await scenario("Mã giảm giá tạo sau này (ví dụ giảm còn 399.000 đ)
   const d = base({ orders: [{ order_code: 22, user_id: "u1", item: "y1", amount: 399000, list_amount: 2574000, discount: 2175000, voucher_code: "MAMOI", status: "PAID", paid_at: iso(NOW), created_at: iso(NOW) }], entitlements: [{ user_id: "u1", product_id: "plan-all", expires_at: iso(NOW + 365 * DAY) }] });
   const r = await call(d, { item: "sp1" }); s("Khách thực trả Academy", vnd(399000)); s("Máy chủ trừ", vnd(r.json.credit) + " (làm tròn xuống, vài giây đã dùng)"); assert.ok(r.json.credit <= 399000 && r.json.credit >= 398000);
 });
+await scenario("Đơn PayPal thử nghiệm (sandbox, tiền ảo): không bao giờ được quy ra tiền", async (s) => {
+  const d = base({ orders: [0, 1, 2].map((i) => ({ order_code: 30 + i, user_id: "u1", item: "y1", amount: 99, currency: "USD", provider: "paypal", sandbox: true, status: "PAID", paid_at: iso(NOW - 6 * DAY + i * 1000), created_at: iso(NOW - 6 * DAY) })), entitlements: [{ user_id: "u1", product_id: "plan-all", source: "paypal", expires_at: iso(NOW + 1089 * DAY) }] });
+  const r = await call(d, { item: "sp1" }); s("3 đơn PayPal thử $99 trong 33 giây", "Academy còn 1.089 ngày"); s("Trước khi vá: bị trừ", vnd(7676000)); s("Sau khi vá: máy chủ trừ", vnd(r.json.credit)); s("Khách trả", vnd(r.json.amount));
+  assert.equal(r.json.credit, 0); assert.equal(r.json.amount, 12168000);
+});
 await scenario("Dữ liệu đơn bất thường (số tiền ghi cao hơn giá sau giảm): lấy số nhỏ hơn", async (s) => {
   const d = base({ orders: [{ order_code: 23, user_id: "u1", item: "y1", amount: 2574000, list_amount: 2574000, discount: 1886000, status: "PAID", paid_at: iso(NOW), created_at: iso(NOW) }], entitlements: [{ user_id: "u1", product_id: "plan-all", expires_at: iso(NOW + 365 * DAY) }] });
   const r = await call(d, { item: "sp1" }); s("amount ghi", vnd(2574000)); s("Giá trước giảm − giảm", vnd(688000)); s("Máy chủ trừ", vnd(r.json.credit)); assert.ok(r.json.credit <= 688000 && r.json.credit >= 687000);

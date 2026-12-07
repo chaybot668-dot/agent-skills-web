@@ -632,7 +632,7 @@
     } catch (e) {
       paying = false;
       if (e.message === "voucher") { clearVoucher(t("vch_" + (e.detail || "invalid"))); vch.open = true; payErr = t("vch_" + (e.detail || "invalid")); err = payErr; paint(); return; }
-      const base = e.message === "already_owned" ? t("alreadyOwned") : e.message === "price_mismatch" ? t("priceMismatch") : /^(payos|paypal|paypal_auth|server|offer_not_configured)$/.test(e.message) ? t("payDown") : t("payErr");
+      const base = e.message === "already_owned" ? t("alreadyOwned") : e.message === "price_mismatch" ? t("priceMismatch") : /^(payos|paypal|paypal_auth|paypal_test_mode|server|offer_not_configured)$/.test(e.message) ? t("payDown") : t("payErr");
       payErr = base + (e.message && e.message !== "x" && e.message !== "already_owned" && e.message !== "price_mismatch" ? " [" + e.message + (e.detail ? ": " + e.detail : "") + "]" : "");
       err = payErr; paint();
       setTimeout(() => { const el = payFrom === "plan" ? $("#mbPayErr") : $(".mb-err", root); if (el) el.scrollIntoView({ block: "center", behavior: "smooth" }); }, 60);
@@ -670,7 +670,7 @@
       location.href = data.approveUrl;
     } catch (e) {
       paying = false;
-      const base = e.message === "already_owned" ? t("alreadyOwned") : e.message === "price_mismatch" ? t("priceMismatch") : /^(payos|paypal|paypal_auth|server|offer_not_configured)$/.test(e.message) ? t("payDown") : t("payErr");
+      const base = e.message === "already_owned" ? t("alreadyOwned") : e.message === "price_mismatch" ? t("priceMismatch") : /^(payos|paypal|paypal_auth|paypal_test_mode|server|offer_not_configured)$/.test(e.message) ? t("payDown") : t("payErr");
       payErr = base + (e.message && e.message !== "x" && e.message !== "already_owned" && e.message !== "price_mismatch" ? " [" + e.message + (e.detail ? ": " + e.detail : "") + "]" : "");
       err = payErr; paint();
       setTimeout(() => { const el = payFrom === "plan" ? $("#mbPayErr") : $(".mb-err", root); if (el) el.scrollIntoView({ block: "center", behavior: "smooth" }); }, 60);

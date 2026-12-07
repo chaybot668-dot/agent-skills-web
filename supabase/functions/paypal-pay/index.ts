@@ -82,6 +82,12 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
     const user = ud.user;
     const body = await req.json().catch(() => ({}));
     const base = paypalBase(env("PAYPAL_ENV"));
+    // CHẾ ĐỘ THỬ (sandbox): tiền PayPal thử nghiệm là tiền ảo. Chỉ ADMIN được dùng, để không ai mở quyền thật bằng tiền ảo.
+    const live = env("PAYPAL_ENV") === "live";
+    if (!live) {
+      const { data: adm } = await admin.from("admins").select("email").ilike("email", String(user.email || "").toLowerCase()).maybeSingle();
+      if (!adm) return json({ error: "paypal_test_mode" }, 403);
+    }
 
     const getToken = async (): Promise<string> => {
       const r = await doFetch(base + "/v1/oauth2/token", { method: "POST", headers: { "Authorization": "Basic " + btoa(`${env("PAYPAL_CLIENT_ID")}:${env("PAYPAL_CLIENT_SECRET")}`), "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=client_credentials" });
@@ -141,7 +147,7 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
       if (!Number.isInteger(amount) || amount < 1) return json({ error: "bad_amount" }, 500);
 
       const orderCode = newOrderCode();
-      const { error: ie } = await admin.from("orders").insert({ order_code: orderCode, user_id: user.id, email: user.email, item, amount, currency: "USD", provider: "paypal", status: "PENDING" });
+      const { error: ie } = await admin.from("orders").insert({ order_code: orderCode, user_id: user.id, email: user.email, item, amount, currency: "USD", provider: "paypal", status: "PENDING", ...(live ? {} : { sandbox: true }) });   // đơn thử: không bao giờ được quy ra tiền (cần schema-v30)
       if (ie) return json({ error: "order_insert" }, 500);
 
       const bearer = await getToken();

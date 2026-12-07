@@ -32,13 +32,13 @@ assert.equal(pp.checkCapture({ status: "COMPLETED", purchase_units: [{ reference
 
 // --- CSDL giả (đủ cho các truy vấn của hàm) ---
 function makeDb(init, opts = {}) {
-  const db = { offer: [{ ...offer, promo_end: null }], products: [], entitlements: [], orders: [], ...init };
+  const db = { offer: [{ ...offer, promo_end: null }], products: [], entitlements: [], orders: [], admins: [{ email: "a@b.c" }, { email: "x@y.z" }], ...init };
   const client = {
     auth: { getUser: async (t) => (t === "tok-u1" ? { data: { user: { id: "u1", email: "a@b.c" } }, error: null } : t === "tok-u2" ? { data: { user: { id: "u2", email: "x@y.z" } }, error: null } : { data: null, error: { message: "bad" } }) },
     from(table) {
       const rows = db[table]; const st = { f: [], op: "select", payload: null, head: false, count: false, ret: false, conflict: null };
       const run = () => {
-        const m = rows.filter((r) => st.f.every(([k, v, op]) => (op ? String(r[k]) >= String(v) : r[k] === v)));
+        const m = rows.filter((r) => st.f.every(([k, v, op]) => (op === "ilike" ? String(r[k]).toLowerCase() === String(v).toLowerCase() : op ? String(r[k]) >= String(v) : r[k] === v)));
         if (st.op === "insert") { if (opts.failInsert) return { data: null, error: { message: "x" } }; rows.push({ id: rows.length + 1, ...st.payload }); return { data: null, error: null }; }
         if (st.op === "update") { m.forEach((r) => Object.assign(r, st.payload)); return { data: st.ret ? m.map((r) => ({ ...r })) : null, error: null }; }
         if (st.op === "upsert") {
@@ -52,6 +52,7 @@ function makeDb(init, opts = {}) {
         select(_c, o) { if (st.op === "update") st.ret = true; if (o?.count) st.count = true; return q; },
         eq(k, v) { st.f.push([k, v]); return q; },
         gte(k, v) { st.f.push([k, v, ">="]); return q; },
+        ilike(k, v) { st.f.push([k, v, "ilike"]); return q; },
         insert(p) { st.op = "insert"; st.payload = p; return Promise.resolve(run()); },
         update(p) { st.op = "update"; st.payload = p; return q; },
         upsert(p, o) { st.op = "upsert"; st.payload = p; st.conflict = o.onConflict; return Promise.resolve(run()); },
@@ -115,6 +116,11 @@ const mk = (init, opts, payCfg, envO) => { const d = makeDb(init, opts); return 
   assert.ok(c.pay.calls.every((x) => x.host === "api-m.sandbox.paypal.com"), "mặc định là sandbox"); }
 // live chỉ khi PAYPAL_ENV=live
 { const c = mk({}, {}, {}, { PAYPAL_ENV: "live" }); await call({ action: "create", item: "m3" }, c); assert.ok(c.pay.calls.every((x) => x.host === "api-m.paypal.com")); }
+// CHẾ ĐỘ THỬ (sandbox): người thường bị chặn, không tạo đơn; ADMIN vẫn thử được và đơn được đánh dấu sandbox
+{ const c = mk({ admins: [] }); const r = await call({ action: "create", item: "y1" }, c); assert.equal(r.status, 403); assert.equal(r.body.error, "paypal_test_mode"); assert.equal(c.db.orders.length, 0, "không tạo đơn thử cho khách thường");
+  const r2 = await call({ action: "capture", orderCode: 1, token: "PPORDER1" }, c); assert.equal(r2.status, 403, "không chốt được đơn thử"); }
+{ const c = mk(); await call({ action: "create", item: "y1" }, c); assert.equal(c.db.orders[0].sandbox, true, "đơn thử của ADMIN được đánh dấu"); }
+{ const c = mk({ admins: [] }, {}, {}, { PAYPAL_ENV: "live" }); const r = await call({ action: "create", item: "y1" }, c); assert.equal(r.status, 200, "live: khách thường mua bình thường"); assert.equal(c.db.orders[0].sandbox, undefined); }
 // giá niêm yết khi hết hạn
 { const c = mk({ offer: [{ ...offer, promo_end: "2020-01-01" }] }); const r = await call({ action: "create", item: "y1" }, c); assert.equal(r.body.amount, 199); }
 // tài liệu lẻ

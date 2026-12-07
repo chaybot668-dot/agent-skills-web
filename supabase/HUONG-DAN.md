@@ -316,3 +316,8 @@ Quy tắc:
 - Supreme 1 năm tặng Academy 1 năm, 3 năm tặng 3 năm, trọn đời tặng trọn đời. Đang có Academy thì cộng dồn; đã trọn đời giữ trọn đời.
 - Khách đang có Academy còn hạn: giá trị còn lại = (số tiền THỰC TRẢ của từng đơn Academy / số ngày của gói) x số ngày chưa dùng, làm tròn xuống 1.000 đ, trừ thẳng vào giá Supreme. Phần thời hạn được tặng hoặc cấp tay không quy ra tiền. Số ngày đã quy ra tiền không được cộng lại vào Academy (không hưởng hai lần).
 - Đơn có `gift_ok = false`: Supreme đã mở nhưng tặng Academy lỗi, cấp tay bằng trang quản trị.
+
+### v30 bổ sung: chặn PayPal thử nghiệm
+- Hàm **paypal-pay** mới: khi chưa đặt `PAYPAL_ENV = live` (đang ở chế độ thử, tiền ảo), chỉ tài khoản ADMIN tạo và chốt được đơn PayPal. Đơn thử được đánh dấu `sandbox = true` và không bao giờ được quy ra tiền khi nâng cấp Supreme.
+- Dán lại code **paypal-pay** và Deploy (giữ Verify JWT tắt).
+- Đơn thử cũ (trước khi vá): chạy `supabase/fix-paypal-sandbox-dominik.sql` sau khi xác nhận đó là tiền ảo.

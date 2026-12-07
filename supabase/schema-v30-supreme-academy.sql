@@ -11,6 +11,7 @@ alter table public.orders add column if not exists credit_amount integer not nul
 alter table public.orders add column if not exists credit_days numeric(10,4) not null default 0;   -- số ngày Academy đã quy đổi
 alter table public.orders add column if not exists gift_ok boolean;   -- false = tặng Academy lỗi, cần xử lý tay
 alter table public.orders add column if not exists credit_conflict boolean;   -- true = phần bù trừ đã dùng ở đơn khác, ADMIN xem lại
+alter table public.orders add column if not exists sandbox boolean not null default false;   -- đơn PayPal THỬ NGHIỆM (tiền ảo): không quy ra tiền khi nâng cấp
 
 create index if not exists orders_user_paid_idx on public.orders (user_id, status, paid_at);
 
@@ -54,5 +55,5 @@ revoke all on function public.grant_supreme(text, text) from public, anon, authe
 --   expires_at = case when public.entitlements.expires_at is null or excluded.expires_at is null then null
 --                     else greatest(public.entitlements.expires_at, excluded.expires_at) end;
 
--- Kiểm tra: 4 cột mới phải hiện ra
-select column_name from information_schema.columns where table_schema = 'public' and table_name = 'orders' and column_name in ('credit_amount', 'credit_days', 'gift_ok', 'credit_conflict');
+-- Kiểm tra: 5 cột mới phải hiện ra
+select column_name from information_schema.columns where table_schema = 'public' and table_name = 'orders' and column_name in ('credit_amount', 'credit_days', 'gift_ok', 'credit_conflict', 'sandbox');
