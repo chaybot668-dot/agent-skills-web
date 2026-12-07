@@ -120,7 +120,9 @@ const I18N = {
   // Đã đăng nhập (có phiên Supabase trong trình duyệt) thì nút đổi thành "Tài khoản". Chỉ đổi nhãn; quyền thật do máy chủ kiểm tra.
   let signedIn = false;
   try {
-    for (let i = 0; i < localStorage.length && !signedIn; i++) {
+    const st = window.WC && WC.authStorage;
+    if (st) { const v = JSON.parse(st.getItem("sb-qgmobyxanpfoclgpfwvm-auth-token") || "null"); signedIn = !!(v && (v.refresh_token || v.access_token)); }
+    else for (let i = 0; i < localStorage.length && !signedIn; i++) {
       const k = localStorage.key(i);
       if (/^sb-.+-auth-token$/.test(k)) { const v = JSON.parse(localStorage.getItem(k) || "null"); signedIn = !!(v && (v.access_token || (v.currentSession && v.currentSession.access_token))); }
     }

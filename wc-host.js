@@ -124,6 +124,7 @@
         if (n) { let s = ""; for (let i = 0; i < +n; i++) { const c = ck(nm(k) + "_" + i); if (c == null) { s = null; break; } s += c; } if (s != null) return unb64(s); }
       } catch (e) { }
       const old = ls.get(k);                               // phiên cũ chưa chuyển sang cookie
+      if (old != null && ck("wclo")) { ls.del(k); return null; }   // đã đăng xuất ở một khu nào đó: không hồi sinh phiên cũ còn sót trong localStorage của tên miền khác
       if (old != null) { try { this.setItem(k, old); } catch (e) { } }
       return old;
     },
@@ -134,7 +135,8 @@
       for (let i = parts.length; i < prev; i++) delCk(nm(k) + "_" + i);
       ls.del(k);                                           // đã có bản dùng chung, bỏ bản cũ cho gọn
     },
-    removeItem(k) { const prev = +(ck(nm(k) + "_n") || 0); for (let i = 0; i < prev; i++) delCk(nm(k) + "_" + i); delCk(nm(k) + "_n"); ls.del(k); },
+    removeItem(k) { const prev = +(ck(nm(k) + "_n") || 0); for (let i = 0; i < prev; i++) delCk(nm(k) + "_" + i); delCk(nm(k) + "_n"); ls.del(k);
+      if (/-auth-token$/.test(k)) { setCk("wclo", "1", 400); ["wc_tier", "wc_fm_unread"].forEach(ls.del); } },
   } : undefined;
 
   /* ---------- NGÔN NGỮ THEO TÊN MIỀN ----------
