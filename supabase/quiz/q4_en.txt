@@ -1,0 +1,96 @@
+# format: doc_id | question | CORRECT ANSWER | wrong 1 | wrong 2 | wrong 3
+bong-bong-tai-san | On what date did the Nasdaq Composite peak at 5,048.62? | 10/3/2000 | 9/10/2002 | 19/10/1987 | 20/4/2020
+bong-bong-tai-san | From the March 2000 peak to the October 2002 low, how much did the Nasdaq fall? | About 78% | About 20% | About 37% | About 99%
+bong-bong-tai-san | In what year did the Nasdaq regain its old peak? | 2015 | 2003 | 2008 | 2030
+bong-bong-tai-san | What caveat does the document give about the tulip story? | Some historians think the losses were exaggerated, so figures should not be taken as precise | The figures are exact | It happened in 2000 | It was the biggest bubble in history
+bong-bong-tai-san | Which sign is common in bubbles? | A compelling story drowns out the numbers, and "this time is different" | Newcomers leave the market | Nobody borrows to buy | Price tracks value closely
+bong-bong-tai-san | An asset that fell 78% must gain how much to break even? | More than 350% | 78% | 100% | 156%
+bong-bong-tai-san | Since nobody can pick the day a bubble bursts, what does the document advise? | Keep sensible position sizes, no leverage, and a profit-taking plan written in advance | Short as soon as prices rise | Borrow more to benefit | Wait for the top, then sell
+rui-ro-va-loi-suat | What is the main principle of "Risk and return"? | Higher rewards usually come with higher risk | High returns carry no risk | Low risk gives the highest returns | Risk and return are unrelated
+rui-ro-va-loi-suat | Per long-run US data, large-company stocks returned about how much a year on average, nominal? | About 10% | About 3% | About 25% | About 1%
+rui-ro-va-loi-suat | What has the average return on short-term Treasury bills been? | About 3% a year | About 10% a year | About 5% a year | About 15% a year
+rui-ro-va-loi-suat | How much did the S&P 500 (with dividends) fall in 2008? | About 37% | About 10% | About 78% | About 18%
+rui-ro-va-loi-suat | Is a high expected return a guaranteed return? | No; you only earn it if you can sit through the down years | Yes, always | Yes, if held for 1 year | Yes, for large stocks
+rui-ro-va-loi-suat | How should a promise of high return with no risk be seen? | As a warning sign | As a rare opportunity | As normal | As a safety guarantee
+rui-ro-va-loi-suat | What has the average return on long-term government bonds been? | About 5% a year | About 10% a year | About 3% a year | About 20% a year
+thi-truong-hieu-qua | Which economist is associated with the efficient market hypothesis? | Eugene Fama | John Maynard Keynes | Harry Markowitz | Nassim Taleb
+thi-truong-hieu-qua | What does the jar of jelly beans example illustrate? | The crowd's average guess is often very close to the truth | One person always guesses right | The crowd is always wrong | More candy is better
+thi-truong-hieu-qua | What do SPIVA reports usually show? | Most active US equity funds fail to beat the S&P 500 over 10 to 15 years | All active funds beat the index | The index always loses to funds | No comparison is possible
+thi-truong-hieu-qua | In Warren Buffett's bet, how much did the S&P 500 index fund gain over 10 years? | About 125.8% | About 36.3% | About 10% | About 500%
+thi-truong-hieu-qua | How much did the hedge funds in Buffett's bet gain on average? | About 36.3% | About 125.8% | About 0% | About 200%
+thi-truong-hieu-qua | What period did Buffett's bet cover? | 2008 to 2017 | 1990 to 2000 | 2020 to 2022 | 1929 to 1954
+thi-truong-hieu-qua | According to the document, are markets fully efficient? | No; bubbles and crashes show prices can stray far from value | Yes, absolutely | Yes, except in wartime | Never efficient
+thi-truong-hieu-qua | What core holding do many long-term investors choose? | Diversified, low-cost options such as index funds | One concentrated stock | High leverage | Daily trading
+bay-dan-keynes | What did Keynes compare the stock market to? | A newspaper beauty contest | A jar of candy | A seesaw | A soap bubble
+bay-dan-keynes | In Keynes's "beauty contest", who wins? | Whoever guesses the face the crowd will pick | Whoever picks the face they like most | Whoever picks first | Whoever does not pick
+bay-dan-keynes | In what year did Keynes make this comparison? | 1936 | 1987 | 2007 | 1952
+bay-dan-keynes | Where did GameStop stock close at the end of 2020? | About 19 USD | About 347 USD | About 483 USD | About 90 USD
+bay-dan-keynes | What was GameStop's intraday high on 28/1/2021? | 483 USD | 347.51 USD | 40 USD | 19 USD
+bay-dan-keynes | By mid-February 2021, GameStop was back to about what price? | About 40 USD | About 483 USD | About 300 USD | About 1 USD
+bay-dan-keynes | When the only reason to buy is "others are buying", what do you need to know? | When the crowd will change its mind | Book value | Trading fees | The dividend schedule
+bay-dan-keynes | What is the main lesson from herd behavior? | Do not confuse momentum with value | Always follow the crowd | Buying at the top is safe | Price always equals value
+da-dang-hoa-enron | Who proved the benefit of diversification mathematically in 1952? | Harry Markowitz | Eugene Fama | Warren Buffett | Robert Merton
+da-dang-hoa-enron | In what year did Markowitz win the Nobel Prize in Economics? | 1990 | 1952 | 2001 | 1998
+da-dang-hoa-enron | What is Markowitz's core idea? | Combining assets that do not move together lowers risk without necessarily lowering expected return | Put all capital in the best asset | Diversification always lowers returns | Hold only cash
+da-dang-hoa-enron | Around what price did Enron stock peak in August 2000? | About 90 USD | About 19 USD | About 483 USD | About 1 USD
+da-dang-hoa-enron | On what date did Enron file for bankruptcy? | 2/12/2001 | 10/3/2000 | 17/8/1998 | 22/5/2010
+da-dang-hoa-enron | Why did many Enron employees suffer a double loss? | Much of their retirement savings was in the company's own stock | They borrowed to buy crypto | They bought government bonds | They held everything in cash
+da-dang-hoa-enron | Does diversification remove market risk? | No; in a crisis many assets fall together | Yes, completely | Yes, with more than 10 stocks | Yes, if you buy your employer's stock
+da-dang-hoa-enron | What does the document compare diversification to, for what you cannot foresee? | Insurance | Leverage | A hidden fee | A bet
+don-bay-ltcm | You have 10 marbles, borrow 90 more, and lose 10%. What happens? | You lose all 10 of yours and still owe 90 | You lose 1 marble | You lose nothing | You gain 10 marbles
+don-bay-ltcm | In what year was LTCM founded? | 1994 | 1998 | 1987 | 2008
+don-bay-ltcm | About how much leverage did LTCM use? | More than 25 times | 2 times | None | 1.5 times
+don-bay-ltcm | Which event moved markets beyond LTCM's models? | Russia's default on 17/8/1998 | The FTX collapse | The dot-com bubble | Black Monday 1987
+don-bay-ltcm | About how much did LTCM lose in a few weeks in 1998? | About 4.6 billion USD | About 46 million USD | About 460 billion USD | About 1 million USD
+don-bay-ltcm | How many large banks contributed to rescue LTCM? | 14 | 2 | 50 | 1
+don-bay-ltcm | With leverage on volatile assets, what is the special risk? | The position can be liquidated automatically before prices recover | Profit is guaranteed to double | You can never lose more than capital | No fees
+don-bay-ltcm | What is the safety rule about borrowing to invest? | Do not borrow to invest until you have lived through a downturn | Borrow as much as possible in a rising market | Borrow to win back losses | Only borrow short term
+lai-suat-trai-phieu | When interest rates rise, what usually happens to existing bond prices? | They fall | They rise | No change | They double
+lai-suat-trai-phieu | In 2022 the Fed raised its policy rate from 0-0.25% to what level by December? | 4.25-4.5% | 1-1.25% | 10% | 0.5%
+lai-suat-trai-phieu | How much did the US aggregate bond index fall in 2022? | About 13% | About 37% | About 1% | It did not fall
+lai-suat-trai-phieu | How much did the S&P 500 (with dividends) fall in 2022? | About 18% | About 57% | About 5% | It rose 20%
+lai-suat-trai-phieu | What was unusual about 2022? | Stocks and bonds fell at the same time | Bonds rose sharply | Rates fell to zero | Stocks doubled
+lai-suat-trai-phieu | Which bonds carry more interest rate risk? | Long-term bonds | Very short-term bonds | Cash | None
+lai-suat-trai-phieu | Does combining stocks and bonds guarantee lower volatility every year? | No, it usually helps but not every year | Yes, always | Yes, at 60/40 | It never helps
+lai-suat-trai-phieu | Why does an old bond paying 3 fall in price when new bonds pay 5? | Its price must drop before anyone will buy the lower-paying bond | Old bonds are cancelled | Rates fell | The old bond pays more
+thien-nga-den | What kind of event is a "black swan"? | Rare, very high impact, and "obvious" only in hindsight | Frequent and predictable | Small and harmless | Only for digital assets
+thien-nga-den | Who used the "black swan" image in a 2007 book? | Nassim Taleb | Eugene Fama | John Keynes | Harry Markowitz
+thien-nga-den | On Black Monday, 19/10/1987, how much did the Dow Jones fall in one session? | About 22.6% | About 2% | About 50% | About 78%
+thien-nga-den | From 19/2 to 23/3/2020, how much did the S&P 500 fall? | About 34% in about 33 days | About 10% in a year | About 89% | It did not fall
+thien-nga-den | How many times did US market circuit breakers trigger in March 2020? | Four times | Once | Ten times | Never
+thien-nga-den | What is the core point about black swans in the document? | You cannot predict them, but you can prepare so they do not knock you out | They can be predicted precisely | Ignore them since they are rare | Leverage helps you survive them
+thien-nga-den | What should a good portfolio be able to withstand before a black swan? | Being wrong in your forecasts | Relying on a single forecast | High leverage | Everything in one asset
+thien-nga-den | After the March 2020 shock, when did the S&P 500 regain its old peak? | Around August 2020 | In 2030 | In 2015 | Never
+huong-dan-okx | On OKX, which account do deposits usually land in? | Funding | Trading | Margin | Earn
+huong-dan-okx | What common beginner mistake stops a spot order from being placed? | Forgetting to move funds from Funding to Trading | Turning on two-factor authentication | Using a limit order | Setting a long password
+huong-dan-okx | What is the anti-phishing code for? | It puts your own phrase in every genuine email from the exchange | Faster withdrawals | Lower trading fees | It replaces your password
+huong-dan-okx | According to OKX help pages, how long can KYC review take? | Up to 24 hours | Up to 30 days | Up to 1 year | Always instant
+huong-dan-okx | Per the document, OKX's full exchange is not available to residents of which country? | The United States | Vietnam | Japan | France
+huong-dan-okx | If you do not want leverage, what should you check? | That margin mode is off | That dark mode is on | The app language | Your profile picture
+huong-dan-okx | What can a large market order on an illiquid pair lead to? | Slippage | A fee discount | It never fills | A bonus
+huong-dan-okx | Who is allowed to know your verification codes or recovery phrase? | Nobody, including anyone calling themselves "support" | Only strangers are excluded | Only friends | Only family
+huong-dan-binance | How are Binance.com and Binance.US related? | They are separate services with different fees and rules | They are one service | Binance.US is a fake site | Binance.com is only for the US
+huong-dan-binance | To trade spot on Binance, which wallet must hold the funds? | Spot wallet | Funding wallet | P2P wallet | Earn wallet
+huong-dan-binance | What does a withdrawal whitelist do? | Allows withdrawals only to pre-approved addresses | Raises withdrawal limits | Lowers withdrawal fees | Speeds up withdrawals
+huong-dan-binance | According to Binance support, KYC review usually takes about how long? | About two days, sometimes longer | Exactly 5 minutes | One month | No review needed
+huong-dan-binance | What is true of buying with Convert? | Simple, but the price includes a spread and may be worse than spot | Always the cheapest | Requires reading the order book | No hidden costs
+huong-dan-binance | Which way of buying gives the best control over price and fees? | Spot trading | Convert | Buying with a card | P2P with strangers
+huong-dan-binance | Which beginner mistake is mentioned? | Trading futures before understanding liquidation risk | Turning on two-factor authentication | Using a dedicated email | Checking the fee schedule
+huong-dan-binance | What does your identity verification level on Binance determine? | Your trading limits | The interface color | The app language | The number of wallets
+nap-rut-chon-mang | Can a blockchain transaction be reversed? | No, it cannot be reversed | Yes, within 24 hours | The exchange always refunds | Yes, by contacting support
+nap-rut-chon-mang | What are ERC-20, TRC-20 and BEP-20? | Networks (blockchains) the asset travels on | Types of email address | Exchange names | Anti-phishing codes
+nap-rut-chon-mang | What is a memo or tag for? | A secondary code so the exchange knows whose deposit it is | A wallet password | The network fee | The network name
+nap-rut-chon-mang | What happens if you send over a network the receiver does not support? | The assets may be lost | It auto-routes to the right network | The exchange always returns it | Nothing
+nap-rut-chon-mang | What is the safe way to enter a wallet address? | Copy it, do not type it, then check the first and last characters | Type each character by hand | Take a photo and read it back | Use an address a stranger sent
+nap-rut-chon-mang | Before sending a large amount, what should you do? | Send a small test and wait for it to arrive | Send everything at once to save time | Send over several networks at once | Skip the memo
+nap-rut-chon-mang | Which common money-losing mistake is mentioned? | Picking the wrong network because it has lower fees | Sending a small test | Using an address whitelist | Getting the address from the official app
+nap-rut-chon-mang | When a deposit is not credited right away, what should you do? | Wait patiently for enough confirmations instead of resending | Send it again | Message support privately with details | Switch to another network
+lenh-va-phi | What is true of a market order? | It fills fast at available prices but may slip | It always fills at your desired price | It never fills | It has no fee
+lenh-va-phi | What is the drawback of a limit order? | It may not fill | It always slips | It always has the highest fee | You cannot control the price
+lenh-va-phi | When is a stop order triggered? | When price reaches a preset level | Immediately | Once a day | When the exchange closes
+lenh-va-phi | What is the bid-ask spread? | The gap between what buyers will pay and what sellers will accept | A withdrawal fee | The margin interest rate | The transaction tax
+lenh-va-phi | What is a taker? | An order that fills immediately against a resting order, "taking" liquidity | An order placed in the book to wait | An asset custodian | A withdrawal fee
+lenh-va-phi | How do maker fees usually compare with taker fees? | Lower or equal | Always higher | Double | Unrelated
+lenh-va-phi | A 1,000 USDT order with a 0.10% fee pays how much in fees? | 1 USDT | 10 USDT | 0.1 USDT | 100 USDT
+lenh-va-phi | Which way to reduce slippage does the document give? | Split orders, use limit orders, choose liquid pairs | Place very large market orders | Trade illiquid pairs | Turn on leverage
+bong-bong-tai-san | How is an asset bubble described? | Prices rise because people see prices rising and keep buying, until far above real value | Prices rise on steadily growing profits | Prices stay flat for a long time | Prices fall for lack of sellers

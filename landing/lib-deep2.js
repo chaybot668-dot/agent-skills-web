@@ -60,7 +60,7 @@
     src: [
       { t: "Kelly, J. L. Jr. (1956). A New Interpretation of Information Rate. Bell System Technical Journal 35(4)", u: "https://doi.org/10.1002/j.1538-7305.1956.tb03809.x" },
       { t: "Investor.gov (SEC). Beginners' Guide to Asset Allocation, Diversification, and Rebalancing", u: "https://www.investor.gov/sites/investorgov/files/2019-02/Beginners-Guide-to-Asset-Allocation.pdf" },
-      { t: "Tharp, V. K. (2006). Trade Your Way to Financial Freedom, 2nd ed. McGraw-Hill (chương về định cỡ vị thế và kỳ vọng)" },
+      { t: "Tharp, V. K. (2006). Trade Your Way to Financial Freedom, 2nd ed. McGraw-Hill (chương về định cỡ vị thế và kỳ vọng)", en: "Tharp, V. K. (2006). Trade Your Way to Financial Freedom, 2nd ed. McGraw-Hill (chapters on position sizing and expectancy)" },
     ],
   },
 
@@ -260,8 +260,8 @@
     ],
     src: [
       { t: "French, K. R. & Poterba, J. M. (1991). Investor Diversification and International Equity Markets. American Economic Review 81(2)" },
-      { t: "MSCI. MSCI ACWI Index factsheet (phân bổ theo quốc gia)" },
-      { t: "Dimson, E., Marsh, P. & Staunton, M. UBS Global Investment Returns Yearbook (các ấn bản hằng năm)" },
+      { t: "MSCI. MSCI ACWI Index factsheet (phân bổ theo quốc gia)", en: "MSCI. MSCI ACWI Index factsheet (country weights)" },
+      { t: "Dimson, E., Marsh, P. & Staunton, M. UBS Global Investment Returns Yearbook (các ấn bản hằng năm)", en: "Dimson, E., Marsh, P. & Staunton, M. UBS Global Investment Returns Yearbook (annual editions)" },
       { t: "Vanguard Research. Global equity investing: The benefits of diversification and sizing your allocation" },
     ],
   }

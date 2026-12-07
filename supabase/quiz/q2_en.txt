@@ -1,0 +1,59 @@
+# format: doc_id | question | CORRECT ANSWER | wrong 1 | wrong 2 | wrong 3
+thi-truong-uptrend | What does "uptrend" describe? | What has happened, not a forecast | What will certainly happen | An expert's opinion | A guaranteed return
+thi-truong-uptrend | What does FOMO mean in an uptrend? | Buying because others are profiting, not because you have a thesis | Selling for fear of losses | Holding too much cash | Rebalancing on schedule
+thi-truong-uptrend | Why do many people get liquidated when the trend reverses? | They raised leverage because everything felt "easy" | They kept their target weights | They took partial profits | They wrote a plan first
+thi-truong-uptrend | What is the purpose of a profit-taking rule written in advance? | Turn part of the gains into real money, not sell exactly at the top | Sell exactly at the top | Buy more as prices rise | Avoid paying taxes
+thi-truong-uptrend | How should P/E and P/S be used in an uptrend? | As context about the price you are paying, not as a timing tool | To know the exact day the market turns | To decide how much more to borrow | They mean nothing
+thi-truong-uptrend | Which self-check question does the document suggest? | If this asset fell 40% in a year, would I stick to my plan? | When will I be rich? | Who in the group is making the most? | How much should I borrow?
+thi-truong-uptrend | Why do people "mistake luck for skill" in rising markets? | Because almost every decision looks right | Because everyone loses | Because prices do not move | Because fees are zero
+thi-truong-downtrend | What is a decline of 10% or more from the recent peak usually called? | A correction | A bear market | A bubble | An uptrend
+thi-truong-downtrend | By common convention, a bear market is a decline of how much from the peak? | 20% or more | 5% or more | 50% or more | 1% or more
+thi-truong-downtrend | What is the top priority in a downtrend? | Protect your ability to stay invested and not be forced to sell | Sell everything to hold cash | Borrow to buy the bottom | Predict the exact bottom
+thi-truong-downtrend | Buying 10 million each month at prices 100, 80, 60, 80, 100 gives an average cost of about what? | About 81.1 | Exactly 84 | Exactly 100 | About 60
+thi-truong-downtrend | What does the example of steady buying in a decline illustrate? | You get more units when prices are low; profit is not guaranteed | Profit is certain | Prices always recover | You should invest everything at once
+thi-truong-downtrend | Which of these should you NOT do in a downtrend? | Borrow to win back a loss | Keep regular contributions if income is stable | Split extra purchases into steps | Turn off price alerts
+thi-truong-downtrend | Why not sell everything and wait until you are "sure" to come back? | The feeling of certainty usually comes only after prices have risen | Selling fees are too high | The market is closed | Selling is not allowed
+thi-truong-downtrend | Before buying more after a drop, what should you check? | Debt, cash flow, the company's survival and your original reasons | Yesterday's price | How many people are selling | The chart's color
+thi-truong-downtrend | What does the document say about emotions around losses? | Losses hurt more than equal gains feel good | People enjoy losing | Losses do not affect decisions | Gains and losses feel the same
+lai-kep | What is compound interest? | Interest from one period is added to principal and earns interest in the next | Interest only on the original principal | Interest withdrawn every period | Interest that doubles every year
+lai-kep | According to the document, what is the most powerful variable in long-term investing? | Time | Luck | News | Leverage
+lai-kep | 100 million growing 7% a year becomes about how much after 30 years? | About 761 million | About 197 million | About 387 million | About 310 million
+lai-kep | By the rule of 72, at 4% money doubles in about how long? | About 18 years | About 10 years | About 36 years | About 4 years
+lai-kep | By the rule of 72, at 7% money doubles in about how long? | About 10 years | About 7 years | About 18 years | About 72 years
+lai-kep | Investing 5 million a month for 20 years at an assumed 6% a year gives about how much? | About 2.31 billion VND | Exactly 1.2 billion VND | About 600 million | About 10 billion
+lai-kep | What is "compounding in reverse" according to the document? | Annual fees and high-interest debt | Reinvested dividends | Regular contributions | Starting early
+lai-kep | Why is starting early so valuable? | Time lets interest earn interest, and the curve steepens later on | Prices are always cheaper | There are no fees | There is no risk
+lam-phat-lai-suat | What is inflation? | A general rise in the prices of goods and services over time | A rise in one stock's price | The bank interest rate | Extra income
+lam-phat-lai-suat | With assumed 4% inflation, 100 million left idle for 18 years keeps purchasing power of about what? | About 49 million in today's money | Still 100 million | About 200 million | About 4 million
+lam-phat-lai-suat | What is the exact formula for the real return? | (1 + nominal) ÷ (1 + inflation) − 1 | Nominal plus inflation | Nominal times inflation | Inflation minus nominal
+lam-phat-lai-suat | A 7% nominal return with 4% inflation gives a real return of about what? | About 2.9% | Exactly 3% | 11% | 1.75%
+lam-phat-lai-suat | What if inflation is higher than the nominal return? | The real return is negative: you get poorer even as the balance grows | You get richer faster | No effect | The real return is zero
+lam-phat-lai-suat | What do central banks usually do to cool inflation? | Raise interest rates | Cut interest rates | Print more money | Close the market
+lam-phat-lai-suat | How do rising rates usually affect richly valued assets that rely on distant growth? | They are more sensitive because the present value of future cash flows falls | They are unaffected | They always rise | They are fully protected
+lam-phat-lai-suat | Which figure should you use to compare investment options? | The real return | Only the nominal return | The account balance | The highest price ever reached
+doc-bao-cao-tai-chinh | Which statement shows what a company owns and owes at one point in time? | The balance sheet | The income statement | The cash flow statement | A competitor's annual report
+doc-bao-cao-tai-chinh | Which statement shows how much cash actually came in and went out? | The cash flow statement | The income statement | The balance sheet | Shareholder meeting minutes
+doc-bao-cao-tai-chinh | Why read all three statements together? | Accounting profit can differ from real cash | The law requires it | One statement is always wrong | The three are identical
+doc-bao-cao-tai-chinh | How is ROE calculated? | Net income divided by shareholders' equity | Revenue divided by total debt | Share price divided by earnings | Cash divided by revenue
+doc-bao-cao-tai-chinh | Why look at ROE together with debt? | High debt can make ROE look artificially good | Debt has nothing to do with ROE | Debt always makes ROE zero | ROE only counts cash
+doc-bao-cao-tai-chinh | What is free cash flow? | Operating cash flow minus capital spending | Revenue minus tax | Total bank deposits | Profit plus borrowings
+doc-bao-cao-tai-chinh | Which sign deserves a closer look? | Revenue grows but operating cash flow stays negative | Debt falls steadily | Free cash flow is steadily positive | Margins are stable
+doc-bao-cao-tai-chinh | How does constant issuance of new shares affect you? | It dilutes your ownership | It increases your ownership | No effect | It guarantees dividends
+doc-bao-cao-tai-chinh | When do P/E and P/S mean something? | When compared with the same company over time and with peers in its industry | On their own | Compared with any company in any industry | Never
+dinh-gia-co-ban | According to the document, how do price and value differ? | Price is what you pay, value is what you get | They are always equal | Value is yesterday's price | Price is the company's profit
+dinh-gia-co-ban | What is the weakness of discounted cash flow (DCF)? | Results are very sensitive to growth and discount rate assumptions | It has no theoretical basis | It only works for banks | It always gives the same result
+dinh-gia-co-ban | What is a margin of safety? | A buffer from buying below estimated value to cover errors | A guaranteed minimum return | The lowest trading fee | The highest price you may pay
+dinh-gia-co-ban | You estimate value at about 100 and pay at most 70. What is the margin of safety? | 30% | 70% | 100% | 7%
+dinh-gia-co-ban | What is a "value trap"? | A weakening business that looks cheap but is not good | An expensive asset about to fall | A good business at a fair price | A low-cost index fund
+dinh-gia-co-ban | What does the document say about expensive assets? | They can stay expensive for years; it does not mean they will fall soon | They will certainly fall soon | Short them now | They are always bubbles
+dinh-gia-co-ban | For assets without clear cash flows, what should you do? | Reduce position size because valuation is more uncertain | Increase size for the big upside | Use leverage | Value them with P/E as usual
+dinh-gia-co-ban | When are P/E and P/S misleading? | Across industries, or when earnings are at a cyclical peak or trough | Within the same industry | Over many years | Never
+quy-chi-so-etf | What is an index fund? | A fund that tries to replicate an index by holding its components | A fund that picks a few hot stocks | A fund that holds only cash | A fund with a guaranteed fixed return
+quy-chi-so-etf | How is an ETF usually traded? | On an exchange like a stock | Only through a bank once a year | It cannot be traded | Only with crypto
+quy-chi-so-etf | What is the goal of passive investing? | Follow the market | Beat the market | Time the market | Guarantee no losses
+quy-chi-so-etf | How do passive fund fees usually compare with active funds? | Usually lower | Usually higher | Always equal | No fees at all
+quy-chi-so-etf | What do several studies show about active funds after fees? | Many fail to beat their benchmark over the long run | All active funds win | All active funds lose | Fees do not affect results
+quy-chi-so-etf | What is "tracking difference"? | The gap between the fund's result and the index it follows | An exit fee | The number of stocks in the fund | The index name
+quy-chi-so-etf | What happens to an index fund in a deep market decline? | It also falls, because diversification does not remove market risk | It always rises | It is unaffected | It is fully insured
+quy-chi-so-etf | What should you check before buying a fund? | The index it tracks, total costs, structure and custody | The logo color | Its social media followers | The lower the unit price the better
+thi-truong-uptrend | How is an uptrend described? | A phase where prices make higher highs and higher lows | A forecast that prices will keep rising | A phase where prices move sideways | A phase where every asset is safe

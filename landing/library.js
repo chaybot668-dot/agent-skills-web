@@ -1161,6 +1161,7 @@
   /* ================================================================ BÀI CHUYÊN SÂU (32 - 47) ================================================================
      Nằm ở lib-deep.js, lib-deep2.js (tài chính cá nhân, thay cho cẩm nang PDF cũ) và lib-crypto.js (tiền mã hóa). Các tệp này phải nạp TRƯỚC library.js. */
   DOCS.push(...(window.WC_LIB_MORE || []).slice().sort((a, b) => +a.num - +b.num));
+  DOCS.forEach(d => { if (!d.src && window.WC_LIB_SRC && WC_LIB_SRC[d.id]) d.src = WC_LIB_SRC[d.id]; });
   Object.assign(LVL_EXTRA, {"quy-khan-cap": "beginner", "lai-kep-camnang": "beginner", "lam-phat-camnang": "beginner", "ngan-sach-ca-nhan": "beginner", "dca-camnang": "beginner", "etf-camnang": "beginner", "quan-tri-rui-ro-camnang": "intermediate", "tam-ly-camnang": "beginner", "nhan-dien-lua-dao-camnang": "beginner", "da-dang-hoa-camnang": "beginner", "dau-tu-toan-cau": "beginner",
     "bitcoin-gia-tri": "beginner", "khoa-bitcoin": "intermediate", "cau-tao-blockchain": "intermediate", "ethereum-hop-dong": "intermediate", "stablecoin": "intermediate"});
 
@@ -1312,7 +1313,7 @@
   /* Nguồn tham khảo */
   const srcBlock = d => {
     if (!d.src || !d.src.length) return "";
-    return `<aside class="lr-src"><h3>${esc(tx(L.src))}</h3><ol>` + d.src.map(x => `<li>${x.u ? `<a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.t)}</a>` : esc(x.t)}</li>`).join("") +
+    return `<aside class="lr-src"><h3>${esc(tx(L.src))}</h3><ol>` + d.src.map(x => { const t = x.en ? tx({ vi: x.t, en: x.en }) : x.t; return `<li>${x.u ? `<a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>` : esc(t)}</li>`; }).join("") +
       `</ol><p>${esc(tx(L.srcNote))}</p></aside>`;
   };
   /* Lời mời vào cộng đồng Supreme (gói cộng đồng): đặt sau bài kiểm tra, nội dung riêng theo bài nếu có */

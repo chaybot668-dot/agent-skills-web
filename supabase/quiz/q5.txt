@@ -1,0 +1,187 @@
+# định dạng: doc_id | câu hỏi | ĐÁP ÁN ĐÚNG | sai 1 | sai 2 | sai 3
+bitcoin-gia-tri | Khối genesis của Bitcoin (3/1/2009) ghi lại nội dung gì? | Tiêu đề báo The Times về gói cứu trợ thứ hai cho ngân hàng | Tên thật của Satoshi Nakamoto | Giá mở bán đầu tiên của Bitcoin | Danh sách những người khai thác đầu tiên
+bitcoin-gia-tri | Theo bài, ba chức năng kinh điển của tiền là gì? | Phương tiện trao đổi, đơn vị đo giá trị, cất giữ giá trị | Tạo lợi nhuận, trả cổ tức, chống lạm phát | Thanh toán thuế, vay nợ, đầu tư | Lưu thông, in ấn, kiểm soát
+bitcoin-gia-tri | Phần thưởng khối của Bitcoin giảm một nửa sau mỗi bao nhiêu khối? | 210.000 khối | 21.000 khối | 2.016 khối | 840.000 khối
+bitcoin-gia-tri | Sau lần halving tháng 4/2024 (khối 840.000), phần thưởng mỗi khối là bao nhiêu? | 3,125 BTC | 6,25 BTC | 12,5 BTC | 1,5625 BTC
+bitcoin-gia-tri | Một bitcoin chia nhỏ được thành bao nhiêu satoshi? | 100.000.000 | 1.000.000 | 21.000.000 | 1.000
+bitcoin-gia-tri | Theo bài, mốc 20 triệu bitcoin đã được khai thác được vượt qua khi nào? | Tháng 3/2026 | Tháng 1/2024 | Tháng 4/2024 | Năm 2140
+bitcoin-gia-tri | Bài giải thích quan hệ giữa chi phí đào và giá bitcoin thế nào? | Chi phí đào đi theo giá, không phải sàn đỡ giá | Giá không bao giờ xuống dưới chi phí đào | Chi phí đào quyết định giá | Hai thứ không liên quan gì đến nhau
+bitcoin-gia-tri | Lập luận phản biện mạnh nhất được nêu về giá trị hợp lý của Bitcoin là gì? | Bitcoin không tạo ra dòng tiền nên không định giá bằng chiết khấu dòng tiền được | Bitcoin có thể bị làm giả dễ dàng | Nguồn cung Bitcoin không có giới hạn | Bitcoin không thể chuyển qua biên giới
+bitcoin-gia-tri | Bài học từ El Salvador là gì? | Được công nhận trên giấy không đồng nghĩa với được dùng làm tiền hằng ngày | Bitcoin đã thay thế USD trong thanh toán | IMF yêu cầu mọi doanh nghiệp nhận Bitcoin | Người dân dùng ví nhà nước cho mọi giao dịch
+bitcoin-gia-tri | Theo Nghị định 284/2026, cá nhân giao dịch tài sản mã hóa qua tổ chức không được cấp phép có thể bị phạt bao nhiêu? | 30 đến 50 triệu đồng | 1 đến 5 triệu đồng | 100 đến 200 triệu đồng | Không bị phạt
+bitcoin-gia-tri | Bài gợi ý định cỡ vị thế Bitcoin theo nguyên tắc nào? | Chịu được kịch bản giảm 80% mà không phải thay đổi cuộc sống | Dồn hết vốn vì nguồn cung có hạn | Chỉ mua sau mỗi lần halving | Bằng đúng chi phí đào một bitcoin
+bitcoin-gia-tri | Quỹ ETF bitcoin giao ngay được SEC Mỹ chấp thuận vào thời điểm nào? | Ngày 10/1/2024 | Ngày 3/1/2009 | Tháng 9/2021 | Tháng 11/2022
+khoa-bitcoin | Ví bitcoin thực chất lưu giữ thứ gì? | Khóa riêng cho phép chi tiêu các bản ghi trên blockchain | Các tệp bitcoin được tải về máy | Bản sao toàn bộ blockchain | Mật khẩu đăng nhập sàn giao dịch
+khoa-bitcoin | Khóa riêng của Bitcoin là một số nguyên bao nhiêu bit? | 256 bit | 128 bit | 160 bit | 64 bit
+khoa-bitcoin | Vì sao "ví não" (brain wallet) bị quét sạch tiền? | Khóa tạo từ câu người dùng tự nghĩ nên không đủ ngẫu nhiên | Vì đường cong secp256k1 có lỗi | Vì sàn giao dịch bị hack | Vì cụm từ quá dài nên dễ chép sai
+khoa-bitcoin | Khóa công khai được tính từ khóa riêng như thế nào? | K = k × G trên đường cong secp256k1 | Băm khóa riêng bằng SHA-256 một lần | Cộng khóa riêng với địa chỉ ví | Chọn ngẫu nhiên rồi ghép với khóa riêng
+khoa-bitcoin | Điều gì khiến công bố khóa công khai vẫn an toàn? | Tính ngược khóa riêng từ khóa công khai là bài toán không khả thi với máy tính cổ điển | Khóa công khai được mã hóa bằng mật khẩu | Chỉ thợ đào mới đọc được khóa công khai | Khóa công khai thay đổi sau mỗi giây
+khoa-bitcoin | Địa chỉ bắt đầu bằng "bc1p" thuộc loại nào? | Taproot (P2TR) | Legacy (P2PKH) | P2SH | SegWit gốc (P2WPKH)
+khoa-bitcoin | Mã kiểm lỗi trong địa chỉ bảo vệ bạn khỏi điều gì? | Lỗi gõ sai ngẫu nhiên | Phần mềm độc hại thay địa chỉ trong clipboard | Sàn giao dịch phá sản | Mất cụm từ khôi phục
+khoa-bitcoin | Chữ ký số trong giao dịch Bitcoin chứng minh điều gì? | Người ký biết khóa riêng mà không để lộ nó | Giao dịch đã được 6 khối xác nhận | Người gửi có tài khoản ngân hàng | Thợ đào đã duyệt giao dịch
+khoa-bitcoin | Bản nâng cấp Taproot (11/2021) bổ sung loại chữ ký nào? | Schnorr | RSA | ECDSA | SHA-256
+khoa-bitcoin | Danh sách từ chuẩn BIP-39 có bao nhiêu từ? | 2.048 từ | 1.024 từ | 256 từ | 12.000 từ
+khoa-bitcoin | Cụm từ khôi phục 12 từ chứa bao nhiêu bit ngẫu nhiên? | 128 bit | 256 bit | 64 bit | 160 bit
+khoa-bitcoin | Rủi ro của passphrase ("từ thứ 25") là gì? | Quên passphrase thì không ai khôi phục được ví | Passphrase làm lộ cụm từ khôi phục | Passphrase chỉ dùng được trên sàn | Passphrase làm phí giao dịch tăng
+khoa-bitcoin | Cách lưu cụm từ khôi phục nào được bài khuyến nghị? | Chép ra giấy hoặc tấm kim loại, không chụp ảnh hay lưu đám mây | Chụp ảnh và lưu lên đám mây để không mất | Gửi cho nhân viên hỗ trợ của sàn giữ hộ | Ghi trong ghi chú điện thoại
+khoa-bitcoin | Ai là bên chính đáng cần biết cụm từ khôi phục của bạn? | Không ai cả | Nhân viên hỗ trợ của sàn | Nhà sản xuất ví | Chuyên gia khôi phục ví
+cau-tao-blockchain | Bitcoin dùng hàm băm nào? | SHA-256 | MD5 | RSA | Keccak-256
+cau-tao-blockchain | "Hiệu ứng tuyết lở" của hàm băm nghĩa là gì? | Đổi một ký tự đầu vào thì đầu ra thay đổi hoàn toàn | Đầu ra dài dần theo thời gian | Hai đầu vào luôn cho cùng đầu ra | Đầu ra có thể dịch ngược ra đầu vào
+cau-tao-blockchain | Tiêu đề khối Bitcoin dài bao nhiêu byte? | 80 byte | 32 byte | 256 byte | 1 MB
+cau-tao-blockchain | Trường nào trong tiêu đề khối tạo nên "mắt xích" của chuỗi? | Mã băm của khối trước | Nonce | Dấu thời gian | Phiên bản
+cau-tao-blockchain | Gốc Merkle đại diện cho điều gì? | Toàn bộ giao dịch trong khối bằng một mã băm duy nhất | Danh sách thợ đào của khối | Độ khó hiện tại | Tổng số bitcoin đã phát hành
+cau-tao-blockchain | Để chứng minh một giao dịch nằm trong khối 4.000 giao dịch cần khoảng bao nhiêu mã băm? | Khoảng 12 | Khoảng 4.000 | Khoảng 2.000 | Đúng 1
+cau-tao-blockchain | Độ khó đào Bitcoin được điều chỉnh sau mỗi bao nhiêu khối? | 2.016 khối | 210.000 khối | 6 khối | 144 khối
+cau-tao-blockchain | Mục tiêu của việc điều chỉnh độ khó là gì? | Giữ thời gian trung bình giữa hai khối khoảng 10 phút | Giảm phí giao dịch | Tăng phần thưởng khối | Chặn thợ đào nhỏ
+cau-tao-blockchain | Trong mô hình UTXO, trả 0,3 BTC từ một UTXO 0,5 BTC thì điều gì xảy ra? | Tiêu cả 0,5 BTC, tạo đầu ra 0,3 BTC cho người nhận và tiền thừa về địa chỉ của bạn | Chỉ trừ 0,3 BTC khỏi số dư tài khoản | Giao dịch bị từ chối | 0,2 BTC còn lại thuộc về thợ đào
+cau-tao-blockchain | Phí giao dịch Bitcoin được tính chủ yếu theo gì? | Dung lượng dữ liệu của giao dịch (vbyte) | Số tiền được chuyển | Khoảng cách địa lý | Số lần xác nhận
+cau-tao-blockchain | Thông lệ phổ biến với số tiền lớn là chờ bao nhiêu xác nhận? | 6 xác nhận | 1 xác nhận | 100 xác nhận | 2.016 xác nhận
+cau-tao-blockchain | Kẻ nắm hơn 50% sức đào KHÔNG thể làm điều gì? | Lấy coin của người khác | Viết lại các khối gần đây | Chi tiêu hai lần tiền của chính mình | Từ chối đưa một số giao dịch vào khối
+cau-tao-blockchain | Bên nào thực sự kiểm tra và quyết định khối có hợp lệ hay không? | Các nút đầy đủ (full node) | Pool đào lớn nhất | Sàn giao dịch | Nhà phát triển ví
+ethereum-hop-dong | Mạng chính Ethereum ra mắt khi nào? | Ngày 30/7/2015 | Ngày 3/1/2009 | Ngày 15/9/2022 | Tháng 8/2021
+ethereum-hop-dong | Theo bài, điều nào ĐÚNG về hợp đồng thông minh? | Nó làm đúng những gì mã viết, kể cả khi mã có lỗi | Nó là hợp đồng pháp lý được tòa án bảo vệ | Nó tự sửa lỗi khi phát hiện gian lận | Mọi giao dịch sai đều được hoàn tiền
+ethereum-hop-dong | Chỉ loại tài khoản nào khởi tạo được giao dịch trên Ethereum? | Tài khoản sở hữu ngoài (EOA) | Tài khoản hợp đồng | Tài khoản validator | Tài khoản rollup
+ethereum-hop-dong | Gas tồn tại để làm gì? | Trả cho từng bước tính toán, ngăn mã chạy vô hạn làm tê liệt mạng | Thưởng cho người giữ ETH lâu dài | Bảo hiểm cho giao dịch thất bại | Giảm tổng cung ETH theo lịch cố định
+ethereum-hop-dong | Khi giao dịch hết gas giữa chừng thì sao? | Thay đổi bị hoàn tác nhưng gas đã dùng vẫn mất | Giao dịch vẫn hoàn tất bình thường | Toàn bộ phí được hoàn lại | Mạng tự cấp thêm gas
+ethereum-hop-dong | Theo EIP-1559, phí cơ sở (base fee) đi đâu? | Bị đốt, hủy vĩnh viễn | Trả cho người xác thực | Trả cho Ethereum Foundation | Chia cho người giữ ETH
+ethereum-hop-dong | Điều nào đúng về tổng cung ETH? | Không có giới hạn tổng cung cố định | Tối đa 21 triệu ETH | Tối đa 100 triệu ETH | Giảm một nửa mỗi bốn năm
+ethereum-hop-dong | The Merge (15/9/2022) thay đổi điều gì? | Chuyển từ bằng chứng công việc sang bằng chứng cổ phần | Ra mắt mạng chính Ethereum | Đưa vào cơ chế đốt phí | Tách Ethereum Classic
+ethereum-hop-dong | Một validator Ethereum cần khóa bao nhiêu ETH? | 32 ETH | 1 ETH | 16 ETH | 3,125 ETH
+ethereum-hop-dong | Theo ethereum.org, The Merge giảm năng lượng tiêu thụ khoảng bao nhiêu? | Khoảng 99,95% | Khoảng 50% | Khoảng 10% | Khoảng 75%
+ethereum-hop-dong | ZK rollup khác optimistic rollup ở điểm nào? | Gửi kèm bằng chứng mật mã rằng phép tính đúng | Không đăng dữ liệu lên Ethereum | Chỉ dùng cho NFT | Không cần lớp 1
+ethereum-hop-dong | Rủi ro "phê duyệt vô hạn" (approve) là gì? | Ký cho trang lừa đảo quyền rút toàn bộ token | Phí gas tăng vô hạn | Ví bị khóa vĩnh viễn | Validator bị phạt cắt
+ethereum-hop-dong | Vụ The DAO năm 2016 dẫn tới điều gì? | Phân nhánh cứng để hoàn tiền; chuỗi cũ trở thành Ethereum Classic | Ethereum chuyển sang bằng chứng cổ phần | Ra đời chuẩn ERC-20 | Ethereum đặt giới hạn tổng cung
+ethereum-hop-dong | Bài nói gì về lợi suất cao trong DeFi? | Luôn là phần thưởng cho một rủi ro nào đó | Là lợi nhuận không rủi ro nhờ mã | Được bảo đảm bởi Ethereum Foundation | Chỉ có ở các giao thức đã kiểm toán
+stablecoin | Đồng TerraUSD (UST) mất neo vào thời điểm nào? | Tháng 5/2022 | Tháng 3/2023 | Tháng 11/2022 | Tháng 7/2025
+stablecoin | USDC rơi xuống khoảng 0,88 USD tháng 3/2023 vì sao? | 3,3 tỷ USD dự trữ bị kẹt tại Silicon Valley Bank | Circle bị hack | Cơ chế thuật toán sụp đổ | Mỹ cấm stablecoin
+stablecoin | Cơ chế giữ giá của stablecoin dự trữ pháp định dựa vào gì? | Dự trữ tài sản thật và kinh doanh chênh lệch khi đổi 1 token lấy 1 USD | Đúc và hủy một token thứ hai | Thế chấp vượt mức bằng ETH | Ngân hàng trung ương bảo lãnh
+stablecoin | DAI (nay là hệ sinh thái Sky) thuộc loại stablecoin nào? | Thế chấp crypto vượt mức | Dự trữ pháp định | Thuật toán | Do ngân hàng trung ương phát hành
+stablecoin | Loại stablecoin nào được bài xem là mong manh nhất? | Thuật toán | Dự trữ pháp định | Thế chấp crypto | Loại được kiểm toán hằng tháng
+stablecoin | Phần lớn nhu cầu UST trước khi sụp đến từ đâu? | Giao thức Anchor trả lãi khoảng 20%/năm | Thanh toán bán lẻ | Dự trữ của ngân hàng trung ương | Phí giao dịch Ethereum
+stablecoin | Nghiên cứu NBER (Liu, Makarov, Schoar) kết luận gì về vụ Terra? | Đó là cuộc rút tiền ồ ạt; nhà đầu tư nhỏ chịu thiệt nặng nhất | Nhà đầu tư nhỏ rút ra trước và an toàn | Không có ai rút tiền sớm | Thiệt hại chỉ dồn vào thợ đào
+stablecoin | Vì sao USDC phục hồi còn UST thì không? | USDC có tài sản thật, chỉ một phần nhỏ bị kẹt, khi rủi ro được gỡ thì giá về lại | USDC được Fed mua lại toàn bộ | UST bị cấm giao dịch | USDC đổi sang cơ chế thuật toán
+stablecoin | Đạo luật GENIUS của Mỹ được ký khi nào? | Ngày 18/7/2025 | Ngày 30/6/2024 | Ngày 10/1/2024 | Ngày 9/9/2025
+stablecoin | GENIUS Act yêu cầu dự trữ của stablecoin thanh toán ra sao? | 1:1 bằng tài sản thanh khoản cao, công bố hằng tháng | Tối thiểu 10% bằng vàng | Bằng chính token của tổ chức phát hành | Không cần dự trữ
+stablecoin | Theo Nghị quyết 05/2025, tài sản mã hóa được chào bán tại Việt Nam KHÔNG được dùng gì làm tài sản cơ sở? | Chứng khoán hoặc tiền pháp định | Tài sản thực | Bất động sản | Hàng hóa
+stablecoin | Khi một nơi trả lãi cho stablecoin cao hơn hẳn lãi tín phiếu, bài khuyên làm gì? | Hỏi tiền lãi đó lấy từ đâu | Gửi càng nhiều càng tốt | Xem đó là dấu hiệu an toàn | Vay thêm để gửi
+stablecoin | Bài khuyên nên xem stablecoin giống thứ gì? | Khoản tiền gửi tại một tổ chức tư nhân | Tiền mặt do ngân hàng trung ương phát hành | Trái phiếu chính phủ | Cổ phiếu tăng trưởng
+quy-khan-cap | Theo ví dụ mở bài, vì sao người không có quỹ khẩn cấp chịu thiệt? | Phải bán cổ phiếu ở đáy, biến lỗ tạm thời thành lỗ thật | Chọn sai cổ phiếu | Trả phí quỹ cao hơn | Đầu tư ít tiền hơn
+quy-khan-cap | Khoản nào ĐÚNG mục đích của quỹ khẩn cấp? | Viện phí ngoài bảo hiểm | Đợt giảm giá cuối năm | Du lịch đã lên kế hoạch | Cơ hội bắt đáy thị trường
+quy-khan-cap | Vì sao quỹ khẩn cấp không nên dùng để "bắt đáy"? | Lúc thị trường giảm mạnh cũng thường là lúc rủi ro mất việc tăng | Vì lãi tiết kiệm cao hơn cổ phiếu | Vì luật cấm dùng | Vì bắt đáy luôn thua lỗ
+quy-khan-cap | Hướng dẫn phổ biến về quy mô quỹ khẩn cấp là bao nhiêu? | 3 đến 6 tháng chi tiêu thiết yếu | 1 tuần thu nhập | 12 tháng tổng thu nhập | 10% giá trị danh mục đầu tư
+quy-khan-cap | Người làm tự do hoặc thu nhập theo mùa nên giữ quỹ khoảng bao nhiêu? | 6 đến 12 tháng chi tiêu | 1 tháng chi tiêu | Không cần quỹ | Đúng 3 tháng
+quy-khan-cap | Chi thiết yếu 12 triệu đồng/tháng, gia đình có con nhỏ (6 tháng): quỹ mục tiêu là bao nhiêu? | 72 triệu đồng | 36 triệu đồng | 12 triệu đồng | 144 triệu đồng
+quy-khan-cap | Mốc đầu tiên trong lộ trình xây quỹ là gì? | Một tháng chi tiêu | Sáu tháng chi tiêu | Một năm thu nhập | 100 triệu đồng
+quy-khan-cap | Thứ tự ưu tiên khi chọn nơi để quỹ khẩn cấp là gì? | An toàn, thanh khoản, rồi mới đến lợi suất | Lợi suất, an toàn, thanh khoản | Lợi suất cao nhất có thể | Thanh khoản, lợi suất, an toàn
+quy-khan-cap | Nơi nào KHÔNG phù hợp để giữ quỹ khẩn cấp? | Cổ phiếu, crypto hoặc bất động sản | Nhiều sổ tiết kiệm nhỏ | Tài khoản thanh toán riêng | Tiết kiệm kỳ hạn ngắn rút trước hạn được
+quy-khan-cap | Khi đang nợ thẻ tín dụng lãi 25–35%/năm, bài khuyên làm gì? | Giữ mốc khoảng 1 tháng chi tiêu rồi dồn trả nợ lãi cao trước | Xây đủ 6 tháng quỹ rồi mới trả nợ | Vay thêm để đầu tư | Bỏ qua quỹ khẩn cấp hoàn toàn
+quy-khan-cap | Quan hệ giữa bảo hiểm và quỹ khẩn cấp là gì? | Bổ sung cho nhau; quỹ lo phần không được chi trả và thời gian chờ bồi thường | Có bảo hiểm thì không cần quỹ | Quỹ khẩn cấp thay thế được bảo hiểm | Hai thứ không liên quan
+lai-kep-camnang | Trong công thức lãi kép, thời gian đóng vai trò gì? | Là số mũ n, nhân với kết quả chứ không cộng vào | Là hệ số cộng thêm mỗi năm | Không ảnh hưởng nhiều | Chỉ quan trọng khi lợi suất trên 20%
+lai-kep-camnang | Theo quy tắc 72, lợi suất 8%/năm thì tiền gấp đôi sau khoảng bao lâu? | Khoảng 9 năm | Khoảng 6 năm | Khoảng 12 năm | Khoảng 18 năm
+lai-kep-camnang | Lạm phát 4%/năm làm sức mua giảm một nửa sau khoảng bao lâu? | Khoảng 18 năm | Khoảng 4 năm | Khoảng 9 năm | Khoảng 36 năm
+lai-kep-camnang | Bảng minh họa cho thấy phần thưởng của lãi kép dồn vào giai đoạn nào? | Những năm cuối | Những năm đầu | Đều nhau mỗi năm | Chỉ năm đầu tiên
+lai-kep-camnang | An góp 240 triệu trong 10 năm từ 25 tuổi, Bình góp 720 triệu trong 30 năm từ 35 tuổi (8%/năm). Đến 65 tuổi ai có nhiều hơn? | An, khoảng 3,78 tỷ so với 2,94 tỷ của Bình | Bình, vì góp gấp ba | Bằng nhau | Bình, khoảng 3,78 tỷ
+lai-kep-camnang | Ví dụ của SEC: 100.000 USD, 4%/năm, 20 năm, phí 0,25% so với 1% chênh nhau khoảng bao nhiêu? | Gần 30.000 USD | Khoảng 750 USD | Khoảng 3.000 USD | Không đáng kể
+lai-kep-camnang | Phí 2%/năm trong 30 năm có thể lấy đi bao nhiêu so với không phí? | Gần một nửa giá trị cuối cùng | Đúng 2% | Khoảng 6% | Khoảng 10%
+lai-kep-camnang | Giảm 50% cần tăng bao nhiêu để hòa vốn? | 100% | 50% | 75% | 150%
+lai-kep-camnang | Danh mục tăng 50% rồi giảm 50% thì thực tế ra sao? | Mất 25% | Hòa vốn | Lãi 25% | Mất 50%
+lai-kep-camnang | Nợ lãi 30%/năm không trả sẽ tăng gấp đôi sau khoảng bao lâu? | Khoảng 2,4 năm | Khoảng 10 năm | Khoảng 7 năm | Khoảng 30 năm
+lai-kep-camnang | Bài xem "khoản đầu tư" có lợi suất chắc chắn và cao nhất với phần lớn người đi làm là gì? | Trả hết nợ lãi cao | Mua cổ phiếu tăng nhanh | Gửi tiết kiệm dài hạn | Mua vàng
+lam-phat-camnang | Theo số liệu công bố đầu năm 2026, CPI bình quân năm 2025 của Việt Nam tăng bao nhiêu? | 3,31% | 1,5% | 7,2% | 12%
+lam-phat-camnang | Rổ CPI của Việt Nam được chia thành bao nhiêu nhóm hàng hóa dịch vụ? | 11 nhóm | 5 nhóm | 20 nhóm | 3 nhóm
+lam-phat-camnang | Vì sao "lạm phát cá nhân" có thể cao hơn CPI? | Chi tiêu của bạn tập trung vào thứ tăng nhanh hơn trung bình | Vì CPI luôn bị tính sai | Vì CPI chỉ tính giá vàng | Vì lạm phát cá nhân không bao giờ khác CPI
+lam-phat-camnang | Điều nào KHÔNG nằm trong rổ CPI? | Bất động sản và tài sản tài chính | Hàng ăn và dịch vụ ăn uống | Giáo dục | Giao thông
+lam-phat-camnang | Lạm phát "chi phí đẩy" là gì? | Giá đầu vào như xăng dầu, lương tăng và được chuyển sang giá bán | Tổng cầu tăng nhanh hơn sản xuất | Mọi người kỳ vọng giá tăng | Cung tiền giảm
+lam-phat-camnang | Vì sao ngân hàng trung ương coi trọng việc "neo" kỳ vọng lạm phát? | Kỳ vọng giá tăng khiến lạm phát tự duy trì | Để tăng giá cổ phiếu | Để giảm thuế | Để in thêm tiền
+lam-phat-camnang | Năm 1986, lạm phát Việt Nam lên khoảng bao nhiêu? | Khoảng 774% | Khoảng 23% | Khoảng 77% | Khoảng 7,4%
+lam-phat-camnang | Lãi suất thực được tính gần đúng thế nào? | Lãi suất danh nghĩa trừ lạm phát | Lãi suất danh nghĩa cộng lạm phát | Lạm phát chia lãi suất | Lãi suất nhân lạm phát
+lam-phat-camnang | Gửi tiết kiệm 5%/năm khi lạm phát 7% thì lãi suất thực khoảng bao nhiêu? | Âm 2% | Dương 2% | Dương 12% | Bằng 0
+lam-phat-camnang | Nhược điểm của vàng được nêu trong bài là gì? | Không tạo dòng tiền và có thể đi ngang hàng chục năm | Luôn mất giá khi lạm phát cao | Không giữ được giá trị qua thời gian | Không thể mua bán ở Việt Nam
+lam-phat-camnang | Bài xem lá chắn tốt nhất trước lạm phát là gì? | Thu nhập tăng nhanh hơn lạm phát nhờ đầu tư vào năng lực bản thân | Giữ nhiều tiền mặt | Vay lãi thả nổi | Dồn hết vào một tài sản
+ngan-sach-ca-nhan | Nguyên tắc "trả cho mình trước" nghĩa là gì? | Chuyển một phần cố định vào tiết kiệm, đầu tư ngay khi nhận thu nhập rồi mới chi tiêu | Tiêu trước, còn bao nhiêu thì để dành | Trả hết các hóa đơn rồi mới tiết kiệm | Chỉ tiết kiệm khi có thưởng
+ngan-sach-ca-nhan | Nguyên tắc trả cho mình trước được phổ biến qua cuốn sách nào? | Người giàu có nhất thành Babylon | All Your Worth | The Intelligent Investor | The Black Swan
+ngan-sach-ca-nhan | Theo quy tắc 50/30/20, 20% thu nhập sau thuế dành cho gì? | Tiết kiệm và trả nợ | Nhu cầu thiết yếu | Mong muốn, hưởng thụ | Từ thiện
+ngan-sach-ca-nhan | Khi tiền nhà và ăn uống vượt 50% ở thành phố lớn, bài khuyên thế nào? | Xem 50/30/20 là hướng đi, có thể dùng 60/20/20 | Bỏ hẳn việc lập ngân sách | Cắt hết mục tiết kiệm | Vay thêm để giữ đúng 50%
+ngan-sach-ca-nhan | Phương pháp ngân sách nào phù hợp nhất khi đang trả nợ hoặc thu nhập không đều? | Ngân sách từ số 0 | 50/30/20 | Theo hũ | Không cần ngân sách
+ngan-sach-ca-nhan | Ở bước "Điều chỉnh" trong quy trình 30 phút, bài khuyên làm gì? | Chọn đúng một thay đổi cho tháng sau | Thay đổi năm thứ cùng lúc | Ghi chi tiết từng ly trà sữa | Hủy toàn bộ chi tiêu hưởng thụ
+ngan-sach-ca-nhan | Cách chống "lạm phát lối sống" được gợi ý là gì? | Mỗi lần tăng lương, chuyển ít nhất một nửa phần tăng vào tiết kiệm | Tăng chi tiêu theo thu nhập | Mua trả góp 0% | Không nhận tăng lương
+ngan-sach-ca-nhan | Quy tắc nào giúp lọc phần lớn chi tiêu bốc đồng? | Chờ 48 giờ trước khi mua món không thiết yếu | Chỉ mua khi có giảm giá | Mua ngay khi vừa nhận lương | Dùng thẻ tín dụng thay tiền mặt
+ngan-sach-ca-nhan | Vì sao mua trả góp "0%" bị xem là lỗ rò? | Thường kèm phí chuyển đổi hoặc giá gốc cao hơn và khóa trước chi tiêu tương lai | Vì lãi suất luôn trên 30% | Vì bị cấm ở Việt Nam | Vì làm tăng tỉ lệ tiết kiệm
+ngan-sach-ca-nhan | Trong những năm đầu đi làm, chỉ số nào được bài xem là quan trọng nhất? | Tỉ lệ tiết kiệm | Lợi suất đầu tư | Số gói đăng ký | Hạn mức thẻ tín dụng
+dca-camnang | DCA là gì? | Đầu tư một số tiền cố định theo lịch cố định bất kể giá | Đầu tư toàn bộ khi giá xuống đáy | Bán dần khi giá tăng | Vay để mua thêm khi giá giảm
+dca-camnang | Trong ví dụ 4 tháng, giá vốn bình quân DCA là bao nhiêu so với giá trung bình cộng 15.000? | Khoảng 14.118, thấp hơn | Đúng 15.000 | Khoảng 16.000, cao hơn | Khoảng 20.000
+dca-camnang | Vì sao DCA cho giá vốn bình quân thấp hơn giá trung bình cộng? | Cùng số tiền mua được nhiều đơn vị hơn khi giá thấp | Vì phí giao dịch thấp hơn | Vì luôn mua đúng đáy | Vì giá luôn tăng
+dca-camnang | Theo nghiên cứu Vanguard (2012), đầu tư một lần thắng DCA 12 tháng trong khoảng bao nhiêu trường hợp? | Khoảng hai phần ba | Khoảng một phần mười | Khoảng một nửa | Mọi trường hợp
+dca-camnang | Vì sao đầu tư một lần thường thắng DCA với khoản tiền lớn có sẵn? | Thị trường tăng phần lớn thời gian nên tiền chờ càng lâu càng lỡ tăng trưởng | Vì DCA tốn phí cao hơn gấp đôi | Vì DCA bị cấm với quỹ chỉ số | Vì đầu tư một lần luôn mua đúng đáy
+dca-camnang | Bài mô tả vai trò của DCA với khoản tiền lớn có sẵn là gì? | Bảo hiểm tâm lý có chi phí | Cách tối ưu tuyệt đối | Cách loại bỏ mọi rủi ro | Chiến lược đầu cơ ngắn hạn
+dca-camnang | Khi nào DCA KHÔNG cứu được bạn? | Khi tài sản đi xuống vĩnh viễn | Khi mua quỹ chỉ số đa dạng | Khi đầu tư từ thu nhập hằng tháng | Khi thị trường đi ngang
+dca-camnang | Sai lầm phổ biến nhất phá hỏng DCA là gì? | Dừng đúng lúc thị trường giảm | Mua mỗi tháng một lần | Chọn quỹ phí thấp | Cài lệnh tự động
+dca-camnang | Bài khuyên viết quy tắc dừng DCA thế nào? | Chỉ dừng khi mục tiêu hoặc hoàn cảnh tài chính thay đổi | Dừng khi có tin xấu | Dừng khi giá giảm 10% | Dừng mỗi cuối năm
+dca-camnang | Bình quân giá trị (value averaging) khác DCA ở điểm nào? | Đầu tư nhiều hơn khi danh mục giảm, ít hơn khi danh mục tăng để đạt mục tiêu giá trị | Đầu tư đúng một lần duy nhất | Chỉ mua khi giá tăng | Không cần tiền dự phòng
+etf-camnang | Quỹ ETF đầu tiên tại Mỹ (SPDR S&P 500, mã SPY) ra đời năm nào? | 1993 | 1975 | 2014 | 2008
+etf-camnang | Ai thành lập quỹ chỉ số đầu tiên cho nhà đầu tư cá nhân năm 1975? | John Bogle | Warren Buffett | Harry Markowitz | Eugene Fama
+etf-camnang | Khi giá ETF trên sàn cao hơn NAV, thành viên lập quỹ làm gì? | Giao rổ cổ phiếu cho quỹ để nhận chứng chỉ mới rồi bán trên sàn | Mua thêm chứng chỉ trên sàn | Đề nghị quỹ tạm ngừng giao dịch | Không làm gì
+etf-camnang | Cơ chế tạo lập và mua lại giúp ETF đạt điều gì? | Giá ETF bám sát giá trị tài sản ròng (NAV) | Lợi suất luôn cao hơn chỉ số | Không bao giờ giảm giá | Miễn mọi loại phí
+etf-camnang | Trước khi đặt lệnh lớn ở thị trường biến động, nên xem thông tin gì? | NAV tham chiếu (iNAV) do quỹ công bố | Số cổ đông của quỹ | Giá vàng hôm đó | Lịch chia cổ tức
+etf-camnang | Theo bài, thước đo chi phí cuối cùng quan trọng hơn TER là gì? | Sai lệch theo dõi | Phí môi giới | Số mã trong chỉ số | Quy mô quỹ
+etf-camnang | Theo SPIVA, trong khung 15–20 năm, khoảng bao nhiêu quỹ cổ phiếu chủ động tại Mỹ thua chỉ số? | Khoảng 90% | Khoảng 10% | Khoảng 50% | Khoảng 30%
+etf-camnang | Vì sao phần lớn quỹ chủ động thua chỉ số sau phí? | Thị trường gồm toàn chuyên gia cạnh tranh nhau nên trước phí trung bình bằng chỉ số | Vì các nhà quản lý quỹ kém | Vì chỉ số được chọn có lợi | Vì quỹ chủ động không được mua cổ phiếu lớn
+etf-camnang | Quỹ ETF đầu tiên tại Việt Nam là quỹ nào? | VFMVN30 ETF (E1VFVN30), niêm yết năm 2014 | SPDR S&P 500 | VNDiamond ETF năm 2008 | VN100 ETF năm 1993
+etf-camnang | Với người mới, bài ưu tiên ETF mô phỏng kiểu nào? | Mô phỏng vật chất (nắm cổ phiếu thật) | Mô phỏng tổng hợp bằng phái sinh | ETF đòn bẩy | ETF đảo chiều
+etf-camnang | Điều nào đúng về ETF đòn bẩy và ETF đảo chiều? | Thiết kế cho giao dịch ngắn hạn, có thể mất giá trị nhanh khi giữ lâu | Là công cụ tích sản dài hạn tốt nhất | Không bao giờ lệch khỏi chỉ số | Phí thấp nhất thị trường
+quan-tri-rui-ro-camnang | Lỗ 30% cần tăng khoảng bao nhiêu để hòa vốn? | Khoảng 43% | Đúng 30% | Khoảng 25% | Khoảng 100%
+quan-tri-rui-ro-camnang | Theo bài, mục tiêu đầu tiên của quản trị rủi ro là gì? | Tránh mức sụt giảm sâu (drawdown) | Tối đa hóa lợi nhuận mỗi lệnh | Thắng nhiều lần nhất có thể | Giao dịch thường xuyên
+quan-tri-rui-ro-camnang | Một quy ước phổ biến với giao dịch chủ động là rủi ro mỗi vị thế không quá bao nhiêu tổng vốn? | 1–2% | 10–20% | 25% | 50%
+quan-tri-rui-ro-camnang | Tài khoản 500 triệu, rủi ro 1%, mua ở 50.000, cắt lỗ ở 45.000. Khối lượng là bao nhiêu? | 1.000 cổ phiếu | 10.000 cổ phiếu | 100 cổ phiếu | 5.000 cổ phiếu
+quan-tri-rui-ro-camnang | Điều gì quyết định khối lượng vị thế? | Điểm cắt lỗ | Số tiền muốn lãi | Giá cao nhất năm | Lời khuyên trong nhóm chat
+quan-tri-rui-ro-camnang | Điểm cắt lỗ nên đặt ở đâu? | Nơi luận điểm đầu tư bị chứng minh là sai | Luôn ở mức −7% | Ở giá mua | Không cần đặt
+quan-tri-rui-ro-camnang | Với nhà đầu tư dài hạn không dùng lệnh cắt lỗ, nguyên tắc tương đương là gì? | Giới hạn tỉ trọng mỗi cổ phiếu và mỗi ngành | Bình quân giá xuống không giới hạn | Dồn vốn vào mã tốt nhất | Dùng đòn bẩy vừa phải
+quan-tri-rui-ro-camnang | Tỉ lệ thắng 30% với R:R 3:1 cho kỳ vọng thế nào? | Dương, khoảng +0,2R | Âm, khoảng −0,2R | Bằng 0 | Không tính được
+quan-tri-rui-ro-camnang | Vì sao người thắng 70% vẫn có thể thua về dài hạn? | Để lỗ chạy gấp nhiều lần mức lãi | Vì phí quá thấp | Vì thắng quá ít | Vì tuân thủ cắt lỗ
+quan-tri-rui-ro-camnang | Theo tiêu chuẩn Kelly với p = 0,55 và b = 1, tỉ lệ vốn tối ưu là bao nhiêu? | 10% | 55% | 1% | 45%
+quan-tri-rui-ro-camnang | Biến động 10% với đòn bẩy 10 lần có thể dẫn tới điều gì? | Mất toàn bộ vốn | Lỗ 1% | Lãi chắc chắn | Không ảnh hưởng
+quan-tri-rui-ro-camnang | "Gỡ lỗ" trong bài được hiểu là gì? | Tăng quy mô sau khoản lỗ để lấy lại nhanh | Cắt lỗ đúng kế hoạch | Ghi nhật ký rủi ro | Giảm tỉ trọng sau khi lỗ
+tam-ly-camnang | Daniel Kahneman nhận giải Nobel Kinh tế năm nào? | 2002 | 1979 | 1990 | 2017
+tam-ly-camnang | Theo Tversky và Kahneman (1992), nỗi đau mất mát lớn hơn niềm vui được khoảng bao nhiêu lần? | Khoảng 2,25 lần | Bằng nhau | Khoảng 10 lần | Khoảng 0,5 lần
+tam-ly-camnang | Hiệu ứng phân phối (disposition effect) là gì? | Ôm cổ phiếu lỗ quá lâu và bán cổ phiếu lãi quá sớm | Phân bổ vốn đều cho mọi mã | Chia cổ tức đều đặn | Mua theo đám đông
+tam-ly-camnang | Barber và Odean (2000) phát hiện nhóm giao dịch nhiều nhất đạt lợi nhuận ròng bao nhiêu so với thị trường? | Khoảng 11,4% so với 17,9% | Khoảng 25% so với 17,9% | Bằng thị trường | Khoảng 17,9% so với 11,4%
+tam-ly-camnang | Thiên kiến tự tin thái quá dẫn đến hành vi nào? | Giao dịch quá nhiều, làm giảm lợi nhuận ròng | Đầu tư quá ít | Giữ tiền mặt quá lâu | Đa dạng hóa quá mức
+tam-ly-camnang | "Neo giá" phổ biến nhất trong đầu tư là gì? | Giá mua và đỉnh cũ | Lãi suất ngân hàng | Chỉ số CPI | Tỉ giá USD
+tam-ly-camnang | Theo bài, câu hỏi đúng khi đánh giá một mức giá là gì? | Với thông tin hiện tại, giá này hợp lý không? | Tôi đã mua ở giá nào? | Đỉnh cũ là bao nhiêu? | Mọi người đang mua không?
+tam-ly-camnang | Cách chống thiên kiến xác nhận được gợi ý là gì? | Chủ động tìm lập luận mạnh nhất của phía ngược lại và viết điều kiện thừa nhận sai | Chỉ đọc nhóm chat ủng hộ | Theo dõi giá liên tục | Mua thêm khi bị phản bác
+tam-ly-camnang | Thiên kiến gần đây (recency bias) là gì? | Ngoại suy xu hướng gần nhất ra tương lai | Nhớ rõ những khoản lỗ cũ | Ưu tiên cổ phiếu mới niêm yết | Sợ mất mát
+tam-ly-camnang | Quy tắc 24–48 giờ trong hệ thống tự kiểm soát nghĩa là gì? | Không mua bán vì tin nóng trong ngày, chờ ít nhất một đêm | Kiểm tra giá mỗi 24 giờ | Chốt lời sau 48 giờ | Giữ cổ phiếu tối thiểu 2 ngày
+tam-ly-camnang | Vì sao bài nói các thiên kiến phải được chống "bằng hệ thống"? | Vì chúng là sai lầm có hệ thống, dự đoán được | Vì ý chí luôn đủ để chống | Vì chỉ xảy ra với người mới | Vì máy móc không mắc thiên kiến
+nhan-dien-lua-dao-camnang | Theo báo cáo IC3 2024 của FBI, thiệt hại do lừa đảo liên quan tiền mã hóa khoảng bao nhiêu? | Khoảng 9,3 tỷ USD | Khoảng 16,6 tỷ USD | Khoảng 65 tỷ USD | Khoảng 1 tỷ USD
+nhan-dien-lua-dao-camnang | Mô hình Ponzi hoạt động thế nào? | Lấy tiền người đến sau trả cho người đến trước | Kinh doanh chênh lệch tem bưu chính thật | Đầu tư vào quỹ chỉ số | Cho vay có thế chấp
+nhan-dien-lua-dao-camnang | Charles Ponzi hứa lợi nhuận bao nhiêu năm 1920? | 50% sau 45 ngày | 10% mỗi năm | 100% sau một năm | 5% mỗi tháng
+nhan-dien-lua-dao-camnang | Dấu hiệu bất thường nhất trong vụ Madoff là gì? | Gần như không bao giờ có tháng lỗ | Lợi nhuận 50% mỗi tháng | Không có khách hàng | Công khai mọi giao dịch
+nhan-dien-lua-dao-camnang | Madoff bị kết án bao nhiêu năm tù? | 150 năm | 15 năm | 50 năm | 10 năm
+nhan-dien-lua-dao-camnang | Lừa đảo "nuôi heo" thường diễn ra thế nào? | Xây quan hệ thân thiết nhiều tuần, cho rút thử khoản nhỏ, rồi đòi phí khi rút số lớn | Gửi email trúng thưởng một lần | Gọi điện báo nợ thuế | Bán token trên sàn lớn
+nhan-dien-lua-dao-camnang | Dấu hiệu của rug pull là gì? | Đội ngũ ẩn danh, nguồn cung tập trung vài ví, thanh khoản không khóa | Mã hợp đồng được kiểm toán nhiều lần | Đội ngũ công khai danh tính | Token niêm yết trên sàn được cấp phép
+nhan-dien-lua-dao-camnang | Token "honeypot" là gì? | Hợp đồng có mã chặn người mua bán ra | Token có lãi suất cao | Token được bảo hiểm | Token dùng để bỏ phiếu
+nhan-dien-lua-dao-camnang | Lừa đảo "hỗ trợ khôi phục" nhắm vào ai? | Chính những nạn nhân đã bị lừa trước đó | Người chưa từng đầu tư | Các sàn giao dịch lớn | Thợ đào
+nhan-dien-lua-dao-camnang | Theo bài, lừa đảo chủ yếu nhắm vào điều gì? | Cảm xúc: tham, sợ, tin tưởng và áp lực thời gian | Trí thông minh kém | Thiếu tiền | Kiến thức công nghệ
+nhan-dien-lua-dao-camnang | Với tổ chức chứng khoán ở Việt Nam, nên tra giấy phép ở đâu? | Trang của Ủy ban Chứng khoán Nhà nước (ssc.gov.vn) | Trang mạng xã hội của dự án | Nhóm chat đầu tư | Website của người giới thiệu
+nhan-dien-lua-dao-camnang | Nếu đã bị lừa, việc đầu tiên nên làm là gì? | Dừng chuyển thêm tiền, lưu bằng chứng, báo ngân hàng và công an | Trả phí để được "lấy lại tiền" | Nạp thêm để mở khóa tài khoản | Xóa hết tin nhắn
+da-dang-hoa-camnang | Ý tưởng cốt lõi của Markowitz (1952) là gì? | Rủi ro danh mục không bằng trung bình rủi ro từng tài sản vì chúng không biến động hoàn toàn cùng chiều | Nên dồn vốn vào tài sản tốt nhất | Mọi tài sản có cùng rủi ro | Lợi nhuận tăng theo số lượng mã nắm giữ
+da-dang-hoa-camnang | Hệ số tương quan +1 nghĩa là gì? | Hai tài sản luôn biến động cùng chiều | Hai tài sản luôn ngược chiều | Không có quan hệ gì | Một tài sản luôn tăng gấp đôi tài sản kia
+da-dang-hoa-camnang | Vì sao mua mười cổ phiếu ngân hàng không phải đa dạng hóa thật? | Chúng chịu cùng yếu tố rủi ro và có tương quan cao | Vì ngân hàng không trả cổ tức | Vì mười mã là quá ít về số lượng | Vì ngân hàng bị cấm mua
+da-dang-hoa-camnang | Phần lớn lợi ích giảm rủi ro riêng đạt được với khoảng bao nhiêu cổ phiếu nhiều ngành? | Khoảng 20–40 cổ phiếu | 2–3 cổ phiếu | Trên 500 cổ phiếu | Đúng 1 cổ phiếu
+da-dang-hoa-camnang | Loại rủi ro nào không thể đa dạng hóa hết trong cùng một loại tài sản? | Rủi ro hệ thống | Rủi ro riêng của doanh nghiệp | Rủi ro mất hợp đồng | Rủi ro gian lận của một công ty
+da-dang-hoa-camnang | Longin và Solnik (2001) phát hiện điều gì? | Tương quan giữa các thị trường tăng mạnh trong giai đoạn giảm sâu | Tương quan luôn bằng 0 | Đa dạng hóa quốc tế không có tác dụng | Trái phiếu luôn tăng khi cổ phiếu giảm
+da-dang-hoa-camnang | Năm 2022 là ví dụ cho hiện tượng gì? | Cả cổ phiếu và trái phiếu dài hạn cùng giảm khi lãi suất tăng nhanh | Cổ phiếu giảm còn trái phiếu tăng mạnh | Mọi tài sản đều tăng | Lãi suất giảm về 0
+da-dang-hoa-camnang | Theo Brinson, Hood và Beebower (1986), yếu tố nào giải thích khoảng 90% biến động lợi nhuận danh mục? | Phân bổ tài sản | Chọn từng cổ phiếu | Chọn thời điểm | Phí giao dịch
+da-dang-hoa-camnang | Tái cân bằng nghĩa là gì? | Bán bớt phần đã tăng nhiều, mua thêm phần tăng ít để đưa tỉ trọng về mục tiêu | Mua thêm thứ đang tăng mạnh nhất | Bán hết khi thị trường giảm | Đổi toàn bộ danh mục mỗi tháng
+da-dang-hoa-camnang | Tái cân bằng theo ngưỡng được thực hiện khi nào? | Khi một nhóm lệch quá khoảng ±5 điểm phần trăm so với mục tiêu | Mỗi ngày | Khi có tin tức nóng | Khi giá vàng thay đổi
+da-dang-hoa-camnang | Cách tái cân bằng nào giúp giảm phí và thuế? | Dồn dòng tiền mới vào nhóm đang thiếu tỉ trọng | Bán toàn bộ rồi mua lại | Tái cân bằng mỗi tuần | Dùng đòn bẩy
+dau-tu-toan-cau | Thiên lệch quê nhà (home bias) là gì? | Nhà đầu tư nắm phần lớn cổ phiếu ở nước mình, nhiều hơn tỉ trọng của thị trường đó trên thế giới | Chỉ mua bất động sản ở quê | Ưu tiên gửi tiết kiệm | Tránh đầu tư vào doanh nghiệp nhà nước
+dau-tu-toan-cau | Nguy cơ chính của thiên lệch quê nhà là gì? | Tài sản, thu nhập và công việc cùng phụ thuộc một nền kinh tế | Phí giao dịch quá cao | Không được nhận cổ tức | Thuế quá thấp
+dau-tu-toan-cau | Thị trường Mỹ chiếm khoảng bao nhiêu giá trị vốn hóa cổ phiếu toàn cầu theo bài? | Khoảng 60% | Khoảng 10% | Khoảng 90% | Khoảng 25%
+dau-tu-toan-cau | Việt Nam được xếp vào nhóm thị trường nào trong nhiều bộ chỉ số quốc tế? | Thị trường cận biên | Thị trường phát triển | Thị trường mới nổi lớn nhất | Không được xếp hạng
+dau-tu-toan-cau | Cổ phiếu Mỹ tăng 8% và USD tăng 3% so với VND, nhà đầu tư Việt lãi khoảng bao nhiêu tính bằng VND? | Khoảng 11% | Khoảng 5% | Khoảng 8% | Khoảng 3%
+dau-tu-toan-cau | Nếu cổ phiếu tăng 8% nhưng USD giảm 5% so với VND thì lợi nhuận tính bằng VND còn khoảng bao nhiêu? | Khoảng 3% | Khoảng 13% | Khoảng 8% | Lỗ 5%
+dau-tu-toan-cau | Lưu ý quan trọng khi mở tài khoản môi giới nước ngoài là gì? | Tìm hiểu kỹ quy định quản lý ngoại hối và đầu tư ra nước ngoài của Việt Nam | Không cần quan tâm pháp lý | Chỉ cần có thẻ tín dụng | Dùng sàn crypto thay thế
+dau-tu-toan-cau | Điều nào đúng về cổ phiếu token hóa trên sàn crypto? | Không phải cổ phiếu gốc, có rủi ro đối tác và pháp lý | Là cổ phiếu gốc được bảo hộ đầy đủ | Không bao giờ lệch giá | Chỉ giao dịch trong giờ hành chính
+dau-tu-toan-cau | Bước đầu tiên hợp lý trước khi đầu tư quốc tế là gì? | Xây xong nền tảng trong nước: quỹ khẩn cấp và danh mục lõi phí thấp | Mua ngay vài cổ phiếu nổi tiếng của Mỹ | Chuyển toàn bộ tài sản ra nước ngoài | Vay ngoại tệ để đầu tư
+dau-tu-toan-cau | Với phần đầu tư quốc tế, bài ưu tiên loại sản phẩm nào? | Quỹ chỉ số toàn cầu đa dạng, phí thấp | Vài cổ phiếu công nghệ nổi tiếng | Cổ phiếu token hóa đòn bẩy | Quỹ đóng phí cao

@@ -1,0 +1,47 @@
+# format: doc_id | question | CORRECT ANSWER | wrong 1 | wrong 2 | wrong 3
+quy-tac-cot-loi | According to the document, what is the main role of investing rules? | Limit the damage when you are wrong and keep you in the game long enough for compounding to work | Guarantee steady returns every year | Help you buy exactly at the bottom | Help you avoid every mistake
+quy-tac-cot-loi | For volatile assets like stocks, what time horizon is usually mentioned for the money invested? | Five years or more | Less than six months | Exactly one year | Two to three months
+quy-tac-cot-loi | How large is a typical emergency fund? | Three to six months of essential expenses | One week of income | Twelve months of investment profits | All the money you have invested
+quy-tac-cot-loi | Why build an emergency fund before investing? | So you do not have to sell investments when an unexpected cost appears | To have more money to buy when prices rise | To make leverage safer | To pay trading fees
+quy-tac-cot-loi | According to the document, what is the only certain outcome in investing? | Costs | Returns | Dividends | Price gains
+quy-tac-cot-loi | What does the document advise about leverage? | Avoid it until you have lived through a downturn | Use it when the market is rising | Use it to win back losses fast | Leverage reduces risk
+quy-tac-cot-loi | How should you review your portfolio? | On a schedule, every quarter or half year | Check prices many times a day | Only when there is hot news | Whenever you feel anxious
+quy-tac-cot-loi | The first three rules in the list protect you from what? | Being forced to sell | Your own emotions | High trading fees | Inflation
+quy-tac-cot-loi | What is the most common way to turn a temporary decline into a real loss? | Panic selling | Diversifying | Keeping an emergency fund | Writing an investment plan
+phan-bo-von | What is a better question than "what should I buy?" when allocating capital? | What is this money for, and when will I need it? | Which ticker is rising fastest? | Who is making the most money? | Which exchange has the lowest fees?
+phan-bo-von | What does "risk capacity" describe? | How much your financial situation allows you to lose | How much you can bear psychologically | Your expected yearly return | How many stocks you own
+phan-bo-von | When risk capacity and risk tolerance differ, which should you use? | The lower of the two | The higher of the two | The average of the two | Whatever a spreadsheet suggests
+phan-bo-von | When do you really learn your risk tolerance? | After living through a decline | When filling in a questionnaire | When the market is rising | When opening an account
+phan-bo-von | In the three-bucket framework, which bucket holds stocks and volatile assets? | The long-term growth bucket | The safety and liquidity bucket | The medium-term goals bucket | All three equally
+phan-bo-von | What horizon is the "medium-term goals" bucket for? | About 1 to 5 years | Under 1 month | Over 20 years | No horizon
+phan-bo-von | Which example of platform risk does the document give? | The FTX collapse in November 2022 | The 1929 crash | The tulip bubble | LTCM in 1998
+phan-bo-von | According to the research cited, what drives portfolio volatility more than picking individual stocks? | How you split money across asset classes | The time of day you trade | How often you check prices | The name of your broker
+phan-bo-von | How often should a one-page investment policy say you will review it? | Every quarter or half year | Every hour | Whenever there is news | Once every ten years
+dong-tien-dinh-ky | In the cash flow priority order, what comes before long-term investing? | Emergency fund and paying off high-interest debt | Buying high-risk assets | Discretionary spending | Buying more when prices rise
+dong-tien-dinh-ky | Why is paying off high-interest debt a priority? | It is like earning a guaranteed return | Debt disappears on its own | Banks require it | Investing always loses
+dong-tien-dinh-ky | What is dollar-cost averaging (DCA)? | Investing a fixed amount at fixed intervals regardless of price | Buying only after big drops | Buying everything at once at a good price | Borrowing to buy every month
+dong-tien-dinh-ky | According to the document, what is the main strength of DCA? | Behavioral: no need to time the market, and it builds a habit | It always makes a profit | It always beats lump-sum investing | It removes the need to diversify
+dong-tien-dinh-ky | In long rising markets, what do many studies show? | Investing a lump sum at the start usually does better | DCA always wins | You should not invest | You should use leverage
+dong-tien-dinh-ky | A 60/40 target portfolio drifts to 70/30. What does rebalancing mean? | Sell some of what rose and add to the rest to return to 60/40 | Buy more of what is rising | Keep 70/30 | Sell all stocks
+dong-tien-dinh-ky | What is the main purpose of rebalancing? | Keep portfolio risk in line with the plan | Always produce higher returns | Catch the market top | Reduce the number of assets
+dong-tien-dinh-ky | To reduce fees and taxes when rebalancing, what should you prefer? | Use new cash flow before selling | Sell everything and buy back | Borrow to buy | Rebalance every day
+dong-tien-dinh-ky | What does threshold rebalancing mean? | Rebalance when an asset class drifts beyond a set band from target | Rebalance after bad news | Rebalance when prices hit bottom | Never rebalance
+dong-tien-dinh-ky | What money should fund DCA? | Genuine surplus cash flow, not the safety bucket | The emergency fund | Borrowed money | Money needed in the next 3 months
+rui-ro-sut-giam | According to the document, what is real risk? | Permanent loss of capital, or being forced to sell at the bottom | Daily price swings | A sideways market | A lack of news
+rui-ro-sut-giam | After a 50% drop, how much must you gain to break even? | 100% | 50% | 25% | 75%
+rui-ro-sut-giam | After a 20% drop, how much must you gain to break even? | 25% | 20% | 15% | 40%
+rui-ro-sut-giam | What is the formula for the gain needed to recover from an L% drop? | L divided by (100 minus L), times 100 | L times 2 | 100 minus L | L divided by 100
+rui-ro-sut-giam | Capital 100 million VND, willing to lose 1%, invalidation 10% below entry. What is the maximum position size? | 10 million VND | 1 million VND | 20 million VND | 100 million VND
+rui-ro-sut-giam | If invalidation is only 5% below entry (100 million capital, 1% risk), the position can be how large? | 20 million VND | 5 million VND | 10 million VND | 50 million VND
+rui-ro-sut-giam | What happens to diversification in a crisis? | Many assets tend to fall together, so it works less well than expected | It removes all risk | Assets always move opposite each other | Nothing changes
+rui-ro-sut-giam | What does the document say about averaging down? | Do not average down just to "get even"; only add if the thesis still holds | Always average down | Average down with borrowed money | Averaging down guarantees breaking even
+rui-ro-sut-giam | How should you treat an asset's historical maximum drawdown? | As a minimum, not a limit | As the worst that can ever happen | As unimportant | As a profit target
+khi-khung-hoang | How much did the S&P 500 fall in the 2007-2009 crisis? | About -57% | About -10% | About -89% | About -34%
+khi-khung-hoang | When did the S&P 500 regain its peak after the Feb-Mar 2020 drop? | Around August 2020 | Around 2030 | Around 2015 | Around 1954
+khi-khung-hoang | After the 2000-2002 crash, how long did the Nasdaq Composite take to regain its peak? | Until around 2015 | A few weeks | Until 2003 | It never recovered
+khi-khung-hoang | What is the lesson from the table of crises? | Some recover in months, others take decades, and nobody knows in advance | Every crisis recovers within a year | Crises can be predicted precisely | Markets never recover
+khi-khung-hoang | Before a crisis, money needed within what period should sit in safe assets? | 12 to 24 months | 1 week | 10 years | None
+khi-khung-hoang | What should you do first when the market falls hard? | Pause, and make no big decision the same day | Sell everything at once | Borrow to buy more | Move everything into one asset
+khi-khung-hoang | If you want to buy more during a crisis, what does the document advise? | Buy in several steps from reserved cash, not all at once, no borrowing | Go all in when you see the bottom | Take a bank loan to buy | Use the emergency fund
+khi-khung-hoang | After a crisis, what does it mean if you nearly panic-sold? | Your portfolio carried more risk than you can really bear | You did the right thing | You should add leverage | The market will not fall again
+khi-khung-hoang | Does a price drop mean your investment thesis is wrong? | No; check whether your reasons for buying still hold | Yes, always | Yes, if it falls more than 5% | The thesis does not matter

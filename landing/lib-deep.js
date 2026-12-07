@@ -192,7 +192,7 @@
       { vi: "Tiền mặt mất sức mua đều đặn; cổ phiếu chất lượng và tài sản thực thường bảo vệ tốt hơn trong dài hạn nhưng biến động.", en: "Cash steadily loses purchasing power; quality equities and real assets usually protect better long term but are volatile." },
     ],
     src: [
-      { t: "Cục Thống kê (NSO, 01/2026). Chỉ số giá tiêu dùng, chỉ số giá vàng và chỉ số giá đô la Mỹ tháng 12, quý IV và năm 2025", u: "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/01/chi-so-gia-tieu-dung-chi-so-gia-vang-va-chi-so-gia-do-la-my-thang-muoi-hai-quy-iv-va-nam-2025/" },
+      { t: "Cục Thống kê (NSO, 01/2026). Chỉ số giá tiêu dùng, chỉ số giá vàng và chỉ số giá đô la Mỹ tháng 12, quý IV và năm 2025", en: "Vietnam National Statistics Office (NSO, 01/2026). CPI, gold price index and USD price index for December, Q4 and full-year 2025", u: "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/01/chi-so-gia-tieu-dung-chi-so-gia-vang-va-chi-so-gia-do-la-my-thang-muoi-hai-quy-iv-va-nam-2025/" },
       { t: "IMF Finance & Development. Back to Basics: Inflation: Prices on the Rise", u: "https://www.imf.org/en/Publications/fandd/issues/Series/Back-to-Basics/Inflation" },
       { t: "Friedman, M. (1970). The Counter-Revolution in Monetary Theory. Institute of Economic Affairs" },
       { t: "Fisher, I. (1930). The Theory of Interest. Macmillan" },
@@ -304,7 +304,7 @@
     src: [
       { t: "Vanguard Research (2012). Dollar-cost averaging just means taking risk later", u: "https://corporate.vanguard.com/content/dam/corp/research/pdf/lump_sum_vs_cost_averaging.pdf" },
       { t: "Vanguard Research. Cost averaging: Invest now or temporarily hold your cash?", u: "https://corporate.vanguard.com/content/dam/corp/research/pdf/cost_averaging_invest_now_or_temporarily_hold_your_cash.pdf" },
-      { t: "Edleson, M. E. (1991, tái bản 2006). Value Averaging: The Safe and Easy Strategy for Higher Investment Returns. Wiley" },
+      { t: "Edleson, M. E. (1991, tái bản 2006). Value Averaging: The Safe and Easy Strategy for Higher Investment Returns. Wiley", en: "Edleson, M. E. (1991, reissued 2006). Value Averaging: The Safe and Easy Strategy for Higher Investment Returns. Wiley" },
     ],
   },
 
@@ -363,7 +363,7 @@
       { t: "S&P Dow Jones Indices. SPIVA Scorecards", u: "https://www.spglobal.com/spdji/en/research-insights/spiva/" },
       { t: "Bogle, J. C. (2017). The Little Book of Common Sense Investing. Wiley" },
       { t: "U.S. SEC / Investor.gov. Exchange-Traded Funds (ETFs)", u: "https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-2" },
-      { t: "Sở Giao dịch Chứng khoán TP.HCM (HOSE). Danh mục chứng chỉ quỹ ETF niêm yết", u: "https://www.hsx.vn" },
+      { t: "Sở Giao dịch Chứng khoán TP.HCM (HOSE). Danh mục chứng chỉ quỹ ETF niêm yết", en: "Ho Chi Minh City Stock Exchange (HOSE). List of listed ETFs", u: "https://www.hsx.vn" },
     ],
   }
 );

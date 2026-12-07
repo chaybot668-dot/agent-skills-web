@@ -1,0 +1,59 @@
+# format: doc_id | question | CORRECT ANSWER | wrong 1 | wrong 2 | wrong 3
+tam-ly-dau-tu | The pain of a loss is usually estimated to be how much stronger than the joy of an equal gain? | About twice as strong | Equal | Ten times | Only half
+tam-ly-dau-tu | How does the document suggest fighting FOMO and herding? | Wait 48 hours and write your thesis before buying | Buy now before you miss out | Ask the group chat | Borrow to buy more
+tam-ly-dau-tu | What bias is "anchoring"? | Using your purchase price or an old peak as the reference | Reading only news that agrees with you | Trading too much | Buying because others buy
+tam-ly-dau-tu | Which question helps fight anchoring? | If I had cash today, would I buy this asset at this price? | What did I originally pay? | What was the old peak? | Who is buying the most?
+tam-ly-dau-tu | What is confirmation bias? | Reading only information that supports your view | Underestimating your own ability | Fear of missing out | Clinging to an old price
+tam-ly-dau-tu | How do you fight the sunk cost bias? | Look only forward: is the thesis still valid today? | Buy more because you already spent a lot | Hold forever to get even | Never sell
+tam-ly-dau-tu | According to the document, how should you fight biases? | With rules and systems, not willpower | By trying harder | By checking prices more often | They cannot be fought
+tam-ly-dau-tu | What could "adding friction to impulsive decisions" look like? | Waiting overnight and removing the trading app from your home screen | Turning on constant price alerts | Trading faster | Using leverage
+nhan-dien-lua-dao | Which warning sign of fraud is mentioned? | Promises of high or "guaranteed" returns | A license you can verify | Clear risk disclosure | Easy withdrawals
+nhan-dien-lua-dao | How does a Ponzi scheme work? | It pays earlier investors with money from new investors | It invests in index funds | It makes secured loans | It sells real goods
+nhan-dien-lua-dao | In what year was the Madoff fraud uncovered? | 2008 | 1998 | 2020 | 1929
+nhan-dien-lua-dao | Being asked to pay extra "fees" or "taxes" to withdraw is a sign of what? | A very common sign of a fake platform | A normal process | A special offer | A security measure
+nhan-dien-lua-dao | How should you check a platform's license? | Look it up yourself in the regulator's register, not via a link the inviter sent | Click the link the inviter sent | Ask the platform itself | Trust a screenshot of the license
+nhan-dien-lua-dao | Before sending a lot of money, what does the document suggest testing? | Withdraw a small amount and watch for blocks or extra fees | Deposit double for a bonus | Share your password for support | Invite more friends
+nhan-dien-lua-dao | Which information must you NEVER share with anyone? | Passwords, verification codes, wallet recovery phrases | The name of your exchange | Trading fee levels | The name of an index fund
+nhan-dien-lua-dao | If you suspect you have been scammed, what should you do first? | Stop sending money immediately and keep messages and records | Pay more fees to withdraw | Delete all messages | Wait a few more months
+nhan-dien-lua-dao | According to the document, what do scammers exploit? | Trust, urgency and the wish to escape hardship | The victim's lack of intelligence | Low trading fees | International law
+an-toan-tai-san-so | What are the two groups of risk when holding assets on an exchange? | Third-party risk and personal risk | Inflation and interest rate risk | Weather and pandemic risk | Tax and fee risk
+an-toan-tai-san-so | Why avoid SMS two-factor authentication when other options exist? | Your SIM can be hijacked | SMS costs money | SMS is too slow | Exchanges do not support it
+an-toan-tai-san-so | How should passwords be used? | Long, unique for each service, stored in a password manager | One easy password everywhere | Posted on social media | Your birthday
+an-toan-tai-san-so | What is the limit of an exchange's proof of reserves? | It is only part of the picture unless it also shows liabilities | It guarantees the exchange never fails | It means nothing | It replaces a license
+an-toan-tai-san-so | Which event showed that keeping everything with one custodian is a real risk? | The FTX collapse in November 2022 | The Bitcoin pizza purchase in 2010 | Black Monday 1987 | The tulip bubble
+an-toan-tai-san-so | What is true about self-custody? | Responsibility shifts to you: lose the recovery phrase and nobody can help | The exchange keeps your recovery phrase | It needs no safekeeping | It is always safer in every case
+an-toan-tai-san-so | What is the simple rule for how much to keep on an exchange? | Only an amount you could wait a long time for, or lose, without affecting your life | Everything, for convenience | As much as possible | Your emergency fund
+an-toan-tai-san-so | How should you open an exchange? | Through the official app or a link you saved yourself | Through a link in an ad | Through a link a stranger sent | Through any first search result
+bat-dau-dau-tu | What is the first step in the seven-step path? | Define your goals and time horizon | Buy a rising stock | Open a leveraged account | Follow a group chat
+bat-dau-dau-tu | What does "strengthening your financial base" include? | Emergency fund, paying off high-interest debt, basic insurance | Borrowing to invest | Buying many tickers at once | Checking prices every hour
+bat-dau-dau-tu | How much money do you need to start? | There is no magic number; start with a small amount you can afford to lose | At least 1 billion VND | All your savings | You must borrow more
+bat-dau-dau-tu | With a small investment, what should you watch out for? | Fixed fees can take a large share | Fees do not matter | Use leverage | Invest it all at once
+bat-dau-dau-tu | Which is a good reason to sell? | Your investment thesis turned out wrong | The price is falling | The price is rising | Others are selling
+bat-dau-dau-tu | Should you put all your money into one good opportunity? | No, because one mistake could wreck the portfolio | Yes, if you feel sure | Yes, if friends do it too | Yes, when the market is rising
+bat-dau-dau-tu | When seeking advice, what should you ask the adviser? | How they get paid | What car they drive | How many followers they have | How many hours a day they invest
+bat-dau-dau-tu | Should you invest or pay off debt first? | High-interest debt should usually be paid first | Always invest first | Never pay off debt | Borrow more to invest
+bat-dau-dau-tu | If you try crypto or tokenized stocks, what does the document advise? | Use only a small part of the growth bucket, money you can afford to lose | Put in all your capital | Use the emergency fund | Use high leverage
+xstocks-okx | On what date was the xStocks screening table built? | 14/11/2026 | 01/01/2026 | 20/04/2020 | 10/03/2000
+xstocks-okx | From 181 xStocks tokens, after removing ETFs, preferred shares and unlisted tickers, how many stocks were scored? | 147 | 181 | 62 | 28
+xstocks-okx | Which tickers make up Basket A? | Those scoring 50 or more and not flagged "avoid" | Those under 40 points | Those with two or more red flags | All semiconductor tickers
+xstocks-okx | Which factor has the largest weight in the scoring? | Valuation, 30% | Cash flow, 10% | Growth, 15% | Financial health, 20%
+xstocks-okx | What does a "52W position" of 100% mean? | The price is at the top of its 52-week range | The price is at its 52-week low | Revenue grew 100% | The maximum score
+xstocks-okx | What does the score in the table mean? | A relative ranking by formula, not a price forecast | Next year's price forecast | A buy recommendation | A guaranteed return
+xstocks-okx | Why do memory and storage stocks score high yet need caution? | Forecast earnings are at a cyclical peak, so they may be a "value trap" | They have no data | They are ETFs | They were delisted from OKX
+xstocks-okx | How does an xStocks token differ from the underlying share? | Its price can drift when US markets are closed, and holder rights are not verified | It is identical to the share | It always pays double dividends | Its list never changes
+xstocks-okx | How does the document suggest using the table? | As a first screen to decide which companies to study closely | As a list to buy now | As a price forecast | As a daily trading signal
+cung-va-cau | When many people want to buy and there is little supply, what usually happens to price? | It rises | It falls | It stays flat | It goes to zero
+cung-va-cau | How did the 1973 oil embargo change oil prices? | They nearly quadrupled within months | They halved | No change | Minus 37.63 USD
+cung-va-cau | Where did the May WTI oil contract settle on 20/4/2020? | Minus 37.63 USD a barrel | 12 USD a barrel | 100 USD a barrel | 3 USD a barrel
+cung-va-cau | Why did oil prices go negative in 2020? | Demand collapsed in the pandemic while storage was nearly full | An oil embargo | The Yom Kippur War | A severe oil shortage
+cung-va-cau | What do very high prices usually lead to? | More supply and less demand | Less supply | Ever-rising demand | No effect
+cung-va-cau | The 1973 embargo pushed oil from about 3 USD to about how much a barrel? | About 12 USD | About 100 USD | About 4 USD | About 50 USD
+cung-va-cau | When an asset rises only because people pour money in while supply is fixed, what should you ask? | Whether that demand is durable | Whether to borrow more | Whether to short it now | Whether anyone is profiting
+chi-phi-co-hoi | What is opportunity cost? | The value of the option you give up when you choose another | A trading fee | Tax owed | The bank interest rate
+chi-phi-co-hoi | In 2010, how many bitcoin did Laszlo Hanyecz pay for two pizzas? | 10,000 bitcoin | 100 bitcoin | 1 bitcoin | 1,000,000 bitcoin
+chi-phi-co-hoi | At the time, the bitcoin paid for the pizzas was worth about how much? | About 41 USD | About 41 million USD | About 4,100 USD | About 1 USD
+chi-phi-co-hoi | According to the document, what is opportunity cost in its proper sense? | What you compare before choosing, not regret after you know the outcome | Regret after you know the outcome | A reason to chase rising assets | A hidden exchange fee
+chi-phi-co-hoi | Does holding idle cash have an opportunity cost? | Yes, plus inflation erodes its purchasing power | No, cash is always safe | No, because there are no fees | Only when rates are negative
+chi-phi-co-hoi | How are high fees described? | A hidden opportunity cost | Profit | Savings | Unimportant
+chi-phi-co-hoi | What does the document warn against using opportunity cost for? | Justifying chasing whatever is rising | Comparing options | Planning | Calculating fees
+tam-ly-dau-tu | According to the document, where do most investing mistakes come from? | How the brain processes risk and loss | Lack of information | Trading fees | Lack of capital
