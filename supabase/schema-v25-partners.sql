@@ -301,7 +301,7 @@ begin
     'paid_net', coalesce((select sum(net) from public.partner_payouts where partner_id = me and status = 'paid'), 0),
     'recent', coalesce((select jsonb_agg(x order by x.created_at desc) from (select created_at, item, buyer_hint, base_vnd, rate_pct, amount_vnd, status, source
                          from public.partner_commissions where partner_id = me order by created_at desc limit 30) x), '[]'),
-    'payouts', coalesce((select jsonb_agg(y order by y.created_at desc) from (select period, gross, tax, net, status, transfer_ref, paid_at, created_at
+    'payouts', coalesce((select jsonb_agg(y order by y.created_at desc) from (select id, period, gross, tax, net, status, transfer_ref, receipt_path, paid_at, created_at
                          from public.partner_payouts where partner_id = me and status <> 'cancelled' order by created_at desc limit 24) y), '[]'));
   return res;
 end $$;
@@ -416,6 +416,33 @@ begin
 end $$;
 revoke all on function public.partner_admin_cancel(bigint) from public, anon;
 grant execute on function public.partner_admin_cancel(bigint) to authenticated;
+
+
+-- ===== Ảnh bill chuyển khoản (kho riêng tư: chỉ ADMIN và đúng đối tác đó xem được) =====
+alter table public.partner_payouts add column if not exists receipt_path text;
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('partner-receipts', 'partner-receipts', false, 5242880, array['image/jpeg','image/png','image/webp','application/pdf'])
+on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+drop policy if exists "receipts_admin_all" on storage.objects;
+create policy "receipts_admin_all" on storage.objects for all to authenticated
+  using (bucket_id = 'partner-receipts' and public.is_admin()) with check (bucket_id = 'partner-receipts' and public.is_admin());
+drop policy if exists "receipts_partner_read" on storage.objects;
+create policy "receipts_partner_read" on storage.objects for select to authenticated
+  using (bucket_id = 'partner-receipts' and (storage.foldername(name))[1] = auth.uid()::text);
+
+create or replace function public.partner_admin_receipt(p_id bigint, p_path text) returns text
+language plpgsql security definer set search_path = public as $$
+declare pid uuid;
+begin
+  if not public.is_admin() then raise exception 'forbidden'; end if;
+  select partner_id into pid from public.partner_payouts where id = p_id and status in ('ready','paid');
+  if pid is null then return 'not_found'; end if;
+  if p_path is not null and split_part(p_path, '/', 1) <> pid::text then return 'bad_path'; end if;   -- ảnh phải nằm trong thư mục của đúng đối tác
+  update public.partner_payouts set receipt_path = p_path where id = p_id;
+  return 'ok';
+end $$;
+revoke all on function public.partner_admin_receipt(bigint, text) from public, anon;
+grant execute on function public.partner_admin_receipt(bigint, text) to authenticated;
 
 -- Kiểm tra
 select (select count(*) from public.partners) as partners, (select tiers from public.partner_settings where id = 1) as tiers;

@@ -117,3 +117,4 @@
 .pt-gate p{margin:0;color:var(--pt-tx);line-height:1.6}
 #ptApply>*+*{margin-top:12px}
 @media(max-width:640px){.pt-tbl{display:block;overflow-x:auto;white-space:nowrap}.pt-money{grid-template-columns:1fr}.pt-money div{display:flex;justify-content:space-between;align-items:center}.pt-money b{margin:0;font-size:.95rem}.pt-kpi span{font-size:.7rem}}
+.pt-mini{margin-top:6px;padding:4px 10px;border-radius:8px;border:1px solid rgba(233,180,76,.45);background:transparent;color:var(--pg2);font:600 .72rem/1 var(--sans);cursor:pointer}
