@@ -169,6 +169,27 @@ await scenario("Academy mua bằng mã giảm giá chỉ trả 2.074.000 đ: bù
   const exp = Math.floor(2074000 * 300 / 365 / 1000) * 1000;
   s("Nếu tính theo giá niêm yết sẽ là", vnd(CREDIT)); s("Máy chủ tính theo tiền thật", vnd(r.json.credit)); assert.equal(r.json.credit, exp);
 });
+for (const [item, paid, days, name] of [["y1", 688000, 365, "12 tháng"], ["m6", 568000, 183, "6 tháng"], ["m3", 249000, 90, "3 tháng"]]) {
+  await scenario(`Academy ${name} mua bằng mã TUHAOVIETNAM (${vnd(paid)}): bù theo ${vnd(paid)}, không theo giá gốc`, async (s) => {
+    const listP = { y1: 2574000, m6: 1794000, m3: 1014000 }[item];
+    const d = base({ orders: [{ order_code: 21, user_id: "u1", item, amount: paid, list_amount: listP, discount: listP - paid, voucher_code: "TUHAOVIETNAM", status: "PAID", paid_at: iso(NOW - 10 * DAY), created_at: iso(NOW - 10 * DAY) }], entitlements: [{ user_id: "u1", product_id: "plan-all", expires_at: iso(NOW + (days - 10) * DAY) }] });
+    const r = await call(d, { item: "sp1" }); const want = Math.floor(paid * (days - 10) / days / 1000) * 1000, wrong = Math.floor(listP * (days - 10) / days / 1000) * 1000;
+    s("Giá gốc gói", vnd(listP)); s("Khách thực trả", vnd(paid)); s("Nếu tính sai theo giá gốc", vnd(wrong) + " (Sếp mất " + vnd(wrong - want) + ")"); s("Máy chủ trừ", vnd(r.json.credit)); s("Khách trả Supreme", vnd(r.json.amount));
+    assert.equal(r.json.credit, want);
+  });
+}
+await scenario("Mã giảm giá tạo sau này (ví dụ giảm còn 399.000 đ): tự tính theo tiền thật, không cần sửa code", async (s) => {
+  const d = base({ orders: [{ order_code: 22, user_id: "u1", item: "y1", amount: 399000, list_amount: 2574000, discount: 2175000, voucher_code: "MAMOI", status: "PAID", paid_at: iso(NOW), created_at: iso(NOW) }], entitlements: [{ user_id: "u1", product_id: "plan-all", expires_at: iso(NOW + 365 * DAY) }] });
+  const r = await call(d, { item: "sp1" }); s("Khách thực trả Academy", vnd(399000)); s("Máy chủ trừ", vnd(r.json.credit) + " (làm tròn xuống, vài giây đã dùng)"); assert.ok(r.json.credit <= 399000 && r.json.credit >= 398000);
+});
+await scenario("Dữ liệu đơn bất thường (số tiền ghi cao hơn giá sau giảm): lấy số nhỏ hơn", async (s) => {
+  const d = base({ orders: [{ order_code: 23, user_id: "u1", item: "y1", amount: 2574000, list_amount: 2574000, discount: 1886000, status: "PAID", paid_at: iso(NOW), created_at: iso(NOW) }], entitlements: [{ user_id: "u1", product_id: "plan-all", expires_at: iso(NOW + 365 * DAY) }] });
+  const r = await call(d, { item: "sp1" }); s("amount ghi", vnd(2574000)); s("Giá trước giảm − giảm", vnd(688000)); s("Máy chủ trừ", vnd(r.json.credit)); assert.ok(r.json.credit <= 688000 && r.json.credit >= 687000);
+});
+await scenario("Mua Academy 12 tháng bằng TUHAOVIETNAM rồi nâng cấp ngay: khách chỉ được trừ đúng 688.000 đ đã trả", async (s) => {
+  const d = base({ orders: [{ order_code: 24, user_id: "u1", item: "y1", amount: 688000, list_amount: 2574000, discount: 1886000, status: "PAID", paid_at: iso(NOW), created_at: iso(NOW) }], entitlements: [{ user_id: "u1", product_id: "plan-all", expires_at: iso(NOW + 365 * DAY) }] });
+  const r = await call(d, { item: "sp1" }); s("Được trừ", vnd(r.json.credit)); s("Tổng khách bỏ ra", vnd(688000 + r.json.amount) + " (không thấp hơn giá Supreme " + vnd(12168000) + ")"); assert.ok(688000 + r.json.amount >= 12168000);
+});
 await scenario("Academy được tặng hoặc ADMIN cấp tay (không có đơn trả tiền): không quy ra tiền", async (s) => {
   const d = base({ entitlements: [{ user_id: "u1", product_id: "plan-all", source: "manual", expires_at: iso(NOW + 200 * DAY) }] }); const r = await call(d, { item: "sp1" });
   s("Academy còn", "200 ngày (cấp tay)"); s("Bù trừ", vnd(r.json.credit)); assert.equal(r.json.credit, 0);

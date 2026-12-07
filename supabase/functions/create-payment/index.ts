@@ -96,7 +96,7 @@ export function checkVoucher(v: Voucher | null | undefined, ctx: { item: string;
 // Giá trị còn lại của Academy = với từng đơn Academy đã trả: (số tiền THỰC TRẢ / số ngày của gói) x số ngày CHƯA DÙNG.
 // Các đơn nối tiếp nhau (gia hạn cộng dồn) nên dựng lại dòng thời gian NGƯỢC từ ngày hết hạn hiện tại: đơn mới nhất là đoạn cuối.
 // Phần thời hạn không đến từ đơn trả tiền (tặng, cấp tay) không được quy ra tiền. Làm tròn XUỐNG tới 1.000 đ.
-export type AcadOrder = { item: string; amount: number; currency?: string | null; paid_at: string };
+export type AcadOrder = { item: string; amount: number; currency?: string | null; paid_at: string; list_amount?: number | null; discount?: number | null };
 export type AcadCredit = { amount: number; days: number; left: number };
 export function academyCredit(orders: AcadOrder[], expiresAt: string | null | undefined, now: number, usdRate: number): AcadCredit {
   const none = { amount: 0, days: 0, left: 0 };
@@ -111,7 +111,12 @@ export function academyCredit(orders: AcadOrder[], expiresAt: string | null | un
     if (!(end > now)) break;
     const span = PLAN_DAYS[o.item] * 864e5, start = end - span;
     const rem = Math.max(0, end - Math.max(start, now));
-    const vnd = String(o.currency || "VND").toUpperCase() === "USD" ? Number(o.amount) * usdRate : Number(o.amount);
+    // Số tiền THỰC TRẢ (đã trừ mọi mã giảm giá: TUHAOVIETNAM, mã thử thách, mã đối tác, mã tạo sau này...). Không bao giờ dùng giá niêm yết.
+    // Chốt chặn thêm: không vượt quá (giá trước giảm - số tiền giảm) nếu đơn có ghi hai số này.
+    let paid = Number(o.amount);
+    const la = Number(o.list_amount), dc = Number(o.discount) || 0;
+    if (la > 0 && la - dc > 0) paid = Math.min(paid, la - dc);
+    const vnd = String(o.currency || "VND").toUpperCase() === "USD" ? paid * usdRate : paid;
     if (rem > 0 && vnd > 0) { value += (vnd * rem) / span; covered += rem; }
     end = start;
   }
@@ -225,7 +230,7 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
         const { data: lastSp } = await admin.from("orders").select("paid_at").eq("user_id", user.id).eq("status", "PAID").in("item", Object.keys(SP_DAYS)).order("paid_at", { ascending: false }).limit(1);
         const { data: mem } = await admin.from("supreme_members").select("updated_at").eq("user_id", user.id).maybeSingle();
         const cut = Math.max(lastSp && lastSp[0]?.paid_at ? new Date(lastSp[0].paid_at).getTime() : 0, mem?.updated_at ? new Date(mem.updated_at).getTime() : 0);
-        let q = admin.from("orders").select("item,amount,currency,paid_at").eq("user_id", user.id).eq("status", "PAID").in("item", Object.keys(PLAN_DAYS));
+        let q = admin.from("orders").select("item,amount,currency,paid_at,list_amount,discount").eq("user_id", user.id).eq("status", "PAID").in("item", Object.keys(PLAN_DAYS));
         if (cut > 0) q = q.gt("paid_at", new Date(cut).toISOString());
         const { data: ords } = await q;
         const { data: so } = await admin.from("supreme_offer").select("rate").eq("id", 1).maybeSingle();
