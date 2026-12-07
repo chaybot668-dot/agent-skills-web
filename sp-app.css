@@ -463,3 +463,7 @@ html.ln-lockscroll{overflow:hidden}
 html[data-theme="light"] .sp-gift-t b,html[data-theme="light"] .sp-gf-h h3,html[data-theme="light"] .sp-gf-l li b,html[data-theme="light"] .sp-cred b{color:#1a1206}
 html[data-theme="light"] .sp-gift.is-life{background:linear-gradient(#fffaf0,#fffaf0) padding-box,conic-gradient(from var(--ga,0deg),#e9b44c,#b8860b,#ff9f45,#e9b44c) border-box}
 html[data-theme="light"] .sp-cr b,html[data-theme="light"] .sp-cred.is-me b{color:#15803d}
+.sp-cred-d{margin-top:6px}.sp-cred-d summary{cursor:pointer;font-size:.84rem;color:#86efac;width:max-content}
+.sp-cred-d ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.sp-cred-d li{display:flex;justify-content:space-between;gap:12px;font-size:.84rem;color:var(--tx2);padding:6px 0;border-top:1px dashed rgba(74,222,128,.25)}
+.sp-cred-d li b{white-space:nowrap;color:#4ade80}.sp-cred-d li.is-free b{color:var(--tx3)}
