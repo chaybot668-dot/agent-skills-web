@@ -3713,11 +3713,11 @@
     const list = expanded ? matches() : DOCS.filter(d => FEATURED.includes(d.id));
     list.forEach(d => {
       const a = document.createElement("article");
-      a.className = "lib-card glass";
+      a.className = "lib-card glass" + (qDone(d.id) ? " is-done" : "");
       a.innerHTML =
         `<div class="lib-top"><span class="lib-num" aria-hidden="true">${d.num}</span><span class="lib-cat">${esc(catName(d.cat))}</span></div>` +
         `<h3>${esc(tx(d.title))}</h3><p>${esc(tx(d.sum))}</p>` +
-        `<ul class="lib-meta"><li>${esc(tx(d.fmt))}</li><li>${esc(lvlName(d.lvl))}</li><li>${d.read} ${esc(tx(L.read))}</li><li>${esc(tx(L.upd))} ${dtx(d.upd)}</li><li class="lib-free">${esc(tx(L.free))}</li></ul>` +
+        `<ul class="lib-meta"><li>${esc(tx(d.fmt))}</li><li>${esc(lvlName(d.lvl))}</li><li>${d.read} ${esc(tx(L.read))}</li><li>${esc(tx(L.upd))} ${dtx(d.upd)}</li><li class="lib-free">${esc(tx(L.free))}</li>${qDone(d.id) ? `<li class="lib-done">✓ ${esc(tx(Q.doneTag))}</li>` : ""}</ul>` +
         `<button type="button" class="btn btn-ghost lib-open" data-doc="${d.id}">${esc(tx(L.open))}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`;
       grid.appendChild(a);
     });
@@ -3779,14 +3779,15 @@
       `<ul class="lib-meta"><li>${esc(tx(d.fmt))}</li><li>${d.read} ${esc(tx(L.read))}</li><li>${esc(tx(L.upd))} ${dtx(d.upd)}</li><li class="lib-free">${esc(tx(L.free))}</li></ul></header>` +
       `<div class="lr-body">${d.blocks.filter(only).map(block).join("")}</div>` +
       `<aside class="lr-take"><h3>${esc(tx(L.take))}</h3><ul>${d.take.map(t => `<li>${esc(tx(t))}</li>`).join("")}</ul></aside>` +
-      (jGuest() ? jEndBlock() : "") + commBlock() +
+      `<section class="qz" id="libQuiz" aria-live="polite">${qHtml()}</section>` +
+      commBlock() +
       `<p class="lr-disc">${esc(tx(L.disc))}</p>` +
       `<nav class="lr-nav" aria-label="Documents">` +
       (p ? `<button type="button" data-doc="${p.id}"><small>${esc(tx(L.prev))}</small><b>${esc(tx(p.title))}</b></button>` : `<span></span>`) +
       (n ? `<button type="button" data-doc="${n.id}" class="nx"><small>${esc(tx(L.next))}</small><b>${esc(tx(n.title))}</b></button>` : `<span></span>`) + `</nav>`;
     $("#libRBack").textContent = tx(L.back);
     $("#libRClose").setAttribute("aria-label", tx(L.close));
-    reader.scrollTop = 0; jSeen = false; jOpenAt = Date.now(); jPend = null;
+    if (qz.doc !== openId) { reader.scrollTop = 0; jSeen = false; qReset(); }   // đổi ngôn ngữ thì giữ nguyên bài đang làm
   };
   const open = (id, fromHash) => {
     if (!DOCS.some(d => d.id === id)) return;
@@ -3800,7 +3801,6 @@
     if (reader.hidden) return;
     reader.hidden = true; openId = null;
     document.documentElement.classList.remove("lib-lock");
-    if (jPend && Date.now() - jOpenAt < 30000) jPend = null;   // thoát ra quá sớm: không tính
     if (jSeen) setTimeout(jNudge, 500);   // vừa đọc xong rồi thoát ra: lúc phù hợp nhất để mời, không cắt ngang khi đang đọc
     if (!fromPop && /^#doc-/.test(location.hash)) { try { history.pushState({}, "", location.pathname + location.search + "#library"); } catch { } }
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
@@ -3860,15 +3860,15 @@
   const jG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 01-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0012 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 010-4.6V6.6h-4a12 12 0 000 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 001.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>';
   const jCh = () => {   // một dòng về thử thách (theo cài đặt máy chủ nếu đã tải)
     const S = window.WC && WC.challenge ? WC.challenge.settings : null; if (!S || S.open === false) return "";
-    const v = n => Number(n).toLocaleString("vi-VN") + "₫", n = window.WC && WC.challenge ? WC.challenge.count() : 0;
-    return lang() === "vi" ? `Thử thách: bạn đã đọc ${Math.min(n, S.t2_reads)}/${S.t2_reads}. Đọc ${S.t1_reads} tài liệu nhận voucher ${v(S.t1_amount)}, ${S.t2_reads} tài liệu nhận ${v(S.t2_amount)}.`
-      : `Challenge: ${Math.min(n, S.t2_reads)}/${S.t2_reads} read. ${S.t1_reads} documents earn a ${v(S.t1_amount)} voucher, ${S.t2_reads} earn ${v(S.t2_amount)}.`;
+    const v = n => Number(n).toLocaleString("vi-VN") + "₫";
+    return lang() === "vi" ? `Thử thách: vượt bài kiểm tra của ${S.t1_reads} tài liệu nhận voucher ${v(S.t1_amount)}, ${S.t2_reads} tài liệu nhận ${v(S.t2_amount)}.`
+      : `Challenge: pass the quiz on ${S.t1_reads} documents for a ${v(S.t1_amount)} voucher, ${S.t2_reads} for ${v(S.t2_amount)}.`;
   };
   function jEndBlock() {
     const c = jCh();
     return `<aside class="lr-join"><div><b>${esc(tx(J.eT))}</b><span>${esc(tx(J.eD))}</span>${c ? `<span class="lr-join-ch">${esc(c)}</span>` : ""}</div><a class="btn btn-primary jy-g" href="${esc(jSign())}">${jG}<span>${esc(tx(J.go))}</span></a></aside>`;
   }
-  let jSeen = false, jNudged = false, jOpenAt = 0, jPend = null;
+  let jSeen = false, jNudged = false;
   function jNudge() {
     if (jNudged || !jGuest() || Date.now() < +(jls.get("wc_nudge_until") || 0)) return;
     jNudged = true;
@@ -3878,13 +3878,110 @@
     n.querySelector(".jy-later").addEventListener("click", bye); n.querySelector(".jy-nx").addEventListener("click", bye);
     document.body.appendChild(n); requestAnimationFrame(() => requestAnimationFrame(() => n.classList.add("on")));
   }
-  reader.addEventListener("scroll", () => {   // đọc tới 65% tài liệu thì tính là đã đọc
+  reader.addEventListener("scroll", () => {   // đọc tới 65% tài liệu: ghi nhận trên máy (để gợi ý), KHÔNG tính vào thử thách
     if (jSeen || !openId) return;
     const max = reader.scrollHeight - reader.clientHeight; if (max <= 0 || reader.scrollTop / max < .65) return;
     jSeen = true; jMark(openId);
-    const id = openId, wait = Math.max(0, jOpenAt + 30000 - Date.now());   // ở lại ít nhất 30 giây mới tính vào thử thách
-    const tk = jPend = {}; setTimeout(() => { if (jPend === tk && window.WC && WC.challenge) { jPend = null; WC.challenge.read(id); } }, wait);
   }, { passive: true });
+  /* ---------- BÀI KIỂM TRA HIỂU BÀI (cuối mỗi tài liệu) ----------
+     Máy chủ bốc đề ngẫu nhiên + xáo phương án mỗi lần, chấm điểm, không trả đáp án. Đúng từ quiz_pass % mới tính hoàn thành. */
+  const Q = {
+    k: { vi: "Kiểm tra hiểu bài", en: "Check your understanding" },
+    t: { vi: "Làm bài trắc nghiệm để hoàn thành tài liệu", en: "Take the quiz to complete this document" },
+    d: { vi: "{n} câu hỏi ngẫu nhiên từ nội dung bạn vừa đọc. Cần đúng {k}/{n} ({p}%) để hoàn thành. Mỗi lần làm là một đề mới.", en: "{n} random questions from what you just read. You need {k}/{n} ({p}%) to complete it. Every try is a new set." },
+    viOnly: { vi: "", en: "Questions are in Vietnamese." },
+    go: { vi: "Bắt đầu kiểm tra", en: "Start the quiz" }, again: { vi: "Làm lại để ôn tập", en: "Retake to review" },
+    guest: { vi: "Đăng nhập miễn phí để làm bài kiểm tra, lưu tiến độ và tính vào Thử thách tri thức.", en: "Sign in for free to take the quiz, save progress and count it toward the Knowledge challenge." },
+    login: { vi: "Đăng nhập bằng Google", en: "Sign in with Google" },
+    doneT: { vi: "Bạn đã hoàn thành tài liệu này", en: "You have completed this document" }, doneTag: { vi: "Đã hoàn thành", en: "Completed" },
+    loading: { vi: "Đang tạo đề…", en: "Preparing questions…" }, sending: { vi: "Đang chấm…", en: "Grading…" },
+    of: { vi: "Câu {i}/{n}", en: "Question {i}/{n}" }, submit: { vi: "Nộp bài", en: "Submit" }, left: { vi: "Còn {n} câu chưa chọn", en: "{n} unanswered" },
+    passT: { vi: "Xuất sắc! Đúng {c}/{n} câu", en: "Excellent! {c}/{n} correct" },
+    passD: { vi: "Tài liệu đã được tính vào Thử thách tri thức.", en: "This document now counts toward the Knowledge challenge." },
+    passDup: { vi: "Bạn đã hoàn thành tài liệu này từ trước. Ôn lại rất tốt!", en: "You had already completed this one. Great review!" },
+    passCap: { vi: "Hôm nay bạn đã đạt giới hạn tài liệu được tính. Ngày mai làm lại bài này để được tính nhé.", en: "You reached today's limit. Retake this quiz tomorrow to count it." },
+    failT: { vi: "Đúng {c}/{n} câu, cần {k}/{n}", en: "{c}/{n} correct, {k}/{n} needed" },
+    failD: { vi: "Các câu sai đã được đánh dấu. Hãy đọc lại phần liên quan; lần sau sẽ là bộ câu hỏi mới.", en: "Wrong answers are marked. Re-read the related parts; next time you get a new set." },
+    reread: { vi: "Đọc lại tài liệu", en: "Re-read the document" }, wait: { vi: "Làm đề mới sau {s} giây", en: "New quiz in {s}s" }, retry: { vi: "Làm đề mới", en: "New quiz" },
+    next: { vi: "Tài liệu tiếp theo", en: "Next document" },
+    e_cooldown: { vi: "Hãy đọc lại tài liệu. Bạn có thể làm đề mới sau {s} giây.", en: "Re-read the document. You can try a new quiz in {s}s." },
+    e_daily_limit: { vi: "Hôm nay bạn đã làm nhiều lượt. Nghỉ ngơi và quay lại ngày mai nhé.", en: "That is a lot of tries today. Come back tomorrow." },
+    e_expired: { vi: "Đề này đã hết hạn hoặc đã được thay bằng đề mới. Hãy làm đề mới.", en: "This quiz expired or was replaced. Start a new one." },
+    e_too_fast: { vi: "Bạn nộp nhanh quá. Hãy đọc kỹ từng câu rồi nộp lại.", en: "Too fast. Read each question carefully, then submit again." },
+    e_used: { vi: "Đề này đã được nộp. Hãy làm đề mới.", en: "This quiz was already submitted. Start a new one." },
+    e_closed: { vi: "Thử thách đang tạm dừng.", en: "The challenge is paused." },
+    e_off: { vi: "Bài kiểm tra sắp ra mắt.", en: "Quizzes are coming soon." },
+    e_no_questions: { vi: "Tài liệu này chưa có bài kiểm tra.", en: "No quiz for this document yet." },
+    e_err: { vi: "Chưa kết nối được, hãy thử lại.", en: "Could not connect, please try again." },
+  };
+  const qf = (o, v) => tx(o).replace(/\{(\w+)\}/g, (_, k) => (v[k] != null ? v[k] : ""));
+  const qC = () => (window.WC && WC.challenge) || null;
+  const qDone = id => { const c = qC(); return !!(c && c.done && c.done(id)); };
+  let qz = { doc: null }, qTick = 0;
+  function qReset() { clearInterval(qTick); qz = { doc: openId, phase: "intro" }; }
+  function qPaint() { const el = $("#libQuiz"); if (el && qz.doc === openId) el.innerHTML = qHtml(); }
+  function qHtml() {
+    const c = qC(), S = (c && c.settings) || { quiz_n: 5, quiz_pass: 95, open: true }, n = S.quiz_n || 5, k = Math.ceil(n * (S.quiz_pass || 95) / 100);
+    const head = (t, d) => `<p class="qz-k">${jIc}${esc(tx(Q.k))}</p><h3>${esc(t)}</h3>${d ? `<p class="qz-d">${esc(d)}</p>` : ""}`;
+    const ph = qz.phase || "intro", done = qDone(openId);
+    if (ph === "intro") {
+      if (jGuest()) return head(tx(Q.t), qf(Q.d, { n, k, p: S.quiz_pass })) + `<p class="qz-note">${esc(tx(Q.guest))}${jCh() ? `<span class="lr-join-ch">${esc(jCh())}</span>` : ""}</p><div class="qz-act"><a class="btn btn-primary jy-g" href="${esc(jSign())}">${jG}<span>${esc(tx(Q.login))}</span></a></div>`;
+      return (done ? head(tx(Q.doneT), "") : head(tx(Q.t), qf(Q.d, { n, k, p: S.quiz_pass }) + (tx(Q.viOnly) ? " " + tx(Q.viOnly) : ""))) +
+        (qz.err ? `<p class="qz-err" role="alert">${esc(qz.err)}</p>` : "") +
+        `<div class="qz-act"><button type="button" class="btn ${done ? "btn-ghost" : "btn-primary"}" data-qz="start"${qz.wait > 0 ? " disabled" : ""}>${esc(qz.wait > 0 ? qf(Q.wait, { s: qz.wait }) : tx(done ? Q.again : Q.go))}</button></div>`;
+    }
+    if (ph === "loading") return head(tx(Q.t), "") + `<p class="qz-d">${esc(tx(Q.loading))}</p>`;
+    const A = qz.data, R = qz.res, tot = A.questions.length, left = qz.ans.filter(x => x < 0).length;
+    const qs = A.questions.map((q, i) => {
+      const st = R ? (R.results[i] ? " is-ok" : " is-bad") : "";
+      return `<fieldset class="qz-q${st}"><legend><small>${esc(qf(Q.of, { i: i + 1, n: tot }))}${R ? (R.results[i] ? " · ✓" : " · ✗") : ""}</small>${esc(q.q)}</legend>` +
+        q.options.map((o, j) => `<label class="qz-o${qz.ans[i] === j ? " is-on" : ""}"><input type="radio" name="qz${i}" value="${j}" data-qi="${i}"${qz.ans[i] === j ? " checked" : ""}${R || qz.phase === "sending" ? " disabled" : ""}><span>${esc(o)}</span></label>`).join("") + `</fieldset>`;
+    }).join("");
+    let top = head(tx(Q.t), qf(Q.d, { n: tot, k: A.need, p: A.pass || S.quiz_pass })), foot = "";
+    if (R && R.passed) {
+      const i = DOCS.findIndex(d => d.id === openId), nx = DOCS.slice(i + 1).concat(DOCS.slice(0, i)).find(d => !qDone(d.id));
+      top = `<div class="qz-res is-pass"><b>${esc(qf(Q.passT, { c: R.correct, n: R.total }))}</b><p>${esc(tx(R.counted === "dup" ? Q.passDup : R.counted === "daily_cap" ? Q.passCap : Q.passD))}</p>` +
+        (nx ? `<div class="qz-act"><button type="button" class="btn btn-primary" data-doc="${esc(nx.id)}">${esc(tx(Q.next))}: ${esc(tx(nx.title))}</button></div>` : "") + `</div>`;
+      return top;   // vượt qua: gọn lại, không cần hiện lại đề
+    }
+    if (R) {
+      foot = `<div class="qz-act"><button type="button" class="btn btn-ghost" data-qz="top">${esc(tx(Q.reread))}</button><button type="button" class="btn btn-primary" data-qz="start"${qz.wait > 0 ? " disabled" : ""}>${esc(qz.wait > 0 ? qf(Q.wait, { s: qz.wait }) : tx(Q.retry))}</button></div>`;
+      top = `<div class="qz-res is-fail"><b>${esc(qf(Q.failT, { c: R.correct, n: R.total, k: R.need }))}</b><p>${esc(tx(Q.failD))}</p>${foot}</div>`;
+    } else {
+      foot = (qz.err ? `<p class="qz-err" role="alert">${esc(qz.err)}</p>` : "") +
+        `<div class="qz-act"><button type="button" class="btn btn-primary" data-qz="submit"${left || qz.phase === "sending" ? " disabled" : ""}>${esc(qz.phase === "sending" ? tx(Q.sending) : tx(Q.submit))}</button>${left ? `<small class="qz-left">${esc(qf(Q.left, { n: left }))}</small>` : ""}</div>`;
+    }
+    return top + `<div class="qz-list">${qs}</div>` + foot;
+  }
+  function qCount(s) {   // đếm ngược trước khi được làm đề mới
+    clearInterval(qTick); qz.wait = Math.max(0, s | 0); if (!qz.wait) return;
+    const doc = qz.doc; qTick = setInterval(() => { if (qz.doc !== doc) return clearInterval(qTick); qz.wait--; if (qz.wait <= 0) { qz.wait = 0; clearInterval(qTick); } qPaint(); }, 1000);
+  }
+  async function qStart() {
+    const c = qC(); if (!c || !c.quiz) return;
+    const doc = openId; qz = { doc, phase: "loading" }; qPaint();
+    const r = await c.quiz.start(doc); if (qz.doc !== doc) return;
+    if (r && r.ok && r.questions && r.questions.length) { qz = { doc, phase: "quiz", data: r, ans: r.questions.map(() => -1) }; qPaint(); const el = $("#libQuiz"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    const why = (r && r.reason) || "err"; qz = { doc, phase: "intro", err: qf(Q["e_" + why] || Q.e_err, { s: r && r.wait || 0 }) };
+    if (why === "cooldown") qCount(r.wait); qPaint();
+  }
+  async function qSubmit() {
+    const c = qC(); if (!c || !qz.data || qz.ans.some(x => x < 0)) return;
+    const doc = qz.doc; qz.phase = "sending"; qz.err = ""; qPaint();
+    const r = await c.quiz.submit(qz.data.attempt, qz.ans); if (qz.doc !== doc) return;
+    if (r && r.ok) { qz.phase = "result"; qz.res = r; if (!r.passed) qCount(r.wait); qPaint(); renderGrid(); const el = $("#libQuiz"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    const why = (r && r.reason) || "err";
+    if (why === "too_fast" || why === "err") { qz.phase = "quiz"; qz.err = tx(Q["e_" + why]); }
+    else qz = { doc, phase: "intro", err: tx(Q["e_" + why] || Q.e_err) };
+    qPaint();
+  }
+  body.addEventListener("change", e => { const r = e.target.closest("input[data-qi]"); if (!r || !qz.ans) return; qz.ans[+r.dataset.qi] = +r.value; qz.err = ""; qPaint(); });
+  body.addEventListener("click", e => {
+    const b = e.target.closest("[data-qz]"); if (!b) return;
+    if (b.dataset.qz === "start") qStart(); else if (b.dataset.qz === "submit") qSubmit(); else if (b.dataset.qz === "top") reader.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  document.addEventListener("wc:challenge", () => { renderGrid(); if (!reader.hidden && (qz.phase || "intro") === "intro") qPaint(); });
+
   window.WC = window.WC || {};
   WC.lib = { docs: () => DOCS.map(d => ({ id: d.id, title: tx(d.title) })), open: id => open(id) };
 
