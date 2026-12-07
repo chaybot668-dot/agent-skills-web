@@ -112,7 +112,10 @@
   const creditOf = id => { const q = qOf(id); return q && q.credit > 0 ? q.credit : 0; };
   const priceOf = id => { const q = qOf(id); return q ? q.total : vndOf(id); };   // số tiền thực trả (đã trừ mã giảm giá và Academy), phải khớp máy chủ
   // Giá trị quà Academy theo giá bán 12 tháng hiện hành (giá thật khách phải trả nếu mua riêng), không dùng giá niêm yết gạch ngang.
-  const acadYear = () => { const o = acadOffer; if (!o) return 0; const end = o.promo_end ? new Date(o.promo_end + "T23:59:59+07:00").getTime() : 0; const v = o.promo_end && end < Date.now() ? (o.price_y1_list || o.price_y1_sale) : o.price_y1_sale; return Number(v) > 0 ? Number(v) : 0; };
+  // Khách Việt mua Academy 12 tháng với mã TUHAOVIETNAM (tự gắn khi đăng nhập) chỉ 688.000 đ: quà được ghi đúng theo giá họ thực trả, không thổi phồng bằng giá gốc.
+  // Giữ khớp VI_PROMO trong members.js và schema-v17. Nếu mã đó tắt, trang Academy và trang này cùng phải sửa số này.
+  const VI_Y1 = 688000;
+  const acadYear = () => { const o = acadOffer; if (!o) return 0; const end = o.promo_end ? new Date(o.promo_end + "T23:59:59+07:00").getTime() : 0; const v = Number(o.promo_end && end < Date.now() ? (o.price_y1_list || o.price_y1_sale) : o.price_y1_sale); if (!(v > 0)) return 0; return lang() === "vi" ? Math.min(v, VI_Y1) : v; };
   const giftVal = id => id === "sp1" ? acadYear() : id === "sp3" ? 3 * acadYear() : 0;
 
   async function loadOffer() {
