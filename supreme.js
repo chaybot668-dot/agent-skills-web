@@ -19,8 +19,13 @@
       plan: { sp1: { name: "Supreme", dur: "1 năm", key: "1 buổi hướng dẫn nhóm", ind: "Chỉ báo dùng trong 1 năm", sub: "Bước vào cộng đồng, bắt đầu học có hệ thống" }, sp3: { name: "Supreme Elite", dur: "3 năm", key: "3 buổi hướng dẫn nhóm", extra: "Tham gia cả buổi học nhóm của gói 1 năm", ind: "Chỉ báo dùng trong 3 năm", sub: "Đủ dài để đi qua một chu kỳ thị trường, chi phí mỗi năm thấp hơn" }, spl: { name: "Supreme Legacy", dur: "Trọn đời", key: "3 buổi hướng dẫn 1:1 áp dụng các tài liệu đầu tư", extra: "Tham gia cả buổi học nhóm của gói 1 năm và 3 năm", ind: "Chỉ báo dùng không giới hạn thời hạn", sub: "Trả một lần, đồng hành trọn đời, có buổi hướng dẫn 1:1" } },
       tier: { sp1: { lv: "BẬC I", step: "Khởi đầu", motto: "Mỗi vị vua từng là một quân tốt dám bước lên.", alt: "Quân tốt mạ vàng in bóng vương miện", cta: "Bắt đầu hành trình" }, sp3: { lv: "BẬC II", step: "Bứt phá", motto: "Vàng không vội. Giá trị được tôi luyện qua thời gian.", alt: "Thỏi vàng nằm trên đá thô", cta: "Chọn Supreme Elite" }, spl: { lv: "BẬC III", step: "Di sản", motto: "Người đi đến cuối ván cờ là người viết nên di sản.", alt: "Quân vua đứng giữa luồng sáng trên bàn cờ", cta: "Sở hữu Supreme Legacy" } },
       ladT: "Chọn tầm vóc của bạn", ladS: "Ba bậc, một hướng đi lên. Bậc càng cao, quyền lợi càng sâu và chi phí mỗi năm càng thấp.",
-      rows: { grp: "Hướng dẫn nhóm", one: "Hướng dẫn 1:1", ind: "Chỉ báo của ADMIN", term: "Thời hạn Lounge", keep: "Không bao giờ phải gia hạn" },
-      val: { sp1: { grp: "1 buổi", ind: "1 năm", term: "1 năm" }, sp3: { grp: "3 buổi + buổi của gói 1 năm", ind: "3 năm", term: "3 năm" }, spl: { grp: "Mọi buổi của gói 1 năm và 3 năm", one: "3 buổi áp dụng tài liệu đầu tư", ind: "Không giới hạn", term: "Trọn đời", keep: "Trả một lần duy nhất" } },
+      rows: { acad: "Academy tặng kèm", grp: "Hướng dẫn nhóm", one: "Hướng dẫn 1:1", ind: "Chỉ báo của ADMIN", term: "Thời hạn Lounge", keep: "Không bao giờ phải gia hạn" },
+      val: { sp1: { acad: "1 năm", grp: "1 buổi", ind: "1 năm", term: "1 năm" }, sp3: { acad: "3 năm", grp: "3 buổi + buổi của gói 1 năm", ind: "3 năm", term: "3 năm" }, spl: { acad: "Trọn đời", grp: "Mọi buổi của gói 1 năm và 3 năm", one: "3 buổi áp dụng tài liệu đầu tư", ind: "Không giới hạn", term: "Trọn đời", keep: "Trả một lần duy nhất" } },
+      gift: { sp1: "Academy 1 năm", sp3: "Academy 3 năm", spl: "Academy trọn đời" }, giftK: "TẶNG KÈM", giftV: "trị giá {v}", giftL: "Toàn bộ kho tài liệu, không bao giờ phải gia hạn",
+      gT: "Mỗi bậc Supreme đều tặng kèm Academy cùng thời hạn", gS: "Đăng ký Supreme là mở luôn toàn bộ kho tài liệu Academy, không phải mua riêng. Bậc càng cao, quà càng lớn.", gN: { sp1: "1 năm", sp3: "3 năm", spl: "Trọn đời" },
+      crT: "Đang học Academy? Phần chưa dùng được trừ thẳng khi nâng cấp", crS: "Giá trị Academy còn lại được tính theo từng ngày bạn chưa dùng, trên đúng số tiền bạn đã trả, rồi trừ vào giá Supreme. Không mất ngày nào.",
+      crMe: "Academy của bạn còn {d} ngày, trị giá {v}", crMeD: "Khoản này đã được trừ sẵn vào giá từng gói bên dưới. Sau khi nâng cấp, Academy của bạn chuyển thành quà tặng theo gói Supreme đã chọn.",
+      crRow: "Bù trừ Academy còn {d} ngày", crBase: "Giá gói",
       lockAt: "Có ở {n}", incl: "Mọi quyền lợi của {n}, cộng thêm:", base: "6 quyền lợi nền tảng", baseAll: "Bao gồm 6 quyền lợi nền tảng",
       perDay: "≈ {v} mỗi ngày", upT: "Chỉ thêm {d} để lên Supreme Elite", upD: "Thêm 2 năm, thêm 2 buổi hướng dẫn nhóm và chỉ báo dùng 3 năm.", lifeBe: "Rẻ hơn gia hạn gói 1 năm từ năm thứ {n}", only: "CHỈ CÓ Ở BẬC III",
       ribbon: { sp3: "Giá trị tốt nhất mỗi năm", spl: "Đẳng cấp cao nhất" }, save: "Tiết kiệm khoảng {p}% mỗi năm so với gói 1 năm", perYear: "khoảng {v} mỗi năm",
@@ -50,8 +55,13 @@
       plan: { sp1: { name: "Supreme", dur: "1 year", key: "1 group guidance session", ind: "Indicators for 1 year", sub: "Step into the community and start learning with a system" }, sp3: { name: "Supreme Elite", dur: "3 years", key: "3 group guidance sessions", extra: "Also join the group sessions of the 1-year plan", ind: "Indicators for 3 years", sub: "Long enough to go through a market cycle, at a lower yearly cost" }, spl: { name: "Supreme Legacy", dur: "Lifetime", key: "3 one-on-one sessions applying the investing documents", extra: "Also join the group sessions of the 1-year and 3-year plans", ind: "Indicators with no time limit", sub: "Pay once, stay for life, with one-on-one sessions" } },
       tier: { sp1: { lv: "TIER I", step: "Begin", motto: "Every king was once a pawn that dared to step forward.", alt: "A gold pawn casting a crown-shaped shadow", cta: "Start the journey" }, sp3: { lv: "TIER II", step: "Break through", motto: "Gold is never in a hurry. Value is forged over time.", alt: "A gold bar resting on raw stone", cta: "Choose Supreme Elite" }, spl: { lv: "TIER III", step: "Legacy", motto: "Whoever reaches the end of the game writes the legacy.", alt: "A king standing in a beam of light on a chessboard", cta: "Own Supreme Legacy" } },
       ladT: "Choose your stature", ladS: "Three tiers, one direction: up. The higher the tier, the deeper the benefits and the lower the cost per year.",
-      rows: { grp: "Group guidance", one: "One-on-one guidance", ind: "ADMIN indicators", term: "Lounge access", keep: "Never renew again" },
-      val: { sp1: { grp: "1 session", ind: "1 year", term: "1 year" }, sp3: { grp: "3 sessions + the 1-year sessions", ind: "3 years", term: "3 years" }, spl: { grp: "Every 1-year and 3-year session", one: "3 sessions applying the investing documents", ind: "No time limit", term: "Lifetime", keep: "Pay once, only once" } },
+      rows: { acad: "Academy included", grp: "Group guidance", one: "One-on-one guidance", ind: "ADMIN indicators", term: "Lounge access", keep: "Never renew again" },
+      val: { sp1: { acad: "1 year", grp: "1 session", ind: "1 year", term: "1 year" }, sp3: { acad: "3 years", grp: "3 sessions + the 1-year sessions", ind: "3 years", term: "3 years" }, spl: { acad: "Lifetime", grp: "Every 1-year and 3-year session", one: "3 sessions applying the investing documents", ind: "No time limit", term: "Lifetime", keep: "Pay once, only once" } },
+      gift: { sp1: "Academy for 1 year", sp3: "Academy for 3 years", spl: "Academy for life" }, giftK: "INCLUDED GIFT", giftV: "worth {v}", giftL: "The whole document library, never renew again",
+      gT: "Every Supreme tier includes Academy for the same term", gS: "Joining Supreme also unlocks the whole Academy library, no separate purchase. The higher the tier, the bigger the gift.", gN: { sp1: "1 year", sp3: "3 years", spl: "Lifetime" },
+      crT: "Already on Academy? Your unused days are deducted when you upgrade", crS: "The remaining value of your Academy plan is worked out per unused day, on the amount you actually paid, and taken off the Supreme price. No day is lost.",
+      crMe: "Your Academy has {d} days left, worth {v}", crMeD: "This is already deducted from each plan price below. After you upgrade, your Academy becomes the gift that comes with your Supreme plan.",
+      crRow: "Academy credit, {d} days left", crBase: "Plan price",
       lockAt: "In {n}", incl: "Everything in {n}, plus:", base: "6 core benefits", baseAll: "Includes the 6 core benefits",
       perDay: "≈ {v} per day", upT: "Only {d} more for Supreme Elite", upD: "Two more years, two more group sessions and indicators for 3 years.", lifeBe: "Cheaper than renewing the 1-year plan from year {n}", only: "ONLY IN TIER III",
       ribbon: { sp3: "Best value per year", spl: "Highest tier" }, save: "Save about {p}% per year vs the 1-year plan", perYear: "about {v} per year",
@@ -85,21 +95,43 @@
   };
   const CHECK = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+  const GIFT = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11.5" rx="1.6" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.7"/><path d="M2.5 9h19v-1.2a1.3 1.3 0 00-1.3-1.3H3.8a1.3 1.3 0 00-1.3 1.3zM12 6.5v14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 6.5C10.6 3.4 7 3 7 5.1c0 1.6 2.6 1.4 5 1.4zm0 0c1.4-3.1 5-3.5 5-1.4 0 1.6-2.6 1.4-5 1.4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+
   /* ---------- trạng thái ---------- */
   let ctx = null, host = null, offer = null, offerState = "idle", mine = undefined, shown = {}, ack = false, busy = "", err = "", banner = "";
   const vch = { text: "", applied: "", quote: null, msg: "", kind: "", busy: false };
+  let cq = null, acad = null, acadState = "idle", acadOffer = null;   // cq: báo giá có bù trừ Academy (máy chủ tính); acadOffer: giá Academy để ghi giá trị quà tặng
   const seen = new Set();
   const rvA = (k, d) => `data-rv="${k}" style="--d:${d || 0}ms"`;
   const rvC = k => "sp-rv" + (seen.has(k) ? " is-in" : "");
   const sbOf = () => ctx && ctx.sb;
   const vndOf = id => (offer ? Math.round((Number(offer["usd_" + id]) * Number(offer.rate)) / 1000) * 1000 : null);
   const quoted = id => { const q = vch.quote && vch.quote[id]; return q && q.discount > 0 ? q : null; };
-  const priceOf = id => { const q = quoted(id); return q ? q.total : vndOf(id); };
+  const qOf = id => { const a = vch.quote && vch.quote[id]; if (a && typeof a.total === "number") return a; const b = cq && cq[id]; return b && typeof b.total === "number" ? b : null; };
+  const listOf = id => { const q = quoted(id); return q ? q.total + (q.credit || 0) : vndOf(id); };   // giá gói (sau mã giảm giá), CHƯA trừ Academy: dùng cho so sánh giữa các gói
+  const creditOf = id => { const q = qOf(id); return q && q.credit > 0 ? q.credit : 0; };
+  const priceOf = id => { const q = qOf(id); return q ? q.total : vndOf(id); };   // số tiền thực trả (đã trừ mã giảm giá và Academy), phải khớp máy chủ
+  // Giá trị quà Academy theo giá bán 12 tháng hiện hành (giá thật khách phải trả nếu mua riêng), không dùng giá niêm yết gạch ngang.
+  const acadYear = () => { const o = acadOffer; if (!o) return 0; const end = o.promo_end ? new Date(o.promo_end + "T23:59:59+07:00").getTime() : 0; const v = o.promo_end && end < Date.now() ? (o.price_y1_list || o.price_y1_sale) : o.price_y1_sale; return Number(v) > 0 ? Number(v) : 0; };
+  const giftVal = id => id === "sp1" ? acadYear() : id === "sp3" ? 3 * acadYear() : 0;
 
   async function loadOffer() {
     if (offerState === "loading" || offerState === "ok") return;
     offerState = "loading";
     try { const r = await sbOf().from("supreme_offer").select("*").eq("id", 1).maybeSingle(); offer = r && r.data || null; offerState = offer ? "ok" : "err"; } catch (e) { offerState = "err"; }
+    try { const a = await sbOf().from("offer").select("price_y1_sale,price_y1_list,promo_end").eq("id", 1).maybeSingle(); acadOffer = a && a.data || null; } catch (e) { acadOffer = null; }
+    render(); loadCredit();
+  }
+  // Phần Academy còn lại quy ra tiền: máy chủ tính (create-payment, quote), trang chỉ hiển thị.
+  async function loadCredit(force) {
+    if (!ctx || !ctx.session || offerState !== "ok" || !offer || offer.open !== true) return;
+    if (!force && (acadState === "loading" || acadState === "ok")) return;
+    acadState = "loading";
+    try {
+      const { data, error } = await sbOf().functions.invoke("create-payment", { body: { quote: true, items: ["sp1", "sp3", "spl"] } });
+      if (error || !data || !data.quote) throw new Error("net");
+      cq = data.quote; acad = data.academy || null; acadState = "ok";
+    } catch (e) { cq = null; acad = null; acadState = "err"; }
     render();
   }
   async function loadMine() {
@@ -118,7 +150,7 @@
       const { data, error } = await sbOf().functions.invoke("create-payment", { body: { quote: true, items: ["sp1", "sp3", "spl"], voucher: code } });
       if (error || !data || !data.quote) throw new Error("net");
       if (!data.valid) clearV(t(REASON[data.reason] || "vInvalid"));
-      else { const n = Object.values(data.quote).filter(x => x && x.discount > 0).length; vch.applied = code; vch.quote = data.quote; vch.kind = "ok"; vch.msg = fill(t(n < 2 ? "vSome" : "vOk"), { c: code }); }
+      else { const n = Object.values(data.quote).filter(x => x && x.discount > 0).length; vch.applied = code; vch.quote = data.quote; vch.kind = "ok"; vch.msg = fill(t(n < 2 ? "vSome" : "vOk"), { c: code }); if (data.academy) acad = data.academy; }
     } catch (e) { clearV(t("vNet")); }
     vch.busy = false; render();
   }
@@ -140,12 +172,13 @@
       if (Number(data.amount) !== Number(priceOf(id))) throw new Error("price_mismatch");   // lệch giá: KHÔNG chuyển sang trả tiền
       if (WC.pay && data.qrCode) {
         busy = ""; render();
-        WC.pay.open({ data, sb: sbOf(), lang, okText: l => t("doneBtn"), onPaid: async () => { await new Promise(r => setTimeout(r, 900)); await refresh(); banner = "paidOk"; clearV(""); vch.text = ""; render(); ctx.reload && ctx.reload(); }, onRetry: () => buy(id) });
+        WC.pay.open({ data, sb: sbOf(), lang, okText: l => t("doneBtn"), onPaid: async () => { await new Promise(r => setTimeout(r, 900)); await refresh(); banner = "paidOk"; clearV(""); vch.text = ""; render(); loadCredit(true); ctx.reload && ctx.reload(); }, onRetry: () => buy(id) });
         return;
       }
       location.href = data.checkoutUrl;   // không có mã QR: chuyển sang trang payOS (không giả lập thành công)
     } catch (e) {
       busy = "";
+      if (e.message === "price_mismatch") loadCredit(true);   // giá đổi (ví dụ thêm một ngày Academy đã trôi qua): lấy lại báo giá
       if (e.message === "voucher") { clearV(t(REASON[e.detail] || "vInvalid")); err = vch.msg; }
       else err = e.message === "already_owned" ? t("errOwned") : e.message === "price_mismatch" ? t("errMismatch") : e.message === "supreme_closed" ? t("errClosed") : /^(payos|server|supreme_not_configured)$/.test(e.message) ? t("errDown") : t("err");
       render();
@@ -159,25 +192,32 @@
     const L = T[lang()].tier;
     return `<div class="sp-ladder ${rvC("lad")}" ${rvA("lad")}><h3>${esc(t("ladT"))}</h3><p>${esc(t("ladS"))}</p><ol>${["sp1", "sp3", "spl"].map((id, k) => `<li class="is-${TIER[id]}"><i>${["I", "II", "III"][k]}</i><span><b>${esc(L[id].step)}</b><em>${esc(T[lang()].plan[id].name)}</em></span></li>`).join("")}</ol></div>`;
   }
+  function giftHtml() {
+    const N = T[lang()].gN, me = acad && acad.credit > 0;
+    return `<section class="sp-gifts ${rvC("gifts")}" ${rvA("gifts")} aria-labelledby="spGf"><div class="sp-gf-h"><span class="sp-gift-i" aria-hidden="true">${GIFT}</span><div><h3 id="spGf">${esc(t("gT"))}</h3><p>${esc(t("gS"))}</p></div></div>
+      <ol class="sp-gf-l">${["sp1", "sp3", "spl"].map((id, k) => { const gv = giftVal(id); return `<li class="is-${TIER[id]}"><i>${["I", "II", "III"][k]}</i><span><small>${esc(T[lang()].plan[id].name)}</small><b>Academy · ${esc(N[id])}</b><em>${esc(id === "spl" ? t("giftL") : gv ? fill(t("giftV"), { v: vnd(gv) }) : "")}</em></span></li>`; }).join("")}</ol>
+      <div class="sp-cred${me ? " is-me" : ""}"><b>${esc(me ? fill(t("crMe"), { d: Math.floor(acad.days), v: vnd(acad.credit) }) : t("crT"))}</b><span>${esc(me ? t("crMeD") : t("crS"))}</span></div></section>`;
+  }
   function cardHtml(id, own) {
-    const P = T[lang()].plan[id], L = T[lang()].tier[id], R = T[lang()].rows, V = T[lang()].val[id], tier = TIER[id], v = vndOf(id), cur = priceOf(id), q = quoted(id);
+    const P = T[lang()].plan[id], L = T[lang()].tier[id], R = T[lang()].rows, V = T[lang()].val[id], tier = TIER[id], v = vndOf(id), pay = priceOf(id), cur = listOf(id), q = quoted(id), cr = creditOf(id);
     const ribbon = T[lang()].ribbon[id] ? `<span class="sp-ribbon">${esc(T[lang()].ribbon[id])}</span>` : "";
     let save = "";
     if (id === "sp3" && offer) { const p = Math.round((1 - (Number(offer.usd_sp3) / 3) / Number(offer.usd_sp1)) * 100); if (p > 0) save = `<p class="sp-save">${esc(fill(t("save"), { p }))}</p>`; }
-    if (id === "spl" && offer) { const p1 = priceOf("sp1"); if (p1 > 0 && cur > 0) save = `<p class="sp-save">${esc(fill(t("lifeBe"), { n: Math.ceil(cur / p1) }))}</p>`; }
+    if (id === "spl" && offer) { const p1 = listOf("sp1"); if (p1 > 0 && cur > 0) save = `<p class="sp-save">${esc(fill(t("lifeBe"), { n: Math.ceil(cur / p1) }))}</p>`; }
     const pd = v != null && DAYS[id] ? `<span class="sp-pd">${esc(fill(t("perDay"), { v: vnd(Math.round(cur / DAYS[id] / 100) * 100) }))}</span>` : "";
-    const priceHtml = v == null ? "" : `<p class="sp-price"><span class="mb-num sp-num" data-id="${id}" data-val="${cur}"><span class="mb-num-v" aria-hidden="true">${esc(vnd(cur))}</span><span class="sr-only">${esc(vnd(cur))}</span></span></p>${q ? `<p class="sp-was"><del>${esc(vnd(v))}</del><b>−${esc(vnd(q.discount))}</b></p>` : ""}<p class="sp-usd">${pd}${esc(fill(t("approx"), { u: usd(offer["usd_" + id]), r: Number(offer.rate).toLocaleString("vi-VN") }))}</p>`;
+    const priceHtml = v == null ? "" : `<p class="sp-price"><span class="mb-num sp-num" data-id="${id}" data-val="${pay}"><span class="mb-num-v" aria-hidden="true">${esc(vnd(pay))}</span><span class="sr-only">${esc(vnd(pay))}</span></span></p>${q || cr ? `<p class="sp-was"><del>${esc(vnd(v))}</del>${q ? `<b>−${esc(vnd(q.discount))}</b>` : ""}</p>` : ""}${cr ? `<p class="sp-cr"><b>−${esc(vnd(cr))}</b><span>${esc(fill(t("crRow"), { d: Math.floor((acad && acad.days) || 0) }))}</span></p>` : ""}<p class="sp-usd">${pd}${esc(fill(t("approx"), { u: usd(offer["usd_" + id]), r: Number(offer.rate).toLocaleString("vi-VN") }))}</p>`;
     const lockName = T[lang()].plan.spl.name;
     const row = k => V[k] ? `<li class="sp-row${k === "one" || k === "keep" ? " is-x" : ""}">${CHECK}<span><small>${esc(R[k])}</small><b>${esc(V[k])}</b></span></li>`
       : `<li class="sp-row is-lock">${LOCK}<span><small>${esc(R[k])}</small><b>${esc(fill(t("lockAt"), { n: lockName }))}</b></span></li>`;
-    const rows = ["grp", "one", "ind", "term", "keep"].map(row).join("");
+    const rows = ["acad", "grp", "one", "ind", "term", "keep"].map(row).join("");
+    const gv = giftVal(id), gift = `<div class="sp-gift is-${tier}"><span class="sp-gift-i" aria-hidden="true">${GIFT}</span><span class="sp-gift-t"><small>${esc(t("giftK"))}</small><b>${esc(T[lang()].gift[id])}</b><em>${esc(id === "spl" ? t("giftL") : gv ? fill(t("giftV"), { v: vnd(gv) }) : t("giftL"))}</em></span></div>`;
     const below = id === "sp3" ? T[lang()].plan.sp1.name : id === "spl" ? T[lang()].plan.sp3.name : "";
     const base = `<details class="sp-base"><summary>${esc(id === "sp1" ? t("base") : t("baseAll"))}</summary><ul class="sp-perks">${T[lang()].common.map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join("")}</ul></details>`;
-    const up = id === "sp1" && priceOf("sp3") > cur ? `<p class="sp-up"><b>${esc(fill(t("upT"), { d: vnd(priceOf("sp3") - cur) }))}</b><span>${esc(t("upD"))}</span></p>` : "";
+    const up = id === "sp1" && listOf("sp3") > cur ? `<p class="sp-up"><b>${esc(fill(t("upT"), { d: vnd(listOf("sp3") - cur) }))}</b><span>${esc(t("upD"))}</span></p>` : "";
     const act = `<button type="button" class="btn sp-buy" data-buy="${id}"${busy ? " disabled" : ""}>${esc(busy === id ? t("creating") : own ? t("renew") : L.cta)}</button>`;
     return `<article class="sp-card is-${tier} ${rvC("c-" + id)}" data-id="${id}" ${rvA("c-" + id, { sp1: 0, sp3: 120, spl: 240 }[id])}><i class="sp-glow" aria-hidden="true"></i>
       <figure class="sp-art"><img src="${IMG[id]}" alt="${esc(L.alt)}" width="760" height="400" decoding="async"><span class="sp-lv">${esc(L.lv)}</span><figcaption>${esc(L.motto)}</figcaption></figure>
-      <div class="sp-top"><span class="sp-gem">${GEM[tier]}</span><span class="sp-dur">${esc(P.dur)}</span>${ribbon}</div><h3 class="sp-name">${esc(P.name)}</h3><p class="sp-sub">${esc(P.sub)}</p>${priceHtml}${save}
+      <div class="sp-top"><span class="sp-gem">${GEM[tier]}</span><span class="sp-dur">${esc(P.dur)}</span>${ribbon}</div><h3 class="sp-name">${esc(P.name)}</h3><p class="sp-sub">${esc(P.sub)}</p>${priceHtml}${save}${gift}
       ${below ? `<p class="sp-inc">${esc(fill(t("incl"), { n: below }))}</p>` : ""}<ul class="sp-rows">${rows}</ul>${base}${up}${act}</article>`;
   }
   const stNum = (key, v) => `<span class="mb-num sp-stn" data-k="${key}" data-val="${v}"><span class="mb-num-v" aria-hidden="true">${esc(vnd(v))}</span><span class="sr-only">${esc(vnd(v))}</span></span>`;
@@ -194,7 +234,7 @@
   }
   function stakesHtml() {
     if (!offer || offer.open !== true) return "";
-    const p1 = priceOf("sp1"), p3 = priceOf("sp3"), pl = priceOf("spl");
+    const p1 = listOf("sp1"), p3 = listOf("sp3"), pl = listOf("spl");
     if (!(p1 > 0 && p3 > 0 && pl > 0)) return "";
     const a = 3 * p1 - p3, b = 10 * p1 - pl, c = 4 * p3 - pl, perY3 = Math.round(p3 / 3 / 1000) * 1000, dY = p1 - perY3, perDay = Math.round(pl / 3650 / 100) * 100, be = Math.ceil(pl / p1);
     const cards = [[a, "stSave3", "three"], [b, "stSave10", "life"], [c, "stSave9", "life"]].filter(x => x[0] > 0)
@@ -245,7 +285,7 @@
     else {
       const rank = own ? RANK[mine.plan] || 0 : 0;
       const ids = ["sp1", "sp3", "spl"];
-      body = `${learnHtml()}${stakesHtml()}${ladderHtml()}<div class="sp-plans" id="spPlans">${ids.map(id => cardHtml(id, own)).join("")}</div>
+      body = `${learnHtml()}${stakesHtml()}${ladderHtml()}${giftHtml()}<div class="sp-plans" id="spPlans">${ids.map(id => cardHtml(id, own)).join("")}</div>
         ${ctx.session ? voucherHtml() : `<p class="sp-login"><button type="button" class="btn btn-primary" data-login>${esc(t("login"))}</button><span>${esc(t("loginD"))}</span></p>`}
         <label class="sp-ack"><input type="checkbox" data-ack${ack ? " checked" : ""}><span>${esc(t("ack"))} <a href="terms.html" target="_blank" rel="noopener">${esc(t("terms"))}</a></span></label>
         ${err ? `<p class="sp-err" role="alert">${esc(err)}</p>` : ""}`;
@@ -287,7 +327,7 @@
         el.addEventListener("pointermove", e => { const c = e.target.closest && e.target.closest(".sp-card"); if (!c) return; const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; c.style.setProperty("--mx", x + "px"); c.style.setProperty("--my", y + "px"); c.style.setProperty("--ry", ((x / r.width - .5) * 5).toFixed(2) + "deg"); c.style.setProperty("--rx", ((.5 - y / r.height) * 4).toFixed(2) + "deg"); });
         el.addEventListener("pointerout", e => { const c = e.target.closest && e.target.closest(".sp-card"); if (c && !c.contains(e.relatedTarget)) { c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); } });
       } el.addEventListener("click", onClick); el.addEventListener("submit", onSubmit); el.addEventListener("change", onChange); el.addEventListener("input", onInput); }
-    render(); loadOffer();
+    render(); loadOffer(); loadCredit();
   }
 
   /* ---------- thanh thành viên: gói, số ngày còn lại, đặc quyền ---------- */
