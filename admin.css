@@ -140,3 +140,8 @@ body.ad-app{--ag:#e9b44c;--ag2:#f6d98a;--ab:#0a0909;--ab2:#110f0b;--ab3:#17130d;
 @media(max-width:999px){.ad-app .ad-tabs{flex-wrap:nowrap!important}}
 @media(max-width:720px){.ad-li-a{gap:5px}.ad-li-a .btn-sm{padding:7px 10px;font-size:.68rem;letter-spacing:.04em}.ad-ib{width:30px;height:30px}.ad-app .ad-cards-sm{grid-template-columns:repeat(3,minmax(0,1fr))}.ad-app .ad-cards-sm .ad-card{padding:10px 12px}.ad-app .ad-cards-sm .ad-card b{font-size:1.05rem}.ad-app .ad-cards-sm .ad-card span{font-size:.72rem}}
 .ad-app .ad-who b{color:#f6d98a;font-weight:700}
+/* Đối tác */
+.ad-subtabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 16px}
+.ad-flag{display:inline-block;margin:2px 2px 0 0;padding:2px 8px;border-radius:99px;font-size:.72rem;color:#fde68a;background:rgba(253,230,138,.1);border:1px solid rgba(253,230,138,.3)}
+.ad-t small{color:var(--td,#9a948a);font-size:.76rem}
+.ad-t input:not([type=checkbox]){padding:8px 10px;border-radius:8px;border:1px solid rgba(239,230,214,.18);background:rgba(0,0,0,.35);color:inherit;font:inherit;font-size:.85rem}
