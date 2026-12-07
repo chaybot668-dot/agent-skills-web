@@ -316,3 +316,5 @@ html.ln-lockscroll{overflow:hidden}
 .ln-sbme:hover b{text-decoration:underline;text-decoration-color:rgba(233,180,76,.5);text-underline-offset:3px}
 .ln-sbu .pf-av i{width:100%;height:100%;font-size:1rem;background:linear-gradient(135deg,#2a2112,#120f0a);color:#f6d98a}
 .ln-sbme>div{min-width:0}
+
+.ln-lad li.ln-lad-top{border-color:rgba(255,211,107,.8)!important;background:linear-gradient(90deg,rgba(255,211,107,.22),rgba(255,159,69,.08))!important;box-shadow:0 0 22px -6px rgba(255,200,90,.6)}.ln-lad li.ln-lad-top i{background:linear-gradient(135deg,#fff7dc,#ffd36b,#ff9f45)!important;color:#1a1206!important}.ln-lad li.ln-lad-top span{color:#ffe7a8;font-weight:800}
