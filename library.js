@@ -3786,7 +3786,7 @@
       (n ? `<button type="button" data-doc="${n.id}" class="nx"><small>${esc(tx(L.next))}</small><b>${esc(tx(n.title))}</b></button>` : `<span></span>`) + `</nav>`;
     $("#libRBack").textContent = tx(L.back);
     $("#libRClose").setAttribute("aria-label", tx(L.close));
-    reader.scrollTop = 0; jSeen = false;
+    reader.scrollTop = 0; jSeen = false; jOpenAt = Date.now(); jPend = null;
   };
   const open = (id, fromHash) => {
     if (!DOCS.some(d => d.id === id)) return;
@@ -3800,6 +3800,7 @@
     if (reader.hidden) return;
     reader.hidden = true; openId = null;
     document.documentElement.classList.remove("lib-lock");
+    if (jPend && Date.now() - jOpenAt < 30000) jPend = null;   // thoát ra quá sớm: không tính
     if (jSeen) setTimeout(jNudge, 500);   // vừa đọc xong rồi thoát ra: lúc phù hợp nhất để mời, không cắt ngang khi đang đọc
     if (!fromPop && /^#doc-/.test(location.hash)) { try { history.pushState({}, "", location.pathname + location.search + "#library"); } catch { } }
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
@@ -3857,15 +3858,22 @@
   const jIc = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
   const jArrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const jG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 01-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0012 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 010-4.6V6.6h-4a12 12 0 000 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 001.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>';
+  const jCh = () => {   // một dòng về thử thách (theo cài đặt máy chủ nếu đã tải)
+    const S = window.WC && WC.challenge ? WC.challenge.settings : null; if (!S || S.open === false) return "";
+    const v = n => Number(n).toLocaleString("vi-VN") + "₫", n = window.WC && WC.challenge ? WC.challenge.count() : 0;
+    return lang() === "vi" ? `Thử thách: bạn đã đọc ${Math.min(n, S.t2_reads)}/${S.t2_reads}. Đọc ${S.t1_reads} tài liệu nhận voucher ${v(S.t1_amount)}, ${S.t2_reads} tài liệu nhận ${v(S.t2_amount)}.`
+      : `Challenge: ${Math.min(n, S.t2_reads)}/${S.t2_reads} read. ${S.t1_reads} documents earn a ${v(S.t1_amount)} voucher, ${S.t2_reads} earn ${v(S.t2_amount)}.`;
+  };
   function jEndBlock() {
-    return `<aside class="lr-join"><div><b>${esc(tx(J.eT))}</b><span>${esc(tx(J.eD))}</span></div><a class="btn btn-primary jy-g" href="${esc(jSign())}">${jG}<span>${esc(tx(J.go))}</span></a></aside>`;
+    const c = jCh();
+    return `<aside class="lr-join"><div><b>${esc(tx(J.eT))}</b><span>${esc(tx(J.eD))}</span>${c ? `<span class="lr-join-ch">${esc(c)}</span>` : ""}</div><a class="btn btn-primary jy-g" href="${esc(jSign())}">${jG}<span>${esc(tx(J.go))}</span></a></aside>`;
   }
-  let jSeen = false, jNudged = false;
+  let jSeen = false, jNudged = false, jOpenAt = 0, jPend = null;
   function jNudge() {
     if (jNudged || !jGuest() || Date.now() < +(jls.get("wc_nudge_until") || 0)) return;
     jNudged = true;
     const n = document.createElement("div"); n.className = "jy-nudge"; n.setAttribute("role", "status");
-    n.innerHTML = `<span class="jy-nudge-i">${jIc}</span><div><b>${esc(tx(J.nT))}</b><p>${esc(tx(J.nD))}</p><div class="jy-nudge-a"><a class="btn btn-primary btn-sm jy-g" href="${esc(jSign())}">${jG}<span>${esc(tx(J.go))}</span></a><button type="button" class="jy-later">${esc(tx(J.later))}</button></div></div><button type="button" class="jy-nx" aria-label="${esc(tx(J.close))}">×</button>`;
+    n.innerHTML = `<span class="jy-nudge-i">${jIc}</span><div><b>${esc(tx(J.nT))}</b><p>${esc(jCh() || tx(J.nD))}</p><div class="jy-nudge-a"><a class="btn btn-primary btn-sm jy-g" href="${esc(jSign())}">${jG}<span>${esc(tx(J.go))}</span></a><button type="button" class="jy-later">${esc(tx(J.later))}</button></div></div><button type="button" class="jy-nx" aria-label="${esc(tx(J.close))}">×</button>`;
     const bye = () => { jls.set("wc_nudge_until", String(Date.now() + 3 * 864e5)); n.classList.remove("on"); setTimeout(() => n.remove(), 400); };
     n.querySelector(".jy-later").addEventListener("click", bye); n.querySelector(".jy-nx").addEventListener("click", bye);
     document.body.appendChild(n); requestAnimationFrame(() => requestAnimationFrame(() => n.classList.add("on")));
@@ -3874,7 +3882,11 @@
     if (jSeen || !openId) return;
     const max = reader.scrollHeight - reader.clientHeight; if (max <= 0 || reader.scrollTop / max < .65) return;
     jSeen = true; jMark(openId);
+    const id = openId, wait = Math.max(0, jOpenAt + 30000 - Date.now());   // ở lại ít nhất 30 giây mới tính vào thử thách
+    const tk = jPend = {}; setTimeout(() => { if (jPend === tk && window.WC && WC.challenge) { jPend = null; WC.challenge.read(id); } }, wait);
   }, { passive: true });
+  window.WC = window.WC || {};
+  WC.lib = { docs: () => DOCS.map(d => ({ id: d.id, title: tx(d.title) })), open: id => open(id) };
 
   function jOpen(from) {
     const reads = jReads(), done = reads.length > 0;
@@ -3883,7 +3895,7 @@
     host.innerHTML = `<div class="jy-bg" data-jx></div><div class="jy-card"><button type="button" class="jy-x" data-jx aria-label="${esc(tx(J.close))}">×</button>
       <p class="eyebrow">WISTONE CAPITAL</p><h2 id="jyT">${esc(tx(J.t))}</h2><p class="jy-sub">${esc(tx(J.s))}</p>
       <ol class="jy-steps">
-        <li class="jy-st${done ? " is-done" : " is-cur"}"><i>${done ? jIc : "1"}</i><div><b>${esc(tx(J.s1))}</b><span>${esc(done ? tx(J.s1ok).replace("{n}", reads.length) : tx(J.s1d))}</span>
+        <li class="jy-st${done ? " is-done" : " is-cur"}"><i>${done ? jIc : "1"}</i><div><b>${esc(tx(J.s1))}</b><span>${esc(done ? tx(J.s1ok).replace("{n}", reads.length) : tx(J.s1d))}</span>${jCh() ? `<span class="jy-ch">${esc(jCh())}</span>` : ""}
           <div class="jy-docs">${pick.map(d => `<button type="button" class="jy-doc" data-jdoc="${esc(d.id)}"><em>${esc(d.num)}</em><span><b>${esc(tx(d.title))}</b><small>${d.read} ${esc(tx(L.read))}${reads.includes(d.id) ? " · ✓" : ""}</small></span>${jArrow}</button>`).join("")}</div></div></li>
         <li class="jy-st${done ? " is-cur" : ""}"><i>2</i><div><b>${esc(tx(J.s2))}${done ? ` <small class="jy-next">${esc(tx(J.next))}</small>` : ""}</b><span>${esc(tx(J.s2d))}</span>
           <ul class="jy-ben"><li>${jIc}${esc(tx(J.b1))}</li><li>${jIc}${esc(tx(J.b2))}</li><li>${jIc}${esc(tx(J.b3))}</li></ul>
