@@ -117,6 +117,15 @@ export async function handler(req: Request): Promise<Response> {
     const { data: claimed } = await admin.from("orders").update({ status: "PAID", paid_at: new Date().toISOString() }).eq("order_code", order.order_code).eq("status", "PENDING").select("*");
     if (!claimed || claimed.length === 0) return ok({ ok: true, note: "already_processed" });
 
+    // Phần bù trừ Academy đã được dùng ở một đơn Supreme khác trả tiền trước đó (trường hợp hiếm do hai mã QR trả gần như cùng lúc):
+    // vẫn mở quyền (khách đã trả tiền) nhưng KHÔNG trừ lại số ngày Academy lần hai, và đánh dấu để ADMIN xem lại.
+    if (Number(order.credit_amount) > 0) {
+      const { data: other } = await admin.from("orders").select("order_code").eq("user_id", order.user_id).eq("status", "PAID").gt("credit_amount", 0).gte("paid_at", order.created_at);
+      if ((other || []).some((o: any) => o.order_code !== order.order_code)) {
+        order.credit_days = 0;
+        const u = await admin.from("orders").update({ credit_conflict: true }).eq("order_code", order.order_code); if (u.error) console.error("credit_conflict update failed", u.error);
+      }
+    }
     const grantErr = await grantForOrder(admin, order);
     if (grantErr) {   // cấp quyền lỗi: hoàn đơn về PENDING và trả 500 để payOS gửi lại, tránh khách trả tiền mà không được mở khóa
       await admin.from("orders").update({ status: "PENDING", paid_at: null }).eq("order_code", order.order_code);

@@ -308,7 +308,7 @@ Không cần chạy SQL, không cần deploy lại Edge Function, không cần s
 ## v30. Supreme tặng kèm Academy và bù trừ Academy theo ngày
 
 Làm ĐÚNG thứ tự:
-1. SQL Editor: chạy `supabase/schema-v30-supreme-academy.sql` (thêm 3 cột cho bảng orders, sửa hàm cấp Supreme bằng tay để tặng kèm Academy). Kết quả cuối hiện 3 dòng: credit_amount, credit_days, gift_ok.
+1. SQL Editor: chạy `supabase/schema-v30-supreme-academy.sql` (thêm 4 cột cho bảng orders, sửa hàm cấp Supreme bằng tay để tặng kèm Academy). Kết quả cuối hiện 4 dòng: credit_amount, credit_days, gift_ok, credit_conflict.
 2. Edge Functions: dán lại code mới của **create-payment** rồi Deploy (giữ Verify JWT tắt).
 3. Edge Functions: dán lại code mới của **payos-webhook** rồi Deploy (giữ Verify JWT tắt).
 

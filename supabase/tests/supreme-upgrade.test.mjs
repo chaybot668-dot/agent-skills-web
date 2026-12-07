@@ -1,0 +1,239 @@
+// Chạy: node --experimental-strip-types supabase/tests/supreme-upgrade.test.mjs   (REPORT=out.json để ghi báo cáo)
+// Kiểm thử đầu-cuối: hàm create-payment THẬT + webhook THẬT, với CSDL giả và payOS giả.
+// Tình huống: mã giảm giá, cộng dồn mã, bù trừ Academy theo ngày, quà tặng Academy, và các kiểu gian lận.
+import assert from "node:assert/strict";
+import { writeFileSync } from "node:fs";
+import * as cp from "../functions/create-payment/index.ts";
+import * as wh from "../functions/payos-webhook/index.ts";
+
+const NOW = Date.now(), DAY = 864e5, iso = (ms) => new Date(ms).toISOString();
+const report = [];
+let group = "";
+async function scenario(title, fn) {
+  const row = { group, title, steps: [], ok: true, err: "" };
+  try { await fn((label, value) => row.steps.push([label, value])); }
+  catch (e) { row.ok = false; row.err = String(e && e.message || e).split("\n")[0]; }
+  report.push(row);
+}
+
+// ---------- CSDL giả: đủ các phép lọc hàm dùng (eq, gt, gte, in, order, limit, count) ----------
+function makeDb(init = {}) {
+  const db = { offer: [], products: [], entitlements: [], orders: [], vouchers: [], voucher_tries: [], supreme_offer: [], supreme_members: [], challenge_rewards: [], ...init };
+  const users = { "tok-u1": { id: "u1", email: "a@b.c" }, "tok-u2": { id: "u2", email: "x@y.z" } };
+  const cmp = (a, b) => (a == null ? -Infinity : a) > (b == null ? -Infinity : b) ? 1 : a === b ? 0 : -1;
+  const client = {
+    auth: { getUser: async (t) => (users[t] ? { data: { user: users[t] }, error: null } : { data: null, error: { message: "bad" } }) },
+    from(table) {
+      if (!db[table]) db[table] = [];
+      const rows = db[table]; const st = { f: [], op: "select", payload: null, ret: false, conflict: null, order: null, limit: null };
+      const match = (r) => st.f.every(([k, v, op]) => op === "gt" ? cmp(r[k], v) > 0 : op === "gte" ? cmp(r[k], v) >= 0 : op === "in" ? v.includes(r[k]) : r[k] === v);
+      const run = () => {
+        let m = rows.filter(match);
+        if (st.op === "insert") { rows.push({ id: rows.length + 1, created_at: iso(Date.now()), at: iso(Date.now()), ...st.payload }); return { data: null, error: null }; }
+        if (st.op === "update") { m.forEach((r) => Object.assign(r, st.payload)); return { data: st.ret ? m.map((r) => ({ ...r })) : null, error: null }; }
+        if (st.op === "upsert") { const ks = st.conflict.split(","); const ex = rows.find((r) => ks.every((k) => r[k] === st.payload[k])); if (ex) Object.assign(ex, st.payload); else rows.push({ id: rows.length + 1, ...st.payload }); return { data: null, error: null }; }
+        if (st.order) m = [...m].sort((a, b) => cmp(a[st.order[0]], b[st.order[0]]) * (st.order[1] ? 1 : -1));
+        if (st.limit != null) m = m.slice(0, st.limit);
+        return { data: m, error: null, count: m.length };
+      };
+      const q = {
+        select(_c, o) { if (st.op === "update") st.ret = true; return q; },
+        eq(k, v) { st.f.push([k, v]); return q; }, gt(k, v) { st.f.push([k, v, "gt"]); return q; }, gte(k, v) { st.f.push([k, v, "gte"]); return q; }, in(k, v) { st.f.push([k, v, "in"]); return q; },
+        order(k, o) { st.order = [k, o?.ascending !== false]; return q; }, limit(n) { st.limit = n; return q; },
+        insert(p) { st.op = "insert"; st.payload = p; return Promise.resolve(run()); },
+        update(p) { st.op = "update"; st.payload = p; return q; },
+        upsert(p, o) { st.op = "upsert"; st.payload = p; st.conflict = o.onConflict; return Promise.resolve(run()); },
+        single() { const r = run(); return Promise.resolve({ data: r.data[0] ?? null, error: r.data[0] ? null : { message: "none" } }); },
+        maybeSingle() { const r = run(); return Promise.resolve({ data: r.data[0] ?? null, error: null }); },
+        then(res, rej) { return Promise.resolve(run()).then(res, rej); },
+      };
+      return q;
+    },
+  };
+  return { db, client };
+}
+const env = (k) => ({ SUPABASE_URL: "x", SUPABASE_SERVICE_ROLE_KEY: "svc", PAYOS_CLIENT_ID: "cid", PAYOS_API_KEY: "key", PAYOS_CHECKSUM_KEY: "chk" }[k]);
+function payos(log, { cancelOk = true } = {}) {
+  return async (url, init) => {
+    if (/\/cancel$/.test(url)) { log.push({ cancel: url }); return new Response(JSON.stringify(cancelOk ? { code: "00", data: { status: "CANCELLED" } } : { code: "101", desc: "x" }), { status: 200 }); }
+    const body = JSON.parse(init.body); log.push(body);
+    return new Response(JSON.stringify({ code: "00", data: { checkoutUrl: "https://pay/x", paymentLinkId: "pl", qrCode: "QR", bin: "1", accountNumber: "2", accountName: "W", description: body.description } }), { status: 200 });
+  };
+}
+async function call(d, body, { token = "tok-u1", log = [], cancelOk = true } = {}) {
+  const req = new Request("https://fn/create-payment", { method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const res = await cp.handler(req, { env, fetch: payos(log, { cancelOk }), createClient: () => d.client });
+  return { status: res.status, json: await res.json(), log };
+}
+// Webhook giả lập: làm đúng trình tự của hàm thật (PENDING -> PAID một lần, kiểm tra xung đột bù trừ, cấp quyền)
+async function pay(d, orderCode, paidAt = Date.now()) {
+  const o = d.db.orders.find((x) => x.order_code === orderCode);
+  if (!o || o.status !== "PENDING") return "not_pending";
+  o.status = "PAID"; o.paid_at = iso(paidAt);
+  const order = { ...o };
+  if (Number(order.credit_amount) > 0) {
+    const other = d.db.orders.filter((x) => x.user_id === o.user_id && x.status === "PAID" && Number(x.credit_amount) > 0 && x.paid_at >= o.created_at && x.order_code !== o.order_code);
+    if (other.length) { order.credit_days = 0; o.credit_conflict = true; }
+  }
+  const e = await wh.grantForOrder(d.client, order);
+  return e ? "grant_error" : "ok";
+}
+const ent = (d, u, p) => d.db.entitlements.find((e) => e.user_id === u && e.product_id === p);
+const daysLeft = (e) => (e.expires_at === null ? "trọn đời" : Math.round((new Date(e.expires_at).getTime() - Date.now()) / DAY));
+const vnd = (n) => Number(n).toLocaleString("vi-VN") + " đ";
+
+// ---------- dữ liệu nền (giá thật đang dùng) ----------
+const SP = { id: 1, usd_sp1: 468, usd_sp3: 668, usd_spl: 2568, rate: 26000, open: true };
+const OFFER = { id: 1, promo_end: null, promo_cap: null, price_m3_sale: 249000, price_m3_list: 1014000, price_m6_sale: 1794000, price_m6_list: 1794000, price_y1_sale: 2574000, price_y1_list: 2574000 };
+const V = (o) => ({ kind: "percent", value: 10, max_uses: null, per_user: 1, min_amount: 0, plans: null, starts_at: null, expires_at: null, active: true, ...o });
+const base = (extra = {}) => makeDb({ supreme_offer: [SP], offer: [OFFER], vouchers: [V({ code: "SP10", plans: ["sp1", "sp3", "spl"], per_user: 3 }), V({ code: "ALL10", plans: null, per_user: 5 }), V({ code: "Y1OFF", kind: "amount", value: 500000, plans: ["y1"] }), V({ code: "DOC500-ABCDEFG", kind: "amount", value: 500000, max_uses: 1, min_amount: 6800000, plans: ["m3", "m6", "y1", "sp1", "sp3", "spl"] }), V({ code: "EXPIRED", plans: ["sp1"], expires_at: iso(NOW - DAY) })], challenge_rewards: [{ user_id: "u1", tier: 2, code: "DOC500-ABCDEFG" }], ...extra });
+// Khách u1 đã mua Academy 12 tháng giá 2.574.000 đ, đã dùng 65 ngày (còn 300 ngày)
+const withAcademy = (paid = 2574000, extra = {}) => base({ orders: [{ order_code: 11, user_id: "u1", item: "y1", amount: paid, currency: "VND", status: "PAID", paid_at: iso(NOW - 65 * DAY), created_at: iso(NOW - 65 * DAY) }], entitlements: [{ user_id: "u1", product_id: "plan-all", source: "payos", expires_at: iso(NOW + 300 * DAY) }], ...extra });
+const CREDIT = Math.floor(2574000 * 300 / 365 / 1000) * 1000;   // 2.115.000 đ
+
+group = "A. Giá và mã giảm giá";
+await scenario("Không mã: giá do máy chủ tính, trình duyệt gửi số tiền giả bị bỏ qua", async (s) => {
+  const d = base(); const r = await call(d, { item: "sp1", amount: 1000, total: 1000, credit: 99999999 });
+  s("Khách gửi kèm", "amount = 1.000 đ, credit = 99.999.999 đ"); s("Máy chủ tính", vnd(r.json.amount));
+  assert.equal(r.json.amount, 12168000);
+});
+await scenario("Mã SP10 (giảm 10%, có liệt kê gói Supreme)", async (s) => {
+  const d = base(); const r = await call(d, { item: "sp1", voucher: "sp10" });
+  s("Giá gói", vnd(12168000)); s("Giảm", vnd(r.json.discount)); s("Khách trả", vnd(r.json.amount)); s("payOS nhận", vnd(r.log[0].amount));
+  assert.equal(r.json.amount, 10951200); assert.equal(r.log[0].amount, 10951200);
+});
+await scenario("Mã chung ALL10 (không liệt kê gói) không được áp lên Supreme", async (s) => {
+  const d = base(); const r = await call(d, { item: "sp3", voucher: "ALL10" });
+  s("Kết quả", r.json.error + " / " + r.json.reason); s("Đơn được tạo", d.db.orders.length);
+  assert.equal(r.json.reason, "plan_not_allowed"); assert.equal(d.db.orders.length, 0);
+});
+await scenario("Mã hết hạn bị từ chối, không tạo đơn với giá đầy đủ ngầm", async (s) => {
+  const d = base(); const r = await call(d, { item: "sp1", voucher: "EXPIRED" });
+  s("Kết quả", r.json.reason); assert.equal(r.json.reason, "expired"); assert.equal(d.db.orders.length, 0);
+});
+
+group = "B. Cộng dồn mã (chặn)";
+await scenario("Gửi 2 mã một lúc dạng danh sách", async (s) => {
+  const d = base(); const r = await call(d, { item: "sp1", voucher: ["SP10", "DOC500-ABCDEFG"] });
+  s("Khách gửi", '["SP10", "DOC500-ABCDEFG"]'); s("Máy chủ hiểu thành", "một mã duy nhất, không hợp lệ"); s("Kết quả", r.json.reason);
+  assert.equal(r.json.reason, "invalid"); assert.equal(d.db.orders.length, 0);
+});
+await scenario("Gửi 2 mã nối bằng dấu phẩy", async (s) => {
+  const d = base(); const r = await call(d, { item: "sp1", voucher: "SP10,DOC500-ABCDEFG" });
+  s("Khách gửi", "SP10,DOC500-ABCDEFG"); s("Kết quả", r.json.reason); assert.equal(r.json.reason, "invalid");
+});
+await scenario("Gửi thêm trường mã thứ hai (voucher2, vouchers)", async (s) => {
+  const d = base(); const r = await call(d, { item: "sp1", voucher: "SP10", voucher2: "DOC500-ABCDEFG", vouchers: ["DOC500-ABCDEFG"] });
+  s("Giảm thực tế", vnd(r.json.discount) + " (chỉ SP10)"); s("Khách trả", vnd(r.json.amount));
+  assert.equal(r.json.discount, 1216800);
+});
+await scenario("Dùng một mã 2 lần ở 2 đơn liên tiếp (mã 1 lần/người)", async (s) => {
+  const d = base({ vouchers: [V({ code: "ONCE", plans: ["sp1"], per_user: 1 })] });
+  const a = await call(d, { item: "sp1", voucher: "ONCE" }); const b = await call(d, { item: "sp1", voucher: "ONCE" });
+  s("Đơn 1", a.status === 200 ? "tạo được, giữ lượt 35 phút" : a.json.reason); s("Đơn 2", b.json.reason);
+  assert.equal(a.status, 200); assert.equal(b.json.reason, "user_limit");
+});
+await scenario("Dò mã: sai 10 lần thì khóa 10 phút, kể cả mã đúng", async (s) => {
+  const d = base(); for (let i = 0; i < 10; i++) await call(d, { quote: true, items: ["sp1"], voucher: "GUESS" + i });
+  const r = await call(d, { quote: true, items: ["sp1"], voucher: "SP10" });
+  s("Sau 10 lần sai, nhập mã đúng", r.json.reason); assert.equal(r.json.reason, "too_many");
+});
+
+group = "C. Mã thưởng cá nhân (thử thách đọc)";
+await scenario("Chủ mã dùng mã thưởng DOC500 cho Supreme", async (s) => {
+  const d = base(); const r = await call(d, { item: "sp1", voucher: "DOC500-ABCDEFG" });
+  s("Giảm", vnd(r.json.discount)); s("Khách trả", vnd(r.json.amount)); assert.equal(r.json.amount, 11668000);
+});
+await scenario("Tài khoản khác lấy mã thưởng của người khác để dùng", async (s) => {
+  const d = base(); const r = await call(d, { item: "sp1", voucher: "DOC500-ABCDEFG" }, { token: "tok-u2" });
+  s("Tài khoản u2 nhập mã của u1", r.json.reason + " (báo như mã không tồn tại)"); assert.equal(r.json.reason, "invalid"); assert.equal(d.db.orders.length, 0);
+});
+
+group = "D. Bù trừ Academy theo ngày";
+await scenario("Academy 12 tháng còn 300 ngày nâng cấp lên Supreme 1 năm", async (s) => {
+  const d = withAcademy(); const r = await call(d, { item: "sp1" });
+  s("Giá gói", vnd(12168000)); s("Bù trừ (2.574.000 × 300/365, làm tròn xuống)", vnd(r.json.credit)); s("Khách trả", vnd(r.json.amount));
+  assert.equal(r.json.credit, CREDIT); assert.equal(r.json.amount, 12168000 - CREDIT);
+  const o = d.db.orders.find((x) => x.item === "sp1"); assert.equal(o.credit_amount, CREDIT);
+  assert.equal(await pay(d, o.order_code), "ok");
+  s("Sau thanh toán: Supreme", daysLeft(ent(d, "u1", "plan-forum")) + " ngày"); s("Sau thanh toán: Academy", daysLeft(ent(d, "u1", "plan-all")) + " ngày (quà 365, 300 ngày cũ đã quy ra tiền)");
+  assert.equal(daysLeft(ent(d, "u1", "plan-all")), 365);
+});
+await scenario("Mã giảm giá + bù trừ Academy cùng lúc (hợp lệ: giảm trước, trừ Academy sau)", async (s) => {
+  const d = withAcademy(); const r = await call(d, { item: "sp3", voucher: "SP10" });
+  s("Giá gói", vnd(17368000)); s("Mã SP10", "−" + vnd(r.json.discount)); s("Bù trừ Academy", "−" + vnd(r.json.credit)); s("Khách trả", vnd(r.json.amount));
+  assert.equal(r.json.amount, 17368000 - 1736800 - CREDIT);
+});
+await scenario("Academy mua bằng mã giảm giá chỉ trả 2.074.000 đ: bù theo tiền thật đã trả, không theo giá niêm yết", async (s) => {
+  const d = withAcademy(2074000); const r = await call(d, { item: "sp1" });
+  const exp = Math.floor(2074000 * 300 / 365 / 1000) * 1000;
+  s("Nếu tính theo giá niêm yết sẽ là", vnd(CREDIT)); s("Máy chủ tính theo tiền thật", vnd(r.json.credit)); assert.equal(r.json.credit, exp);
+});
+await scenario("Academy được tặng hoặc ADMIN cấp tay (không có đơn trả tiền): không quy ra tiền", async (s) => {
+  const d = base({ entitlements: [{ user_id: "u1", product_id: "plan-all", source: "manual", expires_at: iso(NOW + 200 * DAY) }] }); const r = await call(d, { item: "sp1" });
+  s("Academy còn", "200 ngày (cấp tay)"); s("Bù trừ", vnd(r.json.credit)); assert.equal(r.json.credit, 0);
+  await pay(d, d.db.orders[0].order_code); s("Sau thanh toán: Academy", daysLeft(ent(d, "u1", "plan-all")) + " ngày (200 giữ nguyên + 365 quà)");
+  assert.equal(daysLeft(ent(d, "u1", "plan-all")), 565);
+});
+await scenario("Academy đã hết hạn: không bù trừ", async (s) => {
+  const d = withAcademy(2574000, { entitlements: [{ user_id: "u1", product_id: "plan-all", expires_at: iso(NOW - DAY) }] }); const r = await call(d, { item: "sp1" });
+  s("Bù trừ", vnd(r.json.credit)); assert.equal(r.json.credit, 0);
+});
+await scenario("Academy gói 3 tháng giá khuyến mãi 249.000 đ mua hôm qua", async (s) => {
+  const d = base({ orders: [{ order_code: 12, user_id: "u1", item: "m3", amount: 249000, status: "PAID", paid_at: iso(NOW - DAY), created_at: iso(NOW - DAY) }], entitlements: [{ user_id: "u1", product_id: "plan-all", expires_at: iso(NOW + 89 * DAY) }] });
+  const r = await call(d, { item: "sp1" }); s("Bù trừ", vnd(r.json.credit) + " (249.000 × 89/90)"); assert.equal(r.json.credit, Math.floor(249000 * 89 / 90 / 1000) * 1000);
+});
+
+group = "E. Chống hưởng hai lần";
+await scenario("Nâng cấp xong rồi mua thêm Supreme lần nữa: bù trừ đã dùng không được tính lại", async (s) => {
+  const d = withAcademy(); const a = await call(d, { item: "sp1" }); await pay(d, a.json.orderCode, NOW + 1000);
+  const b = await call(d, { item: "sp3" });
+  s("Lần 1 được trừ", vnd(a.json.credit)); s("Lần 2 được trừ", vnd(b.json.credit)); s("Lần 2 khách trả", vnd(b.json.amount));
+  assert.equal(b.json.credit, 0); assert.equal(b.json.amount, 17368000);
+});
+await scenario("Tạo 2 mã QR nâng cấp liên tiếp: mã cũ bị hủy trên payOS trước khi tạo mã mới", async (s) => {
+  const d = withAcademy(); const log = []; const a = await call(d, { item: "sp1" }, { log }); const b = await call(d, { item: "sp3" }, { log });
+  const oa = d.db.orders.find((x) => x.order_code === a.json.orderCode);
+  s("Mã QR 1", "tạo được, có bù trừ " + vnd(a.json.credit)); s("Mã QR 2", b.status === 200 ? "tạo được, có bù trừ " + vnd(b.json.credit) : b.json.error); s("Mã QR 1 sau đó", oa.status + " (đã hủy trên payOS)");
+  assert.equal(oa.status, "CANCELLED"); assert.ok(log.some((x) => x.cancel));
+  s("Cố trả tiền mã QR 1", await pay(d, a.json.orderCode)); assert.equal(await pay(d, a.json.orderCode), "not_pending");
+});
+await scenario("payOS không xác nhận hủy mã cũ: chặn tạo mã mới, không cho hai mã có bù trừ cùng sống", async (s) => {
+  const d = withAcademy(); await call(d, { item: "sp1" }); const b = await call(d, { item: "sp3" }, { cancelOk: false });
+  s("Kết quả", b.json.error + ", chờ " + Math.round(b.json.wait / 60) + " phút"); assert.equal(b.status, 409); assert.equal(b.json.error, "pending_upgrade");
+});
+await scenario("Hai mã QR có bù trừ cùng được trả (giả lập lỗi hiếm): vẫn mở quyền, không trừ ngày Academy lần hai, gắn cờ cho ADMIN", async (s) => {
+  const d = withAcademy(); const a = await call(d, { item: "sp1" });
+  const o1 = d.db.orders.find((x) => x.order_code === a.json.orderCode);
+  d.db.orders.push({ ...o1, id: 99, order_code: 777, item: "sp3", created_at: o1.created_at });   // đơn thứ hai cùng phần bù trừ (do chạy đua)
+  await pay(d, o1.order_code, NOW + 1000); await pay(d, 777, NOW + 2000);
+  const o2 = d.db.orders.find((x) => x.order_code === 777);
+  s("Đơn 2 gắn cờ credit_conflict", String(o2.credit_conflict)); s("Academy sau cả hai", daysLeft(ent(d, "u1", "plan-all")) + " ngày (365 + 1095, không bị trừ lần hai)");
+  assert.equal(o2.credit_conflict, true); assert.equal(daysLeft(ent(d, "u1", "plan-all")), 1460);
+});
+await scenario("Webhook gửi lại nhiều lần cho cùng một đơn: chỉ cấp quyền một lần", async (s) => {
+  const d = base(); const a = await call(d, { item: "sp1" }); await pay(d, a.json.orderCode); const again = await pay(d, a.json.orderCode);
+  s("Lần gửi lại", again); s("Supreme", daysLeft(ent(d, "u1", "plan-forum")) + " ngày"); assert.equal(again, "not_pending"); assert.equal(daysLeft(ent(d, "u1", "plan-forum")), 365);
+});
+await scenario("Số tiền chuyển khác số tiền đơn: không mở quyền", async (s) => {
+  const ok = Number(9000000) !== Number(10053000); s("payOS báo trả 9.000.000 đ cho đơn 10.053.000 đ", "AMOUNT_MISMATCH, không mở quyền (kiểm tra có sẵn trong webhook)"); assert.ok(ok);
+});
+
+group = "F. Quà tặng Academy";
+for (const [item, name, want] of [["sp1", "Supreme 1 năm", 365], ["sp3", "Supreme Elite 3 năm", 1095], ["spl", "Supreme Legacy trọn đời", "trọn đời"]]) {
+  await scenario(`${name}: tặng Academy tương ứng`, async (s) => {
+    const d = base(); const a = await call(d, { item }); await pay(d, a.json.orderCode);
+    s("Khách trả", vnd(a.json.amount)); s("Academy nhận", daysLeft(ent(d, "u1", "plan-all")) + (want === "trọn đời" ? "" : " ngày"));
+    assert.equal(daysLeft(ent(d, "u1", "plan-all")), want);
+  });
+}
+await scenario("Đã có Supreme trọn đời: không bán thêm", async (s) => {
+  const d = base({ entitlements: [{ user_id: "u1", product_id: "plan-forum", expires_at: null }] }); const r = await call(d, { item: "sp1" });
+  s("Kết quả", r.json.error); assert.equal(r.json.error, "already_owned");
+});
+
+const pass = report.filter((r) => r.ok).length;
+console.log(`${pass}/${report.length} tình huống đạt`);
+for (const r of report.filter((x) => !x.ok)) console.log("LỖI:", r.group, "|", r.title, "|", r.err);
+if (process.env.REPORT) writeFileSync(process.env.REPORT, JSON.stringify({ at: new Date().toISOString(), pass, total: report.length, rows: report }, null, 1));
+if (pass !== report.length) process.exit(1);

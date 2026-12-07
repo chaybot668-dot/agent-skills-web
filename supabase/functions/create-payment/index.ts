@@ -119,6 +119,16 @@ export function academyCredit(orders: AcadOrder[], expiresAt: string | null | un
   return { amount: amount > 0 ? amount : 0, days: amount > 0 ? Math.round((covered / 864e5) * 1e4) / 1e4 : 0, left: Math.round(left * 1e4) / 1e4 };
 }
 // Áp phần bù trừ lên số tiền (sau mã giảm giá). Luôn còn tối thiểu MIN_PAY để thanh toán được.
+export const PENDING_HOLD_MS = 16 * 60_000;   // mã QR payOS hết hạn sau 15 phút; giữ thêm 1 phút cho chắc
+// Hủy một link thanh toán payOS còn chờ. Trả về true nếu payOS xác nhận đã hủy (hoặc link đã hết hạn/đã hủy).
+export async function cancelPayos(doFetch: typeof fetch, env: (k: string) => string | undefined, orderCode: number): Promise<boolean> {
+  try {
+    const r = await doFetch(`${PAYOS_URL}/${orderCode}/cancel`, { method: "POST", headers: { "Content-Type": "application/json", "x-client-id": env("PAYOS_CLIENT_ID")!, "x-api-key": env("PAYOS_API_KEY")! }, body: JSON.stringify({ cancellationReason: "Tao ma nang cap moi" }) });
+    const out = await r.json().catch(() => ({}));
+    const st = String(out?.data?.status || "").toUpperCase();
+    return r.ok && out?.code === "00" && (st === "CANCELLED" || st === "EXPIRED");
+  } catch { return false; }
+}
 export function applyCredit(total: number, credit: number): { credit: number; total: number } {
   const c = Math.max(0, Math.min(Math.floor(credit / 1000) * 1000, total - MIN_PAY));
   return { credit: c, total: total - c };
@@ -183,7 +193,10 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
       const since = new Date(nowMs - 10 * 60_000).toISOString();
       const { count: bad } = await admin.from("voucher_tries").select("id", { count: "exact", head: true }).eq("user_id", user.id).gte("at", since);
       if ((bad ?? 0) >= 10) return { ok: false, reason: "too_many" };
-      const { data: v } = await admin.from("vouchers").select("*").eq("code", code).maybeSingle();
+      let { data: v } = await admin.from("vouchers").select("*").eq("code", code).maybeSingle();
+      if (v) {   // mã thưởng thử thách là mã CÁ NHÂN: chỉ chủ mã dùng được (chống mua bán, chuyển mã giữa nhiều tài khoản)
+        try { const { data: own } = await admin.from("challenge_rewards").select("user_id").eq("code", code).maybeSingle(); if (own && own.user_id && own.user_id !== user.id) v = null; } catch { /* chưa có bảng thử thách */ }
+      }
       const hold = new Date(nowMs - 35 * 60_000).toISOString();   // đơn đang chờ trả tiền trong 35 phút vẫn giữ chỗ lượt dùng
       const cnt = async (uid?: string) => {   // lượt đã dùng = đơn đã trả tiền + đơn còn chờ trả tiền trong 35 phút
         const q = (status: string, since?: string) => {
@@ -261,6 +274,17 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
     if (item in SP_DAYS) {   // nâng cấp từ Academy: trừ giá trị còn lại theo ngày
       const cr = await creditFor();
       if (cr.amount > 0) { const c = applyCredit(amount, cr.amount); credit = c.credit; amount = c.total; creditDays = credit > 0 ? cr.days : 0; }
+      if (credit > 0) {
+        // Chống dùng phần bù trừ hai lần: mỗi lúc chỉ MỘT mã QR nâng cấp có bù trừ còn trả được.
+        // Mã cũ còn hạn: hủy trên payOS trước (hủy được thì mã cũ không trả được nữa). Không hủy được thì chặn, khách dùng mã cũ hoặc đợi hết hạn.
+        const since = new Date(nowMs - PENDING_HOLD_MS).toISOString();
+        const { data: pend } = await admin.from("orders").select("order_code,created_at,payos_ref").eq("user_id", user.id).eq("status", "PENDING").gte("created_at", since).gt("credit_amount", 0);
+        for (const o of pend || []) {
+          const ok = await cancelPayos(doFetch, env, o.order_code);
+          if (ok) await admin.from("orders").update({ status: "CANCELLED" }).eq("order_code", o.order_code).eq("status", "PENDING");
+          else { const wait = Math.max(60, Math.ceil((new Date(o.created_at).getTime() + PENDING_HOLD_MS - nowMs) / 1000)); return json({ error: "pending_upgrade", wait }, 409); }
+        }
+      }
     }
     if (!Number.isInteger(amount) || amount < MIN_PAY) return json({ error: "bad_amount" }, 500);
 
