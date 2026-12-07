@@ -2806,7 +2806,7 @@ html.py-lock{overflow:hidden}
 .lr-join>div>span{display:block;margin-top:4px;font-size:var(--fs-sm);color:var(--muted,var(--titanium))}
 .lr-join>div{flex:1 1 260px;min-width:0}.lr-join{flex-wrap:wrap}.lr-join .btn{white-space:nowrap;flex:none}
 .jy-nudge .btn{text-transform:none;letter-spacing:0;font-size:.85rem}
-@media(max-width:640px){.lr-join{flex-direction:column;align-items:stretch}.lr-join .btn{justify-content:center;white-space:normal}}
+@media(max-width:640px){.lr-join{flex-direction:column;align-items:stretch}.lr-join>div{flex:none}.lr-join .btn{justify-content:center;white-space:normal}}
 
 .jy-nudge{position:fixed;right:clamp(12px,3vw,28px);bottom:clamp(12px,3vw,28px);z-index:450;display:grid;grid-template-columns:auto 1fr auto;gap:12px;width:min(400px,calc(100vw - 24px));padding:16px 16px 16px 18px;border-radius:18px;border:1px solid rgba(198,166,107,.45);background:linear-gradient(180deg,#151412,#0c0c0d);color:var(--ivory);box-shadow:0 24px 60px -20px rgba(0,0,0,.8);transform:translateY(24px);opacity:0;transition:transform .45s var(--ease),opacity .45s var(--ease)}
 .jy-nudge.on{transform:none;opacity:1}
@@ -2876,3 +2876,34 @@ html[data-theme=light] .jy-micro{color:#5d5a52}
 .ch-toast b{display:block;font-size:.9rem}.ch-toast small{display:block;margin-top:2px;font-size:.78rem;color:var(--soft-gold)}
 .jy-ch,.lr-join-ch{display:block;margin-top:8px!important;font-size:.8rem;color:var(--soft-gold)!important}
 html[data-theme=light] .ch{color:var(--ivory)}
+
+/* ---------- Bài kiểm tra hiểu bài (cuối mỗi tài liệu) ---------- */
+.qz{margin:0 0 18px;padding:clamp(20px,3vw,30px);border:1px solid rgba(var(--accent-rgb),.38);border-radius:var(--r);background:linear-gradient(160deg,rgba(var(--accent-rgb),.10),var(--card) 60%);scroll-margin-top:16px}
+.qz-k{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:500 .72rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.qz-k svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.qz h3{margin:0 0 8px;font:600 clamp(1.08rem,2.2vw,1.3rem)/1.35 var(--display);color:var(--heading)}
+.qz-d,.qz-note{margin:0;color:var(--text-2,var(--text));font-size:.9rem;line-height:1.6}
+.qz-note{margin-top:10px;color:var(--text-3)}
+.qz-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.qz-act .btn[disabled]{opacity:.55;cursor:not-allowed}
+.qz-left{color:var(--text-3);font-size:.8rem}
+.qz-err{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:rgba(220,80,80,.12);color:#f0a0a0;font-size:.86rem}
+.qz-list{display:grid;gap:14px;margin-top:18px}
+.qz-q{margin:0;padding:14px;border:1px solid var(--line-hi);border-radius:12px;background:rgba(0,0,0,.18);min-width:0}
+.qz-q legend{display:block;float:left;width:100%;margin:0 0 10px;padding:0;font:600 .98rem/1.5 var(--display);color:var(--heading)}
+.qz-q legend small{display:block;margin-bottom:4px;font:500 .7rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text-3)}
+.qz-q.is-ok{border-color:rgba(80,190,120,.6)}.qz-q.is-ok legend small{color:#6fd39a}
+.qz-q.is-bad{border-color:rgba(230,90,90,.65);background:rgba(230,90,90,.06)}.qz-q.is-bad legend small{color:#f08a8a}
+.qz-o{clear:both;display:flex;gap:10px;align-items:flex-start;margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:.9rem;line-height:1.5;color:var(--text);transition:border-color .15s,background .15s}
+.qz-o:hover{border-color:rgba(var(--accent-rgb),.5)}
+.qz-o.is-on{border-color:var(--accent);background:rgba(var(--accent-rgb),.10);color:var(--heading)}
+.qz-o input{flex:none;margin:3px 0 0;accent-color:var(--accent)}
+.qz-o:has(input:disabled){cursor:default}
+.qz-res{padding:16px;border-radius:12px}
+.qz-res b{display:block;font:600 1.1rem/1.4 var(--display)}
+.qz-res p{margin:6px 0 0;font-size:.9rem;line-height:1.55}
+.qz-res.is-pass{background:rgba(80,190,120,.12);border:1px solid rgba(80,190,120,.45)}.qz-res.is-pass b{color:#6fd39a}
+.qz-res.is-fail{background:rgba(230,90,90,.10);border:1px solid rgba(230,90,90,.4)}.qz-res.is-fail b{color:#f08a8a}
+.lib-meta .lib-done{color:#6fd39a}
+.lib-card.is-done{border-color:rgba(80,190,120,.35)}
+@media (max-width:560px){.qz-act .btn{width:100%;justify-content:center}}

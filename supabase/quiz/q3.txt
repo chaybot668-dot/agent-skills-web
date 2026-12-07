@@ -1,0 +1,58 @@
+tam-ly-dau-tu | Theo tài liệu, hầu hết sai lầm đầu tư đến từ đâu? | Cách não bộ xử lý rủi ro và mất mát | Thiếu thông tin | Phí giao dịch | Thiếu vốn
+tam-ly-dau-tu | Nỗi đau mất mát thường được ước tính mạnh hơn niềm vui của lợi ích tương đương khoảng bao nhiêu? | Khoảng gấp đôi | Bằng nhau | Gấp mười | Chỉ bằng một nửa
+tam-ly-dau-tu | Cách chống FOMO và hành vi bầy đàn được tài liệu gợi ý là gì? | Chờ 48 giờ và viết luận điểm trước khi mua | Mua ngay trước khi lỡ | Hỏi ý kiến nhóm chat | Vay thêm để mua nhiều hơn
+tam-ly-dau-tu | "Neo giá" là thiên kiến gì? | Bám vào giá mua hoặc giá đỉnh cũ làm chuẩn | Chỉ đọc tin ủng hộ mình | Giao dịch quá nhiều | Mua vì người khác mua
+tam-ly-dau-tu | Câu hỏi nào giúp chống neo giá? | Nếu hôm nay có tiền mặt, tôi có mua tài sản này ở giá này không? | Giá mua ban đầu của tôi là bao nhiêu? | Đỉnh cũ là bao nhiêu? | Ai đang mua nhiều nhất?
+tam-ly-dau-tu | Thiên kiến xác nhận là gì? | Chỉ đọc thông tin ủng hộ quan điểm của mình | Đánh giá thấp khả năng của mình | Sợ bỏ lỡ cơ hội | Bám vào giá cũ
+tam-ly-dau-tu | Cách chống thiên kiến chi phí chìm là gì? | Chỉ xét tương lai: luận điểm hôm nay còn đúng không? | Mua thêm vì đã bỏ nhiều tiền | Giữ mãi để gỡ vốn | Không bao giờ bán
+tam-ly-dau-tu | Theo tài liệu, nên chống thiên kiến bằng cách nào? | Bằng quy tắc và hệ thống, không bằng ý chí | Bằng cách cố gắng mạnh mẽ hơn | Bằng cách xem giá thường xuyên hơn | Không thể chống được
+tam-ly-dau-tu | "Tạo ma sát cho quyết định bốc đồng" có thể là việc gì? | Đợi qua đêm, xóa ứng dụng giao dịch khỏi màn hình chính | Bật thông báo giá liên tục | Giao dịch nhanh hơn | Dùng đòn bẩy
+nhan-dien-lua-dao | Dấu hiệu cảnh báo lừa đảo nào được nêu? | Cam kết lợi nhuận cao hoặc "chắc chắn" | Có giấy phép tra cứu được | Công bố rủi ro rõ ràng | Cho phép rút tiền dễ dàng
+nhan-dien-lua-dao | Mô hình Ponzi hoạt động thế nào? | Trả lãi cho người cũ bằng tiền của người mới | Đầu tư vào quỹ chỉ số | Cho vay có thế chấp | Bán hàng hóa thật
+nhan-dien-lua-dao | Vụ Madoff bị phát hiện năm nào? | 2008 | 1998 | 2020 | 1929
+nhan-dien-lua-dao | Bị yêu cầu nộp thêm "phí" hoặc "thuế" để rút tiền là dấu hiệu gì? | Dấu hiệu rất thường gặp của nền tảng giả | Quy trình bình thường | Ưu đãi đặc biệt | Bảo vệ an toàn
+nhan-dien-lua-dao | Khi tra giấy phép một nền tảng, nên làm thế nào? | Tự tra trên sổ đăng ký của cơ quan quản lý, không dùng đường dẫn người mời gửi | Bấm vào đường dẫn người mời gửi | Hỏi chính nền tảng đó | Tin vào ảnh chụp giấy phép
+nhan-dien-lua-dao | Trước khi chuyển nhiều tiền, tài liệu gợi ý thử điều gì? | Rút thử một khoản nhỏ và chú ý nếu bị chặn hoặc đòi thêm phí | Nạp gấp đôi để được ưu đãi | Chia sẻ mật khẩu để được hỗ trợ | Mời thêm bạn bè
+nhan-dien-lua-dao | Thông tin nào KHÔNG bao giờ được chia sẻ với bất kỳ ai? | Mật khẩu, mã xác thực, cụm từ khôi phục ví | Tên sàn bạn dùng | Mức phí giao dịch | Tên quỹ chỉ số
+nhan-dien-lua-dao | Nếu nghi mình đã bị lừa, việc đầu tiên nên làm là gì? | Dừng chuyển tiền ngay và giữ lại tin nhắn, chứng từ | Nộp thêm phí để rút | Xóa hết tin nhắn | Chờ thêm vài tháng
+nhan-dien-lua-dao | Theo tài liệu, kẻ lừa đảo khai thác điều gì? | Niềm tin, sự cấp bách và mong muốn thoát khó khăn | Sự thiếu thông minh của nạn nhân | Phí giao dịch thấp | Luật pháp quốc tế
+an-toan-tai-san-so | Hai nhóm rủi ro khi giữ tài sản trên sàn là gì? | Rủi ro bên thứ ba và rủi ro cá nhân | Rủi ro lạm phát và lãi suất | Rủi ro thời tiết và dịch bệnh | Rủi ro thuế và phí
+an-toan-tai-san-so | Vì sao nên tránh xác thực hai lớp bằng SMS khi có lựa chọn khác? | Vì SIM có thể bị chiếm | Vì SMS tốn phí | Vì SMS quá chậm | Vì sàn không hỗ trợ
+an-toan-tai-san-so | Mật khẩu nên được dùng thế nào? | Dài, riêng biệt cho từng dịch vụ, lưu bằng trình quản lý mật khẩu | Dùng chung một mật khẩu dễ nhớ | Ghi lên mạng xã hội | Dùng ngày sinh
+an-toan-tai-san-so | Bằng chứng dự trữ của sàn có giới hạn gì? | Chỉ là một phần bức tranh nếu không cho thấy cả nghĩa vụ phải trả | Bảo đảm sàn không bao giờ phá sản | Không có ý nghĩa gì | Thay thế giấy phép
+an-toan-tai-san-so | Sự kiện nào cho thấy để toàn bộ tài sản ở một bên giữ là rủi ro thật? | Sàn FTX sụp đổ tháng 11 năm 2022 | Bitcoin mua pizza năm 2010 | Black Monday 1987 | Bong bóng tulip
+an-toan-tai-san-so | Tự lưu ký có đặc điểm gì? | Chuyển trách nhiệm sang bạn: mất cụm từ khôi phục thì không ai giúp được | Sàn sẽ giữ hộ cụm từ khôi phục | Không cần bảo quản gì | Luôn an toàn hơn trong mọi trường hợp
+an-toan-tai-san-so | Quy tắc đơn giản về số tiền để trên sàn là gì? | Chỉ để số tiền chấp nhận có thể phải chờ lâu hoặc mất mà không ảnh hưởng cuộc sống | Để toàn bộ tài sản cho tiện | Để càng nhiều càng tốt | Để quỹ khẩn cấp trên sàn
+an-toan-tai-san-so | Nên vào sàn bằng cách nào? | Ứng dụng chính thức hoặc đường dẫn bạn tự lưu | Đường dẫn trong quảng cáo | Đường dẫn người lạ gửi | Kết quả tìm kiếm đầu tiên bất kỳ
+bat-dau-dau-tu | Bước đầu tiên trong lộ trình bảy bước là gì? | Xác định mục tiêu và thời hạn | Mua cổ phiếu đang tăng | Mở tài khoản đòn bẩy | Theo dõi nhóm chat
+bat-dau-dau-tu | "Làm vững nền tài chính" gồm những gì? | Quỹ khẩn cấp, trả nợ lãi cao, bảo hiểm cơ bản | Vay để đầu tư | Mua nhiều mã cùng lúc | Theo dõi giá mỗi giờ
+bat-dau-dau-tu | Cần bao nhiêu vốn để bắt đầu? | Không có con số kỳ diệu; bắt đầu với số tiền nhỏ bạn chấp nhận mất | Ít nhất 1 tỷ đồng | Toàn bộ tiền tiết kiệm | Phải vay thêm
+bat-dau-dau-tu | Với khoản đầu tư nhỏ, cần lưu ý điều gì? | Phí cố định có thể chiếm tỷ lệ lớn | Không cần quan tâm phí | Nên dùng đòn bẩy | Nên dồn một lần
+bat-dau-dau-tu | Lý do nào là lý do tốt để bán? | Luận điểm đầu tư đã sai | Giá đang giảm | Giá đang tăng | Người khác đang bán
+bat-dau-dau-tu | Có nên dồn hết vốn vào một cơ hội tốt? | Không, vì một sai lầm có thể phá hủy danh mục | Có, nếu thấy chắc chắn | Có, nếu bạn bè cũng làm | Có, khi thị trường tăng
+bat-dau-dau-tu | Khi tìm lời khuyên, nên hỏi người tư vấn điều gì? | Họ kiếm tiền bằng cách nào | Họ lái xe gì | Họ có bao nhiêu người theo dõi | Họ đầu tư bao lâu mỗi ngày
+bat-dau-dau-tu | Nên đầu tư hay trả nợ trước? | Nợ lãi suất cao thường nên được trả trước | Luôn đầu tư trước | Không bao giờ trả nợ | Vay thêm để đầu tư
+bat-dau-dau-tu | Nếu tham gia crypto hoặc cổ phiếu token hóa, tài liệu khuyên gì? | Chỉ dùng một phần nhỏ trong giỏ tăng trưởng với số tiền chấp nhận mất | Dồn toàn bộ vốn | Dùng quỹ khẩn cấp | Dùng đòn bẩy cao
+xstocks-okx | Bảng sàng lọc xStocks được lập vào ngày nào? | 14/11/2026 | 01/01/2026 | 20/04/2020 | 10/03/2000
+xstocks-okx | Từ 181 token xStocks, sau khi loại ETF, cổ phiếu ưu đãi và mã chưa niêm yết còn bao nhiêu cổ phiếu được chấm điểm? | 147 | 181 | 62 | 28
+xstocks-okx | Rổ A gồm những mã nào? | Từ 50 điểm trở lên và không bị "né" | Dưới 40 điểm | Có từ hai cờ đỏ | Mọi mã bán dẫn
+xstocks-okx | Trọng số lớn nhất trong cách chấm điểm là yếu tố nào? | Định giá 30% | Dòng tiền 10% | Tăng trưởng 15% | Sức khỏe tài chính 20%
+xstocks-okx | Cột "Vị trí 52T" bằng 100% nghĩa là gì? | Giá đang ở đỉnh vùng 52 tuần | Giá ở đáy 52 tuần | Doanh thu tăng 100% | Điểm tối đa
+xstocks-okx | Điểm trong bảng có ý nghĩa gì? | Xếp hạng tương đối theo công thức, không phải dự báo giá | Dự báo giá năm sau | Khuyến nghị mua | Mức lãi bảo đảm
+xstocks-okx | Vì sao nhóm bộ nhớ và lưu trữ có điểm cao nhưng cần cẩn trọng? | Lợi nhuận dự báo đang ở đỉnh chu kỳ, có thể là "bẫy rẻ" | Vì không có số liệu | Vì là ETF | Vì bị loại khỏi OKX
+xstocks-okx | Token xStocks khác cổ phiếu gốc ở điểm nào? | Giá có thể lệch khi thị trường Mỹ đóng cửa; quyền lợi chưa được kiểm chứng | Hoàn toàn giống cổ phiếu gốc | Luôn có cổ tức gấp đôi | Không bao giờ thay đổi danh sách
+xstocks-okx | Tài liệu khuyên dùng bảng như thế nào? | Như bước sàng lọc ban đầu để biết nên đọc kỹ doanh nghiệp nào | Như danh sách để mua ngay | Như dự báo giá | Như tín hiệu giao dịch hằng ngày
+cung-va-cau | Khi nhiều người muốn mua mà ít hàng, giá thường thế nào? | Tăng | Giảm | Đứng yên | Về 0
+cung-va-cau | Năm 1973, cấm vận dầu làm giá dầu thay đổi thế nào? | Tăng gần gấp bốn lần trong vài tháng | Giảm một nửa | Không thay đổi | Âm 37,63 USD
+cung-va-cau | Ngày 20/4/2020, hợp đồng dầu WTI giao tháng 5 chốt phiên ở mức nào? | Âm 37,63 USD một thùng | 12 USD một thùng | 100 USD một thùng | 3 USD một thùng
+cung-va-cau | Vì sao giá dầu âm năm 2020? | Cầu sụp đổ do đại dịch trong khi kho chứa gần đầy | Cấm vận dầu | Chiến tranh Yom Kippur | Thiếu dầu trầm trọng
+cung-va-cau | Giá rất cao thường dẫn đến điều gì? | Kích thích tăng cung và làm giảm cầu | Làm giảm cung | Làm tăng cầu mãi mãi | Không ảnh hưởng gì
+cung-va-cau | Cấm vận dầu 1973 đẩy giá từ khoảng 3 USD lên khoảng bao nhiêu một thùng? | Khoảng 12 USD | Khoảng 100 USD | Khoảng 4 USD | Khoảng 50 USD
+cung-va-cau | Khi một tài sản tăng chỉ vì nhiều người cùng đổ tiền vào mà nguồn cung không đổi, nên tự hỏi gì? | Nhu cầu đó có bền không | Có nên vay thêm không | Có nên bán khống ngay không | Có ai đang lãi không
+chi-phi-co-hoi | Chi phí cơ hội là gì? | Giá trị của lựa chọn bạn bỏ qua khi chọn cái khác | Phí giao dịch | Thuế phải nộp | Lãi suất ngân hàng
+chi-phi-co-hoi | Năm 2010, Laszlo Hanyecz trả bao nhiêu Bitcoin cho hai chiếc pizza? | 10.000 Bitcoin | 100 Bitcoin | 1 Bitcoin | 1.000.000 Bitcoin
+chi-phi-co-hoi | Lúc giao dịch, số Bitcoin mua pizza trị giá khoảng bao nhiêu? | Khoảng 41 USD | Khoảng 41 triệu USD | Khoảng 4.100 USD | Khoảng 1 USD
+chi-phi-co-hoi | Theo tài liệu, chi phí cơ hội đúng nghĩa là gì? | Cái bạn so sánh trước khi chọn, không phải tiếc nuối sau khi biết kết quả | Nỗi tiếc nuối sau khi biết kết quả | Lý do để đuổi theo tài sản đang tăng | Phí ẩn của sàn
+chi-phi-co-hoi | Giữ tiền mặt để yên có chi phí cơ hội không? | Có, cộng thêm lạm phát bào mòn sức mua | Không, tiền mặt luôn an toàn | Không, vì không có phí | Chỉ khi lãi suất âm
+chi-phi-co-hoi | Phí cao được xem là gì? | Chi phí cơ hội ẩn | Lợi nhuận | Khoản tiết kiệm | Không quan trọng
+chi-phi-co-hoi | Tài liệu cảnh báo không nên dùng chi phí cơ hội để làm gì? | Biện minh cho việc đuổi theo cái đang tăng | So sánh các lựa chọn | Lập kế hoạch | Tính phí

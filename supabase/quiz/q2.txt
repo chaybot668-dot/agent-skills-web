@@ -1,0 +1,58 @@
+thi-truong-uptrend | Uptrend được mô tả là gì? | Giai đoạn giá tạo đỉnh và đáy sau cao hơn đỉnh và đáy trước | Lời dự báo giá sẽ tiếp tục tăng | Giai đoạn giá đi ngang | Giai đoạn mọi tài sản đều an toàn
+thi-truong-uptrend | Uptrend là mô tả về điều gì? | Những gì đã xảy ra, không phải dự báo | Những gì chắc chắn sẽ xảy ra | Ý kiến của chuyên gia | Mức lãi được bảo đảm
+thi-truong-uptrend | FOMO trong uptrend nghĩa là gì? | Mua vì thấy người khác đang lãi, không vì có luận điểm | Bán vì sợ lỗ | Giữ tiền mặt quá nhiều | Cân bằng lại theo lịch
+thi-truong-uptrend | Theo tài liệu, nhiều người bị thanh lý khi xu hướng đảo chiều vì đã làm gì trong uptrend? | Tăng đòn bẩy vì mọi thứ đang "dễ" | Giữ đúng tỷ trọng | Chốt lời từng phần | Viết kế hoạch trước
+thi-truong-uptrend | Mục đích của quy tắc chốt lời viết trước là gì? | Biến một phần lợi nhuận thành thực tế, không phải bán đúng đỉnh | Bán chính xác tại đỉnh | Mua thêm khi giá tăng | Tránh phải trả thuế
+thi-truong-uptrend | Chỉ số P/E, P/S nên được dùng thế nào trong uptrend? | Làm bối cảnh về mức giá đang trả, không phải công cụ chọn thời điểm | Để biết chính xác ngày thị trường đảo chiều | Để quyết định vay thêm | Không có ý nghĩa gì
+thi-truong-uptrend | Câu hỏi tự kiểm tra nào được tài liệu nêu ra? | Nếu tài sản này giảm 40% trong một năm, tôi có giữ đúng kế hoạch không? | Bao giờ tôi sẽ giàu? | Ai đang lãi nhiều nhất nhóm? | Nên vay bao nhiêu?
+thi-truong-uptrend | "Nhầm may mắn với kỹ năng" xảy ra vì sao trong thị trường tăng? | Vì gần như mọi quyết định đều trông đúng | Vì ai cũng thua lỗ | Vì giá không thay đổi | Vì phí giao dịch bằng 0
+thi-truong-downtrend | Mức giảm từ 10% trở lên so với đỉnh gần nhất thường được gọi là gì? | Điều chỉnh (correction) | Thị trường gấu | Bong bóng | Uptrend
+thi-truong-downtrend | Thị trường gấu (bear market) theo quy ước thông dụng là giảm bao nhiêu từ đỉnh? | Từ 20% trở lên | Từ 5% trở lên | Từ 50% trở lên | Từ 1% trở lên
+thi-truong-downtrend | Ưu tiên số một trong downtrend theo tài liệu là gì? | Bảo vệ khả năng ở lại, không bị buộc phải bán | Bán hết để giữ tiền | Vay tiền mua đáy | Dự đoán đáy chính xác
+thi-truong-downtrend | Ví dụ mua 10 triệu mỗi tháng ở giá 100, 80, 60, 80, 100 cho giá vốn trung bình khoảng bao nhiêu? | Khoảng 81,1 | Đúng 84 | Đúng 100 | Khoảng 60
+thi-truong-downtrend | Ví dụ mua đều khi giá giảm minh họa điều gì? | Cơ chế mua được nhiều đơn vị hơn khi giá thấp, không bảo đảm lãi | Chắc chắn có lãi | Giá luôn hồi phục | Nên dồn toàn bộ tiền một lần
+thi-truong-downtrend | Điều nào KHÔNG nên làm trong downtrend? | Vay để "gỡ" khoản lỗ | Tiếp tục dòng tiền định kỳ nếu thu nhập ổn định | Chia nhỏ khi mua thêm | Tắt thông báo giá
+thi-truong-downtrend | Vì sao không nên bán hết rồi chờ "khi nào chắc chắn" mới quay lại? | Cảm giác chắc chắn thường chỉ đến sau khi giá đã tăng | Vì phí bán quá cao | Vì thị trường đóng cửa | Vì không được phép bán
+thi-truong-downtrend | Khi giá giảm, trước khi mua thêm cần kiểm tra điều gì? | Nợ, dòng tiền, khả năng tồn tại của doanh nghiệp và lý do ban đầu | Giá của hôm qua | Số người đang bán | Màu của biểu đồ
+thi-truong-downtrend | Tài liệu nói gì về cảm xúc khi mất mát? | Người ta đau vì mất mát mạnh hơn vui vì được lợi tương đương | Người ta vui khi lỗ | Mất mát không ảnh hưởng quyết định | Lãi và lỗ gây cảm xúc như nhau
+lai-kep | Lãi kép nghĩa là gì? | Lãi của kỳ trước được cộng vào vốn để sinh lãi ở kỳ sau | Lãi chỉ tính trên vốn ban đầu | Lãi được rút ra mỗi kỳ | Lãi nhân đôi mỗi năm
+lai-kep | Theo tài liệu, biến số mạnh nhất trong đầu tư dài hạn là gì? | Thời gian | May mắn | Tin tức | Đòn bẩy
+lai-kep | 100 triệu tăng đều 7% mỗi năm, sau 30 năm khoảng bao nhiêu? | Khoảng 761 triệu | Khoảng 197 triệu | Khoảng 387 triệu | Khoảng 310 triệu
+lai-kep | Theo quy tắc 72, ở mức lợi suất 4% vốn tăng gấp đôi sau khoảng bao lâu? | Khoảng 18 năm | Khoảng 10 năm | Khoảng 36 năm | Khoảng 4 năm
+lai-kep | Theo quy tắc 72, ở mức 7% vốn tăng gấp đôi sau khoảng bao lâu? | Khoảng 10 năm | Khoảng 7 năm | Khoảng 18 năm | Khoảng 72 năm
+lai-kep | Góp 5 triệu mỗi tháng trong 20 năm với lợi suất giả định 6%/năm, số tiền cuối kỳ khoảng bao nhiêu? | Khoảng 2,31 tỷ đồng | Đúng 1,2 tỷ đồng | Khoảng 600 triệu | Khoảng 10 tỷ
+lai-kep | Điều nào là "lãi kép chạy ngược" theo tài liệu? | Phí hằng năm và nợ lãi cao | Cổ tức tái đầu tư | Góp vốn đều đặn | Bắt đầu sớm
+lai-kep | Vì sao bắt đầu sớm lại đáng giá? | Vì thời gian cho lãi sinh trên lãi, đường tăng trưởng càng về sau càng dốc | Vì giá luôn rẻ hơn | Vì không phải trả phí | Vì không có rủi ro
+lam-phat-lai-suat | Lạm phát là gì? | Mức tăng chung của giá hàng hóa và dịch vụ theo thời gian | Mức tăng giá của một cổ phiếu | Lãi suất ngân hàng | Thu nhập tăng thêm
+lam-phat-lai-suat | Với lạm phát giả định 4%/năm, 100 triệu để yên sau 18 năm còn sức mua khoảng bao nhiêu? | Khoảng 49 triệu đồng hiện nay | Vẫn 100 triệu | Khoảng 200 triệu | Khoảng 4 triệu
+lam-phat-lai-suat | Công thức chính xác của lợi suất thực là gì? | (1 + danh nghĩa) ÷ (1 + lạm phát) − 1 | Danh nghĩa cộng lạm phát | Danh nghĩa nhân lạm phát | Lạm phát trừ danh nghĩa
+lam-phat-lai-suat | Lợi suất danh nghĩa 7%, lạm phát 4% cho lợi suất thực khoảng bao nhiêu? | Khoảng 2,9% | Đúng 3% | 11% | 1,75%
+lam-phat-lai-suat | Nếu lạm phát cao hơn lợi suất danh nghĩa thì sao? | Lợi suất thực âm: bạn nghèo đi dù số dư tăng | Bạn giàu lên nhanh hơn | Không có ảnh hưởng | Lợi suất thực bằng 0
+lam-phat-lai-suat | Ngân hàng trung ương thường làm gì để làm nguội lạm phát? | Tăng lãi suất | Giảm lãi suất | In thêm tiền | Đóng cửa thị trường
+lam-phat-lai-suat | Lãi suất tăng thường ảnh hưởng thế nào đến tài sản định giá cao dựa vào tăng trưởng xa? | Nhạy cảm hơn vì giá trị hiện tại của dòng tiền tương lai giảm | Không bị ảnh hưởng | Luôn tăng giá | Được bảo vệ hoàn toàn
+lam-phat-lai-suat | Khi so sánh các lựa chọn đầu tư, nên dùng con số nào? | Lợi suất thực | Chỉ lợi suất danh nghĩa | Số dư tài khoản | Giá cao nhất từng đạt
+doc-bao-cao-tai-chinh | Báo cáo nào cho biết tại một thời điểm doanh nghiệp có gì và nợ gì? | Bảng cân đối kế toán | Kết quả kinh doanh | Lưu chuyển tiền tệ | Báo cáo thường niên của đối thủ
+doc-bao-cao-tai-chinh | Báo cáo nào cho biết tiền thực sự vào và ra bao nhiêu? | Lưu chuyển tiền tệ | Kết quả kinh doanh | Bảng cân đối kế toán | Biên bản họp cổ đông
+doc-bao-cao-tai-chinh | Vì sao cần đọc cả ba báo cáo cùng nhau? | Vì lợi nhuận kế toán có thể khác tiền thật | Vì luật bắt buộc | Vì một báo cáo luôn sai | Vì ba báo cáo giống hệt nhau
+doc-bao-cao-tai-chinh | ROE được tính thế nào? | Lợi nhuận ròng chia vốn chủ sở hữu | Doanh thu chia tổng nợ | Giá cổ phiếu chia lợi nhuận | Tiền mặt chia doanh thu
+doc-bao-cao-tai-chinh | Vì sao cần xem ROE cùng mức nợ? | Nợ cao có thể làm ROE nhìn đẹp một cách giả tạo | Nợ không liên quan đến ROE | Nợ luôn làm ROE bằng 0 | Vì ROE chỉ tính tiền mặt
+doc-bao-cao-tai-chinh | Dòng tiền tự do là gì? | Dòng tiền từ hoạt động trừ chi đầu tư | Doanh thu trừ thuế | Tổng tiền gửi ngân hàng | Lợi nhuận cộng nợ vay
+doc-bao-cao-tai-chinh | Dấu hiệu nào cần nhìn kỹ hơn? | Doanh thu tăng nhưng dòng tiền hoạt động liên tục âm | Nợ giảm dần | Dòng tiền tự do dương ổn định | Biên lợi nhuận ổn định
+doc-bao-cao-tai-chinh | Liên tục phát hành thêm cổ phiếu ảnh hưởng gì đến bạn? | Làm loãng phần sở hữu của bạn | Tăng phần sở hữu của bạn | Không ảnh hưởng | Bảo đảm cổ tức
+doc-bao-cao-tai-chinh | P/E và P/S chỉ có ý nghĩa khi nào? | Khi so với chính doanh nghiệp qua thời gian và với doanh nghiệp cùng ngành | Khi đứng riêng một mình | Khi so với doanh nghiệp khác ngành bất kỳ | Không bao giờ có ý nghĩa
+dinh-gia-co-ban | Theo tài liệu, giá và giá trị khác nhau thế nào? | Giá là thứ bạn trả, giá trị là thứ bạn nhận | Giá và giá trị luôn bằng nhau | Giá trị là giá hôm qua | Giá là lợi nhuận của công ty
+dinh-gia-co-ban | Điểm yếu của phương pháp chiết khấu dòng tiền (DCF) là gì? | Kết quả rất nhạy với giả định về tăng trưởng và lãi suất chiết khấu | Không có cơ sở lý thuyết | Chỉ dùng cho ngân hàng | Luôn cho kết quả giống nhau
+dinh-gia-co-ban | Biên an toàn là gì? | Khoảng đệm khi mua thấp hơn giá trị ước tính để bù sai số | Mức lãi tối thiểu được bảo đảm | Phí giao dịch thấp nhất | Mức giá cao nhất được phép mua
+dinh-gia-co-ban | Ước tính giá trị khoảng 100 và chỉ trả tối đa 70 thì biên an toàn là bao nhiêu? | 30% | 70% | 100% | 7%
+dinh-gia-co-ban | "Bẫy giá trị" là gì? | Doanh nghiệp suy yếu trông rẻ nhưng không tốt | Tài sản đắt sắp giảm | Doanh nghiệp tốt giá hợp lý | Quỹ chỉ số phí thấp
+dinh-gia-co-ban | Tài liệu nói gì về tài sản đắt? | Có thể còn đắt hơn trong nhiều năm, không có nghĩa sắp giảm | Chắc chắn sắp giảm | Nên bán khống ngay | Luôn là bong bóng
+dinh-gia-co-ban | Với tài sản không tạo dòng tiền rõ ràng, nên làm gì? | Giảm quy mô vị thế tương ứng vì định giá bất định hơn | Tăng quy mô vì tiềm năng lớn | Dùng đòn bẩy | Định giá bằng P/E như bình thường
+dinh-gia-co-ban | Tỷ số P/E, P/S dễ gây hiểu lầm khi nào? | Khi so khác ngành hoặc khi lợi nhuận ở đỉnh hay đáy chu kỳ | Khi so cùng ngành | Khi so qua nhiều năm | Không bao giờ
+quy-chi-so-etf | Quỹ chỉ số là gì? | Quỹ cố gắng sao chép một chỉ số bằng cách nắm giữ các thành phần của chỉ số | Quỹ chọn vài cổ phiếu nóng nhất | Quỹ chỉ giữ tiền mặt | Quỹ bảo đảm lãi cố định
+quy-chi-so-etf | ETF thường được giao dịch thế nào? | Trên sàn như một cổ phiếu | Chỉ qua ngân hàng một lần mỗi năm | Không thể giao dịch | Chỉ bằng tiền mã hóa
+quy-chi-so-etf | Mục tiêu của đầu tư thụ động là gì? | Đi theo thị trường | Vượt thị trường | Chọn đúng thời điểm | Bảo đảm không lỗ
+quy-chi-so-etf | Phí của quỹ thụ động so với chủ động thường thế nào? | Thường thấp hơn | Thường cao hơn | Luôn bằng nhau | Không có phí
+quy-chi-so-etf | Một số nghiên cứu cho thấy điều gì về quỹ chủ động sau khi trừ phí? | Nhiều quỹ không vượt được chỉ số tương ứng trong dài hạn | Mọi quỹ chủ động đều thắng | Mọi quỹ chủ động đều kém | Phí không ảnh hưởng kết quả
+quy-chi-so-etf | "Tracking difference" là gì? | Sai lệch giữa kết quả của quỹ và chỉ số nó theo dõi | Phí rút tiền | Số cổ phiếu trong quỹ | Tên chỉ số
+quy-chi-so-etf | Khi thị trường giảm sâu, quỹ chỉ số thế nào? | Cũng giảm, vì đa dạng hóa không loại bỏ rủi ro thị trường | Luôn tăng | Không bị ảnh hưởng | Được bảo hiểm toàn bộ
+quy-chi-so-etf | Điều nào nên kiểm tra trước khi mua quỹ? | Chỉ số theo dõi, tổng chi phí, cấu trúc và nơi lưu ký | Màu logo của quỹ | Số người theo dõi trên mạng | Giá đơn vị càng thấp càng tốt

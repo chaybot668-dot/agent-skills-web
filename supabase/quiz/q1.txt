@@ -1,0 +1,47 @@
+# định dạng: doc_id | câu hỏi | ĐÁP ÁN ĐÚNG | sai 1 | sai 2 | sai 3
+quy-tac-cot-loi | Theo tài liệu, vai trò chính của các quy tắc đầu tư là gì? | Giới hạn thiệt hại khi sai và giữ bạn ở lại đủ lâu để lãi kép làm việc | Bảo đảm lợi nhuận đều đặn mỗi năm | Giúp chọn đúng thời điểm mua đáy | Giúp tránh được mọi sai lầm
+quy-tac-cot-loi | Với tài sản biến động mạnh như cổ phiếu, khung thời gian thường được nhắc cho số tiền đầu tư là bao lâu? | Từ năm năm trở lên | Dưới sáu tháng | Đúng một năm | Từ hai đến ba tháng
+quy-tac-cot-loi | Quỹ khẩn cấp phổ biến nên bằng bao nhiêu? | Ba đến sáu tháng chi tiêu thiết yếu | Một tuần thu nhập | Mười hai tháng lợi nhuận đầu tư | Toàn bộ số tiền đang đầu tư
+quy-tac-cot-loi | Vì sao cần có quỹ khẩn cấp trước khi đầu tư? | Để không phải bán tài sản đầu tư khi có chi phí bất ngờ | Để có thêm tiền mua khi giá tăng | Để tăng đòn bẩy an toàn hơn | Để trả phí giao dịch
+quy-tac-cot-loi | Theo tài liệu, đâu là kết quả chắc chắn duy nhất trong đầu tư? | Chi phí | Lợi nhuận | Cổ tức | Mức tăng giá
+quy-tac-cot-loi | Tài liệu khuyên gì về đòn bẩy? | Tránh đòn bẩy khi chưa trải qua một chu kỳ giảm | Dùng đòn bẩy khi thị trường đang tăng | Dùng đòn bẩy để gỡ lỗ nhanh | Đòn bẩy giúp giảm rủi ro
+quy-tac-cot-loi | Nên xem lại danh mục theo cách nào? | Theo lịch, mỗi quý hoặc mỗi nửa năm | Kiểm tra giá nhiều lần mỗi ngày | Chỉ khi có tin nóng | Mỗi khi cảm thấy lo lắng
+quy-tac-cot-loi | Ba quy tắc đầu tiên trong danh sách bảo vệ bạn khỏi điều gì? | Bị buộc phải bán | Cảm xúc của chính mình | Phí giao dịch cao | Lạm phát
+quy-tac-cot-loi | Theo tài liệu, cách phổ biến nhất biến một đợt giảm tạm thời thành khoản lỗ thật là gì? | Bán vì hoảng loạn | Đa dạng hóa | Giữ quỹ khẩn cấp | Viết kế hoạch đầu tư
+phan-bo-von | Câu hỏi đúng hơn "mua gì?" khi bắt đầu phân bổ vốn là gì? | Tiền này dùng cho việc gì và bao giờ tôi cần nó? | Mã nào đang tăng mạnh nhất? | Ai đang lãi nhiều nhất? | Sàn nào có phí thấp nhất?
+phan-bo-von | "Khả năng chịu rủi ro" (risk capacity) nói về điều gì? | Hoàn cảnh tài chính cho phép bạn mất bao nhiêu | Bạn chịu đựng được bao nhiêu về mặt tâm lý | Mức lãi kỳ vọng mỗi năm | Số mã cổ phiếu bạn nắm giữ
+phan-bo-von | Khi khả năng và mức độ chịu rủi ro khác nhau, nên dùng mức nào? | Mức thấp hơn trong hai mức | Mức cao hơn trong hai mức | Trung bình cộng hai mức | Mức do bảng tính đề xuất
+phan-bo-von | Mức độ chịu rủi ro (risk tolerance) thật sự được biết rõ khi nào? | Sau khi trải qua một đợt giảm | Khi làm bảng câu hỏi | Khi thị trường đang tăng | Khi mở tài khoản
+phan-bo-von | Trong khung ba giỏ tiền, giỏ nào là nơi đầu tư vào cổ phiếu và tài sản biến động mạnh? | Giỏ tăng trưởng dài hạn | Giỏ an toàn và thanh khoản | Giỏ mục tiêu trung hạn | Cả ba giỏ như nhau
+phan-bo-von | Giỏ "mục tiêu trung hạn" dành cho mục tiêu trong khoảng bao lâu? | Khoảng 1 đến 5 năm | Dưới 1 tháng | Trên 20 năm | Không có thời hạn
+phan-bo-von | Tài liệu nêu ví dụ nào về rủi ro nền tảng? | Sàn FTX sụp đổ tháng 11 năm 2022 | Khủng hoảng năm 1929 | Bong bóng hoa tulip | Quỹ LTCM năm 1998
+phan-bo-von | Theo nhiều nghiên cứu được nhắc, điều gì ảnh hưởng đến mức biến động danh mục nhiều hơn việc chọn từng mã? | Cách phân chia giữa các nhóm tài sản | Giờ đặt lệnh trong ngày | Số lần kiểm tra giá | Tên công ty chứng khoán
+phan-bo-von | Bản chính sách đầu tư một trang nên ghi lịch xem lại thế nào? | Mỗi quý hoặc mỗi nửa năm | Mỗi giờ | Mỗi khi có tin tức trong ngày | Mười năm một lần
+dong-tien-dinh-ky | Trong thứ tự ưu tiên của dòng tiền, việc nào đứng trước đầu tư dài hạn? | Quỹ khẩn cấp và trả nợ lãi suất cao | Mua tài sản rủi ro cao | Các khoản tùy chọn | Mua thêm khi giá tăng
+dong-tien-dinh-ky | Vì sao trả nợ lãi suất cao được ưu tiên? | Nó tương đương một mức lợi suất chắc chắn | Vì nợ sẽ tự biến mất | Vì ngân hàng bắt buộc | Vì đầu tư luôn lỗ
+dong-tien-dinh-ky | Mua định kỳ (DCA) là gì? | Đầu tư số tiền cố định vào những khoảng thời gian cố định, bất kể giá | Chỉ mua khi giá giảm mạnh | Mua toàn bộ một lần khi giá đẹp | Vay tiền để mua đều mỗi tháng
+dong-tien-dinh-ky | Điểm mạnh chính của mua định kỳ theo tài liệu là gì? | Về hành vi: không phải chọn thời điểm và tạo thói quen | Bảo đảm luôn có lãi | Luôn tốt hơn đầu tư một lần | Không cần đa dạng hóa
+dong-tien-dinh-ky | Trong giai đoạn thị trường tăng dài, nhiều nghiên cứu cho thấy điều gì? | Đầu tư một lần ngay từ đầu thường cho kết quả tốt hơn | Mua định kỳ luôn thắng | Không nên đầu tư | Nên dùng đòn bẩy
+dong-tien-dinh-ky | Danh mục mục tiêu 60/40 trở thành 70/30. Cân bằng lại nghĩa là gì? | Bán bớt phần đã tăng và bổ sung phần còn lại để về 60/40 | Mua thêm phần đang tăng | Giữ nguyên 70/30 | Bán hết cổ phiếu
+dong-tien-dinh-ky | Mục đích chính của cân bằng lại là gì? | Giữ mức rủi ro danh mục đúng với kế hoạch | Luôn tạo ra lợi nhuận cao hơn | Bắt đúng đỉnh thị trường | Giảm số lượng tài sản
+dong-tien-dinh-ky | Để giảm phí và thuế khi cân bằng lại, nên ưu tiên cách nào? | Dùng dòng tiền mới trước khi bán | Bán toàn bộ rồi mua lại | Vay tiền để mua | Cân bằng mỗi ngày
+dong-tien-dinh-ky | Cân bằng lại theo ngưỡng nghĩa là gì? | Cân bằng khi một nhóm tài sản lệch khỏi mục tiêu quá biên độ đã đặt | Cân bằng khi đọc tin xấu | Cân bằng khi giá chạm đáy | Không bao giờ cân bằng
+dong-tien-dinh-ky | Mua định kỳ nên dùng loại tiền nào? | Dòng tiền thật sự dư, không phải tiền giỏ an toàn | Quỹ khẩn cấp | Tiền vay | Tiền cần dùng trong 3 tháng tới
+rui-ro-sut-giam | Theo tài liệu, rủi ro thật là gì? | Mất vốn vĩnh viễn hoặc bị buộc phải bán đúng đáy | Giá lên xuống hằng ngày | Thị trường đi ngang | Không có tin tức
+rui-ro-sut-giam | Sau khi giảm 50%, cần tăng bao nhiêu để hòa vốn? | 100% | 50% | 25% | 75%
+rui-ro-sut-giam | Sau khi giảm 20%, cần tăng bao nhiêu để hòa vốn? | 25% | 20% | 15% | 40%
+rui-ro-sut-giam | Công thức mức tăng cần để hòa vốn sau khi giảm L% là gì? | L chia (100 trừ L), nhân 100 | L nhân 2 | 100 trừ L | L chia 100
+rui-ro-sut-giam | Vốn 100 triệu, chấp nhận mất 1%, mức sai cách giá vào 10%. Quy mô vị thế tối đa là bao nhiêu? | 10 triệu đồng | 1 triệu đồng | 20 triệu đồng | 100 triệu đồng
+rui-ro-sut-giam | Nếu mức sai chỉ cách giá vào 5% (vốn 100 triệu, rủi ro 1%), quy mô có thể là bao nhiêu? | 20 triệu đồng | 5 triệu đồng | 10 triệu đồng | 50 triệu đồng
+rui-ro-sut-giam | Trong khủng hoảng, điều gì xảy ra với đa dạng hóa? | Nhiều tài sản có xu hướng giảm cùng lúc nên đa dạng hóa kém hiệu quả hơn kỳ vọng | Đa dạng hóa loại bỏ hoàn toàn rủi ro | Tài sản luôn đi ngược nhau | Không ảnh hưởng gì
+rui-ro-sut-giam | Tài liệu nói gì về bình quân giá xuống? | Không bình quân chỉ để "gỡ"; chỉ mua thêm nếu luận điểm vẫn đúng | Luôn bình quân giá xuống | Bình quân bằng tiền vay | Bình quân là cách chắc chắn hòa vốn
+rui-ro-sut-giam | Nên xem mức sụt giảm tối đa trong lịch sử của một tài sản như thế nào? | Như một con số tối thiểu, không phải giới hạn | Như mức giảm tối đa có thể xảy ra | Như con số không quan trọng | Như mục tiêu lợi nhuận
+khi-khung-hoang | Trong khủng hoảng 2007 - 2009, S&P 500 giảm khoảng bao nhiêu? | Khoảng -57% | Khoảng -10% | Khoảng -89% | Khoảng -34%
+khi-khung-hoang | Đợt giảm tháng 2 - 3/2020 của S&P 500 quay lại đỉnh khoảng khi nào? | Khoảng tháng 8/2020 | Khoảng năm 2030 | Khoảng năm 2015 | Khoảng năm 1954
+khi-khung-hoang | Sau khủng hoảng 2000 - 2002, Nasdaq Composite mất khoảng bao lâu để quay lại đỉnh? | Đến khoảng năm 2015 | Vài tuần | Đến năm 2003 | Chưa bao giờ quay lại
+khi-khung-hoang | Bài học từ bảng các cuộc khủng hoảng là gì? | Có cuộc phục hồi vài tháng, có cuộc mất hàng thập kỷ, và không ai biết trước | Mọi cuộc khủng hoảng đều phục hồi trong một năm | Khủng hoảng có thể dự báo chính xác | Thị trường không bao giờ phục hồi
+khi-khung-hoang | Trước khủng hoảng, tiền cần dùng trong bao lâu nên nằm ở tài sản an toàn? | 12 đến 24 tháng | 1 tuần | 10 năm | Không cần
+khi-khung-hoang | Việc đầu tiên nên làm khi thị trường rơi mạnh là gì? | Dừng lại, không ra quyết định lớn trong cùng ngày | Bán toàn bộ ngay | Vay tiền mua thêm | Chuyển hết sang một tài sản
+khi-khung-hoang | Nếu muốn mua thêm trong khủng hoảng, tài liệu khuyên thế nào? | Chia nhiều đợt từ dòng tiền đã dự phòng, không dồn một lần, không vay | Dồn toàn bộ một lần khi thấy đáy | Vay ngân hàng để mua | Dùng quỹ khẩn cấp
+khi-khung-hoang | Sau khủng hoảng, nếu bạn gần như đã bán tháo thì điều đó cho thấy gì? | Mức rủi ro trong danh mục cao hơn mức bạn thật sự chịu được | Bạn đã làm đúng | Nên tăng đòn bẩy | Thị trường sẽ không giảm nữa
+khi-khung-hoang | Giá giảm có đồng nghĩa luận điểm đầu tư đã sai không? | Không; cần đối chiếu lý do mua còn đúng không | Có, luôn luôn | Có, nếu giảm quá 5% | Không cần quan tâm luận điểm
