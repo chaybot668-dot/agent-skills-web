@@ -304,3 +304,15 @@ Không cần chạy SQL, không cần deploy lại Edge Function, không cần s
 - **Lớp học Supreme (`learn.html`)** dạng dashboard toàn màn hình trên máy tính: thanh bên (Trang chủ, Lớp học, Thảo luận, Nhóm chat, Thư viện Academy, Cấp & EXP, đổi ngôn ngữ), lời chào và bài học tiếp, thống kê, Thi đua của tôi, Mới cập nhật, Lộ trình học theo Level, khối nâng cấp, Kênh thông báo (5 thông báo ADMIN mới nhất, chỉ thành viên Supreme thấy). Trên điện thoại vẫn dùng thanh menu của website.
 - **Nâng cấp SUPREME** mở trang đăng ký Supreme ngay trong lớp học (`learn.html#t=unlock`), cùng nội dung chữ, giá và thanh toán QR như `forum.html`; giao diện làm lại theo tông đen–vàng.
 - Ảnh minh họa nằm ở `landing/img/sp/` (ảnh bìa bài học được gán theo số thứ tự bài, 16 ảnh xoay vòng).
+
+## v30. Supreme tặng kèm Academy và bù trừ Academy theo ngày
+
+Làm ĐÚNG thứ tự:
+1. SQL Editor: chạy `supabase/schema-v30-supreme-academy.sql` (thêm 3 cột cho bảng orders, sửa hàm cấp Supreme bằng tay để tặng kèm Academy). Kết quả cuối hiện 3 dòng: credit_amount, credit_days, gift_ok.
+2. Edge Functions: dán lại code mới của **create-payment** rồi Deploy (giữ Verify JWT tắt).
+3. Edge Functions: dán lại code mới của **payos-webhook** rồi Deploy (giữ Verify JWT tắt).
+
+Quy tắc:
+- Supreme 1 năm tặng Academy 1 năm, 3 năm tặng 3 năm, trọn đời tặng trọn đời. Đang có Academy thì cộng dồn; đã trọn đời giữ trọn đời.
+- Khách đang có Academy còn hạn: giá trị còn lại = (số tiền THỰC TRẢ của từng đơn Academy / số ngày của gói) x số ngày chưa dùng, làm tròn xuống 1.000 đ, trừ thẳng vào giá Supreme. Phần thời hạn được tặng hoặc cấp tay không quy ra tiền. Số ngày đã quy ra tiền không được cộng lại vào Academy (không hưởng hai lần).
+- Đơn có `gift_ok = false`: Supreme đã mở nhưng tặng Academy lỗi, cấp tay bằng trang quản trị.

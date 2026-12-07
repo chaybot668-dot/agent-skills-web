@@ -66,9 +66,47 @@ function fake(init = {}) {
   const d2 = (new Date(f.db.entitlements[0].expires_at) - Date.now()) / 864e5; assert.ok(d2 > 1459 && d2 < 1461, "cộng dồn 365 + 1095 ngày: " + d2);
   assert.equal(f.db.supreme_members[0].plan, "sp3", "lên hạng 3 năm");
   await wh.grantForOrder(f, { user_id: "u", item: "sp1" }); assert.equal(f.db.supreme_members[0].plan, "sp3", "mua gói thấp hơn không hạ hạng");
-  assert.equal(f.db.entitlements.length, 1, "không tạo quyền thư viện"); assert.ok(!f.db.entitlements.some(e => e.product_id === "plan-all")); }
+  const ac = f.db.entitlements.find(e => e.product_id === "plan-all"); const da = (new Date(ac.expires_at) - Date.now()) / 864e5;
+  assert.ok(da > 1824 && da < 1826, "tặng Academy cộng dồn 365 + 1095 + 365 ngày: " + da); }
 { const f = fake({ entitlements: [{ user_id: "u", product_id: "plan-forum", expires_at: null }], supreme_members: [{ user_id: "u", plan: "spl" }] });
   await wh.grantForOrder(f, { user_id: "u", item: "sp1" }); assert.equal(f.db.entitlements[0].expires_at, null, "đã trọn đời thì vẫn trọn đời"); assert.equal(f.db.supreme_members[0].plan, "spl"); }
+// --- Supreme tặng Academy tương ứng ---
+{ const f = fake(); await wh.grantForOrder(f, { user_id: "u", item: "spl" }); assert.equal(f.db.entitlements.find(e => e.product_id === "plan-all").expires_at, null, "Supreme trọn đời -> Academy trọn đời"); }
+{ const f = fake(); await wh.grantForOrder(f, { user_id: "u", item: "sp3" }); const d = (new Date(f.db.entitlements.find(e => e.product_id === "plan-all").expires_at) - Date.now()) / 864e5; assert.ok(d > 1094.9 && d < 1095.1, "Supreme 3 năm -> Academy 3 năm"); }
+{ const f = fake({ entitlements: [{ user_id: "u", product_id: "plan-all", expires_at: null }] }); await wh.grantForOrder(f, { user_id: "u", item: "sp1" }); assert.equal(f.db.entitlements.find(e => e.product_id === "plan-all").expires_at, null, "Academy trọn đời giữ nguyên"); }
+{ const now = Date.now(), exp = new Date(now + 200 * 864e5).toISOString();
+  // Đã quy 200 ngày Academy ra tiền: không cộng lại, chỉ còn quà 365 ngày tính từ bây giờ
+  let d = (new Date(wh.giftAcademyExpiry({ expires_at: exp }, "sp1", 200, now)) - now) / 864e5; assert.ok(Math.abs(d - 365) < 1e-6, "bù trừ: không hưởng hai lần " + d);
+  // Chỉ 150 ngày đến từ đơn trả tiền, 50 ngày được tặng: 50 ngày đó được giữ
+  d = (new Date(wh.giftAcademyExpiry({ expires_at: exp }, "sp1", 150, now)) - now) / 864e5; assert.ok(Math.abs(d - 415) < 1e-6, "giữ phần không quy đổi " + d);
+  // Không bù trừ: cộng dồn
+  d = (new Date(wh.giftAcademyExpiry({ expires_at: exp }, "sp3", 0, now)) - now) / 864e5; assert.ok(Math.abs(d - 1295) < 1e-6, "không bù trừ thì cộng dồn " + d);
+  assert.equal(wh.giftAcademyExpiry({ expires_at: exp }, "spl", 200, now), null); }
+// --- bù trừ Academy theo ngày, trên số tiền THỰC TRẢ ---
+{ const now = Date.UTC(2027, 0, 1), day = 864e5, iso = ms => new Date(ms).toISOString();
+  // Mua gói 12 tháng 2.574.000 đ, đã dùng 65 ngày, còn 300 ngày
+  let c = cp.academyCredit([{ item: "y1", amount: 2574000, currency: "VND", paid_at: iso(now - 65 * day) }], iso(now + 300 * day), now, 26000);
+  assert.equal(c.amount, Math.floor(2574000 * 300 / 365 / 1000) * 1000, "giá trị còn lại theo ngày: " + c.amount); assert.ok(Math.abs(c.days - 300) < 1e-3);
+  // Mua bằng mã giảm giá chỉ trả 1.000.000 đ: bù theo số tiền thực trả, không theo giá niêm yết
+  c = cp.academyCredit([{ item: "y1", amount: 1000000, paid_at: iso(now - 65 * day) }], iso(now + 300 * day), now, 26000);
+  assert.equal(c.amount, Math.floor(1000000 * 300 / 365 / 1000) * 1000);
+  // Hai đơn nối nhau: 3 tháng (đang dùng) + 12 tháng (chưa bắt đầu)
+  c = cp.academyCredit([{ item: "m3", amount: 249000, paid_at: iso(now - 30 * day) }, { item: "y1", amount: 2574000, paid_at: iso(now - 10 * day) }], iso(now + 60 * day + 365 * day), now, 26000);
+  assert.equal(c.amount, Math.floor((249000 * 60 / 90 + 2574000) / 1000) * 1000, "đơn 12 tháng chưa dùng ngày nào được bù đủ");
+  // Đơn PayPal tính theo USD x tỷ giá
+  c = cp.academyCredit([{ item: "y1", amount: 99, currency: "USD", paid_at: iso(now) }], iso(now + 365 * day), now, 26000);
+  assert.equal(c.amount, 2574000);
+  // Thời hạn dài hơn các đơn (có phần tặng/cấp tay): phần đó không quy ra tiền
+  c = cp.academyCredit([{ item: "m3", amount: 249000, paid_at: iso(now - 10 * day) }], iso(now + 200 * day), now, 26000);
+  assert.equal(c.amount, 249000, "chỉ đơn 3 tháng (chưa dùng) được bù"); assert.ok(Math.abs(c.days - 90) < 1e-3);
+  // Hết hạn, trọn đời, không có Academy: không bù
+  assert.equal(cp.academyCredit([{ item: "y1", amount: 2574000, paid_at: iso(now - 400 * day) }], iso(now - 35 * day), now, 26000).amount, 0);
+  assert.equal(cp.academyCredit([{ item: "y1", amount: 2574000, paid_at: iso(now) }], null, now, 26000).amount, 0);
+  assert.equal(cp.academyCredit([], iso(now + 100 * day), now, 26000).amount, 0, "cấp tay, không có đơn: không quy ra tiền");
+  // Áp vào giá Supreme
+  assert.deepEqual(cp.applyCredit(12168000, 2115000), { credit: 2115000, total: 10053000 });
+  assert.deepEqual(cp.applyCredit(5000, 9000000), { credit: 4000, total: 1000 }, "luôn còn tối thiểu 1.000 đ");
+  assert.deepEqual(cp.applyCredit(12168000, 0), { credit: 0, total: 12168000 }); }
 { const f = fake(); await wh.grantForOrder(f, { user_id: "u", item: "m6" }); assert.equal(f.db.entitlements[0].product_id, "plan-all", "gói thư viện vẫn như cũ"); }
 { const f = fake(); assert.ok(await wh.grantForOrder(f, { user_id: "u", item: "zzz" }), "mặt hàng lạ bị từ chối"); }
 { const f = fake(); assert.ok(!(await wh.grantForOrder(f, { user_id: "u", item: "spl" }))); assert.equal(f.db.entitlements[0].expires_at, null, "mua trọn đời: không hạn"); assert.equal(f.db.supreme_members[0].plan, "spl"); }

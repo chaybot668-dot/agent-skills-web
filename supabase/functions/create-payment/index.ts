@@ -92,6 +92,38 @@ export function checkVoucher(v: Voucher | null | undefined, ctx: { item: string;
   return { ok: true, discount: d, total: ctx.base - d };
 }
 
+// ---------- BÙ TRỪ ACADEMY KHI NÂNG CẤP LÊN SUPREME ----------
+// Giá trị còn lại của Academy = với từng đơn Academy đã trả: (số tiền THỰC TRẢ / số ngày của gói) x số ngày CHƯA DÙNG.
+// Các đơn nối tiếp nhau (gia hạn cộng dồn) nên dựng lại dòng thời gian NGƯỢC từ ngày hết hạn hiện tại: đơn mới nhất là đoạn cuối.
+// Phần thời hạn không đến từ đơn trả tiền (tặng, cấp tay) không được quy ra tiền. Làm tròn XUỐNG tới 1.000 đ.
+export type AcadOrder = { item: string; amount: number; currency?: string | null; paid_at: string };
+export type AcadCredit = { amount: number; days: number; left: number };
+export function academyCredit(orders: AcadOrder[], expiresAt: string | null | undefined, now: number, usdRate: number): AcadCredit {
+  const none = { amount: 0, days: 0, left: 0 };
+  if (!expiresAt) return none;   // không có Academy, hoặc Academy trọn đời (không quy đổi)
+  const E = new Date(expiresAt).getTime();
+  if (!(E > now)) return none;
+  const left = (E - now) / 864e5;
+  const list = orders.filter((o) => o && o.item in PLAN_DAYS && o.paid_at && Number(o.amount) > 0)
+    .sort((a, b) => new Date(b.paid_at).getTime() - new Date(a.paid_at).getTime());
+  let end = E, value = 0, covered = 0;
+  for (const o of list) {
+    if (!(end > now)) break;
+    const span = PLAN_DAYS[o.item] * 864e5, start = end - span;
+    const rem = Math.max(0, end - Math.max(start, now));
+    const vnd = String(o.currency || "VND").toUpperCase() === "USD" ? Number(o.amount) * usdRate : Number(o.amount);
+    if (rem > 0 && vnd > 0) { value += (vnd * rem) / span; covered += rem; }
+    end = start;
+  }
+  const amount = Math.floor(value / 1000) * 1000;
+  return { amount: amount > 0 ? amount : 0, days: amount > 0 ? Math.round((covered / 864e5) * 1e4) / 1e4 : 0, left: Math.round(left * 1e4) / 1e4 };
+}
+// Áp phần bù trừ lên số tiền (sau mã giảm giá). Luôn còn tối thiểu MIN_PAY để thanh toán được.
+export function applyCredit(total: number, credit: number): { credit: number; total: number } {
+  const c = Math.max(0, Math.min(Math.floor(credit / 1000) * 1000, total - MIN_PAY));
+  return { credit: c, total: total - c };
+}
+
 export async function handler(req: Request, deps: { env?: (k: string) => string | undefined; fetch?: typeof fetch; createClient?: any } = {}): Promise<Response> {
   const env = deps.env || ((k: string) => (globalThis as any).Deno.env.get(k) as string | undefined);
   const doFetch = deps.fetch || fetch;
@@ -169,22 +201,49 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
       return r;
     };
 
+    // Phần Academy còn lại của khách (chỉ dùng cho gói Supreme). Bỏ qua các đơn Academy trước lần lên Supreme gần nhất (đã được tặng/bù rồi).
+    let creditCache: AcadCredit | null = null;
+    const creditFor = async (): Promise<AcadCredit> => {
+      if (creditCache) return creditCache;
+      creditCache = { amount: 0, days: 0, left: 0 };
+      try {
+        const { data: ent } = await admin.from("entitlements").select("expires_at").eq("user_id", user.id).eq("product_id", "plan-all").maybeSingle();
+        if (!ent || !ent.expires_at) return creditCache;
+        const { data: lastSp } = await admin.from("orders").select("paid_at").eq("user_id", user.id).eq("status", "PAID").in("item", Object.keys(SP_DAYS)).order("paid_at", { ascending: false }).limit(1);
+        const { data: mem } = await admin.from("supreme_members").select("updated_at").eq("user_id", user.id).maybeSingle();
+        const cut = Math.max(lastSp && lastSp[0]?.paid_at ? new Date(lastSp[0].paid_at).getTime() : 0, mem?.updated_at ? new Date(mem.updated_at).getTime() : 0);
+        let q = admin.from("orders").select("item,amount,currency,paid_at").eq("user_id", user.id).eq("status", "PAID").in("item", Object.keys(PLAN_DAYS));
+        if (cut > 0) q = q.gt("paid_at", new Date(cut).toISOString());
+        const { data: ords } = await q;
+        const { data: so } = await admin.from("supreme_offer").select("rate").eq("id", 1).maybeSingle();
+        creditCache = academyCredit((ords || []) as AcadOrder[], ent.expires_at, nowMs, Number(so?.rate) || 26000);
+      } catch { /* lỗi đọc: không bù trừ, không chặn thanh toán */ }
+      return creditCache;
+    };
+
     // --- chỉ báo giá (không tạo đơn): dùng cho ô nhập mã để khách thấy giá sau giảm ---
     if (body.quote) {
       const items: string[] = Array.isArray(body.items) ? body.items.map(String).filter((x: string) => x in PLAN_DAYS || x in SP_DAYS).slice(0, 5) : [];
       const code = normalizeVoucherCode(body.voucher);
       const out: Record<string, unknown> = {};
       let reason = code ? "" : "empty";
+      const cr = items.some((x) => x in SP_DAYS) ? await creditFor() : null;
+      const withCredit = (it: string, o: { base: number; discount: number; total: number; reason?: string }) => {
+        if (!(it in SP_DAYS)) return o;
+        if (!cr || !(cr.amount > 0)) return { ...o, credit: 0 };
+        const c = applyCredit(o.total, cr.amount); return { ...o, credit: c.credit, total: c.total };
+      };
       for (const it of items) {
         const b = await baseOf(it);
         if ("error" in b) { out[it] = { error: b.error }; continue; }
-        if (!code) { out[it] = { base: b.amount, discount: 0, total: b.amount }; continue; }
+        if (!code) { out[it] = withCredit(it, { base: b.amount, discount: 0, total: b.amount }); continue; }
         const r = await voucherFor(code, it, b.amount);
-        if (r.ok) out[it] = { base: b.amount, discount: r.discount, total: r.total };
-        else { out[it] = { base: b.amount, discount: 0, total: b.amount, reason: r.reason }; if (!reason) reason = r.reason; }
+        if (r.ok) out[it] = withCredit(it, { base: b.amount, discount: r.discount, total: r.total });
+        else { out[it] = withCredit(it, { base: b.amount, discount: 0, total: b.amount, reason: r.reason }); if (!reason) reason = r.reason; }
       }
       const anyOk = Object.values(out).some((x: any) => x && x.discount > 0);
-      return json({ quote: out, code, valid: anyOk, reason: anyOk ? "" : reason || "invalid" });
+      const academy = cr ? { credit: cr.amount, days: cr.days, left: cr.left } : null;
+      return json({ quote: out, code, valid: anyOk, reason: anyOk ? "" : reason || "invalid", academy });
     }
 
     const item = String(body.item || "");
@@ -198,11 +257,18 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
       if (!r.ok) return json({ error: "voucher", reason: r.reason }, 400);   // mã không dùng được: KHÔNG lặng lẽ tính giá đầy đủ
       vcode = wantCode; discount = r.discount; amount = r.total;
     }
+    let credit = 0, creditDays = 0;
+    if (item in SP_DAYS) {   // nâng cấp từ Academy: trừ giá trị còn lại theo ngày
+      const cr = await creditFor();
+      if (cr.amount > 0) { const c = applyCredit(amount, cr.amount); credit = c.credit; amount = c.total; creditDays = credit > 0 ? cr.days : 0; }
+    }
     if (!Number.isInteger(amount) || amount < MIN_PAY) return json({ error: "bad_amount" }, 500);
 
     const orderCode = newOrderCode();
     const description = ("WS" + String(orderCode % 10_000_000)).slice(0, 9);
-    const { error: ie } = await admin.from("orders").insert({ order_code: orderCode, user_id: user.id, email: user.email, item, amount, status: "PENDING", voucher_code: vcode, discount, list_amount: listAmount });
+    const row: Record<string, unknown> = { order_code: orderCode, user_id: user.id, email: user.email, item, amount, status: "PENDING", voucher_code: vcode, discount, list_amount: listAmount };
+    if (credit > 0) { row.credit_amount = credit; row.credit_days = creditDays; }   // cần schema-v30
+    const { error: ie } = await admin.from("orders").insert(row);
     if (ie) return json({ error: "order_insert" }, 500);
 
     const isSp = item in SP_DAYS, supreme = (env("SUPREME_URL") || site).replace(/\/$/, "");   // Supreme: quay về diễn đàn; còn lại về khu học viên
@@ -210,7 +276,7 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
     const expiredAt = Math.floor(Date.now() / 1000) + 15 * 60;   // 15 phút: đủ để quét mã, đồng hồ trên giao diện chạy theo đúng mốc này
     const payload = {
       orderCode, amount, description, cancelUrl, returnUrl, buyerEmail: user.email,
-      items: [{ name: label, quantity: 1, price: amount }],
+      items: [{ name: credit > 0 ? (label + " (bu tru Academy)").slice(0, 60) : label, quantity: 1, price: amount }],
       expiredAt,
       signature: await hmacHex(env("PAYOS_CHECKSUM_KEY")!, requestSigString({ amount, cancelUrl, description, orderCode, returnUrl })),
     };
@@ -224,7 +290,7 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
     const d = out.data;
     // qrCode (chuỗi VietQR) và thông tin tài khoản để giao diện tự vẽ mã QR; checkoutUrl vẫn trả về làm phương án dự phòng.
     return json({
-      checkoutUrl: d.checkoutUrl, orderCode, amount, listAmount, discount, voucher: vcode, expiresAt: expiredAt * 1000,
+      checkoutUrl: d.checkoutUrl, orderCode, amount, listAmount, discount, credit, voucher: vcode, expiresAt: expiredAt * 1000,
       qrCode: typeof d.qrCode === "string" ? d.qrCode : "", bin: d.bin || "", accountNumber: d.accountNumber || "", accountName: d.accountName || "",
       description: d.description || description, label,
     });

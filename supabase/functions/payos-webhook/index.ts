@@ -44,7 +44,22 @@ export function newExpiry(existing: string | null | undefined, days: number, now
 }
 
 // Mở quyền theo mặt hàng của đơn đã trả tiền. Trả về lỗi (nếu có) để webhook hoàn đơn và payOS gửi lại.
-export async function grantForOrder(admin: any, order: { user_id: string; item: string }): Promise<unknown> {
+// Academy tặng kèm khi mua Supreme: sp1 -> 365 ngày, sp3 -> 1095 ngày, spl -> trọn đời (null).
+// Nếu đơn có bù trừ (credit_days > 0): số ngày Academy đã quy ra tiền bị trừ khỏi thời hạn còn lại, phần chưa quy đổi (tặng, cấp tay) được giữ,
+// rồi cộng quà tặng. Không có bù trừ: cộng dồn như gia hạn. Đã trọn đời thì giữ trọn đời.
+export function giftAcademyExpiry(cur: { expires_at: string | null } | null | undefined, item: string, creditDays = 0, now = Date.now()): string | null {
+  if (cur && cur.expires_at === null) return null;
+  const gift = SP_DAYS[item];
+  if (gift == null) return null;
+  const curMs = cur?.expires_at ? new Date(cur.expires_at).getTime() : 0;
+  if (creditDays > 0) {
+    const keep = Math.max(0, (curMs - now) / 864e5 - creditDays);
+    return new Date(now + (keep + gift) * 864e5).toISOString();
+  }
+  return newExpiry(cur?.expires_at, gift, now);
+}
+
+export async function grantForOrder(admin: any, order: { user_id: string; item: string; order_code?: number; credit_days?: number | string | null }): Promise<unknown> {
   let grantErr: unknown = null;
   if (order.item in PLAN_DAYS) {
     const { data: cur } = await admin.from("entitlements").select("expires_at").eq("user_id", order.user_id).eq("product_id", "plan-all").maybeSingle();
@@ -62,6 +77,15 @@ export async function grantForOrder(admin: any, order: { user_id: string; item: 
       const keep = mem && (SP_RANK[mem.plan] || 0) > SP_RANK[order.item] ? mem.plan : order.item;
       const m = await admin.from("supreme_members").upsert({ user_id: order.user_id, plan: keep, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
       if (m.error) console.error("supreme_members upsert failed (khong chan cap quyen)", m.error);
+      // Quà tặng Academy tương ứng. Lỗi ở bước này không làm hỏng quyền Supreme đã cấp: ghi gift_ok=false để ADMIN xử lý tay.
+      let giftErr: unknown = null;
+      try {
+        const { data: ac } = await admin.from("entitlements").select("expires_at").eq("user_id", order.user_id).eq("product_id", "plan-all").maybeSingle();
+        const g = await admin.from("entitlements").upsert({ user_id: order.user_id, product_id: "plan-all", source: "payos", expires_at: giftAcademyExpiry(ac, order.item, Number(order.credit_days) || 0) }, { onConflict: "user_id,product_id" });
+        giftErr = g.error;
+      } catch (e) { giftErr = e; }
+      if (giftErr) console.error("academy gift failed", giftErr);
+      if (order.order_code != null) { const u = await admin.from("orders").update({ gift_ok: !giftErr }).eq("order_code", order.order_code); if (u.error) console.error("gift_ok update failed (chua chay schema-v30?)", u.error); }
     }
   } else if (String(order.item).startsWith("prod:")) {
     const r = await admin.from("entitlements").upsert({ user_id: order.user_id, product_id: String(order.item).slice(5), source: "payos", expires_at: null }, { onConflict: "user_id,product_id" });

@@ -2962,3 +2962,4 @@ html[data-theme=light] .ch{color:var(--ivory)}
 [data-theme="light"] .lib-cov::after{background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.25))}
 .lr-cov{margin:0 0 clamp(18px,3vw,28px);aspect-ratio:21/9;border-radius:var(--r,18px);overflow:hidden;border:1px solid var(--line-hi,rgba(255,255,255,.12));background:#0d0c0a}
 .lr-cov img{display:block;width:100%;height:100%;object-fit:cover}
+.mb-go-t .mb-go-cr{margin-top:10px;padding:9px 12px;border-radius:10px;border:1px dashed rgba(74,222,128,.4);background:rgba(74,222,128,.07);font-size:.84rem;line-height:1.5;color:rgba(239,230,214,.85)}
