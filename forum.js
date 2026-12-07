@@ -16,7 +16,7 @@
 
   const T = {
     vi: {
-      classT: "Vào lớp học video", myProfile: "Hồ sơ của tôi", admSig: "QUYỀN ADMIN · WISTONE CAPITAL", seeProfile: "Xem hồ sơ", classD: "Học theo lộ trình, theo dõi tiến độ từng bài.",
+      classT: "Vào lớp học video", myProfile: "Hồ sơ của tôi", admSig: "ADMIN · WISTONE CAPITAL", seeProfile: "Xem hồ sơ", classD: "Học theo lộ trình, theo dõi tiến độ từng bài.",
       title: "Supreme Lounge", sub: "Nơi dành riêng cho thành viên Supreme: thông báo từ WISTONE CAPITAL và thảo luận giữa các thành viên.",
       loading: "Đang tải…", setup: "Diễn đàn chưa được cài đặt xong. Quản trị viên cần chạy supabase/schema-v11-forum.sql và schema-v12-admin-posts.sql.", loadErr: "Không tải được diễn đàn. Vui lòng thử lại.",
       lockT: "Supreme Lounge chỉ dành cho thành viên", lockG: "Đăng nhập để tiếp tục", signIn: "Đăng nhập bằng Google",
