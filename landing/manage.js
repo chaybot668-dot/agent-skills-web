@@ -17,9 +17,9 @@
   const CATS = [["foundation", "Nền tảng"], ["strategy", "Chiến lược"], ["risk", "Quản trị rủi ro"], ["tools", "Công cụ và mẫu biểu"]];
   const LEVELS = [["beginner", "Cơ bản"], ["intermediate", "Trung cấp"], ["advanced", "Nâng cao"]];
   const catName = v => (CATS.find(c => c[0] === v) || [, v || ""])[1];
-  const TABS = [["overview", "Tổng quan"], ["docs", "Tài liệu"], ["offer", "Giá và khuyến mãi"], ["members", "Khách và quyền"], ["orders", "Đơn hàng"], ["lessons", "Bài học Supreme"], ["vouchers", "Mã giảm giá"], ["partners", "Đối tác"]];
-  const TICON = { partners: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.4-1.8M17 20H7m10 0v-2c0-.7-.1-1.3-.4-1.8M7 20H2v-2a3 3 0 015.4-1.8M7 20v-2c0-.7.1-1.3.4-1.8m0 0a5 5 0 019.2 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`, overview: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>`, docs: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg>`, offer: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8zM7.5 7.5h.01"/></svg>`, members: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 10a4 4 0 100-8 4 4 0 000 8zM22 20v-2a4 4 0 00-3-3.9M16 2.1a4 4 0 010 7.8"/></svg>`, orders: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>`, lessons: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7l-7 5 7 5zM1 5h15v14H1z"/></svg>`, vouchers: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>`, out: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>` };
-  const TDESC = { overview: "Doanh thu, đơn hàng và lối tắt các việc hay làm.", docs: "Tải lên, sửa giá, ẩn hiện tài liệu PDF trong kho Academy.", offer: "Giá các gói thành viên và khuyến mãi theo hạn.", members: "Cấp, thu hồi quyền và danh sách chờ.", orders: "Theo dõi đơn payOS và PayPal, tải CSV đối soát.", lessons: "Đăng, sửa, sắp xếp video bài học của lớp Supreme.", vouchers: "Tạo và bật tắt mã giảm giá.", partners: "Duyệt đối tác, rà soát hoa hồng, khấu trừ thuế và chi trả." };
+  const TABS = [["overview", "Tổng quan"], ["docs", "Tài liệu"], ["offer", "Giá và khuyến mãi"], ["members", "Khách và quyền"], ["orders", "Đơn hàng"], ["lessons", "Bài học Supreme"], ["vouchers", "Mã giảm giá"], ["partners", "Đối tác"], ["challenge", "Thử thách tri thức"]];
+  const TICON = { challenge: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/></svg>`, partners: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.4-1.8M17 20H7m10 0v-2c0-.7-.1-1.3-.4-1.8M7 20H2v-2a3 3 0 015.4-1.8M7 20v-2c0-.7.1-1.3.4-1.8m0 0a5 5 0 019.2 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`, overview: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>`, docs: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg>`, offer: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8zM7.5 7.5h.01"/></svg>`, members: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 10a4 4 0 100-8 4 4 0 000 8zM22 20v-2a4 4 0 00-3-3.9M16 2.1a4 4 0 010 7.8"/></svg>`, orders: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>`, lessons: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7l-7 5 7 5zM1 5h15v14H1z"/></svg>`, vouchers: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>`, out: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>` };
+  const TDESC = { challenge: "Tiến độ học viên, tỉ lệ vượt bài kiểm tra từng tài liệu và cài đặt mốc voucher.", overview: "Doanh thu, đơn hàng và lối tắt các việc hay làm.", docs: "Tải lên, sửa giá, ẩn hiện tài liệu PDF trong kho Academy.", offer: "Giá các gói thành viên và khuyến mãi theo hạn.", members: "Cấp, thu hồi quyền và danh sách chờ.", orders: "Theo dõi đơn payOS và PayPal, tải CSV đối soát.", lessons: "Đăng, sửa, sắp xếp video bài học của lớp Supreme.", vouchers: "Tạo và bật tắt mã giảm giá.", partners: "Duyệt đối tác, rà soát hoa hồng, khấu trừ thuế và chi trả." };
   const STATUS = { PAID: "Đã trả", PENDING: "Chờ trả", CREATE_FAILED: "Tạo đơn lỗi", AMOUNT_MISMATCH: "Lệch tiền" };
 
   if (!window.supabase) { root.innerHTML = `<div class="mb-box"><p>Không tải được thư viện Supabase.</p></div>`; return; }
@@ -138,6 +138,49 @@
     busy = false;
     if (r.error) return note("err", /duplicate|unique|23505/i.test(r.error.message) ? "Mã này đã tồn tại." : "Không tạo được mã: " + r.error.message);
     msg = { type: "ok", text: `Đã tạo mã ${code}.` }; await load();
+  }
+  /* ---------- THỬ THÁCH TRI THỨC + BÀI KIỂM TRA (schema-v26, v27) ---------- */
+  let ch = null, chErr = "";
+  async function chLoad() {
+    const [a, q, s] = await Promise.all([sb.rpc("challenge_admin_stats"), sb.rpc("quiz_admin_stats"), sb.from("challenge_settings").select("*").eq("id", 1).maybeSingle()]);
+    if (a.error || s.error) { ch = null; chErr = /function|does not exist|schema cache|relation/i.test((a.error || s.error).message) ? "setup" : (a.error || s.error).message; return; }
+    ch = { a: a.data || {}, q: q.error ? null : q.data || {}, s: s.data || {} }; chErr = "";
+  }
+  function vChallenge() {
+    if (chErr === "setup") return `<p class="ad-msg is-warn">Chưa bật thử thách: hãy chạy supabase/schema-v26-challenge.sql rồi schema-v27-quiz.sql trong SQL Editor, rồi tải lại trang.</p>`;
+    if (!ch) return `<p class="mb-fine">${chErr ? esc("Lỗi: " + chErr) : "Đang tải…"}</p>`;
+    const A = ch.a, Q = ch.q, S = ch.s;
+    const card = (v, l) => `<div class="ad-card"><b>${esc(v)}</b><span>${esc(l)}</span></div>`;
+    const pct = (a, b) => (b ? Math.round((a / b) * 100) + "%" : "–");
+    let warn = Q ? "" : `<p class="ad-msg is-warn">Chưa có bài kiểm tra: hãy chạy supabase/schema-v27-quiz.sql. Khi chưa chạy, tài liệu không được tính.</p>`;
+    const rows = Q && Q.by_doc ? Object.entries(Q.by_doc).sort((x, y) => y[1].tries - x[1].tries).map(([d, v]) => `<tr><td>${esc(d)}</td><td>${v.tries}</td><td>${v.pass}</td><td><b>${pct(v.pass, v.tries)}</b></td></tr>`).join("") : "";
+    const num = (id, l, v, mn, mx, hint) => `<label>${esc(l)}<input type="number" id="${id}" min="${mn}" max="${mx}" step="1" value="${esc(v != null ? v : "")}">${hint ? `<small>${esc(hint)}</small>` : ""}</label>`;
+    return warn + `<div class="ad-cards ad-cards-sm">${card(A.players || 0, "Người tham gia")}${card(A.reads || 0, "Tài liệu đã hoàn thành")}${card(A.claimed1 || 0, "Voucher mốc khá đã nhận")}${card(A.claimed2 || 0, "Voucher mốc cao nhất đã nhận")}${card(A.used || 0, "Voucher đã dùng")}${card(vnd(A.discount_paid || 0), "Tổng tiền đã giảm")}${Q ? card(Q.questions || 0, "Câu hỏi trong ngân hàng") + card(Q.attempts || 0, "Lượt làm bài") + card(pct(Q.passed || 0, Q.attempts || 0), "Tỉ lệ vượt qua") : ""}</div>
+      ${rows ? `<h2 class="mb-h2">Tỉ lệ vượt bài kiểm tra theo tài liệu</h2><p class="mb-fine">Tỉ lệ thấp: câu hỏi có thể khó hoặc tài liệu cần viết rõ hơn.</p><div class="ad-tw"><table class="ad-t"><thead><tr><th>Tài liệu</th><th>Lượt làm</th><th>Vượt qua</th><th>Tỉ lệ</th></tr></thead><tbody>${rows}</tbody></table></div>` : ""}
+      <h2 class="mb-h2">Cài đặt</h2>
+      <form id="chForm" class="ad-form" novalidate>
+        <label class="ad-chk"><input type="checkbox" id="chOpen"${S.open ? " checked" : ""}> Đang mở thử thách (bỏ chọn để tạm dừng; mã đã phát vẫn dùng được)</label>
+        <div class="ad-two">${num("chT1r", "Mốc khá: số tài liệu", S.t1_reads, 1, 100)}${num("chT1a", "Mốc khá: số tiền giảm (VND)", S.t1_amount, 1000, 100000000)}</div>
+        <div class="ad-two">${num("chT1m", "Mốc khá: đơn tối thiểu (VND)", S.t1_min, 0, 1000000000)}${num("chT2r", "Mốc cao nhất: số tài liệu", S.t2_reads, 2, 200, "Phải lớn hơn mốc khá")}</div>
+        <div class="ad-two">${num("chT2a", "Mốc cao nhất: số tiền giảm (VND)", S.t2_amount, 1000, 100000000)}${num("chT2m", "Mốc cao nhất: đơn tối thiểu (VND)", S.t2_min, 0, 1000000000)}</div>
+        <div class="ad-two">${num("chDays", "Hạn dùng mã (ngày)", S.valid_days, 1, 365)}${num("chCap", "Tối đa tài liệu được tính mỗi ngày", S.daily_cap, 1, 100)}</div>
+        ${S.quiz_n != null ? `<div class="ad-two">${num("chQn", "Số câu mỗi đề", S.quiz_n, 1, 20, "Mỗi tài liệu có 7 đến 10 câu trong ngân hàng")}${num("chQp", "Điểm cần đạt (%)", S.quiz_pass, 50, 100, "95% với đề dưới 20 câu nghĩa là phải đúng hết")}</div>
+        <div class="ad-two">${num("chQc", "Chờ sau khi trượt (giây)", S.quiz_cooldown, 0, 3600)}${num("chQd", "Tối đa lượt làm mỗi ngày", S.quiz_daily, 1, 500)}</div>` : ""}
+        <div class="ad-dact"><button type="submit" class="btn btn-primary btn-lg" id="chGo">Lưu cài đặt</button></div>
+      </form>`;
+  }
+  async function onChSave(e) {
+    e.preventDefault(); if (busy) return;
+    const v = id => { const el = $("#" + id); return el ? Number(el.value) : undefined; };
+    const f = { open: $("#chOpen").checked, t1_reads: v("chT1r"), t1_amount: v("chT1a"), t1_min: v("chT1m"), t2_reads: v("chT2r"), t2_amount: v("chT2a"), t2_min: v("chT2m"), valid_days: v("chDays"), daily_cap: v("chCap"), updated_at: new Date().toISOString() };
+    if ($("#chQn")) Object.assign(f, { quiz_n: v("chQn"), quiz_pass: v("chQp"), quiz_cooldown: v("chQc"), quiz_daily: v("chQd") });
+    for (const [k, x] of Object.entries(f)) if (typeof x === "number" && !Number.isInteger(x)) return note("err", "Các ô số phải là số nguyên.");
+    if (f.t2_reads <= f.t1_reads) return note("err", "Số tài liệu của mốc cao nhất phải lớn hơn mốc khá.");
+    busy = true;
+    const r = await sb.from("challenge_settings").update(f).eq("id", 1).select();
+    busy = false;
+    if (r.error || !r.data || !r.data.length) return note("err", "Chưa lưu được: " + (r.error ? r.error.message : "không có quyền sửa"));
+    msg = { type: "ok", text: "Đã lưu cài đặt thử thách." }; await chLoad(); paint();
   }
   /* ---------- ĐỐI TÁC: duyệt đối tác, rà soát hoa hồng, lập phiếu chi, xuất file ---------- */
   let pa = null, paErr = "", paSel = new Set(), paView = "review";
@@ -429,7 +472,7 @@
   function view() {
     if (!session) return `<div class="mb-box"><h1 class="mb-h2">Quản trị</h1><p>Đăng nhập bằng tài khoản Google quản trị để tiếp tục.</p><button type="button" class="btn btn-primary btn-lg" id="adLogin">Đăng nhập bằng Google</button></div>`;
     if (!isAdmin) return `<div class="mb-box"><h1 class="mb-h2">Không có quyền</h1><p>Tài khoản <b>${esc(session.user.email)}</b> không phải quản trị viên.</p><button type="button" class="btn btn-ghost" id="adOut">Đăng xuất</button></div>`;
-    const body = { overview: vOverview, docs: vDocs, offer: vOffer, members: vMembers, orders: vOrders, vouchers: vVouchers, lessons: vLessons, partners: vPartners }[tab]();
+    const body = { overview: vOverview, docs: vDocs, offer: vOffer, members: vMembers, orders: vOrders, vouchers: vVouchers, lessons: vLessons, partners: vPartners, challenge: vChallenge }[tab]();
     const cur = TABS.find(t => t[0] === tab) || TABS[0];
     return `<div class="ad-shell"><aside class="ad-side"><a class="ad-brand" href="account.html"><img src="img/logo-96.webp" alt="" width="22" height="34"><span><b>WISTONE</b><i>Quản trị</i></span></a>
         <nav class="ad-tabs" aria-label="Mục quản trị">${TABS.map(([k, l]) => `<button type="button" class="ad-tab${tab === k ? " on" : ""}" data-tab="${k}" aria-pressed="${tab === k}">${TICON[k] || ""}<span>${esc(l)}</span>${k === "lessons" && lessons ? `<em>${lessons.length}</em>` : ""}</button>`).join("")}</nav>
@@ -471,6 +514,7 @@
     on("#adGrant", "submit", onGrant);
     on("#adOffer", "submit", onOffer);
     on("#adVch", "submit", onVoucher);
+    on("#chForm", "submit", onChSave);
     on("#vKind", "change", e => { const f = e.currentTarget.value === "fixed"; $("#vFixed").hidden = !f; $("#vPlans").hidden = f; $("#vValW").hidden = f; });
     on("[data-vtoggle]", "click", e => vToggle(e.currentTarget.dataset.vtoggle));
     on("#adLesson", "submit", onLesson);
@@ -524,7 +568,7 @@
           sb.from("supreme_settings").select("*").eq("key", "chat_url").maybeSingle(),
         ]);
         try { const pr = await sb.from("profiles").select("display_name").eq("user_id", session.user.id).maybeSingle(); adminName = "WISTONE"; } catch (e) { adminName = ""; }
-        await paLoad();
+        await Promise.all([paLoad(), chLoad()]);
         chatUrl = cfg && !cfg.error && cfg.data && cfg.data.value || "";
         lessons = lsn && !lsn.error && Array.isArray(lsn.data) ? lsn.data : null;
         vouchers = vc && !vc.error && Array.isArray(vc.data) ? vc.data : null;
