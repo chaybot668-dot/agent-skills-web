@@ -230,7 +230,9 @@
       shown[id] = to; WC.countUp(el, to, { from, fmt: vnd, step: 1000, dur: 900 });
     });
   }
+  let vcDone = false;   // mã từ thử thách ("Dùng ngay"): ?vc=MÃ
   function render() {
+    if (!vcDone && ctx && ctx.session && offerState === "ok" && !vch.applied && !vch.busy) { const c = new URLSearchParams(location.search).get("vc"); if (c) { vcDone = true; setTimeout(() => applyV(c), 0); } }
     if (!host || !host.isConnected) return;
     const f = document.activeElement && document.activeElement.id === "spVc" ? document.activeElement : null; const keep = f ? [f.selectionStart, f.selectionEnd] : null;
     host.innerHTML = joinHtml(); runNums(); runStakes(); runReveal();

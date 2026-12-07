@@ -175,6 +175,7 @@
   const configured = /^https:\/\//i.test(AUTH.url) && AUTH.anonKey && window.supabase;
   let sb = null, session = null, products = [], owned = new Map(), err = "", fCat = "all", fQ = "", state = "loading";
   if (configured) sb = window.supabase.createClient(AUTH.url, AUTH.anonKey, { auth: Object.assign({ persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }, window.WC && WC.authStorage ? { storage: WC.authStorage } : {}) });
+  if (sb && window.WC) WC.sb = sb;   // challenge.js dùng chung phiên này
 
 
   /* ---------- NÂNG CẤP THÀNH VIÊN (up-sell) ---------- */
@@ -533,6 +534,7 @@
       ${hasAll() ? `<div class="mb-member-on"><b>${esc(isAdminUser ? t("rk_admin") : fill(t("rkMember"), { r: rkName(tk) }))}</b><span>${isAdminUser ? esc(t("adminFull")) : owned.get(ALL_ID).expires_at ? esc(t("memUntil")) + " " + esc(fmtDate(owned.get(ALL_ID).expires_at)) : esc(t("memNone"))}</span></div>`
         : `<a class="mb-banner" href="#mbPlans"><span>${esc(t("banner"))} <b>${esc(fprice())}</b> <small>(${esc(fday())})</small>${promoOn() ? ` <small class="mb-count-w">· ${esc(t("promoEnds"))} ${countdown()}</small>` : ""}</span><span class="mb-banner-b">${esc(t("bannerBtn"))} →</span></a>`}
       ${adminCard()}
+      <div class="ch-host ch-in-mb" id="challenge" data-challenge></div>
       ${ladderHtml(tk)}
       ${hasAll() ? "" : `<section class="mb-sec"><h2 class="mb-h2">${esc(t("mine"))}</h2>${mine.length ? `<div class="mb-grid">${mine.map(cardHtml).join("")}</div>` : `<p class="mb-empty">${esc(t("mineEmpty"))}</p>`}</section>`}
       <section class="mb-sec"><h2 class="mb-h2">${esc(t("browse"))}</h2>
@@ -562,7 +564,9 @@
     $$(".mb-chip", root).forEach(b => b.addEventListener("click", () => { fCat = b.dataset.cat; paint(); }));
     $$(".mb-buy", root).forEach(a => a.classList.toggle("is-locked", !ack));
     const ak = $("#mbAck"); if (ak) ak.addEventListener("change", () => { ack = ak.checked; $$(".mb-buy", root).forEach(a => a.classList.toggle("is-locked", !ack)); const m = $(".mb-ack-err", root); if (m) m.hidden = true; if (ack) spotlightBest(); });
-    if (session && lang() === "vi" && payOn() && !vch.auto && !vch.applied) { vch.auto = true; applyVoucher(AUTO_VOUCHER, true); }   // tự gắn mã ưu đãi cho khách Việt (im lặng nếu mã hết hạn)
+    const vcUrl = (new URLSearchParams(location.search).get("vc") || "").trim();   // mã từ thử thách ("Dùng ngay")
+    if (session && payOn() && vcUrl && !vch.vcDone && !vch.applied) { vch.vcDone = true; vch.auto = true; applyVoucher(vcUrl); }
+    else if (session && lang() === "vi" && payOn() && !vch.auto && !vch.applied) { vch.auto = true; applyVoucher(AUTO_VOUCHER, true); }   // tự gắn mã ưu đãi cho khách Việt (im lặng nếu mã hết hạn)
     tick(); if (!tickTimer && $$(".mb-count", root).length) tickTimer = setInterval(tick, 1000);
     const vt = $("#mbVchT"); if (vt) vt.addEventListener("click", () => { vch.open = !vch.open; const f = $("#mbVchF"); f.hidden = !vch.open; vt.setAttribute("aria-expanded", String(vch.open)); if (vch.open) $("#mbVc").focus(); });
     const vf = $("#mbVchF"); if (vf) vf.addEventListener("submit", e => { e.preventDefault(); if (!vch.busy) applyVoucher($("#mbVc").value); });

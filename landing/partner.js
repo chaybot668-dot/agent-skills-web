@@ -61,7 +61,7 @@
     box.innerHTML = `<p class="pt-dash-tag">${L("Bảng điều khiển đối tác của bạn", "Your partner dashboard")}</p>
       <div class="pt-dash-h"><span class="pt-dash-av">${esc((d.full_name || "?").trim().split(/\s+/).slice(-2).map(w => w[0]).join("").toUpperCase())}</span><div><b>${esc(d.full_name)}</b><span class="pt-tier-chip">★ <span>${esc(tName(d.tier))} · ${d.pct}%</span></span></div></div>
       <div class="pt-link"><code>${esc(link)}</code><button type="button" data-copy="${esc(link)}">${L("Sao chép", "Copy")}</button></div>
-      <p class="pt-fine" style="margin:-8px 0 14px">${L("Mã giới thiệu", "Referral code")}: <b>${esc(d.code)}</b>. ${L("Gắn ?ref=" + d.code + " vào cuối bất kỳ đường dẫn nào của WISTONE cũng được.", "You can add ?ref=" + d.code + " to any WISTONE link.")}</p>
+      <p class="pt-fine" style="margin:-8px 0 14px">${L("Mã giới thiệu", "Referral code")}: <b data-pt-code>${esc(d.code)}</b>. ${L("Gắn ?ref=" + d.code + " vào cuối bất kỳ đường dẫn nào của WISTONE cũng được.", "You can add ?ref=" + d.code + " to any WISTONE link.")}</p>
       <div class="pt-kpi"><div><b>${(+d.clicks).toLocaleString("vi-VN")}</b><span>${L("Lượt bấm", "Clicks")}</span></div><div><b>${(+d.signups).toLocaleString("vi-VN")}</b><span>${L("Khách đã gắn", "Linked customers")}</span></div><div><b>${(+d.orders).toLocaleString("vi-VN")}</b><span>${L("Đơn hợp lệ", "Valid orders")}</span></div></div>
       <div class="pt-prog"><p><span>${nx ? L("Lên " + tName(d.tier + 1), "To " + tName(d.tier + 1)) : L("Bậc cao nhất", "Top tier")}</span><b>${nx ? `${d.orders} / ${nx.min}` : "★"}</b></p><div class="pt-bar"><i style="width:${pct}%"></i></div><p class="pt-fine">${nx ? L(`Còn ${nx.min - d.orders} đơn để nhận ${nx.pct}%`, `${nx.min - d.orders} more orders to reach ${nx.pct}%`) : L("Bạn đang hưởng tỷ lệ cao nhất", "You are on the highest rate")}</p></div>
       <div class="pt-money"><div><span>${L("Đang giữ / rà soát", "Holding / review")}</span><b>${money(d.holding)}</b></div><div><span>${L("Đã duyệt, chờ chi", "Approved, unpaid")}</span><b>${money(d.approved)}</b></div><div><span>${L("Đã nhận (sau thuế)", "Received (after tax)")}</span><b>${money(d.paid_net)}</b></div></div>
@@ -167,4 +167,20 @@
     paint(); load();
   }
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init();
+})();
+
+/* Khách đến từ nút "Chia sẻ" của thử thách đọc tài liệu: giải thích cách chia sẻ có lợi hơn (link đối tác) */
+(function fromChallenge() {
+  if (!/[?&]from=challenge/.test(location.search)) return;
+  const vi = document.documentElement.lang === "vi", hero = document.querySelector(".pt-hero .pt-w"); if (!hero) return;
+  const b = document.createElement("div"); b.className = "pt-chb";
+  b.innerHTML = vi
+    ? `<b>Chia sẻ thử thách, nhận hoa hồng</b><p>Mã voucher của bạn chỉ dùng được 1 lần. Muốn chia sẻ cho nhiều người: đăng ký đối tác để có link riêng. Bạn bè vào đọc tài liệu và làm thử thách như bạn, khi họ mua gói bạn nhận 10–30% hoa hồng.</p><div><a class="btn btn-primary" href="#ptApply">Đăng ký đối tác miễn phí</a><button type="button" class="btn btn-ghost" data-chcp>Sao chép link thử thách</button></div>`
+    : `<b>Share the challenge, earn commission</b><p>Your voucher works once. To share with many people, become a partner and get your own link. Friends read and take the challenge like you did; when they buy, you earn 10–30% commission.</p><div><a class="btn btn-primary" href="#ptApply">Become a partner, free</a><button type="button" class="btn btn-ghost" data-chcp>Copy challenge link</button></div>`;
+  hero.prepend(b);
+  b.querySelector("[data-chcp]").addEventListener("click", async e => {
+    const code = (document.querySelector("[data-pt-code]") || {}).textContent || "";
+    const url = "https://wistonecapital.com/library.html" + ((code || "").trim() ? "?ref=" + encodeURIComponent(code.trim()) : "") + "#challenge";
+    try { await navigator.clipboard.writeText(url); e.target.textContent = vi ? "Đã sao chép" : "Copied"; } catch (x) { prompt("", url); }
+  });
 })();

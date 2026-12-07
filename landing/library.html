@@ -42,12 +42,12 @@ if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matche
 d.setAttribute('data-theme',t);d.style.colorScheme=t;
 var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#F4F1E9':'#08090A';})();
 </script>
-<link rel="stylesheet" href="style.css?v=20261207n">
+<link rel="stylesheet" href="style.css?v=20261207o">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"WISTONE CAPITAL","url":"https://wistonecapital.com/","logo":"https://wistonecapital.com/img/icon-512.png","description":"Wistone Capital provides investment knowledge, educational resources, platform reviews and insights for long-term investors.","knowsAbout":["Investment education","Long-term investing","Portfolio management","Asset allocation","Wealth building","Financial knowledge"]}
 </script>
-<script src="wc-host.js?v=20261207n"></script>
+<script src="wc-host.js?v=20261207o"></script>
 </head>
 <body>
 <div class="veil" aria-hidden="true"></div>
@@ -98,6 +98,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
       <h1 class="page-h1" data-i18n data-vi="Toàn bộ kho <em>tri thức đầu tư</em>.">The full <em>investment knowledge</em> library.</h1>
       <p class="lead" data-i18n data-vi="Tìm theo từ khóa, lọc theo nhóm chủ đề và cấp độ, rồi đọc ngay. Tất cả đều miễn phí, viết cho mục đích giáo dục.">Search by keyword, filter by topic and level, and read right away. Everything is free and written for education.</p>
     </header>
+    <div class="ch-host ch-in-lib" id="challenge" data-challenge></div>
     <div class="lib-tools" id="libTools">
       <div class="lib-search"><input id="libSearch" type="search" autocomplete="off" spellcheck="false" maxlength="80"></div>
       <div class="lib-filters" id="libFilters" role="group" aria-label="Categories"></div>
@@ -173,7 +174,8 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
   <img id="lbImg" alt="">
 </div>
 
-<script src="script.js?v=20261207n"></script>
-<script src="library.js?v=20261207n"></script>
+<script src="script.js?v=20261207o"></script>
+<script src="library.js?v=20261207o"></script>
+<script src="challenge.js?v=20261207o"></script>
 </body>
 </html>
