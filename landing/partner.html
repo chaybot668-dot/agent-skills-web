@@ -43,10 +43,10 @@ if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matche
 d.setAttribute('data-theme',t);d.style.colorScheme=t;
 var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#F4F1E9':'#08090A';})();
 </script>
-<link rel="stylesheet" href="style.css?v=20261207h">
-<link rel="stylesheet" href="partner.css?v=20261207h">
+<link rel="stylesheet" href="style.css?v=20261207i">
+<link rel="stylesheet" href="partner.css?v=20261207i">
 
-<script src="wc-host.js?v=20261207h"></script>
+<script src="wc-host.js?v=20261207i"></script>
 </head>
 <body>
 <div class="veil" aria-hidden="true"></div>
@@ -87,7 +87,6 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
 </header>
 
 <main id="main" class="pt">
-<p class="pt-preview" role="note"><b>BẢN XEM TRƯỚC</b> <span data-i18n data-vi="Tỷ lệ hoa hồng và điều khoản đang chờ duyệt, chưa áp dụng.">Commission rates and terms are pending approval and not yet in effect.</span></p>
 
 <section class="pt-hero"><div class="pt-w">
   <p class="pt-eye" data-i18n data-vi="CHƯƠNG TRÌNH ĐỐI TÁC WISTONE">WISTONE PARTNER PROGRAM</p>
@@ -105,8 +104,8 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
   <h2 class="pt-h2" data-i18n data-vi="Cách hoạt động">How it works</h2>
   <ol class="pt-steps">
     <li><i>1</i><h3 data-i18n data-vi="Đăng ký và nhận link riêng">Apply and get your link</h3><p data-i18n data-vi="Điền đơn bên dưới. Sau khi được duyệt, bạn có link giới thiệu và mã giảm giá riêng trong khu thành viên.">Fill in the form below. Once approved, you get a referral link and your own discount code in the member area.</p></li>
-    <li><i>2</i><h3 data-i18n data-vi="Chia sẻ đúng người">Share with the right people</h3><p data-i18n data-vi="Viết, quay video, chia sẻ trải nghiệm thật. Khách bấm link hoặc nhập mã của bạn trong 30 ngày đều được ghi nhận cho bạn.">Write, film, share your real experience. Anyone who uses your link or code within 30 days is credited to you.</p></li>
-    <li><i>3</i><h3 data-i18n data-vi="Nhận hoa hồng hằng tháng">Get paid monthly</h3><p data-i18n data-vi="Đơn được xác nhận sau 7 ngày. Ngày 5 hằng tháng chúng tôi đối soát và chuyển khoản cho các khoản từ 500.000₫ trở lên.">Orders are confirmed after 7 days. On the 5th of each month we reconcile and pay out balances of 500,000₫ or more.</p></li>
+    <li><i>2</i><h3 data-i18n data-vi="Chia sẻ đúng người">Share with the right people</h3><p data-i18n data-vi="Khách mở link của bạn rồi đăng nhập trong 30 ngày sẽ được gắn với bạn. Mọi đơn họ thanh toán trong 90 ngày sau đó đều tính cho bạn, kể cả khi mua bằng mã giảm giá riêng của bạn.">Customers who open your link and sign in within 30 days are linked to you. Every order they pay in the following 90 days counts for you, including orders using your own discount code.</p></li>
+    <li><i>3</i><h3 data-i18n data-vi="Rà soát rồi chi trả">Reviewed, then paid</h3><p data-i18n data-vi="Hoa hồng được giữ 7 ngày, sau đó WISTONE đối chiếu từng đơn với cổng thanh toán. Đầu mỗi tháng, phần đã duyệt từ 500.000₫ được khấu trừ thuế theo quy định rồi chuyển khoản cho bạn.">Commissions are held 7 days, then WISTONE checks each order against the payment gateway. Early each month, approved balances of 500,000₫ or more are paid out after the legally required tax withholding.</p></li>
   </ol>
 </div></section>
 
@@ -125,10 +124,10 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
     <div class="pt-res" id="ptRes" aria-live="polite"></div>
     <p class="pt-fine" data-i18n data-vi="Chỉ là phép tính minh họa trên số liệu bạn nhập, không phải cam kết thu nhập. Chưa trừ thuế thu nhập cá nhân.">An illustration based on the numbers you enter, not an income promise. Before personal income tax.</p>
   </div>
-  <div class="pt-dash" aria-label="Partner dashboard preview">
-    <p class="pt-dash-tag" data-i18n data-vi="Bảng điều khiển đối tác · dữ liệu minh họa">Partner dashboard · sample data</p>
+  <div class="pt-dash" id="ptDash" aria-label="Partner dashboard">
+    <p class="pt-dash-tag" data-i18n data-vi="Bảng điều khiển đối tác · dữ liệu minh họa, đăng nhập để xem của bạn">Partner dashboard · sample data</p>
     <div class="pt-dash-h"><span class="pt-dash-av">MA</span><div><b>Minh Anh</b><span class="pt-tier-chip" data-t="2">★ <span data-i18n data-vi="Đối tác Bạch kim">Platinum Partner</span></span></div></div>
-    <div class="pt-link"><code>wistonecapital.com/?ref=MINHANH</code><button type="button" id="ptCopy" data-i18n data-vi="Sao chép">Copy</button></div>
+    <div class="pt-link"><code>wistonecapital.com/?ref=MINHANH</code><button type="button" data-copy="wistonecapital.com/?ref=MINHANH" data-i18n data-vi="Sao chép">Copy</button></div>
     <div class="pt-kpi"><div><b>1.284</b><span data-i18n data-vi="Lượt bấm">Clicks</span></div><div><b>63</b><span data-i18n data-vi="Đăng ký">Sign-ups</span></div><div><b>27</b><span data-i18n data-vi="Đơn thành công">Orders</span></div></div>
     <div class="pt-prog"><p><span data-i18n data-vi="Lên Đại sứ">To Ambassador</span><b>27 / 40</b></p><div class="pt-bar"><i style="width:67.5%"></i></div><p class="pt-fine" data-i18n data-vi="Còn 13 đơn để nhận 25%">13 more orders to reach 25%</p></div>
     <div class="pt-money"><div><span data-i18n data-vi="Chờ xác nhận">Pending</span><b>2.400.000₫</b></div><div><span data-i18n data-vi="Có thể rút">Available</span><b>5.850.000₫</b></div><div><span data-i18n data-vi="Đã nhận">Paid</span><b>31.200.000₫</b></div></div>
@@ -144,6 +143,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
   <h2 class="pt-h2" data-i18n data-vi="Quy tắc minh bạch">Clear rules</h2>
   <ul class="pt-rules">
     <li><b data-i18n data-vi="Chỉ một cấp">Single level only</b><span data-i18n data-vi="Hoa hồng chỉ tính trên khách bạn trực tiếp giới thiệu. Không có hoa hồng từ người mà đối tác khác tuyển, không phí tham gia, không bắt mua hàng.">Commission is only paid on customers you refer directly. No earnings from other partners' recruits, no joining fee, no purchase required.</span></li>
+    <li><b data-i18n data-vi="Chỉ tính khách mới">New customers only</b><span data-i18n data-vi="Khách được gắn với bạn khi họ chưa từng thanh toán ở WISTONE. Mỗi khách chỉ thuộc về một đối tác.">Customers are linked to you only if they have never paid WISTONE before. Each customer belongs to one partner.</span></li>
     <li><b data-i18n data-vi="Tính trên tiền thực trả">On the amount actually paid</b><span data-i18n data-vi="Sau giảm giá, không tính đơn lỗi, đơn hủy hay đơn được hoàn theo luật.">After discounts; failed, cancelled or legally refunded orders do not count.</span></li>
     <li><b data-i18n data-vi="Không tự giới thiệu">No self-referral</b><span data-i18n data-vi="Đơn của chính bạn hoặc tài khoản trùng thông tin thanh toán không được tính.">Your own orders or accounts sharing payment details are not counted.</span></li>
     <li><b data-i18n data-vi="Nói đúng sự thật">Tell the truth</b><span data-i18n data-vi="Không hứa lợi nhuận, không cam kết thắng thị trường, không dùng lời chứng thực giả. WISTONE là nội dung giáo dục, không phải lời khuyên đầu tư.">No profit promises, no market-beating guarantees, no fake testimonials. WISTONE is educational content, not investment advice.</span></li>
@@ -155,24 +155,15 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
 <section class="pt-sec"><div class="pt-w pt-faq">
   <h2 class="pt-h2" data-i18n data-vi="Câu hỏi thường gặp">FAQ</h2>
   <details><summary data-i18n data-vi="Tôi có cần là học viên mới được làm đối tác không?">Do I need to be a member to become a partner?</summary><p data-i18n data-vi="Không bắt buộc, nhưng chúng tôi ưu tiên người đã học và hiểu sản phẩm, vì bạn sẽ giới thiệu thật hơn.">Not required, but we prefer people who have studied the material, because their recommendations are more genuine.</p></details>
-  <details><summary data-i18n data-vi="Khách đổi máy hoặc mua sau vài ngày thì sao?">What if the customer buys later or on another device?</summary><p data-i18n data-vi="Link ghi nhận trong 30 ngày trên cùng trình duyệt. Nếu khách nhập mã giảm giá của bạn khi thanh toán thì đơn luôn được tính cho bạn.">The link is tracked for 30 days in the same browser. If the customer enters your discount code at checkout, the order is always credited to you.</p></details>
+  <details><summary data-i18n data-vi="Khách đổi máy hoặc mua sau vài ngày thì sao?">What if the customer buys later or on another device?</summary><p data-i18n data-vi="Link được nhớ 30 ngày trên trình duyệt của khách. Khi khách đăng nhập, họ được gắn với bạn trên máy chủ, nên mua bằng máy khác trong 90 ngày vẫn được tính. Nếu bạn được cấp mã giảm giá riêng, khách nhập mã đó khi thanh toán cũng luôn được tính cho bạn.">The link is remembered for 30 days in the customer’s browser. Once they sign in they are linked to you on our server, so buying on another device within 90 days still counts. If you have your own discount code, orders using it always count for you.</p></details>
   <details><summary data-i18n data-vi="Bậc có bị hạ không?">Can my tier go down?</summary><p data-i18n data-vi="Không. Lên bậc nào giữ bậc đó, trừ khi vi phạm quy tắc.">No. A tier you reach is kept unless you break the rules.</p></details>
   <details><summary data-i18n data-vi="Nhận tiền bằng cách nào?">How am I paid?</summary><p data-i18n data-vi="Chuyển khoản ngân hàng đúng tên chủ tài khoản đã đăng ký, vào ngày 5 hằng tháng.">Bank transfer to the registered account holder, on the 5th of each month.</p></details>
 </div></section>
 
 <section class="pt-sec" id="apply"><div class="pt-w pt-apply">
   <h2 class="pt-h2" data-i18n data-vi="Đăng ký làm đối tác">Apply as a partner</h2>
-  <p class="pt-sub" data-i18n data-vi="Chúng tôi phản hồi trong 3 ngày làm việc.">We reply within 3 business days.</p>
-  <form class="pt-form" id="ptForm" novalidate>
-    <label><span data-i18n data-vi="Họ và tên">Full name</span><input required autocomplete="name"></label>
-    <label><span>Email</span><input type="email" required autocomplete="email"></label>
-    <label><span data-i18n data-vi="Số điện thoại / Zalo">Phone / Zalo</span><input type="tel" autocomplete="tel"></label>
-    <label><span data-i18n data-vi="Kênh bạn sẽ chia sẻ">Where you will share</span><select><option data-i18n data-vi="Facebook / Nhóm">Facebook / Groups</option><option>TikTok</option><option>YouTube</option><option data-i18n data-vi="Website / Blog">Website / Blog</option><option data-i18n data-vi="Cộng đồng offline">Offline community</option><option data-i18n data-vi="Khác">Other</option></select></label>
-    <label class="pt-full"><span data-i18n data-vi="Link kênh và vài dòng về khán giả của bạn">Channel link and a few lines about your audience</span><textarea rows="3"></textarea></label>
-    <label class="pt-chk pt-full"><input type="checkbox" required><span data-i18n data-vi="Tôi đồng ý với quy tắc đối tác ở trên.">I agree to the partner rules above.</span></label>
-    <p class="pt-msg pt-full" id="ptMsg" hidden role="status"></p>
-    <button class="pt-btn pt-btn-gold pt-full" type="submit" data-i18n data-vi="Gửi đơn đăng ký">Submit application</button>
-  </form>
+  <p class="pt-sub" data-i18n data-vi="Đăng nhập bằng Google, điền vài thông tin. Chúng tôi phản hồi trong 3 ngày làm việc.">Sign in with Google and fill in a few details. We reply within 3 business days.</p>
+  <div id="ptApply" aria-live="polite"><p class="pt-fine">…</p></div>
 </div></section>
 </main>
 
@@ -200,6 +191,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
         <a href="index.html#community" id="footCommunity" hidden data-i18n data-vi="Cộng đồng">Community</a>
         <a href="index.html#contact" data-i18n data-vi="Liên hệ">Contact</a>
         <a href="account.html" data-i18n data-vi="Khu thành viên">Member area</a>
+        <a href="partner.html" data-i18n data-vi="Trở thành đối tác">Become a partner</a>
         <a href="privacy.html" data-i18n data-vi="Quyền riêng tư">Privacy</a>
         <a href="terms.html" data-i18n data-vi="Điều khoản">Terms</a>
       </nav>
@@ -226,7 +218,8 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
   <img id="lbImg" alt="">
 </div>
 
-<script src="script.js?v=20261207h"></script>
-<script src="partner.js?v=20261207h"></script>
+<script src="script.js?v=20261207i"></script>
+<script src="vendor/supabase.js"></script>
+<script src="partner.js?v=20261207i"></script>
 </body>
 </html>

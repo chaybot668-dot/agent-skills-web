@@ -1,14 +1,16 @@
-/* WISTONE CAPITAL · Trang Đối tác: bậc hoa hồng, máy tính ước tính, đơn đăng ký (bản xem trước, chưa gửi dữ liệu) */
+/* WISTONE CAPITAL · Trang Đối tác
+   - Bậc hoa hồng và máy tính ước tính (tỷ lệ lấy từ máy chủ: bảng partner_settings).
+   - Đăng ký đối tác (đăng nhập Google), bảng điều khiển thật, thông tin nhận tiền.
+   Mọi con số tiền đều do máy chủ tính (supabase/schema-v25-partners.sql); trang này chỉ hiển thị. */
 (function () {
   "use strict";
-  // Bậc theo tổng số đơn thành công đã giới thiệu. Chỉnh tỷ lệ ở đây.
-  const TIERS = [
-    { min: 0, pct: 10, vi: "Cộng sự", en: "Associate", pv: "Link và mã giảm giá riêng", pe: "Your own link and discount code" },
-    { min: 5, pct: 15, vi: "Đối tác", en: "Partner", pv: "Bộ tài liệu chia sẻ có sẵn", pe: "Ready-made sharing kit" },
-    { min: 15, pct: 20, vi: "Đối tác Bạch kim", en: "Platinum Partner", pv: "Nhóm đối tác riêng, hỗ trợ ưu tiên", pe: "Private partner group, priority support" },
-    { min: 40, pct: 25, vi: "Đại sứ", en: "Ambassador", pv: "Mã giảm giá cao hơn cho khán giả của bạn", pe: "Bigger discount code for your audience" },
-    { min: 100, pct: 30, vi: "Đại sứ Kim cương", en: "Diamond Ambassador", pv: "Gặp 1:1 với ADMIN mỗi quý, chương trình riêng", pe: "Quarterly 1:1 with the ADMIN, custom campaigns" },
+  const AUTH = { url: "https://qgmobyxanpfoclgpfwvm.supabase.co", anonKey: "sb_publishable_IWf00NPmxrOtepvJa9GQag_FQOj5-71" };
+  let TIERS = [
+    { min: 0, pct: 10 }, { min: 5, pct: 15 }, { min: 15, pct: 20 }, { min: 40, pct: 25 }, { min: 100, pct: 30 },
   ];
+  let SET = { hold_days: 7, min_payout: 500000, tax_threshold: 2000000, tax_rate: 10, open: true };
+  const NAMES = [["Cộng sự", "Associate"], ["Đối tác", "Partner"], ["Đối tác Bạch kim", "Platinum Partner"], ["Đại sứ", "Ambassador"], ["Đại sứ Kim cương", "Diamond Ambassador"]];
+  const PERKS = [["Link giới thiệu riêng, theo dõi số liệu trực tiếp", "Your own link with live stats"], ["Bộ tài liệu chia sẻ có sẵn", "Ready-made sharing kit"], ["Nhóm đối tác riêng, hỗ trợ ưu tiên", "Private partner group, priority support"], ["Mã giảm giá riêng cho khán giả của bạn", "Your own discount code for your audience"], ["Gặp 1:1 với ADMIN mỗi quý, chương trình riêng", "Quarterly 1:1 with the ADMIN, custom campaigns"]];
   const GEMS = [
     '<path d="M12 3l3 6 6 .9-4.5 4.3 1 6.3L12 17.6 6.5 20.5l1-6.3L3 9.9 9 9z"/>',
     '<path d="M12 2l5 7-5 13-5-13z"/>',
@@ -18,42 +20,150 @@
   ];
   const $ = s => document.querySelector(s);
   const vi = () => document.documentElement.lang !== "en";
-  const money = n => Math.round(n).toLocaleString("vi-VN") + "₫";
+  const L = (a, b) => (vi() ? a : b);
+  const money = n => Math.round(+n || 0).toLocaleString("vi-VN") + "₫";
   const tierOf = n => { let k = 0; TIERS.forEach((t, i) => { if (n >= t.min) k = i; }); return k; };
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const tName = i => (NAMES[i] ? NAMES[i][vi() ? 0 : 1] : "");
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const date = d => (d ? new Date(d).toLocaleDateString(vi() ? "vi-VN" : "en-GB", { day: "2-digit", month: "2-digit", year: "numeric" }) : "");
+  const ITEM = { m3: "Academy · 3 tháng", m6: "Academy · 6 tháng", y1: "Academy · 12 tháng", sp1: "Supreme · 1 năm", sp3: "Supreme · 3 năm", spl: "Supreme · Trọn đời" };
 
+  const sb = window.supabase ? window.supabase.createClient(AUTH.url, AUTH.anonKey, { auth: Object.assign({ persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }, window.WC && WC.authStorage ? { storage: WC.authStorage } : {}) }) : null;
+  let session = null, me = null, state = "loading", busy = false, flash = null, curTier = 0;
+
+  /* ---------- bậc + máy tính ---------- */
   function tiers(cur) {
     const box = $("#ptTiers"); if (!box) return;
     box.innerHTML = TIERS.map((t, i) => {
       const nx = TIERS[i + 1];
-      const need = i === 0 ? (vi() ? "Ngay khi được duyệt" : "On approval") : (vi() ? `${t.min}${nx ? "–" + (nx.min - 1) : "+"} đơn` : `${t.min}${nx ? "–" + (nx.min - 1) : "+"} orders`);
-      return `<article class="pt-tier${i === cur ? " is-cur" : ""}" data-i="${i}" data-cur="${vi() ? "BẬC CỦA BẠN" : "YOUR TIER"}"><span class="pt-gem"><svg viewBox="0 0 24 24" fill="currentColor" stroke="#0b0a08" stroke-width=".8" stroke-linejoin="round">${GEMS[i]}</svg></span>
-        <h3>${esc(vi() ? t.vi : t.en)}</h3><p class="pt-pct">${t.pct}<small>%</small></p><p class="pt-need">${esc(need)}</p><p class="pt-perk">${esc(vi() ? t.pv : t.pe)}</p></article>`;
+      const need = i === 0 ? L("Ngay khi được duyệt", "On approval") : `${t.min}${nx ? "–" + (nx.min - 1) : "+"} ${L("đơn", "orders")}`;
+      return `<article class="pt-tier${i === cur ? " is-cur" : ""}" data-i="${i}" data-cur="${L("BẬC CỦA BẠN", "YOUR TIER")}"><span class="pt-gem"><svg viewBox="0 0 24 24" fill="currentColor" stroke="#0b0a08" stroke-width=".8" stroke-linejoin="round">${GEMS[i] || GEMS[4]}</svg></span>
+        <h3>${esc(tName(i))}</h3><p class="pt-pct">${t.pct}<small>%</small></p><p class="pt-need">${esc(need)}</p><p class="pt-perk">${esc(PERKS[i] ? PERKS[i][vi() ? 0 : 1] : "")}</p></article>`;
     }).join("");
   }
-
   function calc() {
+    if (!$("#ptN")) return;
     const n = +$("#ptN").value, v = Math.max(0, +$("#ptV").value || 0), p = +$("#ptP").value;
     $("#ptNo").textContent = n; $("#ptPo").textContent = p;
-    // Mỗi đơn tính theo bậc tại thời điểm đơn đó phát sinh
     const sumOf = k => { let s = 0; for (let i = 0; i < k; i++) s += v * TIERS[tierOf(p + i)].pct / 100; return s; };
     const end = tierOf(p + n), nx = TIERS[end + 1], t = TIERS[end];
-    const L = vi() ? { m: "Hoa hồng ước tính tháng này", y: "Nếu giữ nhịp này 12 tháng", b: "Bậc sau tháng này", nx: "Đơn cần để lên bậc tiếp", max: "Bậc cao nhất" }
-      : { m: "Estimated commission this month", y: "If you keep this pace for 12 months", b: "Tier after this month", nx: "Orders to next tier", max: "Top tier" };
-    $("#ptRes").innerHTML = `<div class="is-big"><span>${L.m}</span><b>${money(sumOf(n))}</b></div><div><span>${L.b}</span><b>${esc(vi() ? t.vi : t.en)} · ${t.pct}%</b></div><div><span>${L.nx}</span><b>${nx ? nx.min - (p + n) : esc(L.max)}</b></div><div style="grid-column:1/-1"><span>${L.y}</span><b>${money(sumOf(n * 12))}</b></div>`;
-    tiers(end);
+    $("#ptRes").innerHTML = `<div class="is-big"><span>${L("Hoa hồng ước tính tháng này", "Estimated commission this month")}</span><b>${money(sumOf(n))}</b></div><div><span>${L("Bậc sau tháng này", "Tier after this month")}</span><b>${esc(tName(end))} · ${t.pct}%</b></div><div><span>${L("Đơn cần để lên bậc tiếp", "Orders to next tier")}</span><b>${nx ? nx.min - (p + n) : L("Bậc cao nhất", "Top tier")}</b></div><div style="grid-column:1/-1"><span>${L("Nếu giữ nhịp này 12 tháng", "If you keep this pace for 12 months")}</span><b>${money(sumOf(n * 12))}</b></div>`;
+    if (!me || me.status !== "approved") tiers(end);
+  }
+
+  /* ---------- bảng điều khiển thật ---------- */
+  const ST = { holding: ["Đang giữ", "Holding", "is-wait"], review: ["Chờ rà soát", "In review", "is-wait"], approved: ["Đã duyệt", "Approved", "is-ok"], paid: ["Đã chi", "Paid", "is-ok"], rejected: ["Không hợp lệ", "Rejected", "is-bad"], void: ["Đơn bị hủy", "Cancelled", "is-bad"], ready: ["Chờ chuyển khoản", "Payout ready", "is-wait"] };
+  const st = k => { const x = ST[k] || [k, k, ""]; return `<em class="${x[2]}">${esc(L(x[0], x[1]))}</em>`; };
+  function dash() {
+    const d = me, box = $("#ptDash"); if (!box || !d || d.status !== "approved") return;
+    const nx = TIERS[d.tier + 1], link = `https://wistonecapital.com/?ref=${d.code}`;
+    const pct = nx ? Math.min(100, Math.round((d.orders - TIERS[d.tier].min) / (nx.min - TIERS[d.tier].min) * 100)) : 100;
+    box.innerHTML = `<p class="pt-dash-tag">${L("Bảng điều khiển đối tác của bạn", "Your partner dashboard")}</p>
+      <div class="pt-dash-h"><span class="pt-dash-av">${esc((d.full_name || "?").trim().split(/\s+/).slice(-2).map(w => w[0]).join("").toUpperCase())}</span><div><b>${esc(d.full_name)}</b><span class="pt-tier-chip">★ <span>${esc(tName(d.tier))} · ${d.pct}%</span></span></div></div>
+      <div class="pt-link"><code>${esc(link)}</code><button type="button" data-copy="${esc(link)}">${L("Sao chép", "Copy")}</button></div>
+      <p class="pt-fine" style="margin:-8px 0 14px">${L("Mã giới thiệu", "Referral code")}: <b>${esc(d.code)}</b>. ${L("Gắn ?ref=" + d.code + " vào cuối bất kỳ đường dẫn nào của WISTONE cũng được.", "You can add ?ref=" + d.code + " to any WISTONE link.")}</p>
+      <div class="pt-kpi"><div><b>${(+d.clicks).toLocaleString("vi-VN")}</b><span>${L("Lượt bấm", "Clicks")}</span></div><div><b>${(+d.signups).toLocaleString("vi-VN")}</b><span>${L("Khách đã gắn", "Linked customers")}</span></div><div><b>${(+d.orders).toLocaleString("vi-VN")}</b><span>${L("Đơn hợp lệ", "Valid orders")}</span></div></div>
+      <div class="pt-prog"><p><span>${nx ? L("Lên " + tName(d.tier + 1), "To " + tName(d.tier + 1)) : L("Bậc cao nhất", "Top tier")}</span><b>${nx ? `${d.orders} / ${nx.min}` : "★"}</b></p><div class="pt-bar"><i style="width:${pct}%"></i></div><p class="pt-fine">${nx ? L(`Còn ${nx.min - d.orders} đơn để nhận ${nx.pct}%`, `${nx.min - d.orders} more orders to reach ${nx.pct}%`) : L("Bạn đang hưởng tỷ lệ cao nhất", "You are on the highest rate")}</p></div>
+      <div class="pt-money"><div><span>${L("Đang giữ / rà soát", "Holding / review")}</span><b>${money(d.holding)}</b></div><div><span>${L("Đã duyệt, chờ chi", "Approved, unpaid")}</span><b>${money(d.approved)}</b></div><div><span>${L("Đã nhận (sau thuế)", "Received (after tax)")}</span><b>${money(d.paid_net)}</b></div></div>
+      ${(d.recent || []).length ? `<table class="pt-tbl"><thead><tr><th>${L("Ngày", "Date")}</th><th>${L("Gói", "Plan")}</th><th>${L("Hoa hồng", "Commission")}</th><th>${L("Trạng thái", "Status")}</th></tr></thead><tbody>${d.recent.slice(0, 8).map(r => `<tr><td>${esc(date(r.created_at))}</td><td>${esc(ITEM[r.item] || r.item)}<br><small>${esc(r.buyer_hint)}</small></td><td>${money(r.amount_vnd)}<br><small>${r.rate_pct}% × ${money(r.base_vnd)}</small></td><td>${st(r.status)}</td></tr>`).join("")}</tbody></table>` : `<p class="pt-fine">${L("Chưa có đơn nào. Hãy chia sẻ link của bạn tới những người thật sự cần.", "No orders yet. Share your link with people who truly need it.")}</p>`}
+      ${(d.payouts || []).length ? `<h3 class="pt-h3">${L("Các lần chi trả", "Payouts")}</h3><table class="pt-tbl"><thead><tr><th>${L("Kỳ", "Period")}</th><th>${L("Tổng", "Gross")}</th><th>${L("Thuế TNCN", "Tax")}</th><th>${L("Thực nhận", "Net")}</th><th>${L("Trạng thái", "Status")}</th></tr></thead><tbody>${d.payouts.map(p => `<tr><td>${esc(p.period)}</td><td>${money(p.gross)}</td><td>${money(p.tax)}</td><td><b>${money(p.net)}</b>${p.transfer_ref ? `<br><small>${esc(p.transfer_ref)}</small>` : ""}</td><td>${st(p.status)}</td></tr>`).join("")}</tbody></table>` : ""}`;
+    tiers(d.tier);
+  }
+
+  /* ---------- khu đăng ký / thông tin nhận tiền ---------- */
+  function apply() {
+    const box = $("#ptApply"); if (!box) return;
+    const msg = flash ? `<p class="pt-msg${flash.t === "err" ? " is-err" : ""}" role="status">${esc(flash.m)}</p>` : "";
+    if (!sb) { box.innerHTML = `<p class="pt-msg is-err">${L("Không tải được hệ thống đăng nhập. Vui lòng tải lại trang.", "Sign-in could not load. Please reload.")}</p>`; return; }
+    if (state === "loading") { box.innerHTML = `<p class="pt-fine">${L("Đang tải…", "Loading…")}</p>`; return; }
+    if (!session) {
+      box.innerHTML = `<div class="pt-form pt-gate"><p class="pt-full">${L("Đăng nhập bằng tài khoản Google để đăng ký. Tài khoản này cũng là nơi bạn theo dõi hoa hồng.", "Sign in with Google to apply. This account is also where you track your commissions.")}</p><button type="button" class="pt-btn pt-btn-gold pt-full" data-act="login">${L("Đăng nhập Google để đăng ký", "Sign in with Google to apply")}</button></div>`; return;
+    }
+    if (state === "nosetup") { box.innerHTML = `<p class="pt-msg is-err">${L("Chương trình đối tác chưa được bật trên máy chủ.", "The partner program is not enabled on the server yet.")}</p>`; return; }
+    const s = me ? me.status : "none";
+    if (s === "pending") { box.innerHTML = `${msg}<div class="pt-form"><p class="pt-full"><b>${L("Đơn của bạn đang chờ duyệt.", "Your application is under review.")}</b> ${L("Mã dự kiến", "Proposed code")}: <b>${esc(me.code)}</b>. ${L("Chúng tôi sẽ phản hồi trong 3 ngày làm việc. Bạn có thể điền sẵn thông tin nhận tiền bên dưới.", "We will reply within 3 business days. You can fill in your payout details below in the meantime.")}</p></div>${bankForm()}`; return; }
+    if (s === "suspended") { box.innerHTML = `<p class="pt-msg is-err">${L("Tài khoản đối tác đang tạm khóa. Vui lòng liên hệ WISTONE.", "Your partner account is suspended. Please contact WISTONE.")}</p>`; return; }
+    if (s === "approved") { box.innerHTML = `${msg}<p class="pt-sub" style="margin-bottom:14px">${L("Bạn đã là đối tác. Bảng điều khiển ở phía trên. Hãy giữ thông tin nhận tiền chính xác để được chi trả đúng hạn.", "You are a partner. Your dashboard is above. Keep your payout details accurate to be paid on time.")}</p>${bankForm()}`; return; }
+    if (SET.open === false) { box.innerHTML = `<p class="pt-msg">${L("Chương trình tạm ngừng nhận đối tác mới.", "The program is not accepting new partners right now.")}</p>`; return; }
+    box.innerHTML = `${msg}${s === "rejected" ? `<p class="pt-msg is-err">${L("Đơn trước chưa được duyệt. Bạn có thể bổ sung thông tin và gửi lại.", "Your previous application was not approved. You can update it and apply again.")}</p>` : ""}
+      <form class="pt-form" id="ptForm" novalidate>
+        <label><span>${L("Họ và tên", "Full name")}</span><input id="fName" required maxlength="80" autocomplete="name" value="${esc((session.user.user_metadata || {}).full_name || "")}"></label>
+        <label><span>Email</span><input value="${esc(session.user.email || "")}" disabled></label>
+        <label><span>${L("Số điện thoại / Zalo", "Phone / Zalo")}</span><input id="fPhone" type="tel" maxlength="30" autocomplete="tel"></label>
+        <label><span>${L("Kênh bạn sẽ chia sẻ", "Where you will share")}</span><select id="fCh"><option>Facebook</option><option>TikTok</option><option>YouTube</option><option>Zalo / Telegram</option><option>${L("Website / Blog", "Website / Blog")}</option><option>${L("Cộng đồng offline", "Offline community")}</option><option>${L("Khác", "Other")}</option></select></label>
+        <label class="pt-full"><span>${L("Link kênh và vài dòng về khán giả của bạn", "Channel link and a few lines about your audience")}</span><textarea id="fAud" rows="3" maxlength="600"></textarea></label>
+        <label class="pt-full"><span>${L("Mã giới thiệu mong muốn (4–20 chữ cái không dấu hoặc số, để trống sẽ tự tạo)", "Preferred referral code (4–20 letters or digits, leave empty to auto-generate)")}</span><input id="fCode" maxlength="20" autocapitalize="characters" autocomplete="off" placeholder="MINHANH"></label>
+        <label class="pt-chk pt-full"><input type="checkbox" id="fOk" required><span>${L("Tôi đồng ý với quy tắc đối tác ở trên.", "I agree to the partner rules above.")}</span></label>
+        <button class="pt-btn pt-btn-gold pt-full" type="submit"${busy ? " disabled" : ""}>${busy ? L("Đang gửi…", "Sending…") : L("Gửi đơn đăng ký", "Submit application")}</button>
+      </form>`;
+  }
+  function bankForm() {
+    const d = me || {};
+    return `<form class="pt-form" id="ptBank" novalidate style="margin-top:14px"><h3 class="pt-h3 pt-full" style="margin:0">${L("Thông tin nhận tiền", "Payout details")}</h3>
+      <label><span>${L("Ngân hàng", "Bank")}</span><input id="bName" maxlength="80" value="${esc(d.bank_name || "")}" placeholder="Vietcombank"></label>
+      <label><span>${L("Số tài khoản", "Account number")}</span><input id="bAcc" maxlength="40" inputmode="numeric" value="${esc(d.bank_account || "")}"></label>
+      <label><span>${L("Tên chủ tài khoản (không dấu)", "Account holder name")}</span><input id="bHold" maxlength="80" value="${esc(d.bank_holder || "")}" placeholder="NGUYEN VAN A"></label>
+      <label><span>${L("Mã số thuế cá nhân hoặc CCCD", "Personal tax ID or national ID")}</span><input id="bTax" maxlength="20" value="${esc(d.tax_id || "")}"></label>
+      <p class="pt-fine pt-full">${L(`Tên chủ tài khoản phải trùng tên người đăng ký. Mỗi lần chi từ ${money(SET.tax_threshold)} trở lên được khấu trừ ${SET.tax_rate}% thuế thu nhập cá nhân và cấp chứng từ khấu trừ theo mã số thuế hoặc CCCD này.`, `The account holder must match the applicant. Each payout of ${money(SET.tax_threshold)} or more has ${SET.tax_rate}% personal income tax withheld, with a certificate issued under this ID.`)}</p>
+      <button class="pt-btn pt-full" type="submit">${L("Lưu thông tin nhận tiền", "Save payout details")}</button></form>`;
+  }
+
+  function paint() { calc(); dash(); apply(); }
+
+  async function load() {
+    if (!sb) { state = "ready"; return paint(); }
+    try { const r = await sb.from("partner_settings").select("*").eq("id", 1).maybeSingle(); if (r.data) { SET = r.data; if (Array.isArray(r.data.tiers) && r.data.tiers.length) TIERS = r.data.tiers.map(x => ({ min: +x.min, pct: +x.pct })); } } catch (e) { }
+    const { data } = await sb.auth.getSession(); session = data && data.session;
+    if (session) {
+      if (window.WC && WC.refClaim) WC.refClaim(sb);
+      const r = await sb.rpc("partner_me");
+      if (r.error) state = /function|does not exist|schema cache/i.test(r.error.message) ? "nosetup" : "ready";
+      else { me = r.data; state = "ready"; }
+    } else state = "ready";
+    paint();
+  }
+
+  async function onSubmit(e) {
+    const f = e.target; if (!f || !f.id) return;
+    if (f.id === "ptForm") {
+      e.preventDefault(); if (busy) return;
+      const name = $("#fName").value.trim();
+      if (name.length < 2) { flash = { t: "err", m: L("Vui lòng nhập họ tên.", "Please enter your name.") }; return apply(); }
+      if (!$("#fOk").checked) { flash = { t: "err", m: L("Bạn cần đồng ý với quy tắc đối tác.", "Please accept the partner rules.") }; return apply(); }
+      busy = true; apply();
+      const r = await sb.rpc("partner_apply", { p_name: name, p_phone: $("#fPhone") ? $("#fPhone").value : "", p_channel: $("#fCh").value, p_audience: $("#fAud").value, p_code: $("#fCode").value });
+      busy = false;
+      const M = { ok: L("Đã gửi đơn. Chúng tôi sẽ phản hồi trong 3 ngày làm việc.", "Application sent. We will reply within 3 business days."), code_taken: L("Mã này đã có người dùng, hãy chọn mã khác.", "That code is taken, please choose another."), bad_code: L("Mã chỉ gồm 4–20 chữ cái không dấu hoặc số, và không chứa ADMIN, WISTONE, SUPREME.", "Code must be 4–20 letters or digits and must not contain ADMIN, WISTONE or SUPREME."), closed: L("Chương trình tạm ngừng nhận đối tác mới.", "The program is closed to new partners."), bad_input: L("Thông tin chưa hợp lệ, vui lòng kiểm tra lại.", "Some details are invalid.") };
+      if (r.error) flash = { t: "err", m: L("Không gửi được: ", "Could not send: ") + r.error.message };
+      else flash = { t: r.data === "ok" ? "ok" : "err", m: M[r.data] || String(r.data) };
+      if (!r.error && r.data === "ok") { const m2 = await sb.rpc("partner_me"); me = m2.data; }
+      return paint();
+    }
+    if (f.id === "ptBank") {
+      e.preventDefault();
+      const r = await sb.rpc("partner_save_bank", { p_bank: $("#bName").value, p_account: $("#bAcc").value, p_holder: $("#bHold").value, p_tax_id: $("#bTax").value });
+      flash = r.error || r.data !== "ok" ? { t: "err", m: L("Không lưu được thông tin nhận tiền.", "Could not save payout details.") } : { t: "ok", m: L("Đã lưu thông tin nhận tiền.", "Payout details saved.") };
+      const m2 = await sb.rpc("partner_me"); if (!m2.error) me = m2.data;
+      return paint();
+    }
+  }
+  async function onClick(e) {
+    const a = e.target.closest("[data-act],[data-copy]"); if (!a) return;
+    if (a.dataset.copy) { try { await navigator.clipboard.writeText(a.dataset.copy); } catch (x) { } a.textContent = L("Đã chép", "Copied"); setTimeout(() => { a.textContent = L("Sao chép", "Copy"); }, 1400); return; }
+    if (a.dataset.act === "login" && sb) {
+      const back = location.href.split("#")[0] + "#apply";
+      if (window.WC && WC.setNext) WC.setNext(back);
+      await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.WC && WC.loginReturn ? WC.loginReturn("academy") : new URL("account.html", location.href).href } });
+    }
   }
 
   function init() {
     if (!$("#ptN")) return;
     ["#ptN", "#ptV", "#ptP"].forEach(s => $(s).addEventListener("input", calc));
-    calc();
-    new MutationObserver(calc).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-    const cp = $("#ptCopy"); if (cp) cp.addEventListener("click", () => { cp.textContent = vi() ? "Đã chép" : "Copied"; setTimeout(() => { cp.textContent = vi() ? "Sao chép" : "Copy"; }, 1400); });
-    const f = $("#ptForm"); if (f) f.addEventListener("submit", e => {
-      e.preventDefault(); const m = $("#ptMsg"); m.hidden = false;
-      m.textContent = vi() ? "Bản xem trước: đơn chưa được gửi đi. Khi chương trình được duyệt, đơn sẽ lưu vào trang quản trị." : "Preview: the application was not sent. Once the program is approved, applications will be saved to the admin page.";
-    });
+    document.addEventListener("submit", onSubmit);
+    document.addEventListener("click", onClick);
+    new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    paint(); load();
   }
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init();
 })();

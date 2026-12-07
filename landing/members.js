@@ -608,6 +608,7 @@
     if (paying) return; paying = true; payErr = ""; err = ""; payFrom = btn.closest(".mb-up-plan") ? "plan" : "card";
     const old = btn.textContent; btn.disabled = true; btn.textContent = t("creating");
     try {
+      if (window.WC && WC.refClaim) await WC.refClaim(sb);
       const { data, error } = await sb.functions.invoke(PAYMENTS.fn, { body: { item: btn.dataset.pay, voucher: vch.applied || undefined } });
       if (error || !data || !data.checkoutUrl) {
         let code = "", detail = ""; try { const jb = await ((error && error.context) || {}).json(); code = jb.error || ""; detail = jb.detail ? String(jb.detail).slice(0, 120) : (jb.reason ? String(jb.reason).slice(0, 40) : ""); } catch (e2) { }
@@ -650,6 +651,7 @@
     if (paying) return; paying = true; payErr = ""; err = ""; payFrom = btn.closest(".mb-up-plan") ? "plan" : "card";
     btn.disabled = true; btn.textContent = t("creating");
     try {
+      if (window.WC && WC.refClaim) await WC.refClaim(sb);
       const { data, error } = await sb.functions.invoke(PAYPAL.fn, { body: { action: "create", item: btn.dataset.pp } });
       if (error || !data || !data.approveUrl) {
         let code = "", detail = ""; try { const jb = await ((error && error.context) || {}).json(); code = jb.error || ""; detail = jb.detail ? String(jb.detail).slice(0, 120) : (jb.reason ? String(jb.reason).slice(0, 40) : ""); } catch (e2) { }
@@ -745,6 +747,8 @@
     session = sess && sess.session;
     products = []; owned = new Map();
     if (session) {
+      if (window.WC && WC.refClaim) await WC.refClaim(sb);   // gắn khách với đối tác giới thiệu (nếu có mã)
+      { const nx = window.WC && WC.takeNext && WC.takeNext(); if (nx) { location.replace(nx); return; } }
       const [p, e] = await Promise.all([
         sb.from("products").select("*").eq("active", true).order("sort", { ascending: true }),
         sb.from("entitlements").select("*"),

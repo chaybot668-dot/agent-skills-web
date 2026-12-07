@@ -162,4 +162,34 @@
     const runL = () => probe(ok => { if (ok && !langActive) { langActive = true; langGo(); if (W.relink) W.relink(); } }, ["vn", "en"], KEY_L);
     if (document.readyState === "complete") setTimeout(runL, 800); else window.addEventListener("load", () => setTimeout(runL, 800));
   }
+
+  /* ---------- MÃ GIỚI THIỆU ĐỐI TÁC ----------
+     ?ref=MA trên bất kỳ trang nào: nhớ 30 ngày (cookie dùng chung các tên miền phụ), đếm một lượt bấm.
+     Khi khách đã đăng nhập, WC.refClaim(sb) gắn khách với đối tác (máy chủ tự kiểm tra: khách mới, không tự giới thiệu). */
+  (function () {
+    const RK = "wc_ref", okc = c => /^[A-Z0-9]{4,20}$/.test(c);
+    const save = c => { try { if (prod) setCk(RK, c, 30); localStorage.setItem(RK, JSON.stringify({ c, t: Date.now() })); } catch (e) { } };
+    const read = () => { try { const v = prod ? ck(RK) : null; if (v && okc(v)) return v; const j = JSON.parse(localStorage.getItem(RK) || "null"); if (j && okc(j.c) && Date.now() - j.t < 30 * 864e5) return j.c; } catch (e) { } return null; };
+    const drop = () => { try { if (prod) delCk(RK); localStorage.removeItem(RK); } catch (e) { } };
+    let q = null; try { q = new URLSearchParams(location.search).get("ref"); } catch (e) { }
+    if (q) {
+      const c = q.toUpperCase().replace(/[^A-Z0-9]/g, "");
+      if (okc(c)) {
+        save(c);
+        try { if (sessionStorage.getItem("wc_refc") !== c) { sessionStorage.setItem("wc_refc", c);
+          fetch("https://qgmobyxanpfoclgpfwvm.supabase.co/rest/v1/rpc/partner_click", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json", apikey: "sb_publishable_IWf00NPmxrOtepvJa9GQag_FQOj5-71" }, body: JSON.stringify({ p_code: c }) }).catch(() => { }); } } catch (e) { }
+      }
+    }
+    W.refCode = read;
+    /* quay lại đúng trang sau khi đăng nhập Google (đăng nhập luôn trả về khu thành viên) */
+    const NK = "wc_next", safe = u => { try { const x = new URL(u, location.href); return (x.origin === location.origin || x.hostname === ROOT || x.hostname.endsWith("." + ROOT)) && x.protocol === location.protocol ? x.href : null; } catch (e) { return null; } };
+    W.setNext = u => { const v = safe(u); if (!v) return; try { if (prod) setCk(NK, encodeURIComponent(v), 1 / 144); else localStorage.setItem(NK, JSON.stringify({ v, t: Date.now() })); } catch (e) { } };
+    W.takeNext = () => { let v = null; try { if (prod) { const c = ck(NK); v = c ? decodeURIComponent(c) : null; delCk(NK); } else { const j = JSON.parse(localStorage.getItem(NK) || "null"); localStorage.removeItem(NK); v = j && Date.now() - j.t < 6e5 ? j.v : null; } } catch (e) { } v = v && safe(v); return v && v !== location.href ? v : null; };
+    W.refClaim = async sb => {
+      const c = read(); if (!c || !sb) return null;
+      try { const r = await sb.rpc("partner_claim", { p_code: c }); const v = r && !r.error ? r.data : null;
+        if (v && v !== "login") drop();   // đã xử lý xong (gắn được hoặc không đủ điều kiện): không gọi lại
+        return v; } catch (e) { return null; }
+    };
+  })();
 })();

@@ -110,3 +110,10 @@
 @media(max-width:640px){.pt-facts,.pt-steps,.pt-rules{grid-template-columns:1fr}.pt-form{grid-template-columns:1fr;padding:18px}.pt-calc,.pt-dash{padding:18px}.pt-kpi b{font-size:1.1rem}.pt-money b{font-size:.8rem}.pt-hero{padding-top:30px}.pt-preview{font-size:.74rem}}
 @media(prefers-reduced-motion:reduce){.pt-h1,.pt-tier[data-i="4"]::before{animation:none}}
 .pt-tbl em{-webkit-text-fill-color:currentColor;-webkit-background-clip:border-box;background-clip:border-box}
+.pt-h3{font:700 1.05rem/1.3 var(--display);color:#fff3df;margin:18px 0 8px}
+.pt-tbl small{color:var(--pt-mu);font-size:.72rem}
+.pt-tbl .is-bad{color:#fca5a5;background:rgba(252,165,165,.1)}
+.pt-msg.is-err{background:rgba(248,113,113,.08);border-color:rgba(248,113,113,.4);color:#fecaca}
+.pt-gate p{margin:0;color:var(--pt-tx);line-height:1.6}
+#ptApply>*+*{margin-top:12px}
+@media(max-width:640px){.pt-tbl{display:block;overflow-x:auto;white-space:nowrap}.pt-money{grid-template-columns:1fr}.pt-money div{display:flex;justify-content:space-between;align-items:center}.pt-money b{margin:0;font-size:.95rem}.pt-kpi span{font-size:.7rem}}
