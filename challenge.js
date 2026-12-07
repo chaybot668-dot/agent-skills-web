@@ -41,7 +41,7 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const vnd = n => Number(n || 0).toLocaleString("vi-VN") + "₫";
   const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { } } };
-  const DEF = { open: true, t1_reads: 5, t1_amount: 100000, t1_min: 500000, t2_reads: 20, t2_amount: 500000, t2_min: 6800000, valid_days: 30, daily_cap: 8, quiz_n: 5, quiz_pass: 95, quiz_cooldown: 60 };
+  const DEF = { open: true, t1_reads: 5, t1_amount: 100000, t1_min: 500000, t2_reads: 20, t2_amount: 500000, t2_min: 6800000, valid_days: 30, daily_cap: 8, quiz_n: 10, quiz_pass: 90, quiz_cooldown: 60 };
 
   function session() { try { const st = W.authStorage, raw = st ? st.getItem(TOK) : localStorage.getItem(TOK), o = raw && JSON.parse(raw); return o && (o.refresh_token || o.access_token) ? o : null; } catch (e) { return null; } }
   const signUrl = () => (W.host && W.host.areaUrl ? W.host.areaUrl("academy") : "account.html");

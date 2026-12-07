@@ -1496,7 +1496,7 @@
   function qReset() { clearInterval(qTick); qz = { doc: openId, phase: "intro" }; }
   function qPaint() { const el = $("#libQuiz"); if (el && qz.doc === openId) el.innerHTML = qHtml(); }
   function qHtml() {
-    const c = qC(), S = (c && c.settings) || { quiz_n: 5, quiz_pass: 95, open: true }, n = S.quiz_n || 5, k = Math.ceil(n * (S.quiz_pass || 95) / 100);
+    const c = qC(), S = (c && c.settings) || { quiz_n: 10, quiz_pass: 90, open: true }, n = S.quiz_n || 10, k = Math.ceil(n * (S.quiz_pass || 90) / 100);
     const head = (t, d) => `<p class="qz-k">${jIc}${esc(tx(Q.k))}</p><h3>${esc(t)}</h3>${d ? `<p class="qz-d">${esc(d)}</p>` : ""}`;
     const ph = qz.phase || "intro", done = qDone(openId);
     if (ph === "intro") {
