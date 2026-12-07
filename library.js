@@ -3779,14 +3779,14 @@
       `<ul class="lib-meta"><li>${esc(tx(d.fmt))}</li><li>${d.read} ${esc(tx(L.read))}</li><li>${esc(tx(L.upd))} ${dtx(d.upd)}</li><li class="lib-free">${esc(tx(L.free))}</li></ul></header>` +
       `<div class="lr-body">${d.blocks.filter(only).map(block).join("")}</div>` +
       `<aside class="lr-take"><h3>${esc(tx(L.take))}</h3><ul>${d.take.map(t => `<li>${esc(tx(t))}</li>`).join("")}</ul></aside>` +
-      commBlock() +
+      (jGuest() ? jEndBlock() : "") + commBlock() +
       `<p class="lr-disc">${esc(tx(L.disc))}</p>` +
       `<nav class="lr-nav" aria-label="Documents">` +
       (p ? `<button type="button" data-doc="${p.id}"><small>${esc(tx(L.prev))}</small><b>${esc(tx(p.title))}</b></button>` : `<span></span>`) +
       (n ? `<button type="button" data-doc="${n.id}" class="nx"><small>${esc(tx(L.next))}</small><b>${esc(tx(n.title))}</b></button>` : `<span></span>`) + `</nav>`;
     $("#libRBack").textContent = tx(L.back);
     $("#libRClose").setAttribute("aria-label", tx(L.close));
-    reader.scrollTop = 0;
+    reader.scrollTop = 0; jSeen = false;
   };
   const open = (id, fromHash) => {
     if (!DOCS.some(d => d.id === id)) return;
@@ -3800,6 +3800,7 @@
     if (reader.hidden) return;
     reader.hidden = true; openId = null;
     document.documentElement.classList.remove("lib-lock");
+    if (jSeen) setTimeout(jNudge, 500);   // vừa đọc xong rồi thoát ra: lúc phù hợp nhất để mời, không cắt ngang khi đang đọc
     if (!fromPop && /^#doc-/.test(location.hash)) { try { history.pushState({}, "", location.pathname + location.search + "#library"); } catch { } }
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   };
@@ -3824,6 +3825,89 @@
   addEventListener("keydown", e => { if (e.key === "Escape" && !reader.hidden) close(); });
   addEventListener("popstate", () => { const m = /^#doc-(.+)$/.exec(location.hash); if (m) open(m[1], true); else close(true); });
   new MutationObserver(() => { renderFilters(); renderLevels(); renderGrid(); renderMore(); if (!reader.hidden) renderDoc(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+
+
+  /* ---------- HÀNH TRÌNH: cho đọc thử miễn phí trước, mời tạo tài khoản sau ----------
+     Không chặn nội dung. Mời đúng lúc (đọc xong một tài liệu), có nút "để sau", để sau thì 3 ngày không hỏi lại. Đã đăng nhập thì không mời. */
+  const J = {
+    t: { vi: "Bắt đầu hành trình của bạn", en: "Start your journey" },
+    s: { vi: "Miễn phí và đi từng bước. Đọc thử trước, đăng ký khi bạn thấy hợp.", en: "Free, one step at a time. Read first, sign up when it feels right." },
+    s1: { vi: "Đọc thử ngay", en: "Read now" }, s1d: { vi: "Không cần đăng ký. Chọn một tài liệu nền tảng:", en: "No sign-up needed. Pick a starter document:" },
+    s1ok: { vi: "Bạn đã đọc {n} tài liệu. Đọc thêm:", en: "You have read {n} so far. Read another:" },
+    s2: { vi: "Tạo tài khoản miễn phí", en: "Create a free account" }, s2d: { vi: "Đăng nhập bằng Google trong 10 giây. Không cần thẻ thanh toán.", en: "Sign in with Google in 10 seconds. No card needed." },
+    b1: { vi: "Xem các bài video học thử của lớp Supreme", en: "Watch the free preview lessons of the Supreme class" },
+    b2: { vi: "Đọc tài liệu mẫu trong kho Academy", en: "Read sample documents in the Academy vault" },
+    b3: { vi: "Có hồ sơ riêng, cấp độ và EXP khi học", en: "Get your own profile, levels and EXP as you learn" },
+    go: { vi: "Tạo tài khoản miễn phí", en: "Create a free account" },
+    s3: { vi: "Học chuyên sâu", en: "Go deeper" }, s3d: { vi: "Khi đã sẵn sàng: kho tài liệu Academy và lớp video Supreme.", en: "When you are ready: the Academy vault and the Supreme video class." },
+    s3b: { vi: "Xem các gói", en: "See plans" }, next: { vi: "Bước tiếp theo", en: "Next step" },
+    later: { vi: "Để sau", en: "Maybe later" }, close: { vi: "Đóng", en: "Close" },
+    nT: { vi: "Bạn vừa đọc xong một tài liệu", en: "You just finished a document" },
+    nD: { vi: "Tài khoản miễn phí mở thêm video học thử, tài liệu mẫu Academy, cấp độ và EXP. Chỉ cần Google, 10 giây.", en: "A free account unlocks preview lessons, Academy samples, levels and EXP. Just Google, 10 seconds." },
+    eT: { vi: "Muốn đi xa hơn tài liệu này?", en: "Want to go further than this?" },
+    eD: { vi: "Tạo tài khoản miễn phí để xem video học thử, đọc tài liệu mẫu Academy và lên cấp khi học.", en: "Create a free account to watch preview lessons, read Academy samples and level up as you learn." },
+  };
+  const jls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { } } };
+  const jReads = () => { try { const a = JSON.parse(jls.get("wc_reads") || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+  const jMark = id => { const a = jReads(); if (!a.includes(id)) { a.push(id); jls.set("wc_reads", JSON.stringify(a.slice(-50))); } };
+  function jGuest() {
+    try { const k = "sb-qgmobyxanpfoclgpfwvm-auth-token", st = window.WC && WC.authStorage, raw = st ? st.getItem(k) : localStorage.getItem(k), o = raw && JSON.parse(raw); return !(o && (o.refresh_token || o.access_token)); } catch (e) { return true; }
+  }
+  const jSign = () => (window.WC && WC.host && WC.host.areaUrl ? WC.host.areaUrl("academy") : "account.html");
+  const jIc = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
+  const jArrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const jG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 01-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0012 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 010-4.6V6.6h-4a12 12 0 000 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 001.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>';
+  function jEndBlock() {
+    return `<aside class="lr-join"><div><b>${esc(tx(J.eT))}</b><span>${esc(tx(J.eD))}</span></div><a class="btn btn-primary jy-g" href="${esc(jSign())}">${jG}<span>${esc(tx(J.go))}</span></a></aside>`;
+  }
+  let jSeen = false, jNudged = false;
+  function jNudge() {
+    if (jNudged || !jGuest() || Date.now() < +(jls.get("wc_nudge_until") || 0)) return;
+    jNudged = true;
+    const n = document.createElement("div"); n.className = "jy-nudge"; n.setAttribute("role", "status");
+    n.innerHTML = `<span class="jy-nudge-i">${jIc}</span><div><b>${esc(tx(J.nT))}</b><p>${esc(tx(J.nD))}</p><div class="jy-nudge-a"><a class="btn btn-primary btn-sm jy-g" href="${esc(jSign())}">${jG}<span>${esc(tx(J.go))}</span></a><button type="button" class="jy-later">${esc(tx(J.later))}</button></div></div><button type="button" class="jy-nx" aria-label="${esc(tx(J.close))}">×</button>`;
+    const bye = () => { jls.set("wc_nudge_until", String(Date.now() + 3 * 864e5)); n.classList.remove("on"); setTimeout(() => n.remove(), 400); };
+    n.querySelector(".jy-later").addEventListener("click", bye); n.querySelector(".jy-nx").addEventListener("click", bye);
+    document.body.appendChild(n); requestAnimationFrame(() => requestAnimationFrame(() => n.classList.add("on")));
+  }
+  reader.addEventListener("scroll", () => {   // đọc tới 65% tài liệu thì tính là đã đọc
+    if (jSeen || !openId) return;
+    const max = reader.scrollHeight - reader.clientHeight; if (max <= 0 || reader.scrollTop / max < .65) return;
+    jSeen = true; jMark(openId);
+  }, { passive: true });
+
+  function jOpen(from) {
+    const reads = jReads(), done = reads.length > 0;
+    const pick = FEATURED.map(id => DOCS.find(d => d.id === id)).filter(Boolean).sort((a, b) => (reads.includes(a.id) ? 1 : 0) - (reads.includes(b.id) ? 1 : 0)).slice(0, 3);
+    const host = document.createElement("div"); host.className = "jy"; host.setAttribute("role", "dialog"); host.setAttribute("aria-modal", "true"); host.setAttribute("aria-labelledby", "jyT");
+    host.innerHTML = `<div class="jy-bg" data-jx></div><div class="jy-card"><button type="button" class="jy-x" data-jx aria-label="${esc(tx(J.close))}">×</button>
+      <p class="eyebrow">WISTONE CAPITAL</p><h2 id="jyT">${esc(tx(J.t))}</h2><p class="jy-sub">${esc(tx(J.s))}</p>
+      <ol class="jy-steps">
+        <li class="jy-st${done ? " is-done" : " is-cur"}"><i>${done ? jIc : "1"}</i><div><b>${esc(tx(J.s1))}</b><span>${esc(done ? tx(J.s1ok).replace("{n}", reads.length) : tx(J.s1d))}</span>
+          <div class="jy-docs">${pick.map(d => `<button type="button" class="jy-doc" data-jdoc="${esc(d.id)}"><em>${esc(d.num)}</em><span><b>${esc(tx(d.title))}</b><small>${d.read} ${esc(tx(L.read))}${reads.includes(d.id) ? " · ✓" : ""}</small></span>${jArrow}</button>`).join("")}</div></div></li>
+        <li class="jy-st${done ? " is-cur" : ""}"><i>2</i><div><b>${esc(tx(J.s2))}${done ? ` <small class="jy-next">${esc(tx(J.next))}</small>` : ""}</b><span>${esc(tx(J.s2d))}</span>
+          <ul class="jy-ben"><li>${jIc}${esc(tx(J.b1))}</li><li>${jIc}${esc(tx(J.b2))}</li><li>${jIc}${esc(tx(J.b3))}</li></ul>
+          <a class="btn ${done ? "btn-primary" : "btn-ghost"} jy-g" href="${esc(jSign())}">${jG}<span>${esc(tx(J.go))}</span></a></div></li>
+        <li class="jy-st"><i>3</i><div><b>${esc(tx(J.s3))}</b><span>${esc(tx(J.s3d))}</span><a class="jy-link" href="academy.html">${esc(tx(J.s3b))} ${jArrow}</a></div></li>
+      </ol></div>`;
+    const last = document.activeElement;
+    const shut = () => { host.classList.remove("on"); document.documentElement.classList.remove("lib-lock"); document.removeEventListener("keydown", key); setTimeout(() => host.remove(), 300); if (last && last.focus) last.focus({ preventScroll: true }); };
+    const key = e => { if (e.key === "Escape") shut(); };
+    host.addEventListener("click", e => {
+      if (e.target.closest("[data-jx]")) return shut();
+      const b = e.target.closest("[data-jdoc]"); if (b) { shut(); setTimeout(() => open(b.dataset.jdoc), 60); }
+    });
+    document.addEventListener("keydown", key);
+    document.body.appendChild(host); document.documentElement.classList.add("lib-lock");
+    requestAnimationFrame(() => { host.classList.add("on"); const f = host.querySelector(done ? ".jy-g" : ".jy-doc"); if (f) f.focus({ preventScroll: true }); });
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-journey]"); if (!b) return;
+    e.preventDefault();
+    if (!jGuest()) { location.href = jSign(); return; }   // đã có tài khoản: vào thẳng khu học viên
+    jOpen(b.dataset.journey);
+  });
+  if (/^#(journey|bat-dau)$/.test(location.hash)) setTimeout(() => jOpen("hash"), 400);
 
   renderFilters(); renderLevels(); renderGrid(); renderMore();
   const m = /^#doc-(.+)$/.exec(location.hash); if (m) open(m[1], true);
