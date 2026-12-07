@@ -145,3 +145,5 @@ body.ad-app{--ag:#e9b44c;--ag2:#f6d98a;--ab:#0a0909;--ab2:#110f0b;--ab3:#17130d;
 .ad-flag{display:inline-block;margin:2px 2px 0 0;padding:2px 8px;border-radius:99px;font-size:.72rem;color:#fde68a;background:rgba(253,230,138,.1);border:1px solid rgba(253,230,138,.3)}
 .ad-t small{color:var(--td,#9a948a);font-size:.76rem}
 .ad-t input:not([type=checkbox]){padding:8px 10px;border-radius:8px;border:1px solid rgba(239,230,214,.18);background:rgba(0,0,0,.35);color:inherit;font:inherit;font-size:.85rem}
+.ad-bill{display:flex;flex-direction:column;gap:4px;margin-top:6px;font-size:.74rem;color:var(--td,#9a948a);cursor:pointer}
+.ad-bill input[type=file]{font-size:.74rem;max-width:180px}

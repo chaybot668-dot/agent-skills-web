@@ -66,7 +66,7 @@
       <div class="pt-prog"><p><span>${nx ? L("Lên " + tName(d.tier + 1), "To " + tName(d.tier + 1)) : L("Bậc cao nhất", "Top tier")}</span><b>${nx ? `${d.orders} / ${nx.min}` : "★"}</b></p><div class="pt-bar"><i style="width:${pct}%"></i></div><p class="pt-fine">${nx ? L(`Còn ${nx.min - d.orders} đơn để nhận ${nx.pct}%`, `${nx.min - d.orders} more orders to reach ${nx.pct}%`) : L("Bạn đang hưởng tỷ lệ cao nhất", "You are on the highest rate")}</p></div>
       <div class="pt-money"><div><span>${L("Đang giữ / rà soát", "Holding / review")}</span><b>${money(d.holding)}</b></div><div><span>${L("Đã duyệt, chờ chi", "Approved, unpaid")}</span><b>${money(d.approved)}</b></div><div><span>${L("Đã nhận (sau thuế)", "Received (after tax)")}</span><b>${money(d.paid_net)}</b></div></div>
       ${(d.recent || []).length ? `<table class="pt-tbl"><thead><tr><th>${L("Ngày", "Date")}</th><th>${L("Gói", "Plan")}</th><th>${L("Hoa hồng", "Commission")}</th><th>${L("Trạng thái", "Status")}</th></tr></thead><tbody>${d.recent.slice(0, 8).map(r => `<tr><td>${esc(date(r.created_at))}</td><td>${esc(ITEM[r.item] || r.item)}<br><small>${esc(r.buyer_hint)}</small></td><td>${money(r.amount_vnd)}<br><small>${r.rate_pct}% × ${money(r.base_vnd)}</small></td><td>${st(r.status)}</td></tr>`).join("")}</tbody></table>` : `<p class="pt-fine">${L("Chưa có đơn nào. Hãy chia sẻ link của bạn tới những người thật sự cần.", "No orders yet. Share your link with people who truly need it.")}</p>`}
-      ${(d.payouts || []).length ? `<h3 class="pt-h3">${L("Các lần chi trả", "Payouts")}</h3><table class="pt-tbl"><thead><tr><th>${L("Kỳ", "Period")}</th><th>${L("Tổng", "Gross")}</th><th>${L("Thuế TNCN", "Tax")}</th><th>${L("Thực nhận", "Net")}</th><th>${L("Trạng thái", "Status")}</th></tr></thead><tbody>${d.payouts.map(p => `<tr><td>${esc(p.period)}</td><td>${money(p.gross)}</td><td>${money(p.tax)}</td><td><b>${money(p.net)}</b>${p.transfer_ref ? `<br><small>${esc(p.transfer_ref)}</small>` : ""}</td><td>${st(p.status)}</td></tr>`).join("")}</tbody></table>` : ""}`;
+      ${(d.payouts || []).length ? `<h3 class="pt-h3">${L("Các lần chi trả", "Payouts")}</h3><table class="pt-tbl"><thead><tr><th>${L("Kỳ", "Period")}</th><th>${L("Tổng", "Gross")}</th><th>${L("Thuế TNCN", "Tax")}</th><th>${L("Thực nhận", "Net")}</th><th>${L("Trạng thái", "Status")}</th></tr></thead><tbody>${d.payouts.map(p => `<tr><td>${esc(p.period)}</td><td>${money(p.gross)}</td><td>${money(p.tax)}</td><td><b>${money(p.net)}</b>${p.transfer_ref ? `<br><small>${esc(p.transfer_ref)}</small>` : ""}</td><td>${st(p.status)}${p.receipt_path ? `<br><button type="button" class="pt-mini" data-bill="${esc(p.receipt_path)}">${L("Xem bill", "View receipt")}</button>` : ""}</td></tr>`).join("")}</tbody></table>` : ""}`;
     tiers(d.tier);
   }
 
@@ -148,7 +148,8 @@
     }
   }
   async function onClick(e) {
-    const a = e.target.closest("[data-act],[data-copy]"); if (!a) return;
+    const a = e.target.closest("[data-act],[data-copy],[data-bill]"); if (!a) return;
+    if (a.dataset.bill && sb) { const r = await sb.storage.from("partner-receipts").createSignedUrl(a.dataset.bill, 300); if (!r.error) window.open(r.data.signedUrl, "_blank", "noopener"); return; }
     if (a.dataset.copy) { try { await navigator.clipboard.writeText(a.dataset.copy); } catch (x) { } a.textContent = L("Đã chép", "Copied"); setTimeout(() => { a.textContent = L("Sao chép", "Copy"); }, 1400); return; }
     if (a.dataset.act === "login" && sb) {
       const back = location.href.split("#")[0] + "#apply";
