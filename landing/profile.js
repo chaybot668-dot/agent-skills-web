@@ -51,13 +51,15 @@
   function badges(p) {
     const r = rank(p), out = [];
     if (p.is_admin) out.push(`<em class="pf-b pf-b-admin">${CROWN}${esc(T("admin"))}</em>`);
-    if (p.plan) out.push(`<em class="pf-b pf-b-${esc(p.plan)}">${GEM}${esc(T("p_" + p.plan))}</em>`);
+    if (p.plan) out.push(`<em class="pf-b pf-b-${esc(p.plan)}">${p.plan === "spl" ? DIAMOND : GEM}${esc(T("p_" + p.plan))}</em>`);
     else if (p.tier) out.push(`<em class="pf-b pf-b-t${esc(p.tier)}">${esc(T("t_" + p.tier))}</em>`);
     if (!p.is_admin) out.push(`<em class="pf-b pf-b-lv lv-${r.lv}">${esc(fill(T("lv"), { n: r.lv }))}</em>`);
     return out.join("");
   }
   const CROWN = '<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="currentColor"/></svg>';
   const GEM = '<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="currentColor" fill-opacity=".85"/></svg>';
+
+  const DIAMOND = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="#5b7cff"/><path d="M2 9h20M9 3l3 6 3-6M12 9v12M6 3l3 6-7 0M18 3l-3 6h7" fill="none" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/><path d="M20 1.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" fill="#fff"/></svg>';
 
   async function load(client, sess) {
     sb = client; session = sess; me = null;
