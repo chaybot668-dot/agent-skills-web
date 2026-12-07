@@ -14,7 +14,7 @@
   const VI = {
     title: "Hồ sơ của tôi", photo: "Ảnh đại diện", pick: "Chọn ảnh", rm: "Bỏ ảnh", name: "Tên gọi", nameH: "2 đến 40 ký tự. Tên này hiện trong lớp học và Supreme Lounge.",
     loc: "Nơi sống (tùy chọn)", bio: "Giới thiệu ngắn (tùy chọn)", bioH: "Tối đa 280 ký tự: bạn đầu tư theo phong cách nào, đang học gì…", email: "Email đăng nhập",
-    save: "Lưu hồ sơ", saving: "Đang lưu…", cancel: "Đóng", saved: "Đã lưu hồ sơ.", errName: "Tên gọi cần từ 2 đến 40 ký tự.", errImg: "Ảnh phải là JPG, PNG hoặc WebP.",
+    out: "Đăng xuất", outSure: "Bấm lần nữa để đăng xuất", save: "Lưu hồ sơ", saving: "Đang lưu…", cancel: "Đóng", saved: "Đã lưu hồ sơ.", errName: "Tên gọi cần từ 2 đến 40 ký tự.", errImg: "Ảnh phải là JPG, PNG hoặc WebP.",
     errSetup: "Hồ sơ chưa được bật trên máy chủ: quản trị viên cần chạy supabase/schema-v23-profiles.sql.", errSave: "Không lưu được: ", errUp: "Không tải được ảnh: ",
     lv: "Cấp {n}", admin: "ADMIN", admNameH: "Tên và ảnh của ADMIN được cố định: WISTONE và logo thương hiệu.", lvTop: "Tối Thượng", lvTopT: "Cấp riêng của ADMIN, cao hơn mọi cấp thành viên", lvNames: ["Người mới", "Học việc", "Người quan sát", "Có kỷ luật", "Săn giá trị", "Chiến lược gia", "Bậc thầy dòng tiền", "Đại sư", "Huyền thoại"], joined: "Tham gia {d}", noBio: "Chưa có lời giới thiệu.", edit: "Sửa hồ sơ", exp: "{n} EXP",
     p_sp1: "Supreme", p_sp3: "Supreme Elite", p_spl: "Supreme Legacy", t_m3: "Academy Bạc", t_m6: "Academy Vàng", t_y1: "Academy Kim cương", member: "Thành viên",
@@ -22,7 +22,7 @@
   const EN = {
     title: "My profile", photo: "Profile photo", pick: "Choose photo", rm: "Remove photo", name: "Display name", nameH: "2 to 40 characters. Shown in the classroom and Supreme Lounge.",
     loc: "Location (optional)", bio: "Short bio (optional)", bioH: "Up to 280 characters: your investing style, what you are learning…", email: "Sign-in email",
-    save: "Save profile", saving: "Saving…", cancel: "Close", saved: "Profile saved.", errName: "Display name must be 2 to 40 characters.", errImg: "Photo must be JPG, PNG or WebP.",
+    out: "Sign out", outSure: "Click again to sign out", save: "Save profile", saving: "Saving…", cancel: "Close", saved: "Profile saved.", errName: "Display name must be 2 to 40 characters.", errImg: "Photo must be JPG, PNG or WebP.",
     errSetup: "Profiles are not enabled on the server yet: an admin needs to run supabase/schema-v23-profiles.sql.", errSave: "Could not save: ", errUp: "Could not upload photo: ",
     lv: "Level {n}", admin: "ADMIN", admNameH: "The ADMIN name and photo are fixed: WISTONE and the brand logo.", lvTop: "Supreme Founder", lvTopT: "ADMIN-only rank, above every member level", lvNames: ["Newcomer", "Apprentice", "Observer", "Disciplined", "Value hunter", "Strategist", "Cash-flow master", "Grandmaster", "Legend"], joined: "Joined {d}", noBio: "No bio yet.", edit: "Edit profile", exp: "{n} EXP",
     p_sp1: "Supreme", p_sp3: "Supreme Elite", p_spl: "Supreme Legacy", t_m3: "Academy Silver", t_m6: "Academy Gold", t_y1: "Academy Diamond", member: "Member",
@@ -122,11 +122,15 @@
         <label>${esc(T("bio"))}<textarea id="pfBio" rows="3" maxlength="280">${esc(p.bio || "")}</textarea><small>${esc(T("bioH"))}</small></label>
         <label>${esc(T("email"))}<input value="${esc(session.user.email || "")}" disabled></label>
         <p class="pf-msg" id="pfMsg" hidden role="status"></p>
-        <div class="pf-act"><button type="button" class="pf-btn" data-pf-x>${esc(T("cancel"))}</button><button type="submit" class="pf-btn pf-btn-gold" id="pfGo">${esc(T("save"))}</button></div>
+        <div class="pf-act"><button type="button" class="pf-btn pf-out" id="pfOut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>${esc(T("out"))}</button><button type="button" class="pf-btn" data-pf-x>${esc(T("cancel"))}</button><button type="submit" class="pf-btn pf-btn-gold" id="pfGo">${esc(T("save"))}</button></div>
       </form>`);
     prev();
     const msg = (type, text) => { const m = host.querySelector("#pfMsg"); m.className = "pf-msg is-" + type; m.textContent = text; m.hidden = false; };
     host.querySelector("#pfName").addEventListener("input", prev);
+    { const ob = host.querySelector("#pfOut"); let armed = 0;   // bấm 2 lần mới đăng xuất, tránh học viên lỡ tay thoát ra
+      ob.addEventListener("click", async () => {
+        if (!armed) { armed = setTimeout(() => { armed = 0; ob.classList.remove("is-armed"); ob.lastChild.textContent = T("out"); }, 4000); ob.classList.add("is-armed"); ob.lastChild.textContent = T("outSure"); return; }
+        clearTimeout(armed); ob.disabled = true; try { await sb.auth.signOut(); } catch (e) { } close(); location.reload(); }); }
     host.querySelector("#pfRm").addEventListener("click", () => { blob = null; removeAv = true; prev(); });
     host.querySelector("#pfFile").addEventListener("change", async e => {
       const f = e.target.files[0]; if (!f) return;

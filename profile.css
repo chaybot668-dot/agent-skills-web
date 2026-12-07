@@ -156,3 +156,9 @@ html.pf-lock{overflow:hidden}
 .pf-b-lv.lv-top{position:relative;overflow:hidden;color:#1a1206;-webkit-text-fill-color:#1a1206;border:1px solid rgba(255,247,220,.9);font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.66rem;padding:3px 9px;background:linear-gradient(90deg,#fff7dc,#ffd36b,#ffffff,#ff9f45,#ffd36b,#fff7dc);background-size:300% 100%;animation:pfFoil 2.4s linear infinite,pfHalo 2.6s ease-in-out infinite;box-shadow:0 0 12px rgba(255,200,90,.75),0 0 28px rgba(255,159,69,.35)}
 .pf-b-lv.lv-top svg{width:10px;height:10px;color:#7a4a05}
 @media(prefers-reduced-motion:reduce){.pf-b-lv.lv-top{animation:none}}
+
+/* nút đăng xuất: chỉ có trong hộp hồ sơ, bấm 2 lần */
+.pf-act .pf-out{margin-right:auto;gap:7px;color:#ff8a80;border-color:rgba(255,90,80,.45);background:rgba(255,70,60,.08)}
+.pf-act .pf-out svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pf-act .pf-out:hover{background:rgba(255,70,60,.16);border-color:rgba(255,90,80,.7)}
+.pf-act .pf-out.is-armed{color:#fff;background:#d93a2f;border-color:#d93a2f}
