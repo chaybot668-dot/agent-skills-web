@@ -161,7 +161,10 @@
   const quiz = {
     async start(doc) {
       if (!session()) return { ok: false, reason: "login" };
-      try { const sb = await client(); const r = await sb.rpc("quiz_start", { p_doc: doc }); if (r.error) return { ok: false, reason: /function|schema cache|does not exist/i.test(r.error.message) ? "off" : "err" }; return r.data; }
+      try { const sb = await client();
+        let r = await sb.rpc("quiz_start", { p_doc: doc, p_lang: lang() });
+        if (r.error && /function|schema cache|does not exist/i.test(r.error.message)) r = await sb.rpc("quiz_start", { p_doc: doc });   // chưa chạy v28: dùng bản cũ
+        if (r.error) return { ok: false, reason: /function|schema cache|does not exist/i.test(r.error.message) ? "off" : "err" }; return r.data; }
       catch (e) { return { ok: false, reason: "err" }; }
     },
     async submit(attempt, answers) {
