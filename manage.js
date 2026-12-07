@@ -415,7 +415,7 @@
           sb.from("supreme_lessons").select("*").order("level").order("pos").order("id"),
           sb.from("supreme_settings").select("*").eq("key", "chat_url").maybeSingle(),
         ]);
-        try { const pr = await sb.from("profiles").select("display_name").eq("user_id", session.user.id).maybeSingle(); adminName = pr && !pr.error && pr.data ? pr.data.display_name || "" : ""; } catch (e) { adminName = ""; }
+        try { const pr = await sb.from("profiles").select("display_name").eq("user_id", session.user.id).maybeSingle(); adminName = "WISTONE"; } catch (e) { adminName = ""; }
         chatUrl = cfg && !cfg.error && cfg.data && cfg.data.value || "";
         lessons = lsn && !lsn.error && Array.isArray(lsn.data) ? lsn.data : null;
         vouchers = vc && !vc.error && Array.isArray(vc.data) ? vc.data : null;

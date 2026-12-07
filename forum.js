@@ -16,7 +16,7 @@
 
   const T = {
     vi: {
-      classT: "Vào lớp học video", myProfile: "Hồ sơ của tôi", seeProfile: "Xem hồ sơ", classD: "Học theo lộ trình, theo dõi tiến độ từng bài.",
+      classT: "Vào lớp học video", myProfile: "Hồ sơ của tôi", admSig: "QUYỀN ADMIN · WISTONE CAPITAL", seeProfile: "Xem hồ sơ", classD: "Học theo lộ trình, theo dõi tiến độ từng bài.",
       title: "Supreme Lounge", sub: "Nơi dành riêng cho thành viên Supreme: thông báo từ WISTONE CAPITAL và thảo luận giữa các thành viên.",
       loading: "Đang tải…", setup: "Diễn đàn chưa được cài đặt xong. Quản trị viên cần chạy supabase/schema-v11-forum.sql và schema-v12-admin-posts.sql.", loadErr: "Không tải được diễn đàn. Vui lòng thử lại.",
       lockT: "Supreme Lounge chỉ dành cho thành viên", lockG: "Đăng nhập để tiếp tục", signIn: "Đăng nhập bằng Google",
@@ -36,7 +36,7 @@
       every: "@everyone", tagged: "ADMIN đã gắn tag bạn trong {n} bài chưa xem", tagOpen: "Mở", eEdit: "Sửa", eSave: "Lưu", eCancel: "Hủy", eDone: "Đã lưu.", zoomX: "Đóng"
     },
     en: {
-      classT: "Open the video classroom", myProfile: "My profile", seeProfile: "View profile", classD: "Learn on a path and track your progress lesson by lesson.", title: "Supreme Lounge", sub: "A space reserved for Supreme members: announcements from WISTONE CAPITAL and discussion between members.",
+      classT: "Open the video classroom", myProfile: "My profile", admSig: "ADMIN · WISTONE CAPITAL", seeProfile: "View profile", classD: "Learn on a path and track your progress lesson by lesson.", title: "Supreme Lounge", sub: "A space reserved for Supreme members: announcements from WISTONE CAPITAL and discussion between members.",
       loading: "Loading…", setup: "The forum is not fully set up yet. An administrator needs to run supabase/schema-v11-forum.sql and schema-v12-admin-posts.sql.", loadErr: "Could not load the forum. Please try again.",
       lockT: "A space reserved for Supreme members", lockG: "Sign in to continue", signIn: "Sign in with Google",
       lockN: "Your account does not have Supreme access yet.", lockD: "This is a separate access, independent from the library plans. When registration opens, you will register here.",
@@ -88,7 +88,7 @@
   /* tên người viết: ảnh đại diện + tên có hiệu ứng theo cấp + huy hiệu. Trong dòng danh sách (vốn là một nút) thì không lồng nút. */
   const who = (p, btn) => {
     const pr = person(p), cls = rkCls(p), pf = P();
-    const inner = `${pf ? pf.avatarHtml(pr, btn ? 38 : 26) : ""}<span class="fm-who-t"><b class="pf-name ${cls}">${esc(pr.display_name || p.author_name)}</b><span class="fm-who-b">${pf ? pf.badges(pr) : (p.is_staff ? `<i class="fm-badge fm-adm">${SHIELD}${esc(t("admin"))}</i>` : "")}</span></span>`;
+    const inner = `${pf ? pf.avatarHtml(pr, btn ? 38 : 26) : ""}<span class="fm-who-t"><b class="pf-name ${cls}">${esc(pr.is_admin ? "WISTONE" : pr.display_name || p.author_name)}</b><span class="fm-who-b">${pf ? pf.badges(pr) : (p.is_staff ? `<i class="fm-badge fm-adm">${SHIELD}${esc(t("admin"))}</i>` : "")}</span></span>`;
     return `<span class="fm-who${p.is_staff ? " is-staff" : ""}">${btn ? `<button type="button" class="pf-who-btn" data-person="${esc(p.user_id)}" title="${esc(t("seeProfile"))}">${inner}</button>` : inner}</span>`;
   };
   const repliesOf = id => posts.filter(p => p.parent_id === id).sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
@@ -208,7 +208,7 @@
     const pr = person(p);
     return `<article class="fm-post ${rkCls(p)}${p.is_staff ? " is-staff" : ""}${opt && opt.root ? " is-root" : ""}" id="p${p.id}">
       <header>${who(p, true)}<span class="fm-time">${esc(ago(p.created_at))}</span>${left(p)}${chips(p)}</header>
-      <div class="fm-body">${bodyHtml(p)}</div>${imgsHtml(p)}${pr.is_admin ? `<p class="fm-sig"><span>${esc(pr.display_name || p.author_name)}</span><i>ADMIN · WISTONE CAPITAL</i></p>` : ""}
+      <div class="fm-body">${bodyHtml(p)}</div>${imgsHtml(p)}${pr.is_admin ? `<p class="fm-sig"><img src="img/logo-96.webp" alt="" width="22" height="22"><span>WISTONE</span><i>${esc(t("admSig"))}</i></p>` : ""}
       <footer>${canEdit ? `<button type="button" class="fm-link" data-edit="${p.id}">${esc(t("eEdit"))}</button>` : ""}${isAdm && opt && opt.root ? `<button type="button" class="fm-link" data-pin="${p.id}">${esc(p.pinned ? t("unpin") : t("pinB"))}</button>` : ""}${canDel ? `<button type="button" class="fm-link fm-danger" data-del="${p.id}">${esc(t("delete"))}</button>` : ""}</footer></article>`;
   }
   function threadView() {

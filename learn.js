@@ -10,7 +10,7 @@
   const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => o[k]);
   const root = $("#lnRoot"); if (!root) return;
   const host = document.createElement("div"); document.body.appendChild(host);   // hộp lên cấp nằm ngoài vùng trang để phủ kín màn hình
-  const RANKS = [0, 100, 250, 450, 700, 1000, 1400, 1900];   // EXP cần để đạt cấp 1..8
+  const RANKS = [0, 100, 300, 600, 1000, 1600, 2500, 4000, 8000];   // EXP cần để đạt cấp 1..9 (cấp 9 Huyền thoại rất khó)
   const T = {
     vi: {
       title: "Lớp học Supreme", sub: "Học qua video do đội ngũ ADMIN thực hiện. Mỗi bài một ý chính, học đều để thành thói quen.", back: "← Về Supreme Lounge", loading: "Đang tải…", err: "Không tải được lớp học. Vui lòng tải lại trang.",
@@ -24,8 +24,8 @@
       upP: "Gói 1 năm từ {a} (≈ {v} đ) · trọn đời {b}. Thanh toán QR, mở khóa tự động.", upT: "Mở khoá trọn lộ trình", upD: "Còn {n} bài giá trị đang khóa. Mở khóa Supreme để xem tiếp, nhận EXP và vào cộng đồng.", upB: "Mở khóa ngay",
       lkT: "Bài này dành cho thành viên Supreme", lkD: "Bạn đang xem thử miễn phí. Mở khóa Supreme để xem tiếp bài này và toàn bộ lộ trình.", lkG: "Đăng nhập để xem bài miễn phí này", lkB: "Mở khóa để xem tiếp",
       ck: "Bắt đầu hành trình", ck1: "Đăng nhập tài khoản", ck2: "Xem một bài học", ck3: "Hoàn thành một bài để nhận EXP", ck4: "Ghé khu thảo luận", ck5: "Mở khóa Supreme", ck6: "Vào nhóm chat Supreme", ckOf: "{a}/{b} bước",
-      xT: "Cấp & EXP", xRank: "CẤP {n}", xTo: "Còn {n} EXP để lên cấp {m}", xMax: "Bạn đã đạt cấp cao nhất", xTotal: "Tổng EXP", xLad: "Các cấp", xHist: "Bài đã hoàn thành", xNone: "Chưa có bài nào hoàn thành. Học xong một bài để nhận EXP.", xNote: "EXP tính từ các bài bạn tự đánh dấu hoàn thành. Hãy học thật, đừng đánh dấu cho có.",
-      ranks: ["Người mới", "Học việc", "Người quan sát", "Có kỷ luật", "Săn giá trị", "Chiến lược gia", "Bậc thầy dòng tiền", "Huyền thoại"],
+      xT: "Cấp & EXP", xRank: "CẤP {n}", xTo: "Còn {n} EXP để lên cấp {m}", xMax: "Bạn đã đạt cấp cao nhất", xTotal: "Tổng EXP", xLad: "Các cấp", xHist: "Bài đã hoàn thành", xNone: "Chưa có bài nào hoàn thành. Học xong một bài để nhận EXP.", xNote: "EXP đến từ bài học bạn hoàn thành và tương tác trong Supreme Lounge: mở chủ đề +15, trả lời +5, được người khác trả lời +3 (tối đa 60 EXP mỗi ngày từ Lounge). Cấp 9 Huyền thoại cần 8.000 EXP, dành cho người bền bỉ nhất.",
+      ranks: ["Người mới", "Học việc", "Người quan sát", "Có kỷ luật", "Săn giá trị", "Chiến lược gia", "Bậc thầy dòng tiền", "Đại sư", "Huyền thoại"],
       luT: "LÊN CẤP!", luD: "Bạn đã đạt cấp {n}: {name}", luB: "Tiếp tục học",
       cT: "Cộng đồng Supreme", cD: "Nơi trao đổi, đặt câu hỏi và học cùng các thành viên khác. Không có tín hiệu mua bán, chỉ chia sẻ tư duy và kỷ luật.",
       cForum: "Thảo luận", cForumD: "Đăng bài, hỏi đáp và đọc thông báo từ đội ngũ ADMIN trong Supreme Lounge.", cForumB: "Vào thảo luận",
@@ -51,8 +51,8 @@
       upP: "1-year plan from {a} (≈ {v} VND) · lifetime {b}. Pay by QR, unlocks automatically.", upT: "Unlock the full path", upD: "{n} valuable lessons are still locked. Unlock Supreme to keep watching, earn EXP and join the community.", upB: "Unlock now",
       lkT: "This lesson is for Supreme members", lkD: "You are previewing for free. Unlock Supreme to keep watching this lesson and the whole path.", lkG: "Sign in to watch this free lesson", lkB: "Unlock to keep watching",
       ck: "Start your journey", ck1: "Sign in", ck2: "Watch a lesson", ck3: "Finish a lesson to earn EXP", ck4: "Visit the discussion", ck5: "Unlock Supreme", ck6: "Join the Supreme chat", ckOf: "{a}/{b} steps",
-      xT: "Rank & EXP", xRank: "RANK {n}", xTo: "{n} EXP to rank {m}", xMax: "You have reached the top rank", xTotal: "Total EXP", xLad: "Ranks", xHist: "Completed lessons", xNone: "No lesson completed yet. Finish one to earn EXP.", xNote: "EXP comes from lessons you mark as done yourself. Learn for real; do not tick boxes for show.",
-      ranks: ["Newcomer", "Apprentice", "Observer", "Disciplined", "Value hunter", "Strategist", "Cash-flow master", "Legend"],
+      xT: "Rank & EXP", xRank: "RANK {n}", xTo: "{n} EXP to rank {m}", xMax: "You have reached the top rank", xTotal: "Total EXP", xLad: "Ranks", xHist: "Completed lessons", xNone: "No lesson completed yet. Finish one to earn EXP.", xNote: "EXP comes from lessons you complete and from Supreme Lounge activity: new topic +15, reply +5, receiving a reply +3 (up to 60 EXP a day from the Lounge). Rank 9 Legend needs 8,000 EXP and is for the most consistent members.",
+      ranks: ["Newcomer", "Apprentice", "Observer", "Disciplined", "Value hunter", "Strategist", "Cash-flow master", "Grandmaster", "Legend"],
       luT: "LEVEL UP!", luD: "You reached rank {n}: {name}", luB: "Keep learning",
       cT: "The Supreme community", cD: "A place to discuss, ask questions and learn with other members. No trade signals, only thinking and discipline.",
       cForum: "Discussion", cForumD: "Post, ask questions and read announcements from the ADMIN team in the Supreme Lounge.", cForumB: "Open discussion",
@@ -101,7 +101,9 @@
   const isDone = id => !!(prog.get(id) && prog.get(id).done);
   const canWatch = l => ok || !!l.free;
   const expOf = l => Math.max(0, Number(l.exp) || 0);
-  const totalExp = () => lessons.reduce((s, l) => s + (isDone(l.id) && canWatch(l) ? expOf(l) : 0), 0);
+  const lessonExp = () => lessons.reduce((s, l) => s + (isDone(l.id) && canWatch(l) ? expOf(l) : 0), 0);
+  let forumXp = 0;   // điểm tương tác Supreme Lounge, máy chủ tính (my_forum_xp)
+  const totalExp = () => lessonExp() + forumXp;
   const rankOf = exp => { let r = 1; RANKS.forEach((x, i) => { if (exp >= x) r = i + 1; }); return r; };
   const rankName = n => (t("ranks")[n - 1]) || "";
   const mins = s => Math.max(1, Math.round((s || 0) / 60));
@@ -148,7 +150,7 @@
   const tabs = cur => `<nav class="ln-tabs" aria-label="${esc(t("title"))}">${[["learn", "tLearn", "#"], ["exp", "tExp", "#t=exp"], ["community", "tComm", "#t=community"]].map(x => `<a href="${x[2]}" data-tab="${x[0]}" class="${cur === x[0] ? "is-cur" : ""}" ${cur === x[0] ? 'aria-current="page"' : ""}>${esc(t(x[1]))}</a>`).join("")}</nav>`;
   function greet() { const h = new Date().getHours(); return t(h < 11 ? "gm" : h < 14 ? "gn" : h < 18 ? "ga" : "ge"); }
   const PF = () => (window.WC && WC.profile) || null;
-  function userName() { const pm = PF() && PF().me; if (pm && pm.display_name) return pm.display_name; const u = session && session.user || {}, m = u.user_metadata || {}; return m.name || m.full_name || (u.email ? u.email.split("@")[0] : "") || t("guest"); }
+  function userName() { if (isAdm) return "WISTONE"; const pm = PF() && PF().me; if (pm && pm.display_name) return pm.display_name; const u = session && session.user || {}, m = u.user_metadata || {}; return m.name || m.full_name || (u.email ? u.email.split("@")[0] : "") || t("guest"); }
   const myPerson = () => Object.assign({ user_id: session && session.user.id, display_name: userName(), is_admin: isAdm, exp: totalExp(), plan: ok ? "sp1" : null }, (PF() && PF().me && !PF().me._missing) ? { avatar_path: PF().me.avatar_path } : {}, (PF() && PF().myRank && PF().myRank.plan) ? { plan: PF().myRank.plan } : {});
   const dateLabel = () => new Date().toLocaleDateString(lang() === "vi" ? "vi-VN" : "en-GB", { weekday: "long", day: "2-digit", month: "2-digit" }).toUpperCase();
   const signBtn = () => `<button type="button" class="fm-btn fm-btn-gold" data-act="in">${esc(t("signIn"))}</button>`;
@@ -285,7 +287,7 @@
         ${it("index.html", BACKI, t("sbSite"), false, "", 'data-wc-pub="index.html"')}
         </div></nav>
       <div class="ln-sbf">${ok ? "" : `<a class="ln-sbup${cur === "unlock" ? " is-cur" : ""}" href="#t=unlock" data-unlock>${CROWN}<span>${esc(t("sbUp"))}</span></a>`}
-        ${session ? `<div class="ln-sbu"><button type="button" class="ln-sbme" data-act="profile" title="${esc(t("prof"))}">${PF() ? PF().avatarHtml(myPerson(), 40) : `<i>${esc(nm.charAt(0).toUpperCase())}</i>`}<div><b class="pf-name ${PF() ? PF().rank(myPerson()).cls : ""}">${esc(nm)}</b><span class="${ok ? "is-pro" : ""}">${isAdm ? "ADMIN · " : ""}${esc(mem)}</span></div></button><button type="button" class="ln-sbo" data-act="out" aria-label="${esc(t("out"))}" title="${esc(t("out"))}">⎋</button></div>${isAdm ? `<a class="ln-sba" href="admin.html#lessons">${esc(t("adm"))}</a>` : ""}` : `<button type="button" class="fm-btn fm-btn-gold ln-sbin" data-act="in">${esc(t("signIn"))}</button>`}</div></aside>`;
+        ${session ? `<div class="ln-sbu"><button type="button" class="ln-sbme" data-act="profile" title="${esc(t("prof"))}">${PF() ? PF().avatarHtml(myPerson(), 40) : `<i>${esc(nm.charAt(0).toUpperCase())}</i>`}<div><b class="pf-name ${PF() ? PF().rank(myPerson()).cls : ""}">${esc(nm)}</b><span class="${ok ? "is-pro" : ""}">${isAdm ? (document.documentElement.lang === "en" ? "ADMIN" : "QUYỀN ADMIN") : esc(mem)}</span></div></button><button type="button" class="ln-sbo" data-act="out" aria-label="${esc(t("out"))}" title="${esc(t("out"))}">⎋</button></div>${isAdm ? `<a class="ln-sba" href="admin.html#lessons">${esc(t("adm"))}</a>` : ""}` : `<button type="button" class="fm-btn fm-btn-gold ln-sbin" data-act="in">${esc(t("signIn"))}</button>`}</div></aside>`;
   }
   function shell(inner, cur) { return `<div class="ln-app">${sidebar(cur)}<div class="ln-am"><h1 class="fm-title ln-sr">${esc(t("title"))}</h1>${inner}</div></div>`; }
   function unlockTab() { return `<section class="ln-unlock" aria-label="${esc(t("sbUp"))}"><div id="spJoin"></div></section>`; }
@@ -328,7 +330,7 @@
     try {
       const { data: s } = await sb.auth.getSession(); session = s && s.session; try { const h = sessionStorage.getItem("wc_lhash"); if (h) { sessionStorage.removeItem("wc_lhash"); if (session && (!location.hash || location.hash === "#")) history.replaceState(null, "", h); } } catch (e) { } ok = false; isAdm = false; prog = new Map(); chatUrl = "";
       if (session) {
-        const [f, a, ms] = await Promise.all([sb.rpc("forum_ok"), sb.rpc("is_admin"), sb.rpc("my_supreme"), PF() ? PF().load(sb, session) : null]); ok = !f.error && f.data === true; isAdm = !a.error && a.data === true;
+        const [f, a, ms, , fx] = await Promise.all([sb.rpc("forum_ok"), sb.rpc("is_admin"), sb.rpc("my_supreme"), PF() ? PF().load(sb, session) : null, sb.rpc("my_forum_xp").then(r => r, () => ({ error: 1 }))]); ok = !f.error && f.data === true; isAdm = !a.error && a.data === true; forumXp = fx && !fx.error && Number.isFinite(+fx.data) ? Math.max(0, +fx.data | 0) : 0;
         if (PF()) { PF().myRank = { is_admin: isAdm, plan: ms && !ms.error && ms.data && ms.data.active ? ms.data.plan : null }; if (!PF()._lnHooked) { PF()._lnHooked = true; PF().onChange(() => paint()); } }
       }
       const jobs = [sb.from("supreme_lessons").select("*").order("level").order("pos").order("id")];
