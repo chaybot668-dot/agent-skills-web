@@ -270,6 +270,7 @@
   const BOOKI = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6v13.5" stroke="currentColor" stroke-width="1.8"/></svg>';
   const BACKI = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const GLOBEI = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+  const ACAD_URL = () => (window.WC && WC.host && WC.host.prod) ? "https://academy.wistonecapital.com/account.html" : "account.html";   // "Về trang WISTONE": về khu học viên
   function sidebar(cur) {
     const nt = session ? nextTarget() : null;
     const it = (href, ic, label, on, extra, attrs) => `<a href="${href}" class="ln-sbi${on ? " is-cur" : ""}" ${on ? 'aria-current="page"' : ""} ${attrs || ""}>${ic}<span>${esc(label)}</span>${extra || ""}</a>`;
@@ -284,7 +285,7 @@
         ${it("#t=library", BOOKI, t("sbLib"), cur === "library", "", 'data-tab="library"')}</div>
         <p class="ln-sbh">${esc(t("sbComp"))}</p><div class="ln-sbg">
         ${it("#t=exp", ICON.spark, t("tExp"), cur === "exp", "", 'data-tab="exp"')}
-        ${it("index.html", BACKI, t("sbSite"), false, "", 'data-wc-pub="index.html"')}
+        ${it(ACAD_URL(), BACKI, t("sbSite"), false, "", 'data-site')}
         </div></nav>
       <div class="ln-sbf">${ok ? "" : `<a class="ln-sbup${cur === "unlock" ? " is-cur" : ""}" href="#t=unlock" data-unlock>${CROWN}<span>${esc(t("sbUp"))}</span></a>`}
         ${session ? `<div class="ln-sbu"><button type="button" class="ln-sbme" data-act="profile" title="${esc(t("prof"))}">${PF() ? PF().avatarHtml(myPerson(), 40) : `<i>${esc(nm.charAt(0).toUpperCase())}</i>`}<div><b class="pf-name ${PF() ? PF().rank(myPerson()).cls : ""}">${esc(nm)}</b><span class="${ok ? "is-pro" : ""}">${isAdm ? "ADMIN" : esc(mem)}</span></div></button></div>${isAdm ? `<a class="ln-sba" href="admin.html#lessons">${esc(t("adm"))}</a>` : ""}` : `<button type="button" class="fm-btn fm-btn-gold ln-sbin" data-act="in">${esc(t("signIn"))}</button>`}</div></aside>`;

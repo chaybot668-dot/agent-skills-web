@@ -127,6 +127,15 @@ const I18N = {
       if (/^sb-.+-auth-token$/.test(k)) { const v = JSON.parse(localStorage.getItem(k) || "null"); signedIn = !!(v && (v.access_token || (v.currentSession && v.currentSession.access_token))); }
     }
   } catch { }
+  // Nút "Vào học" trên thanh điều hướng: đã đăng nhập thì vào khu học viên (academy/account.html);
+  // đang ở chính khu học viên thì nút đổi thành SUPREME CLASSROOM (màu riêng, nổi bật) và mở lớp học Supreme.
+  const PROD = !!(window.WC && WC.host && WC.host.prod);
+  if (/(^|\/)account\.html$/.test(location.pathname)) {
+    $$(".nav-cta, .menu-cta").forEach(a => { a.setAttribute("href", "learn.html"); a.dataset.vi = "SUPREME CLASSROOM"; a.dataset.en = "SUPREME CLASSROOM"; a.textContent = "SUPREME CLASSROOM"; a.classList.add("cta-sup"); });
+  } else if (signedIn) {
+    const acad = PROD ? "https://academy.wistonecapital.com/account.html" : "account.html";
+    $$(".nav-cta, .menu-cta").forEach(a => a.setAttribute("href", acad));
+  }
   if (!signedIn) return;
   $$("[data-acct]").forEach(a => { a.dataset.vi = "Tài khoản"; a.dataset.en = "Account"; a.innerHTML = I18N.lang === "vi" ? "Tài khoản" : "Account"; });
   try {
