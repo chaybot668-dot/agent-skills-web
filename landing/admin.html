@@ -42,13 +42,13 @@ if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matche
 d.setAttribute('data-theme',t);d.style.colorScheme=t;
 var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#F4F1E9':'#08090A';})();
 </script>
-<link rel="stylesheet" href="style.css?v=20261207j">
-<link rel="stylesheet" href="admin.css?v=20261207j">
+<link rel="stylesheet" href="style.css?v=20261207k">
+<link rel="stylesheet" href="admin.css?v=20261207k">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"WISTONE CAPITAL","url":"https://wistonecapital.com/","logo":"https://wistonecapital.com/img/icon-512.png","description":"Wistone Capital provides investment knowledge, educational resources, platform reviews and insights for long-term investors.","knowsAbout":["Investment education","Long-term investing","Portfolio management","Asset allocation","Wealth building","Financial knowledge"]}
 </script>
-<script src="wc-host.js?v=20261207j"></script>
+<script src="wc-host.js?v=20261207k"></script>
 </head>
 <body class="ad-app">
 <div class="veil" aria-hidden="true"></div>
@@ -93,7 +93,8 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
 <section class="section lib-page mb-page" id="admin">
   <div class="container">
     <p class="lib-crumb"><a href="account.html">← Khu thành viên</a></p>
-    <div id="adRoot" class="ad-root" aria-live="polite"></div>
+    <div id="adRoot" class="ad-root" aria-live="polite"><div class="mb-box"><p>Đang tải…</p></div></div>
+    <script>window.addEventListener("error",function(e){var r=document.getElementById("adRoot");if(!r||r.querySelector(".ad-shell"))return;r.innerHTML='<div class="mb-box"><p><b>Trang quản trị gặp lỗi khi tải.</b> Hãy bấm Ctrl+Shift+R để tải lại. Nếu vẫn lỗi, chụp màn hình dòng này gửi kỹ thuật:</p><p class="mb-fine"></p></div>';r.querySelector(".mb-fine").textContent=(e.message||"")+" @ "+(e.filename||"").split("/").pop()+":"+(e.lineno||"");});</script>
   </div>
 </section>
 
@@ -150,8 +151,8 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
   <img id="lbImg" alt="">
 </div>
 
-<script src="script.js?v=20261207j"></script>
+<script src="script.js?v=20261207k"></script>
 <script src="vendor/supabase.js"></script>
-<script src="manage.js?v=20261207j"></script>
+<script src="manage.js?v=20261207k"></script>
 </body>
 </html>
