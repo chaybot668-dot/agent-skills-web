@@ -1252,6 +1252,7 @@
       const a = document.createElement("article");
       a.className = "lib-card glass" + (qDone(d.id) ? " is-done" : "");
       a.innerHTML =
+        `<figure class="lib-cov" aria-hidden="true"><img src="img/lib/${d.id}.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></figure>` +
         `<div class="lib-top"><span class="lib-num" aria-hidden="true">${d.num}</span><span class="lib-cat">${esc(catName(d.cat))}</span></div>` +
         `<h3>${esc(tx(d.title))}</h3><p>${esc(tx(d.sum))}</p>` +
         `<ul class="lib-meta"><li>${esc(tx(d.fmt))}</li><li>${esc(lvlName(d.lvl))}</li><li>${d.read} ${esc(tx(L.read))}</li><li>${esc(tx(L.upd))} ${dtx(d.upd)}</li><li class="lib-free">${esc(tx(L.free))}</li>${qDone(d.id) ? `<li class="lib-done">✓ ${esc(tx(Q.doneTag))}</li>` : ""}</ul>` +
@@ -1335,6 +1336,7 @@
     const i = DOCS.findIndex(d => d.id === openId); if (i < 0) return;
     const d = DOCS[i], p = DOCS[i - 1], n = DOCS[i + 1];
     body.innerHTML =
+      `<figure class="lr-cov"><img src="img/lib/${d.id}.webp" alt="" width="960" height="540" decoding="async"></figure>` +
       `<header class="lr-head"><p class="eyebrow">${esc(catName(d.cat))}</p><h2 id="libRTitle">${esc(tx(d.title))}</h2>` +
       `<ul class="lib-meta"><li>${esc(tx(d.fmt))}</li><li>${d.read} ${esc(tx(L.read))}</li><li>${esc(tx(L.upd))} ${dtx(d.upd)}</li><li class="lib-free">${esc(tx(L.free))}</li></ul></header>` +
       tocBlock(d) +

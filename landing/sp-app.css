@@ -405,3 +405,11 @@ html.ln-lockscroll{overflow:hidden}
 .sp-card .sp-buy{width:auto!important}
 .sp-up{display:grid;gap:4px;margin-top:auto!important;margin-bottom:14px!important;padding:12px 14px;border-radius:12px;border:1px dashed rgba(240,194,94,.45);background:linear-gradient(135deg,rgba(240,194,94,.1),rgba(240,194,94,.02))}
 .sp-up b{font:700 .88rem/1.3 var(--sans,inherit);color:#f0c25e}.sp-up span{font-size:.8rem;line-height:1.45;color:var(--tx2)}
+
+/* Tài liệu thành viên: ảnh dọc theo chủ đề, khung 4:5, không bị kéo giãn; thẻ không phình quá to trên màn hình rộng */
+.ln-mdoc-c{aspect-ratio:4/5!important;background:linear-gradient(180deg,transparent 45%,rgba(8,6,4,.92)),var(--art) center 40%/cover no-repeat,#0d0b08!important}
+@media(min-width:1000px){.ln-body .ln-mdocs{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}}
+@media(min-width:1800px){.ln-body .ln-mdocs{grid-template-columns:repeat(6,minmax(0,1fr))}}
+/* Cẩm nang miễn phí: ảnh bìa bài viết thay cho nhãn PDF (bản PDF đã gỡ) */
+.ln-doc-i{width:76px!important;height:52px!important;padding:0!important;overflow:hidden;background:#0d0b08!important;border:1px solid rgba(233,180,76,.3)}
+.ln-doc-i img{display:block;width:100%;height:100%;object-fit:cover}
