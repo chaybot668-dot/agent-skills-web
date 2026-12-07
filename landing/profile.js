@@ -16,7 +16,7 @@
     loc: "Nơi sống (tùy chọn)", bio: "Giới thiệu ngắn (tùy chọn)", bioH: "Tối đa 280 ký tự: bạn đầu tư theo phong cách nào, đang học gì…", email: "Email đăng nhập",
     save: "Lưu hồ sơ", saving: "Đang lưu…", cancel: "Đóng", saved: "Đã lưu hồ sơ.", errName: "Tên gọi cần từ 2 đến 40 ký tự.", errImg: "Ảnh phải là JPG, PNG hoặc WebP.",
     errSetup: "Hồ sơ chưa được bật trên máy chủ: quản trị viên cần chạy supabase/schema-v23-profiles.sql.", errSave: "Không lưu được: ", errUp: "Không tải được ảnh: ",
-    lv: "Cấp {n}", admin: "ADMIN", joined: "Tham gia {d}", noBio: "Chưa có lời giới thiệu.", edit: "Sửa hồ sơ", exp: "{n} EXP",
+    lv: "Cấp {n}", admin: "QUYỀN ADMIN", admNameH: "Tên và ảnh của ADMIN được cố định: WISTONE và logo thương hiệu.", lvNames: ["Người mới", "Học việc", "Người quan sát", "Có kỷ luật", "Săn giá trị", "Chiến lược gia", "Bậc thầy dòng tiền", "Đại sư", "Huyền thoại"], joined: "Tham gia {d}", noBio: "Chưa có lời giới thiệu.", edit: "Sửa hồ sơ", exp: "{n} EXP",
     p_sp1: "Supreme", p_sp3: "Supreme Elite", p_spl: "Supreme Legacy", t_m3: "Academy Bạc", t_m6: "Academy Vàng", t_y1: "Academy Kim cương", member: "Thành viên",
   };
   const EN = {
@@ -24,17 +24,22 @@
     loc: "Location (optional)", bio: "Short bio (optional)", bioH: "Up to 280 characters: your investing style, what you are learning…", email: "Sign-in email",
     save: "Save profile", saving: "Saving…", cancel: "Close", saved: "Profile saved.", errName: "Display name must be 2 to 40 characters.", errImg: "Photo must be JPG, PNG or WebP.",
     errSetup: "Profiles are not enabled on the server yet: an admin needs to run supabase/schema-v23-profiles.sql.", errSave: "Could not save: ", errUp: "Could not upload photo: ",
-    lv: "Level {n}", admin: "ADMIN", joined: "Joined {d}", noBio: "No bio yet.", edit: "Edit profile", exp: "{n} EXP",
+    lv: "Level {n}", admin: "ADMIN", admNameH: "The ADMIN name and photo are fixed: WISTONE and the brand logo.", lvNames: ["Newcomer", "Apprentice", "Observer", "Disciplined", "Value hunter", "Strategist", "Cash-flow master", "Grandmaster", "Legend"], joined: "Joined {d}", noBio: "No bio yet.", edit: "Edit profile", exp: "{n} EXP",
     p_sp1: "Supreme", p_sp3: "Supreme Elite", p_spl: "Supreme Legacy", t_m3: "Academy Silver", t_m6: "Academy Gold", t_y1: "Academy Diamond", member: "Member",
   };
   const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => o[k]);
-  const RANKS = [0, 100, 250, 450, 700, 1000, 1400, 1900];   // giống learn.js
+  /* 9 cấp. EXP = bài học hoàn thành + điểm tương tác Lounge (máy chủ tính, có giới hạn mỗi ngày). Cấp 9 rất khó: 8.000 EXP. Giống learn.js */
+  const RANKS = [0, 100, 300, 600, 1000, 1600, 2500, 4000, 8000];
+  const ADMIN_NAME = "WISTONE", LOGO = "img/logo-96.webp";
+  const lvName = n => (T("lvNames")[n - 1]) || "";
   const levelOf = exp => { let r = 1; RANKS.forEach((x, i) => { if ((exp || 0) >= x) r = i + 1; }); return r; };
 
   let sb = null, session = null, me = null, listeners = [];
   const avatarUrl = p => (p ? `${URL0}/storage/v1/object/public/avatars/${p.split("/").map(encodeURIComponent).join("/")}` : "");
   const metaName = () => { const u = session && session.user || {}, m = u.user_metadata || {}; return m.full_name || m.name || (u.email ? u.email.split("@")[0] : ""); };
-  const myName = () => (me && me.display_name) || metaName();
+  let isAdm = false;
+  const myName = () => (isAdm ? ADMIN_NAME : (me && me.display_name) || metaName());
+  const disp = p => (p && p.is_admin ? ADMIN_NAME : (p && p.display_name) || T("member"));
   const initial = n => (String(n || "?").trim().charAt(0) || "?").toUpperCase();
 
   /* lớp hiệu ứng: admin > Legacy > Elite > Supreme > hạng Academy; cấp EXP tăng độ sáng */
@@ -42,28 +47,33 @@
     p = p || {};
     const lv = levelOf(p.exp || 0);
     const role = p.is_admin ? "admin" : p.plan === "spl" ? "spl" : p.plan === "sp3" ? "sp3" : p.plan === "sp1" ? "sp1" : p.tier ? "t" + p.tier : "mem";
-    return { role, lv, cls: `rk-${role} lv-${lv}${lv >= 7 ? " lv-hi" : lv >= 4 ? " lv-mid" : ""}` };
+    const combo = !p.is_admin && p.plan && p.tier ? ` combo ac-t${p.tier}` : "";   // Supreme + Academy: khung xếp chồng
+    return { role, lv, cls: `rk-${role} lv-${lv}${lv >= 9 ? " lv-hi lv-max" : lv >= 7 ? " lv-hi" : lv >= 4 ? " lv-mid" : ""}${combo}` };
   }
   function avatarHtml(p, size) {
     const r = rank(p), url = avatarUrl(p && p.avatar_path), nm = (p && p.display_name) || "?";
+    if (p && p.is_admin) return `<span class="pf-av ${r.cls}" style="--s:${size || 36}px" aria-hidden="true"><img class="pf-logo" src="${LOGO}" alt="" decoding="async"></span>`;
     return `<span class="pf-av ${r.cls}" style="--s:${size || 36}px" aria-hidden="true">${url ? `<img src="${esc(url)}" alt="" loading="lazy" decoding="async">` : `<i>${esc(initial(nm))}</i>`}</span>`;
   }
   function badges(p) {
     const r = rank(p), out = [];
     if (p.is_admin) out.push(`<em class="pf-b pf-b-admin">${CROWN}${esc(T("admin"))}</em>`);
-    if (p.plan) out.push(`<em class="pf-b pf-b-${esc(p.plan)}">${p.plan === "spl" ? DIAMOND : GEM}${esc(T("p_" + p.plan))}</em>`);
-    else if (p.tier) out.push(`<em class="pf-b pf-b-t${esc(p.tier)}">${esc(T("t_" + p.tier))}</em>`);
-    if (!p.is_admin) out.push(`<em class="pf-b pf-b-lv lv-${r.lv}">${esc(fill(T("lv"), { n: r.lv }))}</em>`);
+    if (!p.is_admin && p.plan) out.push(`<em class="pf-b pf-b-${esc(p.plan)}">${p.plan === "spl" ? DIAMOND : GEM}${esc(T("p_" + p.plan))}</em>`);
+    if (!p.is_admin && p.tier) out.push(`<em class="pf-b pf-b-t${esc(p.tier)}">${BOOK}${esc(T("t_" + p.tier))}</em>`);
+    if (!p.is_admin) out.push(`<em class="pf-b pf-b-lv lv-${r.lv}" title="${esc(fill(T("lv"), { n: r.lv }))} · ${esc(fill(T("exp"), { n: p.exp || 0 }))}">${r.lv >= 9 ? STAR : ""}${esc(lvName(r.lv))}</em>`);
     return out.join("");
   }
   const CROWN = '<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="currentColor"/></svg>';
+  const BOOK = '<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z" fill="currentColor" fill-opacity=".85"/></svg>';
+  const STAR = '<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z" fill="currentColor"/></svg>';
   const GEM = '<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="currentColor" fill-opacity=".85"/></svg>';
 
   const DIAMOND = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="#5b7cff"/><path d="M2 9h20M9 3l3 6 3-6M12 9v12M6 3l3 6-7 0M18 3l-3 6h7" fill="none" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/><path d="M20 1.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" fill="#fff"/></svg>';
 
   async function load(client, sess) {
-    sb = client; session = sess; me = null;
+    sb = client; session = sess; me = null; isAdm = false;
     if (!sb || !session) return null;
+    try { const a = await sb.rpc("is_admin"); isAdm = !!(a && a.data === true); } catch (e) { isAdm = false; }
     try { const r = await sb.from("profiles").select("*").eq("user_id", session.user.id).maybeSingle(); me = !r.error && r.data ? r.data : (r.error ? { _missing: /relation|does not exist|404|schema cache/i.test(r.error.message || "") } : null); } catch (e) { me = null; }
     return me;
   }
@@ -99,14 +109,14 @@
     if (!sb || !session) return;
     const p = Object.assign({ display_name: myName(), bio: "", location: "", avatar_path: null }, me && !me._missing ? me : {});
     let blob = null, removeAv = false;
-    const prev = () => { const box = host && host.querySelector(".pf-ed-av"); if (!box) return; const url = blob ? URL.createObjectURL(blob) : (!removeAv && avatarUrl(p.avatar_path)); box.innerHTML = url ? `<img src="${esc(url)}" alt="">` : `<i>${esc(initial(host.querySelector("#pfName").value))}</i>`; };
+    const prev = () => { const box = host && host.querySelector(".pf-ed-av"); if (!box) return; const url = isAdm ? LOGO : blob ? URL.createObjectURL(blob) : (!removeAv && avatarUrl(p.avatar_path)); box.innerHTML = url ? `<img src="${esc(url)}" alt="">` : `<i>${esc(initial(host.querySelector("#pfName").value))}</i>`; };
     mount(`<button type="button" class="pf-x" data-pf-x aria-label="${esc(T("cancel"))}">×</button>
       <h2 class="pf-h">${esc(T("title"))}</h2>
       ${me && me._missing ? `<p class="pf-msg is-err">${esc(T("errSetup"))}</p>` : ""}
       <form class="pf-form" novalidate>
-        <div class="pf-ed-top"><span class="pf-ed-av pf-av ${rank(Object.assign({}, p, W.profile.myRank || {})).cls}" style="--s:96px"></span>
-          <div class="pf-ed-btns"><b>${esc(T("photo"))}</b><label class="pf-btn pf-btn-gold"><input type="file" id="pfFile" accept="image/jpeg,image/png,image/webp" hidden>${esc(T("pick"))}</label><button type="button" class="pf-btn" id="pfRm">${esc(T("rm"))}</button></div></div>
-        <label>${esc(T("name"))}<input id="pfName" maxlength="40" required value="${esc(p.display_name || "")}"><small>${esc(T("nameH"))}</small></label>
+        <div class="pf-ed-top"><span class="pf-ed-av pf-av ${rank(Object.assign({}, p, W.profile.myRank || {}, { is_admin: isAdm })).cls}" style="--s:96px"></span>
+          <div class="pf-ed-btns"${isAdm ? " hidden" : ""}><b>${esc(T("photo"))}</b><label class="pf-btn pf-btn-gold"><input type="file" id="pfFile" accept="image/jpeg,image/png,image/webp" hidden>${esc(T("pick"))}</label><button type="button" class="pf-btn" id="pfRm">${esc(T("rm"))}</button></div></div>
+        <label>${esc(T("name"))}<input id="pfName" maxlength="40" required value="${esc(isAdm ? ADMIN_NAME : p.display_name || "")}"${isAdm ? " readonly" : ""}><small>${esc(T(isAdm ? "admNameH" : "nameH"))}</small></label>
         <label>${esc(T("loc"))}<input id="pfLoc" maxlength="60" value="${esc(p.location || "")}"></label>
         <label>${esc(T("bio"))}<textarea id="pfBio" rows="3" maxlength="280">${esc(p.bio || "")}</textarea><small>${esc(T("bioH"))}</small></label>
         <label>${esc(T("email"))}<input value="${esc(session.user.email || "")}" disabled></label>
@@ -149,12 +159,12 @@
     const r = rank(p), d = p.joined ? new Date(p.joined).toLocaleDateString(vi() ? "vi-VN" : "en-US", { month: "long", year: "numeric" }) : "";
     mount(`<button type="button" class="pf-x" data-pf-x aria-label="${esc(T("cancel"))}">×</button>
       <div class="pf-view ${r.cls}"><div class="pf-cover"></div>${avatarHtml(p, 104)}
-        <h2 class="pf-vn pf-name ${r.cls}">${esc(p.display_name || T("member"))}</h2>
+        <h2 class="pf-vn pf-name ${r.cls}">${esc(disp(p))}</h2>
         <div class="pf-bs">${badges(p)}</div>
-        ${p.is_admin ? "" : `<p class="pf-exp">${esc(fill(T("exp"), { n: p.exp || 0 }))}</p>`}
+        ${p.is_admin ? "" : `<p class="pf-exp">${esc(fill(T("lv"), { n: r.lv }))} · ${esc(lvName(r.lv))} · ${esc(fill(T("exp"), { n: p.exp || 0 }))}</p>`}
         <p class="pf-bio">${esc(p.bio || T("noBio"))}</p>
         <p class="pf-meta">${p.location ? esc(p.location) + " · " : ""}${d ? esc(fill(T("joined"), { d })) : ""}</p></div>`);
   }
 
-  W.profile = { load, edit, view, close, rank, levelOf, avatarHtml, badges, avatarUrl, onChange, name: myName, get me() { return me; }, myRank: null, esc };
+  W.profile = { load, edit, view, close, rank, levelOf, lvName, disp, RANKS, ADMIN_NAME, LOGO, get isAdmin() { return isAdm; }, avatarHtml, badges, avatarUrl, onChange, name: myName, get me() { return me; }, myRank: null, esc };
 })();

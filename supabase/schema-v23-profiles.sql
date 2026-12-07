@@ -31,7 +31,8 @@ begin
   new.bio := btrim(coalesce(new.bio, ''));
   new.location := btrim(coalesce(new.location, ''));
   new.updated_at := now();
-  if new.display_name is not null and not public.is_admin()
+  if new.display_name is not null and not public.is_admin() and auth.uid() is not null
+     and not exists (select 1 from auth.users u join public.admins a on lower(a.email) = lower(u.email) where u.id = new.user_id)
      and lower(new.display_name) ~ '(admin|wistone|quản trị|quan tri|moderator|support)' then
     raise exception 'Tên này dành cho quản trị viên, vui lòng chọn tên khác';
   end if;
@@ -92,8 +93,8 @@ create trigger forum_z_author_name before insert on public.forum_posts for each 
 
 -- 5) Đặt tên hiển thị cho quản trị viên chính
 insert into public.profiles (user_id, display_name)
-select id, 'Tấn Lộc' from auth.users where lower(email) = 'blueinvest0046@gmail.com'
-on conflict (user_id) do update set display_name = 'Tấn Lộc';
+select id, 'WISTONE' from auth.users where lower(email) = 'blueinvest0046@gmail.com'
+on conflict (user_id) do update set display_name = 'WISTONE';
 
 -- Kiểm tra nhanh
 select (select count(*) from public.profiles) as so_ho_so,
