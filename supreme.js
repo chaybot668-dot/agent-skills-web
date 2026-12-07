@@ -44,7 +44,7 @@
       ack: "Tôi đã đọc và đồng ý với Điều khoản, Chính sách và quy định hoàn tiền, và hiểu rằng nội dung chỉ mang tính giáo dục, không phải khuyến nghị đầu tư.", terms: "Xem Điều khoản", ackNeed: "Hãy tích ô đồng ý trước khi đăng ký.",
       risk: "Nội dung và chỉ báo trong Supreme Lounge dùng để học tập và chia sẻ quan điểm của đội ngũ, không phải lời khuyên hay khuyến nghị mua bán bất kỳ tài sản nào, và không cam kết lợi nhuận. Đầu tư luôn có rủi ro mất vốn. Chỉ báo chỉ lưu hành nội bộ, không sao chép hay chia sẻ ra ngoài.",
       login: "Đăng nhập để đăng ký", loginD: "Bạn cần đăng nhập Google trước khi đăng ký.", closed: "Supreme Lounge đang tạm đóng đăng ký. Bạn có thể quay lại sau.", loadErr: "Chưa tải được bảng giá. Hãy tải lại trang.",
-      creating: "Đang tạo mã…", err: "Chưa tạo được đơn thanh toán. Hãy thử lại.", errDown: "Thanh toán đang bảo trì. Hãy thử lại sau ít phút.", errOwned: "Bạn đã có gói Supreme trọn đời.", errMismatch: "Giá hiển thị và giá máy chủ không khớp. Hãy tải lại trang.", errClosed: "Đăng ký đang tạm đóng.",
+      creating: "Đang tạo mã…", err: "Chưa tạo được đơn thanh toán. Hãy thử lại.", errDown: "Thanh toán đang bảo trì. Hãy thử lại sau ít phút.", errOwned: "Bạn đã có gói Supreme trọn đời.", errMismatch: "Giá hiển thị và giá máy chủ không khớp. Hãy tải lại trang.", errClosed: "Đăng ký đang tạm đóng.", errPending: "Bạn đang có một mã QR nâng cấp chưa thanh toán. Hãy dùng mã đó, hoặc thử lại sau khoảng {m} phút khi mã cũ hết hạn.",
       meTitle: "Gói Supreme của bạn", left: "Còn", days: "ngày", lifeT: "Trọn đời", lifeD: "Không giới hạn thời hạn", expires: "Hết hạn ngày {d}", expired: "Gói đã hết hạn", expiredD: "Gia hạn để tiếp tục dùng Supreme Lounge và chỉ báo.", soon: "Sắp hết hạn", renewSum: "Gia hạn hoặc nâng cấp gói", perks: "Đặc quyền của bạn",
       checking: "Đang xác nhận thanh toán của bạn…", paidOk: "Thanh toán thành công. Gói Supreme của bạn đã được mở.", paidWait: "Chưa thấy xác nhận. Nếu bạn đã chuyển khoản, hệ thống sẽ tự mở khi nhận được tiền (thường trong vài phút).", doneBtn: "Vào Supreme Lounge",
     },
@@ -80,7 +80,7 @@
       ack: "I have read and agree to the Terms, Policy and refund rules, and understand the content is educational and not investment advice.", terms: "View Terms", ackNeed: "Please tick the agreement box before joining.",
       risk: "Content and indicators in the Supreme Lounge are for learning and for sharing the team's views. They are not advice or a recommendation to buy or sell any asset, and no profit is promised. Investing always carries a risk of losing capital. Indicators are internal only and must not be copied or shared.",
       login: "Sign in to join", loginD: "Please sign in with Google before joining.", closed: "Supreme Lounge registration is temporarily closed. Please check back later.", loadErr: "Could not load pricing. Please reload.",
-      creating: "Creating…", err: "Could not create the payment. Please retry.", errDown: "Payments are under maintenance. Please retry in a few minutes.", errOwned: "You already hold a lifetime Supreme plan.", errMismatch: "The displayed price and the server price differ. Please reload.", errClosed: "Registration is temporarily closed.",
+      creating: "Creating…", err: "Could not create the payment. Please retry.", errDown: "Payments are under maintenance. Please retry in a few minutes.", errOwned: "You already hold a lifetime Supreme plan.", errMismatch: "The displayed price and the server price differ. Please reload.", errClosed: "Registration is temporarily closed.", errPending: "You already have an unpaid upgrade QR code. Use it, or try again in about {m} minutes when it expires.",
       meTitle: "Your Supreme plan", left: "", days: "days left", lifeT: "Lifetime", lifeD: "No time limit", expires: "Expires {d}", expired: "Your plan has expired", expiredD: "Renew to keep using the Supreme Lounge and the indicators.", soon: "Expiring soon", renewSum: "Renew or upgrade your plan", perks: "Your privileges",
       checking: "Confirming your payment…", paidOk: "Payment received. Your Supreme plan is now open.", paidWait: "No confirmation yet. If you already transferred, access opens automatically once we receive it (usually within minutes).", doneBtn: "Enter the Supreme Lounge",
     },
@@ -166,7 +166,7 @@
       if (window.WC && WC.refClaim) await WC.refClaim(sbOf());
       const { data, error } = await sbOf().functions.invoke("create-payment", { body: { item: id, voucher: vch.applied || undefined } });
       if (error || !data || !data.checkoutUrl) {
-        let code = "", detail = ""; try { const jb = await ((error && error.context) || {}).json(); code = jb.error || ""; detail = jb.reason ? String(jb.reason).slice(0, 40) : ""; } catch (e2) { }
+        let code = "", detail = ""; try { const jb = await ((error && error.context) || {}).json(); code = jb.error || ""; detail = jb.reason ? String(jb.reason).slice(0, 40) : jb.wait ? String(Math.max(1, Math.ceil(Number(jb.wait) / 60))) : ""; } catch (e2) { }
         const ex = new Error(code || "x"); ex.detail = detail; throw ex;
       }
       if (Number(data.amount) !== Number(priceOf(id))) throw new Error("price_mismatch");   // lệch giá: KHÔNG chuyển sang trả tiền
@@ -180,7 +180,7 @@
       busy = "";
       if (e.message === "price_mismatch") loadCredit(true);   // giá đổi (ví dụ thêm một ngày Academy đã trôi qua): lấy lại báo giá
       if (e.message === "voucher") { clearV(t(REASON[e.detail] || "vInvalid")); err = vch.msg; }
-      else err = e.message === "already_owned" ? t("errOwned") : e.message === "price_mismatch" ? t("errMismatch") : e.message === "supreme_closed" ? t("errClosed") : /^(payos|server|supreme_not_configured)$/.test(e.message) ? t("errDown") : t("err");
+      else err = e.message === "pending_upgrade" ? fill(t("errPending"), { m: e.detail || 15 }) : e.message === "already_owned" ? t("errOwned") : e.message === "price_mismatch" ? t("errMismatch") : e.message === "supreme_closed" ? t("errClosed") : /^(payos|server|supreme_not_configured)$/.test(e.message) ? t("errDown") : t("err");
       render();
     }
   }
