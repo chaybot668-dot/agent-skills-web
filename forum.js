@@ -59,6 +59,7 @@
 
   const configured = /^https:\/\//i.test(AUTH.url) && AUTH.anonKey && window.supabase;
   let sb = null; if (configured) sb = window.supabase.createClient(AUTH.url, AUTH.anonKey, { auth: Object.assign({ persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }, window.WC && WC.authStorage ? { storage: WC.authStorage } : {}) });
+  if (sb && window.WC) WC.sb = sb;   // notify.js (chuông thông báo) dùng chung phiên này
   const CROWN = '<svg class="fm-crown" viewBox="0 0 32 24" aria-hidden="true"><path d="M3 8l6 5 7-9 7 9 6-5-3 13H6z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="3" cy="8" r="1.6" fill="currentColor"/><circle cx="16" cy="4" r="1.6" fill="currentColor"/><circle cx="29" cy="8" r="1.6" fill="currentColor"/></svg>';
   const PIN = '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3zM12 14v7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const SHIELD = '<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5L15.5 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -274,10 +275,12 @@
     if (fo.error) { setupMissing = true; state = "ready"; paint(); return; }
     ok = fo.data === true; isAdm = !!(ad && ad.data === true); interest = !!(wl && wl.data);
     if (isAdm && location.hash === "#post") tab = "announce";   // từ nút "Đăng bài mới" trên trang tài khoản
+    const deep = /^#p=(\d+)$/.exec(location.hash);   // mở thẳng bài từ thông báo (notify.js)
     if (P()) { await P().load(sb, session); if (!P()._fmHooked) { P()._fmHooked = true; P().onChange(async () => { if (ok) { await loadPeople(); paint(); } }); } }
     if (ok) {
       try { seenAt = Number(localStorage.getItem("fm_seen_" + session.user.id) || 0); } catch (e) { }
       await Promise.all([loadPosts(), loadUnread()]);
+      if (deep && posts.some(p => p.id === Number(deep[1]))) { view.id = Number(deep[1]); markRead(view.id); }
       newCount = posts.filter(p => p.user_id !== session.user.id && new Date(p.created_at).getTime() > seenAt && seenAt > 0).length;
       try { if (sessionStorage.getItem("fm_purged") !== "1") { sessionStorage.setItem("fm_purged", "1"); sb.rpc("forum_purge"); } } catch (e) { }   // dọn dẹp bài quá 30 ngày (bài quá hạn đã bị ẩn từ trước)
       setTimeout(() => { try { localStorage.setItem("fm_seen_" + session.user.id, String(Date.now())); } catch (e) { } try { if (window.WC && WC.own) WC.own.set({ fs: Date.now(), n: unread.length }); } catch (e) { } }, 3000);
@@ -367,6 +370,7 @@
     interest = true; err = ""; paint();
   }
 
+  window.addEventListener("hashchange", () => { const d = /^#p=(\d+)$/.exec(location.hash); if (d && ok && posts.some(p => p.id === Number(d[1]))) { view.id = Number(d[1]); editing = null; markRead(view.id); paint(); window.scrollTo({ top: root.offsetTop - 80, behavior: "smooth" }); } });
   root.addEventListener("click", e => {
     const pe = e.target.closest("[data-person]"); if (pe && P()) { const id = pe.dataset.person; P().view(people[id] || person(posts.find(x => x.user_id === id) || { user_id: id })); return; }
     const pa = e.target.closest('[data-act="profile"]'); if (pa && P()) { P().edit(); return; }

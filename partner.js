@@ -29,6 +29,7 @@
   const ITEM = { m3: "Academy · 3 tháng", m6: "Academy · 6 tháng", y1: "Academy · 12 tháng", sp1: "Supreme · 1 năm", sp3: "Supreme · 3 năm", spl: "Supreme · Trọn đời" };
 
   const sb = window.supabase ? window.supabase.createClient(AUTH.url, AUTH.anonKey, { auth: Object.assign({ persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }, window.WC && WC.authStorage ? { storage: WC.authStorage } : {}) }) : null;
+  if (sb && window.WC) WC.sb = sb;   // notify.js dùng chung phiên này
   let session = null, me = null, state = "loading", busy = false, flash = null, curTier = 0;
 
   /* ---------- bậc + máy tính ---------- */

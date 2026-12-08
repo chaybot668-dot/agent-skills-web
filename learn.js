@@ -29,7 +29,7 @@
       luT: "LÊN CẤP!", luD: "Bạn đã đạt cấp {n}: {name}", luB: "Tiếp tục học",
       cT: "Cộng đồng Supreme", cD: "Nơi trao đổi, đặt câu hỏi và học cùng các thành viên khác. Không có tín hiệu mua bán, chỉ chia sẻ tư duy và kỷ luật.",
       cForum: "Thảo luận", cForumD: "Đăng bài, hỏi đáp và đọc thông báo từ đội ngũ ADMIN trong Supreme Lounge.", cForumB: "Vào thảo luận",
-      cChat: "Nhóm chat Supreme", cChatD: "Trò chuyện nhanh với các thành viên khác trong nhóm riêng.", cChatB: "Mở nhóm chat", cChatNone: "Quản trị viên chưa cập nhật link nhóm chat.",
+      cChat: "Nhóm chat Supreme", cChatD: "Trò chuyện nhanh với các thành viên khác trong nhóm riêng.", cChatB: "Mở nhóm chat", cChatNone: "Quản trị viên chưa cập nhật link nhóm chat.", chT: "Phòng chat Supreme", chD: "Trò chuyện trực tiếp với thành viên Supreme ngay trong lớp học. Tin nhắn mới hiện ngay không cần tải lại trang.", chPh: "Nhập tin nhắn… (Enter để gửi, Shift+Enter xuống dòng)", chSend: "Gửi", chEmpty: "Chưa có tin nhắn nào. Hãy là người mở lời.", chErr: "Không tải được phòng chat. Thử lại sau.", chLoad: "Đang tải tin nhắn…", chDel: "Xóa tin nhắn", chExt: "Nhóm chat bên ngoài", chRule: "Không chia sẻ tín hiệu mua bán, không quảng cáo, tôn trọng mọi người. ADMIN có thể xóa tin vi phạm.", chFail: "Chưa gửi được: ", sbLearnH: "HỌC TẬP", sbMemH: "HỘI VIÊN", sbGrowH: "PHÁT TRIỂN", sbBen: "Quyền lợi của tôi", sbPart: "Chương trình đối tác", bT: "Quyền lợi của tôi", bD: "Mọi gói và tài liệu bạn đang sở hữu, thời hạn và nơi sử dụng. Dữ liệu lấy trực tiếp từ hồ sơ mua hàng của bạn.", bLoad: "Đang tải quyền lợi…", bErr: "Không tải được quyền lợi. Thử lại sau.", bNone: "Bạn chưa có gói nào. Xem các gói Supreme và Academy để bắt đầu.", bSee: "Xem các gói", bActive: "Đang hiệu lực", bExp: "Đã hết hạn", bLife: "Trọn đời", bUntil: "Đến {d} · còn {n} ngày", bEnded: "Hết hạn ngày {d}", bUse: "Sử dụng", bRenew: "Gia hạn", bSoon: "Sắp hết hạn", bInc: "Bao gồm", bSup: ["Toàn bộ lớp học Supreme", "Supreme Lounge và thông báo ADMIN", "Phòng chat Supreme", "Thư viện Academy đi kèm"], bAca: ["Thư viện tài liệu Academy theo hạng gói", "Trình đọc an toàn trên mọi thiết bị"], bDoc: "Tài liệu mua lẻ", bTier: { m3: "Gói 3 tháng", m6: "Gói 6 tháng", y1: "Gói 1 năm" }, bPartT: "Chương trình đối tác", bPart: { none: "Giới thiệu WISTONE và nhận hoa hồng theo chính sách công khai.", pending: "Hồ sơ đang chờ duyệt.", approved: "Bạn là đối tác đang hoạt động.", suspended: "Tài khoản đối tác đang tạm dừng.", rejected: "Hồ sơ chưa được duyệt." }, bPartGo: { none: "Đăng ký làm đối tác", other: "Mở trang đối tác" }, bSign: "Đăng nhập để xem quyền lợi của bạn.",
       risk: "Nội dung chỉ mang tính giáo dục và chia sẻ quan điểm của đội ngũ, không phải lời khuyên hay khuyến nghị mua bán, và không cam kết lợi nhuận. Video chỉ dành cho thành viên, không sao chép hay chia sẻ ra ngoài.",
       newT: "Mới cập nhật", newN: "{n} bài trong 30 ngày", pathK: "LỘ TRÌNH HỌC", pathT: "Hành trình {n} Level", pathGo: "Vào lớp học", pathSee: "Xem lộ trình", lvlSum: "{n} bài · {m} phút",
       meT: "Thi đua của tôi", meD: "Học xong mỗi bài để nhận EXP và lên cấp. Thành viên Supreme học toàn bộ lộ trình và vào cộng đồng.", meGo: "Xem Cấp & EXP",
@@ -56,7 +56,7 @@
       luT: "LEVEL UP!", luD: "You reached rank {n}: {name}", luB: "Keep learning",
       cT: "The Supreme community", cD: "A place to discuss, ask questions and learn with other members. No trade signals, only thinking and discipline.",
       cForum: "Discussion", cForumD: "Post, ask questions and read announcements from the ADMIN team in the Supreme Lounge.", cForumB: "Open discussion",
-      cChat: "Supreme group chat", cChatD: "Quick conversation with other members in a private group.", cChatB: "Open group chat", cChatNone: "The admin has not set the chat link yet.",
+      cChat: "Supreme group chat", cChatD: "Quick conversation with other members in a private group.", cChatB: "Open group chat", cChatNone: "The admin has not set the chat link yet.", chT: "Supreme chat room", chD: "Talk with Supreme members right inside the classroom. New messages appear instantly, no reload needed.", chPh: "Type a message… (Enter to send, Shift+Enter for a new line)", chSend: "Send", chEmpty: "No messages yet. Start the conversation.", chErr: "Could not load the chat room. Please try again later.", chLoad: "Loading messages…", chDel: "Delete message", chExt: "External group chat", chRule: "No trading signals, no advertising, be respectful. ADMIN may remove messages that break the rules.", chFail: "Not sent: ", sbLearnH: "LEARNING", sbMemH: "MEMBERSHIP", sbGrowH: "GROWTH", sbBen: "My benefits", sbPart: "Partner program", bT: "My benefits", bD: "Every plan and document you own, how long it lasts and where to use it. Read live from your purchase records.", bLoad: "Loading your benefits…", bErr: "Could not load your benefits. Please try again later.", bNone: "You do not have a plan yet. See the Supreme and Academy plans to get started.", bSee: "See plans", bActive: "Active", bExp: "Expired", bLife: "Lifetime", bUntil: "Until {d} · {n} days left", bEnded: "Expired on {d}", bUse: "Open", bRenew: "Renew", bSoon: "Ending soon", bInc: "Includes", bSup: ["The full Supreme classroom", "Supreme Lounge and ADMIN announcements", "The Supreme chat room", "The bundled Academy library"], bAca: ["Academy documents for your plan level", "A secure reader on any device"], bDoc: "Single document", bTier: { m3: "3-month plan", m6: "6-month plan", y1: "1-year plan" }, bPartT: "Partner program", bPart: { none: "Refer WISTONE and earn commission under the published policy.", pending: "Your application is under review.", approved: "You are an active partner.", suspended: "Your partner account is paused.", rejected: "Your application was not approved." }, bPartGo: { none: "Apply to be a partner", other: "Open partner page" }, bSign: "Sign in to see your benefits.",
       risk: "Content is educational and shares the team's views; it is not advice or a recommendation to buy or sell, and no profit is promised. Videos are for members only and must not be copied or shared.",
       newT: "Recently added", newN: "{n} lessons in 30 days", pathK: "LEARNING PATH", pathT: "A {n}-level journey", pathGo: "Open the classroom", pathSee: "See the path", lvlSum: "{n} lessons · {m} min",
       meT: "My progress", meD: "Finish each lesson to earn EXP and rank up. Supreme members get the whole path and the community.", meGo: "See Rank & EXP",
@@ -80,6 +80,8 @@
     [3, "Bài 8 - Tâm lý đám đông và chu kỳ thị trường", 17, false], [3, "Bài 9 - Xây danh mục theo xu hướng tương lai", 21, false], [3, "Bài 10 - Nhật ký đầu tư và tự đánh giá", 10, false],
   ].map((x, i) => ({ id: i + 1, level: x[0], pos: i, title: x[1], summary: "Bài học mẫu để xem trước giao diện lớp học Supreme.", duration_s: x[2] * 60, exp: 50, free: x[3], published: true, sample: true, created_at: new Date(Date.now() - i * 3 * 864e5).toISOString() }));
   let sampleMode = false, libDocs = null, libOwned = null;
+  const chat = { st: "idle", rows: [], err: "", ch: null, draft: "", busy: false, note: "" };   // phòng chat Supreme (bảng chat_messages, v35)
+  let ben = null, benSt = "idle";   // quyền lợi của tôi (entitlements + products + partner_me)
   const FREE_DOCS = [["doc-quy-khan-cap", "Quỹ khẩn cấp", "Emergency fund"], ["doc-lai-kep-camnang", "Lãi kép", "Compound interest"], ["doc-lam-phat-camnang", "Lạm phát", "Inflation"], ["doc-ngan-sach-ca-nhan", "Ngân sách cá nhân", "Personal budget"], ["doc-dca-camnang", "DCA", "DCA"], ["doc-etf-camnang", "ETF", "ETF"], ["doc-quan-tri-rui-ro-camnang", "Quản trị rủi ro", "Risk management"], ["doc-tam-ly-camnang", "Tâm lý đầu tư", "Investor psychology"], ["doc-nhan-dien-lua-dao-camnang", "Nhận diện lừa đảo", "Spotting scams"], ["doc-da-dang-hoa-camnang", "Đa dạng hóa", "Diversification"]];
   const SAMPLE_DOCS = [["foundation", 24, "Lộ trình tài chính cá nhân từ con số 0", "A personal finance roadmap from zero"], ["strategy", 32, "Xây danh mục dài hạn theo mục tiêu", "Building a long-term portfolio around goals"], ["risk", 28, "Quản trị rủi ro: sổ tay thực hành", "Risk management: a practical handbook"], ["tools", 12, "Bộ biểu mẫu theo dõi danh mục", "Portfolio tracking template pack"], ["strategy", 36, "Đọc chu kỳ thị trường qua dữ liệu lịch sử", "Reading market cycles through historical data"], ["foundation", 20, "Tâm lý đầu tư và hệ thống tự kiểm soát", "Investor psychology and a self-control system"]]
     .map((x, i) => ({ id: "s" + (i + 1), category: x[0], pages: x[1], title_vi: x[2], title_en: x[3], sample: true }));
@@ -110,7 +112,7 @@
   const mins = s => Math.max(1, Math.round((s || 0) / 60));
   const isFresh = l => Date.now() - new Date(l.created_at).getTime() < 30 * 864e5;
   const curId = () => { const m = /[#&]l=(\d+)/.exec(location.hash); return m ? Number(m[1]) : null; };
-  const curTab = () => { const m = /[#&]t=(exp|community|unlock|class|library)/.exec(location.hash); return m ? m[1] : "learn"; };
+  const curTab = () => { const m = /[#&]t=(exp|community|unlock|class|library|benefits)/.exec(location.hash); return m ? m[1] : "learn"; };
   let offer = null;
   const spCtx = () => ({ sb, session, lang, login: doLogin, reload: () => load() });
   function doLogin() { try { sessionStorage.setItem("wc_after", "learn.html"); if (/^#(l=\d+|t=\w+)$/.test(location.hash)) sessionStorage.setItem("wc_lhash", location.hash); } catch (e) { } return sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.WC && WC.loginReturn ? WC.loginReturn("supreme") : location.href.split("#")[0] } }); }
@@ -267,8 +269,89 @@
     const chatOk = ok && /^https:\/\/[^\s"'<>]+$/i.test(chatUrl);
     const card = (ic, h, d, body, locked) => `<article class="ln-cm${locked ? " is-lk" : ""}"><span class="ln-cm-i">${ic}</span><h3>${esc(h)}${locked ? `<span class="ln-tag is-pro">${esc(t("pro"))}</span>` : ""}</h3><p>${esc(d)}</p>${body}</article>`;
     const forumB = ok ? `<a class="fm-btn fm-btn-gold" href="forum.html" data-flag="forum">${esc(t("cForumB"))}</a>` : unlockBtn("lkB");
-    const chatB = !ok ? unlockBtn("lkB") : chatOk ? `<a class="fm-btn fm-btn-gold" href="${esc(chatUrl)}" target="_blank" rel="noopener noreferrer" data-flag="chat">${esc(t("cChatB"))}</a>` : `<p class="ln-fine">${esc(t("cChatNone"))}</p>`;
-    return `<section class="ln-comm"><h2 class="ln-h2">${esc(t("cT"))}</h2><p class="ln-hp">${esc(t("cD"))}</p><div class="ln-cms">${card(ICON.forum, t("cForum"), t("cForumD"), forumB, !ok)}${card(ICON.chat, t("cChat"), t("cChatD"), chatB, !ok)}</div></section>`;
+    const ext = chatOk ? `<a class="fm-btn fm-btn-ghost" href="${esc(chatUrl)}" target="_blank" rel="noopener noreferrer" data-flag="chat">${esc(chat.st === "missing" ? t("cChatB") : t("chExt"))} ↗</a>` : "";
+    if (!ok || chat.st === "missing") {   // chưa có quyền, hoặc máy chủ chưa chạy v35: giữ cách cũ (link nhóm chat do ADMIN đặt)
+      const chatB = !ok ? unlockBtn("lkB") : chatOk ? ext : `<p class="ln-fine">${esc(t("cChatNone"))}</p>`;
+      return `<section class="ln-comm"><h2 class="ln-h2">${esc(t("cT"))}</h2><p class="ln-hp">${esc(t("cD"))}</p><div class="ln-cms">${card(ICON.forum, t("cForum"), t("cForumD"), forumB, !ok)}${card(ICON.chat, t("cChat"), t("cChatD"), chatB, !ok)}</div></section>`;
+    }
+    return `<section class="ln-comm"><h2 class="ln-h2">${esc(t("cT"))}</h2><p class="ln-hp">${esc(t("cD"))}</p>
+      <section class="ln-chat" aria-label="${esc(t("chT"))}"><header class="ln-chat-h"><span class="ln-cm-i">${ICON.chat}</span><div><h3>${esc(t("chT"))}</h3><p>${esc(t("chD"))}</p></div>${ext}</header>
+        <ol class="ln-chat-l" id="lnChatL" aria-live="polite"></ol>
+        <form class="ln-chat-f" data-chat><textarea name="body" rows="2" maxlength="2000" placeholder="${esc(t("chPh"))}" aria-label="${esc(t("chPh"))}"></textarea><button type="submit" class="fm-btn fm-btn-gold">${esc(t("chSend"))}</button></form>
+        <p class="ln-fine ln-chat-n" role="status"></p><p class="ln-fine">${esc(t("chRule"))}</p></section>
+      <div class="ln-cms">${card(ICON.forum, t("cForum"), t("cForumD"), forumB, false)}</div></section>`;
+  }
+  const chatTime = iso => { const d = new Date(iso), same = d.toDateString() === new Date().toDateString(); return d.toLocaleString(lang() === "vi" ? "vi-VN" : "en-GB", same ? { hour: "2-digit", minute: "2-digit" } : { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); };
+  function renderChat(stick) {
+    const l = document.getElementById("lnChatL"); if (!l) return;
+    const near = stick || l.scrollHeight - l.scrollTop - l.clientHeight < 80, me = session && session.user.id;
+    l.innerHTML = chat.st === "loading" || chat.st === "idle" ? `<li class="ln-chat-e">${esc(t("chLoad"))}</li>` : chat.st === "err" ? `<li class="ln-chat-e">${esc(t("chErr"))}</li>` : !chat.rows.length ? `<li class="ln-chat-e">${esc(t("chEmpty"))}</li>`
+      : chat.rows.map(m => `<li class="ln-msg${m.user_id === me ? " is-me" : ""}${m.is_staff ? " is-staff" : ""}"><i class="ln-msg-a" aria-hidden="true">${esc((m.author_name || "?").charAt(0).toUpperCase())}</i><div class="ln-msg-b"><p class="ln-msg-m"><b>${esc(m.author_name || "Member")}</b>${m.is_staff ? '<span class="ln-tag is-pro">ADMIN</span>' : ""}<time datetime="${esc(m.created_at)}">${esc(chatTime(m.created_at))}</time>${m.user_id === me || isAdm ? `<button type="button" class="ln-msg-x" data-cdel="${m.id}" aria-label="${esc(t("chDel"))}" title="${esc(t("chDel"))}">×</button>` : ""}</p><p class="ln-msg-t">${esc(m.body)}</p></div></li>`).join("");
+    if (near) l.scrollTop = l.scrollHeight;
+    const f = $("form[data-chat]", root); if (f && f.elements.body.value !== chat.draft) f.elements.body.value = chat.draft;
+    const n = $(".ln-chat-n", root); if (n) n.textContent = chat.note;
+  }
+  async function loadChat() {
+    if (!ok || !session || chat.st === "loading" || chat.st === "ready" || chat.st === "missing") return;
+    chat.st = "loading"; renderChat();
+    const r = await sb.from("chat_messages").select("id,user_id,author_name,is_staff,body,created_at").eq("room", "supreme").order("created_at", { ascending: false }).limit(80);
+    if (r.error) { const miss = r.error.code === "42P01" || r.error.code === "PGRST205" || /does not exist|schema cache/i.test(r.error.message || ""); chat.st = miss ? "missing" : "err"; if (miss) paint(); else renderChat(); return; }
+    chat.rows = (r.data || []).reverse(); chat.st = "ready"; renderChat(true);
+    if (!chat.ch && sb.channel) {
+      try {
+        chat.ch = sb.channel("ln-chat").on("postgres_changes", { event: "INSERT", schema: "public", table: "chat_messages", filter: "room=eq.supreme" }, p => { const m = p && p.new; if (!m || chat.rows.some(x => x.id === m.id)) return; chat.rows.push(m); chat.rows = chat.rows.slice(-200); renderChat(); })
+          .on("postgres_changes", { event: "DELETE", schema: "public", table: "chat_messages" }, p => { const id = p && p.old && p.old.id; if (!id) return; chat.rows = chat.rows.filter(x => x.id !== id); renderChat(); }).subscribe();
+      } catch (e) { chat.ch = null; }
+    }
+  }
+  async function sendChat(form) {
+    const body = form.elements.body.value.trim(); if (!body || chat.busy) return;
+    chat.busy = true; chat.note = ""; const btn = form.querySelector("button"); if (btn) btn.disabled = true;
+    const r = await sb.from("chat_messages").insert({ body }).select("id,user_id,author_name,is_staff,body,created_at").single();
+    chat.busy = false; if (btn) btn.disabled = false;
+    if (r.error) { chat.note = t("chFail") + (r.error.message || ""); renderChat(); return; }
+    chat.draft = ""; form.elements.body.value = ""; if (r.data && !chat.rows.some(x => x.id === r.data.id)) chat.rows.push(r.data); renderChat(true); form.elements.body.focus();
+  }
+  async function delChat(id) {
+    const r = await sb.from("chat_messages").delete().eq("id", id);
+    if (!r.error) { chat.rows = chat.rows.filter(x => x.id !== id); renderChat(); } else { chat.note = t("chFail") + (r.error.message || ""); renderChat(); }
+  }
+
+  /* ---------- QUYỀN LỢI CỦA TÔI: chỉ đọc dữ liệu thật (entitlements của chính mình, RLS) ---------- */
+  async function loadBen() {
+    if (!session || benSt === "loading" || benSt === "ready") return;
+    benSt = "loading";
+    try {
+      const [e, pm] = await Promise.all([sb.from("entitlements").select("product_id,tier,expires_at,created_at"), sb.rpc("partner_me").then(r => r, () => ({ error: 1 }))]);
+      if (e.error) throw e.error;
+      const rows = e.data || [], ids = [...new Set(rows.map(x => x.product_id))];
+      let names = {}; if (ids.length) { const pr = await sb.from("products").select("id,title_vi,title_en").in("id", ids); (pr && !pr.error && pr.data || []).forEach(x => { names[x.id] = x; }); }
+      ben = { rows, names, partner: pm && !pm.error && pm.data ? String(pm.data.status || "none") : "none" }; benSt = "ready";
+    } catch (err) { ben = null; benSt = "err"; }
+    if (curTab() === "benefits") paint();
+  }
+  function benefitsTab() {
+    const head = `<header class="ln-ch"><span class="ln-k">${esc(t("sbMemH"))}</span><h2 class="ln-h2">${esc(t("bT"))}</h2><p class="ln-hp">${esc(t("bD"))}</p></header>`;
+    if (!session) return `<section class="ln-ben">${head}<p class="ln-hp">${esc(t("bSign"))}</p>${signBtn()}</section>`;
+    if (benSt !== "ready") return `<section class="ln-ben">${head}<p class="ln-hp">${esc(benSt === "err" ? t("bErr") : t("bLoad"))}</p></section>`;
+    const vi = lang() === "vi", fmt = d => new Date(d).toLocaleDateString(vi ? "vi-VN" : "en-GB");
+    const ACAD = window.WC && WC.host && WC.host.prod ? "https://academy.wistonecapital.com/account.html" : "account.html";
+    const cards = ben.rows.map(r => {
+      const live = !r.expires_at || new Date(r.expires_at) > new Date(), left = r.expires_at ? Math.ceil((new Date(r.expires_at) - Date.now()) / 864e5) : null;
+      const sup = r.product_id === "plan-forum", aca = r.product_id === "plan-all", nm = ben.names[r.product_id];
+      const title = sup ? "WISTONE Supreme" : aca ? "WISTONE Academy" : nm ? (vi ? nm.title_vi : nm.title_en) : ({ "premium-co-ban": "Premium Files · " + (vi ? "Cơ bản" : "Essentials"), "premium-nang-cao": "Premium Files · " + (vi ? "Nâng cao" : "Advanced") }[r.product_id] || r.product_id);
+      const sub = sup ? "" : aca ? (t("bTier")[r.tier] || "") : t("bDoc");
+      const soon = live && left != null && left <= (sup ? 30 : 21);
+      const when = !r.expires_at ? t("bLife") : live ? fill(t("bUntil"), { d: fmt(r.expires_at), n: left }) : fill(t("bEnded"), { d: fmt(r.expires_at) });
+      const inc = sup ? t("bSup") : aca ? t("bAca") : [];
+      const use = sup ? `<a class="fm-btn fm-btn-gold" href="#t=class" data-tab="class">${esc(t("bUse"))}</a>` : `<a class="fm-btn ${live ? "fm-btn-gold" : "fm-btn-ghost"}" href="${esc(ACAD)}${aca || !/^premium-/.test(r.product_id) ? "" : "#premium-files"}">${esc(t("bUse"))}</a>`;
+      const renew = (!live || soon) ? (sup ? `<a class="fm-btn ${live ? "fm-btn-ghost" : "fm-btn-gold"}" href="#t=unlock" data-unlock>${esc(t("bRenew"))}</a>` : aca ? `<a class="fm-btn ${live ? "fm-btn-ghost" : "fm-btn-gold"}" href="${esc(ACAD)}">${esc(t("bRenew"))}</a>` : "") : "";
+      return { live, sup, aca, html: `<article class="ln-bc${live ? "" : " is-off"}${sup ? " is-sup" : ""}"><div class="ln-bc-h"><span class="ln-cm-i">${sup ? ICON.spark : aca ? BOOKI : ICON.stack}</span><div><h3>${esc(title)}</h3>${sub ? `<small>${esc(sub)}</small>` : ""}</div><span class="ln-tag ${live ? "is-pro" : ""}">${esc(live ? (soon ? t("bSoon") : t("bActive")) : t("bExp"))}</span></div><p class="ln-bc-w">${esc(when)}</p>${inc.length && live ? `<p class="ln-k">${esc(t("bInc"))}</p><ul class="ln-bc-i">${inc.map(x => `<li>${ICON.check}<span>${esc(x)}</span></li>`).join("")}</ul>` : ""}<div class="ln-bc-a">${live ? use : ""}${renew}</div></article>` };
+    }).sort((a, b) => (b.live - a.live) || (b.sup - a.sup) || (b.aca - a.aca));
+    const ps = ben.partner in t("bPart") ? ben.partner : "none";
+    const part = `<article class="ln-bc ln-bc-p"><div class="ln-bc-h"><span class="ln-cm-i">${ICON.forum}</span><div><h3>${esc(t("bPartT"))}</h3></div>${ps === "approved" ? `<span class="ln-tag is-pro">${esc(t("bActive"))}</span>` : ""}</div><p class="ln-bc-w">${esc(t("bPart")[ps])}</p><div class="ln-bc-a"><a class="fm-btn fm-btn-ghost" href="partner.html">${esc(ps === "none" ? t("bPartGo").none : t("bPartGo").other)}</a></div></article>`;
+    const empty = !cards.length ? `<div class="ln-bc ln-bc-e"><p class="ln-hp">${esc(t("bNone"))}</p><a class="fm-btn fm-btn-gold" href="#t=unlock" data-unlock>${esc(t("bSee"))}</a></div>` : "";
+    return `<section class="ln-ben">${head}<div class="ln-bcs">${empty}${cards.map(c => c.html).join("")}${part}</div></section>`;
   }
 
   const HOMEI = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
@@ -282,24 +365,28 @@
     const nm = userName(), mem = ok ? t("sbMem") : t("sbFree");
     return `<aside class="ln-sb" aria-label="${esc(t("title"))}"><div class="ln-sbb"><img src="img/logo-96.webp" alt="" width="26" height="40"><div><b>WISTONE</b><span>${esc(t("sbBrand"))}</span></div><button type="button" class="ln-sblang" data-act="lang" title="${esc(t("sbLang"))}">${GLOBEI}<span>${lang() === "vi" ? "EN" : "VI"}</span></button></div>
       <nav class="ln-sbn"><div class="ln-sbg">
-        ${it("#", HOMEI, t("sbHome"), cur === "learn", "", 'data-tab="learn"')}
-        ${it("#t=class", ICON.film, t("tLearn"), cur === "class", nt ? `<em class="ln-sbp">${esc(t("sbCont"))}</em>` : "", 'data-tab="class"')}</div>
+        ${it("#", HOMEI, t("sbHome"), cur === "learn", "", 'data-tab="learn"')}</div>
+        <p class="ln-sbh">${esc(t("sbLearnH"))}</p><div class="ln-sbg">
+        ${it("#t=class", ICON.film, t("tLearn"), cur === "class", nt ? `<em class="ln-sbp">${esc(t("sbCont"))}</em>` : "", 'data-tab="class"')}
+        ${it("#t=library", BOOKI, t("sbLib"), cur === "library", "", 'data-tab="library"')}</div>
         <p class="ln-sbh">${esc(t("sbCm"))}</p><div class="ln-sbg">
         ${it("forum.html", ICON.forum, t("sbForum"), false, "", 'data-flag="forum"')}
-        ${it("#t=community", ICON.chat, t("sbChat"), cur === "community", "", 'data-tab="community"')}
-        ${it("#t=library", BOOKI, t("sbLib"), cur === "library", "", 'data-tab="library"')}</div>
-        <p class="ln-sbh">${esc(t("sbComp"))}</p><div class="ln-sbg">
+        ${it("#t=community", ICON.chat, t("sbChat"), cur === "community", "", 'data-tab="community"')}</div>
+        ${session ? `<p class="ln-sbh">${esc(t("sbMemH"))}</p><div class="ln-sbg">
+        ${it("#t=benefits", ICON.stack, t("sbBen"), cur === "benefits", "", 'data-tab="benefits"')}</div>` : ""}
+        <p class="ln-sbh">${esc(t("sbGrowH"))}</p><div class="ln-sbg">
         ${it("#t=exp", ICON.spark, t("tExp"), cur === "exp", "", 'data-tab="exp"')}
+        ${it("partner.html", ICON.forum, t("sbPart"), false, "", 'data-flag="partner"')}
         ${it(ACAD_URL(), BACKI, t("sbSite"), false, "", 'data-site')}
         </div></nav>
       <div class="ln-sbf">${ok ? "" : `<a class="ln-sbup${cur === "unlock" ? " is-cur" : ""}" href="#t=unlock" data-unlock>${CROWN}<span>${esc(t("sbUp"))}</span></a>`}
-        ${session ? `<div class="ln-sbu"><button type="button" class="ln-sbme" data-act="profile" title="${esc(t("prof"))}">${PF() ? PF().avatarHtml(myPerson(), 40) : `<i>${esc(nm.charAt(0).toUpperCase())}</i>`}<div><b class="pf-name ${PF() ? PF().rank(myPerson()).cls : ""}">${esc(nm)}</b><span class="${ok ? "is-pro" : ""}">${isAdm ? "ADMIN" : esc(mem)}</span></div></button></div>${isAdm ? `<a class="ln-sba" href="admin.html#lessons">${esc(t("adm"))}</a>` : ""}` : `<button type="button" class="fm-btn fm-btn-gold ln-sbin" data-act="in">${esc(t("signIn"))}</button>`}</div></aside>`;
+        ${session ? `<div class="ln-sbrow"><div class="ln-sbu"><button type="button" class="ln-sbme" data-act="profile" title="${esc(t("prof"))}">${PF() ? PF().avatarHtml(myPerson(), 40) : `<i>${esc(nm.charAt(0).toUpperCase())}</i>`}<div><b class="pf-name ${PF() ? PF().rank(myPerson()).cls : ""}">${esc(nm)}</b><span class="${ok ? "is-pro" : ""}">${isAdm ? "ADMIN" : esc(mem)}</span></div></button></div><span class="ln-ntslot" data-nt-slot></span></div>${isAdm ? `<a class="ln-sba" href="admin.html#lessons">${esc(t("adm"))}</a>` : ""}` : `<button type="button" class="fm-btn fm-btn-gold ln-sbin" data-act="in">${esc(t("signIn"))}</button>`}</div></aside>`;
   }
   function shell(inner, cur) { return `<div class="ln-app">${sidebar(cur)}<div class="ln-am"><h1 class="fm-title ln-sr">${esc(t("title"))}</h1>${inner}</div></div>`; }
   function unlockTab() { return `<section class="ln-unlock" aria-label="${esc(t("sbUp"))}"><div id="spJoin"></div></section>`; }
   function homeView() {
     const cur = curTab();
-    return `<div class="fm-wrap ln-wrap">${bg()}${shell((cur === "exp" ? expTab() : cur === "community" ? commTab() : cur === "unlock" ? unlockTab() : cur === "class" ? classTab() : cur === "library" ? libraryTab() : learnTab()) + risk(), cur)}</div>`;
+    return `<div class="fm-wrap ln-wrap">${bg()}${shell((cur === "exp" ? expTab() : cur === "community" ? commTab() : cur === "unlock" ? unlockTab() : cur === "class" ? classTab() : cur === "library" ? libraryTab() : cur === "benefits" ? benefitsTab() : learnTab()) + risk(), cur)}</div>`;
   }
   function lessonView(l) {
     const lv = lessons.filter(x => x.level === l.level), i = lessons.findIndex(x => x.id === l.id), prev = lessons[i - 1], next = lessons[i + 1], d = isDone(l.id), watch = canWatch(l);
@@ -328,13 +415,15 @@
     document.documentElement.classList.toggle("ln-lockscroll", !!(modal && modal.join));
     if (modal && modal.join && window.WC && WC.supreme) WC.supreme.join(document.getElementById("spJoinM"), spCtx());
     if (!l && curTab() === "unlock" && window.WC && WC.supreme) WC.supreme.join(document.getElementById("spJoin"), spCtx());
+    if (!l && curTab() === "community") renderChat(true);
+    if (window.WC && WC.notify) WC.notify.remount();
     const c = $('[data-act="close"]', host); if (c && !(modal && modal.join && modal.focused)) { c.focus(); if (modal && modal.join) modal.focused = true; }
   }
 
   /* ---------- dữ liệu ---------- */
   async function load() {
     try {
-      const { data: s } = await sb.auth.getSession(); session = s && s.session; try { const h = sessionStorage.getItem("wc_lhash"); if (h) { sessionStorage.removeItem("wc_lhash"); if (session && (!location.hash || location.hash === "#")) history.replaceState(null, "", h); } } catch (e) { } ok = false; isAdm = false; prog = new Map(); chatUrl = "";
+      const { data: s } = await sb.auth.getSession(); session = s && s.session; try { const h = sessionStorage.getItem("wc_lhash"); if (h) { sessionStorage.removeItem("wc_lhash"); if (session && (!location.hash || location.hash === "#")) history.replaceState(null, "", h); } } catch (e) { } ok = false; isAdm = false; prog = new Map(); chatUrl = ""; benSt = "idle"; ben = null;
       if (session) {
         const [f, a, ms, , fx] = await Promise.all([sb.rpc("forum_ok"), sb.rpc("is_admin"), sb.rpc("my_supreme"), PF() ? PF().load(sb, session) : null, sb.rpc("my_forum_xp").then(r => r, () => ({ error: 1 }))]); ok = !f.error && f.data === true; isAdm = !a.error && a.data === true; forumXp = fx && !fx.error && Number.isFinite(+fx.data) ? Math.max(0, +fx.data | 0) : 0;
         try { if (window.WC && WC.own && !ms.error) { const m = ms.data; const live = m && m.plan && m.active !== false; WC.own.set(live ? { s: m.plan, se: m.lifetime ? 0 : new Date(m.expires_at).getTime() } : { s: "", se: -1 }); } } catch (e) { }
@@ -372,7 +461,9 @@
     clearInterval(gateTimer); gate = 0; flash = "";
     if (l) { await mediaFor(l); startGate(l); touch(l); }
     if (curTab() === "library") loadLib();
+    if (curTab() === "benefits") loadBen();
     paint();
+    if (!l && curTab() === "community") loadChat();
     if (l || curTab() !== "learn") window.scrollTo({ top: Math.max(0, root.offsetTop - 70), behavior: "smooth" });
   }
   async function touch(l) {   // ghi nhận "đã mở bài" để biết học tiếp ở đâu; lỗi ghi không chặn việc xem
@@ -403,6 +494,7 @@
       const ll = e.target.closest("[data-l]"), lk = ll && byId(Number(ll.dataset.l)), un = e.target.closest("[data-unlock]");
       if ((lk && !canWatch(lk)) || (un && !un.classList.contains("ln-sbup"))) { e.preventDefault(); modal = { join: true, title: lk ? lk.title : "" }; paint(); return; }
     }
+    const cd = e.target.closest("[data-cdel]"); if (cd) { delChat(Number(cd.dataset.cdel)); return; }
     if (act === "plans") { const pl = document.querySelector("#spJoinM #spPlans"); if (pl) pl.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     if (act === "demo") { const d = e.target.closest(".ln-demo"); if (d) d.classList.toggle("is-on"); return; }
     if (act === "in") doLogin();
@@ -417,6 +509,9 @@
   root.addEventListener("click", onClick); host.addEventListener("click", onClick);
   document.addEventListener("keydown", e => { if (e.key === "Escape" && modal) closeModal(); });
   window.addEventListener("hashchange", () => { if (state === "ready") route(); });
+  root.addEventListener("submit", e => { const f = e.target.closest("form[data-chat]"); if (f) { e.preventDefault(); sendChat(f); } });
+  root.addEventListener("input", e => { if (e.target.closest("form[data-chat]")) chat.draft = e.target.value; });
+  root.addEventListener("keydown", e => { const f = e.target.closest("form[data-chat]"); if (f && e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendChat(f); } });
   new MutationObserver(() => paint()).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   if (!configured) { paint(); return; }
   sb.auth.onAuthStateChange(ev => { if (ev === "SIGNED_IN" || ev === "SIGNED_OUT") load(); });
