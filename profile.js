@@ -130,7 +130,7 @@
     { const ob = host.querySelector("#pfOut"); let armed = 0;   // bấm 2 lần mới đăng xuất, tránh học viên lỡ tay thoát ra
       ob.addEventListener("click", async () => {
         if (!armed) { armed = setTimeout(() => { armed = 0; ob.classList.remove("is-armed"); ob.lastChild.textContent = T("out"); }, 4000); ob.classList.add("is-armed"); ob.lastChild.textContent = T("outSure"); return; }
-        clearTimeout(armed); ob.disabled = true; try { await sb.auth.signOut(); } catch (e) { } close(); location.reload(); }); }
+        clearTimeout(armed); ob.disabled = true; close(); if (window.WC && WC.logout) { WC.logout(sb); return; } try { await sb.auth.signOut(); } catch (e) { } location.reload(); }); }
     host.querySelector("#pfRm").addEventListener("click", () => { blob = null; removeAv = true; prev(); });
     host.querySelector("#pfFile").addEventListener("change", async e => {
       const f = e.target.files[0]; if (!f) return;

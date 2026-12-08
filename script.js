@@ -1016,3 +1016,16 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   const url = (SITE.links.community || "").trim(), a = $("#fsCommunity");
   if (a && /^https?:\/\//i.test(url)) { a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; }
 })();
+
+/* Sau khi đăng xuất (WC.logout chuyển về trang chủ kèm ?out=1): báo rõ đã đăng xuất, có nút đăng nhập lại, rồi bỏ ?out khỏi địa chỉ */
+(function () {
+  if (!/[?&]out=1/.test(location.search)) return;
+  try { history.replaceState(null, "", location.pathname + location.search.replace(/([?&])out=1&?/, "$1").replace(/[?&]$/, "") + location.hash); } catch (e) { }
+  const vi = document.documentElement.lang === "vi";
+  const acad = window.WC && WC.host && WC.host.areaUrl ? WC.host.areaUrl("academy") : "account.html";
+  const n = document.createElement("div"); n.className = "wc-out"; n.setAttribute("role", "status");
+  n.innerHTML = `<span>${vi ? "Bạn đã đăng xuất an toàn." : "You have been signed out safely."}</span><a href="${acad}">${vi ? "Đăng nhập lại" : "Sign in again"}</a><button type="button" aria-label="${vi ? "Đóng" : "Close"}">×</button>`;
+  n.querySelector("button").addEventListener("click", () => n.remove());
+  const put = () => { document.body.appendChild(n); setTimeout(() => n.remove(), 9000); };
+  if (document.body) put(); else document.addEventListener("DOMContentLoaded", put);
+})();

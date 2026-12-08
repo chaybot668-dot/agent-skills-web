@@ -407,7 +407,7 @@
     if (act === "demo") { const d = e.target.closest(".ln-demo"); if (d) d.classList.toggle("is-on"); return; }
     if (act === "in") doLogin();
     else if (act === "profile") { if (PF()) PF().edit(); }
-    else if (act === "out") sb.auth.signOut();
+    else if (act === "out") (window.WC && WC.logout ? WC.logout(sb) : sb.auth.signOut());
     else if (act === "done") toggleDone();
     else if (act === "close") closeModal();
     else if (e.target.matches("[data-modal]")) closeModal();

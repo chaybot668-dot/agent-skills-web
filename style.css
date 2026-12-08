@@ -3033,3 +3033,7 @@ html[data-theme=light] .vc-hint b{filter:brightness(.72)}
 .mb-go.is-next .mb-go-ey{margin:0 0 12px}
 .mb-go.is-next .mb-go-c{box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent),0 18px 50px -24px color-mix(in srgb,var(--accent) 60%,transparent)}
 .mb-card-a:has(.mb-upg + .mb-buy){flex-wrap:wrap;justify-content:flex-start}.mb-card-a .mb-upg + .mb-buy{font-size:.86rem}
+.wc-out{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:14px;padding:12px 14px 12px 18px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--heading);box-shadow:0 18px 40px -18px rgba(0,0,0,.45);font-size:.92rem;max-width:calc(100% - 32px)}
+.wc-out a{font-weight:600;color:var(--accent);white-space:nowrap}
+.wc-out button{border:0;background:none;color:inherit;font-size:1.2rem;cursor:pointer;line-height:1}
+.acv-err{display:grid;gap:12px;justify-items:center;text-align:center}.acv-err small{opacity:.7;word-break:break-all}
