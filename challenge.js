@@ -16,11 +16,13 @@
     guest: "Đăng nhập để làm bài kiểm tra, lưu tiến độ và nhận quà. Đọc thử thì không cần đăng nhập.", login: "Đăng nhập bằng Google",
     nextT: "Còn {n} tài liệu nữa để nhận {a}", nextGo: "Học tiếp", nextDoc: "Gợi ý: {t}", cap: "Hôm nay bạn đã hoàn thành đủ {n} tài liệu. Quay lại ngày mai để đi tiếp nhé.",
     ready: "Bạn đã đủ mốc. Bấm “Nhận voucher” để lấy mã.", done: "Bạn đã chinh phục cả hai mốc. Cảm ơn bạn đã học cùng WISTONE.",
-    rules: "Chỉ tính khi vượt bài kiểm tra (đúng từ {p}%, đề mới mỗi lần làm) · tối đa {c} tài liệu/ngày · mỗi mã dùng 1 lần, hạn {d} ngày, áp dụng khi thanh toán bằng VND.",
+    rules: "Chỉ tính khi vượt bài kiểm tra (đúng từ {p}%, đề mới mỗi lần làm) · tối đa {c} tài liệu/ngày · mỗi mã dùng 1 lần, hạn {d} ngày kể từ lúc nhận, áp dụng khi thanh toán bằng VND.",
     share: "Chia sẻ cho bạn bè", shareD: "Trở thành đối tác: bạn bè được giảm giá, bạn nhận hoa hồng 10–30%.",
     toastOk: "+1 tài liệu · {n}/{m}", toastT1: "Còn {k} tài liệu để nhận {a}", toastReady: "Đủ mốc! Mở thử thách để nhận voucher {a}", toastGuest: "Đăng nhập để làm bài kiểm tra và tính vào thử thách.",
     toastFast: "Đọc chậm lại một chút nhé: tài liệu này chưa được tính.", toastCap: "Hôm nay đã đủ {n} tài liệu. Ngày mai tính tiếp.", view: "Xem thử thách", closed: "Thử thách đang tạm dừng.",
     err: "Chưa nhận được mã, hãy thử lại sau ít phút.",
+    cdK: "Mã hết hạn sau", warnT: "Sắp hết hạn, dùng sớm nhé", hotT: "Hết hạn trong 24 giờ tới", endAt: "Hạn cuối {d}", units: "ngày|giờ|phút|giây", dd: "{n} ngày",
+    dockK: "Voucher của bạn", dockUse: "Dùng ngay", dockMin: "Thu nhỏ", dockOpen: "Mở voucher {a}, {t}", hint: "Mã của bạn còn hạn", chipL: "còn",
   };
   const EN = {
     k: "Knowledge challenge", h: "Study free documents, pass the quiz, earn a voucher up to {a}",
@@ -30,11 +32,13 @@
     guest: "Sign in to take the quizzes, save progress and claim rewards. Reading needs no account.", login: "Sign in with Google",
     nextT: "{n} more to unlock {a}", nextGo: "Keep learning", nextDoc: "Suggested: {t}", cap: "You have read {n} documents today. Come back tomorrow to continue.",
     ready: "Milestone reached. Tap “Claim voucher” to get your code.", done: "You completed both milestones. Thanks for learning with WISTONE.",
-    rules: "Counts only when you pass the quiz ({p}% or more, new questions every try) · up to {c} per day · each code works once, valid {d} days, for VND payments.",
+    rules: "Counts only when you pass the quiz ({p}% or more, new questions every try) · up to {c} per day · each code works once, valid {d} days from claiming, for VND payments.",
     share: "Share with friends", shareD: "Become a partner: friends get a discount, you earn 10–30% commission.",
     toastOk: "+1 document · {n}/{m}", toastT1: "{k} more for {a}", toastReady: "Milestone reached! Open the challenge to claim {a}", toastGuest: "Sign in to take the quiz and count it toward the challenge.",
     toastFast: "Slow down a little: this one did not count yet.", toastCap: "{n} documents today. More tomorrow.", view: "View challenge", closed: "The challenge is paused.",
     err: "Could not create the code, please try again shortly.",
+    cdK: "Code expires in", warnT: "Expiring soon, use it early", hotT: "Expires within 24 hours", endAt: "Valid until {d}", units: "days|hrs|min|sec", dd: "{n}d",
+    dockK: "Your voucher", dockUse: "Use now", dockMin: "Minimize", dockOpen: "Open voucher {a}, {t}", hint: "Your code is valid for", chipL: "left",
   };
   const T = k => (lang() === "vi" ? VI : EN)[k] || VI[k] || k;
   const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => (o[k] != null ? o[k] : ""));
@@ -62,7 +66,7 @@
     try { const r = await fetch(URL0 + "/rest/v1/challenge_settings?id=eq.1&select=*", { headers: { apikey: KEY, Authorization: "Bearer " + KEY } }); const a = r.ok ? await r.json() : null; if (a && a[0]) settings = Object.assign({}, DEF, a[0]); else if (!r.ok) state = "off"; } catch (e) { }
   }
   async function refresh() {
-    if (!document.querySelector("[data-challenge]") && !W.lib) return;
+    if (!document.querySelector("[data-challenge]") && !W.lib && !session()) return;   // trang khác: chỉ cần khi đã đăng nhập (thẻ voucher nổi)
     if (refreshing) return; refreshing = true;
     try { await doRefresh(); } finally { refreshing = false; }
   }
@@ -81,6 +85,88 @@
   /* ---------- vẽ khung thử thách ---------- */
   const count = () => (state === "user" && me ? (me.reads || []).length : 0);   // chỉ tài liệu đã vượt bài kiểm tra mới được tính
   const reward = t => (me && me.rewards || []).find(x => x.tier === t);
+  /* ---------- VOUCHER: đồng hồ đếm ngược theo ĐÚNG hạn do máy chủ ghi (expires_at = lúc nhận + valid_days ngày).
+     Không có hạn giả: hết giờ là mã hết hiệu lực thật (create-payment từ chối mã quá hạn). ---------- */
+  const DAY = 864e5, p2 = n => String(n).padStart(2, "0");
+  const endOf = r => new Date(r.expires_at).getTime();
+  const live = () => ((state === "user" && me && me.rewards) || []).filter(r => !r.used && endOf(r) > Date.now());
+  const byCode = c => ((state === "user" && me && me.rewards) || []).find(r => r.code === c);
+  const parts = ms => { ms = Math.max(0, ms); return { d: Math.floor(ms / DAY), h: Math.floor(ms % DAY / 36e5), m: Math.floor(ms % 36e5 / 6e4), s: Math.floor(ms % 6e4 / 1e3) }; };
+  const lvl = ms => (ms <= DAY ? "hot" : ms <= 7 * DAY ? "warn" : "calm");
+  const lvlK = l => T(l === "hot" ? "hotT" : l === "warn" ? "warnT" : "cdK");
+  const pct = ms => Math.max(2, Math.min(100, ms / ((settings.valid_days || 30) * DAY) * 100));
+  const short = ms => { const p = parts(ms); return (p.d ? fill(T("dd"), { n: p.d }) + " " : "") + p2(p.h) + ":" + p2(p.m) + ":" + p2(p.s); };
+  const fmtEnd = ms => new Date(ms).toLocaleString(lang() === "vi" ? "vi-VN" : "en-GB", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric" });
+  const kAmt = n => (n >= 1e6 ? (n / 1e6).toLocaleString("vi-VN", { maximumFractionDigits: 1 }) + "TR" : Math.round(n / 1e3) + "K");
+  function cdBig(r) {
+    const end = endOf(r), left = end - Date.now(), p = parts(left), l = lvl(left), U = T("units").split("|");
+    return `<div class="vcd is-${l}" data-vc-cd="${end}">
+      <div class="vcd-top"><span class="vcd-k" data-vk>${esc(lvlK(l))}</span><span class="vcd-end">${esc(fill(T("endAt"), { d: fmtEnd(end) }))}</span></div>
+      <div class="vcd-clock" aria-hidden="true">${["d", "h", "m", "s"].map((k, i) => `<span class="vcd-u"><b data-u="${k}">${k === "d" ? p.d : p2(p[k])}</b><i>${esc(U[i])}</i></span>`).join("")}</div>
+      <div class="vcd-bar" aria-hidden="true"><i style="width:${pct(left)}%"></i></div>
+      <span class="sr-only">${esc(fill(T("endAt"), { d: fmtEnd(end) }))}</span></div>`;
+  }
+  /* Ô gợi ý trong khung thanh toán: members.js / supreme.js chỉ cần vẽ <span class="vc-hint" data-vc-code="MÃ"></span> */
+  function fillHints() {
+    document.querySelectorAll(".vc-hint[data-vc-code]").forEach(el => {
+      if (el.dataset.vcOn) return;
+      const r = byCode(el.dataset.vcCode); if (!r || r.used || endOf(r) <= Date.now()) return;
+      const end = endOf(r), l = lvl(end - Date.now());
+      el.dataset.vcOn = "1"; el.className = "vc-hint is-" + l;
+      el.innerHTML = `${CLOCK}<span>${esc(T("hint"))}</span> <b data-vc-cd="${end}" data-u="t">${esc(short(end - Date.now()))}</b><small>${esc(fill(T("endAt"), { d: fmtEnd(end) }))}</small>`;
+    });
+  }
+  /* Thẻ voucher nổi: chỉ hiện khi bạn có mã còn hạn chưa dùng. Tự ẩn khi đang thấy chính mã đó (ô thử thách, ô thanh toán) hoặc khi có hộp thoại khác. */
+  const DK = "wc_vdock";
+  const ss = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { } } };
+  let dockEl = null, dockKey = "";
+  function dock() {
+    const L = live().sort((a, b) => endOf(a) - endOf(b)), r = L[0];
+    if (!r) { if (dockEl) { dockEl.remove(); dockEl = null; dockKey = ""; } return; }
+    const pref = ss.get(DK), L0 = lvl(endOf(r) - Date.now()), mini = pref ? pref === "min" : (L0 === "calm" || window.innerWidth < 640), key = r.code + "|" + mini + "|" + lang() + "|" + L0;   // mặc định thu gọn; máy tính tự mở khi mã còn dưới 7 ngày
+    if (!dockEl) { dockEl = document.createElement("aside"); dockEl.className = "vdock"; dockEl.setAttribute("aria-label", T("dockK")); document.body.appendChild(dockEl); requestAnimationFrame(() => requestAnimationFrame(() => dockEl && dockEl.classList.add("on"))); }
+    if (key !== dockKey) {
+      dockKey = key; dockEl.classList.toggle("is-mini", mini); dockEl.classList.toggle("is-warn", L0 === "warn"); dockEl.classList.toggle("is-hot", L0 === "hot"); dockEl.setAttribute("aria-label", T("dockK"));
+      const left = endOf(r) - Date.now();
+      dockEl.innerHTML = mini
+        ? `<button type="button" class="vdock-chip" data-vd="open" aria-label="${esc(fill(T("dockOpen"), { a: vnd(r.amount), t: fill(T("endAt"), { d: fmtEnd(endOf(r)) }) }))}">${GIFT}<b>${esc(kAmt(r.amount))}</b><small aria-hidden="true">${esc(T("chipL"))}</small><span data-vc-cd="${endOf(r)}" data-u="t" aria-hidden="true">${esc(short(left))}</span></button>`
+        : `<button type="button" class="vdock-x" data-vd="min" aria-label="${esc(T("dockMin"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+           <div class="vdock-h"><span class="vdock-i">${GIFT}</span><div><span class="vdock-k">${esc(T("dockK"))}</span><b class="vdock-amt">${esc(vnd(r.amount))}</b><small>${esc(fill(T("forMin"), { m: vnd(r.min_amount) }))}</small></div></div>
+           ${cdBig(r)}
+           <div class="vdock-a"><code>${esc(r.code)}</code><a class="btn btn-primary btn-sm" href="${esc(useUrl(r.tier, r.code))}">${esc(T("dockUse"))}${ARR}</a></div>`;
+    }
+    // ẩn khi đang thấy chính mã này trên trang, hoặc có lớp phủ/thông báo khác chiếm chỗ
+    const seen = [...document.querySelectorAll(".vc-hint[data-vc-code], [data-ch-copy]")].some(el => {
+      if ((el.dataset.vcCode || el.dataset.chCopy) !== r.code) return false;
+      const b = el.getBoundingClientRect(); return b.width > 0 && b.bottom > 0 && b.top < window.innerHeight;
+    });
+    const busy = !!document.querySelector(".jy-nudge.on, .ch-toast.on, .libr:not([hidden]), .acv:not([hidden]), .py-ov.is-in, .jy.on, .ln-modal, .pf-modal");
+    dockEl.classList.toggle("is-away", seen || busy);
+    const bar = document.querySelector(".lp-sticky.is-on"); dockEl.style.setProperty("--vd-b", bar && bar.offsetHeight ? bar.offsetHeight + 12 + "px" : "0px");
+  }
+  function tick() {
+    if (document.hidden) return;
+    const now = Date.now(); let gone = false;
+    document.querySelectorAll("[data-vc-cd]").forEach(el => {
+      const left = Number(el.dataset.vcCd) - now;
+      if (left <= 0) { gone = true; return; }
+      if (el.dataset.u === "t") { const v = short(left); if (el.textContent !== v) el.textContent = v; return; }
+      const p = parts(left), l = lvl(left);
+      if (!el.classList.contains("is-" + l)) { el.className = "vcd is-" + l; const k = el.querySelector("[data-vk]"); if (k) k.textContent = lvlK(l); }
+      el.querySelectorAll("b[data-u]").forEach(b => { const v = b.dataset.u === "d" ? String(p.d) : p2(p[b.dataset.u]); if (b.textContent !== v) { b.textContent = v; b.classList.remove("tk"); void b.offsetWidth; b.classList.add("tk"); } });
+      const i = el.querySelector(".vcd-bar i"); if (i) i.style.width = pct(left) + "%";
+    });
+    if (gone) { dockKey = ""; paint(); return; }
+    fillHints(); dock();
+  }
+  let tickT = 0;
+  function clock() { const on = live().length > 0; if (on && !tickT) tickT = setInterval(tick, 1000); else if (!on && tickT) { clearInterval(tickT); tickT = 0; } fillHints(); dock(); }
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-vd]"); if (!b) return;
+    ss.set(DK, b.dataset.vd === "min" ? "min" : "open"); dockKey = ""; dock();
+    const f = dockEl && dockEl.querySelector(b.dataset.vd === "min" ? ".vdock-chip" : ".vdock-x"); if (f) f.focus();
+  });
+  window.addEventListener("scroll", () => { if (dockEl) { clearTimeout(dockEl._t); dockEl._t = setTimeout(dock, 120); } }, { passive: true });
   function tile(t) {
     const S = settings, need = t === 1 ? S.t1_reads : S.t2_reads, amt = t === 1 ? S.t1_amount : S.t2_amount, mn = t === 1 ? S.t1_min : S.t2_min, n = count(), r = reward(t);
     let act = "";
@@ -89,7 +175,7 @@
       act = r.used ? `<span class="ch-tag is-used">${esc(T("used"))}</span>`
         : gone ? `<span class="ch-tag">${esc(T("expired"))}</span>`
         : `<div class="ch-code"><code>${esc(r.code)}</code><button type="button" class="ch-mini" data-ch-copy="${esc(r.code)}">${esc(copied === r.code ? T("copied") : T("copy"))}</button></div>
-           <a class="btn btn-primary btn-sm ch-use" href="${esc(useUrl(t, r.code))}">${esc(T("use"))}</a><small class="ch-exp">${esc(fill(T("exp"), { d: ex.toLocaleDateString(lang() === "vi" ? "vi-VN" : "en-US") }))}</small>`;
+           <a class="btn btn-primary btn-sm ch-use" href="${esc(useUrl(t, r.code))}">${esc(T("use"))}</a>${cdBig(r)}`;
     } else if (state === "user" && n >= need) act = `<button type="button" class="btn btn-primary btn-sm ch-claim" data-ch-claim="${t}"${busyTier ? " disabled" : ""}>${esc(busyTier === t ? T("claiming") : T("claim"))}</button>`;
     else act = `<span class="ch-tag">${esc(n >= need ? T("ready").split(".")[0] : fill(T("left"), { n: Math.max(0, need - n) }))}</span>`;
     return `<div class="ch-tile${t === 2 ? " is-top" : ""}${r ? " is-got" : n >= need ? " is-ready" : ""}"><span class="ch-tn">${esc(T(t === 1 ? "t1n" : "t2n"))}</span>
@@ -124,9 +210,12 @@
   const G = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 01-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0012 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 010-4.6V6.6h-4a12 12 0 000 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 001.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>';
   const ARR = '<svg class="ch-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const TROPHY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/></svg>';
+  const GIFT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>';
+  const CLOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>';
   const SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a3 3 0 100-6 3 3 0 000 6zM6 15a3 3 0 100-6 3 3 0 000 6zM18 22a3 3 0 100-6 3 3 0 000 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
   function paint() {
     document.querySelectorAll("[data-challenge]").forEach(el => { el.innerHTML = html(); el.dataset.chDone = "1"; });
+    dockKey = ""; clock();
     try { document.dispatchEvent(new CustomEvent("wc:challenge")); } catch (e) { }   // thư viện đánh dấu tài liệu đã hoàn thành
   }
 
@@ -181,7 +270,7 @@
   const user = () => state === "user";
 
   W.challenge = { read, refresh, html, get settings() { return settings; }, count, quiz, done, today, user, toast };
-  new MutationObserver(() => { if ([...document.querySelectorAll("[data-challenge]")].some(el => !el.dataset.chDone)) { if (state === "idle") refresh(); else paint(); } })
+  new MutationObserver(() => { if (document.querySelector(".vc-hint[data-vc-code]:not([data-vc-on])")) fillHints(); if ([...document.querySelectorAll("[data-challenge]")].some(el => !el.dataset.chDone)) { if (state === "idle") refresh(); else paint(); } })
     .observe(document.documentElement, { childList: true, subtree: true });
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", refresh); else refresh();

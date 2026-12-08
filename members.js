@@ -420,7 +420,7 @@
       ? `<span class="mb-vch-chip"><span>${esc(t("vchLabel"))}</span><code>${esc(vch.applied)}</code><button type="button" id="mbVchX">${esc(t("vchRemove"))}</button></span>`
       : `<label class="mb-vch-t" id="mbVchT" for="mbVc">${esc(t("vchAsk"))}</label>
          <form class="mb-vch-f" id="mbVchF" novalidate><input id="mbVc" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="${esc(t("vchPh"))}"><button type="submit" class="btn btn-ghost"${vch.busy ? " disabled" : ""}>${esc(t("vchApply"))}</button></form>`}
-      <p class="mb-vch-m${vch.kind ? " is-" + vch.kind : ""}" role="status" aria-live="polite">${esc(vch.msg)}</p></div>` : "";
+      <p class="mb-vch-m${vch.kind ? " is-" + vch.kind : ""}" role="status" aria-live="polite">${esc(vch.msg)}</p>${vch.applied ? `<span class="vc-hint" data-vc-code="${esc(vch.applied)}"></span>` : ""}</div>` : "";
     return `<section class="mb-sec mb-up" id="mbPlans">
       <p class="eyebrow">${esc(t("upEy"))}</p>
       <h2 class="mb-h2 mb-up-h">${esc(fill(t("upH"), { x: fday() }))}</h2><p class="mb-lead2">${esc(t("upLead"))}</p>
