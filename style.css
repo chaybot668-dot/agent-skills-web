@@ -3037,3 +3037,12 @@ html[data-theme=light] .vc-hint b{filter:brightness(.72)}
 .wc-out a{font-weight:600;color:var(--accent);white-space:nowrap}
 .wc-out button{border:0;background:none;color:inherit;font-size:1.2rem;cursor:pointer;line-height:1}
 .acv-err{display:grid;gap:12px;justify-items:center;text-align:center}.acv-err small{opacity:.7;word-break:break-all}
+
+.nav-login{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;color:var(--heading);font-weight:600;font-size:.86rem;white-space:nowrap;text-decoration:none}
+.nav-login:hover,.nav-login:focus-visible{border-color:var(--accent)}
+.menu-login{display:none}
+@media(max-width:900px){.nav-end .nav-login{display:none}.menu-login{display:block}}
+
+/* huy hiệu số thông báo mới */
+[data-acct][data-unread]::after,#menu .menu-sup[data-unread]::after{content:attr(data-unread);position:absolute;top:-8px;right:-10px;min-width:18px;height:18px;width:auto;padding:0 5px;border-radius:999px;background:#e5484d;color:#fff;font:700 11px/18px system-ui,sans-serif;text-align:center;border:2px solid var(--bg,#08090A);box-shadow:none}
+#menu .menu-sup[data-unread]{position:relative}

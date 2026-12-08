@@ -136,10 +136,15 @@ const I18N = {
     const acad = PROD ? "https://academy.wistonecapital.com/account.html" : "account.html";
     $$(".nav-cta, .menu-cta").forEach(a => a.setAttribute("href", acad));
   }
+  if (!signedIn && !/(^|\/)account\.html$/.test(location.pathname)) {   // khách chưa đăng nhập: luôn có nút Đăng nhập rõ ràng (mở khu học viên, nơi có nút Google)
+    const mk = cls => { const a = document.createElement("a"); a.href = "account.html"; a.className = cls; a.setAttribute("data-i18n", ""); a.dataset.vi = "Đăng nhập"; a.dataset.en = "Sign in"; a.textContent = I18N.lang === "vi" ? "Đăng nhập" : "Sign in"; return a; };
+    $$(".nav-cta").forEach(c => { if (!c.parentNode.querySelector(".nav-login")) c.parentNode.insertBefore(mk("nav-login"), c); });
+    $$(".menu-cta").forEach(c => { if (!c.parentNode.querySelector(".menu-login")) c.parentNode.insertBefore(mk("menu-login"), c); });
+  }
   if (!signedIn) return;
   $$("[data-acct]").forEach(a => { a.dataset.vi = "Tài khoản"; a.dataset.en = "Account"; a.innerHTML = I18N.lang === "vi" ? "Tài khoản" : "Account"; });
   try {
-    const tk = localStorage.getItem("wc_tier"), un = Number(localStorage.getItem("wc_fm_unread") || 0);
+    const tk = localStorage.getItem("wc_tier"), un = Number((window.WC && WC.own && WC.own.get().n) || localStorage.getItem("wc_fm_unread") || 0);
     if (/^(m3|m6|y1|admin)$/.test(tk || "")) $$("[data-acct]").forEach(a => { a.dataset.tier = tk; if (tk === "admin") { a.dataset.vi = "ADMIN"; a.dataset.en = "ADMIN"; a.textContent = "ADMIN"; } });
     if (un > 0) $$("[data-acct]").forEach(a => { a.dataset.unread = String(un); });
   } catch { }   // hạng thành viên (do trang tài khoản lưu) chỉ để tô màu nút
@@ -1027,5 +1032,12 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   n.innerHTML = `<span>${vi ? "Bạn đã đăng xuất an toàn." : "You have been signed out safely."}</span><a href="${acad}">${vi ? "Đăng nhập lại" : "Sign in again"}</a><button type="button" aria-label="${vi ? "Đóng" : "Close"}">×</button>`;
   n.querySelector("button").addEventListener("click", () => n.remove());
   const put = () => { document.body.appendChild(n); setTimeout(() => n.remove(), 9000); };
+  if (document.body) put(); else document.addEventListener("DOMContentLoaded", put);
+})();
+
+/* Số thông báo mới (bài mới trong Lounge + lượt nhắc tên): hiện trên nút Tài khoản và mục Supreme của menu */
+(function () {
+  const n = Math.min(99, Number((window.WC && WC.own && WC.own.get().n) || 0) || 0); if (!n) return;
+  const put = () => document.querySelectorAll("[data-acct], #menu .menu-sup").forEach(a => { a.dataset.unread = String(n); a.setAttribute("aria-description", n + (document.documentElement.lang === "vi" ? " thông báo mới" : " new notifications")); });
   if (document.body) put(); else document.addEventListener("DOMContentLoaded", put);
 })();

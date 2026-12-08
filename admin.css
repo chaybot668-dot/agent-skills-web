@@ -147,3 +147,6 @@ body.ad-app{--ag:#e9b44c;--ag2:#f6d98a;--ab:#0a0909;--ab2:#110f0b;--ab3:#17130d;
 .ad-t input:not([type=checkbox]){padding:8px 10px;border-radius:8px;border:1px solid rgba(239,230,214,.18);background:rgba(0,0,0,.35);color:inherit;font:inherit;font-size:.85rem}
 .ad-bill{display:flex;flex-direction:column;gap:4px;margin-top:6px;font-size:.74rem;color:var(--td,#9a948a);cursor:pointer}
 .ad-bill input[type=file]{font-size:.74rem;max-width:180px}
+
+.ad-tab{position:relative}.ad-new{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#e5484d;color:#fff;font:700 11px/20px system-ui,sans-serif;text-align:center}
+.ad-rate{display:inline-flex;gap:6px;align-items:center}.ad-rate input{width:84px}

@@ -344,7 +344,7 @@
       if (session) jobs.push(sb.from("supreme_progress").select("lesson_id,done,opened_at"));
       if (ok) jobs.push(sb.from("supreme_settings").select("value").eq("key", "chat_url").maybeSingle());
       const [ls, ps, cs] = await Promise.all(jobs);
-      if (ls.error) throw ls.error; lessons = ls.data || [];
+      if (ls.error && session) throw ls.error; lessons = (!ls.error && ls.data) || [];   // khách chưa đăng nhập: máy chủ không cho đọc danh sách bài, hiện bài mẫu + nút đăng nhập thay vì báo lỗi
       sampleMode = !lessons.length; if (sampleMode) lessons = SAMPLE_LESSONS.map(x => ({ ...x }));
       if (session) prog = new Map(((ps && ps.data) || []).map(p => [p.lesson_id, p]));
       if (ok && cs && cs.data) chatUrl = String(cs.data.value || "");
