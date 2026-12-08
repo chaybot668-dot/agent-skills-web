@@ -95,7 +95,7 @@
       search: "Tìm theo tên hoặc nội dung", all: "Tất cả", shown: "Hiển thị", of: "trên", docs: "tài liệu", none: "Không có tài liệu phù hợp.",
       empty: "Chưa có tài liệu nào được mở bán. Vui lòng quay lại sau.",
       read: "Đọc ngay", buy: "Mua", soon: "Sắp mở", sample: "MẪU", sampleNote: "Đây là tài liệu MẪU để xem trước giao diện, chưa bán và chưa có nội dung thật.",
-      pages: "trang", until: "Hết hạn", plansH: "Mua lẻ hay theo gói", plansLead: "Chọn cách phù hợp với cách bạn học. Giá dưới đây là giá mẫu.",
+      pages: "trang", lessons: "bài học", webDoc: "đọc trên web", until: "Hết hạn", plansH: "Mua lẻ hay theo gói", plansLead: "Chọn cách phù hợp với cách bạn học. Giá dưới đây là giá mẫu.",
       pickPlan: "Chọn gói", onetime: "Một lần", per3: "3 tháng", per12: "12 tháng", plPerks1: "Chọn từng tài liệu", plPerks2: "Mở nhiều tài liệu", plPerks3: "Tiết kiệm nhất",
       afterPay: "Sau khi thanh toán, quyền xem được mở cho đúng email Google bạn đăng nhập (có thể mất đến vài giờ). Hãy dùng cùng email khi mua.",
       loadErr: "Không tải được dữ liệu. Vui lòng thử lại.", openErr: "Không mở được tài liệu. Có thể bạn chưa có quyền xem hoặc quyền đã hết hạn.",
@@ -123,7 +123,7 @@
       search: "Search by title or topic", all: "All", shown: "Showing", of: "of", docs: "documents", none: "No matching documents.",
       empty: "No documents are on sale yet. Please check back soon.",
       read: "Read now", buy: "Buy", soon: "Coming soon", sample: "SAMPLE", sampleNote: "This is a SAMPLE document to preview the layout; it is not for sale and has no real content yet.",
-      pages: "pages", until: "Expires", plansH: "Single purchase or a plan", plansLead: "Choose what fits how you learn. The prices below are sample prices.",
+      pages: "pages", lessons: "lessons", webDoc: "web reader", until: "Expires", plansH: "Single purchase or a plan", plansLead: "Choose what fits how you learn. The prices below are sample prices.",
       pickPlan: "Choose plan", onetime: "One time", per3: "3 months", per12: "12 months", plPerks1: "Pick each document", plPerks2: "Unlock more documents", plPerks3: "Best value",
       afterPay: "After payment, access is granted to the Google email you sign in with (it can take up to a few hours). Please use the same email when you buy.",
       loadErr: "Could not load data. Please try again.", openErr: "Could not open the document. You may not have access, or access may have expired.",
@@ -164,6 +164,9 @@
     return lang() === "vi" ? Number(v).toLocaleString("vi-VN") + " đ" : "$" + Number(v).toLocaleString("en-US");
   };
   const fmtDate = d => new Date(d).toLocaleDateString(lang() === "vi" ? "vi-VN" : "en-US", { year: "numeric", month: "short", day: "numeric" });
+  /* Ảnh bìa cho thẻ sản phẩm (tài liệu web Premium Files); sản phẩm khác dùng biểu tượng theo nhóm */
+  let deepDone = false;
+  const PF_COVER = { "premium-co-ban": "img/pf/co-ban-cover.webp", "premium-nang-cao": "img/pf/nang-cao-cover.webp" };
   const ICON = {
     foundation: '<path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/>',
     strategy: '<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/>',
@@ -481,9 +484,10 @@
     else if (ppOn() && lang() === "en" && Number(p.price_usd) > 0) action = `<button type="button" class="btn btn-primary mb-buy" data-pp="prod:${esc(p.id)}">${esc(t("buy"))}</button>`;
     else action = `<button type="button" class="btn btn-ghost" disabled>${esc(t(payOn() && lang() !== "vi" ? "intlSoon" : "soon"))}</button>`;
     const lvl = p.level && LEVELS[p.level] ? LEVELS[p.level][lang()] : "";
-    return `<article class="mb-card${has ? " is-owned" : ""}">
-      <div class="mb-cover" aria-hidden="true"><svg viewBox="0 0 24 24">${ICON[cat]}</svg>${p.sample ? `<span class="mb-badge">${esc(t("sample"))}</span>` : ""}${has ? `<span class="mb-badge mb-badge-ok">${esc(t("unlocked"))}</span>` : `<span class="mb-lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>`}</div>
-      <div class="mb-card-b"><p class="mb-meta">${esc(catName(p.category))}${lvl ? " · " + esc(lvl) : ""}${p.pages ? " · " + esc(p.pages) + " " + esc(t("pages")) : ""}</p>${p.min_tier ? `<p class="mb-rank-chip mb-only" data-t="${esc(p.min_tier)}">${gem(p.min_tier, 14)}<span>${esc(t("only_" + p.min_tier))}</span></p>` : ""}
+    const web = /\.json$/i.test(p.file_path || ""), cov = PF_COVER[p.id];
+    return `<article class="mb-card${has ? " is-owned" : ""}${cov ? " has-img" : ""}" id="doc-${esc(p.id)}">
+      <div class="mb-cover" aria-hidden="true">${cov ? `<img src="${esc(cov)}" alt="" loading="lazy" decoding="async">` : `<svg viewBox="0 0 24 24">${ICON[cat]}</svg>`}${p.sample ? `<span class="mb-badge">${esc(t("sample"))}</span>` : ""}${has ? `<span class="mb-badge mb-badge-ok">${esc(t("unlocked"))}</span>` : `<span class="mb-lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>`}</div>
+      <div class="mb-card-b"><p class="mb-meta">${esc(catName(p.category))}${lvl ? " · " + esc(lvl) : ""}${p.pages ? " · " + esc(p.pages) + " " + esc(t(web ? "lessons" : "pages")) : ""}${web ? " · " + esc(t("webDoc")) : ""}</p>${p.min_tier ? `<p class="mb-rank-chip mb-only" data-t="${esc(p.min_tier)}">${gem(p.min_tier, 14)}<span>${esc(t("only_" + p.min_tier))}</span></p>` : ""}
         <h3>${esc(title)}</h3>${desc ? `<p class="mb-desc">${esc(desc)}</p>` : ""}
         ${has && own && own.expires_at ? `<p class="mb-meta">${esc(t("until"))} ${esc(fmtDate(own.expires_at))}</p>` : ""}
         <div class="mb-card-a">${has || tl ? "" : `<span class="mb-price">${esc(money(p.price_vnd, p.price_usd))}</span>`}${action}</div>
@@ -776,11 +780,24 @@
       try { const r = await sb.rpc("offer_claimed"); offerClaimed = r && !r.error && typeof r.data === "number" ? r.data : null; } catch (e) { offerClaimed = null; }
     }
     state = "ready"; paint();
+    if (!deepDone && /^#doc-[\w-]+$/.test(location.hash)) {   // liên kết từ trang Academy: account.html#doc-<mã>
+      deepDone = true; const el = document.getElementById(location.hash.slice(1));
+      if (el) setTimeout(() => { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("is-flash"); setTimeout(() => el.classList.remove("is-flash"), 1800); }, 300);
+    }
   }
 
   /* ---------- trình xem PDF: vẽ lên canvas, không có nút tải, gắn tên tài khoản lên từng trang ---------- */
   const viewer = $("#acViewer"), vPages = $("#acvPages"), vTitle = $("#acvTitle");
   let pdfjs = null;
+  const isWebDoc = p => /\.json$/i.test((p && p.file_path) || "") && !!(window.WC && WC.pfReader);
+  /* liên kết giữa các tài liệu web: mở nếu đã có quyền, nếu chưa thì về thẻ sản phẩm để mua/nâng cấp */
+  function navDoc(id) {
+    if (id === "plan-forum") { location.href = window.WC && WC.host && WC.host.areaUrl ? WC.host.areaUrl("supreme") : "supreme.html"; return; }
+    const p = products.find(x => x.id === id);
+    WC.pfReader.close();
+    if (p && canRead(p)) { openDoc(id); return; }
+    const el = document.getElementById("doc-" + id); if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("is-flash"); setTimeout(() => el.classList.remove("is-flash"), 1800); }
+  }
   async function openDoc(id) {
     const p = products.find(x => x.id === id); if (!p || !canRead(p)) return;
     viewer.hidden = false; document.body.style.overflow = "hidden";
@@ -791,6 +808,13 @@
       if (!row.file_path) throw new Error("no file");
       const { data: signed, error: e2 } = await sb.storage.from(AUTH.bucket).createSignedUrl(row.file_path, 60);
       if (e2 || !signed) throw e2 || new Error("no url");
+      if (isWebDoc(row)) {   // Premium Files: tài liệu web đọc trực tiếp (pf-reader.js), không qua trình xem PDF
+        const doc = await (await fetch(signed.signedUrl, { cache: "no-store" })).json();
+        viewer.hidden = true; vPages.innerHTML = "";
+        const mark = (session.user.email || "") + " · " + new Date().toISOString().slice(0, 10);
+        WC.pfReader.open({ doc, mark, onClose: () => { document.body.style.overflow = ""; }, onNav: navDoc });
+        return;
+      }
       const buf = await (await fetch(signed.signedUrl, { cache: "no-store" })).arrayBuffer();
       if (!pdfjs) { pdfjs = await import("./vendor/pdf.min.mjs"); pdfjs.GlobalWorkerOptions.workerSrc = new URL("./vendor/pdf.worker.min.mjs", location.href).href; }
       const pdf = await pdfjs.getDocument({ data: buf }).promise;
