@@ -493,7 +493,7 @@
     { const at = $(".ad-tab.on", root), tb = at && at.parentNode; if (tb && tb.scrollWidth > tb.clientWidth) tb.scrollLeft = at.offsetLeft - tb.offsetLeft - 12; }
     const on = (sel, ev, fn) => $$(sel, root).forEach(e => e.addEventListener(ev, fn));
     on("#adLogin", "click", () => sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: new URL(AUTH.redirectPath, location.href).href } }));
-    on("#adOut", "click", async () => { await sb.auth.signOut(); });
+    on("#adOut", "click", () => (window.WC && WC.logout ? WC.logout(sb) : sb.auth.signOut()));
     on("[data-tab]", "click", e => { tab = e.currentTarget.dataset.tab; msg = null; try { history.replaceState(null, "", "#" + tab); } catch (x) { } paint(); window.scrollTo(0, 0); });
     on("[data-go]", "click", e => { const g = e.currentTarget.dataset.go; if (g === "docs-new") { tab = "docs"; paint(); openDlg(null); } else { tab = g; paint(); } });
     on("#dNew", "click", () => openDlg(null));

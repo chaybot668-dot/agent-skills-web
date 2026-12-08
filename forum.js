@@ -381,7 +381,7 @@
     else if (el.dataset.act === "cancel-edit") { editing = null; err = ""; paint(); }
     else if (el.dataset.act === "back") { view.id = null; err = ""; note = ""; editing = null; paint(); }
     else if (el.dataset.act === "preview") { const f = $("form[data-form=adminpost]", root); if (f) drafts.adminpost = { title: f.elements.title.value, body: f.elements.body.value, notify: f.elements.notify.checked, pin: f.elements.pin.checked }; preview = !preview; paint(); }
-    else if (el.dataset.act === "out") sb.auth.signOut();
+    else if (el.dataset.act === "out") (window.WC && WC.logout ? WC.logout(sb) : sb.auth.signOut());
     else if (el.dataset.act === "interest") interestIn();
   });
   root.addEventListener("submit", e => { const f = e.target.closest("form[data-form]"); if (!f) return; e.preventDefault(); submitForm(f); });

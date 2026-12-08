@@ -116,6 +116,7 @@
   const ck = n => { const m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)")); return m ? m[1] : null; };
   const setCk = (n, v, days) => { document.cookie = n + "=" + v + ATTR + "; Max-Age=" + Math.round(days * 86400); };
   const delCk = n => { document.cookie = n + "=; Max-Age=0" + ATTR; };
+  const delCkAny = n => { delCk(n); document.cookie = n + "=; Max-Age=0; Path=/"; };
   const nm = k => "wcs" + h32(k);
   /* ---------- GÓI ĐÃ SỞ HỮU (bộ nhớ hiển thị, dùng chung mọi khu) ----------
      Trang có máy chủ (khu học viên, lớp Supreme) ghi lại: a = hạng Academy (m3/m6/y1/admin), ae = hạn Academy (ms, 0 = trọn đời),
@@ -134,11 +135,27 @@
       Object.assign(o, patch || {}); const v = encodeURIComponent(JSON.stringify(o));
       if (prod) setCk(OWN, v, 30); else ls.set(OWN, v);
       W.own.mark();
+
     },
     clear() { if (prod) delCk(OWN); ls.del(OWN); W.own.mark(); },
     mark() { const o = W.own.get(), d = document.documentElement; if (o.a) d.dataset.ownA = o.a; else delete d.dataset.ownA; if (o.s) d.dataset.ownS = o.s; else delete d.dataset.ownS; },
   };
   W.own.mark();
+
+  /* ---------- ĐĂNG XUẤT DÙNG CHUNG ----------
+     1) thu hồi phiên ở máy chủ (scope global: mọi thiết bị dùng refresh token này); lỗi mạng thì vẫn xoá phiên cục bộ
+     2) xoá token đăng nhập (cookie chung + localStorage), bộ nhớ gói, cờ hạng, sessionStorage
+     3) chuyển về trang chủ công khai đúng ngôn ngữ bằng location.replace (nút Back không trả lại trang thành viên) */
+  W.logout = async function (sb) {
+    try { if (sb) { const r = await sb.auth.signOut({ scope: "global" }); if (r && r.error) await sb.auth.signOut({ scope: "local" }); } } catch (e) { try { await sb.auth.signOut({ scope: "local" }); } catch (e2) { } }
+    try { Object.keys(localStorage).forEach(k => { if (/^sb-.+-auth-token/.test(k) || /^(wc_tier|wc_fm_unread|wc_own)$/.test(k)) localStorage.removeItem(k); }); } catch (e) { }
+    try { (document.cookie || "").split("; ").forEach(c => { const n = c.split("=")[0]; if (/^wcs/.test(n) || n === "wc_own") { delCkAny(n); } }); if (prod) setCk("wclo", "1", 400); } catch (e) { }
+    try { sessionStorage.clear(); } catch (e) { }
+    W.own.mark();
+    const l = (typeof W.langPref === "function" && W.langPref()) || document.documentElement.lang || "en";
+    const home = !prod ? "index.html" : (langActive ? origin(l === "vi" ? "vn" : "en") : origin("main")) + "/";
+    location.replace(home + (home.indexOf("?") < 0 ? "?out=1" : ""));
+  };
   W.authStorage = prod ? {
     getItem(k) {
       try {
