@@ -257,9 +257,9 @@ insert into public.quiz_questions (doc_id, lang, q, opts) values
 on conflict (doc_id, lang, q) do update set opts = excluded.opts, active = true;
 
 alter table public.challenge_settings alter column quiz_n set default 10, alter column quiz_pass set default 90;
-update public.challenge_settings set quiz_n = 10, quiz_pass = 90 where id = 1;
+update public.challenge_settings set quiz_n = 10, quiz_pass = 90, valid_days = 30 where id = 1;   -- voucher thử thách: hạn 30 ngày kể từ lúc nhận
 
 -- Kiểm tra: số câu ít nhất mỗi tài liệu (phải >= 12) và cài đặt mới (10, 90)
 select min(n) as it_nhat, max(n) as nhieu_nhat, count(*) as so_tai_lieu
 from (select doc_id, lang, count(*) n from public.quiz_questions where active group by 1,2) t;
-select quiz_n, quiz_pass from public.challenge_settings where id = 1;
+select quiz_n, quiz_pass, valid_days from public.challenge_settings where id = 1;

@@ -70,6 +70,7 @@
   const t = k => T[lang()][k];
   const configured = window.supabase && /^https:\/\//i.test(AUTH.url) && AUTH.anonKey;
   let sb = null; if (configured) sb = window.supabase.createClient(AUTH.url, AUTH.anonKey, { auth: Object.assign({ persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }, window.WC && WC.authStorage ? { storage: WC.authStorage } : {}) });
+  if (sb && window.WC) WC.sb = sb;   // challenge.js dùng chung phiên này (thẻ voucher nổi)
   let session = null, ok = false, isAdm = false, lessons = [], prog = new Map(), state = "loading", media = "", vidErr = false, flash = "", chatUrl = "", anns = [], modal = null, gate = 0, gateTimer = null;
 
   /* BÀI HỌC MẪU: chỉ hiện khi bảng supreme_lessons chưa có bài nào (để xem trước giao diện); có bài thật là tự biến mất. Không ghi tiến độ cho bài mẫu. */

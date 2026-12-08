@@ -285,7 +285,7 @@
     return `<div class="sp-v"><label class="sp-vt" for="spVc">${esc(t("vAsk"))}</label>${vch.applied
       ? `<span class="sp-vchip"><span>${esc(t("vLabel"))}</span><code>${esc(vch.applied)}</code><button type="button" data-vx>${esc(t("vRemove"))}</button></span>`
       : `<form class="sp-vf" data-vf novalidate><input id="spVc" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="${esc(t("vPh"))}" value="${esc(vch.text)}"><button type="submit" class="btn btn-ghost"${vch.busy ? " disabled" : ""}>${esc(t("vApply"))}</button></form>`}
-      <p class="sp-vm${vch.kind ? " is-" + vch.kind : ""}" role="status" aria-live="polite">${esc(vch.msg)}</p></div>`;
+      <p class="sp-vm${vch.kind ? " is-" + vch.kind : ""}" role="status" aria-live="polite">${esc(vch.msg)}</p>${vch.applied ? `<span class="vc-hint" data-vc-code="${esc(vch.applied)}"></span>` : ""}</div>`;
   }
   function joinHtml() {
     const own = !!(mine && mine.plan);
