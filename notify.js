@@ -17,7 +17,8 @@
   const KI = { reply: "↩", announce: "@", partner: "%", benefit: "★", system: "i" };
 
   let panel = null, sb = null, uid = "", items = [], unread = 0, open = false, mode = "list", prefs = null, err = "", ch = null, box = null, listeners = [];
-  const emit = () => listeners.forEach(f => { try { f(unread); } catch (e) { } });
+  let active = false;
+  const emit = () => { listeners.forEach(f => { try { f(unread); } catch (e) { } }); if (active) { try { if (W.WC.own) W.WC.own.set({ n: unread }); } catch (e) { } } };   // số trên nút Tài khoản = đúng số trên chuông
 
   let wired = false;
   function target() {   // trang có thanh bên riêng (lớp học Supreme) đặt ô [data-nt-slot]; còn lại gắn vào thanh menu trên
@@ -105,7 +106,7 @@
     if (!session || !session.user) { if (box) { box.remove(); box = null; } if (panel) { panel.remove(); panel = null; } open = false; if (ch) { try { sb.removeChannel(ch); } catch (e) { } ch = null; } uid = ""; unread = 0; emit(); return; }
     if (uid === session.user.id) return; uid = session.user.id; items = []; prefs = null;
     let ok = false; try { ok = await count(); } catch (e) { ok = false; }
-    if (!ok) return;   // bảng chưa có (chưa chạy v35) hoặc lỗi mạng: không hiện chuông
+    active = ok; if (!ok) return;   // bảng chưa có (chưa chạy v35) hoặc lỗi mạng: không hiện chuông
     mount(); paint(); emit(); live();
     setInterval(() => { if (!D.hidden && uid) count().then(o => { if (o) { paintBtn(); emit(); } }, () => { }); }, 120000);   // dự phòng nếu realtime rớt
   }
@@ -116,6 +117,6 @@
     return true;
   }
   W.WC = W.WC || {};
-  W.WC.notify = { get unread() { return unread; }, onChange(f) { listeners.push(f); }, remount() { if (box || uid) { mount(); paint(); } }, refresh() { return sb && uid ? count().then(() => { paintBtn(); emit(); }) : null; } };
+  W.WC.notify = { get unread() { return unread; }, get active() { return active; }, onChange(f) { listeners.push(f); }, remount() { if (box || uid) { mount(); paint(); } }, refresh() { return sb && uid ? count().then(() => { paintBtn(); emit(); }) : null; } };
   if (!boot()) { let n = 0; const iv = setInterval(() => { if (boot() || ++n > 60) clearInterval(iv); }, 250); }
 })();

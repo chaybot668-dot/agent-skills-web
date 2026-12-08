@@ -3091,3 +3091,4 @@ html[data-theme=light] .vc-hint b{filter:brightness(.72)}
 .nt-fly .nt-list a,.nt-fly .nt-tx small,.nt-fly .nt-empty,.nt-fly .nt-pref{color:rgba(243,236,223,.72)}
 .nt-fly .nt-lnk,.nt-fly .nt-k{color:#e9b44c}
 @media(max-width:999px){.ln-ntslot{display:none}}
+.nav-end .nt ~ .nav-login{display:none}

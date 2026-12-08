@@ -87,7 +87,7 @@ const MOCK = fs.readFileSync(path.join(ROOT, "tests/mock-supabase.js"));
 async function mockPage(b, data, opts = {}) {
   const p = await localPage(b, opts);
   await p.route("http://site.test/vendor/supabase.js", r => r.fulfill({ body: MOCK, contentType: "text/javascript" }));
-  p.setDefaultTimeout(8000);
+  p.setDefaultTimeout(6000); p.on("pageerror", e => console.log("PAGEERR", e.message));
   await p.addInitScript(d => { window.__db = d; }, data);
   return p;
 }
@@ -188,6 +188,72 @@ test("menu bên Supreme có đủ nhóm Học tập / Cộng đồng / Hội vi�
   const hrefs = await p.$$eval(".ln-sbn a", as => as.map(a => a.getAttribute("href")));
   assert.ok(hrefs.some(h => /partner\.html/.test(h))); assert.ok(!hrefs.some(h => !h));
   await b.close();
+});
+
+/* ---------- Cộng đồng tri thức (v36) ---------- */
+test("cộng đồng tri thức: bảng tin, lọc theo loại và mã, tìm kiếm, người không có Supreme bị chặn", async () => {
+  const b = await chromium.launch();
+  const posts = [{ id: 1, user_id: "u2", type: "question", title: "FPT có phù hợp đầu tư dài hạn?", body: "Đang nghiên cứu FPT", asset_symbol: "FPT", author_name: "Lan", reply_count: 0 }, { id: 2, user_id: "u3", type: "analysis", title: "Phân tích VNM", body: "Biên lợi nhuận", asset_symbol: "VNM", author_name: "Minh", reply_count: 3, useful_count: 2, has_helpful: true }];
+  const p = await mockPage(b, { supreme: true, kh_posts: posts }, { lang: "vi" });
+  await p.goto("http://site.test/community.html");
+  await p.waitForSelector(".kh-card");
+  assert.equal(await p.locator(".kh-feed .kh-card").count(), 2);
+  await p.click('.kh-cat[href="#t=question"]'); await p.waitForFunction(() => document.querySelectorAll(".kh-feed .kh-card").length === 1);
+  await p.goto("http://site.test/community.html#s=VNM"); await p.waitForSelector(".kh-asset");
+  assert.match(await p.locator(".kh-asset").innerText(), /không hiển thị giá/);
+  assert.equal(await p.locator(".kh-feed .kh-card").count(), 1);
+  await p.goto("http://site.test/community.html#q=bi%C3%AAn"); await p.waitForFunction(() => document.querySelectorAll(".kh-feed .kh-card").length === 1);
+  const g = await mockPage(b, { supreme: false, kh_posts: posts }, { lang: "vi" });
+  await g.goto("http://site.test/community.html"); await g.waitForSelector(".kh-gate");
+  assert.equal(await g.locator(".kh-card").count(), 0); assert.ok(await g.locator('a[href="learn.html#t=unlock"]').count() === 1);
+  const m = await mockPage(b, { supreme: true, missing: ["kh_posts"] }, { lang: "vi" });
+  await m.goto("http://site.test/community.html"); await m.waitForSelector(".kh-gate");
+  assert.match(await m.locator(".kh-gate").innerText(), /SQL v36/);
+  await b.close();
+});
+
+test("soạn Review vị thế: chọn loại, số liệu mặc định riêng tư, chỉ chia sẻ mục đã tích", async () => {
+  const b = await chromium.launch();
+  const p = await mockPage(b, { supreme: true, kh_posts: [] }, { lang: "vi" });
+  await p.goto("http://site.test/community.html#new");
+  await p.waitForSelector(".kh-type");
+  assert.equal(await p.locator(".kh-type").count(), 8);
+  await p.click('.kh-type[href="#new=position"]'); await p.waitForSelector("form[data-compose=position]");
+  assert.equal(await p.locator(".kh-adv").first().isHidden(), true, "chế độ nhanh ẩn các mục chi tiết");
+  await p.fill("[name=title]", "Review vị thế FPT"); await p.fill("[name=asset_symbol]", "fpt"); await p.fill("[name=f_ask]", "Định giá hiện tại có hợp lý?");
+  await p.selectOption("[name=d_status]", "holding"); await p.fill("[name=d_avg_cost]", "95.5"); await p.fill("[name=d_entry_zone]", "90-100"); await p.check("[name=s_entry_zone]");
+  await p.click("form[data-compose] button[type=submit]");
+  await p.waitForFunction(() => /#p=\d+/.test(location.hash));
+  const st = await p.evaluate(() => ({ post: window.__db.kh_posts[0], disc: (window.__db.kh_disclosures || [])[0] }));
+  assert.equal(st.post.type, "position"); assert.equal(st.post.asset_symbol, "FPT"); assert.equal(st.post.fields.ask, "Định giá hiện tại có hợp lý?");
+  assert.equal(st.disc.avg_cost, 95.5); assert.deepEqual(st.disc.shown, ["entry_zone"]);
+  assert.equal(await p.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith("kh_draft_")).length), 0, "đăng xong thì xóa bản nháp");
+  await b.close();
+});
+
+test("chi tiết bài: trả lời có loại (bull/bear), không hiện số liệu riêng tư của người khác, tác giả đánh dấu hữu ích", async () => {
+  const b = await chromium.launch();
+  const db = { supreme: true,
+    kh_posts: [{ id: 5, user_id: "u1", type: "position", title: "Vị thế của tôi", body: "Luận điểm **chính**  <script>x</script>", fields: { risks: "Định giá cao" }, asset_symbol: "FPT", status: "open", author_name: "Tester", created_at: new Date().toISOString() }, { id: 6, user_id: "u2", type: "position", title: "Vị thế của Lan", body: "x", fields: {}, status: "open", author_name: "Lan", created_at: new Date().toISOString() }],
+    kh_replies: [{ id: 9, post_id: 5, user_id: "u2", kind: "bear", body: "Rủi ro cạnh tranh", author_name: "Lan", helpful: false, useful_count: 0, created_at: new Date().toISOString() }],
+    disc: { 5: { mine: true, status: "holding", avg_cost: 95.5, entry_zone: "90-100", shown: ["entry_zone"] }, 6: { status: "researching", shown: [] } } };
+  try {
+  const p = await mockPage(b, db, { lang: "vi" });
+  await p.goto("http://site.test/community.html#p=5"); await p.waitForSelector(".kh-post");
+  assert.equal(await p.locator(".kh-body script").count(), 0); assert.equal(await p.locator(".kh-body b").textContent(), "chính");
+  assert.match(await p.locator(".kh-discv").innerText(), /Chỉ bạn thấy/);
+  assert.match(await p.locator(".kh-rep-i.kh-rk-bear").innerText(), /Bear case/);
+  await p.click('[data-helpful="9"]');
+  await p.waitForFunction(() => window.__rpc.some(x => x[0] === "kh_mark_helpful"));
+  await p.selectOption("form[data-reply] [name=kind]", "bull"); await p.fill("form[data-reply] [name=body]", "Tăng trưởng tốt");
+  await p.click("form[data-reply] button[type=submit]");
+  await p.waitForFunction(() => (window.__db.kh_replies || []).some(r => r.kind === "bull" && r.post_id === 5));
+  await p.goto("http://site.test/community.html#p=6"); await p.waitForSelector(".kh-post h1");
+  await p.waitForFunction(() => document.querySelector(".kh-pt").textContent === "Vị thế của Lan");
+  const d6 = await p.locator(".kh-discv").innerText();
+  assert.doesNotMatch(d6, /95|Chỉ bạn thấy/); assert.match(d6, /đang nghiên cứu/i);
+  assert.equal(await p.locator('[data-edit]').count(), 0, "không sửa được bài người khác");
+  } finally { await b.close(); }
 });
 
 test("web thật: mọi tên miền trả về HTTPS 200", { skip: !LIVE }, async () => {

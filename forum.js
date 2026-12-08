@@ -283,7 +283,7 @@
       if (deep && posts.some(p => p.id === Number(deep[1]))) { view.id = Number(deep[1]); markRead(view.id); }
       newCount = posts.filter(p => p.user_id !== session.user.id && new Date(p.created_at).getTime() > seenAt && seenAt > 0).length;
       try { if (sessionStorage.getItem("fm_purged") !== "1") { sessionStorage.setItem("fm_purged", "1"); sb.rpc("forum_purge"); } } catch (e) { }   // dọn dẹp bài quá 30 ngày (bài quá hạn đã bị ẩn từ trước)
-      setTimeout(() => { try { localStorage.setItem("fm_seen_" + session.user.id, String(Date.now())); } catch (e) { } try { if (window.WC && WC.own) WC.own.set({ fs: Date.now(), n: unread.length }); } catch (e) { } }, 3000);
+      setTimeout(() => { try { localStorage.setItem("fm_seen_" + session.user.id, String(Date.now())); } catch (e) { } try { if (window.WC && WC.own) WC.own.set(WC.notify && WC.notify.active ? { fs: Date.now() } : { fs: Date.now(), n: unread.length }); } catch (e) { } }, 3000);
     }
     state = "ready"; paint();
   }
