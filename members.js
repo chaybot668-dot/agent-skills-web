@@ -227,7 +227,7 @@
     el.classList.remove("is-spot"); void el.offsetWidth; el.classList.add("is-spot");
     clearTimeout(spotTimer); spotTimer = setTimeout(() => el.classList.remove("is-spot"), 2800);
   }
-  let spotTimer = 0;
+  let spotTimer = 0, newPosts = 0;
   const ackText = () => esc(t("ackLabel")) + ` <a href="terms.html" target="_blank" rel="noopener">${esc(t("termsLink"))}</a>`;
   /* Giá nổi bật cho khách Việt: giá SAU mã ưu đãi (TUHAOVIETNAM tự gắn khi đăng nhập). Số này CHỈ để hiển thị, máy chủ vẫn tự tính giá khi thanh toán. Giữ khớp với mã trong schema-v17/v21. */
   const VI_PROMO = { m3: 249000, m6: 568000, y1: 688000 };
@@ -807,8 +807,12 @@
       if (isAdminUser) { owned.set(ALL_ID, { product_id: ALL_ID, expires_at: null, tier: "admin" }); owned.set("plan-forum", { product_id: "plan-forum", expires_at: null }); }   // quản trị viên: mở mọi thứ
       unreadTags = [];
       if (hasForum()) { try { const u = await sb.rpc("forum_unread"); unreadTags = u && !u.error && Array.isArray(u.data) ? u.data : []; } catch (e3) { } }
+      newPosts = 0;
+      if (hasForum()) {   // bài mới trong Supreme Lounge kể từ lần vào gần nhất (mốc lưu chung mọi tên miền phụ)
+        try { const fs = (window.WC && WC.own && Number(WC.own.get().fs)) || 0; if (fs > 0) { const c = await sb.from("forum_posts").select("id", { count: "exact", head: true }).is("parent_id", null).neq("user_id", session.user.id).gt("created_at", new Date(fs).toISOString()); newPosts = c && !c.error ? (c.count || 0) : 0; } } catch (e4) { newPosts = 0; }
+      }
     } else { isAdminUser = false; unreadTags = []; }
-    try { const tk = session ? tierNow() : "none"; if (tk !== "none") localStorage.setItem("wc_tier", tk); else localStorage.removeItem("wc_tier"); localStorage.setItem("wc_fm_unread", String(unreadTags.length)); document.querySelectorAll("[data-acct]").forEach(a => { if (tk !== "none") a.dataset.tier = tk; else a.removeAttribute("data-tier"); if (tk === "admin") a.textContent = "ADMIN"; if (unreadTags.length) a.dataset.unread = String(unreadTags.length); else a.removeAttribute("data-unread"); }); } catch (e) { }
+    try { const tk = session ? tierNow() : "none"; if (tk !== "none") localStorage.setItem("wc_tier", tk); else localStorage.removeItem("wc_tier"); localStorage.setItem("wc_fm_unread", String(unreadTags.length + newPosts)); if (window.WC && WC.own && session) WC.own.set({ n: unreadTags.length + newPosts }); document.querySelectorAll("[data-acct]").forEach(a => { if (tk !== "none") a.dataset.tier = tk; else a.removeAttribute("data-tier"); if (tk === "admin") a.textContent = "ADMIN"; if (unreadTags.length + newPosts) a.dataset.unread = String(Math.min(99, unreadTags.length + newPosts)); else a.removeAttribute("data-unread"); }); } catch (e) { }
     try {   // gói đã sở hữu: các trang khác đọc để không chào bán lại gói khách đã có
       if (window.WC && WC.own) {
         if (!session) WC.own.clear();
@@ -891,7 +895,7 @@
       const m = String((e && (e.message || e.error)) || e || "").toLowerCase(), code = Number(e && (e.statusCode || e.status)) || (/http (\d+)/.exec(m) || [])[1] | 0;
       const kind = !session ? "docLogin" : /jwt|expired|token/.test(m) ? "docExpired" : /not.?found|no file|404|^http 400/.test(m) || code === 404 ? "docMissing" : /row-level|policy|denied|unauthori|forbidden|403|401/.test(m) || code === 403 || code === 401 ? "docDenied" : "docRetry";
       const act = kind === "docLogin" || kind === "docExpired" ? `<button type="button" class="btn btn-primary js-relog">${esc(t("docLoginB"))}</button>` : kind === "docRetry" || kind === "docMissing" ? `<button type="button" class="btn btn-primary js-retry">${esc(t("docRetryB"))}</button>` : "";
-      vPages.innerHTML = `<div class="acv-msg acv-warn acv-err"><p>${esc(t(kind))}</p>${act}${isAdminUser ? `<small>ADMIN: ${esc(m || "?")} · ${esc(p.file_path || "")}</small>` : ""}</div>`;
+      vPages.innerHTML = `<div class="acv-msg acv-warn acv-err"><p>${esc(t(kind))}</p>${act}${isAdminUser ? `<small>ADMIN: ${esc(m || "?")} · ${esc(p.file_path || "")}${kind === "docMissing" ? " · Tệp chưa có trong kho: vào Quản trị > Tài liệu > Sửa tài liệu này > chọn tệp > Lưu." : ""}</small>` : ""}</div>`;
       const rb = vPages.querySelector(".js-retry"); if (rb) rb.addEventListener("click", () => openDoc(id));
       const lb = vPages.querySelector(".js-relog"); if (lb) lb.addEventListener("click", () => { closeDoc(); login(); });
     }

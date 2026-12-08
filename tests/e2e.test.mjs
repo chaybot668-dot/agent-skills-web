@@ -57,6 +57,20 @@ test("đăng xuất khi máy chủ lỗi vẫn xoá phiên cục bộ và chuy�
   await b.close();
 });
 
+test("khách chưa đăng nhập thấy nút Đăng nhập ở trang chủ, nút mở khu học viên", async () => {
+  const b = await chromium.launch();
+  for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+    const p = await localPage(b, { viewport: vp, lang: "vi" }); await p.goto("http://site.test/index.html");
+    const sel = vp.width > 900 ? ".nav-login" : ".menu-login";
+    const a = await p.$(sel); assert.ok(a, "thiếu nút đăng nhập " + vp.width);
+    if (vp.width > 900) assert.ok(await a.isVisible(), "nút đăng nhập bị ẩn");
+    assert.equal(await p.$eval(sel, e => getComputedStyle(e).display === "none"), false, "nút đăng nhập bị ẩn " + vp.width);
+    assert.match(await a.getAttribute("href"), /account\.html/);
+    await p.close();
+  }
+  await b.close();
+});
+
 test("Premium Files không nằm trên trang giới thiệu Academy (đặt trong khu học viên)", () => {
   assert.ok(!fs.readFileSync(path.join(ROOT, "academy.html"), "utf8").includes('id="premium-files"'));
   assert.ok(fs.readFileSync(path.join(ROOT, "members.js"), "utf8").includes("function pfShowcase"));

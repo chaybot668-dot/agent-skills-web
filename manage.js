@@ -184,6 +184,15 @@
   }
   /* ---------- ĐỐI TÁC: duyệt đối tác, rà soát hoa hồng, lập phiếu chi, xuất file ---------- */
   let pa = null, paErr = "", paSel = new Set(), paView = "review";
+  /* Số việc mới trên thanh bên: đơn đã thanh toán kể từ lần mở mục Đơn hàng gần nhất; đối tác chờ duyệt và hoa hồng chờ rà soát */
+  const seenKey = k => "ad_seen_" + k;
+  const seenAt = k => { try { return Number(localStorage.getItem(seenKey(k)) || 0); } catch (e) { return 0; } };
+  const markSeen = k => { try { localStorage.setItem(seenKey(k), String(Date.now())); } catch (e) { } };
+  function badge(k) {
+    if (k === "orders") { const s = seenAt("orders"); return s ? orders.filter(o => o.status === "PAID" && new Date(o.paid_at || o.created_at).getTime() > s).length : 0; }
+    if (k === "partners" && pa) return (pa.partners || []).filter(p => p.status === "pending").length + (pa.commissions || []).filter(c => c.status === "review").length;
+    return 0;
+  }
   const PFLAG = { similar_email: "Email giống đối tác", new_account: "Tài khoản tạo chưa tới 15 phút đã trả tiền", repeat_buyer: "Khách mua lại", large_order: "Đơn lớn (≥ 20 triệu)", no_gateway_ref: "Thiếu mã giao dịch của cổng", usd_converted: "Đơn USD đã quy đổi", amount_changed: "Số tiền đơn đã thay đổi" };
   const PST = { holding: "Đang giữ", review: "Chờ rà soát", approved: "Đã duyệt", rejected: "Loại", paid: "Đã chi", void: "Đơn bị hủy", ready: "Chờ chuyển khoản", cancelled: "Đã hủy phiếu", pending: "Chờ duyệt", suspended: "Tạm khóa" };
   const curPeriod = () => { const d = new Date(Date.now() + 7 * 3600e3); return d.toISOString().slice(0, 7); };
@@ -222,7 +231,7 @@
         ${Y.filter(y => y.status === "paid").length ? `<div class="ad-tw" tabindex="0" role="region" aria-label="Đã chi"><table class="ad-t"><thead><tr><th>Kỳ</th><th>Đối tác</th><th>Tổng</th><th>Thuế</th><th>Thực chi</th><th>Mã GD</th><th>Ngày chi</th><th>Bill</th></tr></thead><tbody>${Y.filter(y => y.status === "paid").map(y => `<tr><td>${esc(y.period)}</td><td>${esc(y.code)}</td><td>${esc(vnd(y.gross))}</td><td>${esc(vnd(y.tax))}</td><td>${esc(vnd(y.net))}</td><td>${esc(y.transfer_ref)}</td><td>${esc(dt(y.paid_at))}</td><td>${y.receipt_path ? `<button type="button" class="btn btn-sm" data-pbill="${esc(y.receipt_path)}">Xem bill</button>` : `<label class="ad-bill">Tải bill<input type="file" data-pup="${y.id}" accept="image/jpeg,image/png,image/webp,application/pdf"></label>`}</td></tr>`).join("")}</tbody></table></div>` : ""}`;
     } else if (paView === "list") {
       const L2 = P.filter(p => p.status !== "pending");
-      body = L2.length ? `<div class="ad-tw" tabindex="0" role="region" aria-label="Đối tác"><table class="ad-t"><thead><tr><th>Mã</th><th>Đối tác</th><th>Trạng thái</th><th>Lượt bấm</th><th>Khách gắn</th><th>Đơn hợp lệ</th><th>Đã duyệt chưa chi</th><th>Ngân hàng</th><th></th></tr></thead><tbody>${L2.map(p => `<tr><td><b>${esc(p.code)}</b></td><td>${esc(p.full_name)}<br><small>${esc(p.email)}</small></td><td>${esc(PST[p.status] || p.status)}</td><td>${esc(p.clicks)}</td><td>${esc(p.signups)}</td><td>${esc(p.orders)}</td><td>${esc(vnd(p.unpaid))}</td><td>${p.bank_account ? "Có" : "<b>Chưa có</b>"}</td><td>${p.status === "approved" ? `<button type="button" class="btn btn-sm" data-pset="suspended" data-u="${esc(p.user_id)}">Tạm khóa</button>` : `<button type="button" class="btn btn-sm" data-pset="approved" data-u="${esc(p.user_id)}">Mở lại</button>`}</td></tr>`).join("")}</tbody></table></div>` : `<p class="mb-fine">Chưa có đối tác.</p>`;
+      body = L2.length ? `<div class="ad-tw" tabindex="0" role="region" aria-label="Đối tác"><table class="ad-t"><thead><tr><th>Mã</th><th>Đối tác</th><th>Trạng thái</th><th>Lượt bấm</th><th>Khách gắn</th><th>Đơn hợp lệ</th><th>Đã duyệt chưa chi</th><th>Ngân hàng</th><th>Hoa hồng riêng</th><th></th></tr></thead><tbody>${L2.map(p => `<tr><td><b>${esc(p.code)}</b></td><td>${esc(p.full_name)}<br><small>${esc(p.email)}</small></td><td>${esc(PST[p.status] || p.status)}</td><td>${esc(p.clicks)}</td><td>${esc(p.signups)}</td><td>${esc(p.orders)}</td><td>${esc(vnd(p.unpaid))}</td><td>${p.bank_account ? "Có" : "<b>Chưa có</b>"}</td><td><span class="ad-rate"><input type="number" min="0" max="60" step="0.5" id="pr-${esc(p.user_id)}" value="${p.rate_override == null ? "" : esc(p.rate_override)}" placeholder="theo bậc" aria-label="Hoa hồng riêng (%)"><button type="button" class="btn btn-sm" data-prate="${esc(p.user_id)}">Lưu %</button></span></td><td>${p.status === "approved" ? `<button type="button" class="btn btn-sm" data-pset="suspended" data-u="${esc(p.user_id)}">Tạm khóa</button>` : `<button type="button" class="btn btn-sm" data-pset="approved" data-u="${esc(p.user_id)}">Mở lại</button>`}</td></tr>`).join("")}</tbody></table></div>` : `<p class="mb-fine">Chưa có đối tác.</p>`;
     } else if (paView === "all") {
       const done = C.filter(c => !["review", "holding"].includes(c.status));
       body = done.length ? `<div class="ad-tw" tabindex="0" role="region" aria-label="Lịch sử"><table class="ad-t"><thead><tr><th>Ngày</th><th>Đối tác</th><th>Đơn</th><th>Khách trả</th><th>Cổng / mã GD</th><th>Đối chiếu</th><th>Tỷ lệ</th><th>Hoa hồng</th><th>Trạng thái</th></tr></thead><tbody>${done.map(c => crow(c, false)).join("")}</tbody></table></div>` : `<p class="mb-fine">Chưa có dữ liệu.</p>`;
@@ -262,6 +271,9 @@
     on("[data-prev]", "click", e => { const ok = e.currentTarget.dataset.prev === "1", note2 = ($("#paNote") || {}).value || "";
       if (!paSel.size) return note("warn", "Chưa chọn dòng nào."); if (!ok && note2.trim().length < 3) return note("warn", "Nhập lý do khi loại hoa hồng.");
       paDo(async () => { const r = await sb.rpc("partner_admin_review", { p_ids: [...paSel], p_ok: ok, p_note: note2 }); if (r.error) throw r.error; msg = { type: "ok", text: `${ok ? "Đã duyệt" : "Đã loại"} ${r.data} dòng.${ok && r.data < paSel.size ? " Một số dòng không duyệt được vì đơn không còn PAID." : ""}` }; paSel.clear(); }); });
+    on("[data-prate]", "click", e => { const u = e.currentTarget.dataset.prate, v = ($("#pr-" + u) || {}).value; const n = v === "" ? null : Number(v);
+      if (n != null && !(n >= 0 && n <= 60)) return note("warn", "Hoa hồng riêng phải từ 0 đến 60%. Để trống để dùng bậc chung.");
+      paDo(async () => { const r = await sb.rpc("partner_admin_rate", { p_user: u, p_rate: n }); if (r.error) throw r.error; msg = { type: "ok", text: n == null ? "Đã bỏ hoa hồng riêng: đối tác dùng bậc chung." : "Đã đặt hoa hồng riêng " + n + "% cho đơn mới của đối tác này." }; }); });
     on("[data-pset]", "click", e => { const st = e.currentTarget.dataset.pset, u = e.currentTarget.dataset.u, d = $("#pd-" + u);
       if ((st === "rejected" || st === "suspended") && !confirm(st === "rejected" ? "Từ chối đơn đăng ký này?" : "Tạm khóa đối tác này? Mã giảm giá riêng (nếu có) cũng bị tắt.")) return;
       paDo(async () => { const r = await sb.rpc("partner_admin_set", { p_user: u, p_status: st, p_note: null, p_discount: d ? Number(d.value) || 0 : 0 }); if (r.error) throw r.error; msg = { type: "ok", text: "Đã cập nhật đối tác." }; }); });
@@ -475,7 +487,7 @@
     const body = { overview: vOverview, docs: vDocs, offer: vOffer, members: vMembers, orders: vOrders, vouchers: vVouchers, lessons: vLessons, partners: vPartners, challenge: vChallenge }[tab]();
     const cur = TABS.find(t => t[0] === tab) || TABS[0];
     return `<div class="ad-shell"><aside class="ad-side"><a class="ad-brand" href="account.html"><img src="img/logo-96.webp" alt="" width="22" height="34"><span><b>WISTONE</b><i>Quản trị</i></span></a>
-        <nav class="ad-tabs" aria-label="Mục quản trị">${TABS.map(([k, l]) => `<button type="button" class="ad-tab${tab === k ? " on" : ""}" data-tab="${k}" aria-pressed="${tab === k}">${TICON[k] || ""}<span>${esc(l)}</span>${k === "lessons" && lessons ? `<em>${lessons.length}</em>` : ""}</button>`).join("")}</nav>
+        <nav class="ad-tabs" aria-label="Mục quản trị">${TABS.map(([k, l]) => `<button type="button" class="ad-tab${tab === k ? " on" : ""}" data-tab="${k}" aria-pressed="${tab === k}">${TICON[k] || ""}<span>${esc(l)}</span>${k === "lessons" && lessons ? `<em>${lessons.length}</em>` : ""}${badge(k) ? `<b class="ad-new" aria-label="${badge(k)} việc mới">${badge(k)}</b>` : ""}</button>`).join("")}</nav>
         <div class="ad-me"><span class="ad-av">${esc((session.user.email || "?")[0].toUpperCase())}</span><span class="ad-who">${adminName ? `<b>${esc(adminName)}</b><br>` : ""}${esc(session.user.email)}</span><button type="button" class="ad-out" id="adOut" aria-label="Đăng xuất" title="Đăng xuất">${TICON.out}</button></div>
         <div class="ad-links"><a href="learn.html">Lớp học Supreme</a><a href="forum.html">Diễn đàn</a><a href="account.html">Khu thành viên</a></div></aside>
       <div class="ad-main"><header class="ad-mh"><span class="ad-k">BẢNG QUẢN TRỊ</span><h1>${esc(cur[1])}</h1><p>${esc(TDESC[cur[0]] || "")}</p></header>
@@ -494,7 +506,7 @@
     const on = (sel, ev, fn) => $$(sel, root).forEach(e => e.addEventListener(ev, fn));
     on("#adLogin", "click", () => sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: new URL(AUTH.redirectPath, location.href).href } }));
     on("#adOut", "click", () => (window.WC && WC.logout ? WC.logout(sb) : sb.auth.signOut()));
-    on("[data-tab]", "click", e => { tab = e.currentTarget.dataset.tab; msg = null; try { history.replaceState(null, "", "#" + tab); } catch (x) { } paint(); window.scrollTo(0, 0); });
+    on("[data-tab]", "click", e => { tab = e.currentTarget.dataset.tab; msg = null; if (tab === "orders") markSeen("orders"); try { history.replaceState(null, "", "#" + tab); } catch (x) { } paint(); window.scrollTo(0, 0); });
     on("[data-go]", "click", e => { const g = e.currentTarget.dataset.go; if (g === "docs-new") { tab = "docs"; paint(); openDlg(null); } else { tab = g; paint(); } });
     on("#dNew", "click", () => openDlg(null));
     on("[data-edit]", "click", e => openDlg(e.currentTarget.dataset.edit));
@@ -590,6 +602,7 @@
         lessons = lsn && !lsn.error && Array.isArray(lsn.data) ? lsn.data : null;
         vouchers = vc && !vc.error && Array.isArray(vc.data) ? vc.data : null;
         products = p.data || []; orders = o.data || []; offer = (of && of.data) || null;
+        if (!seenAt("orders")) markSeen("orders");
         stats = st && !st.error ? st.data : null; members = mb && !mb.error && Array.isArray(mb.data) ? mb.data : [];
         waitlist = wl && !wl.error && Array.isArray(wl.data) ? wl.data : [];
         claimed = cl && !cl.error && typeof cl.data === "number" ? cl.data : null;
