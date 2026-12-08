@@ -454,7 +454,7 @@
     const add = !editId;
     return `<dialog id="adDlg" class="ad-dlg"><form id="adForm" class="ad-form" novalidate method="dialog">
       <h2 class="mb-h2">${add ? "Thêm tài liệu mới" : "Sửa tài liệu"}</h2>
-      <label>${add ? "Tệp PDF" : "Thay tệp PDF (để trống nếu giữ nguyên)"}<input type="file" id="adFile" accept="application/pdf"${add ? " required" : ""}></label>
+      <label>${add ? "Tệp PDF hoặc tài liệu web (.json)" : "Thay tệp PDF / tài liệu web .json (để trống nếu giữ nguyên)"}<input type="file" id="adFile" accept="application/pdf,application/json,.json"${add ? " required" : ""}></label>
       <label>Tên tiếng Việt<input type="text" id="adTv" maxlength="120" required value="${esc(p.title_vi || "")}"></label>
       <label>Tên tiếng Anh<input type="text" id="adTe" maxlength="120" value="${esc(p.title_en || "")}"></label>
       <label>Mô tả tiếng Việt<textarea id="adDv" rows="2" maxlength="300">${esc(p.desc_vi || "")}</textarea></label>
@@ -542,8 +542,25 @@
   }
   function dlgMsg(type, text) { const m = $("#adDlgMsg"); if (m) { m.className = "ad-msg is-" + type; m.textContent = text; m.hidden = false; } }
 
+  /* Tài liệu web (Premium Files): tệp .json do WISTONE dựng sẵn, đọc bằng pf-reader.js thay cho trình xem PDF */
+  const isJsonFile = f => !!f && (/\.json$/i.test(f.name) || f.type === "application/json");
+  async function readWdoc(file) {
+    let d; try { d = JSON.parse(await file.text()); } catch (e) { throw new Error("Tệp JSON không đọc được."); }
+    if (!d || d.kind !== "wdoc" || !Array.isArray(d.parts)) throw new Error("Tệp JSON không phải tài liệu web WISTONE (thiếu kind: wdoc).");
+    return d;
+  }
   async function onFile() {
     const file = $("#adFile").files[0]; if (!file) return;
+    if (isJsonFile(file)) {
+      try {
+        const d = await readWdoc(file);
+        if (!$("#adTv").value) $("#adTv").value = d.title || "";
+        $("#adPages").value = d.parts.reduce((n, p) => n + (p.lessons || []).length, 0);
+        if ($("#adLvl") && d.level) $("#adLvl").value = d.level;
+        dlgMsg("ok", `Tài liệu web: ${d.parts.length} phần, ${$("#adPages").value} bài học. Ô "Số trang" lưu số bài học.`);
+      } catch (e) { dlgMsg("err", e.message); }
+      return;
+    }
     if (!$("#adTv").value) $("#adTv").value = file.name.replace(/\.pdf$/i, "").replace(/[-_]+/g, " ").trim();
     try {
       if (!pdfjs) { pdfjs = await import("./vendor/pdf.min.mjs"); pdfjs.GlobalWorkerOptions.workerSrc = new URL("./vendor/pdf.worker.min.mjs", location.href).href; }
@@ -586,8 +603,11 @@
     e.preventDefault(); if (busy) return;
     const add = !editId, old = products.find(x => x.id === editId);
     const file = $("#adFile").files[0], tv = $("#adTv").value.trim(), price = Number($("#adPrice").value);
-    if (add && !file) return dlgMsg("err", "Hãy chọn một tệp PDF.");
-    if (file && file.type !== "application/pdf") return dlgMsg("err", "Tệp phải là PDF.");
+    if (add && !file) return dlgMsg("err", "Hãy chọn một tệp PDF hoặc tài liệu web (.json).");
+    const isJson = isJsonFile(file);
+    if (file && !isJson && file.type !== "application/pdf") return dlgMsg("err", "Tệp phải là PDF hoặc tài liệu web .json.");
+    if (isJson) { try { await readWdoc(file); } catch (e2) { return dlgMsg("err", e2.message); } }
+    const ext = isJson ? ".json" : ".pdf", ctype = isJson ? "application/json" : "application/pdf";
     if (!tv) return dlgMsg("err", "Hãy nhập tên tiếng Việt.");
     if (!Number.isInteger(price) || price < 1000) return dlgMsg("err", "Giá phải là số nguyên từ 1.000 đ trở lên.");
     busy = true; const btn = $("#adGo"); btn.disabled = true; btn.textContent = "Đang xử lý…";
@@ -597,18 +617,21 @@
     try {
       if (add) {
         const taken = new Set(products.map(p => p.id)); for (let i = 2; taken.has(id); i++) id = slug(tv) + "-" + i;
-        path = id + ".pdf";
-        const up = await sb.storage.from(AUTH.bucket).upload(path, file, { contentType: "application/pdf", upsert: false });
+        path = id + ext;
+        const up = await sb.storage.from(AUTH.bucket).upload(path, file, { contentType: ctype, upsert: false });
         if (up.error) throw new Error("Tải tệp lên thất bại: " + up.error.message);
         const ins = await sb.from("products").insert({ id, file_path: path, ...fields });
         if (ins.error) { await sb.storage.from(AUTH.bucket).remove([path]); throw new Error("Tạo sản phẩm thất bại: " + ins.error.message); }
       } else {
-        if (file) {   // thay tệp PDF, giữ nguyên đường dẫn để khách đã mua vẫn xem được
-          const up = await sb.storage.from(AUTH.bucket).upload(path, file, { contentType: "application/pdf", upsert: true });
+        let oldPath = null;
+        if (file) {   // thay tệp, giữ nguyên mã sản phẩm để khách đã mua vẫn xem được; đổi PDF <-> tài liệu web thì đổi đuôi tệp
+          if (!path || !path.toLowerCase().endsWith(ext)) { oldPath = path; path = id + ext; fields.file_path = path; }
+          const up = await sb.storage.from(AUTH.bucket).upload(path, file, { contentType: ctype, upsert: true });
           if (up.error) throw new Error("Thay tệp thất bại: " + up.error.message);
         }
         const upd = await sb.from("products").update(fields).eq("id", id);
         if (upd.error) throw new Error("Lưu thất bại: " + upd.error.message);
+        if (oldPath && oldPath !== path) await sb.storage.from(AUTH.bucket).remove([oldPath]);
       }
       busy = false; const d = $("#adDlg"); if (d && d.close) d.close(); editId = null;
       msg = { type: "ok", text: add ? `Đã tạo "${tv}" (mã ${id}, ${vnd(price)}).` : `Đã lưu "${tv}".` }; await load();
@@ -634,8 +657,21 @@
     if (r.error) return note("err", r.error.message);
     await sb.storage.from(AUTH.bucket).remove([p.file_path]); msg = { type: "ok", text: `Đã xóa: ${p.title_vi}` }; await load();
   }
+  const loadReader = () => (window.WC && WC.pfReader) ? Promise.resolve() : new Promise((res, rej) => {
+    if (!document.querySelector('link[href^="pf.css"]')) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "pf.css?v=20261208p"; document.head.appendChild(l); }
+    const sc = document.createElement("script"); sc.src = "pf-reader.js?v=20261208p"; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc);
+  });
   async function preview(id) {
     const p = products.find(x => x.id === id); if (!p) return;
+    if (/\.json$/i.test(p.file_path || "")) {   // tài liệu web: mở ngay trong trang bằng trình đọc
+      try {
+        const r = await sb.storage.from(AUTH.bucket).createSignedUrl(p.file_path, 60);
+        if (r.error || !r.data) throw new Error((r.error && r.error.message) || "no url");
+        const [doc] = await Promise.all([fetch(r.data.signedUrl, { cache: "no-store" }).then(x => x.json()), loadReader()]);
+        WC.pfReader.open({ doc, mark: "ADMIN · xem thử", lang: document.documentElement.lang === "en" ? "en" : "vi" });
+      } catch (e) { note("err", "Không mở được tài liệu web: " + e.message); }
+      return;
+    }
     const w = window.open("", "_blank");
     const r = await sb.storage.from(AUTH.bucket).createSignedUrl(p.file_path, 120);
     if (r.error || !r.data) { if (w) w.close(); return note("err", "Không tạo được liên kết xem thử: " + ((r.error && r.error.message) || "")); }

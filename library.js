@@ -48,7 +48,7 @@
     supB1: { vi: "Lớp học video theo lộ trình, từ nền tảng đến chuyên sâu", en: "A structured video class, from basics to depth" },
     supB2: { vi: "Thảo luận trong Supreme Lounge cùng thành viên và đội ADMIN", en: "Discussion in Supreme Lounge with members and the ADMIN team" },
     supB3: { vi: "Chỉ báo và phân tích dòng tiền để tách giá trị khỏi tin đồn", en: "Indicators and cash-flow analysis to separate value from hype" },
-    supGo: { vi: "Khám phá Supreme", en: "Explore Supreme" }, supFree: { vi: "Xem các bài học thử miễn phí", en: "Watch the free preview lessons" },
+    supGo: { vi: "Khám phá Supreme", en: "Explore Supreme" }, supMineK: { vi: "Thành viên Supreme", en: "Supreme member" }, supMineT: { vi: "Áp dụng bài này trong lớp Supreme", en: "Put this lesson to work in the Supreme class" }, supMineD: { vi: "Bạn đã có Supreme. Tiếp tục lộ trình video và trao đổi cách áp dụng với cộng đồng.", en: "You already have Supreme. Continue the video path and discuss how to apply it with the community." }, supMineGo: { vi: "Vào lớp học", en: "Go to class" }, supFree: { vi: "Xem các bài học thử miễn phí", en: "Watch the free preview lessons" },
     supNote: { vi: "Nội dung giáo dục, không phải lời khuyên đầu tư và không hứa hẹn lợi nhuận.", en: "Educational content, not investment advice, and no promised returns." },
     disc: {
       vi: "Nội dung chỉ mang tính giáo dục và tham khảo, không phải lời khuyên đầu tư cá nhân hóa. Mọi khoản đầu tư đều có rủi ro, bao gồm khả năng mất vốn. Các ví dụ và con số minh họa không phải khuyến nghị.",
@@ -1319,7 +1319,11 @@
   };
   /* Lời mời vào cộng đồng Supreme (gói cộng đồng): đặt sau bài kiểm tra, nội dung riêng theo bài nếu có */
   const supUrl = (rest) => (window.WC && WC.host && WC.host.areaUrl ? WC.host.areaUrl("supreme", rest) : "supreme.html" + (rest || ""));
+  const classUrl = () => { const h = window.WC && WC.host; return h && h.prod && h.active() ? h.origin("supreme") + "/learn.html" : "learn.html"; };
+  const own = () => (window.WC && WC.own ? WC.own.get() : { a: "", s: "" });   // gói đã có (chỉ để hiển thị): không mời mua lại
   const supBlock = d => {
+    if (own().s) return `<aside class="lr-sup is-mine"><div class="lr-sup-glow" aria-hidden="true"></div><p class="lr-sup-k">${esc(tx(L.supMineK))}</p><h3>${esc(tx(L.supMineT))}</h3><p class="lr-sup-d">${esc(tx(L.supMineD))}</p>` +
+      `<div class="lr-sup-a"><a class="btn btn-primary" href="${esc(classUrl())}">${esc(tx(L.supMineGo))}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></aside>`;
     const hook = d.hook ? tx(d.hook) : tx(L.supHook);
     return `<aside class="lr-sup"><div class="lr-sup-glow" aria-hidden="true"></div><p class="lr-sup-k">${esc(tx(L.supK))}</p><h3>${esc(tx(L.supT))}</h3><p class="lr-sup-d">${esc(hook)}</p>` +
       `<ul class="lr-sup-b"><li>${esc(tx(L.supB1))}</li><li>${esc(tx(L.supB2))}</li><li>${esc(tx(L.supB3))}</li></ul>` +
@@ -1404,7 +1408,7 @@
     b3: { vi: "Có hồ sơ riêng, cấp độ và EXP khi học", en: "Get your own profile, levels and EXP as you learn" },
     go: { vi: "Tạo tài khoản miễn phí", en: "Create a free account" },
     s3: { vi: "Học chuyên sâu", en: "Go deeper" }, s3d: { vi: "Khi đã sẵn sàng: kho tài liệu Academy và lớp video Supreme.", en: "When you are ready: the Academy vault and the Supreme video class." },
-    s3b: { vi: "Xem các gói", en: "See plans" }, next: { vi: "Bước tiếp theo", en: "Next step" },
+    s3b: { vi: "Xem các gói", en: "See plans" }, s3up: { vi: "Nâng lên Supreme", en: "Upgrade to Supreme" }, s3in: { vi: "Vào khu học viên", en: "Open the member area" }, next: { vi: "Bước tiếp theo", en: "Next step" },
     later: { vi: "Để sau", en: "Maybe later" }, close: { vi: "Đóng", en: "Close" },
     nT: { vi: "Bạn vừa đọc xong một tài liệu", en: "You just finished a document" },
     nD: { vi: "Tài khoản miễn phí mở thêm video học thử, tài liệu mẫu Academy, cấp độ và EXP. Chỉ cần Google, 10 giây.", en: "A free account unlocks preview lessons, Academy samples, levels and EXP. Just Google, 10 seconds." },
@@ -1572,7 +1576,7 @@
         <li class="jy-st${done ? " is-cur" : ""}"><i>2</i><div><b>${esc(tx(J.s2))}${done ? ` <small class="jy-next">${esc(tx(J.next))}</small>` : ""}</b><span>${esc(tx(J.s2d))}</span>
           <ul class="jy-ben"><li>${jIc}${esc(tx(J.b1))}</li><li>${jIc}${esc(tx(J.b2))}</li><li>${jIc}${esc(tx(J.b3))}</li></ul>
           <a class="btn ${done ? "btn-primary" : "btn-ghost"} jy-g" href="${esc(jSign())}">${jG}<span>${esc(tx(J.go))}</span></a></div></li>
-        <li class="jy-st"><i>3</i><div><b>${esc(tx(J.s3))}</b><span>${esc(tx(J.s3d))}</span><a class="jy-link" href="academy.html">${esc(tx(J.s3b))} ${jArrow}</a></div></li>
+        <li class="jy-st"><i>3</i><div><b>${esc(tx(J.s3))}</b><span>${esc(tx(J.s3d))}</span>${(() => { const o = own(), acad = window.WC && WC.host && WC.host.areaUrl ? WC.host.areaUrl("academy") : "account.html"; return o.a && !o.s ? `<a class="jy-link" href="${esc(supUrl())}">${esc(tx(J.s3up))} ${jArrow}</a>` : o.a || o.s ? `<a class="jy-link" href="${esc(o.s ? classUrl() : acad)}">${esc(tx(o.s ? L.supMineGo : J.s3in))} ${jArrow}</a>` : `<a class="jy-link" href="academy.html">${esc(tx(J.s3b))} ${jArrow}</a>`; })()}</div></li>
       </ol></div>`;
     const last = document.activeElement;
     const shut = () => { host.classList.remove("on"); document.documentElement.classList.remove("lib-lock"); document.removeEventListener("keydown", key); setTimeout(() => host.remove(), 300); if (last && last.focus) last.focus({ preventScroll: true }); };

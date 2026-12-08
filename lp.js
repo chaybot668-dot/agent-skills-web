@@ -60,6 +60,33 @@
   if (top) { addEventListener("scroll", () => top.classList.toggle("is-on", scrollY > 900), { passive: true }); top.addEventListener("click", () => scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" })); }
   function countUp(el, to, pre) { if (reduce || !("requestAnimationFrame" in window)) { el.textContent = pre + to.toLocaleString("en-US"); return; } const t0 = performance.now(), from = Math.round(to * .6); (function f(t) { const k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3); el.textContent = pre + Math.round(from + (to - from) * e).toLocaleString("en-US"); if (k < 1) requestAnimationFrame(f); })(t0); }
 
+  /* Khách đã có gói (WC.own, chỉ để hiển thị): không chào bán lại gói đang có hay thấp hơn.
+     Academy: ẩn hạng đã có, còn lại các hạng cao hơn; có hạng cao nhất thì thay bảng giá bằng lời mời lên Supreme.
+     Supreme: ẩn gói đã có và thấp hơn; nút đăng ký đổi thành vào lớp học. */
+  const own = window.WC && WC.own ? WC.own.get() : { a: "", s: "" };
+  const RK = { m3: 1, m6: 2, y1: 3, admin: 9, sp1: 1, sp3: 2, spl: 3, sp: 1 };
+  const bi = (vi, en) => `data-i18n data-vi="${vi}" data-en="${en}"`;
+  const biT = (vi, en) => document.documentElement.lang === "vi" ? vi : en;
+  const supHref = () => { const h = window.WC && WC.host; return h && h.prod && h.active() ? h.origin("supreme") + "/learn.html" : "learn.html"; };
+  function ownedNote(sec, html) { const w = sec && sec.querySelector(".lp-w"); if (!w) return; const n = document.createElement("div"); n.className = "lp-own"; n.innerHTML = html; w.appendChild(n); }
+  if (app === "account.html" && own.a) {
+    const r = RK[own.a] || 0, sec = document.getElementById("plans");
+    $$("[data-ac]").forEach(c => { if ((RK[c.dataset.ac] || 0) <= r) c.classList.add("is-owned"); });
+    if (sec && !$$("[data-ac]").some(c => !c.classList.contains("is-owned"))) {
+      sec.classList.add("is-owned-all");
+      ownedNote(sec, `<p class="lp-eye" ${bi("Bạn đã là thành viên", "You are already a member")}>${biT("Bạn đã là thành viên", "You are already a member")}</p><h2 ${bi("Bước tiếp theo: học cùng Supreme", "Next step: learn with Supreme")}>${biT("Bước tiếp theo: học cùng Supreme", "Next step: learn with Supreme")}</h2><p ${bi("Bạn đang giữ hạng cao nhất của Academy. Supreme thêm lớp video, cộng đồng và bù trừ phần Academy chưa dùng vào giá.", "You hold the top Academy rank. Supreme adds the video class, the community, and credits your unused Academy days against the price.")}>${biT("Bạn đang giữ hạng cao nhất của Academy. Supreme thêm lớp video, cộng đồng và bù trừ phần Academy chưa dùng vào giá.", "You hold the top Academy rank. Supreme adds the video class, the community, and credits your unused Academy days against the price.")}</p><p class="lp-own-a"><a class="lp-btn lp-btn-gold" href="account.html" ${bi("Vào khu học viên", "Open the member area")}>${biT("Vào khu học viên", "Open the member area")}</a>${own.s ? "" : `<a class="lp-btn lp-btn-ghost" href="${supHref()}#t=unlock" ${bi("Khám phá Supreme", "Explore Supreme")}>${biT("Khám phá Supreme", "Explore Supreme")}</a>`}</p>`);
+    }
+  }
+  if (app === "forum.html" && own.s) {
+    const r = RK[own.s] || 0, sec = document.getElementById("plans");
+    $$("[data-usd]").forEach(c => { if ((RK[c.dataset.usd] || 0) <= r) c.classList.add("is-owned"); });
+    $$("[data-join]").forEach(a => { a.setAttribute("href", supHref()); a.removeAttribute("data-join"); a.setAttribute("data-vi", "Vào lớp học"); a.setAttribute("data-en", "Go to class"); a.setAttribute("data-i18n", ""); a.textContent = biT("Vào lớp học", "Go to class"); });
+    if (sec && !$$("[data-usd]").some(c => !c.classList.contains("is-owned"))) {
+      sec.classList.add("is-owned-all");
+      ownedNote(sec, `<p class="lp-eye" ${bi("Thành viên Supreme", "Supreme member")}>${biT("Thành viên Supreme", "Supreme member")}</p><h2 ${bi("Bạn đang giữ hạng cao nhất", "You hold the highest tier")}>${biT("Bạn đang giữ hạng cao nhất", "You hold the highest tier")}</h2><p class="lp-own-a"><a class="lp-btn lp-btn-gold" href="${supHref()}" ${bi("Vào lớp học", "Go to class")}>${biT("Vào lớp học", "Go to class")}</a></p>`);
+    }
+  }
+
   /* giá Academy: đọc bảng công khai offer (cùng nguồn với trang thành viên). Lỗi hoặc thiếu giá thì ẩn thẻ, không hiện số đoán */
   const acp = $$("[data-ac]");
   if (acp.length) {

@@ -29,7 +29,7 @@
       lockAt: "Có ở {n}", incl: "Mọi quyền lợi của {n}, cộng thêm:", base: "6 quyền lợi nền tảng", baseAll: "Bao gồm 6 quyền lợi nền tảng",
       perDay: "≈ {v} mỗi ngày", upT: "Chỉ thêm {d} để lên Supreme Elite", upD: "Thêm 2 năm, thêm 2 buổi hướng dẫn nhóm và chỉ báo dùng 3 năm.", lifeBe: "Rẻ hơn gia hạn gói 1 năm từ năm thứ {n}", only: "CHỈ CÓ Ở BẬC III",
       ribbon: { sp3: "Giá trị tốt nhất mỗi năm", spl: "Đẳng cấp cao nhất" }, save: "Tiết kiệm khoảng {p}% mỗi năm so với gói 1 năm", perYear: "khoảng {v} mỗi năm",
-      approx: "quy đổi từ {u} theo tỷ giá {r} đ/USD, thanh toán bằng VND", reg: "Đăng ký", renew: "Gia hạn", pay: "Đăng ký · {p}", renewPay: "Gia hạn · {p}", contact: "Liên hệ để đăng ký", contactD: "Số tiền lớn nên xử lý trực tiếp: bạn liên hệ, chúng tôi hướng dẫn chuyển khoản và mở quyền thủ công.",
+      approx: "quy đổi từ {u} theo tỷ giá {r} đ/USD, thanh toán bằng VND", reg: "Đăng ký", renew: "Gia hạn", upTo: "Nâng lên {n}", topTier: "Bạn đang ở hạng cao nhất của Supreme (trọn đời). Không cần gia hạn hay nâng cấp.", pay: "Đăng ký · {p}", renewPay: "Gia hạn · {p}", contact: "Liên hệ để đăng ký", contactD: "Số tiền lớn nên xử lý trực tiếp: bạn liên hệ, chúng tôi hướng dẫn chuyển khoản và mở quyền thủ công.",
       vAsk: "Có mã giảm giá?", vLabel: "Mã giảm giá", vPh: "Nhập mã giảm giá", vApply: "Áp dụng", vRemove: "Bỏ mã", vOk: "Đã áp dụng mã {c}.", vSome: "Đã áp dụng mã {c} cho các gói phù hợp; gói khác giữ nguyên giá.",
       vInvalid: "Mã không hợp lệ.", vEmpty: "Hãy nhập mã giảm giá.", vExpired: "Mã đã hết hạn.", vExhausted: "Mã đã hết lượt dùng.", vUser: "Bạn đã dùng mã này rồi.", vPlan: "Mã không áp dụng cho gói Supreme này.", vMin: "Đơn chưa đủ điều kiện dùng mã.", vMany: "Nhập sai quá nhiều lần. Hãy thử lại sau 10 phút.", vNet: "Không kiểm tra được mã lúc này. Hãy thử lại.",
       stT: "Cùng một mục tiêu, hai con đường", stS: "Tính trên bảng giá hiện tại. Các con số dưới đây chỉ là phép tính từ giá niêm yết, không phải lời hứa lợi nhuận.",
@@ -65,7 +65,7 @@
       lockAt: "In {n}", incl: "Everything in {n}, plus:", base: "6 core benefits", baseAll: "Includes the 6 core benefits",
       perDay: "≈ {v} per day", upT: "Only {d} more for Supreme Elite", upD: "Two more years, two more group sessions and indicators for 3 years.", lifeBe: "Cheaper than renewing the 1-year plan from year {n}", only: "ONLY IN TIER III",
       ribbon: { sp3: "Best value per year", spl: "Highest tier" }, save: "Save about {p}% per year vs the 1-year plan", perYear: "about {v} per year",
-      approx: "converted from {u} at {r} VND/USD, paid in VND", reg: "Join", renew: "Renew", pay: "Join · {p}", renewPay: "Renew · {p}", contact: "Contact us to join", contactD: "Because of the large amount we handle this directly: contact us and we will guide the transfer and open access manually.",
+      approx: "converted from {u} at {r} VND/USD, paid in VND", reg: "Join", renew: "Renew", upTo: "Upgrade to {n}", topTier: "You hold the highest Supreme tier (lifetime). Nothing to renew or upgrade.", pay: "Join · {p}", renewPay: "Renew · {p}", contact: "Contact us to join", contactD: "Because of the large amount we handle this directly: contact us and we will guide the transfer and open access manually.",
       vAsk: "Have a discount code?", vLabel: "Discount code", vPh: "Enter discount code", vApply: "Apply", vRemove: "Remove", vOk: "Code {c} applied.", vSome: "Code {c} applied to eligible plans; other plans keep their price.",
       vInvalid: "Invalid code.", vEmpty: "Please enter a code.", vExpired: "This code has expired.", vExhausted: "This code has no uses left.", vUser: "You have already used this code.", vPlan: "This code does not apply to this Supreme plan.", vMin: "This order does not qualify for the code.", vMany: "Too many wrong attempts. Try again in 10 minutes.", vNet: "Could not check the code right now. Please retry.",
       stT: "Same goal, two paths", stS: "Based on the current price list. Every figure below is arithmetic on the prices above, not a promise of returns.",
@@ -140,6 +140,7 @@
   async function loadMine() {
     if (!ctx || !ctx.session) { mine = null; return; }
     try { const r = await sbOf().rpc("my_supreme"); mine = r && !r.error ? (r.data || null) : null; } catch (e) { mine = null; }
+    try { if (window.WC && WC.own) { const live = mine && mine.plan && mine.active !== false && (mine.lifetime || new Date(mine.expires_at).getTime() > Date.now()); WC.own.set(live ? { s: mine.plan, se: mine.lifetime ? 0 : new Date(mine.expires_at).getTime() } : { s: "", se: -1 }); } } catch (e) { }
   }
 
   /* ---------- mã giảm giá ---------- */
@@ -225,7 +226,7 @@
     const below = id === "sp3" ? T[lang()].plan.sp1.name : id === "spl" ? T[lang()].plan.sp3.name : "";
     const base = `<details class="sp-base"><summary>${esc(id === "sp1" ? t("base") : t("baseAll"))}</summary><ul class="sp-perks">${T[lang()].common.map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join("")}</ul></details>`;
     const up = id === "sp1" && listOf("sp3") > cur ? `<p class="sp-up"><b>${esc(fill(t("upT"), { d: vnd(listOf("sp3") - cur) }))}</b><span>${esc(t("upD"))}</span></p>` : "";
-    const act = `<button type="button" class="btn sp-buy" data-buy="${id}"${busy ? " disabled" : ""}>${esc(busy === id ? t("creating") : own ? t("renew") : L.cta)}</button>`;
+    const act = `<button type="button" class="btn sp-buy" data-buy="${id}"${busy ? " disabled" : ""}>${esc(busy === id ? t("creating") : own && id === mine.plan ? t("renew") : own && RANK[id] > (RANK[mine.plan] || 0) ? fill(t("upTo"), { n: T[lang()].plan[id].name }) : L.cta)}</button>`;
     return `<article class="sp-card is-${tier} ${rvC("c-" + id)}" data-id="${id}" ${rvA("c-" + id, { sp1: 0, sp3: 120, spl: 240 }[id])}><i class="sp-glow" aria-hidden="true"></i>
       <figure class="sp-art"><img src="${IMG[id]}" alt="${esc(L.alt)}" width="760" height="400" decoding="async"><span class="sp-lv">${esc(L.lv)}</span><figcaption>${esc(L.motto)}</figcaption></figure>
       <div class="sp-top"><span class="sp-gem">${GEM[tier]}</span><span class="sp-dur">${esc(P.dur)}</span>${ribbon}</div><h3 class="sp-name">${esc(P.name)}</h3><p class="sp-sub">${esc(P.sub)}</p>${priceHtml}${save}${gift}
@@ -295,8 +296,10 @@
     else if (offer.open !== true) body = `<p class="sp-note">${esc(t("closed"))}</p>`;
     else {
       const rank = own ? RANK[mine.plan] || 0 : 0;
-      const ids = ["sp1", "sp3", "spl"];
-      body = `${learnHtml()}${stakesHtml()}${ladderHtml()}${giftHtml()}<div class="sp-plans" id="spPlans">${ids.map(id => cardHtml(id, own)).join("")}</div>
+      // Đang là thành viên Supreme còn hạn: chỉ hiện gói CAO hơn (và gói đang có khi còn dưới 30 ngày). Hết hạn thì hiện đủ để gia hạn.
+      const live = own && mine.active !== false && (mine.lifetime || daysLeft(mine.expires_at) > 0);
+      const ids = ["sp1", "sp3", "spl"].filter(id => !live || RANK[id] > rank || (id === mine.plan && !mine.lifetime && daysLeft(mine.expires_at) <= 30));
+      body = !ids.length ? `<p class="sp-note">${esc(t("topTier"))}</p>` : `${live ? "" : learnHtml() + stakesHtml() + ladderHtml()}${giftHtml()}<div class="sp-plans${ids.length < 3 ? " is-" + ids.length : ""}" id="spPlans">${ids.map(id => cardHtml(id, own)).join("")}</div>
         ${ctx.session ? voucherHtml() : `<p class="sp-login"><button type="button" class="btn btn-primary" data-login>${esc(t("login"))}</button><span>${esc(t("loginD"))}</span></p>`}
         <label class="sp-ack"><input type="checkbox" data-ack${ack ? " checked" : ""}><span>${esc(t("ack"))} <a href="terms.html" target="_blank" rel="noopener">${esc(t("terms"))}</a></span></label>
         ${err ? `<p class="sp-err" role="alert">${esc(err)}</p>` : ""}`;
@@ -339,6 +342,7 @@
         el.addEventListener("pointerout", e => { const c = e.target.closest && e.target.closest(".sp-card"); if (c && !c.contains(e.relatedTarget)) { c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); } });
       } el.addEventListener("click", onClick); el.addEventListener("submit", onSubmit); el.addEventListener("change", onChange); el.addEventListener("input", onInput); }
     render(); loadOffer(); loadCredit();
+    if (mine === undefined && c && c.session) loadMine().then(() => { if (host === el) render(); });   // biết gói đang có để không chào bán lại
   }
 
   /* ---------- thanh thành viên: gói, số ngày còn lại, đặc quyền ---------- */
