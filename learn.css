@@ -200,3 +200,38 @@
 .ln-unlock{margin-top:4px}
 .ln-upp{margin:8px 0 0;font:600 .86rem/1.4 var(--sans,inherit);color:var(--s2)}
 .ln-sbup.is-cur{box-shadow:0 0 0 2px rgba(255,255,255,.55),0 14px 30px -14px rgba(233,180,76,.9)}
+
+/* ===== Phòng chat Supreme (v35) ===== */
+.ln-chat{margin:16px 0;padding:20px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));border:1px solid rgba(233,180,76,.32)}
+.ln-chat-h{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ln-chat-h>div{flex:1;min-width:200px}.ln-chat-h h3{margin:0;font:700 1.15rem/1.2 var(--display,inherit);color:var(--tx)}.ln-chat-h p{margin:4px 0 0;font-size:.88rem;color:var(--tx2)}
+.ln-chat-l{list-style:none;margin:16px 0 12px;padding:6px 4px;height:min(56vh,460px);overflow-y:auto;display:flex;flex-direction:column;gap:10px;border-top:1px solid rgba(233,180,76,.16);border-bottom:1px solid rgba(233,180,76,.16);overscroll-behavior:contain}
+.ln-chat-e{margin:auto;color:var(--tx2);font-size:.9rem;text-align:center}
+.ln-msg{display:flex;gap:10px;align-items:flex-start;max-width:88%}
+.ln-msg.is-me{align-self:flex-end;flex-direction:row-reverse}
+.ln-msg-a{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font:700 .85rem/1 var(--mono,monospace);font-style:normal;color:var(--s2);background:rgba(233,180,76,.14);border:1px solid rgba(233,180,76,.4)}
+.ln-msg.is-staff .ln-msg-a{color:var(--ink,#08060a);background:var(--foil)}
+.ln-msg-b{min-width:0;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07)}
+.ln-msg.is-me .ln-msg-b{background:rgba(233,180,76,.12);border-color:rgba(233,180,76,.3)}
+.ln-msg-m{display:flex;align-items:center;gap:8px;margin:0 0 3px;font-size:.78rem;color:var(--tx2)}
+.ln-msg-m b{color:var(--tx);font-weight:600}.ln-msg-m time{font:.7rem var(--mono,monospace);color:var(--tx3)}
+.ln-msg-x{margin-left:auto;width:22px;height:22px;border:0;border-radius:6px;background:none;color:var(--tx3);cursor:pointer;opacity:.5}.ln-msg-x:hover{opacity:1;background:rgba(255,255,255,.08)}
+.ln-msg-t{margin:0;font-size:.92rem;line-height:1.5;color:var(--tx);white-space:pre-wrap;overflow-wrap:anywhere}
+.ln-chat-f{display:flex;gap:10px;align-items:flex-end}
+.ln-chat-f textarea{flex:1;min-height:46px;max-height:160px;resize:vertical;padding:11px 14px;border-radius:12px;border:1px solid rgba(233,180,76,.3);background:rgba(0,0,0,.25);color:var(--tx);font:inherit;font-size:.92rem}
+.ln-chat-f textarea:focus{outline:2px solid rgba(233,180,76,.6);outline-offset:1px}
+.ln-chat-n{min-height:1em;margin-top:8px;color:#f6b0a0}
+/* ===== Quyền lợi của tôi ===== */
+.ln-ben{margin:8px 0 0}
+.ln-bcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:16px}
+.ln-bc{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));border:1px solid rgba(233,180,76,.26)}
+.ln-bc.is-sup{border-color:rgba(233,180,76,.6);box-shadow:0 0 0 1px rgba(233,180,76,.15) inset,0 18px 40px rgba(150,98,24,.12)}
+.ln-bc.is-off{opacity:.72;border-color:rgba(255,255,255,.1)}
+.ln-bc-h{display:flex;align-items:center;gap:12px}.ln-bc-h>div{flex:1;min-width:0}
+.ln-bc-h h3{margin:0;font:700 1.05rem/1.25 var(--display,inherit);color:var(--tx)}.ln-bc-h small{display:block;margin-top:2px;font-size:.8rem;color:var(--tx2)}
+.ln-bc-w{margin:0;font:.82rem var(--mono,monospace);color:var(--tx2)}
+.ln-bc-i{list-style:none;margin:0;padding:0;display:grid;gap:6px}.ln-bc-i li{display:flex;gap:8px;align-items:center;font-size:.88rem;color:var(--tx2)}.ln-bc-i svg{color:var(--s2);flex:none}
+.ln-bc-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.ln-bc-e{grid-column:1/-1;align-items:flex-start}
+.ln-disc{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px!important}
+.ln-disc .fm-btn{display:inline-flex;align-items:center;gap:8px}

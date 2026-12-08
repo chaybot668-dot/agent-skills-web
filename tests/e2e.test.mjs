@@ -82,6 +82,180 @@ test("không lộ nội dung trả phí trong repo công khai", () => {
 });
 
 const LIVE = process.env.LIVE === "1";
+/* ---------- Supreme hub (v35): dùng Supabase GIẢ tests/mock-supabase.js, không chạm máy chủ thật ---------- */
+const MOCK = fs.readFileSync(path.join(ROOT, "tests/mock-supabase.js"));
+async function mockPage(b, data, opts = {}) {
+  const p = await localPage(b, opts);
+  await p.route("http://site.test/vendor/supabase.js", r => r.fulfill({ body: MOCK, contentType: "text/javascript" }));
+  p.setDefaultTimeout(6000); p.on("pageerror", e => console.log("PAGEERR", e.message));
+  await p.addInitScript(d => { window.__db = d; }, data);
+  return p;
+}
+const ago = h => new Date(Date.now() - h * 36e5).toISOString();
+const inDays = d => new Date(Date.now() + d * 864e5).toISOString();
+
+test("phòng chat Supreme: hiện tin thật, gửi bằng Enter, nhận tin realtime, không còn ô 'chưa cập nhật link'", async () => {
+  const b = await chromium.launch();
+  const p = await mockPage(b, { supreme: true, chat_messages: [{ id: 1, room: "supreme", user_id: "u2", author_name: "Lan", is_staff: false, body: "Chào cả nhà", created_at: ago(2) }, { id: 2, room: "supreme", user_id: "a1", author_name: "WISTONE CAPITAL", is_staff: true, body: "Chào mừng", created_at: ago(1) }] }, { lang: "vi" });
+  await p.goto("http://site.test/learn.html#t=community");
+  await p.waitForSelector(".ln-msg");
+  assert.equal(await p.locator(".ln-msg").count(), 2);
+  assert.equal(await p.locator("text=chưa cập nhật link").count(), 0);
+  assert.equal(await p.locator(".ln-msg.is-staff .ln-tag").first().textContent(), "ADMIN");
+  await p.fill("form[data-chat] textarea", "Xin chào <b>test</b>");
+  await p.press("form[data-chat] textarea", "Enter");
+  await p.waitForFunction(() => document.querySelectorAll(".ln-msg").length === 3);
+  assert.equal(await p.locator(".ln-msg.is-me .ln-msg-t").textContent(), "Xin chào <b>test</b>");   // hiển thị dạng chữ, không chèn HTML
+  assert.equal(await p.inputValue("form[data-chat] textarea"), "");
+  await p.evaluate(() => window.__emit("chat_messages", "INSERT", { id: 77, room: "supreme", user_id: "u3", author_name: "Minh", is_staff: false, body: "Tin realtime", created_at: new Date().toISOString() }));
+  await p.waitForFunction(() => document.querySelectorAll(".ln-msg").length === 4);
+  await p.evaluate(() => window.__emit("chat_messages", "DELETE", { id: 77 }));
+  await p.waitForFunction(() => document.querySelectorAll(".ln-msg").length === 3);
+  await b.close();
+});
+
+test("phòng chat: máy chủ chưa chạy v35 thì quay về thẻ nhóm chat cũ, không báo lỗi", async () => {
+  const b = await chromium.launch();
+  const p = await mockPage(b, { supreme: true, missing: ["chat_messages", "notifications"] }, { lang: "vi" });
+  await p.goto("http://site.test/learn.html#t=community");
+  await p.waitForSelector(".ln-cm");
+  assert.equal(await p.locator(".ln-chat").count(), 0);
+  assert.ok(await p.locator("text=chưa cập nhật link").count() > 0);
+  assert.equal(await p.locator(".nt-btn").count(), 0, "không hiện chuông khi chưa có bảng thông báo");
+  await b.close();
+});
+
+test("người chưa có Supreme không thấy phòng chat (chỉ thấy nút mở khóa)", async () => {
+  const b = await chromium.launch();
+  const p = await mockPage(b, { supreme: false, chat_messages: [{ id: 1, room: "supreme", user_id: "u2", author_name: "Lan", body: "bí mật", created_at: ago(1) }] }, { lang: "vi" });
+  await p.goto("http://site.test/learn.html#t=community");
+  await p.waitForSelector(".ln-cm");
+  assert.equal(await p.locator(".ln-chat").count(), 0);
+  assert.equal(await p.locator("text=bí mật").count(), 0);
+  assert.ok(await p.locator(".ln-cm [data-unlock]").count() > 0);
+  await b.close();
+});
+
+test("Quyền lợi của tôi: đọc đúng gói, hạn dùng, gói hết hạn và trạng thái đối tác", async () => {
+  const b = await chromium.launch();
+  const p = await mockPage(b, { supreme: true, partner: "approved",
+    entitlements: [{ product_id: "plan-forum", expires_at: inDays(12), created_at: ago(100) }, { product_id: "plan-all", tier: "m6", expires_at: inDays(90), created_at: ago(100) }, { product_id: "premium-co-ban", expires_at: null, created_at: ago(50) }, { product_id: "doc-x", expires_at: ago(48), created_at: ago(500) }],
+    products: [{ id: "doc-x", title_vi: "Tài liệu X", title_en: "Doc X" }] }, { lang: "vi" });
+  await p.goto("http://site.test/learn.html#t=benefits");
+  await p.waitForSelector(".ln-bc");
+  const txt = await p.locator(".ln-bcs").innerText();
+  assert.match(txt, /WISTONE Supreme/); assert.match(txt, /Sắp hết hạn/i); assert.match(txt, /còn 12 ngày/);
+  assert.match(txt, /WISTONE Academy/); assert.match(txt, /Gói 6 tháng/);
+  assert.match(txt, /Premium Files · Cơ bản/); assert.match(txt, /Trọn đời/);
+  assert.match(txt, /Tài liệu X/); assert.match(txt, /Đã hết hạn/i);
+  assert.match(txt, /đối tác đang hoạt động/);
+  assert.ok(await p.locator('.ln-bc.is-sup a[href="#t=unlock"]').count() === 1, "Supreme sắp hết hạn có nút gia hạn");
+  assert.ok(await p.locator('.ln-sbi[data-tab="benefits"].is-cur').count() === 1);
+  await b.close();
+});
+
+test("chuông thông báo: số chưa đọc, realtime, đánh dấu đã đọc, ẩn khi là khách", async () => {
+  const b = await chromium.launch();
+  const p = await mockPage(b, { supreme: true, notifications: [{ id: 1, user_id: "u1", kind: "reply", title: "Lan đã trả lời: Hello", body: "ok", link: "forum.html#p=5", read_at: null, created_at: ago(1) }, { id: 2, user_id: "u1", kind: "benefit", title: "Đã mở khóa", body: "", link: "javascript:alert(1)", read_at: null, created_at: ago(3) }, { id: 3, user_id: "u1", kind: "announce", title: "Cũ", body: "", link: "", read_at: ago(5), created_at: ago(9) }] }, { lang: "vi" });
+  await p.goto("http://site.test/learn.html");
+  await p.waitForSelector(".nt-btn");
+  assert.equal(await p.locator(".nt-n").textContent(), "2");
+  await p.click(".nt-btn");
+  await p.waitForSelector(".nt-list li");
+  assert.equal(await p.locator(".nt-list li").count(), 3);
+  assert.equal(await p.locator('.nt-list a[href^="javascript"]').count(), 0, "liên kết lạ bị chặn");
+  await p.evaluate(() => window.__emit("notifications", "INSERT", { id: 9, user_id: "u1", kind: "announce", title: "Thông báo mới", body: "", link: "forum.html#p=9", read_at: null, created_at: new Date().toISOString() }));
+  await p.waitForFunction(() => document.querySelector(".nt-n").textContent === "3");
+  await p.click('[data-nt="all"]');
+  await p.waitForFunction(() => document.querySelector(".nt-n").hidden);
+  assert.ok((await p.evaluate(() => window.__rpc.map(x => x[0]))).includes("notif_mark"));
+  await p.click('[data-nt="prefs"]');
+  await p.click('[data-pref="announce"]');
+  await p.waitForFunction(() => (window.__writes || []).some(w => w.table === "notification_prefs" && w.payload.announce === false));
+  const g = await mockPage(b, { guest: true }, { lang: "vi" });
+  await g.goto("http://site.test/learn.html"); await g.waitForTimeout(800);
+  assert.equal(await g.locator(".nt-btn").count(), 0);
+  assert.equal(await g.locator('.ln-sbi[data-tab="benefits"]').count(), 0);
+  await b.close();
+});
+
+test("menu bên Supreme có đủ nhóm Học tập / Cộng đồng / Hội viên / Phát triển và không có liên kết rỗng", async () => {
+  const b = await chromium.launch();
+  const p = await mockPage(b, { supreme: true }, { lang: "vi" });
+  await p.goto("http://site.test/learn.html"); await p.waitForSelector(".ln-sbn");
+  const heads = await p.$$eval(".ln-sbh", x => x.map(e => e.textContent.trim()));
+  for (const h of ["HỌC TẬP", "CỘNG ĐỒNG", "HỘI VIÊN", "PHÁT TRIỂN"]) assert.ok(heads.includes(h), "thiếu nhóm " + h);
+  const hrefs = await p.$$eval(".ln-sbn a", as => as.map(a => a.getAttribute("href")));
+  assert.ok(hrefs.some(h => /partner\.html/.test(h))); assert.ok(!hrefs.some(h => !h));
+  await b.close();
+});
+
+/* ---------- Cộng đồng tri thức (v36) ---------- */
+test("cộng đồng tri thức: bảng tin, lọc theo loại và mã, tìm kiếm, người không có Supreme bị chặn", async () => {
+  const b = await chromium.launch();
+  const posts = [{ id: 1, user_id: "u2", type: "question", title: "FPT có phù hợp đầu tư dài hạn?", body: "Đang nghiên cứu FPT", asset_symbol: "FPT", author_name: "Lan", reply_count: 0 }, { id: 2, user_id: "u3", type: "analysis", title: "Phân tích VNM", body: "Biên lợi nhuận", asset_symbol: "VNM", author_name: "Minh", reply_count: 3, useful_count: 2, has_helpful: true }];
+  const p = await mockPage(b, { supreme: true, kh_posts: posts }, { lang: "vi" });
+  await p.goto("http://site.test/community.html");
+  await p.waitForSelector(".kh-card");
+  assert.equal(await p.locator(".kh-feed .kh-card").count(), 2);
+  await p.click('.kh-cat[href="#t=question"]'); await p.waitForFunction(() => document.querySelectorAll(".kh-feed .kh-card").length === 1);
+  await p.goto("http://site.test/community.html#s=VNM"); await p.waitForSelector(".kh-asset");
+  assert.match(await p.locator(".kh-asset").innerText(), /không hiển thị giá/);
+  assert.equal(await p.locator(".kh-feed .kh-card").count(), 1);
+  await p.goto("http://site.test/community.html#q=bi%C3%AAn"); await p.waitForFunction(() => document.querySelectorAll(".kh-feed .kh-card").length === 1);
+  const g = await mockPage(b, { supreme: false, kh_posts: posts }, { lang: "vi" });
+  await g.goto("http://site.test/community.html"); await g.waitForSelector(".kh-gate");
+  assert.equal(await g.locator(".kh-card").count(), 0); assert.ok(await g.locator('a[href="learn.html#t=unlock"]').count() === 1);
+  const m = await mockPage(b, { supreme: true, missing: ["kh_posts"] }, { lang: "vi" });
+  await m.goto("http://site.test/community.html"); await m.waitForSelector(".kh-gate");
+  assert.match(await m.locator(".kh-gate").innerText(), /SQL v36/);
+  await b.close();
+});
+
+test("soạn Review vị thế: chọn loại, số liệu mặc định riêng tư, chỉ chia sẻ mục đã tích", async () => {
+  const b = await chromium.launch();
+  const p = await mockPage(b, { supreme: true, kh_posts: [] }, { lang: "vi" });
+  await p.goto("http://site.test/community.html#new");
+  await p.waitForSelector(".kh-type");
+  assert.equal(await p.locator(".kh-type").count(), 8);
+  await p.click('.kh-type[href="#new=position"]'); await p.waitForSelector("form[data-compose=position]");
+  assert.equal(await p.locator(".kh-adv").first().isHidden(), true, "chế độ nhanh ẩn các mục chi tiết");
+  await p.fill("[name=title]", "Review vị thế FPT"); await p.fill("[name=asset_symbol]", "fpt"); await p.fill("[name=f_ask]", "Định giá hiện tại có hợp lý?");
+  await p.selectOption("[name=d_status]", "holding"); await p.fill("[name=d_avg_cost]", "95.5"); await p.fill("[name=d_entry_zone]", "90-100"); await p.check("[name=s_entry_zone]");
+  await p.click("form[data-compose] button[type=submit]");
+  await p.waitForFunction(() => /#p=\d+/.test(location.hash));
+  const st = await p.evaluate(() => ({ post: window.__db.kh_posts[0], disc: (window.__db.kh_disclosures || [])[0] }));
+  assert.equal(st.post.type, "position"); assert.equal(st.post.asset_symbol, "FPT"); assert.equal(st.post.fields.ask, "Định giá hiện tại có hợp lý?");
+  assert.equal(st.disc.avg_cost, 95.5); assert.deepEqual(st.disc.shown, ["entry_zone"]);
+  assert.equal(await p.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith("kh_draft_")).length), 0, "đăng xong thì xóa bản nháp");
+  await b.close();
+});
+
+test("chi tiết bài: trả lời có loại (bull/bear), không hiện số liệu riêng tư của người khác, tác giả đánh dấu hữu ích", async () => {
+  const b = await chromium.launch();
+  const db = { supreme: true,
+    kh_posts: [{ id: 5, user_id: "u1", type: "position", title: "Vị thế của tôi", body: "Luận điểm **chính**  <script>x</script>", fields: { risks: "Định giá cao" }, asset_symbol: "FPT", status: "open", author_name: "Tester", created_at: new Date().toISOString() }, { id: 6, user_id: "u2", type: "position", title: "Vị thế của Lan", body: "x", fields: {}, status: "open", author_name: "Lan", created_at: new Date().toISOString() }],
+    kh_replies: [{ id: 9, post_id: 5, user_id: "u2", kind: "bear", body: "Rủi ro cạnh tranh", author_name: "Lan", helpful: false, useful_count: 0, created_at: new Date().toISOString() }],
+    disc: { 5: { mine: true, status: "holding", avg_cost: 95.5, entry_zone: "90-100", shown: ["entry_zone"] }, 6: { status: "researching", shown: [] } } };
+  try {
+  const p = await mockPage(b, db, { lang: "vi" });
+  await p.goto("http://site.test/community.html#p=5"); await p.waitForSelector(".kh-post");
+  assert.equal(await p.locator(".kh-body script").count(), 0); assert.equal(await p.locator(".kh-body b").textContent(), "chính");
+  assert.match(await p.locator(".kh-discv").innerText(), /Chỉ bạn thấy/);
+  assert.match(await p.locator(".kh-rep-i.kh-rk-bear").innerText(), /Bear case/);
+  await p.click('[data-helpful="9"]');
+  await p.waitForFunction(() => window.__rpc.some(x => x[0] === "kh_mark_helpful"));
+  await p.selectOption("form[data-reply] [name=kind]", "bull"); await p.fill("form[data-reply] [name=body]", "Tăng trưởng tốt");
+  await p.click("form[data-reply] button[type=submit]");
+  await p.waitForFunction(() => (window.__db.kh_replies || []).some(r => r.kind === "bull" && r.post_id === 5));
+  await p.goto("http://site.test/community.html#p=6"); await p.waitForSelector(".kh-post h1");
+  await p.waitForFunction(() => document.querySelector(".kh-pt").textContent === "Vị thế của Lan");
+  const d6 = await p.locator(".kh-discv").innerText();
+  assert.doesNotMatch(d6, /95|Chỉ bạn thấy/); assert.match(d6, /đang nghiên cứu/i);
+  assert.equal(await p.locator('[data-edit]').count(), 0, "không sửa được bài người khác");
+  } finally { await b.close(); }
+});
+
 test("web thật: mọi tên miền trả về HTTPS 200", { skip: !LIVE }, async () => {
   for (const h of ["wistonecapital.com", "academy.wistonecapital.com", "supreme.wistonecapital.com", "vn.wistonecapital.com", "en.wistonecapital.com"]) {
     const r = await fetch("https://" + h + "/", { redirect: "follow" }); assert.equal(r.status, 200, h);
