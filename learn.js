@@ -337,6 +337,7 @@
       const { data: s } = await sb.auth.getSession(); session = s && s.session; try { const h = sessionStorage.getItem("wc_lhash"); if (h) { sessionStorage.removeItem("wc_lhash"); if (session && (!location.hash || location.hash === "#")) history.replaceState(null, "", h); } } catch (e) { } ok = false; isAdm = false; prog = new Map(); chatUrl = "";
       if (session) {
         const [f, a, ms, , fx] = await Promise.all([sb.rpc("forum_ok"), sb.rpc("is_admin"), sb.rpc("my_supreme"), PF() ? PF().load(sb, session) : null, sb.rpc("my_forum_xp").then(r => r, () => ({ error: 1 }))]); ok = !f.error && f.data === true; isAdm = !a.error && a.data === true; forumXp = fx && !fx.error && Number.isFinite(+fx.data) ? Math.max(0, +fx.data | 0) : 0;
+        try { if (window.WC && WC.own && !ms.error) { const m = ms.data; const live = m && m.plan && m.active !== false; WC.own.set(live ? { s: m.plan, se: m.lifetime ? 0 : new Date(m.expires_at).getTime() } : { s: "", se: -1 }); } } catch (e) { }
         if (PF()) { PF().myRank = { is_admin: isAdm, plan: ms && !ms.error && ms.data && ms.data.active ? ms.data.plan : null }; if (!PF()._lnHooked) { PF()._lnHooked = true; PF().onChange(() => paint()); } }
       }
       const jobs = [sb.from("supreme_lessons").select("*").order("level").order("pos").order("id")];

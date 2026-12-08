@@ -467,3 +467,5 @@ html[data-theme="light"] .sp-cr b,html[data-theme="light"] .sp-cred.is-me b{colo
 .sp-cred-d ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
 .sp-cred-d li{display:flex;justify-content:space-between;gap:12px;font-size:.84rem;color:var(--tx2);padding:6px 0;border-top:1px dashed rgba(74,222,128,.25)}
 .sp-cred-d li b{white-space:nowrap;color:#4ade80}.sp-cred-d li.is-free b{color:var(--tx3)}
+/* thành viên Supreme còn hạn: chỉ còn 1–2 gói cao hơn */
+@media(min-width:900px){.sp-plans.is-2{grid-template-columns:repeat(2,minmax(0,420px))!important;justify-content:center}.sp-plans.is-1{grid-template-columns:minmax(0,460px)!important;justify-content:center}}

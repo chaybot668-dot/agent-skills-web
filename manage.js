@@ -668,7 +668,7 @@
         const r = await sb.storage.from(AUTH.bucket).createSignedUrl(p.file_path, 60);
         if (r.error || !r.data) throw new Error((r.error && r.error.message) || "no url");
         const [doc] = await Promise.all([fetch(r.data.signedUrl, { cache: "no-store" }).then(x => x.json()), loadReader()]);
-        WC.pfReader.open({ doc, mark: "ADMIN · xem thử" });
+        WC.pfReader.open({ doc, mark: "ADMIN · xem thử", lang: document.documentElement.lang === "en" ? "en" : "vi" });
       } catch (e) { note("err", "Không mở được tài liệu web: " + e.message); }
       return;
     }

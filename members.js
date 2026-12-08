@@ -132,6 +132,8 @@
   };
   Object.assign(T.vi, {"upEy": "Trở thành thành viên", "upH": "Mở toàn bộ kho tri thức với gói 12 tháng: chỉ {x}.", "upLead": "Một khoản nhỏ mỗi ngày để học đều đặn. Tri thức tích lũy theo thời gian, và trong suốt thời hạn gói bạn mở được toàn bộ kho.", "offer": "Ưu đãi ra mắt", "offerUntil": "đến", "save": "Tiết kiệm", "listPrice": "Giá niêm yết", "best": "Giá trị tốt nhất", "pn3": "Gói 3 tháng", "pn12": "Gói 12 tháng", "per3": "3 tháng", "per12": "12 tháng", "pickPlan": "Chọn gói", "renew": "Gia hạn gói", "signToPick": "Đăng nhập để chọn gói", "payNote": "Thanh toán sẽ mở sớm. Nút chọn gói sẽ sáng lên khi sẵn sàng.", "inc1": "Toàn bộ tài liệu trong kho thành viên", "inc2": "Tài liệu mới thêm vào kho trong thời hạn gói đều mở cho bạn", "inc3": "Trình xem bảo mật, đọc trên mọi thiết bị", "inc4": "Tài liệu bạn đã mua lẻ vẫn thuộc về bạn", "tlT": "Học đều quan trọng hơn học nhiều", "tl1t": "Tháng 1", "tl1d": "Dựng nền: ngân sách, quỹ khẩn cấp và các quy tắc cốt lõi.", "tl3t": "Tháng 3", "tl3d": "Có quy trình: phân bổ vốn, quản trị rủi ro và nhật ký đầu tư.", "tl12t": "Tháng 12", "tl12d": "Thành thói quen: tri thức tích lũy, quyết định bình tĩnh qua nhiều chu kỳ thị trường.", "tlNote": "Đây là lộ trình học gợi ý. Không tài liệu nào bảo đảm kết quả đầu tư.", "clearT": "Minh bạch trước khi bạn mua", "yesT": "Bạn nhận được", "noT": "Bạn không nhận được", "y1": "Toàn bộ tài liệu của kho trong thời hạn gói", "y2": "Quyền đọc trên trình xem bảo mật", "y3": "Tài liệu mới được bổ sung theo thời gian", "n1": "Tín hiệu mua bán hoặc lời khuyên đầu tư cá nhân", "n2": "Bất kỳ cam kết nào về lợi nhuận hay kết quả đầu tư", "n3": "Quyền tải tệp về máy hay chia sẻ cho người khác", "refundYes": "Hoàn tiền trong {n} ngày nếu bạn không hài lòng.", "refundNo": "Giá, phương thức thanh toán và điều kiện hoàn tiền hiển thị ở bước thanh toán, trước khi bạn trả tiền.", "u1": "Hết hạn gói thì sao?", "ua1": "Quyền theo gói kết thúc khi hết hạn. Tài liệu bạn đã mua lẻ vẫn giữ nguyên. Bạn có thể gia hạn bất cứ lúc nào.", "cmpSum": "Tổng giá lẻ của {n} tài liệu hiện có là {x}. Gói 12 tháng chỉ {y}, và còn nhận thêm tài liệu mới.", "xsell": "Hoặc mở toàn bộ kho cả năm: chỉ", "banner": "Gói 12 tháng mở toàn bộ kho, chỉ", "bannerBtn": "Xem gói", "memT": "Bạn đang là thành viên", "memUntil": "Quyền truy cập toàn bộ kho đến", "memNone": "Quyền truy cập toàn bộ kho không giới hạn thời gian", "plan": "Thành viên", "yourPlan": "Gói của bạn", "endT": "Thích tài liệu này?", "endD": "Gói 12 tháng mở toàn bộ kho, chỉ", "endBtn": "Xem gói thành viên", "perDay": "khoảng {x} mỗi ngày", "perMonth": "khoảng {x} mỗi tháng", "gap": "Gói 12 tháng chỉ hơn gói 3 tháng {x}, nhưng dài hơn thêm 9 tháng."});
   Object.assign(T.en, {"upEy": "Become a member", "upH": "Unlock the whole knowledge library with the 12-month plan: {x}.", "upLead": "A small daily amount for steady learning. Knowledge compounds over time, and throughout your plan you can open the entire library.", "offer": "Launch offer", "offerUntil": "until", "save": "Save", "listPrice": "List price", "best": "Best value", "pn3": "3-month plan", "pn12": "12-month plan", "per3": "3 months", "per12": "12 months", "pickPlan": "Choose plan", "renew": "Renew plan", "signToPick": "Sign in to choose a plan", "payNote": "Payments will open soon. The plan buttons will light up when ready.", "inc1": "The entire member library", "inc2": "New documents added during your plan are open to you", "inc3": "Secure viewer, readable on any device", "inc4": "Documents you bought separately stay yours", "tlT": "Steady beats a lot", "tl1t": "Month 1", "tl1d": "Build the base: budgeting, an emergency fund and the core rules.", "tl3t": "Month 3", "tl3d": "Have a process: capital allocation, risk management and an investing journal.", "tl12t": "Month 12", "tl12d": "Make it a habit: knowledge that compounds and calm decisions through market cycles.", "tlNote": "This is a suggested learning path. No document guarantees an investment result.", "clearT": "Clear before you buy", "yesT": "What you get", "noT": "What you do not get", "y1": "The whole library for the length of your plan", "y2": "Reading access in the secure viewer", "y3": "New documents added over time", "n1": "Buy or sell signals or personal investment advice", "n2": "Any promise of profit or investment results", "n3": "The right to download files or share them with others", "refundYes": "Money back within {n} days if you are not satisfied.", "refundNo": "Price, payment methods and refund conditions are shown at checkout, before you pay.", "u1": "What happens when my plan ends?", "ua1": "Plan access ends at expiry. Documents you bought separately stay yours. You can renew at any time.", "cmpSum": "The documents currently available add up to {x} bought one by one ({n} documents). The 12-month plan is just {y}, and it also adds new documents.", "xsell": "Or unlock the whole library for a year: just", "banner": "The 12-month plan unlocks the whole library, just", "bannerBtn": "See plans", "memT": "You are a member", "memUntil": "Access to the whole library until", "memNone": "Access to the whole library with no end date", "plan": "Member", "yourPlan": "Your plan", "endT": "Enjoying this document?", "endD": "The 12-month plan unlocks the whole library, just", "endBtn": "See membership plans", "perDay": "about {x} a day", "perMonth": "about {x} a month", "gap": "The 12-month plan costs just {x} more than the 3-month plan, for 9 extra months."});
+  Object.assign(T.vi, {"upgEy": "Nâng hạng", "upgH": "Lên hạng {r}: mở thêm tài liệu cấp cao", "upgLead": "Bạn đang ở hạng {c}. Ở đây chỉ hiện các hạng cao hơn hạng của bạn. Thời hạn mới được cộng nối tiếp vào gói đang có, không mất ngày nào.", "renEy": "Sắp hết hạn", "renH": "Gói {c} còn {d} ngày", "renLead": "Gia hạn trước để không bị gián đoạn. Thời hạn mới được cộng nối tiếp vào ngày hết hạn hiện tại.", "spNext": "Bước tiếp theo của bạn", "buySolo": "Hoặc mua lẻ"});
+  Object.assign(T.en, {"upgEy": "Move up", "upgH": "Move up to {r}: unlock the advanced documents", "upgLead": "You are on {c}. Only the ranks above yours are shown here. The new term is added on top of your current plan, so you lose no days.", "renEy": "Expiring soon", "renH": "Your {c} plan has {d} days left", "renLead": "Renew early to avoid a gap. The new term starts from your current expiry date.", "spNext": "Your next step", "buySolo": "Or buy it alone"});
   Object.assign(T.vi, {"promoEnds": "Ưu đãi ra mắt kết thúc sau", "ended": "Ưu đãi đã kết thúc. Giá hiện tại là giá niêm yết.", "seatsLeft": "Còn {n}/{c} suất ưu đãi", "seatsCap": "Giới hạn {c} suất ưu đãi", "seatsGone": "Đã hết suất ưu đãi", "revert": "Sau ưu đãi, giá trở lại {p}.", "refundPolicy": "Sản phẩm số mở ngay khi thanh toán nên không hoàn tiền, trừ khi pháp luật yêu cầu hoặc do lỗi thanh toán từ phía chúng tôi.", "termsLink": "Xem Điều khoản", "ackLabel": "Tôi chấp nhận mọi điều khoản, chính sách và quy định hoàn tiền.", "ackNeed": "Vui lòng tích đồng ý để tiếp tục.", "nr": "Không hoàn tiền"});
   Object.assign(T.en, {"promoEnds": "Launch offer ends in", "ended": "The offer has ended. Today's price is the list price.", "seatsLeft": "{n} of {c} offer spots left", "seatsCap": "Limited to {c} offer spots", "seatsGone": "Offer spots are gone", "revert": "After the offer, the price returns to {p}.", "refundPolicy": "Digital product, access opens immediately: no refunds, except where the law requires it or if we made a payment error.", "termsLink": "See Terms", "ackLabel": "I accept all terms, policies and the refund policy.", "ackNeed": "Please tick the box to continue.", "nr": "Non-refundable"});
   Object.assign(T.vi, {"creating": "Đang tạo đơn…", "priceMismatch": "Giá vừa thay đổi. Vui lòng tải lại trang rồi thử lại. Chưa có khoản nào bị trừ.", "payErr": "Không tạo được đơn thanh toán. Vui lòng thử lại.", "alreadyOwned": "Bạn đã sở hữu tài liệu này.", "intlSoon": "Thanh toán quốc tế sắp mở", "intlNote": "Hiện thanh toán qua chuyển khoản ngân hàng Việt Nam (VND). Thanh toán quốc tế sẽ mở sau.", "payWait": "Đang xác nhận thanh toán của bạn… Vui lòng không đóng trang.", "payOk": "Thanh toán thành công. Quyền truy cập của bạn đã được mở.", "paySlow": "Thanh toán của bạn đang được xử lý. Quyền truy cập sẽ mở trong ít phút. Nếu quá lâu, hãy liên hệ chúng tôi kèm mã đơn {c}.", "payCancel": "Bạn đã hủy thanh toán.", "payIssue": "Đơn {c} có vấn đề. Vui lòng liên hệ chúng tôi kèm mã đơn này."});
@@ -234,6 +236,17 @@
   const fday = () => (lang() === "vi" ? perDay(featured(), viFeat()) : fill(t("perDay"), { x: usd2(enPrice(enOf("y1")) / 365) }));
   const featured = () => PLANS.find(p => p.id === "y1") || PLANS[PLANS.length - 1];
   const viPlans = () => PLANS.filter(p => p.id !== "m6" || vi6);
+  /* Thành viên đã có gói: không chào bán lại hạng đang có hoặc thấp hơn. Chỉ hiện hạng cao hơn; hạng hiện tại chỉ quay lại khi gói còn dưới RENEW_DAYS ngày. */
+  const RENEW_DAYS = 21;
+  const allLeft = () => { const r = owned.get(ALL_ID); return r && r.expires_at ? Math.max(0, Math.ceil((new Date(r.expires_at).getTime() - Date.now()) / 864e5)) : Infinity; };
+  const isUpg = () => !!session && hasAll();
+  const forMe = list => !isUpg() ? list : list.filter(p => (RANK[p.id] || 0) > (RANK[tierNow()] || 0) || ((RANK[p.id] || 0) === (RANK[tierNow()] || 0) && allLeft() <= RENEW_DAYS));
+  const ctaWord = pl => !hasAll() ? null : pl.id === tierNow() ? t("renew") : fill(t("upTo"), { r: rkName(pl.id) });
+  function upgHead(plans) {   // tiêu đề khối nâng hạng / gia hạn cho người đã là thành viên
+    const up = plans.filter(p => p.id !== tierNow()), top = up[up.length - 1], tk = tierNow();
+    return up.length ? `<p class="eyebrow">${esc(t("upgEy"))}</p><h2 class="mb-h2 mb-up-h">${esc(fill(t("upgH"), { r: rkName(top.id) }))}</h2><p class="mb-lead2">${esc(fill(t("upgLead"), { c: rkName(tk) }))}</p>`
+      : `<p class="eyebrow">${esc(t("renEy"))}</p><h2 class="mb-h2 mb-up-h">${esc(fill(t("renH"), { c: rkName(tk), d: allLeft() }))}</h2><p class="mb-lead2">${esc(t("renLead"))}</p>`;
+  }
   const countdown = () => `<b class="mb-count" aria-live="off"></b>`;
   const seatsHtml = mode => {
     if (!(PROMO.cap > 0) || !(promoOn() || seatsGone())) return "";
@@ -265,7 +278,7 @@
     const payable = payOn() && lang() === "vi";
     let cta;
     if (mode === "guest") cta = `<button type="button" class="btn ${best ? "btn-primary" : "btn-ghost"} js-google">${esc(t("signToPick"))}</button>`;
-    else if (payable) cta = `<button type="button" class="btn btn-primary mb-buy" data-pay="${pl.id}">${esc(t(hasAll() ? "renew" : "pickPlan"))} · ${esc(vnd(curVnd(pl)))}</button>`;
+    else if (payable) cta = `<button type="button" class="btn btn-primary mb-buy" data-pay="${pl.id}">${esc(ctaWord(pl) || t("pickPlan"))} · ${esc(vnd(curVnd(pl)))}</button>`;
     else cta = `<button type="button" class="btn btn-ghost" disabled>${esc(t(payOn() ? "intlSoon" : "soon"))}</button>`;
     const incList = (pl.id === "m3" ? ["Toàn bộ tài liệu tiêu chuẩn trong kho thành viên", "Tài liệu mới thêm vào kho trong thời hạn gói đều mở cho bạn", "Trình xem bảo mật, đọc trên mọi thiết bị", "Tài liệu bạn đã mua lẻ vẫn thuộc về bạn"] : pl.id === "m6" ? ["Toàn bộ tài liệu tiêu chuẩn trong kho thành viên", "Tài liệu cấp Vàng", "Tài liệu mới thêm vào kho trong thời hạn gói đều mở cho bạn", "Trình xem bảo mật, đọc trên mọi thiết bị", "Tài liệu bạn đã mua lẻ vẫn thuộc về bạn"] : ["Mọi tài liệu trong kho, gồm cả tài liệu cấp cao chỉ dành cho Kim cương", "Tài liệu mới thêm vào kho trong thời hạn gói đều mở cho bạn", "Trình xem bảo mật, đọc trên mọi thiết bị", "Tài liệu bạn đã mua lẻ vẫn thuộc về bạn"]).concat([fill(t("rankOn"), { r: rkName(pl.id) })]);
     const inc = incList.map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join("");
@@ -300,9 +313,9 @@
   function enCta(pl, mode) {
     const best = pl.id === "y1", cls = best ? "btn-primary" : "btn-ghost";
     if (mode === "guest") return `<button type="button" class="btn ${cls} js-google">Sign in to choose</button>`;
-    if (ppOn()) return `<button type="button" class="btn ${cls} mb-buy" data-pp="${pl.id}">${esc(hasAll() ? "Renew" : "Get")} ${pl.months} months · ${esc(usd(enPrice(pl)))}</button>`;
+    if (ppOn()) return `<button type="button" class="btn ${cls} mb-buy" data-pp="${pl.id}">${esc(ctaWord(pl) || "Get " + pl.months + " months")} · ${esc(usd(enPrice(pl)))}</button>`;
     const u = intlUrl(pl);
-    if (u) return `<a class="btn ${cls} mb-buy" data-intl="${pl.id}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(hasAll() ? "Renew" : "Get")} ${pl.months} months · ${esc(usd(enPrice(pl)))}</a>`;
+    if (u) return `<a class="btn ${cls} mb-buy" data-intl="${pl.id}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(ctaWord(pl) || "Get " + pl.months + " months")} · ${esc(usd(enPrice(pl)))}</a>`;
     if (waitPlan === pl.id) return `<button type="button" class="btn btn-ghost" disabled>On the list: ${pl.months} months ✓</button>`;
     return `<button type="button" class="btn ${cls}" data-wait="${pl.id}">Notify me · ${pl.months} months</button>`;
   }
@@ -349,6 +362,12 @@
     ].map(([q, a]) => `<details class="mb-q"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
     const ackBox = mode === "member" && enPay() ? `<div class="mb-ack-w"><label class="mb-ack"><input type="checkbox" id="mbAck"${ack ? " checked" : ""}><span>${ackText()}</span></label><p class="mb-ack-err" role="alert" hidden>${esc(t("ackNeed"))}</p>${payErr ? `<p class="mb-err" id="mbPayErr" role="alert">${esc(payErr)}</p>` : ""}</div>` : (payErr ? `<p class="mb-err" id="mbPayErr" role="alert">${esc(payErr)}</p>` : "");
     const noPay = mode === "member" && !enPay() ? `<p class="mb-fine">${esc(waitPlan ? "You are on the waiting list. We will let you know as soon as international checkout (USD) opens." : "International checkout (USD) opens soon. Tap Notify me on the plan you want and we will let you know the moment it does.")}</p>` : "";
+    if (mode === "member" && isUpg()) {
+      const mine = forMe(PLANS_EN); if (!mine.length) return "";
+      return `<section class="mb-sec mb-up is-upg" id="mbPlans">${upgHead(mine)}${promo}${ackBox}
+      <ul class="mb-up-plans${mine.length === 3 ? " is-3" : mine.length === 1 ? " is-1" : ""}">${mine.map(p => enCard(p, mode)).join("")}</ul>${noPay}
+      <p class="mb-fine mb-policy">${esc(t("refundPolicy"))} <a href="terms.html">${esc(t("termsLink"))}</a></p></section>`;
+    }
     return `<section class="mb-sec mb-up" id="mbPlans">
       <p class="eyebrow">Become a member</p>
       <h2 class="mb-h2 mb-up-h">Get the whole library for about ${esc(usd2(p12 / 365))} a day.</h2>
@@ -424,6 +443,12 @@
       : `<label class="mb-vch-t" id="mbVchT" for="mbVc">${esc(t("vchAsk"))}</label>
          <form class="mb-vch-f" id="mbVchF" novalidate><input id="mbVc" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="${esc(t("vchPh"))}"><button type="submit" class="btn btn-ghost"${vch.busy ? " disabled" : ""}>${esc(t("vchApply"))}</button></form>`}
       <p class="mb-vch-m${vch.kind ? " is-" + vch.kind : ""}" role="status" aria-live="polite">${esc(vch.msg)}</p>${vch.applied ? `<span class="vc-hint" data-vc-code="${esc(vch.applied)}"></span>` : ""}</div>` : "";
+    if (mode === "member" && isUpg()) {   // đã là thành viên: chỉ hạng cao hơn (hoặc gia hạn khi sắp hết), bỏ phần thuyết phục dành cho khách mới
+      const mine = forMe(plans); if (!mine.length) return "";
+      return `<section class="mb-sec mb-up is-upg" id="mbPlans">${upgHead(mine)}${promo}${ackBox}
+      <ul class="mb-up-plans${mine.length === 3 ? " is-3" : mine.length === 1 ? " is-1" : ""}">${mine.map(p => planCard(p, mode)).join("")}</ul>${vchBox}${noPay}
+      <p class="mb-fine mb-policy">${esc(t("refundPolicy"))} <a href="terms.html">${esc(t("termsLink"))}</a></p></section>`;
+    }
     return `<section class="mb-sec mb-up" id="mbPlans">
       <p class="eyebrow">${esc(t("upEy"))}</p>
       <h2 class="mb-h2 mb-up-h">${esc(fill(t("upH"), { x: fday() }))}</h2><p class="mb-lead2">${esc(t("upLead"))}</p>
@@ -478,7 +503,11 @@
     const cat = p.category && ICON[p.category] ? p.category : "foundation";
     let action;
     if (has) action = `<button type="button" class="btn btn-primary" data-open="${esc(p.id)}">${esc(t("read"))}</button>`;
-    else if (tl) action = `<a class="btn btn-primary mb-upg" href="#mbPlans" data-t="${esc(p.min_tier)}">${esc(fill(t("upTo"), { r: rkName(p.min_tier === "y1" ? "y1" : "m6") }))} →</a>`;
+    else if (tl) {   // chưa đủ hạng: gợi ý nâng hạng, vẫn cho mua lẻ riêng tài liệu này nếu có giá
+      const solo = payOn() && lang() === "vi" && p.price_vnd > 0 ? `<button type="button" class="btn btn-ghost mb-buy" data-pay="prod:${esc(p.id)}">${esc(t("buySolo"))} · ${esc(money(p.price_vnd, p.price_usd))}</button>`
+        : ppOn() && lang() === "en" && Number(p.price_usd) > 0 ? `<button type="button" class="btn btn-ghost mb-buy" data-pp="prod:${esc(p.id)}">${esc(t("buySolo"))} · ${esc(money(p.price_vnd, p.price_usd))}</button>` : "";
+      action = `<a class="btn btn-primary mb-upg" href="#mbPlans" data-t="${esc(p.min_tier)}">${esc(fill(t("upTo"), { r: rkName(p.min_tier === "y1" ? "y1" : "m6") }))} →</a>${solo}`;
+    }
     else if (p.sample) action = `<button type="button" class="btn btn-ghost" disabled>${esc(t("soon"))}</button>`;
     else if (payOn() && lang() === "vi" && p.price_vnd > 0) action = `<button type="button" class="btn btn-primary mb-buy" data-pay="prod:${esc(p.id)}">${esc(t("buy"))}</button>`;
     else if (ppOn() && lang() === "en" && Number(p.price_usd) > 0) action = `<button type="button" class="btn btn-primary mb-buy" data-pp="prod:${esc(p.id)}">${esc(t("buy"))}</button>`;
@@ -515,11 +544,11 @@
     if (!unreadTags.length) return "";
     return `<a class="mb-tagged" href="forum.html"><span class="mb-tag-i">@</span><span><b>${esc(fill(t("tagged"), { n: unreadTags.length }))}</b><small>${esc(unreadTags.slice(0, 3).map(u => u.title || "").join(" · "))}</small></span><span class="mb-tag-b">${esc(t("taggedGo"))} →</span></a>`;
   }
-  function supremeCard() {   // khối "Vào học": mở lớp học Supreme (tên miền supreme); chưa có quyền thì có thêm nút nâng cấp, có quyền thì vào Lounge
+  function supremeCard(next) {   // khối "Vào học": mở lớp học Supreme (tên miền supreme); chưa có quyền thì có thêm nút nâng cấp, có quyền thì vào Lounge
     const on = hasForum();
-    return `<section class="mb-sec mb-go" aria-labelledby="mbGoT"><div class="mb-go-c"><i class="mb-go-art" aria-hidden="true"></i><span class="mb-sp-i">${CROWN}</span>
+    return `<section class="mb-sec mb-go${next ? " is-next" : ""}" aria-labelledby="mbGoT">${next ? `<p class="eyebrow mb-go-ey">${esc(t("spNext"))}</p>` : ""}<div class="mb-go-c"><i class="mb-go-art" aria-hidden="true"></i><span class="mb-sp-i">${CROWN}</span>
       <div class="mb-go-t"><p class="mb-go-k">SUPREME${on ? ` · <b>${esc(t("spPill"))}</b>` : ""}</p><h2 id="mbGoT">${esc(t("goT"))}</h2><p>${esc(t("goD"))}</p><p class="mb-go-s"><b>${esc(t("spT"))}</b> · ${esc(on ? t("spD") : t("spLocked") + ". " + t("spD"))}</p>${on ? "" : `<p class="mb-go-cr">${esc(t(hasAll() ? "spCr" : "spGift"))}</p>`}</div>
-      <div class="mb-go-b"><a class="btn btn-primary btn-lg" href="learn.html">${esc(t("goBtn"))} →</a>${on ? `<a class="btn btn-ghost" href="forum.html">${esc(t("spEnter"))}</a>` : `<a class="btn btn-ghost" href="learn.html#t=unlock">${CROWN} ${esc(t("goUp"))}</a>`}</div></div></section>`;
+      <div class="mb-go-b">${next && !on ? `<a class="btn btn-primary btn-lg" href="learn.html#t=unlock">${CROWN} ${esc(t("goUp"))}</a><a class="btn btn-ghost" href="learn.html">${esc(t("goBtn"))} →</a>` : `<a class="btn btn-primary btn-lg" href="learn.html">${esc(t("goBtn"))} →</a>${on ? `<a class="btn btn-ghost" href="forum.html">${esc(t("spEnter"))}</a>` : `<a class="btn btn-ghost" href="learn.html#t=unlock">${CROWN} ${esc(t("goUp"))}</a>`}`}</div></div></section>`;
   }
   function memberView() {
     const email = session.user.email || "";
@@ -540,6 +569,7 @@
       ${hasAll() ? `<div class="mb-member-on"><b>${esc(isAdminUser ? t("rk_admin") : fill(t("rkMember"), { r: rkName(tk) }))}</b><span>${isAdminUser ? esc(t("adminFull")) : owned.get(ALL_ID).expires_at ? esc(t("memUntil")) + " " + esc(fmtDate(owned.get(ALL_ID).expires_at)) : esc(t("memNone"))}</span></div>`
         : `<a class="mb-banner" href="#mbPlans"><span>${esc(t("banner"))} <b>${esc(fprice())}</b> <small>(${esc(fday())})</small>${promoOn() ? ` <small class="mb-count-w">· ${esc(t("promoEnds"))} ${countdown()}</small>` : ""}</span><span class="mb-banner-b">${esc(t("bannerBtn"))} →</span></a>`}
       ${adminCard()}
+      ${hasAll() && !hasForum() && !isAdminUser ? supremeCard(true) : ""}
       <div class="ch-host ch-in-mb" id="challenge" data-challenge></div>
       ${ladderHtml(tk)}
       ${hasAll() ? "" : `<section class="mb-sec"><h2 class="mb-h2">${esc(t("mine"))}</h2>${mine.length ? `<div class="mb-grid">${mine.map(cardHtml).join("")}</div>` : `<p class="mb-empty">${esc(t("mineEmpty"))}</p>`}</section>`}
@@ -552,7 +582,7 @@
           ${real ? `<p class="mb-fine">${esc(t("afterPay"))}</p>` : ""}` : `<p class="mb-empty">${esc(t("empty"))}</p>`}
       </section>
       ${upsellBlock("member")}
-      ${supremeCard()}
+      ${hasAll() && !hasForum() && !isAdminUser ? "" : supremeCard()}
       <p class="mb-fine">${esc(t("disc"))}</p>
     </div>`;
   }
@@ -774,6 +804,15 @@
       if (hasForum()) { try { const u = await sb.rpc("forum_unread"); unreadTags = u && !u.error && Array.isArray(u.data) ? u.data : []; } catch (e3) { } }
     } else { isAdminUser = false; unreadTags = []; }
     try { const tk = session ? tierNow() : "none"; if (tk !== "none") localStorage.setItem("wc_tier", tk); else localStorage.removeItem("wc_tier"); localStorage.setItem("wc_fm_unread", String(unreadTags.length)); document.querySelectorAll("[data-acct]").forEach(a => { if (tk !== "none") a.dataset.tier = tk; else a.removeAttribute("data-tier"); if (tk === "admin") a.textContent = "ADMIN"; if (unreadTags.length) a.dataset.unread = String(unreadTags.length); else a.removeAttribute("data-unread"); }); } catch (e) { }
+    try {   // gói đã sở hữu: các trang khác đọc để không chào bán lại gói khách đã có
+      if (window.WC && WC.own) {
+        if (!session) WC.own.clear();
+        else {
+          const ex = r => (r && r.expires_at ? new Date(r.expires_at).getTime() : 0), tk = tierNow(), fr = owned.get("plan-forum"), prev = WC.own.get();
+          WC.own.set({ a: tk === "none" ? "" : tk, ae: hasAll() ? ex(owned.get(ALL_ID)) : -1, s: hasForum() ? (prev.s || "sp") : "", se: hasForum() ? ex(fr) : -1, pf: products.filter(p => owned.has(p.id) && /^premium-/.test(p.id)).map(p => p.id) });
+        }
+      }
+    } catch (e) { }
     waitPlan = null;
     if (session) { try { const w = await sb.from("waitlist").select("plan").maybeSingle(); waitPlan = w && w.data ? w.data.plan : null; } catch (e) { } }
     if (session && PROMO.cap > 0) {   // số suất đã dùng đếm từ dữ liệu thật; lỗi thì không hiện số (không đoán)
@@ -812,7 +851,7 @@
         const doc = await (await fetch(signed.signedUrl, { cache: "no-store" })).json();
         viewer.hidden = true; vPages.innerHTML = "";
         const mark = (session.user.email || "") + " · " + new Date().toISOString().slice(0, 10);
-        WC.pfReader.open({ doc, mark, onClose: () => { document.body.style.overflow = ""; }, onNav: navDoc });
+        WC.pfReader.open({ doc, mark, lang: lang(), onClose: () => { document.body.style.overflow = ""; }, onNav: navDoc });
         return;
       }
       const buf = await (await fetch(signed.signedUrl, { cache: "no-store" })).arrayBuffer();

@@ -284,3 +284,7 @@
 .mb-card.has-img .mb-badge{z-index:1}
 .mb-card.is-flash{animation:pfFlash 1.6s var(--ease,ease)}
 @keyframes pfFlash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px rgba(var(--accent-rgb),.55)}}
+.pfr-lang{display:inline-flex;flex:none;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.pfr-lang button{min-width:34px;height:28px;padding:0 8px;border:0;border-radius:999px;background:transparent;color:var(--text-3);font:600 .7rem var(--mono);letter-spacing:.08em;cursor:pointer;transition:background .2s,color .2s}
+.pfr-lang button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.pfr-lang button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}

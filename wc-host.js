@@ -117,6 +117,28 @@
   const setCk = (n, v, days) => { document.cookie = n + "=" + v + ATTR + "; Max-Age=" + Math.round(days * 86400); };
   const delCk = n => { document.cookie = n + "=; Max-Age=0" + ATTR; };
   const nm = k => "wcs" + h32(k);
+  /* ---------- GÓI ĐÃ SỞ HỮU (bộ nhớ hiển thị, dùng chung mọi khu) ----------
+     Trang có máy chủ (khu học viên, lớp Supreme) ghi lại: a = hạng Academy (m3/m6/y1/admin), ae = hạn Academy (ms, 0 = trọn đời),
+     s = gói Supreme (sp1/sp3/spl), se = hạn Supreme, pf = tài liệu mua lẻ. Trang công khai đọc để ẩn gói khách đã có và gợi ý bước tiếp theo.
+     CHỈ để hiển thị: quyền thật vẫn do máy chủ kiểm. Trên tên miền thật lưu bằng cookie chung để mọi tên miền phụ cùng thấy. */
+  const OWN = "wc_own";
+  W.own = {
+    get() {
+      let o = null; try { o = JSON.parse(decodeURIComponent((prod ? ck(OWN) : ls.get(OWN)) || "null")); } catch (e) { o = null; }
+      if (!o || typeof o !== "object") return { a: "", s: "", pf: [] };
+      const live = e => e === 0 || (Number(e) > Date.now());
+      return { a: o.a && live(o.ae) ? String(o.a) : "", ae: o.ae, s: o.s && live(o.se) ? String(o.s) : "", se: o.se, pf: Array.isArray(o.pf) ? o.pf : [] };
+    },
+    set(patch) {
+      let o = {}; try { o = JSON.parse(decodeURIComponent((prod ? ck(OWN) : ls.get(OWN)) || "{}")) || {}; } catch (e) { o = {}; }
+      Object.assign(o, patch || {}); const v = encodeURIComponent(JSON.stringify(o));
+      if (prod) setCk(OWN, v, 30); else ls.set(OWN, v);
+      W.own.mark();
+    },
+    clear() { if (prod) delCk(OWN); ls.del(OWN); W.own.mark(); },
+    mark() { const o = W.own.get(), d = document.documentElement; if (o.a) d.dataset.ownA = o.a; else delete d.dataset.ownA; if (o.s) d.dataset.ownS = o.s; else delete d.dataset.ownS; },
+  };
+  W.own.mark();
   W.authStorage = prod ? {
     getItem(k) {
       try {
@@ -136,7 +158,7 @@
       ls.del(k);                                           // đã có bản dùng chung, bỏ bản cũ cho gọn
     },
     removeItem(k) { const prev = +(ck(nm(k) + "_n") || 0); for (let i = 0; i < prev; i++) delCk(nm(k) + "_" + i); delCk(nm(k) + "_n"); ls.del(k);
-      if (/-auth-token$/.test(k)) { setCk("wclo", "1", 400); ["wc_tier", "wc_fm_unread"].forEach(ls.del); } },
+      if (/-auth-token$/.test(k)) { setCk("wclo", "1", 400); ["wc_tier", "wc_fm_unread"].forEach(ls.del); W.own.clear(); } },
   } : undefined;
 
   /* ---------- NGÔN NGỮ THEO TÊN MIỀN ----------

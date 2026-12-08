@@ -20,16 +20,33 @@
     check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>',
     x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   };
-  const LVL = { beginner: "Người mới", intermediate: "Trung cấp", advanced: "Nâng cao" };
+  const T = {
+    vi: { lv_beginner: "Người mới", lv_intermediate: "Trung cấp", lv_advanced: "Nâng cao", parts: "phần", lessons: "bài học", charts: "biểu đồ thật", level: "cấp độ",
+      start: "Bắt đầu đọc", resume: "Đọc tiếp", fromTop: "Đọc từ đầu", intro: "Lời mở đầu", gets: "Bạn sẽ nhận được", how: "Cách đọc hiệu quả", pre: "Nên đọc trước", preDoc: "Premium Files · Cơ bản",
+      map: "Nội dung", nLessons: "bài", part: "Phần", checklist: "Checklist", reset: "Làm lại", zoom: "Phóng to", fit: "Vừa màn hình", toc: "Mục lục", read: "bài đã đọc",
+      back: "Khu học viên", close: "Đóng", closeDoc: "Đóng tài liệu", zoomOf: "Phóng to: ", viewer: "Xem biểu đồ", prev: "Biểu đồ trước", next: "Biểu đồ sau",
+      supreme: "Tìm hiểu Supreme", open: "Mở ", thanks: "Cảm ơn bạn đã đồng hành.", thanksP: "Đầu tư là hành trình dài. Hãy bắt đầu bằng hiểu biết, đi tiếp bằng kỷ luật và để thời gian làm phần việc của nó.",
+      s1: "Học", s1d: "Đọc thư viện kiến thức", s2: "Kết nối", s2d: "Tham gia cộng đồng", s3: "Hành động", s3d: "Bắt đầu nhỏ, kỷ luật", s4: "Tích lũy", s4d: "Để thời gian làm việc",
+      lib: "Thư viện kiến thức miễn phí", conn: "Kết nối với Wistone", lang: "Ngôn ngữ" },
+    en: { lv_beginner: "Beginner", lv_intermediate: "Intermediate", lv_advanced: "Advanced", parts: "parts", lessons: "lessons", charts: "real charts", level: "level",
+      start: "Start reading", resume: "Continue", fromTop: "Start from the top", intro: "Introduction", gets: "What you will get", how: "How to read it", pre: "Read first", preDoc: "Premium Files · Basic",
+      map: "Contents", nLessons: "lessons", part: "Part", checklist: "Checklist", reset: "Reset", zoom: "Zoom in", fit: "Fit to screen", toc: "Contents", read: "lessons read",
+      back: "Member area", close: "Close", closeDoc: "Close document", zoomOf: "Zoom in: ", viewer: "Chart viewer", prev: "Previous chart", next: "Next chart",
+      supreme: "Discover Supreme", open: "Open ", thanks: "Thank you for coming along.", thanksP: "Investing is a long journey. Start with understanding, continue with discipline and let time do its part.",
+      s1: "Learn", s1d: "Read the knowledge library", s2: "Connect", s2d: "Join the community", s3: "Act", s3d: "Start small, stay disciplined", s4: "Compound", s4d: "Let time do the work",
+      lib: "Free knowledge library", conn: "Connect with Wistone", lang: "Language" },
+  };
+  let lang = "vi";
+  const t = k => (T[lang] && T[lang][k]) || T.vi[k] || k;
 
-  let root = null, doc = null, opts = {}, figs = [], io = null, lbIdx = -1, lastFocus = null;
+  let root = null, src = null, doc = null, opts = {}, figs = [], io = null, lbIdx = -1, lastFocus = null;
 
   /* ---------------- khối nội dung ---------------- */
   function fig(key, cap, wide) {
     const im = doc.images && doc.images[key]; if (!im) return "";
     const i = figs.push({ key, cap }) - 1;
     const tall = im.h / im.w > 0.72;
-    return `<figure class="pfr-fig${wide && !tall ? " is-wide" : ""}${tall ? " is-tall" : ""}"><button type="button" class="pfr-zoom" data-fig="${i}" aria-label="Phóng to: ${esc(strip(cap))}">` +
+    return `<figure class="pfr-fig${wide && !tall ? " is-wide" : ""}${tall ? " is-tall" : ""}"><button type="button" class="pfr-zoom" data-fig="${i}" aria-label="${esc(t("zoomOf") + strip(cap))}">` +
       `<img src="${im.src}" width="${im.w}" height="${im.h}" alt="${esc(strip(cap))}" loading="lazy" decoding="async" draggable="false">` +
       `<span class="pfr-wm" aria-hidden="true">${esc(opts.mark || "")}</span><i class="pfr-zi" aria-hidden="true">${I.zoom}</i></button>` +
       `<figcaption>${esc(cap)}</figcaption></figure>`;
@@ -56,7 +73,7 @@
       case "steps": return `<ol class="pfr-steps">${b.items.map((h, i) => `<li><i>${pad(i + 1)}</i><div>${h}</div></li>`).join("")}</ol>`;
       case "check": {
         const st = lsGet("pf:chk:" + b.k, []);
-        return `<div class="pfr-check" data-k="${esc(b.k)}"><div class="pfr-check-h"><span>Checklist</span><b data-cc>${st.filter(Boolean).length}/${b.items.length}</b><button type="button" data-reset>Làm lại</button></div><ul>` +
+        return `<div class="pfr-check" data-k="${esc(b.k)}"><div class="pfr-check-h"><span>${esc(t("checklist"))}</span><b data-cc>${st.filter(Boolean).length}/${b.items.length}</b><button type="button" data-reset>${esc(t("reset"))}</button></div><ul>` +
           b.items.map((h, i) => `<li><label><input type="checkbox" data-i="${i}"${st[i] ? " checked" : ""}><span class="pfr-cb" aria-hidden="true">${I.check}</span><span>${h}</span></label></li>`).join("") + `</ul></div>`;
       }
       case "cmp": return `<div class="pfr-cmp">${b.cols.map(c => `<div class="is-${esc(c.tone || "mute")}"><b>${esc(c.k)}</b><p>${c.h}</p></div>`).join("")}</div>`;
@@ -83,48 +100,49 @@
     const hero = `<header class="pfr-hero"><div class="pfr-hero-t">
         <p class="pfr-kick"><span>${esc(doc.series)}</span><b>${esc(doc.edition)}</b></p>
         <h1>${esc(doc.title.split(" · ")[0])}<em>${esc(doc.edition)}</em></h1><p class="pfr-sub">${esc(doc.sub)}</p>
-        <ul class="pfr-stats"><li><b>${st.parts || doc.parts.length}</b><span>phần</span></li><li><b>${st.lessons || total}</b><span>bài học</span></li><li><b>${st.charts || 0}</b><span>biểu đồ thật</span></li><li><b>${esc(LVL[doc.level] || "")}</b><span>cấp độ</span></li></ul>
-        <div class="pfr-hero-a">${lastL && last !== lessonsAll()[0].id ? `<a class="btn btn-primary" href="#${esc(lastL.id)}">Đọc tiếp: ${esc(lastL.no)} ${esc(lastL.title)}</a><a class="btn btn-ghost" href="#${esc(lessonsAll()[0].id)}">Đọc từ đầu</a>` : `<a class="btn btn-primary" href="#${esc(lessonsAll()[0].id)}">Bắt đầu đọc${I.arrow}</a>`}</div>
+        <ul class="pfr-stats"><li><b>${st.parts || doc.parts.length}</b><span>${esc(t("parts"))}</span></li><li><b>${st.lessons || total}</b><span>${esc(t("lessons"))}</span></li><li><b>${st.charts || 0}</b><span>${esc(t("charts"))}</span></li><li><b>${esc(t("lv_" + doc.level))}</b><span>${esc(t("level"))}</span></li></ul>
+        <div class="pfr-hero-a">${lastL && last !== lessonsAll()[0].id ? `<a class="btn btn-primary" href="#${esc(lastL.id)}">${esc(t("resume"))}: ${esc(lastL.no)} ${esc(lastL.title)}</a><a class="btn btn-ghost" href="#${esc(lessonsAll()[0].id)}">${esc(t("fromTop"))}</a>` : `<a class="btn btn-primary" href="#${esc(lessonsAll()[0].id)}">${esc(t("start"))}${I.arrow}</a>`}</div>
       </div><figure class="pfr-hero-i"><img src="${esc(doc.cover)}" alt="" decoding="async"><blockquote>“${esc(doc.quote)}”<cite>WISTONE CAPITAL</cite></blockquote></figure></header>
       <section class="pfr-intro">
-        <div class="pfr-ib"><h2>Lời mở đầu</h2><p>${esc(doc.lead)}</p>${doc.prereq ? `<p class="pfr-pre"><span>Nên đọc trước</span>${esc(doc.prereq.h)} <a href="#" data-doc="${esc(doc.prereq.id)}">Premium Files · Cơ bản${I.arrow}</a></p>` : ""}</div>
-        <div class="pfr-ib"><h3>Bạn sẽ nhận được</h3><ul class="pfr-gets">${doc.gets.map(g => `<li>${I.check}<span>${esc(g)}</span></li>`).join("")}</ul></div>
-        <div class="pfr-ib"><h3>Cách đọc hiệu quả</h3><ol class="pfr-how">${(doc.how || []).map(g => `<li>${esc(g)}</li>`).join("")}</ol></div>
+        <div class="pfr-ib"><h2>${esc(t("intro"))}</h2><p>${esc(doc.lead)}</p>${doc.prereq ? `<p class="pfr-pre"><span>${esc(t("pre"))}</span>${esc(doc.prereq.h)} <a href="#" data-doc="${esc(doc.prereq.id)}">${esc(t("preDoc"))}${I.arrow}</a></p>` : ""}</div>
+        <div class="pfr-ib"><h3>${esc(t("gets"))}</h3><ul class="pfr-gets">${doc.gets.map(g => `<li>${I.check}<span>${esc(g)}</span></li>`).join("")}</ul></div>
+        <div class="pfr-ib"><h3>${esc(t("how"))}</h3><ol class="pfr-how">${(doc.how || []).map(g => `<li>${esc(g)}</li>`).join("")}</ol></div>
       </section>
-      <nav class="pfr-map" aria-label="Nội dung"><h2>Nội dung</h2><ol>${doc.parts.map(p => `<li><a href="#pfr-part-${esc(p.n)}"><i>${esc(p.n)}</i><span><b>${esc(p.title)}</b><small>${p.lessons.length} bài · ${esc(p.sub)}</small></span>${I.arrow}</a></li>`).join("")}</ol></nav>`;
+      <nav class="pfr-map" aria-label="${esc(t("map"))}"><h2>${esc(t("map"))}</h2><ol>${doc.parts.map(p => `<li><a href="#pfr-part-${esc(p.n)}"><i>${esc(p.n)}</i><span><b>${esc(p.title)}</b><small>${p.lessons.length} ${esc(t("nLessons"))} · ${esc(p.sub)}</small></span>${I.arrow}</a></li>`).join("")}</ol></nav>`;
 
     const parts = doc.parts.map((p, pi) => `<section class="pfr-part" id="pfr-part-${esc(p.n)}">
-        <header class="pfr-ph"><figure><img src="${esc(p.img)}" alt="" loading="lazy" decoding="async"></figure><div><p class="pfr-pn">Phần ${esc(p.n)}</p><h2>${esc(p.title)}</h2><p>${esc(p.sub)}</p>
+        <header class="pfr-ph"><figure><img src="${esc(p.img)}" alt="" loading="lazy" decoding="async"></figure><div><p class="pfr-pn">${esc(t("part"))} ${esc(p.n)}</p><h2>${esc(p.title)}</h2><p>${esc(p.sub)}</p>
           <ol>${p.lessons.map(l => `<li><a href="#${esc(l.id)}"><i>${esc(l.no)}</i>${esc(l.title)}</a></li>`).join("")}</ol></div></header>
         ${p.lessons.map(l => `<article class="pfr-l" id="${esc(l.id)}" data-l="${esc(l.id)}">
-          <header class="pfr-lh${l.img ? " has-img" : ""}"><div><p class="pfr-no"><i>${esc(l.no)}</i><span>Phần ${esc(p.n)} · ${esc(p.title)}</span></p><h3>${esc(l.title)}</h3>${l.lead ? `<p class="pfr-lead">${esc(l.lead)}</p>` : ""}</div>${l.img ? `<img src="${esc(l.img)}" alt="" loading="lazy" decoding="async">` : ""}</header>
+          <header class="pfr-lh${l.img ? " has-img" : ""}"><div><p class="pfr-no"><i>${esc(l.no)}</i><span>${esc(t("part"))} ${esc(p.n)} · ${esc(p.title)}</span></p><h3>${esc(l.title)}</h3>${l.lead ? `<p class="pfr-lead">${esc(l.lead)}</p>` : ""}</div>${l.img ? `<img src="${esc(l.img)}" alt="" loading="lazy" decoding="async">` : ""}</header>
           <div class="lr-body pfr-lb">${l.blocks.map(block).join("")}</div></article>`).join("")}
       </section>`).join("");
 
     const nx = doc.next;
     const end = `<section class="pfr-end">
-        ${nx ? `<div class="pfr-next"><p>${esc(nx.k)}</p><h2>${esc(nx.title)}</h2><p>${esc(nx.h)}</p><a class="btn btn-primary" href="#" data-doc="${esc(nx.id)}">${nx.id === "plan-forum" ? "Tìm hiểu Supreme" : "Mở " + esc(nx.title)}${I.arrow}</a></div>` : ""}
-        <div class="pfr-outro"><img src="img/pf/pf-end.webp" alt="" loading="lazy" decoding="async"><div><h2>Cảm ơn bạn đã đồng hành.</h2><p>Đầu tư là hành trình dài. Hãy bắt đầu bằng hiểu biết, đi tiếp bằng kỷ luật và để thời gian làm phần việc của nó.</p>
-          <ol class="pfr-4"><li><i>01</i><b>Học</b><span>Đọc thư viện kiến thức</span></li><li><i>02</i><b>Kết nối</b><span>Tham gia cộng đồng</span></li><li><i>03</i><b>Hành động</b><span>Bắt đầu nhỏ, kỷ luật</span></li><li><i>04</i><b>Tích lũy</b><span>Để thời gian làm việc</span></li></ol>
-          <p class="pfr-links"><a href="library.html">Thư viện kiến thức miễn phí${I.arrow}</a><a href="index.html#connect">Kết nối với Wistone${I.arrow}</a></p></div></div>
+        ${nx ? `<div class="pfr-next"><p>${esc(nx.k)}</p><h2>${esc(nx.title)}</h2><p>${esc(nx.h)}</p><a class="btn btn-primary" href="#" data-doc="${esc(nx.id)}">${nx.id === "plan-forum" ? esc(t("supreme")) : esc(t("open")) + esc(nx.title)}${I.arrow}</a></div>` : ""}
+        <div class="pfr-outro"><img src="img/pf/pf-end.webp" alt="" loading="lazy" decoding="async"><div><h2>${esc(t("thanks"))}</h2><p>${esc(t("thanksP"))}</p>
+          <ol class="pfr-4">${[1, 2, 3, 4].map(i => `<li><i>0${i}</i><b>${esc(t("s" + i))}</b><span>${esc(t("s" + i + "d"))}</span></li>`).join("")}</ol>
+          <p class="pfr-links"><a href="library.html">${esc(t("lib"))}${I.arrow}</a><a href="index.html#connect">${esc(t("conn"))}${I.arrow}</a></p></div></div>
         <p class="pfr-disc">${esc(doc.disc)}</p>
         <p class="pfr-mk">${esc(opts.mark || "")} · © ${new Date().getFullYear()} WISTONE CAPITAL</p>
       </section>`;
 
-    root.innerHTML = `<div class="pfr-bar"><button type="button" class="pfr-ib-btn" data-close aria-label="Đóng tài liệu">${I.back}<span>Khu học viên</span></button>
+    root.innerHTML = `<div class="pfr-bar"><button type="button" class="pfr-ib-btn" data-close aria-label="${esc(t("closeDoc"))}">${I.back}<span>${esc(t("back"))}</span></button>
         <p class="pfr-bt"><span>${esc(doc.series)}</span><b>${esc(doc.edition)}</b></p>
+        ${src.en ? `<div class="pfr-lang" role="group" aria-label="${esc(t("lang"))}"><button type="button" data-lang="vi" aria-pressed="${lang === "vi"}">VI</button><button type="button" data-lang="en" aria-pressed="${lang === "en"}">EN</button></div>` : ""}
         <span class="pfr-pct" data-pct>${seen.size}/${total}</span>
-        <button type="button" class="pfr-ib-btn pfr-tocb" data-toc aria-expanded="false" aria-controls="pfrSide">${I.toc}<span>Mục lục</span></button>
-        <button type="button" class="pfr-x" data-close aria-label="Đóng">${I.x}</button>
+        <button type="button" class="pfr-ib-btn pfr-tocb" data-toc aria-expanded="false" aria-controls="pfrSide">${I.toc}<span>${esc(t("toc"))}</span></button>
+        <button type="button" class="pfr-x" data-close aria-label="${esc(t("close"))}">${I.x}</button>
         <span class="pfr-prog" aria-hidden="true"><span data-prog></span></span></div>
       <div class="pfr-body" data-scroll>
-        <aside class="pfr-side" id="pfrSide"><div class="pfr-side-h"><b>Mục lục</b><span data-seen>${seen.size}/${total} bài đã đọc</span></div><ol>${toc}</ol></aside>
+        <aside class="pfr-side" id="pfrSide"><div class="pfr-side-h"><b>${esc(t("toc"))}</b><span data-seen>${seen.size}/${total} ${esc(t("read"))}</span></div><ol>${toc}</ol></aside>
         <div class="pfr-scrim" data-toc></div>
         <main class="pfr-main">${hero}${parts}${end}</main>
       </div>
-      <div class="pfr-lbx" hidden role="dialog" aria-modal="true" aria-label="Xem biểu đồ"><div class="pfr-lbx-bar"><span data-lbc></span><button type="button" data-lbz>Phóng to</button><button type="button" class="pfr-x" data-lbx aria-label="Đóng">${I.x}</button></div>
+      <div class="pfr-lbx" hidden role="dialog" aria-modal="true" aria-label="${esc(t("viewer"))}"><div class="pfr-lbx-bar"><span data-lbc></span><button type="button" data-lbz>${esc(t("zoom"))}</button><button type="button" class="pfr-x" data-lbx aria-label="${esc(t("close"))}">${I.x}</button></div>
         <div class="pfr-lbx-s" data-lbs><img alt="" draggable="false"><span class="pfr-wm" aria-hidden="true">${esc(opts.mark || "")}</span></div>
-        <div class="pfr-lbx-n"><button type="button" data-lbp aria-label="Biểu đồ trước">‹</button><button type="button" data-lbn aria-label="Biểu đồ sau">›</button></div></div>`;
+        <div class="pfr-lbx-n"><button type="button" data-lbp aria-label="${esc(t("prev"))}">‹</button><button type="button" data-lbn aria-label="${esc(t("next"))}">›</button></div></div>`;
   }
 
   /* ---------------- tương tác ---------------- */
@@ -145,7 +163,7 @@
     if (s.has(id)) return; s.add(id); lsSet(k, [...s]);
     const a = root.querySelector(`.pfr-side a[data-l="${CSS.escape(id)}"]`); if (a) a.classList.add("is-seen");
     const total = lessonsAll().length;
-    root.querySelector("[data-seen]").textContent = `${s.size}/${total} bài đã đọc`;
+    root.querySelector("[data-seen]").textContent = `${s.size}/${total} ${t("read")}`;
     root.querySelector("[data-pct]").textContent = `${s.size}/${total}`;
   }
   function setActive(id) {
@@ -158,7 +176,7 @@
     lbIdx = i; const f = figs[i], im = doc.images[f.key], lb = root.querySelector(".pfr-lbx");
     const img = lb.querySelector("img"); img.src = im.src; img.alt = strip(f.cap);
     lb.querySelector("[data-lbc]").textContent = `${i + 1}/${figs.length} · ${f.cap}`;
-    lb.querySelector("[data-lbs]").classList.remove("is-z"); lb.querySelector("[data-lbz]").textContent = "Phóng to";
+    lb.querySelector("[data-lbs]").classList.remove("is-z"); lb.querySelector("[data-lbz]").textContent = t("zoom");
     if (lb.hidden) { lastFocus = document.activeElement; lb.hidden = false; lb.querySelector("[data-lbx]").focus(); }
   }
   function closeLb() { const lb = root.querySelector(".pfr-lbx"); if (!lb || lb.hidden) return false; lb.hidden = true; lbIdx = -1; if (lastFocus) lastFocus.focus(); return true; }
@@ -174,17 +192,18 @@
   }
   function bindOnce() {
     root.addEventListener("click", e => {
-      const t = e.target;
-      const c = t.closest("[data-close]"); if (c) { e.preventDefault(); close(); return; }
-      if (t.closest("[data-toc]")) { toggleToc(); return; }
-      const z = t.closest("[data-fig]"); if (z) { openLb(+z.dataset.fig); return; }
-      if (t.closest("[data-lbx]") || t.matches(".pfr-lbx")) { closeLb(); return; }
-      if (t.closest("[data-lbp]")) { openLb(lbIdx - 1); return; }
-      if (t.closest("[data-lbn]")) { openLb(lbIdx + 1); return; }
-      if (t.closest("[data-lbz]")) { const s = root.querySelector("[data-lbs]"); s.classList.toggle("is-z"); t.closest("[data-lbz]").textContent = s.classList.contains("is-z") ? "Vừa màn hình" : "Phóng to"; return; }
-      const rs = t.closest("[data-reset]"); if (rs) { const box = rs.closest(".pfr-check"); box.querySelectorAll("input").forEach(i => { i.checked = false; }); saveChk(box); return; }
-      const d = t.closest("[data-doc]"); if (d) { e.preventDefault(); if (opts.onNav) opts.onNav(d.dataset.doc); return; }
-      const a = t.closest('a[href^="#"]'); if (a && a.getAttribute("href").length > 1) { e.preventDefault(); go(a.getAttribute("href").slice(1)); }
+      const el = e.target;
+      const lg = el.closest("[data-lang]"); if (lg) { setLang(lg.dataset.lang); return; }
+      const c = el.closest("[data-close]"); if (c) { e.preventDefault(); close(); return; }
+      if (el.closest("[data-toc]")) { toggleToc(); return; }
+      const z = el.closest("[data-fig]"); if (z) { openLb(+z.dataset.fig); return; }
+      if (el.closest("[data-lbx]") || el.matches(".pfr-lbx")) { closeLb(); return; }
+      if (el.closest("[data-lbp]")) { openLb(lbIdx - 1); return; }
+      if (el.closest("[data-lbn]")) { openLb(lbIdx + 1); return; }
+      if (el.closest("[data-lbz]")) { const s = root.querySelector("[data-lbs]"); s.classList.toggle("is-z"); el.closest("[data-lbz]").textContent = s.classList.contains("is-z") ? t("fit") : t("zoom"); return; }
+      const rs = el.closest("[data-reset]"); if (rs) { const box = rs.closest(".pfr-check"); box.querySelectorAll("input").forEach(i => { i.checked = false; }); saveChk(box); return; }
+      const d = el.closest("[data-doc]"); if (d) { e.preventDefault(); if (opts.onNav) opts.onNav(d.dataset.doc); return; }
+      const a = el.closest('a[href^="#"]'); if (a && a.getAttribute("href").length > 1) { e.preventDefault(); go(a.getAttribute("href").slice(1)); }
     });
     root.addEventListener("change", e => { const box = e.target.closest(".pfr-check"); if (box) saveChk(box); });
     root.addEventListener("contextmenu", e => { if (e.target.closest(".pfr-main,.pfr-lbx")) e.preventDefault(); });
@@ -204,9 +223,23 @@
     if (lbIdx >= 0 && e.key === "ArrowRight") openLb(lbIdx + 1);
   }
 
+  function pick() { return lang === "en" && src.en ? Object.assign({}, src, src.en, { id: src.id, images: src.images, parts: src.en.parts || src.parts }) : src; }
+  function setLang(l) {
+    if (!src || !src.en || l === lang || !T[l]) return;
+    const sc = scroller(), m = sc.scrollHeight - sc.clientHeight, r = m > 0 ? sc.scrollTop / m : 0;
+    lang = l; doc = pick();
+    render(); bind();
+    root.querySelectorAll(".pfr-check").forEach(b => b.classList.toggle("is-done", [...b.querySelectorAll("input")].every(i => i.checked)));
+    const s2 = scroller(); s2.scrollTop = r * (s2.scrollHeight - s2.clientHeight);
+    root.setAttribute("aria-label", doc.title);
+    const b = root.querySelector(`[data-lang="${l}"]`); if (b) b.focus({ preventScroll: true });
+    if (opts.onLang) opts.onLang(l);
+  }
   function open(o) {
-    opts = o || {}; doc = opts.doc;
-    if (!doc || doc.kind !== "wdoc" || !Array.isArray(doc.parts)) throw new Error("bad doc");
+    opts = o || {}; src = opts.doc;
+    if (!src || src.kind !== "wdoc" || !Array.isArray(src.parts)) throw new Error("bad doc");
+    lang = src.en && opts.lang === "en" ? "en" : "vi";
+    doc = pick();
     if (!root) { root = document.createElement("div"); root.className = "pfr"; root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true"); document.body.appendChild(root); document.addEventListener("keydown", onKey); bindOnce(); }
     root.setAttribute("aria-label", doc.title);
     root.classList.remove("toc-open"); root.hidden = false;
@@ -218,7 +251,7 @@
   function close() {
     if (!root || root.hidden) return;
     if (io) { io.disconnect(); io = null; }
-    root.hidden = true; root.innerHTML = ""; doc = null; figs = [];
+    root.hidden = true; root.innerHTML = ""; doc = null; src = null; figs = [];
     document.body.style.overflow = "";
     const cb = opts.onClose; opts = {}; if (cb) cb();
   }

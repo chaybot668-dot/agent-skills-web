@@ -3027,3 +3027,9 @@ html[data-theme=light] .vc-hint b{filter:brightness(.72)}
 .vdock.is-mini.is-warn{border-color:rgba(255,181,71,.6)}.vdock.is-mini.is-warn .vdock-chip span{color:#ffc56b}
 .vdock.is-mini.is-hot{border-color:rgba(255,122,102,.7);animation:vcdHot 1.6s ease-in-out infinite;--vc-rgb:255,122,102}.vdock.is-mini.is-hot .vdock-chip span{color:#ff9d8c}
 @media(prefers-reduced-motion:reduce){.vdock.is-mini.is-hot{animation:none}}
+/* thành viên đã có gói: khối nâng hạng gọn, một thẻ thì căn giữa; Supreme là bước tiếp theo */
+@media(min-width:861px){.mb-up-plans.is-1{grid-template-columns:minmax(0,560px);justify-content:center}}
+.mb-up.is-upg .mb-up-h{max-width:30ch}
+.mb-go.is-next .mb-go-ey{margin:0 0 12px}
+.mb-go.is-next .mb-go-c{box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent),0 18px 50px -24px color-mix(in srgb,var(--accent) 60%,transparent)}
+.mb-card-a:has(.mb-upg + .mb-buy){flex-wrap:wrap;justify-content:flex-start}.mb-card-a .mb-upg + .mb-buy{font-size:.86rem}
