@@ -63,7 +63,7 @@ function cors(origin: string) {
 // ---------- MÃ GIẢM GIÁ ----------
 export type Voucher = {
   code: string; kind: "percent" | "amount" | "fixed"; value: number; plan_prices?: Record<string, number> | null; max_uses: number | null; per_user: number; min_amount: number;
-  plans: string[] | null; starts_at: string | null; expires_at: string | null; active: boolean;
+  plans: string[] | null; starts_at: string | null; expires_at: string | null; active: boolean; currency?: string;
 };
 export const SP_DAYS: Record<string, number | null> = { sp1: 365, sp3: 1095, spl: null };   // Supreme Lounge: 1 năm, 3 năm, trọn đời
 export const SP_LABEL: Record<string, string> = { sp1: "Supreme Lounge 1 nam", sp3: "Supreme Lounge 3 nam", spl: "Supreme Lounge tron doi" };
@@ -74,6 +74,7 @@ export type VoucherCheck = { ok: true; discount: number; total: number } | { ok:
 export function checkVoucher(v: Voucher | null | undefined, ctx: { item: string; base: number; minBase?: number; now?: number; used: number; usedByUser: number }): VoucherCheck {
   const now = ctx.now ?? Date.now();
   if (!v || !v.active) return { ok: false, reason: "invalid" };
+  if (v.currency && v.currency !== "VND") return { ok: false, reason: "invalid" };   // mã USD (thử thách quốc tế) chỉ dùng trên PayPal, không bao giờ áp vào đơn VND
   if (v.starts_at && new Date(v.starts_at).getTime() > now) return { ok: false, reason: "invalid" };
   if (v.expires_at && new Date(v.expires_at).getTime() <= now) return { ok: false, reason: "expired" };
   if (v.plans && v.plans.length && !v.plans.includes(ctx.item)) return { ok: false, reason: "plan_not_allowed" };

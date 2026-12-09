@@ -195,3 +195,55 @@ const created = async (c, item = "y1") => { const r = await call({ action: "crea
   o.failUpsert = false; const r2 = await call({ action: "capture", orderCode: code, token: id }, c);   // thử lại: PayPal báo ORDER_ALREADY_CAPTURED -> vẫn cấp quyền
   assert.equal(r2.body.status, "paid"); assert.equal(c.db.entitlements.length, 1); assert.equal(c.db.orders[0].status, "PAID"); }
 console.log("paypal tests OK");
+
+// === MÃ GIẢM GIÁ USD (thử thách quốc tế, SQL v39) ===
+{
+  const V = (o = {}) => ({ code: "USD20-AAAAAAA", kind: "amount", value: 20, min_amount: 70, plans: ["m3", "m6", "y1"], expires_at: new Date(Date.now() + 864e5).toISOString(), active: true, currency: "USD", max_uses: 1, per_user: 1, ...o });
+  const ctx = (o = {}) => ({ item: "y1", base: 99, personal: true, used: 0, usedByUser: 0, ...o });
+  // hàm thuần
+  assert.deepEqual(pp.checkUsdVoucher(V(), ctx()), { ok: true, discount: 20, total: 79 });
+  assert.equal(pp.checkUsdVoucher(V(), ctx({ item: "m6", base: 69 })).reason, "min_amount", "đơn 69 USD chưa đủ mốc 70");
+  assert.equal(pp.checkUsdVoucher(V({ value: 100, min_amount: 500 }), ctx()).reason, "min_amount", "mã 100 USD cần đơn từ 500");
+  assert.equal(pp.checkUsdVoucher(V({ currency: "VND" }), ctx()).reason, "invalid", "mã VND không dùng trên PayPal");
+  assert.equal(pp.checkUsdVoucher(V(), ctx({ personal: false })).reason, "invalid", "mã của người khác / mã chung bị từ chối");
+  assert.equal(pp.checkUsdVoucher(V({ expires_at: new Date(Date.now() - 1).toISOString() }), ctx()).reason, "expired");
+  assert.equal(pp.checkUsdVoucher(V(), ctx({ used: 1 })).reason, "exhausted");
+  assert.equal(pp.checkUsdVoucher(V({ max_uses: null }), ctx({ usedByUser: 1 })).reason, "user_limit");
+  assert.equal(pp.checkUsdVoucher(V({ plans: ["m3"] }), ctx()).reason, "plan_not_allowed");
+  assert.equal(pp.checkUsdVoucher(V({ active: false }), ctx()).reason, "invalid");
+  assert.equal(pp.checkUsdVoucher(V({ kind: "percent" }), ctx()).reason, "invalid");
+  assert.deepEqual(pp.checkUsdVoucher(V({ value: 500, min_amount: 0 }), ctx({ base: 99 })), { ok: true, discount: 98, total: 1 }, "luôn còn tối thiểu 1 USD");
+  assert.equal(pp.checkUsdVoucher(null, ctx()).reason, "invalid");
+  assert.equal(pp.checkUsdVoucher(V(), ctx({ item: "prod:x" })).reason, "plan_not_allowed");
+
+  const base = (extra = {}) => ({ vouchers: [V()], challenge_rewards: [{ user_id: "u1", code: "USD20-AAAAAAA" }], voucher_tries: [], ...extra });
+  const live = { PAYPAL_ENV: "live" };
+  // quote: xem giá, không tạo đơn, không gọi PayPal
+  { const c = mk(base(), {}, {}, live); const r = await call({ action: "quote", item: "y1", voucher: "usd20-aaaaaaa" }, c);
+    assert.equal(r.status, 200); assert.deepEqual(r.body, { amount: 99, total: 79, discount: 20, code: "USD20-AAAAAAA", valid: true });
+    assert.equal(c.db.orders.length, 0); assert.equal(c.pay.calls.length, 0, "quote không gọi PayPal"); }
+  { const c = mk(base(), {}, {}, live); const r = await call({ action: "quote", item: "m6", voucher: "USD20-AAAAAAA" }, c);
+    assert.equal(r.body.valid, false); assert.equal(r.body.reason, "min_amount"); assert.equal(r.body.total, 69); }
+  { const c = mk(base(), {}, {}, live); const r = await call({ action: "quote", item: "y1" }, c); assert.deepEqual(r.body, { amount: 99, total: 99, discount: 0 }); }
+  // tạo đơn có mã: PayPal nhận số tiền SAU giảm, đơn lưu mã và số giảm
+  { const c = mk(base(), {}, {}, live); const r = await call({ action: "create", item: "y1", voucher: "USD20-AAAAAAA", amount: 1 }, c);
+    assert.equal(r.status, 200); assert.equal(r.body.amount, 79); assert.equal(r.body.discount, 20); assert.equal(r.body.listPrice, 99);
+    const o = c.db.orders[0]; assert.equal(o.amount, 79); assert.equal(o.voucher_code, "USD20-AAAAAAA"); assert.equal(o.discount, 20);
+    const cr = c.pay.calls.find((x) => x.path === "/v2/checkout/orders"); assert.equal(cr.body.purchase_units[0].amount.value, "79.00");
+    // chốt đơn: đối chiếu theo số tiền sau giảm
+    const cap = await call({ action: "capture", orderCode: o.order_code, token: o.provider_ref }, c); assert.equal(cap.body.status, "paid"); assert.equal(c.db.orders[0].status, "PAID");
+    // mã đã dùng: lần sau bị từ chối và KHÔNG tạo đơn mới
+    const again = await call({ action: "create", item: "y1", voucher: "USD20-AAAAAAA" }, c); assert.equal(again.status, 400); assert.equal(again.body.reason, "exhausted"); assert.equal(c.db.orders.length, 1); }
+  // mã sai / của người khác: không tạo đơn
+  { const c = mk(base(), {}, {}, live); const r = await call({ action: "create", item: "y1", voucher: "NOPE" }, c); assert.equal(r.status, 400); assert.equal(r.body.reason, "invalid"); assert.equal(c.db.orders.length, 0); assert.equal(c.db.voucher_tries.length, 1, "ghi lượt dò mã"); }
+  { const c = mk(base({ challenge_rewards: [{ user_id: "u2", code: "USD20-AAAAAAA" }] }), {}, {}, live); const r = await call({ action: "create", item: "y1", voucher: "USD20-AAAAAAA" }, c); assert.equal(r.status, 400); assert.equal(c.db.orders.length, 0, "mã của người khác không dùng được"); }
+  // mã VND không áp trên PayPal
+  { const c = mk(base({ vouchers: [V({ currency: "VND", code: "DOC100-AAAAAAA" })], challenge_rewards: [{ user_id: "u1", code: "DOC100-AAAAAAA" }] }), {}, {}, live); const r = await call({ action: "create", item: "y1", voucher: "DOC100-AAAAAAA" }, c); assert.equal(r.status, 400); assert.equal(c.db.orders.length, 0); }
+  // sản phẩm lẻ không nhận mã
+  { const c = mk(base({ products: [{ id: "p1", title_en: "Doc", price_usd: 10, active: true }] }), {}, {}, live); const r = await call({ action: "create", item: "prod:p1", voucher: "USD20-AAAAAAA" }, c); assert.equal(r.status, 400); assert.equal(r.body.reason, "plan_not_allowed"); assert.equal(c.db.orders.length, 0); }
+  // chống dò mã: 10 lần sai thì khoá
+  { const c = mk(base({ voucher_tries: Array.from({ length: 10 }, () => ({ user_id: "u1" })) }), {}, {}, live); const r = await call({ action: "quote", item: "y1", voucher: "USD20-AAAAAAA" }, c); assert.equal(r.body.valid, false); assert.equal(r.body.reason, "too_many"); }
+  // chưa có SQL v39 (không có bảng thưởng): mã không dùng được, đơn không mã vẫn chạy
+  { const c = mk({ vouchers: [V()], voucher_tries: [] }, {}, {}, live); delete c.db.challenge_rewards; const r = await call({ action: "create", item: "y1" }, c); assert.equal(r.status, 200); assert.equal(r.body.amount, 99); }
+}
+console.log("paypal: mã USD OK");
