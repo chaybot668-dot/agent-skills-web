@@ -1,5 +1,6 @@
 // WISTONE CAPITAL: thanh toán PayPal (USD) cho khách nói tiếng Anh. MỘT hàm, hai việc:
 //   action "create"  : tạo đơn PayPal với GIÁ DO MÁY CHỦ quyết định, trả đường dẫn để khách sang PayPal trả tiền (thẻ hoặc tài khoản PayPal).
+//   action "quote"   : xem giá sau khi nhập mã giảm giá USD (không tạo đơn).
 //   action "capture" : sau khi khách quay về, máy chủ CHỐT thanh toán với PayPal, đối chiếu số tiền, rồi mới mở khóa quyền xem.
 // Tiền chỉ bị trừ khi bước capture thành công, nên khách đóng trang giữa chừng thì không bị trừ.
 // Secrets cần đặt trong Supabase: PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET. PAYPAL_ENV = "live" để thu tiền thật; bất kỳ giá trị khác (hoặc bỏ trống) = sandbox thử nghiệm.
@@ -29,6 +30,22 @@ export function usdPlanAmount(plan: string, o: Offer, claimed: number, now = Dat
   const sale = (o as any)["usd_" + plan + "_sale"] as number, list = (o as any)["usd_" + plan + "_list"] as number | null;
   if (!o.promo_end) return sale;
   return promoActive(o, claimed, now) ? sale : (list ?? sale);
+}
+// ---------- MÃ GIẢM GIÁ USD (thử thách quốc tế, SQL v39) ----------
+// Chỉ nhận mã thưởng CÁ NHÂN loại USD của chính khách, dùng 1 lần, cho gói Academy m3/m6/y1. Số tiền do máy chủ tính, khách không sửa được.
+export type UsdVoucher = { code: string; kind: string; value: number; min_amount: number; plans: string[] | null; expires_at: string | null; active: boolean; currency?: string; max_uses: number | null; per_user: number };
+export type UsdVoucherCheck = { ok: true; discount: number; total: number } | { ok: false; reason: string };
+export function checkUsdVoucher(v: UsdVoucher | null | undefined, ctx: { item: string; base: number; personal: boolean; used: number; usedByUser: number; now?: number }): UsdVoucherCheck {
+  const now = ctx.now ?? Date.now();
+  if (!v || !v.active || v.currency !== "USD" || v.kind !== "amount" || !ctx.personal) return { ok: false, reason: "invalid" };
+  if (v.expires_at && new Date(v.expires_at).getTime() <= now) return { ok: false, reason: "expired" };
+  if (!(ctx.item in PLAN_DAYS) || !(v.plans || []).includes(ctx.item)) return { ok: false, reason: "plan_not_allowed" };
+  if (ctx.base < 2 || ctx.base < (v.min_amount || 0)) return { ok: false, reason: "min_amount" };
+  if (v.max_uses != null && ctx.used >= v.max_uses) return { ok: false, reason: "exhausted" };
+  if (ctx.usedByUser >= (v.per_user || 1)) return { ok: false, reason: "user_limit" };
+  const d = Math.min(Math.floor(Number(v.value)), ctx.base - 1);   // luôn còn tối thiểu 1 USD để thanh toán được
+  if (!Number.isInteger(d) || d <= 0) return { ok: false, reason: "invalid" };
+  return { ok: true, discount: d, total: ctx.base - d };
 }
 export function newOrderCode(now = Date.now(), rnd = Math.random()): number { return now * 1000 + Math.floor(rnd * 1000); }
 export const paypalBase = (envName?: string) => (envName === "live" ? "https://api-m.paypal.com" : "https://api-m.sandbox.paypal.com");
@@ -127,27 +144,70 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
       return { http: 200, body: { status: "paid" } };
     };
 
+    // Tra mã USD của khách (máy chủ). Trả {code, check} hoặc null khi khách không nhập mã.
+    const resolveVoucher = async (item: string, base: number): Promise<{ code: string; check: UsdVoucherCheck } | null> => {
+      const code = String(body.voucher || "").trim().toUpperCase().slice(0, 40);
+      if (!code) return null;
+      const since = new Date(Date.now() - 10 * 60_000).toISOString();
+      const { count: bad } = await admin.from("voucher_tries").select("id", { count: "exact", head: true }).eq("user_id", user.id).gte("at", since);
+      if ((bad ?? 0) >= 10) return { code, check: { ok: false, reason: "too_many" } };
+      const { data: v } = await admin.from("vouchers").select("*").eq("code", code).maybeSingle();
+      let personal = false;
+      if (v) { try { const { data: own } = await admin.from("challenge_rewards").select("user_id").eq("code", code).maybeSingle(); personal = !!own && own.user_id === user.id; } catch { /* chưa có bảng: không cho dùng */ } }
+      const hold = new Date(Date.now() - 35 * 60_000).toISOString();   // đơn đang chờ trả tiền trong 35 phút vẫn giữ chỗ lượt dùng
+      const cnt = async (uid?: string) => {
+        const q = (status: string, from?: string) => { let x = admin.from("orders").select("id", { count: "exact", head: true }).eq("voucher_code", code).eq("status", status); if (uid) x = x.eq("user_id", uid); if (from) x = x.gte("created_at", from); return x; };
+        const [a, b] = await Promise.all([q("PAID"), q("PENDING", hold)]);
+        return (a.count ?? 0) + (b.count ?? 0);
+      };
+      const [used, usedByUser] = v ? await Promise.all([cnt(), cnt(user.id)]) : [0, 0];
+      const check = checkUsdVoucher(v as UsdVoucher | null, { item, base, personal, used, usedByUser });
+      if (!check.ok && check.reason === "invalid") await admin.from("voucher_tries").insert({ user_id: user.id });   // chống dò mã
+      return { code, check };
+    };
+    const listAmount = async (item: string): Promise<number> => {
+      const { data: offer, error: oe } = await admin.from("offer").select("*").eq("id", 1).single();
+      if (oe || !offer) throw new Error("offer_not_configured");
+      const { count } = await admin.from("entitlements").select("id", { count: "exact", head: true }).eq("product_id", "plan-all");
+      return usdPlanAmount(item, offer as Offer, count ?? 0);
+    };
+
+    if (body.action === "quote") {   // xem giá sau mã, KHÔNG tạo đơn, không gọi PayPal
+      const item = String(body.item || "");
+      if (!(item in PLAN_DAYS)) return json({ error: "bad_item" }, 400);
+      let base = 0; try { base = await listAmount(item); } catch { return json({ error: "offer_not_configured" }, 500); }
+      const r = await resolveVoucher(item, base);
+      if (!r) return json({ amount: base, total: base, discount: 0 });
+      return json(r.check.ok ? { amount: base, total: r.check.total, discount: r.check.discount, code: r.code, valid: true } : { amount: base, total: base, discount: 0, code: r.code, valid: false, reason: r.check.reason });
+    }
+
     if (body.action === "create") {
       const item = String(body.item || "");
-      let amount = 0, label = "";
+      let amount = 0, label = "", listPrice = 0, discount = 0, vcode = "";
       if (item in PLAN_DAYS) {
         const { data: offer, error: oe } = await admin.from("offer").select("*").eq("id", 1).single();
         if (oe || !offer) return json({ error: "offer_not_configured" }, 500);
         const { count } = await admin.from("entitlements").select("id", { count: "exact", head: true }).eq("product_id", "plan-all");
         amount = usdPlanAmount(item, offer as Offer, count ?? 0);
         label = "WISTONE CAPITAL - " + PLAN_LABEL[item];
+        const vr = await resolveVoucher(item, amount);
+        if (vr) {
+          if (!vr.check.ok) return json({ error: "voucher", reason: vr.check.reason }, 400);   // mã sai thì KHÔNG tạo đơn (không để khách trả giá đầy đủ khi tưởng đã giảm)
+          listPrice = amount; discount = vr.check.discount; amount = vr.check.total; vcode = vr.code;
+        }
       } else if (item.startsWith("prod:")) {
+        if (String(body.voucher || "").trim()) return json({ error: "voucher", reason: "plan_not_allowed" }, 400);   // mã USD chỉ áp cho gói Academy
         const pid = item.slice(5);
         const { data: p } = await admin.from("products").select("id,title_en,price_usd,active").eq("id", pid).single();
         if (!p || !p.active || !(Number(p.price_usd) > 0)) return json({ error: "product_unavailable" }, 400);
         const { data: owned } = await admin.from("entitlements").select("id,expires_at").eq("user_id", user.id).eq("product_id", pid).maybeSingle();
         if (owned && (!owned.expires_at || new Date(owned.expires_at).getTime() > Date.now())) return json({ error: "already_owned" }, 409);
         amount = Number(p.price_usd); label = ("WISTONE CAPITAL - " + String(p.title_en || pid)).slice(0, 120);
-      } else return json({ error: "bad_item" }, 400);
+      } else { if (String(body.voucher || "").trim()) return json({ error: "voucher", reason: "plan_not_allowed" }, 400); return json({ error: "bad_item" }, 400); }
       if (!Number.isInteger(amount) || amount < 1) return json({ error: "bad_amount" }, 500);
 
       const orderCode = newOrderCode();
-      const { error: ie } = await admin.from("orders").insert({ order_code: orderCode, user_id: user.id, email: user.email, item, amount, currency: "USD", provider: "paypal", status: "PENDING", ...(live ? {} : { sandbox: true }) });   // đơn thử: không bao giờ được quy ra tiền (cần schema-v30)
+      const { error: ie } = await admin.from("orders").insert({ order_code: orderCode, user_id: user.id, email: user.email, item, amount, currency: "USD", provider: "paypal", status: "PENDING", ...(vcode ? { voucher_code: vcode, discount } : {}), ...(live ? {} : { sandbox: true }) });   // đơn thử: không bao giờ được quy ra tiền (cần schema-v30)
       if (ie) return json({ error: "order_insert" }, 500);
 
       const bearer = await getToken();
@@ -164,7 +224,7 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
         return json({ error: "paypal", detail: res.data?.details?.[0]?.issue || res.data?.message || res.status }, 502);
       }
       await admin.from("orders").update({ provider_ref: res.data.id }).eq("order_code", orderCode);
-      return json({ approveUrl: url, orderCode, amount });
+      return json({ approveUrl: url, orderCode, amount, ...(vcode ? { discount, listPrice } : {}) });
     }
 
     if (body.action === "capture") {

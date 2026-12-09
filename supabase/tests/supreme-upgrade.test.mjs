@@ -258,6 +258,79 @@ await scenario("Đã có Supreme trọn đời: không bán thêm", async (s) =>
   s("Kết quả", r.json.error); assert.equal(r.json.error, "already_owned");
 });
 
+group = "D. Cộng dồn 2 mã cho gói Academy (mã chung + mã thưởng cá nhân)";
+const TUH = V({ code: "TUHAOVIETNAM", kind: "fixed", value: 1, plans: ["m3", "m6", "y1"], plan_prices: { m3: 249000, m6: 568000, y1: 688000 }, per_user: 1 });
+const D100 = V({ code: "DOC100-AAAAAAA", kind: "amount", value: 100000, max_uses: 1, per_user: 1, min_amount: 0, plans: ["m3", "m6", "y1", "sp1", "sp3", "spl"] });
+const D500 = V({ code: "DOC500-BBBBBBB", kind: "amount", value: 500000, max_uses: 1, per_user: 1, min_amount: 0, plans: ["m3", "m6", "y1"] });
+const stack = (extra = {}) => { const d = base(); d.db.vouchers.push(TUH, D100, D500); d.db.challenge_rewards.push({ user_id: "u1", tier: 1, code: "DOC100-AAAAAAA" }, { user_id: "u1", tier: 2, code: "DOC500-BBBBBBB" }); Object.assign(d.db, extra); return d; };
+await scenario("12 tháng + TUHAOVIETNAM + mã 100K: giá về 688.000 rồi trừ 100.000", async (s) => {
+  const d = stack(); const r = await call(d, { item: "y1", voucher: "TUHAOVIETNAM", vouchers: ["TUHAOVIETNAM", "DOC100-AAAAAAA"] });
+  const o = d.db.orders[0];
+  s("Giá gói", vnd(r.json.listAmount)); s("Tổng giảm", vnd(r.json.discount)); s("Khách trả", vnd(r.json.amount)); s("payOS nhận", vnd(r.log[0].amount)); s("Lưu đơn", `${o.voucher_code} + ${o.voucher_code2}`);
+  assert.equal(r.json.amount, 588000); assert.equal(r.log[0].amount, 588000); assert.equal(r.json.discount, 1986000);
+  assert.equal(o.voucher_code, "DOC100-AAAAAAA"); assert.equal(o.voucher_code2, "TUHAOVIETNAM"); assert.equal(o.discount2, 1886000); assert.equal(o.list_amount, 2574000);
+});
+await scenario("Thứ tự gửi ngược (mã 100K trước) vẫn ra đúng số tiền", async (s) => {
+  const d = stack(); const r = await call(d, { item: "y1", vouchers: ["DOC100-AAAAAAA", "TUHAOVIETNAM"] });
+  s("Khách trả", vnd(r.json.amount)); assert.equal(r.json.amount, 588000);
+});
+await scenario("Một mã chung + một mã cá nhân lớn (500K): sàn tối thiểu 1.000 đ, 6 tháng còn 68.000", async (s) => {
+  const d = stack(); const a = await call(d, { item: "m6", vouchers: ["TUHAOVIETNAM", "DOC500-BBBBBBB"] }); const d2 = stack(); const b = await call(d2, { item: "y1", vouchers: ["TUHAOVIETNAM", "DOC500-BBBBBBB"] });
+  s("6 tháng", vnd(a.json.amount)); s("12 tháng", vnd(b.json.amount)); assert.equal(a.json.amount, 68000); assert.equal(b.json.amount, 188000);
+});
+await scenario("Hai mã chung không được cộng dồn", async (s) => {
+  const d = stack(); const r = await call(d, { item: "y1", vouchers: ["TUHAOVIETNAM", "ALL10"] });
+  s("Kết quả", r.json.reason); s("Đơn được tạo", d.db.orders.length); assert.equal(r.json.reason, "stack_not_allowed"); assert.equal(d.db.orders.length, 0);
+});
+await scenario("Hai mã cá nhân không được cộng dồn", async (s) => {
+  const d = stack(); const r = await call(d, { item: "y1", vouchers: ["DOC100-AAAAAAA", "DOC500-BBBBBBB"] });
+  s("Kết quả", r.json.reason); assert.equal(r.json.reason, "stack_not_allowed"); assert.equal(d.db.orders.length, 0);
+});
+await scenario("Ba mã: từ chối", async (s) => {
+  const d = stack(); const r = await call(d, { item: "y1", vouchers: ["TUHAOVIETNAM", "DOC100-AAAAAAA", "ALL10"] });
+  s("Kết quả", r.json.reason); assert.equal(r.json.reason, "too_many_codes"); assert.equal(d.db.orders.length, 0);
+});
+await scenario("Mã cá nhân của người khác + TUHAOVIETNAM: báo mã không hợp lệ, không tạo đơn", async (s) => {
+  const d = stack(); const r = await call(d, { item: "y1", vouchers: ["TUHAOVIETNAM", "DOC100-AAAAAAA"] }, { token: "tok-u2" });
+  s("Kết quả", r.json.reason); assert.equal(r.json.reason, "invalid"); assert.equal(d.db.orders.length, 0);
+});
+await scenario("Một mã trong cặp không áp dụng cho gói: tạo đơn bị chặn, không tính giá đầy đủ ngầm", async (s) => {
+  const d = stack(); d.db.vouchers.find((v) => v.code === "TUHAOVIETNAM").plans = ["m6", "y1"];
+  const r = await call(d, { item: "m3", vouchers: ["TUHAOVIETNAM", "DOC100-AAAAAAA"] });
+  s("Kết quả", r.json.reason); assert.equal(r.json.reason, "plan_not_allowed"); assert.equal(d.db.orders.length, 0);
+});
+await scenario("Báo giá cặp mã: mỗi gói có giá riêng, mã không áp dụng được ghi rõ lý do", async (s) => {
+  const d = stack(); d.db.vouchers.find((v) => v.code === "TUHAOVIETNAM").plans = ["m6", "y1"];
+  const r = await call(d, { quote: true, items: ["m3", "m6", "y1"], vouchers: ["TUHAOVIETNAM", "DOC100-AAAAAAA"] });
+  const q = r.json.quote;
+  s("m3", vnd(q.m3.total)); s("m6", vnd(q.m6.total)); s("y1", vnd(q.y1.total)); s("Mã bị loại", JSON.stringify(r.json.rejected));
+  assert.equal(r.json.stack, true); assert.equal(q.m3.total, 149000, "3 tháng: chỉ mã 100K áp dụng (249.000 - 100.000)"); assert.equal(q.m6.total, 468000); assert.equal(q.y1.total, 588000);
+  assert.deepEqual(q.y1.steps.map((x) => x.code), ["TUHAOVIETNAM", "DOC100-AAAAAAA"]); assert.deepEqual(r.json.rejected, {});
+});
+await scenario("Mã 100K dùng được một lần: đơn đã trả rồi thì mã cá nhân hết lượt; TUHAOVIETNAM cũng tính lượt qua cột mã thứ hai", async (s) => {
+  const d = stack(); const a = await call(d, { item: "y1", vouchers: ["TUHAOVIETNAM", "DOC100-AAAAAAA"] }); await pay(d, a.json.orderCode);
+  const b = await call(d, { item: "m6", vouchers: ["DOC100-AAAAAAA"] }); const c = await call(d, { item: "m6", vouchers: ["TUHAOVIETNAM"] });
+  s("Dùng lại mã 100K", b.json.reason); s("Dùng lại TUHAOVIETNAM", c.json.reason);
+  assert.equal(b.json.reason, "exhausted"); assert.equal(c.json.reason, "user_limit");
+});
+await scenario("Gói Supreme vẫn chỉ một mã: danh sách mã bị bỏ qua, không cộng dồn", async (s) => {
+  const d = stack(); const r = await call(d, { item: "sp1", vouchers: ["SP10", "DOC100-AAAAAAA"] });
+  s("Giảm", vnd(r.json.discount)); assert.equal(r.json.discount, 0);
+});
+await scenario("Gửi số tiền giả kèm cặp mã: bị bỏ qua, máy chủ tự tính", async (s) => {
+  const d = stack(); const r = await call(d, { item: "y1", vouchers: ["TUHAOVIETNAM", "DOC100-AAAAAAA"], amount: 1000, discount: 99999999 });
+  s("Khách trả", vnd(r.json.amount)); assert.equal(r.json.amount, 588000);
+});
+await scenario("Nâng cấp Supreme sau khi mua Academy bằng cặp mã: bù trừ tính trên số tiền thực trả", async (s) => {
+  const d = stack({ orders: [], entitlements: [] }); const a = await call(d, { item: "y1", vouchers: ["TUHAOVIETNAM", "DOC100-AAAAAAA"] }); await pay(d, a.json.orderCode, NOW - 65 * DAY);
+  d.db.orders[0].paid_at = iso(NOW - 65 * DAY); d.db.orders[0].created_at = iso(NOW - 65 * DAY);
+  d.db.entitlements.find((e) => e.product_id === "plan-all").expires_at = iso(NOW + 300 * DAY);
+  const r = await call(d, { quote: true, items: ["sp1"] });
+  const credit = Math.floor(588000 * 300 / 365 / 1000) * 1000;
+  s("Bù trừ", vnd(r.json.quote.sp1.credit)); s("Kỳ vọng", vnd(credit));
+  assert.equal(r.json.quote.sp1.credit, credit);
+});
+
 const pass = report.filter((r) => r.ok).length;
 console.log(`${pass}/${report.length} tình huống đạt`);
 for (const r of report.filter((x) => !x.ok)) console.log("LỖI:", r.group, "|", r.title, "|", r.err);
