@@ -407,7 +407,7 @@
       : !session ? `<div class="ln-lkbox"><span class="ln-up-i">${ICON.play}</span><h3>${esc(t("lkG"))}</h3>${signBtn()}</div>`
       : vidErr ? `<p class="ln-verr">${esc(t("vidErr"))}</p>` : media;
     const act = watch && session ? `<button type="button" class="fm-btn ${d ? "fm-btn-ghost" : "fm-btn-gold"}" data-act="done" ${!d && gate > 0 ? "disabled" : ""}>${d ? ICON.check + esc(t("markUndo")) : esc(gate > 0 ? fill(t("markWait"), { s: gate }) : t("markDone"))}</button>${flash ? `<span class="ln-flash" role="status">${esc(flash)}</span>` : ""}` : "";
-    return `<div class="fm-wrap ln-wrap">${bg()}${shell(`<p class="ln-crumb"><a href="#" data-home>${esc(t("title"))}</a> › ${esc(fill(t("lvl"), { n: l.level }))}</p>
+    return `<div class="fm-wrap ln-wrap">${bg()}${shell(`<p class="ln-crumb"><a href="learn.html" data-home>${esc(t("title"))}</a> › ${esc(fill(t("lvl"), { n: l.level }))}</p>
       <div class="ln-play-grid"><div class="ln-main"><div class="ln-video${watch && session ? "" : " is-box"}">${player}</div>
         <div class="ln-meta"><h2>${esc(l.title)}</h2>${l.summary ? `<p>${esc(l.summary)}</p>` : ""}${ok && !l.sample ? `<p class="ln-disc"><a class="fm-btn fm-btn-ghost" href="community.html#new=academy&amp;lesson=${l.id}">${ICON.chat}${esc(t("discuss"))}</a><a class="ln-hlink" href="community.html#lesson=${l.id}">${esc(t("discussSee"))} →</a></p>` : ""}</div>
         <div class="ln-act">${act}<span class="ln-pn">${prev ? `<a class="fm-btn fm-btn-ghost" href="#l=${prev.id}" data-l="${prev.id}">← ${esc(t("prev"))}</a>` : ""}${next ? `<a class="fm-btn fm-btn-gold" href="#l=${next.id}" data-l="${next.id}">${esc(t("next"))} →</a>` : ""}</span></div></div>${side}</div>${risk()}`, "class")}</div>`;
