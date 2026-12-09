@@ -3163,3 +3163,5 @@ body.mb-cd-lock{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.mb-cart-toast{animation:none}.mb-cart-flash{transition:none}}
 .ln-empty-box{display:grid;gap:18px;justify-items:center;text-align:center;padding:56px 16px}
 .ln-empty-act{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+/* Điện thoại: header có chuông thông báo không còn đè lên logo (đo ở 360 đến 430 px) */
+@media(max-width:430px){.nav-in{gap:8px}.nav-end{gap:6px}.brand{gap:8px;flex-shrink:0}.brand .mark{width:30px;height:30px}.brand-t b{font-size:.88rem;letter-spacing:.12em}.brand-t i{letter-spacing:.24em}.nav-end .nt-btn,.th-nav .th-ic{width:40px;height:40px}}
