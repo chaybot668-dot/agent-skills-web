@@ -37,9 +37,13 @@
         let rs = (db.kh_posts || []).filter(p => (!a.p_type || p.type === a.p_type) && (!a.p_symbol || p.asset_symbol === a.p_symbol) && (!a.p_q || (p.title + " " + p.body).toLowerCase().includes(a.p_q.toLowerCase())) && (a.p_filter !== "unanswered" || !p.reply_count) && (a.p_filter !== "mine" || p.user_id === "u1"));
         rs = rs.map(p => Object.assign({ excerpt: (p.body || "").slice(0, 220), reply_count: 0, useful_count: 0, visibility: "members", status: "open", author_name: "Tester", created_at: new Date().toISOString() }, p)).slice(a.p_offset || 0, (a.p_offset || 0) + (a.p_limit || 20));
         return Promise.resolve({ data: rs, error: null }); }
+      if (n === "academy_default_voucher" && (db.missing || []).includes("v37")) return Promise.resolve({ data: null, error: { code: "PGRST202", message: "Could not find the function public.academy_default_voucher" } });
       if (n === "kh_disclosure") return Promise.resolve({ data: (db.disc || {})[a.p_post] || null, error: null }); if (n === "notif_mark") { (db.notifications || []).forEach(x => { if (a.p_id == null || x.id === a.p_id) x.read_at = now(); }); } return Promise.resolve({ data: n in RPC ? RPC[n] : null, error: null }); },
     channel(name) { const c = { name, subs: [], on(kind, f, cb) { c.subs.push({ f, cb }); return c; }, subscribe() { window.__ch.push(c); return c; } }; return c; },
     removeChannel() { },
+    functions: { invoke: async (name, o) => { const body = (o && o.body) || {}; window.__fn = (window.__fn || []).concat([[name, body]]);
+      if (body.quote) { const r = (db.quotes || {})[body.voucher]; return r ? { data: r, error: null } : { data: { quote: {}, code: body.voucher, valid: false, reason: "invalid" }, error: null }; }
+      return { data: null, error: { context: { json: async () => ({ error: "test_stop" }) } } }; } },
     storage: { from() { return { createSignedUrl: async () => ({ data: null, error: { message: "mock" } }), upload: async () => ({ error: { message: "mock" } }) }; } },
   };
   window.__emit = (table, event, row) => window.__ch.forEach(c => c.subs.forEach(s => { if (s.f.table === table && s.f.event === event) s.cb(event === "DELETE" ? { old: row } : { new: row }); }));

@@ -3092,3 +3092,30 @@ html[data-theme=light] .vc-hint b{filter:brightness(.72)}
 .nt-fly .nt-lnk,.nt-fly .nt-k{color:#e9b44c}
 @media(max-width:999px){.ln-ntslot{display:none}}
 .nav-end .nt ~ .nav-login{display:none}
+/* ---------- Khung thanh toán 2 cột (gói đã chọn, mã, số tiền do máy chủ tính) ---------- */
+.mb-co{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin:18px 0 26px;padding:clamp(18px,2.4vw,28px);border:1px solid var(--accent);border-radius:20px;background:var(--card,rgba(255,255,255,.03));box-shadow:0 30px 60px -40px rgba(var(--accent-rgb),.5);scroll-margin-top:90px}
+@media(min-width:861px){.mb-co{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(22px,3vw,40px)}.mb-co-r{border-left:1px solid var(--line);padding-left:clamp(22px,3vw,40px)}}
+.mb-co-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:4px 0 6px;color:var(--heading);font:700 1.35rem/1.25 var(--display,var(--sans))}
+.mb-co-d{margin:0 0 14px;color:var(--text-2)}
+.mb-co-s{margin:0;display:grid;gap:0}
+.mb-co-s>div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.mb-co-s dt{color:var(--text-2);display:flex;flex-direction:column;gap:2px;min-width:0}
+.mb-co-s dt small{color:var(--text-3);font-size:.82rem}
+.mb-co-s dd{margin:0;color:var(--heading);font:600 1.02rem/1.3 var(--mono,var(--sans));white-space:nowrap}
+.mb-co-s .is-vc dd{color:var(--ok,#3fb27f)}
+.mb-co-s .is-tot{border-bottom:0;padding-top:14px}
+.mb-co-s .is-tot dt{color:var(--heading);font-weight:700}
+.mb-co-s .is-tot dd{color:var(--accent-strong,var(--accent));font-size:1.45rem}
+.mb-co-no{margin:8px 0 0;color:var(--warn,#d9a441);font-size:.92rem}
+.mb-co-x{margin-top:6px;padding:6px 0;background:none;border:0;color:var(--accent);font:600 .92rem/1.2 var(--sans);text-decoration:underline;cursor:pointer}
+.mb-co-r .mb-vch{margin-top:0}
+.mb-co-r .mb-co-pay{width:100%;margin-top:14px;white-space:normal}
+.mb-up-plan.is-sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(var(--accent-rgb),.55)}
+.mb-pick.is-on{border-color:var(--accent);color:var(--accent-strong,var(--accent))}
+.mb-keep{margin:12px 0 0;padding:10px 14px;border:1px solid rgba(var(--accent-rgb),.45);border-radius:12px;color:var(--heading);background:rgba(var(--accent-rgb),.08)}
+/* Thư viện: ghi rõ phần miễn phí, phần theo gói, phần mua lẻ */
+.lib-access{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:18px 0 0;padding:0;list-style:none;max-width:980px}
+.lib-access li{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;font-size:.92rem;color:var(--text-2)}
+.lib-access li b{color:var(--heading);font:700 .8rem/1.2 var(--mono,var(--sans));letter-spacing:.08em;text-transform:uppercase}
+.lib-access li:first-child b{color:var(--accent-strong,var(--accent))}
+.lib-access-go{margin:10px 0 0}.lib-access-go a{color:var(--accent);font-weight:600}

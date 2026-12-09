@@ -256,6 +256,191 @@ test("chi tiết bài: trả lời có loại (bull/bear), không hiện số li
   } finally { await b.close(); }
 });
 
+/* ---------- Academy: trang giới thiệu, thư viện, giữ gói qua đăng nhập, voucher mặc định, khung thanh toán ---------- */
+const OFFER = [{ id: 1, price_m3_sale: 1014000, price_m3_list: 1014000, price_m6_sale: 1794000, price_m6_list: 1794000, price_y1_sale: 2574000, price_y1_list: 2574000 }];
+const DEFV = { code: "DEFX", kind: "fixed", value: 1, plan_prices: { y1: 688000 }, plans: ["y1"] };
+const QDEFX = { valid: true, code: "DEFX", quote: { m3: { base: 1014000, discount: 0, total: 1014000, reason: "plan_not_allowed" }, m6: { base: 1794000, discount: 0, total: 1794000, reason: "plan_not_allowed" }, y1: { base: 2574000, discount: 1886000, total: 688000 } } };
+const QP10 = { valid: true, code: "PCT10", quote: { m3: { base: 1014000, discount: 101400, total: 912600 }, m6: { base: 1794000, discount: 179400, total: 1614600 }, y1: { base: 2574000, discount: 257400, total: 2316600 } } };
+const QEXP = { valid: false, code: "OLD", quote: {}, reason: "expired" };
+const acDb = extra => Object.assign({ offer: OFFER, rpc: { academy_default_voucher: DEFV }, quotes: { DEFX: QDEFX, PCT10: QP10, OLD: QEXP } }, extra || {});
+async function acPage(b, db, url, opts = {}) {
+  const p = await mockPage(b, db, Object.assign({ lang: "vi" }, opts));
+  if (opts.intent) await p.addInitScript(i => localStorage.setItem("wc_intent", JSON.stringify(Object.assign({ t: Date.now() }, i))), opts.intent);
+  await p.goto("http://site.test/" + url);
+  return p;
+}
+
+test("Academy: tiêu đề và mô tả đúng nguyên văn, 2 nút chính, không còn hình minh hoạ giả", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await localPage(b, { lang: "vi" });
+    await p.goto("http://site.test/academy.html");
+    assert.equal((await p.locator(".lp-hero h1").innerText()).replace(/\s+/g, " ").trim(), "Đầu tư bằng tri thức. Tích lũy bằng kỷ luật.");
+    assert.equal((await p.locator(".lp-hero .lp-lead").innerText()).trim(), "Wistone Academy là thư viện kiến thức đầu tư được tổ chức bài bản, giúp bạn hiểu các nguyên tắc tài chính, nghiên cứu doanh nghiệp, quản trị rủi ro và xây dựng tư duy đầu tư dài hạn.");
+    const ctas = await p.locator(".lp-hero .lp-cta a").evaluateAll(a => a.map(x => [x.innerText.trim(), x.getAttribute("href")]));
+    assert.deepEqual(ctas, [["Khám phá thư viện Academy", "library.html"], ["Xem các gói thành viên", "#plans"]]);
+    assert.equal(await p.locator(".lp-mock").count(), 0);
+    assert.ok(!/MINH HỌA/.test(await p.locator(".lp-hero").innerText()));
+  } finally { await b.close(); }
+});
+
+test("Academy: bản tiếng Anh đầy đủ cho phần mới (không sót tiếng Việt)", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await localPage(b, { lang: "en" });
+    await p.goto("http://site.test/academy.html");
+    assert.match(await p.locator(".lp-hero h1").innerText(), /Invest with knowledge\.\s*Build wealth with discipline\./);
+    for (const id of ["#for", "#learn", "#steps", "#vs"]) {
+      const tx = await p.locator(id).innerText();
+      assert.ok(!/[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i.test(tx), id + " còn tiếng Việt: " + tx.slice(0, 120));
+    }
+  } finally { await b.close(); }
+});
+
+test("Academy: nút chọn gói mang theo đúng gói; chủ đề lấy đúng nhóm có trong thư viện", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await localPage(b, { lang: "vi" });
+    await p.goto("http://site.test/academy.html");
+    const hrefs = await p.locator("[data-ac] a.lp-btn").evaluateAll(a => a.map(x => x.getAttribute("href")));
+    assert.deepEqual(hrefs, ["account.html?plan=m3", "account.html?plan=m6", "account.html?plan=y1"]);
+    const topics = await p.locator(".lp-topics a").evaluateAll(a => a.map(x => x.getAttribute("href").replace("library.html#cat-", "")));
+    const lib = fs.readFileSync(path.join(ROOT, "library.js"), "utf8");
+    const cats = [...lib.slice(lib.indexOf("const CATS = ["), lib.indexOf("];", lib.indexOf("const CATS = ["))).matchAll(/id: "(\w+)"/g)].map(m => m[1]);
+    assert.deepEqual(topics, cats);
+  } finally { await b.close(); }
+});
+
+test("Academy: không hiện ưu đãi khi máy chủ không có mã mặc định; có mã thì hiện đúng mức máy chủ trả", async () => {
+  const b = await chromium.launch();
+  try {
+    for (const [body, want] of [[null, null], [{ code: "DEFX", kind: "fixed", value: 1, plan_prices: { y1: 688000 }, plans: ["y1"] }, /DEFX.*gói 12 tháng còn 688\.000 đ/]]) {
+      const p = await localPage(b, { lang: "vi" });
+      await p.route("https://qgmobyxanpfoclgpfwvm.supabase.co/rest/v1/rpc/academy_default_voucher", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) }));
+      await p.goto("http://site.test/academy.html"); await p.waitForTimeout(400);
+      if (!want) assert.equal(await p.locator("#acVch").isHidden(), true);
+      else assert.match(await p.locator("#acVch").innerText(), want);
+      await p.close();
+    }
+  } finally { await b.close(); }
+});
+
+test("thư viện: nói rõ phần miễn phí, theo gói và mua lẻ; không còn câu 'Tất cả đều miễn phí'", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await localPage(b, { lang: "vi" });
+    await p.goto("http://site.test/library.html#cat-crypto");
+    const head = await p.locator(".sec-head").innerText();
+    assert.ok(!/Tất cả đều miễn phí/.test(head));
+    assert.match(head, /Miễn phí/i); assert.match(head, /Theo gói thành viên/i); assert.match(head, /Mua lẻ/i);
+    assert.equal(await p.locator('.lib-chip.on[data-cat="crypto"]').count(), 1);
+  } finally { await b.close(); }
+});
+
+test("khách bấm chọn gói ở trang đăng nhập: gói được lưu để giữ qua bước Google", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await acPage(b, acDb({ guest: true }), "account.html?plan=m6");
+    await p.waitForSelector(".mb-keep");
+    assert.match(await p.locator(".mb-keep").innerText(), /6 tháng/);
+    await p.locator('.js-google[data-plan="y1"]').click();
+    const it = await p.evaluate(() => JSON.parse(localStorage.getItem("wc_intent")));
+    assert.equal(it.plan, "y1"); assert.ok(!("price" in it) && !("amount" in it));
+  } finally { await b.close(); }
+});
+
+test("sau đăng nhập: mở thẳng khung thanh toán đúng gói, voucher mặc định do máy chủ báo giá", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await acPage(b, acDb(), "account.html", { intent: { plan: "y1" } });
+    await p.waitForSelector("#mbCo [data-co=disc]");
+    assert.equal(await p.locator("#mbCo").getAttribute("data-plan"), "y1");
+    assert.equal(await p.locator("[data-co=base]").innerText(), "2.574.000 đ");
+    assert.equal(await p.locator("[data-co=disc]").innerText(), "−1.886.000 đ");
+    assert.equal(await p.locator("[data-co=total]").innerText(), "688.000 đ");
+    assert.match(await p.locator("#mbCo").innerText(), /Mã DEFX/);
+    const q = await p.evaluate(() => window.__fn.find(x => x[1].quote));
+    assert.equal(q[0], "create-payment"); assert.equal(q[1].voucher, "DEFX");
+  } finally { await b.close(); }
+});
+
+test("voucher: bỏ mã thì về giá gói; nhập mã khác thì thay; mã hết hạn báo đúng lý do", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await acPage(b, acDb(), "account.html", { intent: { plan: "m3" } });
+    await p.waitForSelector("#mbCo #mbVchX");
+    assert.equal(await p.locator("[data-co=total]").innerText(), "1.014.000 đ");   // DEFX không áp dụng gói 3 tháng
+    assert.match(await p.locator(".mb-co-no").innerText(), /không áp dụng cho gói/);
+    await p.locator("#mbVchX").click();
+    await p.locator("#mbVchT").click(); await p.fill("#mbVc", "pct10"); await p.locator("#mbVchF button").click();
+    await p.waitForSelector("[data-co=disc]");
+    assert.equal(await p.locator("[data-co=total]").innerText(), "912.600 đ");
+    await p.locator("#mbVchX").click();
+    await p.locator("#mbVchT").click(); await p.fill("#mbVc", "OLD"); await p.locator("#mbVchF button").click();
+    await p.waitForFunction(() => /hết hạn/.test(document.querySelector(".mb-vch-m").textContent));
+    assert.equal(await p.locator("[data-co=total]").innerText(), "1.014.000 đ");
+  } finally { await b.close(); }
+});
+
+test("thanh toán: phải tích xác nhận; gửi máy chủ đúng gói và mã, không gửi số tiền", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await acPage(b, acDb(), "account.html", { intent: { plan: "y1" } });
+    await p.waitForSelector("#mbCo [data-co=disc]");
+    await p.locator(".mb-co-pay").click();
+    assert.ok(!(await p.evaluate(() => (window.__fn || []).some(x => x[1].item))));
+    assert.equal(await p.locator(".mb-ack-err").isVisible(), true);
+    await p.locator("#mbAck").check(); await p.locator(".mb-co-pay").click();
+    await p.waitForFunction(() => (window.__fn || []).some(x => x[1].item));
+    const body = await p.evaluate(() => window.__fn.find(x => x[1].item)[1]);
+    assert.deepEqual(Object.keys(body).sort(), ["item", "voucher"]); assert.equal(body.item, "y1"); assert.equal(body.voucher, "DEFX");
+  } finally { await b.close(); }
+});
+
+test("không chào bán lại: đã có Kim cương mà link chọn gói 3 tháng thì không mở khung thanh toán", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await acPage(b, acDb({ entitlements: [{ product_id: "plan-all", tier: "y1", expires_at: inDays(300) }] }), "account.html", { intent: { plan: "m3" } });
+    await p.waitForSelector(".mb-dash");
+    assert.equal(await p.locator("#mbCo").count(), 0);
+    assert.match(await p.locator(".mb-pay-b").innerText(), /không cần mua lại/);
+  } finally { await b.close(); }
+});
+
+test("máy chủ chưa chạy v37: vẫn tự gắn mã cũ như trước (không đổi hành vi), không lỗi trang", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await acPage(b, acDb({ missing: ["v37"], quotes: { TUHAOVIETNAM: QDEFX } }), "account.html", { intent: { plan: "y1" } });
+    await p.waitForSelector("#mbCo [data-co=disc]");
+    assert.equal(await p.evaluate(() => window.__fn.find(x => x[1].quote)[1].voucher), "TUHAOVIETNAM");
+  } finally { await b.close(); }
+});
+
+test("quản trị chưa chọn mã mặc định: không tự gắn mã nào", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await acPage(b, acDb({ rpc: { academy_default_voucher: null } }), "account.html", { intent: { plan: "y1" } });
+    await p.waitForSelector("#mbCo");
+    await p.waitForTimeout(300);
+    assert.ok(!(await p.evaluate(() => (window.__fn || []).some(x => x[1].quote))));
+    assert.equal(await p.locator("[data-co=total]").innerText(), "2.574.000 đ");
+  } finally { await b.close(); }
+});
+
+test("điện thoại 375/390/430: trang Academy và khung thanh toán không tràn ngang", async () => {
+  const b = await chromium.launch();
+  try {
+    for (const w of [375, 390, 430]) {
+      const p = await acPage(b, acDb(), "account.html", { intent: { plan: "y1" }, viewport: { width: w, height: 800 } });
+      await p.waitForSelector("#mbCo [data-co=disc]");
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "account " + w);
+      await p.goto("http://site.test/academy.html");
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "academy " + w);
+      await p.close();
+    }
+  } finally { await b.close(); }
+});
+
 test("web thật: mọi tên miền trả về HTTPS 200", { skip: !LIVE }, async () => {
   for (const h of ["wistonecapital.com", "academy.wistonecapital.com", "supreme.wistonecapital.com", "vn.wistonecapital.com", "en.wistonecapital.com"]) {
     const r = await fetch("https://" + h + "/", { redirect: "follow" }); assert.equal(r.status, 200, h);

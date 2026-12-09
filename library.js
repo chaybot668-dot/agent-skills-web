@@ -1597,6 +1597,8 @@
   });
   if (/^#(journey|bat-dau)$/.test(location.hash)) setTimeout(() => jOpen("hash"), 400);
 
+  { const c = /^#cat-([a-z]+)$/.exec(location.hash); if (c && CATS.some(x => x.id === c[1])) cat = c[1]; }   // liên kết từ trang Academy: mở sẵn đúng nhóm chủ đề
   renderFilters(); renderLevels(); renderGrid(); renderMore();
+  if (/^#cat-/.test(location.hash) && filters) setTimeout(() => filters.scrollIntoView({ block: "start" }), 60);
   const m = /^#doc-(.+)$/.exec(location.hash); if (m) open(m[1], true);
 })();

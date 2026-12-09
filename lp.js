@@ -109,6 +109,32 @@
         if (!acp.some(c => !c.hidden)) { const sec = document.getElementById("plans"); if (sec) sec.hidden = true; }
       }).catch(() => { const sec = document.getElementById("plans"); if (sec) sec.hidden = true; });
   }
+  /* ưu đãi mặc định Academy (SQL v37): quản trị chọn mã; trang chỉ hiển thị đúng kiểu và mức giảm máy chủ trả về.
+     Không có hàm hoặc không có mã đang hiệu lực thì không hiện gì. Số tiền cuối cùng tính ở máy chủ khi thanh toán. */
+  const vbox = document.getElementById("acVch");
+  if (vbox && app === "account.html") {
+    fetch("https://qgmobyxanpfoclgpfwvm.supabase.co/rest/v1/rpc/academy_default_voucher", { method: "POST", headers: { apikey: "sb_publishable_IWf00NPmxrOtepvJa9GQag_FQOj5-71", "Content-Type": "application/json" }, body: "{}" })
+      .then(r => r.ok ? r.json() : Promise.reject()).then(v => {
+        if (!v || !v.code || !/^[A-Z0-9_-]{3,32}$/.test(v.code)) return;
+        const vi = () => document.documentElement.lang === "vi", vnd = n => Number(n).toLocaleString("vi-VN") + " đ";
+        const PN = { m3: ["gói 3 tháng", "3-month plan"], m6: ["gói 6 tháng", "6-month plan"], y1: ["gói 12 tháng", "12-month plan"] };
+        const draw = () => {
+          const L = vi() ? 0 : 1, esc = x => String(x).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+          let what = "";
+          if (v.kind === "percent" && v.value > 0) what = (vi() ? "giảm " : "") + Number(v.value) + "%" + (vi() ? "" : " off");
+          else if (v.kind === "amount" && v.value > 0) what = (vi() ? "giảm " : "") + vnd(v.value) + (vi() ? "" : " off");
+          else if (v.plan_prices && typeof v.plan_prices === "object") what = Object.keys(v.plan_prices).filter(k => PN[k] && Number(v.plan_prices[k]) > 0).map(k => PN[k][L] + (vi() ? " còn " : " at ") + vnd(v.plan_prices[k])).join(", ");
+          if (!what) { vbox.hidden = true; return; }
+          const scope = v.plans && v.plans.length && !(v.plan_prices && v.kind !== "percent" && v.kind !== "amount") ? (vi() ? " · áp dụng cho " : " · for the ") + v.plans.filter(k => PN[k]).map(k => PN[k][L]).join(", ") : "";
+          const until = v.expires_at ? (vi() ? " · đến hết " : " · until ") + new Date(v.expires_at).toLocaleDateString(vi() ? "vi-VN" : "en-GB", { timeZone: "Asia/Ho_Chi_Minh" }) : "";
+          vbox.innerHTML = vi()
+            ? `<b>Ưu đãi đang áp dụng:</b> mã <code>${esc(v.code)}</code>, ${esc(what)}${esc(scope)}${esc(until)}. Mã tự gắn ở bước thanh toán cho tài khoản đủ điều kiện; máy chủ kiểm tra mã và tính số tiền cuối cùng. Thanh toán bằng VND.`
+            : `<b>Current offer:</b> code <code>${esc(v.code)}</code>, ${esc(what)}${esc(scope)}${esc(until)}. It is added at checkout for eligible accounts; the server checks the code and calculates the final amount. Payment in VND.`;
+          vbox.hidden = false;
+        };
+        draw(); new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+      }).catch(() => { });
+  }
   /* giá Supreme: đọc bảng công khai supreme_offer; lỗi thì giữ giá mặc định ghi sẵn trong trang */
   const plans = $$("[data-usd]");
   if (plans.length) {
