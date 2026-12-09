@@ -44,8 +44,15 @@
   const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => (o[k] != null ? o[k] : ""));
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const vnd = n => Number(n || 0).toLocaleString("vi-VN") + "₫";
+  /* Loại tiền theo ngôn ngữ: tiếng Việt = VND (PayOS), tiếng Anh = USD (PayPal). Mã thưởng USD là mã riêng (SQL v39), không lẫn với mã VND. */
+  const cur = () => (lang() === "vi" ? "VND" : "USD");
+  const money = n => (cur() === "USD" ? "$" + Number(n || 0).toLocaleString("en-US") : vnd(n));
+  const rcur = r => r.currency || "VND";
+  const myRewards = () => ((me && me.rewards) || []).filter(r => rcur(r) === cur());
+  const amtOf = t => (cur() === "USD" ? settings["usd_t" + t + "_amount"] : settings["t" + t + "_amount"]);
+  const minOf = t => (cur() === "USD" ? settings["usd_t" + t + "_min"] : settings["t" + t + "_min"]);
   const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { } } };
-  const DEF = { open: true, t1_reads: 5, t1_amount: 100000, t1_min: 500000, t2_reads: 20, t2_amount: 500000, t2_min: 6800000, valid_days: 30, daily_cap: 8, quiz_n: 10, quiz_pass: 90, quiz_cooldown: 60 };
+  const DEF = { usd_t1_amount: 20, usd_t1_min: 70, usd_t2_amount: 100, usd_t2_min: 500, open: true, t1_reads: 5, t1_amount: 100000, t1_min: 500000, t2_reads: 20, t2_amount: 500000, t2_min: 6800000, valid_days: 30, daily_cap: 8, quiz_n: 10, quiz_pass: 90, quiz_cooldown: 60 };
 
   function session() { try { const st = W.authStorage, raw = st ? st.getItem(TOK) : localStorage.getItem(TOK), o = raw && JSON.parse(raw); return o && (o.refresh_token || o.access_token) ? o : null; } catch (e) { return null; } }
   const signUrl = () => (W.host && W.host.areaUrl ? W.host.areaUrl("academy") : "account.html");
@@ -84,20 +91,20 @@
 
   /* ---------- vẽ khung thử thách ---------- */
   const count = () => (state === "user" && me ? (me.reads || []).length : 0);   // chỉ tài liệu đã vượt bài kiểm tra mới được tính
-  const reward = t => (me && me.rewards || []).find(x => x.tier === t);
+  const reward = t => myRewards().find(x => x.tier === t);
   /* ---------- VOUCHER: đồng hồ đếm ngược theo ĐÚNG hạn do máy chủ ghi (expires_at = lúc nhận + valid_days ngày).
      Không có hạn giả: hết giờ là mã hết hiệu lực thật (create-payment từ chối mã quá hạn). ---------- */
   const DAY = 864e5, p2 = n => String(n).padStart(2, "0");
   const endOf = r => new Date(r.expires_at).getTime();
-  const live = () => ((state === "user" && me && me.rewards) || []).filter(r => !r.used && endOf(r) > Date.now());
-  const byCode = c => ((state === "user" && me && me.rewards) || []).find(r => r.code === c);
+  const live = () => (state === "user" ? myRewards() : []).filter(r => !r.used && endOf(r) > Date.now());
+  const byCode = c => (state === "user" ? myRewards() : []).find(r => r.code === c);
   const parts = ms => { ms = Math.max(0, ms); return { d: Math.floor(ms / DAY), h: Math.floor(ms % DAY / 36e5), m: Math.floor(ms % 36e5 / 6e4), s: Math.floor(ms % 6e4 / 1e3) }; };
   const lvl = ms => (ms <= DAY ? "hot" : ms <= 7 * DAY ? "warn" : "calm");
   const lvlK = l => T(l === "hot" ? "hotT" : l === "warn" ? "warnT" : "cdK");
   const pct = ms => Math.max(2, Math.min(100, ms / ((settings.valid_days || 30) * DAY) * 100));
   const short = ms => { const p = parts(ms); return (p.d ? fill(T("dd"), { n: p.d }) + " " : "") + p2(p.h) + ":" + p2(p.m) + ":" + p2(p.s); };
   const fmtEnd = ms => new Date(ms).toLocaleString(lang() === "vi" ? "vi-VN" : "en-GB", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric" });
-  const kAmt = n => (n >= 1e6 ? (n / 1e6).toLocaleString("vi-VN", { maximumFractionDigits: 1 }) + "TR" : Math.round(n / 1e3) + "K");
+  const kAmt = n => (cur() === "USD" ? "$" + Number(n || 0).toLocaleString("en-US") : n >= 1e6 ? (n / 1e6).toLocaleString("vi-VN", { maximumFractionDigits: 1 }) + "TR" : Math.round(n / 1e3) + "K");
   function cdBig(r) {
     const end = endOf(r), left = end - Date.now(), p = parts(left), l = lvl(left), U = T("units").split("|");
     return `<div class="vcd is-${l}" data-vc-cd="${end}">
@@ -129,9 +136,9 @@
       dockKey = key; dockEl.classList.toggle("is-mini", mini); dockEl.classList.toggle("is-warn", L0 === "warn"); dockEl.classList.toggle("is-hot", L0 === "hot"); dockEl.setAttribute("aria-label", T("dockK"));
       const left = endOf(r) - Date.now();
       dockEl.innerHTML = mini
-        ? `<button type="button" class="vdock-chip" data-vd="open" aria-label="${esc(fill(T("dockOpen"), { a: vnd(r.amount), t: fill(T("endAt"), { d: fmtEnd(endOf(r)) }) }))}">${GIFT}<b>${esc(kAmt(r.amount))}</b><small aria-hidden="true">${esc(T("chipL"))}</small><span data-vc-cd="${endOf(r)}" data-u="t" aria-hidden="true">${esc(short(left))}</span></button>`
+        ? `<button type="button" class="vdock-chip" data-vd="open" aria-label="${esc(fill(T("dockOpen"), { a: money(r.amount), t: fill(T("endAt"), { d: fmtEnd(endOf(r)) }) }))}">${GIFT}<b>${esc(kAmt(r.amount))}</b><small aria-hidden="true">${esc(T("chipL"))}</small><span data-vc-cd="${endOf(r)}" data-u="t" aria-hidden="true">${esc(short(left))}</span></button>`
         : `<button type="button" class="vdock-x" data-vd="min" aria-label="${esc(T("dockMin"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
-           <div class="vdock-h"><span class="vdock-i">${GIFT}</span><div><span class="vdock-k">${esc(T("dockK"))}</span><b class="vdock-amt">${esc(vnd(r.amount))}</b><small>${esc(fill(T("forMin"), { m: vnd(r.min_amount) }))}</small></div></div>
+           <div class="vdock-h"><span class="vdock-i">${GIFT}</span><div><span class="vdock-k">${esc(T("dockK"))}</span><b class="vdock-amt">${esc(money(r.amount))}</b><small>${esc(fill(T("forMin"), { m: money(r.min_amount) }))}</small></div></div>
            ${cdBig(r)}
            <div class="vdock-a"><code>${esc(r.code)}</code><a class="btn btn-primary btn-sm" href="${esc(useUrl(r.tier, r.code))}">${esc(T("dockUse"))}${ARR}</a></div>`;
     }
@@ -168,7 +175,7 @@
   });
   window.addEventListener("scroll", () => { if (dockEl) { clearTimeout(dockEl._t); dockEl._t = setTimeout(dock, 120); } }, { passive: true });
   function tile(t) {
-    const S = settings, need = t === 1 ? S.t1_reads : S.t2_reads, amt = t === 1 ? S.t1_amount : S.t2_amount, mn = t === 1 ? S.t1_min : S.t2_min, n = count(), r = reward(t);
+    const S = settings, need = t === 1 ? S.t1_reads : S.t2_reads, amt = amtOf(t), mn = minOf(t), n = count(), r = reward(t);
     let act = "";
     if (r) {
       const ex = new Date(r.expires_at), gone = ex.getTime() < Date.now();
@@ -179,7 +186,7 @@
     } else if (state === "user" && n >= need) act = `<button type="button" class="btn btn-primary btn-sm ch-claim" data-ch-claim="${t}"${busyTier ? " disabled" : ""}>${esc(busyTier === t ? T("claiming") : T("claim"))}</button>`;
     else act = `<span class="ch-tag">${esc(n >= need ? T("ready").split(".")[0] : fill(T("left"), { n: Math.max(0, need - n) }))}</span>`;
     return `<div class="ch-tile${t === 2 ? " is-top" : ""}${r ? " is-got" : n >= need ? " is-ready" : ""}"><span class="ch-tn">${esc(T(t === 1 ? "t1n" : "t2n"))}</span>
-      <b class="ch-amt">${esc(vnd(amt))}</b><span class="ch-min">${esc(fill(T("forMin"), { m: vnd(mn) }))}</span><span class="ch-need">${esc(fill(T("need"), { n: need }))}</span><div class="ch-act">${act}</div></div>`;
+      <b class="ch-amt">${esc(money(amt))}</b><span class="ch-min">${esc(fill(T("forMin"), { m: money(mn) }))}</span><span class="ch-need">${esc(fill(T("need"), { n: need }))}</span><div class="ch-act">${act}</div></div>`;
   }
   function useUrl(t, code) { return (t === 2 ? "learn.html?vc=" + encodeURIComponent(code) + "#t=unlock" : "account.html?vc=" + encodeURIComponent(code) + "#mbPlans"); }
   function nextDoc() { const L = W.lib && W.lib.docs ? W.lib.docs() : []; const done = new Set(state === "user" && me ? me.reads : []); return L.find(d => !done.has(d.id)) || null; }
@@ -192,12 +199,12 @@
     else if (n >= S.t2_reads && r1 && r2) hint = T("done");
     else if ((n >= S.t1_reads && !r1) || (n >= S.t2_reads && !r2)) hint = T("ready");
     else if (me && me.today >= S.daily_cap) hint = fill(T("cap"), { n: S.daily_cap });
-    else { const tgt = n < S.t1_reads ? 1 : 2; hint = fill(T("nextT"), { n: (tgt === 1 ? S.t1_reads : S.t2_reads) - n, a: vnd(tgt === 1 ? S.t1_amount : S.t2_amount) }); }
+    else { const tgt = n < S.t1_reads ? 1 : 2; hint = fill(T("nextT"), { n: (tgt === 1 ? S.t1_reads : S.t2_reads) - n, a: money(amtOf(tgt)) }); }
     if (state === "user" && nd && !(me && me.today >= S.daily_cap) && n < S.t2_reads) btn = `<button type="button" class="btn btn-primary ch-next" data-ch-next="${esc(nd.id)}">${esc(T("nextGo"))}${ARR}</button><span class="ch-sug">${esc(fill(T("nextDoc"), { t: nd.title }))}</span>`;
     else if (state === "user" && !nd && n < S.t2_reads && !W.lib) btn = `<a class="btn btn-primary ch-next" href="library.html">${esc(T("nextGo"))}${ARR}</a>`;
     if (state !== "user" && nd) btn += `<button type="button" class="btn btn-ghost ch-next" data-ch-next="${esc(nd.id)}">${esc(T("nextGo"))}</button>`;
     return `<section class="ch" aria-label="${esc(T("k"))}"><div class="ch-glow" aria-hidden="true"></div>
-      <div class="ch-head"><p class="ch-k">${TROPHY}${esc(T("k"))}</p><h2>${esc(fill(T("h"), { a: vnd(S.t2_amount) }))}</h2><p class="ch-sub">${esc(fill(T("sub"), { p: S.quiz_pass }))}</p></div>
+      <div class="ch-head"><p class="ch-k">${TROPHY}${esc(T("k"))}</p><h2>${esc(fill(T("h"), { a: money(amtOf(2)) }))}</h2><p class="ch-sub">${esc(fill(T("sub"), { p: S.quiz_pass }))}</p></div>
       <div class="ch-track" role="progressbar" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${Math.min(n, max)}" aria-label="${esc(fill(T("read"), { n, m: max }))}">
         <div class="ch-bar"><i style="width:${pct}%"></i></div>
         <span class="ch-pin${n >= S.t1_reads ? " on" : ""}" style="left:${p1}%"><em>${S.t1_reads}</em></span><span class="ch-pin end${n >= max ? " on" : ""}" style="left:100%"><em>${max}</em></span>
@@ -227,7 +234,7 @@
     const k = e.target.closest("[data-ch-claim]");
     if (k && !busyTier) {
       busyTier = Number(k.dataset.chClaim); msg = ""; paint();
-      try { const sb = await client(); const r = await sb.rpc("challenge_claim", { p_tier: busyTier }); if (r.error || !r.data || !r.data.ok) msg = T("err"); }
+      try { const sb = await client(); let r = await sb.rpc("challenge_claim", { p_tier: busyTier, p_currency: cur() }); if (r.error && cur() === "VND") r = await sb.rpc("challenge_claim", { p_tier: busyTier }); /* chưa chạy SQL v39: vẫn nhận mã VND như cũ */ if (r.error || !r.data || !r.data.ok) msg = T("err"); }
       catch (x) { msg = T("err"); }
       busyTier = 0; await refresh();
     }
@@ -243,7 +250,7 @@
   function celebrate() {   // gọi sau khi vượt bài kiểm tra và được tính
     const n = count(), S2 = settings;
     const tgt = n < S2.t1_reads ? 1 : n < S2.t2_reads ? 2 : 0, ready = (n === S2.t1_reads && !reward(1)) || (n === S2.t2_reads && !reward(2));
-    toast(fill(T("toastOk"), { n: Math.min(n, S2.t2_reads), m: S2.t2_reads }), ready ? fill(T("toastReady"), { a: vnd(n >= S2.t2_reads ? S2.t2_amount : S2.t1_amount) }) : tgt ? fill(T("toastT1"), { k: (tgt === 1 ? S2.t1_reads : S2.t2_reads) - n, a: vnd(tgt === 1 ? S2.t1_amount : S2.t2_amount) }) : "");
+    toast(fill(T("toastOk"), { n: Math.min(n, S2.t2_reads), m: S2.t2_reads }), ready ? fill(T("toastReady"), { a: money(n >= S2.t2_reads ? amtOf(2) : amtOf(1)) }) : tgt ? fill(T("toastT1"), { k: (tgt === 1 ? S2.t1_reads : S2.t2_reads) - n, a: money(amtOf(tgt)) }) : "");
   }
   async function read() { if (!session()) toast(T("toastGuest"), ""); }   // giữ cho tương thích: đọc không còn được tính
   /* ---------- bài kiểm tra: máy chủ ra đề + chấm ---------- */
