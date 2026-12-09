@@ -3161,3 +3161,5 @@ body.mb-cd-lock{overflow:hidden}
 .mb-cart-flash.is-on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:700px){.mb-cd-p{top:auto;width:100%;max-height:90vh;border-left:0;border-top:1px solid var(--line);border-radius:20px 20px 0 0}.mb-cart-toast{left:12px;right:12px;max-width:none}}
 @media(prefers-reduced-motion:reduce){.mb-cart-toast{animation:none}.mb-cart-flash{transition:none}}
+.ln-empty-box{display:grid;gap:18px;justify-items:center;text-align:center;padding:56px 16px}
+.ln-empty-act{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
