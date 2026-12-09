@@ -101,7 +101,7 @@
     const used = c => orders.filter(o => o.voucher_code === c && o.status === "PAID").length;
     const exp = v => (v.expires_at ? new Date(v.expires_at).getTime() <= Date.now() : false);
     const PL = { m3: "3 tháng", m6: "6 tháng", y1: "12 tháng" };
-    const rows = vouchers.map(v => `<tr><td><b>${esc(v.code)}</b>${v.note ? `<br><small>${esc(v.note)}</small>` : ""}</td><td>${v.kind === "fixed" && v.plan_prices ? Object.keys(v.plan_prices).map(k => esc((PL[k] || k) + ": " + vnd(v.plan_prices[k]))).join("<br>") : v.kind === "percent" ? esc(v.value) + "%" : esc(vnd(v.value))}</td><td>${esc(used(v.code))}${v.max_uses ? " / " + esc(v.max_uses) : " / không giới hạn"}</td><td>${esc(v.per_user)}</td><td>${v.plans && v.plans.length ? esc(v.plans.map(x => PL[x] || x).join(", ")) : "Mọi gói và tài liệu"}</td><td>${v.expires_at ? esc(dt(v.expires_at)) : "Không hết hạn"}</td><td><span class="ad-st ${v.active && !exp(v) ? "st-PAID" : "st-PENDING"}">${exp(v) ? "Hết hạn" : v.active ? "Đang bật" : "Đã tắt"}</span></td><td><button type="button" class="btn btn-ghost btn-sm" data-vtoggle="${esc(v.code)}">${v.active ? "Tắt" : "Bật"}</button></td></tr>`).join("");
+    const rows = vouchers.map(v => `<tr><td><b>${esc(v.code)}</b>${v.is_default ? ` <span class="ad-st st-PAID">Mặc định</span>` : ""}${v.note ? `<br><small>${esc(v.note)}</small>` : ""}</td><td>${v.kind === "fixed" && v.plan_prices ? Object.keys(v.plan_prices).map(k => esc((PL[k] || k) + ": " + vnd(v.plan_prices[k]))).join("<br>") : v.kind === "percent" ? esc(v.value) + "%" : esc(vnd(v.value))}</td><td>${esc(used(v.code))}${v.max_uses ? " / " + esc(v.max_uses) : " / không giới hạn"}</td><td>${esc(v.per_user)}</td><td>${v.plans && v.plans.length ? esc(v.plans.map(x => PL[x] || x).join(", ")) : "Mọi gói và tài liệu"}</td><td>${v.expires_at ? esc(dt(v.expires_at)) : "Không hết hạn"}</td><td><span class="ad-st ${v.active && !exp(v) ? "st-PAID" : "st-PENDING"}">${exp(v) ? "Hết hạn" : v.active ? "Đang bật" : "Đã tắt"}</span></td><td><button type="button" class="btn btn-ghost btn-sm" data-vtoggle="${esc(v.code)}">${v.active ? "Tắt" : "Bật"}</button>${"is_default" in v ? ` <button type="button" class="btn btn-ghost btn-sm" data-vdef="${v.is_default ? "" : esc(v.code)}">${v.is_default ? "Bỏ mặc định" : "Đặt làm mặc định"}</button>` : ""}</td></tr>`).join("");
     return `<h2 class="mb-h2">Tạo mã giảm giá</h2>
       <form id="adVch" class="ad-form" novalidate>
         <div class="ad-two"><label>Mã (chữ không dấu, số, - hoặc _; 3–32 ký tự)<input id="vCode" maxlength="32" autocapitalize="characters" autocomplete="off" required placeholder="WISTONE10"></label>
@@ -116,7 +116,7 @@
         <button type="submit" class="btn btn-primary">Tạo mã</button></form>
       <h2 class="mb-h2">Các mã hiện có (${vouchers.length})</h2>
       ${vouchers.length ? `<div class="ad-tw" tabindex="0" role="region" aria-label="Bảng mã giảm giá"><table class="ad-t"><thead><tr><th>Mã</th><th>Giảm</th><th>Đã dùng</th><th>Mỗi tài khoản</th><th>Áp dụng</th><th>Hết hạn</th><th>Trạng thái</th><th><span class="sr-only">Thao tác</span></th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="mb-empty">Chưa có mã nào.</p>`}
-      <p class="mb-fine">Lượt dùng chỉ tính đơn ĐÃ TRẢ TIỀN; đơn đang chờ trả tiền giữ chỗ 35 phút. Mã chỉ áp dụng cho thanh toán VND qua payOS. Mã "giá cố định theo gói" (như TUHAOVIETNAM) hiện chỉ tạo bằng SQL; ở đây bạn bật hoặc tắt được. Để giữ lịch sử đối soát, không có nút xóa mã: hãy tắt mã.</p>`;
+      <p class="mb-fine">${vouchers.length && !vouchers.some(v => "is_default" in v) ? "Chưa có cột mã mặc định: chạy sql/schema-v37-voucher-mac-dinh.sql để chọn mã tự gắn cho khách. " : "Mã mặc định: tự gắn cho khách Việt đã đăng nhập ở bước thanh toán và hiện trên trang Academy (chỉ khi mã đang bật, chưa hết hạn, còn lượt). Mức giảm lấy đúng từ mã; không có mã mặc định thì trang không hiện ưu đãi nào. "}Lượt dùng chỉ tính đơn ĐÃ TRẢ TIỀN; đơn đang chờ trả tiền giữ chỗ 35 phút. Mã chỉ áp dụng cho thanh toán VND qua payOS. Mã "giá cố định theo gói" (như TUHAOVIETNAM) hiện chỉ tạo bằng SQL; ở đây bạn bật hoặc tắt được. Để giữ lịch sử đối soát, không có nút xóa mã: hãy tắt mã.</p>`;
   }
   async function onVoucher(e) {
     e.preventDefault(); if (busy) return;
@@ -449,6 +449,12 @@
     if (md && md.data && md.data.provider === "storage") await sb.storage.from("supreme-videos").remove([md.data.ref]);
     msg = { type: "ok", text: "Đã xóa bài." }; await load();
   }
+  async function vDefault(code) {   // đặt/bỏ mã mặc định (SQL v37); máy chủ kiểm tra quyền quản trị
+    if (busy) return; busy = true;
+    const r = await sb.rpc("voucher_set_default", { p_code: code || "" }); busy = false;
+    if (r.error) return note("err", /voucher_set_default/.test(r.error.message || "") ? "Chưa có hàm voucher_set_default: hãy chạy sql/schema-v37-voucher-mac-dinh.sql." : r.error.message);
+    msg = { type: "ok", text: code ? `Đã đặt ${code} làm mã mặc định.` : "Đã bỏ mã mặc định. Trang web sẽ không tự gắn mã nào." }; await load();
+  }
   async function vToggle(code) {
     const v = (vouchers || []).find(x => x.code === code); if (!v) return;
     const r = await sb.from("vouchers").update({ active: !v.active }).eq("code", code);
@@ -529,6 +535,7 @@
     on("#chForm", "submit", onChSave);
     on("#vKind", "change", e => { const f = e.currentTarget.value === "fixed"; $("#vFixed").hidden = !f; $("#vPlans").hidden = f; $("#vValW").hidden = f; });
     on("[data-vtoggle]", "click", e => vToggle(e.currentTarget.dataset.vtoggle));
+    on("[data-vdef]", "click", e => vDefault(e.currentTarget.dataset.vdef));
     on("#adLesson", "submit", onLesson);
     on("[data-lnew]", "click", e => openLesson(null, Number(e.currentTarget.dataset.lnew) || 1));
     on("[data-ledit]", "click", e => openLesson(Number(e.currentTarget.dataset.ledit)));
