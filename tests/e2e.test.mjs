@@ -493,6 +493,142 @@ test("máy chủ cũ chưa hỗ trợ 2 mã: báo rõ, không gửi cặp mã đ
   } finally { await b.close(); }
 });
 
+/* ---------- Giỏ hàng ---------- */
+const PRODS = [
+  { id: "doc-a", active: true, sort: 1, title_vi: "Cẩm nang A", title_en: "Guide A", price_vnd: 299000, price_usd: 12, category: "foundation", min_tier: null },
+  { id: "doc-b", active: true, sort: 2, title_vi: "Cẩm nang B", title_en: "Guide B", price_vnd: 599000, price_usd: 24, category: "foundation", min_tier: null },
+  { id: "doc-c", active: true, sort: 3, title_vi: "Cẩm nang C", title_en: "Guide C", price_vnd: 899000, price_usd: 30, category: "foundation", min_tier: null },
+];
+const CH = (over = {}) => ({ settings: { open: true, t1_reads: 5, t1_amount: 100000, t1_min: 500000, t2_reads: 20, t2_amount: 500000, t2_min: 6800000 }, login: true, reads: ["a", "b"], rewards: [], ...over });
+const cartDb = (extra = {}) => acDb(Object.assign({ products: PRODS, rpc: { academy_default_voucher: null, challenge_me: CH() } }, extra));
+const seedCart = (items) => ({ cart: items });
+async function cartPage(b, db, items, opts = {}) {
+  const p = await mockPage(b, db, Object.assign({ lang: "vi" }, opts));
+  await p.addInitScript(([it, rem]) => { if (it && localStorage.getItem("wc_cart_u1") === null) localStorage.setItem("wc_cart_u1", JSON.stringify(it.map(x => ({ tried: false, ...x })))); if (rem === false && localStorage.getItem("wc_cart_rem") === null) localStorage.setItem("wc_cart_rem", "0");  }, [items, opts.rem]);
+  await p.goto("http://site.test/account.html");
+  return p;
+}
+
+test("giỏ hàng: thêm tài liệu và gói, số lượng hiện trên nút, xoá được, gói chỉ có một", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await cartPage(b, cartDb(), null);
+    await p.waitForSelector("#mbCartB");
+    await p.locator('[data-cart="prod:doc-a"]').click();
+    assert.equal(await p.locator(".mb-cart-n").first().innerText(), "1");
+    await p.locator('[data-cart="prod:doc-b"]').click();
+    await p.locator("#mbCartB").click();
+    await p.waitForSelector("#mbCartD .mb-cd-l");
+    assert.match(await p.locator("#mbCartD").innerText(), /Cẩm nang A[\s\S]*299\.000 đ[\s\S]*Cẩm nang B[\s\S]*599\.000 đ/);
+    assert.equal(await p.locator(".mb-cd-t b").innerText(), "898.000 đ");
+    await p.locator('[data-crm="prod:doc-a"]').click();
+    assert.equal(await p.locator(".mb-cd-t b").innerText(), "599.000 đ");
+    await p.keyboard.press("Escape");
+    assert.equal(await p.locator("#mbCartD").isHidden(), true);
+    // gói: thêm 2 gói chỉ giữ gói sau
+    await p.locator('[data-sel="m3"]').first().click();
+    await p.locator('#mbCo [data-cart="m3"]').click();
+    await p.locator('[data-sel="y1"]').first().click();
+    await p.locator('#mbCo [data-cart="y1"]').click();
+    const raw = await p.evaluate(() => JSON.parse(localStorage.getItem("wc_cart_u1")).map(x => x.id));
+    assert.deepEqual(raw.filter(x => !x.startsWith("prod:")), ["y1"]);
+  } finally { await b.close(); }
+});
+
+test("giỏ hàng: bấm thanh toán rồi thoát giữa chừng thì món nằm lại trong giỏ và giỏ tự mở", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await cartPage(b, cartDb({ payOk: { amount: 299000 } }), null);
+    await p.waitForSelector('[data-pay="prod:doc-a"]');
+    await p.locator("#mbAck").check();
+    await p.locator('[data-pay="prod:doc-a"]').click();
+    await p.waitForSelector(".py-cancel");
+    assert.ok((await p.evaluate(() => localStorage.getItem("wc_cart_u1"))).includes("prod:doc-a"), "đơn tạo xong là vào giỏ");
+    await p.locator(".py-cancel").click();
+    await p.waitForSelector("#mbCartD .mb-cd-note");
+    assert.match(await p.locator(".mb-cd-note").innerText(), /chưa hoàn tất thanh toán/);
+    assert.match(await p.locator("#mbCartD").innerText(), /Cẩm nang A/);
+  } finally { await b.close(); }
+});
+
+test("giỏ hàng: mục đã sở hữu tự biến mất; tài liệu nằm trong gói đang chọn thì không tính tiền hai lần", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await cartPage(b, cartDb({ entitlements: [{ product_id: "doc-b", user_id: "u1", expires_at: null }] }), [{ id: "prod:doc-a", t: Date.now() }, { id: "prod:doc-b", t: Date.now() }, { id: "y1", t: Date.now() }]);
+    await p.locator("#mbCartB").click();
+    const tx = await p.locator("#mbCartD").innerText();
+    assert.ok(!/Cẩm nang B/.test(tx), "doc-b đã mua");
+    assert.match(tx, /Đã gồm trong gói/);
+    assert.equal(await p.locator(".mb-cd-t b").innerText(), "2.574.000 đ", "chỉ tính gói");
+    assert.equal(await p.locator("[data-cpay]").count(), 0, "có gói thì không bán lẻ tài liệu đã gồm");
+  } finally { await b.close(); }
+});
+
+test("giỏ hàng: nhắc mã thưởng 100K chưa dùng đúng dữ liệu thật; chỉ nhắc 1 lần mỗi ngày; đóng được", async () => {
+  const b = await chromium.launch();
+  try {
+    const rw = [{ tier: 1, code: "DOC100-AAAAAAA", amount: 100000, min_amount: 500000, expires_at: inDays(20), used: false }];
+    const db = cartDb({ rpc: { academy_default_voucher: null, challenge_me: CH({ rewards: rw }) } });
+    const p = await cartPage(b, db, [{ id: "y1", t: Date.now() - 36e5 }], { rem: false });
+    await p.waitForSelector("#mbCartT", { timeout: 6000 });
+    const tx = await p.locator("#mbCartT").innerText();
+    assert.match(tx, /mã giảm 100\.000 đ chưa dùng/);
+    await p.locator("#mbCartT [data-x]").click();
+    assert.equal(await p.locator("#mbCartT").count(), 0);
+    await p.reload(); await p.waitForSelector("#mbCartB"); await p.waitForTimeout(2200);
+    assert.equal(await p.locator("#mbCartT").count(), 0, "đã nhắc trong 24 giờ thì không nhắc lại");
+  } finally { await b.close(); }
+});
+
+test("giỏ hàng: mã thưởng đã dùng, hết hạn hoặc đơn dưới mức tối thiểu thì không bị nhắc; dùng mã thì áp vào thanh toán", async () => {
+  const b = await chromium.launch();
+  try {
+    const rw = [{ tier: 1, code: "USED-1", amount: 100000, min_amount: 500000, expires_at: inDays(20), used: true }, { tier: 2, code: "BIG-1", amount: 500000, min_amount: 6800000, expires_at: inDays(20), used: false }, { tier: 1, code: "OLD-1", amount: 100000, min_amount: 500000, expires_at: ago(24), used: false }];
+    const p = await cartPage(b, cartDb({ rpc: { academy_default_voucher: null, challenge_me: CH({ rewards: rw }) } }), [{ id: "m6", t: Date.now() }]);
+    await p.locator("#mbCartB").click();
+    await p.waitForSelector("#mbCartD .mb-cd-t");
+    await p.waitForTimeout(300);
+    assert.equal(await p.locator(".mb-cd-hint").count(), 0, "không có mã dùng được và đã nhận mốc 1: không gợi ý ảo");
+    await p.close();
+    const ok = [{ tier: 1, code: "DOC100-AAAAAAA", amount: 100000, min_amount: 500000, expires_at: inDays(5), used: false }];
+    const q = await cartPage(b, cartDb({ rpc: { academy_default_voucher: null, challenge_me: CH({ rewards: ok }) } }), [{ id: "m6", t: Date.now() }]);
+    await q.locator("#mbCartB").click();
+    await q.waitForSelector(".mb-cd-hint [data-ccode]");
+    await q.locator(".mb-cd-hint [data-ccode]").click();
+    await q.waitForSelector("#mbCo [data-vx]");
+    assert.equal(await q.locator("#mbCo").getAttribute("data-plan"), "m6");
+    assert.equal(await q.evaluate(() => window.__fn.filter(x => x[1].quote).pop()[1].vouchers[0]), "DOC100-AAAAAAA");
+  } finally { await b.close(); }
+});
+
+test("giỏ hàng: chưa đủ tài liệu thì gợi ý đọc thêm đúng số còn thiếu; không gợi ý khi không có gói trong giỏ", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await cartPage(b, cartDb(), [{ id: "y1", t: Date.now() }]);
+    await p.locator("#mbCartB").click();
+    await p.waitForSelector(".mb-cd-hint");
+    assert.match(await p.locator(".mb-cd-hint").innerText(), /Đọc thêm 3 tài liệu miễn phí để nhận mã giảm 100\.000 đ/);
+    await p.close();
+    const q = await cartPage(b, cartDb(), [{ id: "prod:doc-a", t: Date.now() }]);
+    await q.locator("#mbCartB").click(); await q.waitForSelector("#mbCartD .mb-cd-t"); await q.waitForTimeout(300);
+    assert.equal(await q.locator(".mb-cd-hint").count(), 0);
+  } finally { await b.close(); }
+});
+
+test("giỏ hàng: mua lẻ nhiều tài liệu đắt hơn gói thì nêu đúng số liệu; bản tiếng Anh không có giỏ hàng", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await cartPage(b, cartDb(), [{ id: "prod:doc-a", t: Date.now() }, { id: "prod:doc-b", t: Date.now() }, { id: "prod:doc-c", t: Date.now() }]);
+    await p.locator("#mbCartB").click();
+    await p.waitForSelector(".mb-cd-hint");
+    assert.match(await p.locator(".mb-cd-hint").innerText(), /Mua lẻ 3 tài liệu này hết 1\.797\.000 đ, cao hơn gói .*1\.014\.000 đ/);
+    await p.close();
+    const e = await cartPage(b, cartDb(), null, { lang: "en" });
+    await e.waitForSelector(".mb-dash");
+    assert.equal(await e.locator("#mbCartB").count(), 0);
+  } finally { await b.close(); }
+});
+
 test("điện thoại 375/390/430: trang Academy và khung thanh toán không tràn ngang", async () => {
   const b = await chromium.launch();
   try {

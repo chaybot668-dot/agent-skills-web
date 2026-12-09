@@ -43,6 +43,7 @@
     removeChannel() { },
     functions: { invoke: async (name, o) => { const body = (o && o.body) || {}; window.__fn = (window.__fn || []).concat([[name, body]]);
       if (body.quote) { const list = body.vouchers || [body.voucher], key = list.join("+"), r = (db.quotes || {})[key]; return r ? { data: Object.assign(list.length > 1 || r.stack ? { stack: true } : {}, r), error: null } : { data: { quote: {}, code: list[0], valid: false, reason: "invalid" }, error: null }; }
+      if (db.payOk && body.item) return { data: { checkoutUrl: "http://site.test/pay-stub", orderCode: 777, amount: db.payOk.amount, listAmount: db.payOk.amount, discount: 0, credit: 0, qrCode: "00020101021238570010A000000727", bin: "970422", accountNumber: "0123456789", accountName: "WISTONE", description: "WS777", expiresAt: Date.now() + 900000, label: "test" }, error: null };
       return { data: null, error: { context: { json: async () => ({ error: "test_stop" }) } } }; } },
     storage: { from() { return { createSignedUrl: async () => ({ data: null, error: { message: "mock" } }), upload: async () => ({ error: { message: "mock" } }) }; } },
   };
