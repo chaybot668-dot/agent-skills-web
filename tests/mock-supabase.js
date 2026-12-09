@@ -42,7 +42,7 @@
     channel(name) { const c = { name, subs: [], on(kind, f, cb) { c.subs.push({ f, cb }); return c; }, subscribe() { window.__ch.push(c); return c; } }; return c; },
     removeChannel() { },
     functions: { invoke: async (name, o) => { const body = (o && o.body) || {}; window.__fn = (window.__fn || []).concat([[name, body]]);
-      if (body.quote) { const r = (db.quotes || {})[body.voucher]; return r ? { data: r, error: null } : { data: { quote: {}, code: body.voucher, valid: false, reason: "invalid" }, error: null }; }
+      if (body.quote) { const list = body.vouchers || [body.voucher], key = list.join("+"), r = (db.quotes || {})[key]; return r ? { data: Object.assign(list.length > 1 || r.stack ? { stack: true } : {}, r), error: null } : { data: { quote: {}, code: list[0], valid: false, reason: "invalid" }, error: null }; }
       return { data: null, error: { context: { json: async () => ({ error: "test_stop" }) } } }; } },
     storage: { from() { return { createSignedUrl: async () => ({ data: null, error: { message: "mock" } }), upload: async () => ({ error: { message: "mock" } }) }; } },
   };

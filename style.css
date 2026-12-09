@@ -3119,3 +3119,8 @@ html[data-theme=light] .vc-hint b{filter:brightness(.72)}
 .lib-access li b{color:var(--heading);font:700 .8rem/1.2 var(--mono,var(--sans));letter-spacing:.08em;text-transform:uppercase}
 .lib-access li:first-child b{color:var(--accent-strong,var(--accent))}
 .lib-access-go{margin:10px 0 0}.lib-access-go a{color:var(--accent);font-weight:600}
+.mb-co-s .is-sum{border-top:1px dashed var(--line)}
+.mb-co-s .is-sum dt{color:var(--heading);font-weight:600}
+.mb-co-save{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:rgba(63,178,127,.12);border:1px solid rgba(63,178,127,.4);color:var(--heading);font-weight:600;font-size:.94rem}
+.mb-vch-chip{margin:0 8px 8px 0}
+.mb-vch-chip{flex-wrap:wrap;max-width:100%}.mb-vch-chip code{overflow-wrap:anywhere}
