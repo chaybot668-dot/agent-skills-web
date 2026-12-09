@@ -169,8 +169,9 @@
   Object.assign(T.en, {"ppWaiting": "PayPal is holding your payment for processing. Your access will open automatically once PayPal completes it. You do not need to pay again.", "ppDeclined": "PayPal declined the payment (order {c}). You have not been charged. Please try another payment method."});
   Object.assign(T.vi, {"vchAsk": "Có mã giảm giá?", "vchLabel": "Mã giảm giá", "vchPh": "Nhập mã giảm giá", "vchApply": "Áp dụng", "vchRemove": "Bỏ mã", "vchOff": "Mã giảm", "vchOk": "Đã áp dụng mã {c}. Giá mới hiện ở các gói được áp dụng.", "vchSome": "Mã {c} chỉ áp dụng cho một số gói, xem giá bên dưới.",
     "vch_invalid": "Mã không hợp lệ.", "vch_expired": "Mã đã hết hạn.", "vch_exhausted": "Mã đã hết lượt sử dụng.", "vch_user_limit": "Bạn đã dùng mã này rồi.", "vch_plan_not_allowed": "Mã này không áp dụng cho gói bạn chọn.", "vch_min_amount": "Đơn chưa đạt giá trị tối thiểu của mã.", "vch_too_many": "Bạn nhập sai quá nhiều lần. Vui lòng thử lại sau 10 phút.", "vch_empty": "Hãy nhập mã giảm giá.", "vch_net": "Chưa kiểm tra được mã. Vui lòng thử lại."});
-  Object.assign(T.vi, {"coEy": "Đơn hàng của bạn", "coDur": "Thời hạn {d} ngày, trả một lần, không tự gia hạn.", "coBase": "Giá gói", "coVc": "Mã {c}", "coTot": "Số tiền thanh toán", "coSrv": "Số tiền do máy chủ tính lại khi tạo mã QR. Nếu khác số trên, hệ thống dừng lại và không tạo thanh toán.", "coPay": "Thanh toán {p} bằng QR", "coAfter": "Quyền truy cập được mở tự động khi cổng payOS xác nhận đã nhận tiền. Trang sẽ tự cập nhật.", "coChange": "Đổi gói", "coPick": "Chọn gói này", "coPicked": "Đang chọn", "coNoVc": "Mã {c} không áp dụng cho gói này: {r}", "coKeep": "Bạn đã chọn {p}. Đăng nhập bằng Google để tiếp tục, gói bạn chọn được giữ nguyên.", "coOwned": "Bạn đã có gói này hoặc hạng cao hơn, nên không cần mua lại.", "coDefault": "ưu đãi mặc định", "vk_percent": "Giảm {v}%", "vk_amount": "Giảm {v}", "vk_fixed": "Giá ưu đãi cố định cho gói", "vk_other": "Mã giảm giá"});
+  Object.assign(T.vi, {"coEy": "Đơn hàng của bạn", "coDur": "Thời hạn {d} ngày, trả một lần, không tự gia hạn.", "coBase": "Giá gói", "coVc": "Mã {c}", "coTot": "Số tiền thanh toán", "coSrv": "Số tiền do máy chủ tính lại khi tạo mã QR. Nếu khác số trên, hệ thống dừng lại và không tạo thanh toán.", "coPay": "Thanh toán {p} bằng QR", "coAfter": "Quyền truy cập được mở tự động khi cổng payOS xác nhận đã nhận tiền. Trang sẽ tự cập nhật.", "coChange": "Đổi gói", "coPick": "Chọn gói này", "coPicked": "Đang chọn", "coNoVc": "Mã {c} không áp dụng cho gói này: {r}", "coKeep": "Bạn đã chọn {p}. Đăng nhập bằng Google để tiếp tục, gói bạn chọn được giữ nguyên.", "coOwned": "Bạn đã có gói này hoặc hạng cao hơn, nên không cần mua lại.", "coDefault": "ưu đãi mặc định", "vk_percent": "Giảm {v}%", "vk_amount": "Giảm {v}", "vk_fixed": "Giá ưu đãi cố định cho gói", "vk_other": "Mã giảm giá", "vk_own": "Mã thưởng của bạn", "vchAsk2": "Có mã thưởng từ Thử thách? Nhập để cộng dồn (tối đa 2 mã)", "vchLabelDef": "Ưu đãi mặc định", "vchLabelOwn": "Mã của bạn", "vch_stack_not_allowed": "Hai mã này không dùng chung được. Chỉ cộng dồn 1 mã ưu đãi chung với 1 mã thưởng của bạn từ Thử thách.", "vch_too_many_codes": "Chỉ dùng tối đa 2 mã.", "vch_max2": "Đã đủ 2 mã. Hãy bỏ một mã trước khi thêm mã khác.", "vch_dup": "Mã này đã được áp dụng.", "vch_stack_unsupported": "Hệ thống thanh toán chưa hỗ trợ dùng 2 mã cùng lúc. Bạn vẫn dùng được từng mã riêng.", "vch_stack_unavailable": "Chưa thể dùng 2 mã cùng lúc lúc này. Vui lòng thử lại sau hoặc dùng từng mã riêng.", "coSave": "Bạn tiết kiệm {d} ({p}%) so với giá gói", "coStep": "Mã {c}", "coDisc": "Tổng giảm"});
   Object.assign(T.en, {"coEy": "Your order", "coDur": "{d} days, paid once, no auto-renewal.", "coBase": "Plan price", "coVc": "Code {c}", "coTot": "Amount to pay", "coSrv": "The server recalculates this amount when it creates the QR code. If it differs, checkout stops and no payment is created.", "coPay": "Pay {p} by QR", "coAfter": "Access opens automatically once payOS confirms the payment. This page updates by itself.", "coChange": "Change plan", "coPick": "Choose this plan", "coPicked": "Selected", "coNoVc": "Code {c} does not apply to this plan: {r}", "coKeep": "You picked {p}. Sign in with Google to continue; your plan stays selected.", "coOwned": "You already hold this plan or a higher one, so there is nothing to buy again.", "coDefault": "default offer", "vk_percent": "{v}% off", "vk_amount": "{v} off", "vk_fixed": "Fixed offer price for the plan", "vk_other": "Discount code", "vchAsk": "Have a discount code?", "vchLabel": "Discount code", "vchPh": "Enter a discount code", "vchApply": "Apply", "vchRemove": "Remove", "vchOff": "Code", "vchOk": "Code {c} applied. New prices show on the eligible plans.", "vchSome": "Code {c} applies to some plans only; see the prices below.", "vch_invalid": "This code is not valid.", "vch_expired": "This code has expired.", "vch_exhausted": "This code has no uses left.", "vch_user_limit": "You have already used this code.", "vch_plan_not_allowed": "This code does not apply to the plan you picked.", "vch_min_amount": "The order is below this code's minimum amount.", "vch_too_many": "Too many wrong attempts. Please try again in 10 minutes.", "vch_empty": "Please enter a code.", "vch_net": "Could not check the code. Please try again."});
+  Object.assign(T.vi, {"cartBtn": "Giỏ hàng", "cartT": "Giỏ hàng của bạn", "cartEmpty": "Giỏ hàng đang trống. Bấm Thêm vào giỏ ở gói hoặc tài liệu bạn quan tâm. Nếu bạn bấm thanh toán rồi thoát giữa chừng, món đó cũng tự nằm lại trong giỏ.", "cartAdd": "Thêm vào giỏ", "cartIn": "Trong giỏ ✓", "cartAdded": "Đã thêm vào giỏ hàng.", "cartRm": "Xóa", "cartPlan": "Gói", "cartDoc": "Tài liệu", "cartCovered": "Đã gồm trong gói", "cartTotal": "Tổng giá niêm yết", "cartTotalNote": "Mã giảm giá (nếu có) và số tiền cuối cùng hiện ở bước thanh toán, do máy chủ tính. Mỗi lần thanh toán một mục.", "cartPayPlan": "Thanh toán gói · {p}", "cartPayDoc": "Thanh toán · {p}", "cartAband": "Bạn chưa hoàn tất thanh toán. Món này đã nằm trong giỏ hàng, bạn thanh toán lại bất cứ lúc nào.", "cartLater": "Thêm vào giỏ, thanh toán sau", "cartHintCode": "Bạn có mã giảm {a} chưa dùng (hạn {d}). Dùng cho gói trong giỏ.", "cartUseCode": "Dùng mã", "cartHintClaim": "Bạn đã đủ điều kiện nhận mã giảm {a}. Nhận ở mục Thử thách tri thức.", "cartClaim": "Nhận mã", "cartHintRead": "Đọc thêm {n} tài liệu miễn phí để nhận mã giảm {a} cho gói thành viên.", "cartReadGo": "Mở thư viện", "cartHintSum": "Mua lẻ {k} tài liệu này hết {s}, cao hơn gói {g} ({p}). Gói mở toàn bộ các tài liệu đó.", "cartSeePlans": "Xem gói", "cartGeneric": "Giỏ hàng của bạn còn {n} mục chưa thanh toán.", "cartOpen": "Xem giỏ hàng", "cartClose": "Đóng", "cartAckErr": "Hãy tích xác nhận điều khoản trước khi thanh toán."});
   const t = k => (T[lang()] || T.en)[k];
   const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => o[k]);
   const money = (vnd, usd) => {
@@ -242,8 +243,7 @@
   let spotTimer = 0, newPosts = 0;
   const ackText = () => esc(t("ackLabel")) + ` <a href="terms.html" target="_blank" rel="noopener">${esc(t("termsLink"))}</a>`;
   /* Giá nổi bật cho khách Việt: giá SAU mã ưu đãi (TUHAOVIETNAM tự gắn khi đăng nhập). Số này CHỈ để hiển thị, máy chủ vẫn tự tính giá khi thanh toán. Giữ khớp với mã trong schema-v17/v21. */
-  const VI_PROMO = { m3: 249000, m6: 568000, y1: 688000 };
-  const viFeat = () => { const f = featured(), q = vq(f.id); return q ? q.total : (vch.failed || !VI_PROMO[f.id]) ? priceNow(f).vi : VI_PROMO[f.id]; };
+  const viFeat = () => { const f = featured(), q = vq(f.id); return q ? q.total : priceNow(f).vi; };   // chỉ hiện giá sau mã khi MÁY CHỦ đã báo giá; không có số ưu đãi viết cứng ở trang
   const fprice = () => (lang() === "vi" ? vnd(viFeat()) : usd(enPrice(enOf("y1"))));
   const fday = () => (lang() === "vi" ? perDay(featured(), viFeat()) : fill(t("perDay"), { x: usd2(enPrice(enOf("y1")) / 365) }));
   const featured = () => PLANS.find(p => p.id === "y1") || PLANS[PLANS.length - 1];
@@ -423,7 +423,7 @@
   /* KHUNG THANH TOÁN 2 CỘT: trái là tóm tắt đơn (giá gói, mã, số tiền), phải là mã giảm giá, xác nhận và nút trả tiền.
      Mọi con số lấy từ bảng offer hoặc từ báo giá của máy chủ (create-payment, quote). Trang không tự tính giảm giá. */
   function vchType(code) {
-    const d = defVch && defVch.code === code && !defVch.legacy ? defVch : null; if (!d) return t("vk_other");
+    const d = defVch && defVch.code === code && !defVch.legacy ? defVch : null; if (!d) return defVch && defVch.code === code ? t("vk_other") + " · " + t("coDefault") : t("vk_own");
     const k = d.kind === "percent" ? fill(t("vk_percent"), { v: d.value }) : d.kind === "amount" ? fill(t("vk_amount"), { v: vnd(d.value) }) : d.kind === "fixed" ? t("vk_fixed") : t("vk_other");
     return k + " · " + t("coDefault");
   }
@@ -431,15 +431,19 @@
     if (mode !== "member" || !payOn() || lang() !== "vi" || !sel) return "";
     const pl = PLANS.find(p => p.id === sel); if (!pl || !viPlans().includes(pl) || !forMe(viPlans()).includes(pl)) return "";
     const base = priceNow(pl).vi, qa = vch.quote && vch.quote[pl.id], q = vq(pl.id), tot = q ? q.total : base;
-    const miss = vch.applied && qa && !q ? `<p class="mb-co-no" role="status">${esc(fill(t("coNoVc"), { c: vch.applied, r: t("vch_" + (qa.reason || "plan_not_allowed")) || t("vch_invalid") }))}</p>` : "";
+    const rj = (qa && qa.reasons) || {}, bad = vch.codes.filter(c => rj[c]);
+    const miss = bad.map(c => `<p class="mb-co-no" role="status">${esc(fill(t("coNoVc"), { c, r: t("vch_" + rj[c]) || t("vch_invalid") }))}</p>`).join("");
+    const steps = stepsOf(pl.id), saved = q ? q.discount : 0;
     return `<div class="mb-co" id="mbCo" data-plan="${pl.id}">
       <div class="mb-co-l"><p class="eyebrow">${esc(t("coEy"))}</p><h3 class="mb-co-h">${esc(t("pn" + pl.months))} <span class="mb-rank-chip" data-t="${pl.id}">${gem(pl.id, 14)}<span>${esc(rkName(pl.id))}</span></span></h3>
         <p class="mb-co-d">${esc(fill(t("coDur"), { d: pl.days }))}</p>
         <dl class="mb-co-s"><div><dt>${esc(t("coBase"))}</dt><dd data-co="base">${esc(vnd(q ? q.base : base))}</dd></div>
-        ${q ? `<div class="is-vc"><dt>${esc(fill(t("coVc"), { c: vch.applied }))}<small>${esc(vchType(vch.applied))}</small></dt><dd data-co="disc">−${esc(vnd(q.discount))}</dd></div>` : ""}
-        <div class="is-tot"><dt>${esc(t("coTot"))}</dt><dd data-co="total">${esc(vnd(tot))}</dd></div></dl>${miss}
+        ${steps.map((x, i) => `<div class="is-vc"><dt>${esc(fill(t("coVc"), { c: x.code }))}<small>${esc(vchType(x.code))}</small></dt><dd data-co="${steps.length > 1 ? "disc" + (i + 1) : "disc"}">−${esc(vnd(x.discount))}</dd></div>`).join("")}
+        ${steps.length > 1 ? `<div class="is-vc is-sum"><dt>${esc(t("coDisc"))}</dt><dd data-co="disc">−${esc(vnd(saved))}</dd></div>` : ""}
+        <div class="is-tot"><dt>${esc(t("coTot"))}</dt><dd data-co="total">${esc(vnd(tot))}</dd></div></dl>
+        ${saved > 0 ? `<p class="mb-co-save" data-co="save">${esc(fill(t("coSave"), { d: vnd(saved), p: Math.round(saved / (q.base || base) * 100) }))}</p>` : ""}${miss}
         <p class="mb-fine">${esc(t("coSrv"))}</p>
-        <button type="button" class="mb-co-x" id="mbCoX">${esc(t("coChange"))}</button></div>
+        <button type="button" class="mb-co-x" id="mbCoX">${esc(t("coChange"))}</button> <button type="button" class="mb-co-x" data-cart="${pl.id}">${esc(t("cartLater"))}</button></div>
       <div class="mb-co-r">${vchBox}${ackBox}<button type="button" class="btn btn-primary btn-lg mb-buy mb-co-pay" data-pay="${pl.id}">${esc(fill(t("coPay"), { p: vnd(tot) }))}</button><p class="mb-fine">${esc(t("coAfter"))}</p></div>
     </div>`;
   }
@@ -473,11 +477,11 @@
     ].map(([q, a2]) => `<details class="mb-q"><summary>${esc(q)}</summary><p>${esc(a2)}</p></details>`).join("");
     const ackBox = mode === "member" ? `<div class="mb-ack-w"><label class="mb-ack"><input type="checkbox" id="mbAck"${ack ? " checked" : ""}><span>${ackText()}</span></label><p class="mb-ack-err" role="alert" hidden>${esc(t("ackNeed"))}</p>${payErr ? `<p class="mb-err" id="mbPayErr" role="alert">${esc(payErr)}</p>` : ""}</div>` : "";
     const noPay = mode === "member" && !payOn() ? `<p class="mb-fine">${esc(t("payNote"))}</p>` : "";
-    const vchBox = mode === "member" && payOn() ? `<div class="mb-vch" id="mbVch">${vch.applied
-      ? `<span class="mb-vch-chip"><span>${esc(t("vchLabel"))}</span><code>${esc(vch.applied)}</code><button type="button" id="mbVchX">${esc(t("vchRemove"))}</button></span>`
-      : `<label class="mb-vch-t" id="mbVchT" for="mbVc">${esc(t("vchAsk"))}</label>
-         <form class="mb-vch-f" id="mbVchF" novalidate><input id="mbVc" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="${esc(t("vchPh"))}"><button type="submit" class="btn btn-ghost"${vch.busy ? " disabled" : ""}>${esc(t("vchApply"))}</button></form>`}
-      <p class="mb-vch-m${vch.kind ? " is-" + vch.kind : ""}" role="status" aria-live="polite">${esc(vch.msg)}</p>${vch.applied ? `<span class="vc-hint" data-vc-code="${esc(vch.applied)}"></span>` : ""}</div>` : "";
+    const chips = vch.codes.map(c => `<span class="mb-vch-chip"><span>${esc(defVch && defVch.code === c ? t("vchLabelDef") : t("vchLabelOwn"))}</span><code>${esc(c)}</code><button type="button" data-vx="${esc(c)}">${esc(t("vchRemove"))}</button></span>`).join("");
+    const vchBox = mode === "member" && payOn() ? `<div class="mb-vch" id="mbVch">${chips}${vch.codes.length < 2
+      ? `<label class="mb-vch-t" id="mbVchT" for="mbVc">${esc(t(vch.codes.length ? "vchAsk2" : "vchAsk"))}</label>
+         <form class="mb-vch-f" id="mbVchF" novalidate><input id="mbVc" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="${esc(t("vchPh"))}"><button type="submit" class="btn btn-ghost"${vch.busy ? " disabled" : ""}>${esc(t("vchApply"))}</button></form>` : ""}
+      <p class="mb-vch-m${vch.kind ? " is-" + vch.kind : ""}" role="status" aria-live="polite">${esc(vch.msg)}</p>${vch.codes.length ? `<span class="vc-hint" data-vc-code="${esc(vch.codes[vch.codes.length - 1])}"></span>` : ""}</div>` : "";
     if (mode === "member" && isUpg()) {   // đã là thành viên: chỉ hạng cao hơn (hoặc gia hạn khi sắp hết), bỏ phần thuyết phục dành cho khách mới
       const mine = forMe(plans); if (!mine.length) return "";
       const co = coPanel(mode, vchBox, ackBox);
@@ -556,7 +560,7 @@
       <div class="mb-card-b"><p class="mb-meta">${esc(catName(p.category))}${lvl ? " · " + esc(lvl) : ""}${p.pages ? " · " + esc(p.pages) + " " + esc(t(web ? "lessons" : "pages")) : ""}${web ? " · " + esc(t("webDoc")) : ""}</p>${p.min_tier ? `<p class="mb-rank-chip mb-only" data-t="${esc(p.min_tier)}">${gem(p.min_tier, 14)}<span>${esc(t("only_" + p.min_tier))}</span></p>` : ""}
         <h3>${esc(title)}</h3>${desc ? `<p class="mb-desc">${esc(desc)}</p>` : ""}
         ${has && own && own.expires_at ? `<p class="mb-meta">${esc(t("until"))} ${esc(fmtDate(own.expires_at))}</p>` : ""}
-        <div class="mb-card-a">${has || tl ? "" : `<span class="mb-price">${esc(money(p.price_vnd, p.price_usd))}</span>`}${action}</div>
+        <div class="mb-card-a">${has || tl ? "" : `<span class="mb-price">${esc(money(p.price_vnd, p.price_usd))}</span>`}${action}${cartOn() && !has && !p.sample && p.price_vnd > 0 ? (inCart("prod:" + p.id) ? `<button type="button" class="mb-cart-add is-in" data-cartopen>${esc(t("cartIn"))}</button>` : `<button type="button" class="mb-cart-add" data-cart="prod:${esc(p.id)}">${esc(t("cartAdd"))}</button>`) : ""}</div>
         ${has || p.sample || tl ? "" : `<p class="mb-nr">${esc(t("nr"))}</p>`}
         ${has || tl ? "" : `<a class="mb-xsell" href="#mbPlans">${esc(t("xsell"))} <b>${esc(fprice())}</b> <small>(${esc(fday())})</small></a>`}</div></article>`;
   }
@@ -603,7 +607,7 @@
       <h1 class="sr-only">${esc(t("eyebrow"))}</h1>
       <header class="mb-top">${spark}<div class="mb-who"><button type="button" class="mb-avb" id="acProf" title="${esc(t("editProf"))}">${window.WC && WC.profile ? WC.profile.avatarHtml({ display_name: WC.profile.name() || email, avatar_path: WC.profile.me && WC.profile.me.avatar_path, is_admin: isAdminUser, tier: tk === "admin" ? null : tk === "none" ? null : tk }, 56) : `<span class="mb-av" aria-hidden="true">${esc(initial)}</span>`}</button><div><p class="mb-hello">${esc(t("hello"))}${window.WC && WC.profile && WC.profile.name() ? ", <b class=\"pf-name " + (isAdminUser ? "rk-admin" : "") + "\">" + esc(WC.profile.name()) + "</b>" : ""}</p><p class="mb-mail">${esc(email)}</p><p class="mb-rank" data-t="${tk}">${gem(tk, 16)}<span>${esc(tk === "none" ? t("rkExplorer") : tk === "admin" ? t("rk_admin") : fill(t("rkMember"), { r: rkName(tk) }))}</span></p>${hasForum() ? `<p class="mb-rank mb-rank-sp">${CROWN}<span>${esc(t("spPill"))}</span></p>` : ""}<p class="mb-editw"><button type="button" class="mb-editp" id="acProf2">✎ ${esc(t("editProf"))}</button></p></div></div>
         <div class="mb-stats"><div><b>${hasAll() ? all.filter(p => !tierLockedDoc(p)).length : mine.length}</b><span>${esc(t("unlocked"))}</span></div><div><b>${hasAll() ? all.filter(tierLockedDoc).length : Math.max(0, all.length - mine.length)}</b><span>${esc(t("locked"))}</span></div><div><b class="mb-rk-name">${esc(rkName(tk))}</b><span>${esc(t("yourPlan"))}</span></div></div>
-        <div class="mb-top-a"><a class="btn btn-primary btn-sm" href="learn.html">${esc(t("goBtn"))} →</a>${isAdminUser ? `<a class="btn btn-ghost btn-sm" href="admin.html#lessons">${esc(t("adminLessons"))}</a>` : ""}</div></header>
+        <div class="mb-top-a">${cartOn() ? `<button type="button" class="btn btn-ghost btn-sm mb-cart-b" id="mbCartB" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 4h2l2.2 10.2a1 1 0 001 .8h8.6a1 1 0 001-.8L19 8H6.2M9 19.5a1 1 0 100 .01M17 19.5a1 1 0 100 .01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> ${esc(t("cartBtn"))} <b class="mb-cart-n"${cartList().length ? "" : " hidden"}>${cartList().length}</b></button>` : ""}<a class="btn btn-primary btn-sm" href="learn.html">${esc(t("goBtn"))} →</a>${isAdminUser ? `<a class="btn btn-ghost btn-sm" href="admin.html#lessons">${esc(t("adminLessons"))}</a>` : ""}</div></header>
       ${payBanner ? `<div class="mb-pay-b is-${payBanner.k}" role="status">${esc(fill(t(payBanner.k), { c: payBanner.c }))}</div>` : ""}
       ${taggedBox()}
       ${err ? `<p class="mb-err" role="alert">${esc(err)}</p>` : ""}
@@ -643,16 +647,27 @@
     $$(".mb-buy", root).forEach(a => a.classList.toggle("is-locked", !ack));
     const ak = $("#mbAck"); if (ak) ak.addEventListener("change", () => { ack = ak.checked; $$(".mb-buy", root).forEach(a => a.classList.toggle("is-locked", !ack)); const m = $(".mb-ack-err", root); if (m) m.hidden = true; if (ack) spotlightBest(); });
     const vcUrl = (new URLSearchParams(location.search).get("vc") || (readIntent() || {}).vc || "").trim();   // mã từ thử thách ("Dùng ngay") hoặc giữ lại qua bước đăng nhập
-    if (session && payOn() && vcUrl && !vch.vcDone && !vch.applied) { vch.vcDone = true; vch.auto = true; applyVoucher(vcUrl); }
-    else if (session && lang() === "vi" && payOn() && !vch.auto && !vch.applied && defVch && defVch.code) { vch.auto = true; applyVoucher(defVch.code, true); }   // mã mặc định do quản trị chọn (máy chủ kiểm tra; im lặng nếu không hợp lệ)
+    if (session && lang() === "vi" && payOn() && !vch.auto && !vch.codes.length) {   // mã mặc định + mã từ liên kết Thử thách (nếu có), một lần mỗi lần mở trang
+      const dc = defVch && defVch.code ? cleanCode(defVch.code) : "", vcc = cleanCode(vcUrl);
+      if (dc || vcc) { vch.auto = true; vch.vcDone = true; initVouchers(dc, vcc); }
+    } else if (session && payOn() && vcUrl && !vch.vcDone && !vch.codes.length) { vch.vcDone = true; vch.auto = true; applyVoucher(vcUrl); }   // mã mặc định do quản trị chọn (máy chủ kiểm tra; im lặng nếu không hợp lệ)
     $$(".js-google[data-plan]", root).forEach(b => b.addEventListener("click", () => saveIntent({ plan: b.dataset.plan }), { capture: true }));
+    const cb = $("#mbCartB"); if (cb) cb.addEventListener("click", () => openCart());
+    $$("[data-cart]", root).forEach(b => b.addEventListener("click", () => { cartAdd(b.dataset.cart); cartFlash(t("cartAdded")); paint(); }));
+    $$("[data-cartopen]", root).forEach(b => b.addEventListener("click", () => openCart()));
     $$("[data-sel]", root).forEach(b => b.addEventListener("click", () => { sel = b.dataset.sel; saveIntent({ plan: sel }); paint(); const co = $("#mbCo"); if (co) co.scrollIntoView({ block: "start", behavior: "smooth" }); }));
     const cx = $("#mbCoX"); if (cx) cx.addEventListener("click", () => { sel = null; saveIntent({ plan: "" }); paint(); const pp = $(".mb-up-plans", root); if (pp) pp.scrollIntoView({ block: "start", behavior: "smooth" }); });
     if (vch.focusCo) { vch.focusCo = false; const co = $("#mbCo") || $(`.mb-up-plan.is-sel`, root); if (co) setTimeout(() => { const c2 = $("#mbCo") || $(".mb-up-plan.is-sel", root); if (c2) c2.scrollIntoView({ block: "start" }); }, 400); }
     tick(); if (!tickTimer && $$(".mb-count", root).length) tickTimer = setInterval(tick, 1000);
     const vt = $("#mbVchT"); if (vt) vt.addEventListener("click", () => { vch.open = !vch.open; const f = $("#mbVchF"); f.hidden = !vch.open; vt.setAttribute("aria-expanded", String(vch.open)); if (vch.open) $("#mbVc").focus(); });
     const vf = $("#mbVchF"); if (vf) vf.addEventListener("submit", e => { e.preventDefault(); if (!vch.busy) applyVoucher($("#mbVc").value); });
-    const vx = $("#mbVchX"); if (vx) vx.addEventListener("click", () => { clearVoucher(""); vch.open = false; paint(); });
+    $$("[data-vx]", root).forEach(b => b.addEventListener("click", async () => {
+      const rest = vch.codes.filter(c => c !== b.dataset.vx); vch.msg = ""; vch.kind = ""; vch.open = false;
+      if (!rest.length) { clearVoucher(""); paint(); return; }
+      vch.busy = true; const r = await quoteCodes(rest); vch.busy = false;   // còn 1 mã: hỏi lại máy chủ để giá luôn đúng
+      if (r.ok) setCodes(r.codes, r.quote); else clearVoucher("");
+      paint();
+    }));
     if (vch.refocus) { vch.refocus = false; const vi = $("#mbVc"); if (vi) { vi.focus(); } }
     runNums();
     const q = $("#mbQ"); if (q) { q.addEventListener("input", () => { fQ = q.value; paintGrid(); }); if (keepQ) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }
@@ -671,33 +686,161 @@
   /* Mã mặc định: quản trị chọn trong trang quản trị (SQL v37, hàm academy_default_voucher). Trang không biết trước mã hay mức giảm.
      Chỉ khi máy chủ CHƯA có hàm v37 mới dùng lại mã đang tự gắn trước đây, để không đổi hành vi trước khi chạy SQL; mức giảm vẫn do máy chủ quyết định. */
   let defVch = null;
-  const vch = { failed: false, auto: false, open: false, applied: "", quote: null, msg: "", kind: "", busy: false, refocus: false };
+  const vch = { failed: false, auto: false, open: false, applied: "", codes: [], quote: null, msg: "", kind: "", busy: false, refocus: false };
   const vq = id => { const q = vch.quote && vch.quote[id]; return q && q.discount > 0 ? q : null; };
   const curVnd = pl => { const q = vq(pl.id); return q ? q.total : priceNow(pl).vi; };
-  function clearVoucher(msg) { vch.applied = ""; vch.quote = null; vch.msg = msg || ""; vch.kind = msg ? "bad" : ""; }
-  async function applyVoucher(raw, silent) {
-    const code = String(raw || "").toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 32);
-    if (!silent) { vch.open = true; vch.refocus = true; }
-    if (!code) { clearVoucher(t("vch_empty")); paint(); return; }
-    vch.busy = true;
+  const cleanCode = raw => String(raw || "").toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 32);
+  const payCodes = id => { const q = vch.quote && vch.quote[id], rj = (q && q.reasons) || {}; return vch.codes.filter(c => !rj[c]); };   // mã thực sự áp dụng cho gói này (theo báo giá của máy chủ)
+  const stepsOf = id => { const q = vq(id); if (!q) return []; if (q.steps && q.steps.length) return q.steps; const c = payCodes(id)[0]; return c ? [{ code: c, discount: q.discount, total: q.total }] : []; };
+  function clearVoucher(msg) { vch.codes = []; vch.applied = ""; vch.quote = null; vch.msg = msg || ""; vch.kind = msg ? "bad" : ""; }
+  const setCodes = (codes, quote) => { vch.codes = codes; vch.applied = codes[0] || ""; vch.quote = quote; };
+  /* Hỏi máy chủ giá của danh sách mã (tối đa 2). Trả về { ok, reason }. Máy chủ quyết định mọi thứ; trang chỉ hiển thị. */
+  async function quoteCodes(list) {
     try {
-      const { data, error } = await sb.functions.invoke(PAYMENTS.fn, { body: { quote: true, items: viPlans().map(p => p.id), voucher: code } });
-      if (error || !data || !data.quote) throw new Error("net");
-      if (!data.valid) { if (silent) { vch.busy = false; vch.failed = true; return; } clearVoucher(t("vch_" + (data.reason || "invalid")) || t("vch_invalid")); }
-      else {
-        vch.applied = code; vch.quote = data.quote; vch.kind = "ok";
-        const n = Object.values(data.quote).filter(x => x && x.discount > 0).length;
-        vch.msg = fill(t(n < viPlans().length ? "vchSome" : "vchOk"), { c: code });
+      const { data, error } = await sb.functions.invoke(PAYMENTS.fn, { body: { quote: true, items: viPlans().map(p => p.id), voucher: list[0], vouchers: list } });
+      if (error || !data || !data.quote) return { ok: false, reason: "net" };
+      if (list.length > 1 && !data.stack) return { ok: false, reason: "stack_unsupported" };
+      if (!data.valid) return { ok: false, reason: data.reason || "invalid" };
+      const used = list.filter(c => (data.codes || [c]).includes(c));
+      return { ok: true, codes: used.length ? used : list, quote: data.quote, rejected: data.rejected || {} };
+    } catch (e) { return { ok: false, reason: "net" }; }
+  }
+  async function applyVoucher(raw, silent) {
+    const code = cleanCode(raw);
+    if (!silent) { vch.open = true; vch.refocus = true; }
+    if (!code) { vch.msg = t("vch_empty"); vch.kind = "bad"; paint(); return; }
+    if (vch.codes.includes(code)) { vch.msg = t("vch_dup"); vch.kind = "bad"; paint(); return; }
+    if (vch.codes.length >= 2) { vch.msg = t("vch_max2"); vch.kind = "bad"; paint(); return; }
+    vch.busy = true;
+    const r = await quoteCodes([...vch.codes, code]);
+    vch.busy = false;
+    if (!r.ok) { if (silent) { vch.failed = true; return; } vch.msg = t("vch_" + r.reason) || t("vch_invalid"); vch.kind = "bad"; paint(); return; }
+    setCodes(r.codes, r.quote); vch.kind = "ok";
+    const n = Object.values(r.quote).filter(x => x && x.discount > 0).length;
+    vch.msg = r.codes.length > 1 ? fill(t("vchOk"), { c: r.codes.join(" + ") }) : fill(t(n < viPlans().length ? "vchSome" : "vchOk"), { c: r.codes[0] });
+    paint();
+  }
+  /* Lúc mở trang: gắn mã mặc định (do quản trị chọn) và mã đến từ liên kết "Dùng ngay" của Thử thách, cộng dồn nếu máy chủ cho phép */
+  async function initVouchers(def, vc) {
+    vch.busy = true;
+    let r = null;
+    if (def && vc && def !== vc) { r = await quoteCodes([def, vc]); if (r.ok) { setCodes(r.codes, r.quote); vch.kind = "ok"; vch.msg = fill(t("vchOk"), { c: r.codes.join(" + ") }); vch.busy = false; paint(); return; } }
+    if (def) { const d = await quoteCodes([def]); if (d.ok) setCodes(d.codes, d.quote); else vch.failed = true; }
+    vch.busy = false;
+    if (vc && !vch.codes.includes(vc)) { await applyVoucher(vc); return; }   // báo lý do nếu mã từ Thử thách không dùng được
+    paint();
+  }
+  /* ---------- GIỎ HÀNG (chỉ thanh toán VND). Chỉ lưu mã mặt hàng trong máy; giá, tên và quyền sở hữu luôn đọc lại từ hệ thống. ---------- */
+  const CART_K = "wc_cart", CART_TTL = 30 * 864e5, REM_K = "wc_cart_rem";
+  let cartOpen = false, cartNote = "", cartErr = "", chData = null, chBusy = false, cartFlashT = 0, cartLast = null;
+  const cartKey = () => CART_K + (session ? "_" + String(session.user.id).slice(0, 8) : "");
+  const cartOn = () => !!session && lang() === "vi" && payOn();
+  function cartRaw() { try { const a = JSON.parse(localStorage.getItem(cartKey()) || "[]"); return Array.isArray(a) ? a.filter(x => x && typeof x.id === "string" && Date.now() - x.t < CART_TTL) : []; } catch (e) { return []; } }
+  function cartSave(a) { try { localStorage.setItem(cartKey(), JSON.stringify(a.slice(0, 20))); } catch (e) { } }
+  const inCart = id => cartRaw().some(x => x.id === id);
+  function cartList() {
+    if (!cartOn()) return [];
+    const raw = cartRaw(), out = [], pi = raw.find(x => PLAN_IDS.includes(x.id));
+    const pl = pi && viPlans().find(q => q.id === pi.id), plOK = !!pl && forMe(viPlans()).includes(pl);
+    raw.forEach(x => {
+      if (PLAN_IDS.includes(x.id)) { if (x === pi && plOK) out.push({ id: x.id, kind: "plan", t: x.t, name: t("pn" + pl.months) + " · " + rkName(pl.id), price: priceNow(pl).vi, pl }); return; }
+      if (x.id.startsWith("prod:")) { const p = products.find(q => q.id === x.id.slice(5)); if (p && !p.sample && !canRead(p) && p.price_vnd > 0) out.push({ id: x.id, kind: "doc", t: x.t, name: p.title_vi, price: p.price_vnd, p }); }
+    });
+    out.forEach(it => { if (it.kind === "doc" && plOK && (RANK[it.p.min_tier] || 0) <= RANK[pl.id]) it.covered = true; });
+    return out;
+  }
+  function cartClean() { if (!cartOn() || !products.length) return; const ok = cartList().map(x => x.id), raw = cartRaw(); if (raw.some(x => !ok.includes(x.id))) cartSave(raw.filter(x => ok.includes(x.id))); }
+  function cartSync() { const n = cartList().length; $$(".mb-cart-n").forEach(e => { e.textContent = n; e.hidden = !n; }); if (cartOpen) drawCart(); }
+  function cartFlash(msg) {
+    let f = $("#mbCartF"); if (!f) { f = document.createElement("div"); f.id = "mbCartF"; f.className = "mb-cart-flash"; f.setAttribute("role", "status"); document.body.appendChild(f); }
+    f.textContent = msg; f.classList.add("is-on"); clearTimeout(cartFlashT); cartFlashT = setTimeout(() => f.classList.remove("is-on"), 2200);
+  }
+  function cartAdd(id, o) {
+    if (!cartOn()) return;
+    const old = cartRaw(), ex = old.find(x => x.id === id), a = old.filter(x => x.id !== id && !(PLAN_IDS.includes(id) && PLAN_IDS.includes(x.id)));
+    a.push({ id, t: ex ? ex.t : Date.now(), tried: !!(o && o.tried) || !!(ex && ex.tried) }); cartSave(a); cartSync();
+  }
+  function cartRemove(id) { cartSave(cartRaw().filter(x => x.id !== id)); cartSync(); }
+  async function loadCh() {
+    if (chData || chBusy || !session) return; chBusy = true;
+    try { const r = await sb.rpc("challenge_me"); chData = r && !r.error && r.data && r.data.settings ? r.data : { none: true }; } catch (e) { chData = { none: true }; }
+    chBusy = false; if (cartOpen) drawCart();
+  }
+  /* Gợi ý theo dữ liệu THẬT của tài khoản (Thử thách tri thức, giá hiện hành); không có dữ liệu thì không gợi ý, không bao giờ dựng ưu đãi hay hạn chót giả. */
+  function smartHint(list) {
+    const plan = list.find(x => x.kind === "plan"), docs = list.filter(x => x.kind === "doc" && !x.covered);
+    const d = chData && !chData.none ? chData : null;
+    if (plan && d) {
+      const S = d.settings || {}, rw = d.rewards || [], now = Date.now();
+      const r = rw.find(x => !x.used && (!x.expires_at || new Date(x.expires_at).getTime() > now) && plan.price >= (x.min_amount || 0) && !vch.codes.includes(x.code));
+      if (r) return { k: "code", code: r.code, text: fill(t("cartHintCode"), { a: vnd(r.amount), d: r.expires_at ? fmtDate(r.expires_at) : "" }), btn: t("cartUseCode") };
+      if (S.open && !rw.some(x => x.tier === 1)) {
+        const n = (d.reads || []).length, need = Number(S.t1_reads) || 0;
+        if (need > 0 && n >= need) return { k: "claim", text: fill(t("cartHintClaim"), { a: vnd(S.t1_amount) }), btn: t("cartClaim") };
+        if (need > n) return { k: "read", text: fill(t("cartHintRead"), { n: need - n, a: vnd(S.t1_amount) }), btn: t("cartReadGo") };
       }
-    } catch (e) { if (silent) { vch.busy = false; vch.failed = true; return; } clearVoucher(t("vch_net")); }
-    vch.busy = false; paint();
+    }
+    if (!plan && docs.length >= 2) {
+      const sum = docs.reduce((q, x) => q + x.price, 0);
+      const g = forMe(viPlans()).filter(pl => docs.every(x => (RANK[x.p.min_tier] || 0) <= RANK[pl.id])).sort((a, b) => priceNow(a).vi - priceNow(b).vi)[0];
+      if (g && sum > priceNow(g).vi) return { k: "plans", text: fill(t("cartHintSum"), { k: docs.length, s: vnd(sum), g: t("pn" + g.months), p: vnd(priceNow(g).vi) }), btn: t("cartSeePlans") };
+    }
+    return null;
+  }
+  function drawCart() {
+    let d = $("#mbCartD"); if (!d) { d = document.createElement("div"); d.id = "mbCartD"; d.className = "mb-cd"; document.body.appendChild(d); d.addEventListener("click", cartClick); document.addEventListener("keydown", e => { if (e.key === "Escape" && cartOpen) closeCart(); }); d.addEventListener("change", e => { if (e.target.id === "mbCartAck") { ack = e.target.checked; cartErr = ""; $$(".mb-buy", root).forEach(a => a.classList.toggle("is-locked", !ack)); drawCart(); } }); }
+    d.hidden = !cartOpen; if (!cartOpen) { document.body.classList.remove("mb-cd-lock"); return; }
+    document.body.classList.add("mb-cd-lock");
+    const list = cartList(), pay = list.filter(x => !x.covered), total = pay.reduce((q, x) => q + x.price, 0), hint = smartHint(list), hasPlan = list.some(x => x.kind === "plan");
+    const rows = list.map(x => `<li class="mb-cd-i${x.covered ? " is-cov" : ""}"><div><span class="mb-cd-k">${esc(t(x.kind === "plan" ? "cartPlan" : "cartDoc"))}</span><b>${esc(x.name)}</b>${x.covered ? `<small>${esc(t("cartCovered"))}</small>` : ""}</div><div class="mb-cd-r"><span class="mb-cd-pr">${x.covered ? "" : esc(vnd(x.price))}</span>${x.kind === "doc" && !x.covered && !hasPlan ? `<button type="button" class="btn btn-ghost btn-sm" data-cpay="${esc(x.id)}">${esc(fill(t("cartPayDoc"), { p: vnd(x.price) }))}</button>` : ""}<button type="button" class="mb-cd-x" data-crm="${esc(x.id)}" aria-label="${esc(t("cartRm"))}: ${esc(x.name)}">${esc(t("cartRm"))}</button></div></li>`).join("");
+    const plan = list.find(x => x.kind === "plan");
+    d.innerHTML = `<div class="mb-cd-bg" data-cclose></div><aside class="mb-cd-p" role="dialog" aria-modal="true" aria-labelledby="mbCdT" tabindex="-1">
+      <header><h2 id="mbCdT">${esc(t("cartT"))}</h2><button type="button" class="mb-cd-c" data-cclose aria-label="${esc(t("cartClose"))}">×</button></header>
+      <div class="mb-cd-b">${cartNote ? `<p class="mb-cd-note" role="status">${esc(cartNote)}</p>` : ""}
+      ${list.length ? `<ul class="mb-cd-l">${rows}</ul>${hint ? `<div class="mb-cd-hint"><p>${esc(hint.text)}</p><button type="button" class="btn btn-ghost btn-sm" data-chint="${hint.k}"${hint.code ? ` data-ccode="${esc(hint.code)}"` : ""}>${esc(hint.btn)}</button></div>` : ""}
+        <div class="mb-cd-t"><span>${esc(t("cartTotal"))}</span><b>${esc(vnd(total))}</b></div><p class="mb-fine">${esc(t("cartTotalNote"))}</p>
+        <label class="mb-ack mb-cd-ack"><input type="checkbox" id="mbCartAck"${ack ? " checked" : ""}><span>${ackText()}</span></label>${cartErr ? `<p class="mb-err" role="alert">${esc(cartErr)}</p>` : ""}
+        ${plan ? `<button type="button" class="btn btn-primary btn-lg mb-cd-go" data-cplan="${esc(plan.id)}">${esc(fill(t("cartPayPlan"), { p: vnd(plan.price) }))}</button>` : ""}`
+        : `<p class="mb-empty">${esc(t("cartEmpty"))}</p><a class="btn btn-primary" href="#mbPlans" data-cclose>${esc(t("cartSeePlans"))}</a>`}</div></aside>`;
+    const pnl = d.querySelector(".mb-cd-p"); if (pnl && cartLast !== cartOpen) { pnl.focus(); }
+    cartLast = cartOpen;
+  }
+  function openCart(note) { if (!cartOn()) return; cartOpen = true; cartNote = note || ""; cartErr = ""; cartLast = null; drawCart(); loadCh(); const tt = $("#mbCartT"); if (tt) tt.remove(); }
+  function closeCart() { cartOpen = false; cartNote = ""; drawCart(); const b = $("#mbCartB"); if (b) b.focus(); }
+  function cartClick(e) {
+    const g = sel2 => e.target.closest(sel2);
+    if (g("[data-cclose]")) { closeCart(); return; }
+    const rm = g("[data-crm]"); if (rm) { cartRemove(rm.dataset.crm); return; }
+    const pl = g("[data-cplan]"); if (pl) { if (!ack) { cartErr = t("cartAckErr"); drawCart(); return; } closeCart(); sel = pl.dataset.cplan; saveIntent({ plan: sel }); vch.focusCo = true; paint(); return; }
+    const dp = g("[data-cpay]"); if (dp) { if (!ack) { cartErr = t("cartAckErr"); drawCart(); return; } const id = dp.dataset.cpay; closeCart(); startPay({ dataset: { pay: id }, closest: () => null, textContent: "", disabled: false }); return; }
+    const h = g("[data-chint]"); if (h) {
+      const k = h.dataset.chint;
+      if (k === "code") { const pi = cartList().find(x => x.kind === "plan"); closeCart(); if (pi) { sel = pi.id; saveIntent({ plan: sel }); vch.focusCo = true; paint(); } applyVoucher(h.dataset.ccode); }
+      else if (k === "claim") { closeCart(); const c = document.getElementById("challenge"); if (c) c.scrollIntoView({ block: "start", behavior: "smooth" }); }
+      else if (k === "read") location.href = "library.html";
+      else { closeCart(); const pp = $("#mbPlans"); if (pp) pp.scrollIntoView({ block: "start", behavior: "smooth" }); }
+    }
+  }
+  /* Nhắc nhẹ, tối đa 1 lần mỗi 24 giờ và chỉ khi có mục nằm trong giỏ trên 10 phút. Có thể đóng; không chặn thao tác; không đếm ngược hay khan hiếm giả. */
+  async function cartRemind() {
+    if (!cartOn() || cartOpen || $("#mbCartT")) return;
+    const list = cartList(); if (!list.length) return;
+    try { if (Date.now() - Number(localStorage.getItem(REM_K) || 0) < 864e5) return; } catch (e) { return; }
+    if (!list.some(x => Date.now() - x.t > 6e5)) return;
+    await loadCh(); if (!cartOn() || cartOpen || !cartList().length) return;
+    const hint = smartHint(cartList());
+    try { localStorage.setItem(REM_K, String(Date.now())); } catch (e) { }
+    const el = document.createElement("div"); el.id = "mbCartT"; el.className = "mb-cart-toast"; el.setAttribute("role", "status");
+    el.innerHTML = `<p>${esc(hint ? hint.text : fill(t("cartGeneric"), { n: cartList().length }))}</p><div><button type="button" class="btn btn-primary btn-sm" data-o>${esc(t("cartOpen"))}</button><button type="button" class="mb-cd-c" data-x aria-label="${esc(t("cartClose"))}">×</button></div>`;
+    el.addEventListener("click", e => { if (e.target.closest("[data-o]")) openCart(); else if (e.target.closest("[data-x]")) el.remove(); });
+    document.body.appendChild(el); setTimeout(() => { if (el.isConnected) el.remove(); }, 30000);
   }
   async function startPay(btn) {
     if (paying) return; paying = true; payErr = ""; err = ""; payFrom = btn.closest(".mb-up-plan") ? "plan" : "card";
     const old = btn.textContent; btn.disabled = true; btn.textContent = t("creating");
     try {
       if (window.WC && WC.refClaim) await WC.refClaim(sb);
-      const { data, error } = await sb.functions.invoke(PAYMENTS.fn, { body: { item: btn.dataset.pay, voucher: vch.applied || undefined } });
+      const { data, error } = await sb.functions.invoke(PAYMENTS.fn, { body: (() => { const cs = payCodes(btn.dataset.pay); return cs.length ? { item: btn.dataset.pay, voucher: cs[0], vouchers: cs } : { item: btn.dataset.pay }; })() });
       if (error || !data || !data.checkoutUrl) {
         let code = "", detail = ""; try { const jb = await ((error && error.context) || {}).json(); code = jb.error || ""; detail = jb.detail ? String(jb.detail).slice(0, 120) : (jb.reason ? String(jb.reason).slice(0, 40) : ""); } catch (e2) { }
         const ex = new Error(code || "x"); ex.detail = detail; throw ex;
@@ -705,9 +848,10 @@
       const it = btn.dataset.pay, plan = PLANS.find(p => p.id === it), prod = it.startsWith("prod:") ? products.find(p => p.id === it.slice(5)) : null;
       const expected = plan ? curVnd(plan) : (prod ? prod.price_vnd : null);
       if (expected != null && Number(data.amount) !== Number(expected)) throw new Error("price_mismatch");   // máy chủ và trang lệch giá: KHÔNG chuyển sang trả tiền
+      cartAdd(it, { tried: true });   // đã tạo đơn: món này nằm trong giỏ cho tới khi trả tiền xong (thoát giữa chừng thì vẫn còn)
       if (window.WC && WC.pay && data.qrCode) {   // giao diện QR của chúng ta; không có QR thì chuyển sang trang payOS như cũ (không bao giờ giả lập thành công)
         const b = btn; b.disabled = false; b.textContent = old; paying = false;
-        WC.pay.open({ data, sb, lang, onPaid: async () => { dropIntent(); sel = null; await new Promise(r => setTimeout(r, 900)); await load(); payBanner = { k: "payOk", c: "" }; clearVoucher(""); paint(); }, onRetry: () => { const again = $(`.mb-buy[data-pay="${CSS.escape(it)}"]`, root); if (again) startPay(again); } });
+        WC.pay.open({ data, sb, lang, onClose: r => { if (r === "cancel" && cartList().some(x => x.id === it)) openCart(t("cartAband")); }, onPaid: async () => { cartRemove(it); dropIntent(); sel = null; await new Promise(r => setTimeout(r, 900)); await load(); payBanner = { k: "payOk", c: "" }; clearVoucher(""); paint(); }, onRetry: () => { const again = $(`.mb-buy[data-pay="${CSS.escape(it)}"]`, root); if (again) startPay(again); } });
         return;
       }
       location.href = data.checkoutUrl;           // sang trang thanh toán của payOS; sau khi trả tiền payOS đưa khách về account.html?order=...
@@ -881,7 +1025,7 @@
         if (pl && forMe(pool).includes(pl)) { sel = it.plan; vch.focusCo = true; } else if (pl) { payBanner = { k: "coOwned", c: "" }; saveIntent({ plan: "" }); }
       }
     }
-    state = "ready"; paint();
+    state = "ready"; cartClean(); paint(); setTimeout(cartRemind, 1500);
     if (!deepDone && /^#doc-[\w-]+$/.test(location.hash)) {   // liên kết từ trang Academy: account.html#doc-<mã>
       deepDone = true; const el = document.getElementById(location.hash.slice(1));
       if (el) setTimeout(() => { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("is-flash"); setTimeout(() => el.classList.remove("is-flash"), 1800); }, 300);
@@ -970,7 +1114,7 @@
   load().then(() => {
     const q = new URLSearchParams(location.search), oc = q.get("order"), cx = q.get("cancel") || q.get("pp_cancel"), pc = q.get("pp"), pt = q.get("token");
     if (oc || cx || pc) { try { history.replaceState(null, "", location.pathname); } catch (e) { } }
-    if (session && cx) { payBanner = { k: "payCancel", c: "" }; paint(); }
+    if (session && cx) { payBanner = { k: "payCancel", c: "" }; paint(); if (cartList().length) openCart(t("cartAband")); }
     else if (session && /^\d{6,20}$/.test(oc || "")) pollOrder(+oc);
     else if (session && /^\d{6,20}$/.test(pc || "") && /^[A-Z0-9]{5,36}$/.test(pt || "")) captureOrder(+pc, pt).then(syncPP);
     else syncPP();

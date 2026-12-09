@@ -356,3 +356,5 @@ body:has(.lp) #toTop{display:none!important}   /* trang giới thiệu đã có 
 html[data-theme=light] .lp-acc,html[data-theme=light] .lp-s5{background:#fff;border-color:rgba(0,0,0,.1)}
 html[data-theme=light] .lp-acc-r b,html[data-theme=light] .lp-topics a,html[data-theme=light] .lp-vs tbody th,html[data-theme=light] .lp-vch b{color:#10231c}
 html[data-theme=light] .lp-topics a{background:#fff}
+/* Điện thoại: nhãn đầu trang xuống dòng gọn, không dính 2 dòng chữ vào nhau */
+@media(max-width:520px){.lp-eye{line-height:1.4;font-size:.66rem;letter-spacing:.06em;margin-top:10px;text-wrap:balance;border-radius:16px;padding:8px 12px;align-items:flex-start;max-width:100%}.lp-eye::before{margin-top:.35em;flex:none}}

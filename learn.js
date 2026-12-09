@@ -19,7 +19,7 @@
       gm: "Chào buổi sáng", gn: "Chào buổi trưa", ga: "Chào buổi chiều", ge: "Chào buổi tối", guest: "bạn", welcome: "Chào mừng đến lớp học Supreme", welcomeD: "Xem thử các bài miễn phí ngay bây giờ. Đăng nhập để lưu tiến độ và nhận EXP.",
       prog: "Bạn đã hoàn thành {a}/{b} bài", cont: "HỌC TIẾP", start: "BẮT ĐẦU", contBtn: "Học tiếp", startBtn: "Bắt đầu học", review: "Xem lại từ đầu", allDone: "Bạn đã hoàn thành toàn bộ bài học hiện có. Hãy quay lại khi có bài mới.",
       sLevel: "LEVEL", mDone: "BÀI ĐÃ HOÀN THÀNH", mDoneD: "Trên số bài bạn được học", mMin: "PHÚT ĐÃ HỌC", mMinD: "Tính theo bài đã hoàn thành", mOpen: "ĐANG HỌC DỞ", mOpenD: "Bài đã mở, chưa xong", mExp: "EXP CỦA TÔI", mExpD: "Bài học + đóng góp Lounge", libNone: "Tài liệu thành viên đang được cập nhật. Khi ADMIN đăng tài liệu thật, chúng sẽ hiện ở đây.", sLessons: "BÀI HỌC", sHours: "GIỜ VIDEO", sNew: "BÀI MỚI 30 NGÀY", sLevelD: "Lộ trình theo cấp", sLessonsD: "Trong lộ trình", sHoursD: "Tổng thời lượng", sNewD: "Cập nhật liên tục",
-      lvl: "Level {n}", lvlProg: "{a}/{b} bài", fresh: "Mới", done: "Đã học", free: "Miễn phí", pro: "SUPREME", min: "phút", empty: "Nội dung đang được chuẩn bị. Bài học đầu tiên sẽ xuất hiện ở đây.", emptyAdm: "Chưa có bài học nào. Thêm bài trong Quản trị > Bài học Supreme.", adm: "Quản lý bài học",
+      lvl: "Level {n}", lvlProg: "{a}/{b} bài", fresh: "Mới", done: "Đã học", free: "Miễn phí", pro: "SUPREME", min: "phút", empty: "Nội dung đang được chuẩn bị. Bài học đầu tiên sẽ xuất hiện ở đây.", emptyLib: "Đọc Thư viện Academy miễn phí", emptyAdm: "Chưa có bài học nào. Thêm bài trong Quản trị > Bài học Supreme.", adm: "Quản lý bài học",
       markDone: "Đánh dấu đã học", markWait: "Xem thêm {s} giây để đánh dấu", markUndo: "Bỏ đánh dấu", next: "Bài tiếp theo", prev: "Bài trước", list: "Danh sách bài", vidErr: "Không mở được video này. Hãy tải lại trang hoặc báo quản trị viên.", draft: "Bản nháp", gotExp: "+{n} EXP",
       upP: "Gói 1 năm từ {a} (≈ {v} đ) · trọn đời {b}. Thanh toán QR, mở khóa tự động.", upT: "Mở khoá trọn lộ trình", upD: "Còn {n} bài giá trị đang khóa. Mở khóa Supreme để xem tiếp, nhận EXP và vào cộng đồng.", upB: "Mở khóa ngay",
       lkT: "Bài này dành cho thành viên Supreme", lkD: "Bạn đang xem thử miễn phí. Mở khóa Supreme để xem tiếp bài này và toàn bộ lộ trình.", lkG: "Đăng nhập để xem bài miễn phí này", lkB: "Mở khóa để xem tiếp",
@@ -46,7 +46,7 @@
       gm: "Good morning", gn: "Good day", ga: "Good afternoon", ge: "Good evening", guest: "there", welcome: "Welcome to the Supreme classroom", welcomeD: "Try the free lessons right now. Sign in to save progress and earn EXP.",
       prog: "You have completed {a}/{b} lessons", cont: "CONTINUE", start: "START", contBtn: "Continue", startBtn: "Start learning", review: "Review from the start", allDone: "You have completed every available lesson. Come back when new ones arrive.",
       sLevel: "LEVELS", mDone: "LESSONS COMPLETED", mDoneD: "Out of the lessons open to you", mMin: "MINUTES LEARNED", mMinD: "From completed lessons", mOpen: "IN PROGRESS", mOpenD: "Opened, not finished", mExp: "MY EXP", mExpD: "Lessons + Lounge contributions", libNone: "Member documents are being updated. Real documents posted by ADMIN will appear here.", sLessons: "LESSONS", sHours: "HOURS OF VIDEO", sNew: "NEW IN 30 DAYS", sLevelD: "A path by level", sLessonsD: "In the path", sHoursD: "Total length", sNewD: "Updated regularly",
-      lvl: "Level {n}", lvlProg: "{a}/{b} lessons", fresh: "New", done: "Done", free: "Free", pro: "SUPREME", min: "min", empty: "Content is being prepared. The first lesson will appear here.", emptyAdm: "No lessons yet. Add them in Admin > Supreme lessons.", adm: "Manage lessons",
+      lvl: "Level {n}", lvlProg: "{a}/{b} lessons", fresh: "New", done: "Done", free: "Free", pro: "SUPREME", min: "min", empty: "Content is being prepared. The first lesson will appear here.", emptyLib: "Read the free Academy library", emptyAdm: "No lessons yet. Add them in Admin > Supreme lessons.", adm: "Manage lessons",
       markDone: "Mark as done", markWait: "Watch {s} more seconds to mark", markUndo: "Undo", next: "Next lesson", prev: "Previous", list: "Lesson list", vidErr: "This video could not be opened. Reload or tell the admin.", draft: "Draft", gotExp: "+{n} EXP",
       upP: "1-year plan from {a} (≈ {v} VND) · lifetime {b}. Pay by QR, unlocks automatically.", upT: "Unlock the full path", upD: "{n} valuable lessons are still locked. Unlock Supreme to keep watching, earn EXP and join the community.", upB: "Unlock now",
       lkT: "This lesson is for Supreme members", lkD: "You are previewing for free. Unlock Supreme to keep watching this lesson and the whole path.", lkG: "Sign in to watch this free lesson", lkB: "Unlock to keep watching",
@@ -229,8 +229,9 @@
     const body = !ok ? `<p class="ln-ann-e">${ICON.lock}<span>${esc(t("annLock"))}</span></p>` : anns.length ? `<ul class="ln-ann-l">${anns.map(a => `<li><a href="forum.html" data-flag="forum"><b>${esc(a.title || "")}</b><time>${esc(fmt(a.created_at))}</time></a></li>`).join("")}</ul>` : `<p class="ln-ann-e">${esc(t("annNone"))}</p>`;
     return `<section class="ln-ann"><div class="ln-sech"><h3><span class="ln-ann-i">${ICON.forum}</span>${esc(t("annT"))}</h3>${ok ? `<a class="ln-hlink" href="forum.html" data-flag="forum">${esc(t("annAll"))} →</a>` : ""}</div>${body}</section>`;
   }
+  function emptyBox() { return `<div class="ln-empty-box"><p class="ln-empty">${esc(t(isAdm ? "emptyAdm" : "empty"))}</p>${isAdm ? "" : `<div class="ln-empty-act"><a class="fm-btn fm-btn-gold" href="#t=unlock" data-unlock>${esc(t("bSee"))}</a><a class="fm-btn fm-btn-ghost" href="library.html">${esc(t("emptyLib"))}</a></div>`}</div>`; }
   function learnTab() {
-    if (!lessons.length) return `<p class="ln-empty">${esc(t(isAdm ? "emptyAdm" : "empty"))}</p>`;
+    if (!lessons.length) return emptyBox();
     return (sampleMode ? `<p class="ln-smp">${esc(t("smpNote"))}</p>` : "") + heroHtml() + statsHtml() + meHtml() + newHtml() + `<div class="ln-two"><div class="ln-two-l">${pathHtml()}</div><div class="ln-two-r">${upBox()}${annHtml()}${checklist()}</div></div>`;
   }
   // Ảnh bìa tài liệu thành viên: chọn theo chủ đề (tiêu đề), không theo thứ tự. Ảnh dọc độ phân giải cao, hợp khung thẻ dọc.
@@ -259,7 +260,7 @@
     paint();
   }
   function classTab() {
-    if (!lessons.length) return `<p class="ln-empty">${esc(t(isAdm ? "emptyAdm" : "empty"))}</p>`;
+    if (!lessons.length) return emptyBox();
     const levels = [...new Set(lessons.map(l => l.level))].sort((a, b) => a - b);
     const groups = levels.map(n => { const ls = lessons.filter(l => l.level === n), a = ls.filter(l => isDone(l.id) && canWatch(l)).length;
       return `<section class="ln-lv"><div class="ln-lh"><h3>${esc(fill(t("lvl"), { n }))}</h3><span>${esc(fill(t("lvlProg"), { a, b: ls.length }))}</span><i class="ln-lbar"><b style="width:${Math.round(a / ls.length * 100)}%"></b></i></div><div class="ln-grid">${ls.map(cardHtml).join("")}</div></section>`; }).join("");
@@ -406,7 +407,7 @@
       : !session ? `<div class="ln-lkbox"><span class="ln-up-i">${ICON.play}</span><h3>${esc(t("lkG"))}</h3>${signBtn()}</div>`
       : vidErr ? `<p class="ln-verr">${esc(t("vidErr"))}</p>` : media;
     const act = watch && session ? `<button type="button" class="fm-btn ${d ? "fm-btn-ghost" : "fm-btn-gold"}" data-act="done" ${!d && gate > 0 ? "disabled" : ""}>${d ? ICON.check + esc(t("markUndo")) : esc(gate > 0 ? fill(t("markWait"), { s: gate }) : t("markDone"))}</button>${flash ? `<span class="ln-flash" role="status">${esc(flash)}</span>` : ""}` : "";
-    return `<div class="fm-wrap ln-wrap">${bg()}${shell(`<p class="ln-crumb"><a href="#" data-home>${esc(t("title"))}</a> › ${esc(fill(t("lvl"), { n: l.level }))}</p>
+    return `<div class="fm-wrap ln-wrap">${bg()}${shell(`<p class="ln-crumb"><a href="learn.html" data-home>${esc(t("title"))}</a> › ${esc(fill(t("lvl"), { n: l.level }))}</p>
       <div class="ln-play-grid"><div class="ln-main"><div class="ln-video${watch && session ? "" : " is-box"}">${player}</div>
         <div class="ln-meta"><h2>${esc(l.title)}</h2>${l.summary ? `<p>${esc(l.summary)}</p>` : ""}${ok && !l.sample ? `<p class="ln-disc"><a class="fm-btn fm-btn-ghost" href="community.html#new=academy&amp;lesson=${l.id}">${ICON.chat}${esc(t("discuss"))}</a><a class="ln-hlink" href="community.html#lesson=${l.id}">${esc(t("discussSee"))} →</a></p>` : ""}</div>
         <div class="ln-act">${act}<span class="ln-pn">${prev ? `<a class="fm-btn fm-btn-ghost" href="#l=${prev.id}" data-l="${prev.id}">← ${esc(t("prev"))}</a>` : ""}${next ? `<a class="fm-btn fm-btn-gold" href="#l=${next.id}" data-l="${next.id}">${esc(t("next"))} →</a>` : ""}</span></div></div>${side}</div>${risk()}`, "class")}</div>`;

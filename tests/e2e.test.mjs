@@ -259,10 +259,13 @@ test("chi tiết bài: trả lời có loại (bull/bear), không hiện số li
 /* ---------- Academy: trang giới thiệu, thư viện, giữ gói qua đăng nhập, voucher mặc định, khung thanh toán ---------- */
 const OFFER = [{ id: 1, price_m3_sale: 1014000, price_m3_list: 1014000, price_m6_sale: 1794000, price_m6_list: 1794000, price_y1_sale: 2574000, price_y1_list: 2574000 }];
 const DEFV = { code: "DEFX", kind: "fixed", value: 1, plan_prices: { y1: 688000 }, plans: ["y1"] };
-const QDEFX = { valid: true, code: "DEFX", quote: { m3: { base: 1014000, discount: 0, total: 1014000, reason: "plan_not_allowed" }, m6: { base: 1794000, discount: 0, total: 1794000, reason: "plan_not_allowed" }, y1: { base: 2574000, discount: 1886000, total: 688000 } } };
+const QDEFX = { valid: true, code: "DEFX", quote: { m3: { base: 1014000, discount: 0, total: 1014000, reason: "plan_not_allowed", reasons: { DEFX: "plan_not_allowed" } }, m6: { base: 1794000, discount: 0, total: 1794000, reason: "plan_not_allowed", reasons: { DEFX: "plan_not_allowed" } }, y1: { base: 2574000, discount: 1886000, total: 688000 } } };
 const QP10 = { valid: true, code: "PCT10", quote: { m3: { base: 1014000, discount: 101400, total: 912600 }, m6: { base: 1794000, discount: 179400, total: 1614600 }, y1: { base: 2574000, discount: 257400, total: 2316600 } } };
 const QEXP = { valid: false, code: "OLD", quote: {}, reason: "expired" };
-const acDb = extra => Object.assign({ offer: OFFER, rpc: { academy_default_voucher: DEFV }, quotes: { DEFX: QDEFX, PCT10: QP10, OLD: QEXP } }, extra || {});
+const QPERS = { valid: true, code: "DOC100-AAAAAAA", quote: { m3: { base: 1014000, discount: 100000, total: 914000 }, m6: { base: 1794000, discount: 100000, total: 1694000 }, y1: { base: 2574000, discount: 100000, total: 2474000 } } };
+const QBOTH = { valid: true, stack: true, code: "DEFX", codes: ["DEFX", "DOC100-AAAAAAA"], quote: { m3: { base: 1014000, discount: 100000, total: 914000, reasons: { DEFX: "plan_not_allowed" }, reason: "plan_not_allowed" }, m6: { base: 1794000, discount: 200000, total: 1594000, reasons: { DEFX: "plan_not_allowed" }, reason: "plan_not_allowed" }, y1: { base: 2574000, discount: 1986000, total: 588000, steps: [{ code: "DEFX", discount: 1886000, total: 688000 }, { code: "DOC100-AAAAAAA", discount: 100000, total: 588000 }] } } };
+const QPUB = { valid: false, stack: true, code: "DEFX", quote: {}, reason: "stack_not_allowed" };
+const acDb = extra => Object.assign({ offer: OFFER, rpc: { academy_default_voucher: DEFV }, quotes: { DEFX: QDEFX, PCT10: QP10, OLD: QEXP, "DOC100-AAAAAAA": QPERS, "DEFX+DOC100-AAAAAAA": QBOTH, "DEFX+PCT10": QPUB, "PCT10+DEFX": QPUB } }, extra || {});
 async function acPage(b, db, url, opts = {}) {
   const p = await mockPage(b, db, Object.assign({ lang: "vi" }, opts));
   if (opts.intent) await p.addInitScript(i => localStorage.setItem("wc_intent", JSON.stringify(Object.assign({ t: Date.now() }, i))), opts.intent);
@@ -368,14 +371,14 @@ test("voucher: bỏ mã thì về giá gói; nhập mã khác thì thay; mã h�
   const b = await chromium.launch();
   try {
     const p = await acPage(b, acDb(), "account.html", { intent: { plan: "m3" } });
-    await p.waitForSelector("#mbCo #mbVchX");
+    await p.waitForSelector("#mbCo [data-vx]");
     assert.equal(await p.locator("[data-co=total]").innerText(), "1.014.000 đ");   // DEFX không áp dụng gói 3 tháng
     assert.match(await p.locator(".mb-co-no").innerText(), /không áp dụng cho gói/);
-    await p.locator("#mbVchX").click();
+    await p.locator("[data-vx]").first().click();
     await p.locator("#mbVchT").click(); await p.fill("#mbVc", "pct10"); await p.locator("#mbVchF button").click();
     await p.waitForSelector("[data-co=disc]");
     assert.equal(await p.locator("[data-co=total]").innerText(), "912.600 đ");
-    await p.locator("#mbVchX").click();
+    await p.locator("[data-vx]").first().click();
     await p.locator("#mbVchT").click(); await p.fill("#mbVc", "OLD"); await p.locator("#mbVchF button").click();
     await p.waitForFunction(() => /hết hạn/.test(document.querySelector(".mb-vch-m").textContent));
     assert.equal(await p.locator("[data-co=total]").innerText(), "1.014.000 đ");
@@ -393,7 +396,7 @@ test("thanh toán: phải tích xác nhận; gửi máy chủ đúng gói và m�
     await p.locator("#mbAck").check(); await p.locator(".mb-co-pay").click();
     await p.waitForFunction(() => (window.__fn || []).some(x => x[1].item));
     const body = await p.evaluate(() => window.__fn.find(x => x[1].item)[1]);
-    assert.deepEqual(Object.keys(body).sort(), ["item", "voucher"]); assert.equal(body.item, "y1"); assert.equal(body.voucher, "DEFX");
+    assert.deepEqual(Object.keys(body).sort(), ["item", "voucher", "vouchers"]); assert.equal(body.item, "y1"); assert.equal(body.voucher, "DEFX");
   } finally { await b.close(); }
 });
 
@@ -424,6 +427,205 @@ test("quản trị chưa chọn mã mặc định: không tự gắn mã nào", 
     await p.waitForTimeout(300);
     assert.ok(!(await p.evaluate(() => (window.__fn || []).some(x => x[1].quote))));
     assert.equal(await p.locator("[data-co=total]").innerText(), "2.574.000 đ");
+  } finally { await b.close(); }
+});
+
+test("cộng dồn 2 mã: mã mặc định + mã thưởng Thử thách, hiện từng dòng giảm, tổng giảm và số tiền tiết kiệm", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await acPage(b, acDb(), "account.html?vc=DOC100-AAAAAAA", { intent: { plan: "y1" } });
+    await p.waitForSelector("#mbCo [data-co=disc1]");
+    assert.equal(await p.locator("[data-co=disc1]").innerText(), "−1.886.000 đ");
+    assert.equal(await p.locator("[data-co=disc2]").innerText(), "−100.000 đ");
+    assert.equal(await p.locator("[data-co=disc]").innerText(), "−1.986.000 đ");
+    assert.equal(await p.locator("[data-co=total]").innerText(), "588.000 đ");
+    assert.match(await p.locator("[data-co=save]").innerText(), /tiết kiệm 1\.986\.000 đ \(77%\)/);
+    assert.equal(await p.locator("[data-vx]").count(), 2);
+    assert.equal(await p.locator("#mbVc").count(), 0, "đủ 2 mã thì ẩn ô nhập");
+    await p.locator("#mbAck").check(); await p.locator(".mb-co-pay").click();
+    await p.waitForFunction(() => (window.__fn || []).some(x => x[1].item));
+    const body = await p.evaluate(() => window.__fn.find(x => x[1].item)[1]);
+    assert.deepEqual(body, { item: "y1", voucher: "DEFX", vouchers: ["DEFX", "DOC100-AAAAAAA"] });
+  } finally { await b.close(); }
+});
+
+test("nhập tay mã thứ hai cộng dồn với mã mặc định; bỏ mã mặc định thì còn mã của bạn", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await acPage(b, acDb(), "account.html", { intent: { plan: "y1" } });
+    await p.waitForSelector("#mbCo [data-vx]");
+    assert.equal(await p.locator("[data-co=total]").innerText(), "688.000 đ");
+    await p.locator("#mbVchT").click(); await p.fill("#mbVc", "doc100-aaaaaaa"); await p.locator("#mbVchF button").click();
+    await p.waitForSelector("[data-co=disc2]");
+    assert.equal(await p.locator("[data-co=total]").innerText(), "588.000 đ");
+    await p.locator('[data-vx="DEFX"]').click();
+    await p.waitForFunction(() => document.querySelectorAll("[data-vx]").length === 1);
+    assert.equal(await p.locator("[data-co=total]").innerText(), "2.474.000 đ");
+    const q = await p.evaluate(() => window.__fn.filter(x => x[1].quote).map(x => x[1].vouchers.join("+")));
+    assert.deepEqual(q, ["DEFX", "DEFX+DOC100-AAAAAAA", "DOC100-AAAAAAA"]);
+  } finally { await b.close(); }
+});
+
+test("hai mã chung không cộng dồn: báo lý do, giữ nguyên mã đang dùng", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await acPage(b, acDb(), "account.html", { intent: { plan: "y1" } });
+    await p.waitForSelector("#mbCo [data-vx]");
+    await p.locator("#mbVchT").click(); await p.fill("#mbVc", "pct10"); await p.locator("#mbVchF button").click();
+    await p.waitForFunction(() => /không dùng chung/.test(document.querySelector(".mb-vch-m").textContent));
+    assert.equal(await p.locator("[data-co=total]").innerText(), "688.000 đ");
+    assert.equal(await p.locator("[data-vx]").count(), 1);
+  } finally { await b.close(); }
+});
+
+test("máy chủ cũ chưa hỗ trợ 2 mã: báo rõ, không gửi cặp mã đi thanh toán", async () => {
+  const b = await chromium.launch();
+  try {
+    const old = Object.assign({}, QBOTH); delete old.stack;
+    const p = await mockPage(b, acDb({ quotes: { DEFX: QDEFX, "DEFX+DOC100-AAAAAAA": old } }), { lang: "vi" });
+    await p.route("http://site.test/vendor/supabase.js", r => r.fulfill({ body: MOCK.toString().replace('Object.assign(list.length > 1 || r.stack ? { stack: true } : {}, r)', 'r'), contentType: "text/javascript" }));
+    await p.addInitScript(i => localStorage.setItem("wc_intent", JSON.stringify(Object.assign({ t: Date.now() }, i))), { plan: "y1" });
+    await p.goto("http://site.test/account.html");
+    await p.waitForSelector("#mbCo [data-vx]");
+    await p.locator("#mbVchT").click(); await p.fill("#mbVc", "DOC100-AAAAAAA"); await p.locator("#mbVchF button").click();
+    await p.waitForFunction(() => /chưa hỗ trợ dùng 2 mã/.test(document.querySelector(".mb-vch-m").textContent));
+    assert.equal(await p.locator("[data-co=total]").innerText(), "688.000 đ");
+  } finally { await b.close(); }
+});
+
+/* ---------- Giỏ hàng ---------- */
+const PRODS = [
+  { id: "doc-a", active: true, sort: 1, title_vi: "Cẩm nang A", title_en: "Guide A", price_vnd: 299000, price_usd: 12, category: "foundation", min_tier: null },
+  { id: "doc-b", active: true, sort: 2, title_vi: "Cẩm nang B", title_en: "Guide B", price_vnd: 599000, price_usd: 24, category: "foundation", min_tier: null },
+  { id: "doc-c", active: true, sort: 3, title_vi: "Cẩm nang C", title_en: "Guide C", price_vnd: 899000, price_usd: 30, category: "foundation", min_tier: null },
+];
+const CH = (over = {}) => ({ settings: { open: true, t1_reads: 5, t1_amount: 100000, t1_min: 500000, t2_reads: 20, t2_amount: 500000, t2_min: 6800000 }, login: true, reads: ["a", "b"], rewards: [], ...over });
+const cartDb = (extra = {}) => acDb(Object.assign({ products: PRODS, rpc: { academy_default_voucher: null, challenge_me: CH() } }, extra));
+const seedCart = (items) => ({ cart: items });
+async function cartPage(b, db, items, opts = {}) {
+  const p = await mockPage(b, db, Object.assign({ lang: "vi" }, opts));
+  await p.addInitScript(([it, rem]) => { if (it && localStorage.getItem("wc_cart_u1") === null) localStorage.setItem("wc_cart_u1", JSON.stringify(it.map(x => ({ tried: false, ...x })))); if (rem === false && localStorage.getItem("wc_cart_rem") === null) localStorage.setItem("wc_cart_rem", "0");  }, [items, opts.rem]);
+  await p.goto("http://site.test/account.html");
+  return p;
+}
+
+test("giỏ hàng: thêm tài liệu và gói, số lượng hiện trên nút, xoá được, gói chỉ có một", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await cartPage(b, cartDb(), null);
+    await p.waitForSelector("#mbCartB");
+    await p.locator('[data-cart="prod:doc-a"]').click();
+    assert.equal(await p.locator(".mb-cart-n").first().innerText(), "1");
+    await p.locator('[data-cart="prod:doc-b"]').click();
+    await p.locator("#mbCartB").click();
+    await p.waitForSelector("#mbCartD .mb-cd-l");
+    assert.match(await p.locator("#mbCartD").innerText(), /Cẩm nang A[\s\S]*299\.000 đ[\s\S]*Cẩm nang B[\s\S]*599\.000 đ/);
+    assert.equal(await p.locator(".mb-cd-t b").innerText(), "898.000 đ");
+    await p.locator('[data-crm="prod:doc-a"]').click();
+    assert.equal(await p.locator(".mb-cd-t b").innerText(), "599.000 đ");
+    await p.keyboard.press("Escape");
+    assert.equal(await p.locator("#mbCartD").isHidden(), true);
+    // gói: thêm 2 gói chỉ giữ gói sau
+    await p.locator('[data-sel="m3"]').first().click();
+    await p.locator('#mbCo [data-cart="m3"]').click();
+    await p.locator('[data-sel="y1"]').first().click();
+    await p.locator('#mbCo [data-cart="y1"]').click();
+    const raw = await p.evaluate(() => JSON.parse(localStorage.getItem("wc_cart_u1")).map(x => x.id));
+    assert.deepEqual(raw.filter(x => !x.startsWith("prod:")), ["y1"]);
+  } finally { await b.close(); }
+});
+
+test("giỏ hàng: bấm thanh toán rồi thoát giữa chừng thì món nằm lại trong giỏ và giỏ tự mở", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await cartPage(b, cartDb({ payOk: { amount: 299000 } }), null);
+    await p.waitForSelector('[data-pay="prod:doc-a"]');
+    await p.locator("#mbAck").check();
+    await p.locator('[data-pay="prod:doc-a"]').click();
+    await p.waitForSelector(".py-cancel");
+    assert.ok((await p.evaluate(() => localStorage.getItem("wc_cart_u1"))).includes("prod:doc-a"), "đơn tạo xong là vào giỏ");
+    await p.locator(".py-cancel").click();
+    await p.waitForSelector("#mbCartD .mb-cd-note");
+    assert.match(await p.locator(".mb-cd-note").innerText(), /chưa hoàn tất thanh toán/);
+    assert.match(await p.locator("#mbCartD").innerText(), /Cẩm nang A/);
+  } finally { await b.close(); }
+});
+
+test("giỏ hàng: mục đã sở hữu tự biến mất; tài liệu nằm trong gói đang chọn thì không tính tiền hai lần", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await cartPage(b, cartDb({ entitlements: [{ product_id: "doc-b", user_id: "u1", expires_at: null }] }), [{ id: "prod:doc-a", t: Date.now() }, { id: "prod:doc-b", t: Date.now() }, { id: "y1", t: Date.now() }]);
+    await p.locator("#mbCartB").click();
+    const tx = await p.locator("#mbCartD").innerText();
+    assert.ok(!/Cẩm nang B/.test(tx), "doc-b đã mua");
+    assert.match(tx, /Đã gồm trong gói/);
+    assert.equal(await p.locator(".mb-cd-t b").innerText(), "2.574.000 đ", "chỉ tính gói");
+    assert.equal(await p.locator("[data-cpay]").count(), 0, "có gói thì không bán lẻ tài liệu đã gồm");
+  } finally { await b.close(); }
+});
+
+test("giỏ hàng: nhắc mã thưởng 100K chưa dùng đúng dữ liệu thật; chỉ nhắc 1 lần mỗi ngày; đóng được", async () => {
+  const b = await chromium.launch();
+  try {
+    const rw = [{ tier: 1, code: "DOC100-AAAAAAA", amount: 100000, min_amount: 500000, expires_at: inDays(20), used: false }];
+    const db = cartDb({ rpc: { academy_default_voucher: null, challenge_me: CH({ rewards: rw }) } });
+    const p = await cartPage(b, db, [{ id: "y1", t: Date.now() - 36e5 }], { rem: false });
+    await p.waitForSelector("#mbCartT", { timeout: 6000 });
+    const tx = await p.locator("#mbCartT").innerText();
+    assert.match(tx, /mã giảm 100\.000 đ chưa dùng/);
+    await p.locator("#mbCartT [data-x]").click();
+    assert.equal(await p.locator("#mbCartT").count(), 0);
+    await p.reload(); await p.waitForSelector("#mbCartB"); await p.waitForTimeout(2200);
+    assert.equal(await p.locator("#mbCartT").count(), 0, "đã nhắc trong 24 giờ thì không nhắc lại");
+  } finally { await b.close(); }
+});
+
+test("giỏ hàng: mã thưởng đã dùng, hết hạn hoặc đơn dưới mức tối thiểu thì không bị nhắc; dùng mã thì áp vào thanh toán", async () => {
+  const b = await chromium.launch();
+  try {
+    const rw = [{ tier: 1, code: "USED-1", amount: 100000, min_amount: 500000, expires_at: inDays(20), used: true }, { tier: 2, code: "BIG-1", amount: 500000, min_amount: 6800000, expires_at: inDays(20), used: false }, { tier: 1, code: "OLD-1", amount: 100000, min_amount: 500000, expires_at: ago(24), used: false }];
+    const p = await cartPage(b, cartDb({ rpc: { academy_default_voucher: null, challenge_me: CH({ rewards: rw }) } }), [{ id: "m6", t: Date.now() }]);
+    await p.locator("#mbCartB").click();
+    await p.waitForSelector("#mbCartD .mb-cd-t");
+    await p.waitForTimeout(300);
+    assert.equal(await p.locator(".mb-cd-hint").count(), 0, "không có mã dùng được và đã nhận mốc 1: không gợi ý ảo");
+    await p.close();
+    const ok = [{ tier: 1, code: "DOC100-AAAAAAA", amount: 100000, min_amount: 500000, expires_at: inDays(5), used: false }];
+    const q = await cartPage(b, cartDb({ rpc: { academy_default_voucher: null, challenge_me: CH({ rewards: ok }) } }), [{ id: "m6", t: Date.now() }]);
+    await q.locator("#mbCartB").click();
+    await q.waitForSelector(".mb-cd-hint [data-ccode]");
+    await q.locator(".mb-cd-hint [data-ccode]").click();
+    await q.waitForSelector("#mbCo [data-vx]");
+    assert.equal(await q.locator("#mbCo").getAttribute("data-plan"), "m6");
+    assert.equal(await q.evaluate(() => window.__fn.filter(x => x[1].quote).pop()[1].vouchers[0]), "DOC100-AAAAAAA");
+  } finally { await b.close(); }
+});
+
+test("giỏ hàng: chưa đủ tài liệu thì gợi ý đọc thêm đúng số còn thiếu; không gợi ý khi không có gói trong giỏ", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await cartPage(b, cartDb(), [{ id: "y1", t: Date.now() }]);
+    await p.locator("#mbCartB").click();
+    await p.waitForSelector(".mb-cd-hint");
+    assert.match(await p.locator(".mb-cd-hint").innerText(), /Đọc thêm 3 tài liệu miễn phí để nhận mã giảm 100\.000 đ/);
+    await p.close();
+    const q = await cartPage(b, cartDb(), [{ id: "prod:doc-a", t: Date.now() }]);
+    await q.locator("#mbCartB").click(); await q.waitForSelector("#mbCartD .mb-cd-t"); await q.waitForTimeout(300);
+    assert.equal(await q.locator(".mb-cd-hint").count(), 0);
+  } finally { await b.close(); }
+});
+
+test("giỏ hàng: mua lẻ nhiều tài liệu đắt hơn gói thì nêu đúng số liệu; bản tiếng Anh không có giỏ hàng", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await cartPage(b, cartDb(), [{ id: "prod:doc-a", t: Date.now() }, { id: "prod:doc-b", t: Date.now() }, { id: "prod:doc-c", t: Date.now() }]);
+    await p.locator("#mbCartB").click();
+    await p.waitForSelector(".mb-cd-hint");
+    assert.match(await p.locator(".mb-cd-hint").innerText(), /Mua lẻ 3 tài liệu này hết 1\.797\.000 đ, cao hơn gói .*1\.014\.000 đ/);
+    await p.close();
+    const e = await cartPage(b, cartDb(), null, { lang: "en" });
+    await e.waitForSelector(".mb-dash");
+    assert.equal(await e.locator("#mbCartB").count(), 0);
   } finally { await b.close(); }
 });
 
