@@ -41,7 +41,9 @@
       if (n === "kh_disclosure") return Promise.resolve({ data: (db.disc || {})[a.p_post] || null, error: null }); if (n === "notif_mark") { (db.notifications || []).forEach(x => { if (a.p_id == null || x.id === a.p_id) x.read_at = now(); }); } return Promise.resolve({ data: n in RPC ? RPC[n] : null, error: null }); },
     channel(name) { const c = { name, subs: [], on(kind, f, cb) { c.subs.push({ f, cb }); return c; }, subscribe() { window.__ch.push(c); return c; } }; return c; },
     removeChannel() { },
-    functions: { invoke: async (name, o) => { const body = (o && o.body) || {}; window.__fn = (window.__fn || []).concat([[name, body]]);
+    functions: { invoke: async (name, o) => { const body = (o && o.body) || {}; window.__fn = (window.__fn || []).concat([[name, body]]); if (window.__rec) window.__rec(name, body);
+      if (body.action === "quote" && db.ppQuotes) { const r = db.ppQuotes[body.item + "|" + (body.voucher || "")] || { amount: 0, total: 0, discount: 0, valid: false, reason: "invalid" }; return { data: r, error: null }; }
+      if (body.action === "create" && db.ppCreate) return { data: { approveUrl: db.ppCreate.approveUrl, orderCode: 5, amount: body.voucher ? db.ppCreate.withVoucher : db.ppCreate.plain }, error: null };
       if (body.quote) { const list = body.vouchers || [body.voucher], key = list.join("+"), r = (db.quotes || {})[key]; return r ? { data: Object.assign(list.length > 1 || r.stack ? { stack: true } : {}, r), error: null } : { data: { quote: {}, code: list[0], valid: false, reason: "invalid" }, error: null }; }
       if (db.payOk && body.item) return { data: { checkoutUrl: "http://site.test/pay-stub", orderCode: 777, amount: db.payOk.amount, listAmount: db.payOk.amount, discount: 0, credit: 0, qrCode: "00020101021238570010A000000727", bin: "970422", accountNumber: "0123456789", accountName: "WISTONE", description: "WS777", expiresAt: Date.now() + 900000, label: "test" }, error: null };
       return { data: null, error: { context: { json: async () => ({ error: "test_stop" }) } } }; } },

@@ -322,10 +322,45 @@
   };
   const anyIntl = () => PLANS_EN.some(p => intlUrl(p));
   const enPay = () => ppOn() || anyIntl();
+  /* ===== Mã giảm giá USD (thử thách quốc tế): chỉ tiếng Anh + PayPal. Giá sau mã do MÁY CHỦ tính (paypal-pay, action "quote"). ===== */
+  const evc = { code: "", q: {}, busy: false, msg: "", asked: false };
+  const EVC_PLANS = ["m3", "m6", "y1"];
+  const evcOk = id => evc.q[id] && evc.q[id].valid ? evc.q[id] : null;
+  const evcMin = code => { const d = chData && !chData.none ? chData : null; const r = d && (d.rewards || []).find(x => x.code === code); return r ? Number(r.min_amount) : (d && d.settings ? Number(d.settings.usd_t1_min) : 70) || 70; };
+  const evcWhy = (r, q) => ({ min_amount: "an order of at least $" + (Number(q.min) || 70), exhausted: "this code was already used", user_limit: "this code was already used", expired: "this code has expired", too_many: "too many attempts, try again in 10 minutes", plan_not_allowed: "this plan", invalid: "this code is not valid for your account" }[r] || "this code is not valid");
+  function evcOwn() {   // mã USD thật của chính khách (từ Thử thách), chưa dùng, còn hạn
+    const d = chData && !chData.none ? chData : null; if (!d) return null;
+    return (d.rewards || []).find(x => x.currency === "USD" && !x.used && (!x.expires_at || new Date(x.expires_at).getTime() > Date.now()) && x.code !== evc.code) || null;
+  }
+  function enVchBox(mode) {
+    if (mode === "guest" || !ppOn() || lang() !== "en" || !session) return "";
+    if (!evc.asked) { evc.asked = true; loadCh().then(() => paint()); }
+    const own = evcOwn(), applied = EVC_PLANS.some(evcOk);
+    const ownHtml = own ? `<p class="mb-evc-own">You earned <b>$${Number(own.amount).toLocaleString("en-US")} off</b> an order of $${Number(own.min_amount).toLocaleString("en-US")} or more. <button type="button" class="mb-evc-use" data-evc-use="${esc(own.code)}">Use my code</button></p>` : "";
+    return `<div class="mb-evc" id="mbEvc"><p class="mb-evc-h">Have a discount code?</p>${ownHtml}
+      <form class="mb-evc-f" id="mbEvcF" novalidate><label class="sr-only" for="mbEvcI">Discount code</label><input id="mbEvcI" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="Enter code" value="${esc(evc.code)}"${evc.busy ? " disabled" : ""}>
+      <button type="submit" class="btn btn-ghost"${evc.busy ? " disabled" : ""}>${evc.busy ? "Checking…" : "Apply"}</button>${applied ? `<button type="button" class="btn btn-ghost" data-evc-clear>Clear</button>` : ""}</form>
+      <p class="mb-evc-m${applied ? " is-ok" : ""}" role="status" aria-live="polite">${esc(evc.msg)}</p></div>`;
+  }
+  async function evcApply(code) {
+    code = String(code || "").trim().toUpperCase().slice(0, 40); if (!code || evc.busy) return;
+    evc.busy = true; evc.code = code; evc.msg = ""; paint();
+    try {
+      const rs = await Promise.all(EVC_PLANS.map(async id => { const { data, error } = await sb.functions.invoke(PAYPAL.fn, { body: { action: "quote", item: id, voucher: code } }); return [id, error || !data ? null : data]; }));
+      evc.q = {}; const ok = [], no = [];
+      for (const [id, d] of rs) { if (!d) continue; evc.q[id] = { valid: d.valid === true, total: Number(d.total), discount: Number(d.discount), reason: d.reason, base: Number(d.amount), min: evcMin(code) }; (d.valid === true ? ok : no).push(id); }
+      const nm = id => enOf(id).months + " months", first = EVC_PLANS.find(id => evc.q[id]);
+      if (!first) evc.msg = "We could not check this code right now. Please try again.";
+      else if (ok.length) evc.msg = "Applied: " + ok.map(id => nm(id) + " (-$" + evc.q[id].discount + ")").join(", ") + "." + (no.length ? " Not for " + no.map(nm).join(" and ") + ": needs " + evcWhy(evc.q[no[0]].reason, evc.q[no[0]]) + "." : "");
+      else evc.msg = "This code cannot be applied: " + evcWhy(evc.q[first].reason, evc.q[first]) + ".";
+    } catch (e) { evc.q = {}; evc.msg = "We could not check this code right now. Please try again."; }
+    evc.busy = false; paint();
+  }
+  function evcClear() { evc.code = ""; evc.q = {}; evc.msg = ""; paint(); }
   function enCta(pl, mode) {
     const best = pl.id === "y1", cls = best ? "btn-primary" : "btn-ghost";
     if (mode === "guest") return `<button type="button" class="btn ${cls} js-google" data-plan="${pl.id}">Sign in to choose</button>`;
-    if (ppOn()) return `<button type="button" class="btn ${cls} mb-buy" data-pp="${pl.id}">${esc(ctaWord(pl) || "Get " + pl.months + " months")} · ${esc(usd(enPrice(pl)))}</button>`;
+    if (ppOn()) { const q = evcOk(pl.id); return `<button type="button" class="btn ${cls} mb-buy" data-pp="${pl.id}">${esc(ctaWord(pl) || "Get " + pl.months + " months")} · ${esc(usd(q ? q.total : enPrice(pl)))}${q ? ` <small class="mb-evc-was">(was ${esc(usd(enPrice(pl)))})</small>` : ""}</button>`; }
     const u = intlUrl(pl);
     if (u) return `<a class="btn ${cls} mb-buy" data-intl="${pl.id}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(ctaWord(pl) || "Get " + pl.months + " months")} · ${esc(usd(enPrice(pl)))}</a>`;
     if (waitPlan === pl.id) return `<button type="button" class="btn btn-ghost" disabled>On the list: ${pl.months} months ✓</button>`;
@@ -377,7 +412,7 @@
     if (mode === "member" && isUpg()) {
       const mine = forMe(PLANS_EN); if (!mine.length) return "";
       return `<section class="mb-sec mb-up is-upg" id="mbPlans">${upgHead(mine)}${promo}${ackBox}
-      <ul class="mb-up-plans${mine.length === 3 ? " is-3" : mine.length === 1 ? " is-1" : ""}">${mine.map(p => enCard(p, mode)).join("")}</ul>${noPay}
+      <ul class="mb-up-plans${mine.length === 3 ? " is-3" : mine.length === 1 ? " is-1" : ""}">${mine.map(p => enCard(p, mode)).join("")}</ul>${enVchBox(mode)}${noPay}
       <p class="mb-fine mb-policy">${esc(t("refundPolicy"))} <a href="terms.html">${esc(t("termsLink"))}</a></p></section>`;
     }
     return `<section class="mb-sec mb-up" id="mbPlans">
@@ -387,7 +422,7 @@
       ${promo}
       ${ackBox}
       <ul class="mb-up-plans is-3">${PLANS_EN.map(p => enCard(p, mode)).join("")}</ul>
-      ${noPay}
+      ${enVchBox(mode)}${noPay}
       ${privTable(PLANS_EN, id => usd2(enPrice(enOf(id)) / enOf(id).months) + "/mo")}
       ${saveQ > 0 ? `<p class="mb-gap">Choose 12 months and pay <b>${esc(usd(saveQ))} less</b> than renewing the 3-month plan four times (${esc(usd(quarterly))}). That is ${esc(usd2(p12 / 12))} a month instead of ${esc(usd2(p3 / 3))}.</p>` : ""}
       <h3 class="mb-h3">What waiting costs you</h3><ul class="mb-loss">${loss}</ul>
@@ -771,7 +806,7 @@
     const plan = list.find(x => x.kind === "plan"), docs = list.filter(x => x.kind === "doc" && !x.covered);
     const d = chData && !chData.none ? chData : null;
     if (plan && d) {
-      const S = d.settings || {}, rw = d.rewards || [], now = Date.now();
+      const S = d.settings || {}, rw = (d.rewards || []).filter(x => (x.currency || "VND") === "VND"), now = Date.now();
       const r = rw.find(x => !x.used && (!x.expires_at || new Date(x.expires_at).getTime() > now) && plan.price >= (x.min_amount || 0) && !vch.codes.includes(x.code));
       if (r) return { k: "code", code: r.code, text: fill(t("cartHintCode"), { a: vnd(r.amount), d: r.expires_at ? fmtDate(r.expires_at) : "" }), btn: t("cartUseCode") };
       if (S.open && !rw.some(x => x.tier === 1)) {
@@ -858,7 +893,7 @@
     } catch (e) {
       paying = false;
       if (e.message === "voucher") { clearVoucher(t("vch_" + (e.detail || "invalid"))); vch.open = true; payErr = t("vch_" + (e.detail || "invalid")); err = payErr; paint(); return; }
-      const base = e.message === "already_owned" ? t("alreadyOwned") : e.message === "price_mismatch" ? t("priceMismatch") : /^(payos|paypal|paypal_auth|paypal_test_mode|server|offer_not_configured)$/.test(e.message) ? t("payDown") : t("payErr");
+      const base = e.message === "voucher" ? "This discount code can no longer be applied. Clear it or check the code and try again." : e.message === "already_owned" ? t("alreadyOwned") : e.message === "price_mismatch" ? t("priceMismatch") : /^(payos|paypal|paypal_auth|paypal_test_mode|server|offer_not_configured)$/.test(e.message) ? t("payDown") : t("payErr");
       payErr = base + (e.message && e.message !== "x" && e.message !== "already_owned" && e.message !== "price_mismatch" ? " [" + e.message + (e.detail ? ": " + e.detail : "") + "]" : "");
       err = payErr; paint();
       setTimeout(() => { const el = payFrom === "plan" ? $("#mbPayErr") : $(".mb-err", root); if (el) el.scrollIntoView({ block: "center", behavior: "smooth" }); }, 60);
@@ -872,6 +907,9 @@
     else if (a.dataset.pp) startPP(a);
     else if (a.dataset.intl) window.open(a.href, "_blank", "noopener");
   });
+  root.addEventListener("input", e => { if (e.target.id === "mbEvcI") evc.code = e.target.value; });
+  root.addEventListener("submit", e => { if (e.target.id !== "mbEvcF") return; e.preventDefault(); const i = $("#mbEvcI"); evcApply(i ? i.value : ""); });
+  root.addEventListener("click", e => { const u = e.target.closest("[data-evc-use]"); if (u) { evcApply(u.dataset.evcUse); return; } if (e.target.closest("[data-evc-clear]")) evcClear(); });
   root.addEventListener("click", e => { const w = e.target.closest("[data-wait]"); if (w) joinWait(w.dataset.wait); });
   async function joinWait(plan) {   // chưa có thanh toán quốc tế: ghi nhận quan tâm để báo khi mở
     if (!session) return;
@@ -884,13 +922,13 @@
     btn.disabled = true; btn.textContent = t("creating");
     try {
       if (window.WC && WC.refClaim) await WC.refClaim(sb);
-      const { data, error } = await sb.functions.invoke(PAYPAL.fn, { body: { action: "create", item: btn.dataset.pp } });
+      const { data, error } = await sb.functions.invoke(PAYPAL.fn, { body: Object.assign({ action: "create", item: btn.dataset.pp }, evcOk(btn.dataset.pp) ? { voucher: evc.code } : {}) });
       if (error || !data || !data.approveUrl) {
         let code = "", detail = ""; try { const jb = await ((error && error.context) || {}).json(); code = jb.error || ""; detail = jb.detail ? String(jb.detail).slice(0, 120) : (jb.reason ? String(jb.reason).slice(0, 40) : ""); } catch (e2) { }
         const ex = new Error(code || "x"); ex.detail = detail; throw ex;
       }
       const it = btn.dataset.pp, plan = enOf(it), prod = it.startsWith("prod:") ? products.find(p => p.id === it.slice(5)) : null;
-      const expected = plan ? enPrice(plan) : (prod ? Number(prod.price_usd) : null);
+      const expected = plan ? (evcOk(it) ? evcOk(it).total : enPrice(plan)) : (prod ? Number(prod.price_usd) : null);
       if (expected != null && Number(data.amount) !== Number(expected)) throw new Error("price_mismatch");   // lệch giá: KHÔNG chuyển sang PayPal
       if (!/^https:\/\/[a-z0-9.-]*paypal\.com\//i.test(data.approveUrl)) throw new Error("bad_url");
       location.href = data.approveUrl;
