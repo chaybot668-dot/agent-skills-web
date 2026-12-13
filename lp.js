@@ -100,10 +100,10 @@
           const useUsd = !vi && usd > 0, s = useUsd ? usd : sale, l = useUsd ? usdl : list; if (!s) return;
           const f = n => useUsd ? "$" + n.toLocaleString("en-US") : n.toLocaleString("vi-VN") + " đ";
           $$("[data-acp]", c).forEach(b => b.textContent = f(s)); $$("[data-acl]", c).forEach(b => b.textContent = l > s ? f(l) : "");
-          const mo = +c.dataset.m || 1, base = (useUsd ? usdOf(o, "m3") : num(o.price_m3_sale)), perM = s / mo, step = useUsd ? 1 : 1000;
-          $$("[data-acm]", c).forEach(b => b.textContent = (vi ? "khoảng " : "about ") + f(Math.round(perM / step) * step) + (vi ? " mỗi tháng" : " per month"));
-          const sv = base > 0 && mo > 3 ? Math.round((1 - perM / (base / 3)) * 100) : 0;
-          $$("[data-acs]", c).forEach(b => { if (sv > 0) { b.hidden = false; b.textContent = (vi ? "Tiết kiệm " : "Save ") + sv + (vi ? "% mỗi tháng so với gói 3 tháng" : "% per month vs the 3-month plan"); } });
+          const mo = +c.dataset.m || 0, base = (useUsd ? usdOf(o, "m3") : num(o.price_m3_sale)), perM = mo ? s / mo : 0, step = useUsd ? 1 : 1000;
+          $$("[data-acm]", c).forEach(b => b.textContent = mo ? (vi ? "khoảng " : "about ") + f(Math.round(perM / step) * step) + (vi ? " mỗi tháng" : " per month") : (vi ? "Trả một lần, dùng mãi" : "Pay once, keep it for life"));
+          const sv = base > 0 && mo > 6 ? Math.round((1 - perM / (base / 6)) * 100) : 0;
+          $$("[data-acs]", c).forEach(b => { if (sv > 0) { b.hidden = false; b.textContent = (vi ? "Tiết kiệm " : "Save ") + sv + (vi ? "% mỗi tháng so với gói 6 tháng" : "% per month vs the 6-month plan"); } });
           c.hidden = false;
         });
         if (!acp.some(c => !c.hidden)) { const sec = document.getElementById("plans"); if (sec) sec.hidden = true; }
@@ -117,7 +117,7 @@
       .then(r => r.ok ? r.json() : Promise.reject()).then(v => {
         if (!v || !v.code || !/^[A-Z0-9_-]{3,32}$/.test(v.code)) return;
         const vi = () => document.documentElement.lang === "vi", vnd = n => Number(n).toLocaleString("vi-VN") + " đ";
-        const PN = { m3: ["gói 3 tháng", "3-month plan"], m6: ["gói 6 tháng", "6-month plan"], y1: ["gói 12 tháng", "12-month plan"] };
+        const PN = { m3: ["gói 6 tháng", "6-month plan"], m6: ["gói 3 năm", "3-year plan"], y1: ["gói trọn đời", "lifetime plan"] };
         const draw = () => {
           const L = vi() ? 0 : 1, esc = x => String(x).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
           let what = "";

@@ -114,15 +114,16 @@
   // Giá trị quà Academy theo giá bán 12 tháng hiện hành (giá thật khách phải trả nếu mua riêng), không dùng giá niêm yết gạch ngang.
   // Khách Việt mua Academy 12 tháng với mã TUHAOVIETNAM (tự gắn khi đăng nhập) chỉ 688.000 đ: quà được ghi đúng theo giá họ thực trả, không thổi phồng bằng giá gốc.
   // Giữ khớp VI_PROMO trong members.js và schema-v17. Nếu mã đó tắt, trang Academy và trang này cùng phải sửa số này.
-  const VI_Y1 = 688000;
-  const acadYear = () => { const o = acadOffer; if (!o) return 0; const end = o.promo_end ? new Date(o.promo_end + "T23:59:59+07:00").getTime() : 0; const v = Number(o.promo_end && end < Date.now() ? (o.price_y1_list || o.price_y1_sale) : o.price_y1_sale); if (!(v > 0)) return 0; return lang() === "vi" ? Math.min(v, VI_Y1) : v; };
-  const giftVal = id => id === "sp1" ? acadYear() : id === "sp3" ? 3 * acadYear() : 0;
+  const VI_CAP = { m3: 668000, m6: 888000 };   // giá sau mã TUHAOVIETNAM của Bạc (6 tháng) và Vàng (3 năm)
+  const acadPlan = k => { const o = acadOffer; if (!o) return 0; const end = o.promo_end ? new Date(o.promo_end + "T23:59:59+07:00").getTime() : 0; const v = Number(o.promo_end && end < Date.now() ? (o["price_" + k + "_list"] || o["price_" + k + "_sale"]) : o["price_" + k + "_sale"]); if (!(v > 0)) return 0; return lang() === "vi" ? Math.min(v, VI_CAP[k]) : v; };
+  // Quà Academy 1 năm = 2 lần gói Bạc (6 tháng); quà Academy 3 năm = đúng gói Vàng (3 năm). Gói trọn đời: không ghi giá trị.
+  const giftVal = id => id === "sp1" ? 2 * acadPlan("m3") : id === "sp3" ? acadPlan("m6") : 0;
 
   async function loadOffer() {
     if (offerState === "loading" || offerState === "ok") return;
     offerState = "loading";
     try { const r = await sbOf().from("supreme_offer").select("*").eq("id", 1).maybeSingle(); offer = r && r.data || null; offerState = offer ? "ok" : "err"; } catch (e) { offerState = "err"; }
-    try { const a = await sbOf().from("offer").select("price_y1_sale,price_y1_list,promo_end").eq("id", 1).maybeSingle(); acadOffer = a && a.data || null; } catch (e) { acadOffer = null; }
+    try { const a = await sbOf().from("offer").select("price_m3_sale,price_m3_list,price_m6_sale,price_m6_list,promo_end").eq("id", 1).maybeSingle(); acadOffer = a && a.data || null; } catch (e) { acadOffer = null; }
     render(); loadCredit();
   }
   // Phần Academy còn lại quy ra tiền: máy chủ tính (create-payment, quote), trang chỉ hiển thị.
