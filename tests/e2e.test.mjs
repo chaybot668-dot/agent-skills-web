@@ -718,3 +718,96 @@ test("web thật: Academy mở khu học viên, Supreme mở lớp học, có đ
   await p.goto("https://supreme.wistonecapital.com/learn.html", { waitUntil: "networkidle" }); assert.match(p.url(), /supreme\.wistonecapital\.com\/learn\.html/);
   await b.close();
 });
+
+/* ===== v41: voucher chào mừng, Voucher của tôi, giỏ hàng nổi, thông báo hoạt động thật ===== */
+const WEL_OFFER = { open: true, amount: 100000, min_amount: 500000, valid_hours: 72 };
+async function restRoute(p, map) {   // khách (chưa đăng nhập) gọi REST trực tiếp: giả lập các hàm công khai
+  await p.route(/qgmobyxanpfoclgpfwvm\.supabase\.co\/rest\/v1\/rpc\/(\w+)/, r => { const n = r.request().url().match(/rpc\/(\w+)/)[1]; if (!(n in map)) return r.fulfill({ status: 404, contentType: "application/json", body: JSON.stringify({ code: "PGRST202" }) }); r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(map[n]) }); });
+}
+test("khách mới: lướt vài giây thì thấy lời mời nhận quà chào mừng, số tiền lấy từ máy chủ, đóng thì không hiện lại", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await localPage(b, { lang: "vi" }); await restRoute(p, { welcome_offer: WEL_OFFER, activity_feed: { events: [], joined_24h: 0 } });
+    await p.clock.install(); await p.goto("http://site.test/index.html?intro=1");
+    await p.clock.fastForward(3000); assert.equal(await p.locator(".wl-card.on").count(), 0, "chưa tới 8 giây thì chưa hiện");
+    await p.clock.fastForward(6000); await p.waitForSelector(".wl-card.on");
+    const tx = (await p.locator(".wl-card").innerText()).replace(/\s+/g, " ");
+    assert.match(tx, /100K/); assert.match(tx, /500\.000/); assert.match(tx, /72 giờ/); assert.doesNotMatch(tx, /còn \d+:\d+|đếm ngược/i, "khách chưa có tài khoản: không có đồng hồ giả");
+    assert.ok(/account\.html|academy/.test(await p.locator(".wl-card .btn-primary").getAttribute("href")));
+    await p.locator(".wl-card .wl-l").click(); await p.waitForTimeout(400); assert.equal(await p.locator(".wl-card").count(), 0);
+    await p.reload(); await p.clock.install(); await p.clock.fastForward(12000); assert.equal(await p.locator(".wl-card").count(), 0, "đã đóng: 3 ngày không hiện lại");
+    const e = await localPage(b, { lang: "en" }); await restRoute(e, { welcome_offer: WEL_OFFER }); await e.clock.install(); await e.goto("http://site.test/index.html?intro=1"); await e.clock.fastForward(12000);
+    assert.equal(await e.locator(".wl-card").count(), 0, "bản quốc tế không hiện (mã chào mừng là VND)");
+    const n = await localPage(b, { lang: "vi" }); await restRoute(n, {}); await n.clock.install(); await n.goto("http://site.test/index.html?intro=1"); await n.clock.fastForward(12000);
+    assert.equal(await n.locator(".wl-card").count(), 0, "chưa chạy SQL v41: không hiện gì");
+  } finally { await b.close(); }
+});
+
+const WEL_RW = { tier: 3, code: "WELCOME100-ABCDEFG", amount: 100000, min_amount: 500000, currency: "VND", expires_at: new Date(Date.now() + 70 * 36e5).toISOString(), used: false };
+test("Voucher của tôi: đếm số mã, hạn thật, mã chung + mã chào mừng + mã thử thách; Dùng mã nạp vào ô thanh toán; không hiện mã đã dùng hay hết hạn", async () => {
+  const b = await chromium.launch();
+  try {
+    const rw = [WEL_RW, { tier: 1, code: "DOC100-USED001", amount: 100000, min_amount: 500000, currency: "VND", expires_at: inDays(10), used: true }, { tier: 2, code: "DOC500-OLD0001", amount: 500000, min_amount: 6800000, currency: "VND", expires_at: new Date(Date.now() - 864e5).toISOString(), used: false }, { tier: 1, code: "USD20-XXXXXXX", amount: 20, min_amount: 70, currency: "USD", expires_at: inDays(5), used: false }];
+    const def = { code: "TUHAOVIETNAM", kind: "fixed", value: 1, plan_prices: { m3: 249000, m6: 568000, y1: 688000 }, plans: ["m3", "m6", "y1"], min_amount: 0, per_user: 1, expires_at: null };
+    const p = await cartPage(b, cartDb({ rpc: { academy_default_voucher: def, challenge_me: Object.assign(CH(), { rewards: rw }) } }), null, { lang: "vi", rem: false });
+    await p.waitForSelector("#mbWal");
+    const tx = (await p.locator("#mbWal").innerText()).replace(/\s+/g, " ");
+    assert.equal((await p.locator("#mbWal .mb-wal-n").innerText()).trim(), "2", "chỉ 2 mã dùng được: TUHAOVIETNAM và WELCOME");
+    assert.match(tx, /TUHAOVIETNAM/); assert.match(tx, /WELCOME100-ABCDEFG/); assert.match(tx, /quà chào mừng/i); assert.match(tx, /Đơn từ 500\.000/);
+    assert.doesNotMatch(tx, /DOC100-USED001|DOC500-OLD0001|USD20-XXXXXXX/);
+    assert.match(tx, /tối đa 2 mã/i); assert.match(tx, /1 lần/);
+    assert.match(tx, /\b\d+ ngày \d\d:\d\d:\d\d|\b[012]\d:\d\d:\d\d/, "đồng hồ đếm ngược theo hạn thật");
+    assert.equal(await p.locator("#mbWal [data-wuse]").count(), 2);
+  } finally { await b.close(); }
+});
+
+test("giỏ hàng nổi: nằm góc phải dưới, phía trên nút về đầu trang, hiện số mục và mở ngăn giỏ; không có ở bản quốc tế", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await cartPage(b, cartDb(), [{ id: "m3", t: Date.now() - 1000 }], { lang: "vi", rem: false });
+    await p.waitForSelector("#mbFab");
+    const g = await p.evaluate(() => { const f = document.getElementById("mbFab").getBoundingClientRect(), t = document.querySelector(".to-top").getBoundingClientRect(), vw = innerWidth, vh = innerHeight; return { right: vw - f.right, bottom: vh - f.bottom, fabBottom: f.bottom, topTop: t.top, n: document.querySelector("#mbFab .mb-cart-n").textContent, nHidden: document.querySelector("#mbFab .mb-cart-n").hidden }; });
+    assert.ok(g.right < 40 && g.bottom > 60, "góc phải dưới: " + JSON.stringify(g)); assert.ok(g.fabBottom <= g.topTop, "không đè nút về đầu trang"); assert.equal(g.n, "1"); assert.equal(g.nHidden, false);
+    await p.locator("#mbFab").click(); await p.waitForSelector(".mb-cd-p");
+    for (const vp of [{ width: 390, height: 844 }, { width: 360, height: 800 }]) { const m = await cartPage(b, cartDb(), null, { lang: "vi", rem: false, viewport: vp }); await m.waitForSelector("#mbFab"); const o = await m.evaluate(() => { const f = document.getElementById("mbFab").getBoundingClientRect(); return { sw: document.documentElement.scrollWidth - document.documentElement.clientWidth, w: f.width, r: innerWidth - f.right }; }); assert.equal(o.sw, 0); assert.ok(o.w >= 44 && o.r >= 8, JSON.stringify(o)); }
+    const e = await cartPage(b, cartDb(), null, { lang: "en", rem: false }); await e.waitForSelector(".mb-dash"); assert.equal(await e.locator("#mbFab:not([hidden])").count(), 0);
+  } finally { await b.close(); }
+});
+
+test("thông báo hoạt động: chỉ sự kiện thật, ẩn danh, bỏ sản phẩm bạn đã có, tối đa 1 lần mỗi lượt, đóng được; không có dữ liệu thì im lặng", async () => {
+  const b = await chromium.launch();
+  try {
+    const ev = { events: [{ kind: "buy", item: "m6", ts: new Date(Date.now() - 5 * 6e4).toISOString() }, { kind: "wait", item: "m3", ts: new Date(Date.now() - 60e3).toISOString() }, { kind: "join", ts: new Date().toISOString() }], joined_24h: 3 };
+    const p = await localPage(b, { lang: "vi" }); await restRoute(p, { welcome_offer: { open: false }, activity_feed: ev });
+    await p.addInitScript(() => { localStorage.setItem("wc_own", encodeURIComponent(JSON.stringify({ a: "m6", ae: Date.now() + 1e10, s: "", n: 0 }))); });
+    await p.clock.install(); await p.goto("http://site.test/index.html?intro=1");
+    await p.clock.fastForward(14500); await p.waitForSelector(".sp-toast.on");
+    const t1 = (await p.locator(".sp-toast").innerText()).replace(/\s+/g, " ");
+    assert.match(t1, /3 người mới đăng ký/, "đã có gói Vàng: bỏ đơn Vàng và đơn Bạc, chỉ còn số người mới đăng ký (số thật từ máy chủ)"); assert.doesNotMatch(t1, /Gói Vàng|Gói Bạc/);
+    const x = await localPage(b, { lang: "vi" }); await restRoute(x, { welcome_offer: { open: false }, activity_feed: ev }); await x.clock.install(); await x.goto("http://site.test/index.html?intro=1"); await x.clock.fastForward(14500); await x.waitForSelector(".sp-toast.on");
+    assert.match((await x.locator(".sp-toast").innerText()).replace(/\s+/g, " "), /Một học viên vừa mua Gói Vàng · ?5 phút trước|Một học viên vừa mua Gói Vàng\s*5 phút trước/, "chưa có gói: thấy sự kiện thật, kèm thời gian thật");
+    assert.doesNotMatch(t1, /@|gmail|[A-Z][a-z]+ [A-Z][a-z]+ vừa/, "ẩn danh");
+    await p.locator(".sp-x").click(); await p.waitForTimeout(500); assert.equal(await p.locator(".sp-toast.on").count(), 0);
+    const q = await localPage(b, { lang: "vi" }); await restRoute(q, { welcome_offer: { open: false }, activity_feed: { events: [], joined_24h: 0 } }); await q.clock.install(); await q.goto("http://site.test/index.html?intro=1"); await q.clock.fastForward(60000);
+    assert.equal(await q.locator(".sp-toast").count(), 0, "không có sự kiện thật thì không bịa");
+    const r = await localPage(b, { lang: "vi" }); await restRoute(r, {}); await r.clock.install(); await r.goto("http://site.test/index.html?intro=1"); await r.clock.fastForward(60000);
+    assert.equal(await r.locator(".sp-toast").count(), 0, "chưa chạy v41: im lặng");
+  } finally { await b.close(); }
+});
+
+test("tài khoản mới đăng nhập: nhận ngay voucher chào mừng (1 lần mỗi phiên), thấy thông báo kèm hạn; tài khoản cũ không bị gọi lại khi đã có mã", async () => {
+  const b = await chromium.launch();
+  try {
+    const exp = new Date(Date.now() + 72 * 36e5).toISOString();
+    const tok = () => localStorage.setItem("sb-qgmobyxanpfoclgpfwvm-auth-token", JSON.stringify({ access_token: "a", refresh_token: "r" }));
+    const p = await mockPage(b, cartDb({ rpc: { academy_default_voucher: null, challenge_me: CH(), welcome_claim: { ok: true, again: false, code: "WELCOME100-ZZZZZZZ", amount: 100000, min_amount: 500000, currency: "VND", expires_at: exp } } }), { lang: "vi" });
+    await p.addInitScript(tok); await p.addInitScript(() => localStorage.setItem("wc_cart_rem", "0")); await p.goto("http://site.test/account.html");
+    await p.waitForSelector(".ch-toast.on", { timeout: 8000 });
+    const tx = (await p.locator(".ch-toast").innerText()).replace(/\s+/g, " "); assert.match(tx, /Đã tặng bạn voucher 100K/); assert.match(tx, /Dùng trước/);
+    assert.equal(await p.evaluate(() => window.__rpc.filter(x => x[0] === "welcome_claim").length), 1);
+    const q = await mockPage(b, cartDb({ rpc: { academy_default_voucher: null, challenge_me: CH({ rewards: [WEL_RW] }), welcome_claim: { ok: true } } }), { lang: "vi" });
+    await q.addInitScript(tok); await q.addInitScript(() => localStorage.setItem("wc_cart_rem", "0")); await q.goto("http://site.test/account.html");
+    await q.waitForSelector("#mbWal"); await q.waitForTimeout(800);
+    assert.equal(await q.evaluate(() => window.__rpc.filter(x => x[0] === "welcome_claim").length), 0, "đã có mã chào mừng: không gọi lại");
+  } finally { await b.close(); }
+});

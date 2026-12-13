@@ -23,6 +23,7 @@
     err: "Chưa nhận được mã, hãy thử lại sau ít phút.",
     cdK: "Mã hết hạn sau", warnT: "Sắp hết hạn, dùng sớm nhé", hotT: "Hết hạn trong 24 giờ tới", endAt: "Hạn cuối {d}", units: "ngày|giờ|phút|giây", dd: "{n} ngày",
     dockK: "Voucher của bạn", dockUse: "Dùng ngay", dockMin: "Thu nhỏ", dockOpen: "Mở voucher {a}, {t}", hint: "Mã của bạn còn hạn", chipL: "còn",
+    welK: "Quà chào mừng", welH: "Tặng bạn {a} cho đơn từ {m}", welD: "Tạo tài khoản miễn phí để nhận ngay. Mã dùng 1 lần, có hiệu lực {h} giờ kể từ lúc bạn nhận.", welGo: "Tạo tài khoản nhận quà", welLater: "Để sau", welGot: "Đã tặng bạn voucher {a}", welGotD: "Dùng trước {t}. Mở Voucher của bạn để lấy mã.",
   };
   const EN = {
     k: "Knowledge challenge", h: "Study free documents, pass the quiz, earn a voucher up to {a}",
@@ -39,6 +40,7 @@
     err: "Could not create the code, please try again shortly.",
     cdK: "Code expires in", warnT: "Expiring soon, use it early", hotT: "Expires within 24 hours", endAt: "Valid until {d}", units: "days|hrs|min|sec", dd: "{n}d",
     dockK: "Your voucher", dockUse: "Use now", dockMin: "Minimize", dockOpen: "Open voucher {a}, {t}", hint: "Your code is valid for", chipL: "left",
+    welK: "", welH: "", welD: "", welGo: "", welLater: "", welGot: "", welGotD: "",
   };
   const T = k => (lang() === "vi" ? VI : EN)[k] || VI[k] || k;
   const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => (o[k] != null ? o[k] : ""));
@@ -86,8 +88,37 @@
       if (r.error) { state = /function|schema cache|does not exist/i.test(r.error.message) ? "off" : "err"; me = null; await loadSettings(); }
       else { me = r.data; settings = Object.assign({}, DEF, me.settings || {}); state = me.login ? "user" : "guest"; }
     } catch (e) { state = "guest"; }
-    paint();
+    paint(); welcomeUser();
   }
+
+
+  /* ---------- VOUCHER CHÀO MỪNG (SQL v41): tài khoản mới nhận ngay 1 mã cá nhân, hạn do máy chủ ghi. Khách chưa có tài khoản thấy lời mời sau vài giây.
+     Số tiền, đơn tối thiểu, số giờ lấy từ welcome_offer() (bảng welcome_settings), trang không tự đặt số. Chưa chạy v41 thì không hiện gì. ---------- */
+  const WELK = "wc_wel_x", WELD = 3 * 864e5;
+  async function welcomeUser() {
+    if (lang() !== "vi" || state !== "user" || !me || (me.rewards || []).some(r => r.tier === 3) || ss.get("wc_wel_try")) return;
+    ss.set("wc_wel_try", "1");
+    try {
+      const sb = await client(), r = await sb.rpc("welcome_claim");
+      if (r && !r.error && r.data && r.data.ok && !r.data.again) { await doRefresh(); toast(fill(T("welGot"), { a: kAmt(r.data.amount) }), fill(T("welGotD"), { t: fmtEnd(new Date(r.data.expires_at).getTime()) })); }
+    } catch (e) { /* chưa chạy SQL v41: bỏ qua */ }
+  }
+  let welEl = null;
+  async function welcomeGuest() {
+    if (lang() !== "vi" || session() || welEl || document.querySelector(".jy.on, .py-ov.is-in, .libr:not([hidden]), .acv:not([hidden])")) return;
+    try { if (Date.now() - Number(ls.get(WELK) || 0) < WELD) return; } catch (e) { }
+    let o = null;
+    try { const r = await fetch(URL0 + "/rest/v1/rpc/welcome_offer", { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: "{}" }); o = r.ok ? await r.json() : null; } catch (e) { }
+    if (!o || !o.open || !(o.amount > 0)) return;
+    welEl = document.createElement("aside"); welEl.className = "wl-card"; welEl.setAttribute("aria-label", T("welK"));
+    welEl.innerHTML = `<button type="button" class="wl-x" data-wl="x" aria-label="${esc(T("welLater"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <span class="wl-i">${GIFT}</span><div class="wl-b"><span class="wl-k">${esc(T("welK"))}</span><b>${esc(fill(T("welH"), { a: kAmt(o.amount), m: vnd(o.min_amount) }))}</b><small>${esc(fill(T("welD"), { h: o.valid_hours }))}</small>
+      <div class="wl-a"><a class="btn btn-primary btn-sm" href="${esc(signUrl())}">${esc(T("welGo"))}</a><button type="button" class="wl-l" data-wl="x">${esc(T("welLater"))}</button></div></div>`;
+    document.body.appendChild(welEl); requestAnimationFrame(() => requestAnimationFrame(() => welEl && welEl.classList.add("on")));
+    welEl.addEventListener("click", e => { if (e.target.closest("[data-wl]")) { ls.set(WELK, String(Date.now())); welEl.classList.remove("on"); const x = welEl; welEl = null; setTimeout(() => x.remove(), 300); } });
+  }
+  W.welcomeShowing = () => !!welEl;
+  setTimeout(welcomeGuest, 8000);   // lướt khoảng 8 giây thì mời; chỉ khách chưa đăng nhập, tối đa 1 lần mỗi 3 ngày
 
   /* ---------- vẽ khung thử thách ---------- */
   const count = () => (state === "user" && me ? (me.reads || []).length : 0);   // chỉ tài liệu đã vượt bài kiểm tra mới được tính

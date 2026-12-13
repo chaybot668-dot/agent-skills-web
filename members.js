@@ -171,6 +171,7 @@
     "vch_invalid": "Mã không hợp lệ.", "vch_expired": "Mã đã hết hạn.", "vch_exhausted": "Mã đã hết lượt sử dụng.", "vch_user_limit": "Bạn đã dùng mã này rồi.", "vch_plan_not_allowed": "Mã này không áp dụng cho gói bạn chọn.", "vch_min_amount": "Đơn chưa đạt giá trị tối thiểu của mã.", "vch_too_many": "Bạn nhập sai quá nhiều lần. Vui lòng thử lại sau 10 phút.", "vch_empty": "Hãy nhập mã giảm giá.", "vch_net": "Chưa kiểm tra được mã. Vui lòng thử lại."});
   Object.assign(T.vi, {"coEy": "Đơn hàng của bạn", "coDur": "Thời hạn {d} ngày, trả một lần, không tự gia hạn.", "coBase": "Giá gói", "coVc": "Mã {c}", "coTot": "Số tiền thanh toán", "coSrv": "Số tiền do máy chủ tính lại khi tạo mã QR. Nếu khác số trên, hệ thống dừng lại và không tạo thanh toán.", "coPay": "Thanh toán {p} bằng QR", "coAfter": "Quyền truy cập được mở tự động khi cổng payOS xác nhận đã nhận tiền. Trang sẽ tự cập nhật.", "coChange": "Đổi gói", "coPick": "Chọn gói này", "coPicked": "Đang chọn", "coNoVc": "Mã {c} không áp dụng cho gói này: {r}", "coKeep": "Bạn đã chọn {p}. Đăng nhập bằng Google để tiếp tục, gói bạn chọn được giữ nguyên.", "coOwned": "Bạn đã có gói này hoặc hạng cao hơn, nên không cần mua lại.", "coDefault": "ưu đãi mặc định", "vk_percent": "Giảm {v}%", "vk_amount": "Giảm {v}", "vk_fixed": "Giá ưu đãi cố định cho gói", "vk_other": "Mã giảm giá", "vk_own": "Mã thưởng của bạn", "vchAsk2": "Có mã thưởng từ Thử thách? Nhập để cộng dồn (tối đa 2 mã)", "vchLabelDef": "Ưu đãi mặc định", "vchLabelOwn": "Mã của bạn", "vch_stack_not_allowed": "Hai mã này không dùng chung được. Chỉ cộng dồn 1 mã ưu đãi chung với 1 mã thưởng của bạn từ Thử thách.", "vch_too_many_codes": "Chỉ dùng tối đa 2 mã.", "vch_max2": "Đã đủ 2 mã. Hãy bỏ một mã trước khi thêm mã khác.", "vch_dup": "Mã này đã được áp dụng.", "vch_stack_unsupported": "Hệ thống thanh toán chưa hỗ trợ dùng 2 mã cùng lúc. Bạn vẫn dùng được từng mã riêng.", "vch_stack_unavailable": "Chưa thể dùng 2 mã cùng lúc lúc này. Vui lòng thử lại sau hoặc dùng từng mã riêng.", "coSave": "Bạn tiết kiệm {d} ({p}%) so với giá gói", "coStep": "Mã {c}", "coDisc": "Tổng giảm"});
   Object.assign(T.en, {"coEy": "Your order", "coDur": "{d} days, paid once, no auto-renewal.", "coBase": "Plan price", "coVc": "Code {c}", "coTot": "Amount to pay", "coSrv": "The server recalculates this amount when it creates the QR code. If it differs, checkout stops and no payment is created.", "coPay": "Pay {p} by QR", "coAfter": "Access opens automatically once payOS confirms the payment. This page updates by itself.", "coChange": "Change plan", "coPick": "Choose this plan", "coPicked": "Selected", "coNoVc": "Code {c} does not apply to this plan: {r}", "coKeep": "You picked {p}. Sign in with Google to continue; your plan stays selected.", "coOwned": "You already hold this plan or a higher one, so there is nothing to buy again.", "coDefault": "default offer", "vk_percent": "{v}% off", "vk_amount": "{v} off", "vk_fixed": "Fixed offer price for the plan", "vk_other": "Discount code", "vchAsk": "Have a discount code?", "vchLabel": "Discount code", "vchPh": "Enter a discount code", "vchApply": "Apply", "vchRemove": "Remove", "vchOff": "Code", "vchOk": "Code {c} applied. New prices show on the eligible plans.", "vchSome": "Code {c} applies to some plans only; see the prices below.", "vch_invalid": "This code is not valid.", "vch_expired": "This code has expired.", "vch_exhausted": "This code has no uses left.", "vch_user_limit": "You have already used this code.", "vch_plan_not_allowed": "This code does not apply to the plan you picked.", "vch_min_amount": "The order is below this code's minimum amount.", "vch_too_many": "Too many wrong attempts. Please try again in 10 minutes.", "vch_empty": "Please enter a code.", "vch_net": "Could not check the code. Please try again."});
+  Object.assign(T.vi, {"walT": "Voucher của tôi", "walRule": "Mỗi đơn dùng tối đa 2 mã: 1 mã chung và 1 mã cá nhân, không trùng nhau. Mỗi mã chỉ dùng 1 lần.", "walUse": "Dùng mã", "walDef": "Mã ưu đãi chung", "walCh": "Thưởng thử thách", "walWel": "Quà chào mừng", "walMin": "Đơn từ {m}", "walEnd": "Hết hạn {d}", "walOpen": "Không giới hạn thời gian", "walLeft": "Còn", "walAny": "Mọi đơn Academy", "walCnt": "{n} voucher đang có", "cartFab": "Mở giỏ hàng"});
   Object.assign(T.vi, {"cartBtn": "Giỏ hàng", "cartT": "Giỏ hàng của bạn", "cartEmpty": "Giỏ hàng đang trống. Bấm Thêm vào giỏ ở gói hoặc tài liệu bạn quan tâm. Nếu bạn bấm thanh toán rồi thoát giữa chừng, món đó cũng tự nằm lại trong giỏ.", "cartAdd": "Thêm vào giỏ", "cartIn": "Trong giỏ ✓", "cartAdded": "Đã thêm vào giỏ hàng.", "cartRm": "Xóa", "cartPlan": "Gói", "cartDoc": "Tài liệu", "cartCovered": "Đã gồm trong gói", "cartTotal": "Tổng giá niêm yết", "cartTotalNote": "Mã giảm giá (nếu có) và số tiền cuối cùng hiện ở bước thanh toán, do máy chủ tính. Mỗi lần thanh toán một mục.", "cartPayPlan": "Thanh toán gói · {p}", "cartPayDoc": "Thanh toán · {p}", "cartAband": "Bạn chưa hoàn tất thanh toán. Món này đã nằm trong giỏ hàng, bạn thanh toán lại bất cứ lúc nào.", "cartLater": "Thêm vào giỏ, thanh toán sau", "cartHintCode": "Bạn có mã giảm {a} chưa dùng (hạn {d}). Dùng cho gói trong giỏ.", "cartUseCode": "Dùng mã", "cartHintClaim": "Bạn đã đủ điều kiện nhận mã giảm {a}. Nhận ở mục Thử thách tri thức.", "cartClaim": "Nhận mã", "cartHintRead": "Đọc thêm {n} tài liệu miễn phí để nhận mã giảm {a} cho gói thành viên.", "cartReadGo": "Mở thư viện", "cartHintSum": "Mua lẻ {k} tài liệu này hết {s}, cao hơn gói {g} ({p}). Gói mở toàn bộ các tài liệu đó.", "cartSeePlans": "Xem gói", "cartGeneric": "Giỏ hàng của bạn còn {n} mục chưa thanh toán.", "cartOpen": "Xem giỏ hàng", "cartClose": "Đóng", "cartAckErr": "Hãy tích xác nhận điều khoản trước khi thanh toán."});
   const t = k => (T[lang()] || T.en)[k];
   const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => o[k]);
@@ -457,6 +458,25 @@
   }
   /* KHUNG THANH TOÁN 2 CỘT: trái là tóm tắt đơn (giá gói, mã, số tiền), phải là mã giảm giá, xác nhận và nút trả tiền.
      Mọi con số lấy từ bảng offer hoặc từ báo giá của máy chủ (create-payment, quote). Trang không tự tính giảm giá. */
+  /* VOUCHER CỦA TÔI: liệt kê mã đang có (mã chung do quản trị chọn + mã cá nhân từ thử thách và chào mừng), số lượng và hạn. Dữ liệu từ máy chủ; hạn là hạn thật. */
+  const walFmt = ms => { ms = Math.max(0, ms); const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4), s2 = Math.floor(ms % 6e4 / 1e3), p = n => String(n).padStart(2, "0"); return (d ? d + " ngày " : "") + p(h) + ":" + p(m) + ":" + p(s2); };
+  function walletList() {
+    if (lang() !== "vi") return [];
+    const out = [], d = chData && !chData.none ? chData : null;
+    if (defVch && defVch.code && !defVch.legacy && (!defVch.expires_at || new Date(defVch.expires_at).getTime() > Date.now())) out.push({ code: defVch.code, kind: "def", end: defVch.expires_at ? new Date(defVch.expires_at).getTime() : 0, label: vchType(defVch.code).replace(" · " + t("coDefault"), ""), min: Number(defVch.min_amount) || 0 });
+    if (d) (d.rewards || []).filter(r => (r.currency || "VND") === "VND" && !r.used && new Date(r.expires_at).getTime() > Date.now()).forEach(r => out.push({ code: r.code, kind: r.tier === 3 ? "wel" : "ch", end: new Date(r.expires_at).getTime(), label: money(r.amount), min: Number(r.min_amount) || 0 }));
+    return out;
+  }
+  function walletBox() {
+    const L = walletList(); if (!L.length) return "";
+    return `<section class="mb-wal" id="mbWal" aria-label="${esc(t("walT"))}"><div class="mb-wal-h"><h2>${esc(t("walT"))}</h2><span class="mb-wal-n" aria-hidden="true">${L.length}</span><span class="sr-only">${esc(fill(t("walCnt"), { n: L.length }))}</span></div>
+      <p class="mb-wal-r">${esc(t("walRule"))}</p><ul class="mb-wal-l">${L.map(v => {
+        const left = v.end ? v.end - Date.now() : 0, hot = v.end && left <= 864e5;
+        return `<li class="mb-wal-i${hot ? " is-hot" : ""}"><span class="mb-wal-k">${esc(t(v.kind === "def" ? "walDef" : v.kind === "wel" ? "walWel" : "walCh"))}</span><b class="mb-wal-v">${esc(v.label)}</b><span class="mb-wal-m">${esc(v.min ? fill(t("walMin"), { m: vnd(v.min) }) : t("walAny"))}</span>
+          <span class="mb-wal-e${hot ? " is-hot" : ""}">${v.end ? esc(fill(t("walEnd"), { d: fmtDate(v.end) })) + ` · <b data-vc-cd="${v.end}" data-u="t">${esc(walFmt(left))}</b>` : esc(t("walOpen"))}</span>
+          <div class="mb-wal-c"><code>${esc(v.code)}</code><button type="button" class="btn btn-primary btn-sm" data-wuse="${esc(v.code)}">${esc(t("walUse"))}</button></div></li>`;
+      }).join("")}</ul></section>`;
+  }
   function vchType(code) {
     const d = defVch && defVch.code === code && !defVch.legacy ? defVch : null; if (!d) return defVch && defVch.code === code ? t("vk_other") + " · " + t("coDefault") : t("vk_own");
     const k = d.kind === "percent" ? fill(t("vk_percent"), { v: d.value }) : d.kind === "amount" ? fill(t("vk_amount"), { v: vnd(d.value) }) : d.kind === "fixed" ? t("vk_fixed") : t("vk_other");
@@ -650,6 +670,7 @@
         : `<a class="mb-banner" href="#mbPlans"><span>${esc(t("banner"))} <b>${esc(fprice())}</b> <small>(${esc(fday())})</small>${promoOn() ? ` <small class="mb-count-w">· ${esc(t("promoEnds"))} ${countdown()}</small>` : ""}</span><span class="mb-banner-b">${esc(t("bannerBtn"))} →</span></a>`}
       ${adminCard()}
       ${hasAll() && !hasForum() && !isAdminUser ? supremeCard(true) : ""}
+      ${walletBox()}
       ${pfShowcase()}
       <div class="ch-host ch-in-mb" id="challenge" data-challenge></div>
       ${ladderHtml(tk)}
@@ -674,6 +695,7 @@
     const keepQ = document.activeElement && document.activeElement.id === "mbQ";
     root.innerHTML = session ? memberView() : guestView();
     root.classList.toggle("is-guest", !session); root.classList.toggle("is-member", !!session);
+    cartFab(); { const n = cartList().length; $$(".mb-fab .mb-cart-n").forEach(e => { e.textContent = n; e.hidden = !n; }); }
     $$(".js-google", root).forEach(b => b.addEventListener("click", login));
     const out = $("#acOut"); if (out) out.addEventListener("click", () => (window.WC && WC.logout ? WC.logout(sb) : sb.auth.signOut()));
     ["#acProf", "#acProf2"].forEach(id => { const b = $(id); if (b) b.addEventListener("click", () => { if (window.WC && WC.profile) WC.profile.edit(); }); });
@@ -688,6 +710,7 @@
     } else if (session && payOn() && vcUrl && !vch.vcDone && !vch.codes.length) { vch.vcDone = true; vch.auto = true; applyVoucher(vcUrl); }   // mã mặc định do quản trị chọn (máy chủ kiểm tra; im lặng nếu không hợp lệ)
     $$(".js-google[data-plan]", root).forEach(b => b.addEventListener("click", () => saveIntent({ plan: b.dataset.plan }), { capture: true }));
     const cb = $("#mbCartB"); if (cb) cb.addEventListener("click", () => openCart());
+    $$("[data-wuse]").forEach(b => b.addEventListener("click", () => { const pp = $("#mbPlans"); applyVoucher(b.dataset.wuse); if (pp) pp.scrollIntoView({ block: "start", behavior: "smooth" }); }));
     $$("[data-cart]", root).forEach(b => b.addEventListener("click", () => { cartAdd(b.dataset.cart); cartFlash(t("cartAdded")); paint(); }));
     $$("[data-cartopen]", root).forEach(b => b.addEventListener("click", () => openCart()));
     $$("[data-sel]", root).forEach(b => b.addEventListener("click", () => { sel = b.dataset.sel; saveIntent({ plan: sel }); paint(); const co = $("#mbCo"); if (co) co.scrollIntoView({ block: "start", behavior: "smooth" }); }));
@@ -785,7 +808,13 @@
     return out;
   }
   function cartClean() { if (!cartOn() || !products.length) return; const ok = cartList().map(x => x.id), raw = cartRaw(); if (raw.some(x => !ok.includes(x.id))) cartSave(raw.filter(x => ok.includes(x.id))); }
-  function cartSync() { const n = cartList().length; $$(".mb-cart-n").forEach(e => { e.textContent = n; e.hidden = !n; }); if (cartOpen) drawCart(); }
+  function cartFab() {
+    let b = $("#mbFab");
+    if (!cartOn()) { if (b) b.hidden = true; return; }
+    if (!b) { b = document.createElement("button"); b.type = "button"; b.id = "mbFab"; b.className = "mb-fab"; b.setAttribute("aria-haspopup", "dialog"); b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a1 1 0 001 .8h8.6a1 1 0 001-.8L19 8H6.2"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="16.5" cy="19" r="1.3"/></svg><span class="mb-cart-n" hidden>0</span>'; b.addEventListener("click", () => openCart()); document.body.appendChild(b); }
+    b.setAttribute("aria-label", t("cartFab")); b.hidden = false;
+  }
+  function cartSync() { cartFab(); const n = cartList().length; $$(".mb-cart-n").forEach(e => { e.textContent = n; e.hidden = !n; }); if (cartOpen) drawCart(); }
   function cartFlash(msg) {
     let f = $("#mbCartF"); if (!f) { f = document.createElement("div"); f.id = "mbCartF"; f.className = "mb-cart-flash"; f.setAttribute("role", "status"); document.body.appendChild(f); }
     f.textContent = msg; f.classList.add("is-on"); clearTimeout(cartFlashT); cartFlashT = setTimeout(() => f.classList.remove("is-on"), 2200);
@@ -1063,7 +1092,7 @@
         if (pl && forMe(pool).includes(pl)) { sel = it.plan; vch.focusCo = true; } else if (pl) { payBanner = { k: "coOwned", c: "" }; saveIntent({ plan: "" }); }
       }
     }
-    state = "ready"; cartClean(); paint(); setTimeout(cartRemind, 1500);
+    state = "ready"; cartClean(); paint(); cartSync(); if (session && lang() === "vi") loadCh().then(() => paint());   /* nạp mã đang có để vẽ Voucher của tôi */ setTimeout(cartRemind, 1500);
     if (!deepDone && /^#doc-[\w-]+$/.test(location.hash)) {   // liên kết từ trang Academy: account.html#doc-<mã>
       deepDone = true; const el = document.getElementById(location.hash.slice(1));
       if (el) setTimeout(() => { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("is-flash"); setTimeout(() => el.classList.remove("is-flash"), 1800); }, 300);
