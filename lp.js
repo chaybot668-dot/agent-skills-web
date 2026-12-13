@@ -12,7 +12,13 @@
   if (app && !/[?&]intro=1/.test(location.search)) {
     let has = false;
     try { const k = "sb-qgmobyxanpfoclgpfwvm-auth-token", st = window.WC && WC.authStorage, raw = st ? st.getItem(k) : localStorage.getItem(k), o = raw && JSON.parse(raw); has = !!(o && (o.refresh_token || (o.currentSession && o.currentSession.refresh_token))); } catch (e) { }
-    if (has) { location.replace(app === "forum.html" ? "learn.html" : app); return; }
+    if (has && app === "account.html") {   /* Academy: người đã đăng nhập vẫn xem trang giới thiệu bình thường, có thanh lối tắt vào khu thành viên */
+      document.documentElement.classList.add("lp-signed");
+      const bar = document.createElement("div"); bar.className = "lp-memb"; bar.setAttribute("role", "note");
+      const vi = document.documentElement.lang === "vi";
+      bar.innerHTML = '<span data-i18n data-vi="Bạn đang đăng nhập" data-en="You are signed in">' + (vi ? "Bạn đang đăng nhập" : "You are signed in") + '</span><a class="lp-btn lp-btn-gold" href="account.html"><span data-i18n data-vi="Vào khu thành viên của tôi" data-en="Open my member area">' + (vi ? "Vào khu thành viên của tôi" : "Open my member area") + '</span></a>';
+      const main = document.getElementById("main"); if (main) main.insertBefore(bar, main.firstChild);
+    } else if (has) { location.replace(app === "forum.html" ? "learn.html" : app); return; }
   }
 
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;

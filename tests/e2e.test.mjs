@@ -884,3 +884,31 @@ test("cộng dồn 3 loại mã: TUHAOVIETNAM + mã thưởng + mã chào mừng
     assert.deepEqual(await p.evaluate(() => window.__fn.find(x => x[1].item)[1]), { item: "y1", voucher: "DEFX", vouchers: ["DEFX", "DOC100-AAAAAAA", "WELCOME100-ZZZZZZZ"] });
   } finally { await b.close(); }
 });
+
+test("đã đăng nhập: trang Academy vẫn xem bình thường (có thanh vào khu thành viên); Supreme vẫn mở thẳng lớp học", async () => {
+  const b = await chromium.launch();
+  try {
+    const tok = JSON.stringify({ refresh_token: "r" });
+    const a = await localPage(b, { lang: "vi" });
+    await a.addInitScript(t => localStorage.setItem("sb-qgmobyxanpfoclgpfwvm-auth-token", t), tok);
+    await a.goto("http://site.test/academy.html");
+    await a.waitForSelector(".lp-memb");
+    assert.match(a.url(), /academy\.html$/, "không bị chuyển khỏi trang giới thiệu");
+    assert.equal(await a.locator(".lp-memb a").getAttribute("href"), "account.html");
+    assert.ok(await a.locator("#premium").count(), "vẫn thấy phần nội dung giới thiệu");
+    const s = await localPage(b, { lang: "vi" });
+    await s.addInitScript(t => localStorage.setItem("sb-qgmobyxanpfoclgpfwvm-auth-token", t), tok);
+    await s.goto("http://site.test/supreme.html").catch(() => { });
+    await s.waitForURL(/learn\.html/, { timeout: 5000 });
+  } finally { await b.close(); }
+});
+
+test("chọn gói Academy (khu thành viên) có phần lợi ích: nội dung đọc được, 3 sai lầm, chu kỳ", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await acPage(b, acDb(), "account.html");
+    await p.waitForSelector("#mbPlans");
+    const t = await p.locator("#mbPlans").innerText();
+    assert.match(t, /Bạn sẽ thực sự đọc được gì bên trong/); assert.match(t, /Đu đỉnh vì sợ lỡ cơ hội/); assert.match(t, /Downtrend: vận dụng để mua tài sản giá thấp/);
+  } finally { await b.close(); }
+});
