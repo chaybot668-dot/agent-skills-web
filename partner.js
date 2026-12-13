@@ -26,7 +26,7 @@
   const tName = i => (NAMES[i] ? NAMES[i][vi() ? 0 : 1] : "");
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const date = d => (d ? new Date(d).toLocaleDateString(vi() ? "vi-VN" : "en-GB", { day: "2-digit", month: "2-digit", year: "numeric" }) : "");
-  const ITEM = { m3: "Academy · 3 tháng", m6: "Academy · 6 tháng", y1: "Academy · 12 tháng", sp1: "Supreme · 1 năm", sp3: "Supreme · 3 năm", spl: "Supreme · Trọn đời" };
+  const ITEM = { m3: "Academy · 6 tháng", m6: "Academy · 3 năm", y1: "Academy · Trọn đời", sp1: "Supreme · 1 năm", sp3: "Supreme · 3 năm", spl: "Supreme · Trọn đời" };
 
   const sb = window.supabase ? window.supabase.createClient(AUTH.url, AUTH.anonKey, { auth: Object.assign({ persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }, window.WC && WC.authStorage ? { storage: WC.authStorage } : {}) }) : null;
   if (sb && window.WC) WC.sb = sb;   // notify.js dùng chung phiên này
