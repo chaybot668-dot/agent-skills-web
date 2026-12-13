@@ -160,4 +160,23 @@ const mkSp = (extra = {}) => mk({ supreme_offer: [spOffer], vouchers: [V({ code:
   assert.equal(json.quote.sp1.total, 8611200); assert.equal(json.quote.sp3.discount, 1476800); assert.equal(json.quote.m6.discount, 0); assert.equal(json.quote.spl.total, 32968000); assert.equal(json.quote.spl.discount, 0); }
 // mã giá cố định không tự áp lên Supreme
 assert.equal(cp.checkVoucher(V({ kind: "fixed", value: 1, plans: ["m6", "y1"], plan_prices: { m6: 568000, y1: 688000, sp1: 1000 } }), ctx({ item: "sp1", base: 9568000 })).reason, "plan_not_allowed");
+// mã USD (thử thách quốc tế) không bao giờ áp vào đơn VND
+assert.equal(cp.checkVoucher(V({ kind: "amount", value: 20, currency: "USD" }), ctx()).reason, "invalid", "mã USD bị từ chối ở PayOS");
+assert.equal(cp.checkVoucher(V({ kind: "amount", value: 100000, currency: "VND" }), ctx()).ok, true, "mã VND vẫn dùng bình thường");
+
+// --- cộng dồn 3 loại mã: chung + thưởng thử thách + chào mừng ---
+{ const PUB = V({ code: "TUHAOVIETNAM", kind: "fixed", value: 1, plans: ["m3", "m6", "y1"], plan_prices: { m3: 668000 } });
+  const CH = V({ code: "DOC100", kind: "amount", value: 100000 }), WL = V({ code: "WELCOME100-AB", kind: "amount", value: 100000, min_amount: 500000 });
+  const L = (code, v, extra = {}) => ({ code, v, personal: false, used: 0, usedByUser: 0, ...extra });
+  const c3 = { item: "m3", listBase: 1014000, now: Date.parse("2026-12-10T00:00:00Z") };
+  const all = cp.stackVouchers([L("WELCOME100-AB", WL, { welcome: true }), L("DOC100", CH, { personal: true }), L("TUHAOVIETNAM", PUB)], c3, true);
+  assert.deepEqual(all.steps.map((x) => x.code), ["TUHAOVIETNAM", "DOC100", "WELCOME100-AB"], "thứ tự: chung, thưởng, chào mừng");
+  assert.equal(all.steps[2].total, 468000, "668.000 - 100.000 - 100.000");
+  assert.equal(cp.stackVouchers([L("TUHAOVIETNAM", PUB), L("WELCOME100-AB", WL, { welcome: true })], c3, true).steps.length, 2, "chung + chào mừng");
+  assert.equal(cp.stackVouchers([L("DOC100", CH, { personal: true }), L("WELCOME100-AB", WL, { welcome: true })], c3, true).steps.length, 2, "thưởng + chào mừng, không cần mã chung");
+  assert.equal(cp.stackVouchers([L("A", PUB), L("B", PUB)], c3, true).stackError, "stack_not_allowed", "hai mã chung: không");
+  assert.equal(cp.stackVouchers([L("A", CH, { personal: true }), L("B", CH, { personal: true })], c3, true).stackError, "stack_not_allowed", "hai mã thưởng: không");
+  assert.equal(cp.stackVouchers([L("A", WL, { welcome: true }), L("B", WL, { welcome: true })], c3, true).stackError, "stack_not_allowed", "hai mã chào mừng: không");
+  assert.equal(cp.voucherCodes({ vouchers: ["a", "b", "c"] }, "m3").length, 3); assert.equal(cp.voucherCodes({ vouchers: ["a", "b", "c", "d"] }, "m3"), "too_many_codes");
+}
 console.log("voucher tests OK");

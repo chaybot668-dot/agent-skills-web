@@ -21,7 +21,19 @@ assert.equal(cp.planAmount("m6", offer, 10, T("2026-12-20T10:00:00+07:00")), 449
 assert.equal(cp.planAmount("m6", offer, 100, T("2026-12-20T10:00:00+07:00")), 549000, "6 tháng hết suất -> niêm yết");
 assert.equal(cp.planAmount("m6", { ...offer, promo_end: null }, 0), 449000, "6 tháng không hạn -> giá bán");
 assert.throws(() => cp.planAmount("m6", { ...offer, price_m6_sale: undefined, price_m6_list: undefined }, 0), /not configured/, "chưa chạy v14 -> không bán 6 tháng với giá lạ");
-assert.equal(cp.PLAN_DAYS.m6, 183); assert.equal(wh.PLAN_DAYS.m6, 183, "webhook cấp đúng 183 ngày cho gói 6 tháng");
+assert.deepEqual(cp.PLAN_DAYS, { m3: 183, m6: 1095, y1: null }, "6 tháng, 3 năm, trọn đời"); assert.deepEqual(wh.PLAN_DAYS, cp.PLAN_DAYS, "webhook cấp đúng thời hạn như lúc tạo đơn");
+{ const now = Date.parse("2026-12-20T00:00:00Z");
+  assert.equal(wh.planExpiry(null, "m3", now), new Date(now + 183 * 864e5).toISOString(), "Bạc: 183 ngày");
+  assert.equal(wh.planExpiry({ expires_at: new Date(now + 10 * 864e5).toISOString() }, "m6", now), new Date(now + (10 + 1095) * 864e5).toISOString(), "Vàng: cộng dồn 3 năm");
+  assert.equal(wh.planExpiry({ expires_at: new Date(now + 10 * 864e5).toISOString() }, "y1", now), null, "Kim cương: trọn đời (không hết hạn)");
+  assert.equal(wh.planExpiry({ expires_at: null }, "m3", now), null, "đã trọn đời thì không bao giờ bị hạ xuống có hạn");
+  // bù trừ Supreme: đơn cũ (trước mốc 14/12/2026) tính theo thời hạn cũ, đơn y1 mới (trọn đời) không có gì để quy đổi
+  const exp = new Date(Date.parse("2027-03-20T00:00:00Z")).toISOString(), n2 = Date.parse("2026-12-20T00:00:00Z");
+  const old = cp.academyCredit([{ item: "y1", amount: 365000, paid_at: "2026-06-20T00:00:00Z" }], exp, n2, 26000);
+  assert.ok(old.amount > 0 && old.days > 0, "đơn y1 cũ (12 tháng) vẫn được quy đổi");
+  const fresh = cp.academyCredit([{ item: "y1", amount: 2668000, paid_at: "2026-12-15T00:00:00Z" }], exp, n2, 26000);
+  assert.equal(fresh.amount, 0, "y1 mới là trọn đời: không quy đổi");
+}
 // --- mã đơn: số nguyên an toàn, khác nhau ---
 const codes = new Set(); const t0 = Date.now(); for (let i = 0; i < 2000; i++) codes.add(cp.newOrderCode(t0 + i, Math.random()));
 for (const c of codes) { assert.ok(Number.isSafeInteger(c)); }
@@ -83,7 +95,7 @@ function fake(init = {}) {
   d = (new Date(wh.giftAcademyExpiry({ expires_at: exp }, "sp3", 0, now)) - now) / 864e5; assert.ok(Math.abs(d - 1295) < 1e-6, "không bù trừ thì cộng dồn " + d);
   assert.equal(wh.giftAcademyExpiry({ expires_at: exp }, "spl", 200, now), null); }
 // --- bù trừ Academy theo ngày, trên số tiền THỰC TRẢ ---
-{ const now = Date.UTC(2027, 0, 1), day = 864e5, iso = ms => new Date(ms).toISOString();
+{ const now = Date.UTC(2026, 11, 1), day = 864e5, iso = ms => new Date(ms).toISOString();
   // Mua gói 12 tháng 2.574.000 đ, đã dùng 65 ngày, còn 300 ngày
   let c = cp.academyCredit([{ item: "y1", amount: 2574000, currency: "VND", paid_at: iso(now - 65 * day) }], iso(now + 300 * day), now, 26000);
   assert.equal(c.amount, Math.floor(2574000 * 300 / 365 / 1000) * 1000, "giá trị còn lại theo ngày: " + c.amount); assert.ok(Math.abs(c.days - 300) < 1e-3);

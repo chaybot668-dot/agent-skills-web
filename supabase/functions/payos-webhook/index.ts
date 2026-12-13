@@ -33,7 +33,7 @@ export async function verifyWebhook(body: any, checksumKey: string): Promise<boo
   const expect = await hmacHex(checksumKey, dataSigString(body.data));
   return safeEqual(expect, String(body.signature).toLowerCase());
 }
-export const PLAN_DAYS: Record<string, number> = { m3: 90, m6: 183, y1: 365 };
+export const PLAN_DAYS: Record<string, number | null> = { m3: 183, m6: 1095, y1: null };
 export const SP_DAYS: Record<string, number | null> = { sp1: 365, sp3: 1095, spl: null };   // Supreme Lounge qua payOS; spl = trọn đời (không hạn)
 const SP_RANK: Record<string, number> = { sp1: 1, sp3: 2, spl: 3 };
 
@@ -59,11 +59,19 @@ export function giftAcademyExpiry(cur: { expires_at: string | null } | null | un
   return newExpiry(cur?.expires_at, gift, now);
 }
 
+// Thời hạn gói Academy (từ 2026-12-14): m3 = 6 tháng (Bạc), m6 = 3 năm (Vàng), y1 = trọn đời (Kim cương, null = không hết hạn).
+// Đã trọn đời thì mua gói nào cũng giữ trọn đời (không bao giờ hạ xuống có hạn).
+export function planExpiry(cur: { expires_at: string | null } | null | undefined, item: string, now = Date.now()): string | null {
+  if (cur && cur.expires_at === null) return null;
+  const d = PLAN_DAYS[item];
+  return d == null ? null : newExpiry(cur?.expires_at, d, now);
+}
+
 export async function grantForOrder(admin: any, order: { user_id: string; item: string; order_code?: number; credit_days?: number | string | null }): Promise<unknown> {
   let grantErr: unknown = null;
   if (order.item in PLAN_DAYS) {
     const { data: cur } = await admin.from("entitlements").select("expires_at").eq("user_id", order.user_id).eq("product_id", "plan-all").maybeSingle();
-    const exp = newExpiry(cur?.expires_at, PLAN_DAYS[order.item]);
+    const exp = planExpiry(cur, order.item);
     const r = await admin.from("entitlements").upsert({ user_id: order.user_id, product_id: "plan-all", source: "payos", expires_at: exp }, { onConflict: "user_id,product_id" });
     grantErr = r.error;
   } else if (order.item in SP_DAYS) {   // Supreme: mở quyền diễn đàn 'plan-forum' (gia hạn cộng dồn), ghi nhớ hạng cao nhất
