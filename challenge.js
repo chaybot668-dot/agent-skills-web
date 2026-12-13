@@ -23,7 +23,7 @@
     err: "Chưa nhận được mã, hãy thử lại sau ít phút.",
     cdK: "Mã hết hạn sau", warnT: "Sắp hết hạn, dùng sớm nhé", hotT: "Hết hạn trong 24 giờ tới", endAt: "Hạn cuối {d}", units: "ngày|giờ|phút|giây", dd: "{n} ngày",
     dockK: "Voucher của bạn", dockUse: "Dùng ngay", dockMin: "Thu nhỏ", dockOpen: "Mở voucher {a}, {t}", hint: "Mã của bạn còn hạn", chipL: "còn",
-    welK: "Quà chào mừng", welH: "Tặng bạn {a} cho đơn từ {m}", welD: "Tạo tài khoản miễn phí để nhận ngay. Mã dùng 1 lần, có hiệu lực {h} giờ kể từ lúc bạn nhận.", welGo: "Tạo tài khoản nhận quà", welLater: "Để sau", welGot: "Đã tặng bạn voucher {a}", welGotD: "Dùng trước {t}. Mở Voucher của bạn để lấy mã.",
+    welK: "Quà chào mừng", welH: "Tặng bạn {a} cho đơn từ {m}", welD: "Tạo tài khoản miễn phí để nhận ngay. Mã dùng 1 lần, có hiệu lực {h} giờ kể từ lúc bạn nhận.", welGo: "Tạo tài khoản nhận quà", welLater: "Để sau", wmK: "Quà chào mừng", wmHi: "Chào mừng {n} đến với WISTONE CAPITAL", wmHi0: "Chào mừng bạn đến với WISTONE CAPITAL", wmFresh: "Chúng tôi vừa tặng bạn một voucher dành riêng cho tài khoản của bạn. Dùng trước khi hết giờ để có mức giá tốt nhất cho khóa học đầu tiên.", wmBack: "Voucher dành riêng cho bạn vẫn còn hiệu lực. Dùng trước khi hết giờ nhé.", wmFor: "cho đơn từ {m}", wmCd: "Voucher hết hạn sau", wmGo: "Dùng voucher ngay", wmD: "ngày", welGot: "Đã tặng bạn voucher {a}", welGotD: "Dùng trước {t}. Mở Voucher của bạn để lấy mã.",
   };
   const EN = {
     k: "Knowledge challenge", h: "Study free documents, pass the quiz, earn a voucher up to {a}",
@@ -40,7 +40,7 @@
     err: "Could not create the code, please try again shortly.",
     cdK: "Code expires in", warnT: "Expiring soon, use it early", hotT: "Expires within 24 hours", endAt: "Valid until {d}", units: "days|hrs|min|sec", dd: "{n}d",
     dockK: "Your voucher", dockUse: "Use now", dockMin: "Minimize", dockOpen: "Open voucher {a}, {t}", hint: "Your code is valid for", chipL: "left",
-    welK: "", welH: "", welD: "", welGo: "", welLater: "", welGot: "", welGotD: "",
+    welK: "", welH: "", welD: "", welGo: "", welLater: "", welGot: "", welGotD: "", wmK: "", wmHi: "", wmHi0: "", wmFresh: "", wmBack: "", wmFor: "", wmCd: "", wmGo: "", wmD: "",
   };
   const T = k => (lang() === "vi" ? VI : EN)[k] || VI[k] || k;
   const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => (o[k] != null ? o[k] : ""));
@@ -95,13 +95,50 @@
   /* ---------- VOUCHER CHÀO MỪNG (SQL v41): tài khoản mới nhận ngay 1 mã cá nhân, hạn do máy chủ ghi. Khách chưa có tài khoản thấy lời mời sau vài giây.
      Số tiền, đơn tối thiểu, số giờ lấy từ welcome_offer() (bảng welcome_settings), trang không tự đặt số. Chưa chạy v41 thì không hiện gì. ---------- */
   const WELK = "wc_wel_x", WELD = 3 * 864e5;
+  const WELM = "wc_wel_seen";   // lần gần nhất hiện hộp chào mừng cho một mã (tối đa 1 lần / 24 giờ / mã, trừ lúc vừa tặng)
+  function userName() {
+    try { const o = session(), u = (o && o.user) || {}, m = u.user_metadata || {}, n = m.full_name || m.name || (u.email ? String(u.email).split("@")[0] : ""); return String(n).trim().split(/\s+/).slice(-2).join(" ").slice(0, 28); } catch (e) { return ""; }
+  }
   async function welcomeUser() {
-    if (lang() !== "vi" || state !== "user" || !me || (me.rewards || []).some(r => r.tier === 3) || ss.get("wc_wel_try")) return;
-    ss.set("wc_wel_try", "1");
-    try {
-      const sb = await client(), r = await sb.rpc("welcome_claim");
-      if (r && !r.error && r.data && r.data.ok && !r.data.again) { await doRefresh(); toast(fill(T("welGot"), { a: kAmt(r.data.amount) }), fill(T("welGotD"), { t: fmtEnd(new Date(r.data.expires_at).getTime()) })); }
-    } catch (e) { /* chưa chạy SQL v41: bỏ qua */ }
+    if (lang() !== "vi" || state !== "user" || !me) return;
+    const have = () => (me.rewards || []).find(r => r.tier === 3 && !r.used && new Date(r.expires_at).getTime() > Date.now());
+    if (!(me.rewards || []).some(r => r.tier === 3)) {
+      if (ss.get("wc_wel_try")) return;
+      ss.set("wc_wel_try", "1");
+      try {
+        const sb = await client(), r = await sb.rpc("welcome_claim");
+        if (r && !r.error && r.data && r.data.ok && !r.data.again) { await doRefresh(); const g = have() || { code: r.data.code, amount: r.data.amount, min_amount: r.data.min_amount, expires_at: r.data.expires_at }; if (g.code && new Date(g.expires_at).getTime() > Date.now()) welcomeModal(g, true); }
+      } catch (e) { /* chưa chạy SQL v41: bỏ qua */ }
+      return;
+    }
+    const g = have(); if (!g) return;
+    if (ss.get("wc_wel_mod")) return;
+    let last = 0; try { last = Number((JSON.parse(ls.get(WELM) || "{}"))[g.code] || 0); } catch (e) { }
+    if (Date.now() - last > DAY) welcomeModal(g, false);
+  }
+  let welM = null;
+  function welcomeModal(r, fresh) {
+    if (welM || ss.get("wc_wel_mod")) return;
+    if (document.querySelector(".jy.on, .py-ov.is-in, .libr:not([hidden]), .acv:not([hidden]), .cd-ov.is-in")) { setTimeout(() => welcomeModal(r, fresh), 4000); return; }
+    ss.set("wc_wel_mod", "1");
+    try { const o = JSON.parse(ls.get(WELM) || "{}"); o[r.code] = Date.now(); ls.set(WELM, JSON.stringify(o)); } catch (e) { }
+    const end = new Date(r.expires_at).getTime(), nm = userName(), url = signUrl(), go = url + (url.includes("?") ? "&" : "?") + "plan=m3&vc=" + encodeURIComponent(r.code);
+    welM = document.createElement("div"); welM.className = "wlm"; welM.setAttribute("role", "dialog"); welM.setAttribute("aria-modal", "true"); welM.setAttribute("aria-label", T("wmK"));
+    welM.innerHTML = `<div class="wlm-b"><button type="button" class="wl-x" data-wm="x" aria-label="${esc(T("welLater"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <span class="wl-i">${GIFT}</span><span class="wl-k">${esc(T("wmK"))}</span>
+      <h2>${esc(fill(T(nm ? "wmHi" : "wmHi0"), { n: nm }))}</h2>
+      <p class="wlm-p">${esc(fresh ? T("wmFresh") : T("wmBack"))}</p>
+      <div class="wlm-v"><b>${esc(kAmt(r.amount))}</b><span>${esc(fill(T("wmFor"), { m: vnd(r.min_amount) }))}</span></div>
+      <div class="wlm-cd" data-wm-cd="${end}"><small>${esc(T("wmCd"))}</small><span class="wlm-t">--:--:--</span><small>${esc(fill(T("endAt"), { d: fmtEnd(end) }))}</small></div>
+      <div class="wl-a"><a class="btn btn-primary" data-wm="go" href="${esc(go)}">${esc(T("wmGo"))}</a><button type="button" class="wl-l" data-wm="x">${esc(T("welLater"))}</button></div></div>`;
+    document.body.appendChild(welM);
+    const t = welM.querySelector(".wlm-t"), tick2 = () => { const left = end - Date.now(); if (left <= 0) { close(); return; } const q = parts(left); t.textContent = (q.d ? q.d + " " + T("wmD") + " " : "") + p2(q.h) + ":" + p2(q.m) + ":" + p2(q.s); };
+    tick2(); const iv = setInterval(tick2, 1000), prev = document.activeElement;
+    function close() { clearInterval(iv); document.removeEventListener("keydown", key); if (!welM) return; const x = welM; welM = null; x.classList.remove("on"); setTimeout(() => x.remove(), 300); try { prev && prev.focus && prev.focus(); } catch (e) { } }
+    function key(e) { if (e.key === "Escape") close(); }
+    document.addEventListener("keydown", key);
+    welM.addEventListener("click", e => { const a = e.target.closest("[data-wm]"); if (a) { close(); return; } if (e.target === welM) close(); });
+    requestAnimationFrame(() => requestAnimationFrame(() => { welM && welM.classList.add("on"); const g = welM && welM.querySelector('[data-wm="go"]'); g && g.focus(); }));
   }
   let welEl = null;
   async function welcomeGuest() {

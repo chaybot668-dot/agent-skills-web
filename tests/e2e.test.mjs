@@ -802,8 +802,10 @@ test("tài khoản mới đăng nhập: nhận ngay voucher chào mừng (1 lầ
     const tok = () => localStorage.setItem("sb-qgmobyxanpfoclgpfwvm-auth-token", JSON.stringify({ access_token: "a", refresh_token: "r" }));
     const p = await mockPage(b, cartDb({ rpc: { academy_default_voucher: null, challenge_me: CH(), welcome_claim: { ok: true, again: false, code: "WELCOME100-ZZZZZZZ", amount: 100000, min_amount: 500000, currency: "VND", expires_at: exp } } }), { lang: "vi" });
     await p.addInitScript(tok); await p.addInitScript(() => localStorage.setItem("wc_cart_rem", "0")); await p.goto("http://site.test/account.html");
-    await p.waitForSelector(".ch-toast.on", { timeout: 8000 });
-    const tx = (await p.locator(".ch-toast").innerText()).replace(/\s+/g, " "); assert.match(tx, /Đã tặng bạn voucher 100K/); assert.match(tx, /Dùng trước/);
+    await p.waitForSelector(".wlm.on", { timeout: 8000 });
+    const tx = (await p.locator(".wlm").innerText()).replace(/\s+/g, " "); assert.match(tx, /Chào mừng .*WISTONE CAPITAL/); assert.match(tx, /100K/); assert.match(tx, /đơn từ 500\.000/); assert.match(tx, /Voucher hết hạn sau/); assert.match(tx, /\d\d:\d\d:\d\d/); assert.match(tx, /Dùng voucher ngay/);
+    assert.match(await p.locator('[data-wm="go"]').getAttribute("href"), /vc=WELCOME100-ZZZZZZZ/);
+    await p.keyboard.press("Escape"); await p.waitForTimeout(500); assert.equal(await p.locator(".wlm").count(), 0);
     assert.equal(await p.evaluate(() => window.__rpc.filter(x => x[0] === "welcome_claim").length), 1);
     const q = await mockPage(b, cartDb({ rpc: { academy_default_voucher: null, challenge_me: CH({ rewards: [WEL_RW] }), welcome_claim: { ok: true } } }), { lang: "vi" });
     await q.addInitScript(tok); await q.addInitScript(() => localStorage.setItem("wc_cart_rem", "0")); await q.goto("http://site.test/account.html");
