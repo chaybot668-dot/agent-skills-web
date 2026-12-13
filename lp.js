@@ -146,6 +146,7 @@
           const usd = Number(o["usd_" + p.dataset.usd]); if (!(usd > 0)) return;
           const b = p.querySelector(".lp-price b"); if (b) countUp(b, usd, "$");
           const v = p.querySelector("[data-vnd]"); if (v && o.rate > 0) v.textContent = "≈ " + fmt(Math.round(usd * o.rate / 1000) * 1000) + " đ";
+          const y = p.querySelector("[data-yr]"); if (y) { const mo = Number(y.dataset.yr), pm = fmt(Math.round(usd / mo)), py = fmt(Math.round(usd / mo * 12)); y.setAttribute("data-i18n", ""); y.setAttribute("data-vi", "≈ $" + pm + " mỗi tháng · $" + py + " mỗi năm"); y.setAttribute("data-en", "≈ $" + pm + " / month · $" + py + " / year"); y.textContent = document.documentElement.lang === "vi" ? y.getAttribute("data-vi") : y.getAttribute("data-en"); }
         });
         if (o.open === false) $$("[data-join]").forEach(a => { a.setAttribute("aria-disabled", "true"); a.textContent = document.documentElement.lang === "vi" ? "Tạm đóng đăng ký" : "Registration closed"; a.removeAttribute("href"); });
       }).catch(() => { });
