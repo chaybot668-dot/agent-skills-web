@@ -3282,3 +3282,11 @@ body.mb-cd-lock{overflow:hidden}
 .mb-ackm-p{margin:0 0 14px;font:800 1.5rem/1.1 var(--display,var(--sans));color:var(--accent)}
 .mb-ackm-x{position:absolute;right:12px;top:10px;width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:var(--text-2);font-size:1.5rem;line-height:1;cursor:pointer}.mb-ackm-x:hover{color:var(--text)}
 .mb-ackm-a{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.mb-ackm-a .btn{flex:1 1 140px}
+
+.mb-editw{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:12px}
+.mb-editp{padding-bottom:2px}
+.mb-outb{color:var(--text-3);border-bottom-style:solid;border-bottom-color:transparent;font-size:.74rem;padding:3px 10px;border:1px solid var(--line);border-radius:99px}
+.mb-outb:hover{color:#ff8a80;border-color:rgba(255,138,128,.5)}
+.mb-top-a{gap:14px 16px}
+.mb-top{gap:20px 36px}
+.mb-stats{gap:12px 34px}
