@@ -286,9 +286,26 @@ await scenario("Hai mã cá nhân không được cộng dồn", async (s) => {
   const d = stack(); const r = await call(d, { item: "y1", vouchers: ["DOC100-AAAAAAA", "DOC500-BBBBBBB"] });
   s("Kết quả", r.json.reason); assert.equal(r.json.reason, "stack_not_allowed"); assert.equal(d.db.orders.length, 0);
 });
-await scenario("Ba mã: từ chối", async (s) => {
+await scenario("Ba mã nhưng có hai mã chung: từ chối", async (s) => {
   const d = stack(); const r = await call(d, { item: "y1", vouchers: ["TUHAOVIETNAM", "DOC100-AAAAAAA", "ALL10"] });
+  s("Kết quả", r.json.reason); assert.equal(r.json.reason, "stack_not_allowed"); assert.equal(d.db.orders.length, 0);
+});
+await scenario("Bốn mã: từ chối", async (s) => {
+  const d = stack(); const r = await call(d, { item: "y1", vouchers: ["TUHAOVIETNAM", "DOC100-AAAAAAA", "WELCOME100-CCCCCCC", "ALL10"] });
   s("Kết quả", r.json.reason); assert.equal(r.json.reason, "too_many_codes"); assert.equal(d.db.orders.length, 0);
+});
+const WEL = V({ code: "WELCOME100-CCCCCCC", kind: "amount", value: 100000, max_uses: 1, per_user: 1, min_amount: 500000, plans: ["m3", "m6", "y1"] });
+const stack3 = () => { const d = stack(); d.db.vouchers.push(WEL); d.db.challenge_rewards.push({ user_id: "u1", tier: 3, code: "WELCOME100-CCCCCCC" }); return d; };
+await scenario("Ba loại mã cùng lúc: TUHAOVIETNAM + mã thử thách + mã chào mừng", async (s) => {
+  const d = stack3(); const r = await call(d, { item: "y1", vouchers: ["WELCOME100-CCCCCCC", "TUHAOVIETNAM", "DOC100-AAAAAAA"] }); const o = d.db.orders[0];
+  s("Khách trả", vnd(r.json.amount)); s("Lưu đơn", `${o.voucher_code} | ${o.voucher_code2} | ${o.voucher_code3}`);
+  assert.equal(r.json.amount, 488000, "688.000 - 100.000 - 100.000");
+  assert.equal(o.voucher_code, "DOC100-AAAAAAA"); assert.equal(o.voucher_code2, "TUHAOVIETNAM"); assert.equal(o.voucher_code3, "WELCOME100-CCCCCCC"); assert.equal(o.discount3, 100000);
+});
+await scenario("Mã chào mừng + TUHAOVIETNAM (không có mã thử thách): mã chào mừng nằm ở voucher_code", async (s) => {
+  const d = stack3(); const r = await call(d, { item: "y1", vouchers: ["TUHAOVIETNAM", "WELCOME100-CCCCCCC"] }); const o = d.db.orders[0];
+  s("Lưu đơn", `${o.voucher_code} | ${o.voucher_code2} | ${o.voucher_code3 ?? "—"}`); assert.equal(r.json.amount, 588000);
+  assert.equal(o.voucher_code, "WELCOME100-CCCCCCC"); assert.equal(o.voucher_code2, "TUHAOVIETNAM"); assert.equal(o.voucher_code3, undefined);
 });
 await scenario("Mã cá nhân của người khác + TUHAOVIETNAM: báo mã không hợp lệ, không tạo đơn", async (s) => {
   const d = stack(); const r = await call(d, { item: "y1", vouchers: ["TUHAOVIETNAM", "DOC100-AAAAAAA"] }, { token: "tok-u2" });

@@ -94,23 +94,24 @@ export function checkVoucher(v: Voucher | null | undefined, ctx: { item: string;
 }
 
 // ---------- CỘNG DỒN MÃ (chỉ gói Academy m3/m6/y1) ----------
-// Tối đa 2 mã, và chỉ khi ĐÚNG MỘT mã là mã thưởng cá nhân của chính khách (thử thách đọc) còn mã kia là mã chung (ví dụ TUHAOVIETNAM).
-// Thứ tự áp: mã chung trước (giá cố định / %), rồi mã cá nhân (trừ tiền) trên số đã giảm. Giá Supreme, tài liệu lẻ: vẫn MỘT mã như cũ.
+// Tối đa 3 mã, mỗi LOẠI tối đa một mã: mã chung (ví dụ TUHAOVIETNAM), mã thưởng cá nhân (thử thách đọc, mã đối tác), mã chào mừng (tặng khi tạo tài khoản).
+// Hai mã cùng loại không cộng dồn. Thứ tự áp: mã chung trước (giá cố định / %), rồi mã thưởng, rồi mã chào mừng, mỗi mã trừ tiền trên số đã giảm. Giá Supreme, tài liệu lẻ: vẫn MỘT mã như cũ.
 export const ACADEMY_ITEMS = ["m3", "m6", "y1"];
 export function voucherCodes(body: any, item: string): string[] | "too_many_codes" {
   if (!ACADEMY_ITEMS.includes(item)) { const c = normalizeVoucherCode(body?.voucher); return c ? [c] : []; }   // hành vi cũ, giữ nguyên
   const raw: unknown[] = Array.isArray(body?.vouchers) ? body.vouchers : body?.voucher == null ? [] : [body.voucher];
   const out: string[] = [];
   for (const x of raw) { const c = normalizeVoucherCode(typeof x === "string" ? x : ""); if (c && !out.includes(c)) out.push(c); }
-  return out.length > 2 ? "too_many_codes" : out;
+  return out.length > 3 ? "too_many_codes" : out;
 }
 export type Step = { code: string; discount: number; total: number };
 export type StackResult = { steps: Step[]; reasons: Record<string, string>; stackError?: string };
 // Pure: nhận các mã đã nạp (v, personal, used, usedByUser) và tính từng bước. strict=true (tạo đơn): mã nào lỗi thì dừng với lý do đó.
-export function stackVouchers(loaded: { code: string; v: Voucher | null; personal: boolean; used: number; usedByUser: number }[], ctx: { item: string; listBase: number; now?: number }, strict: boolean): StackResult {
+export function stackVouchers(loaded: { code: string; v: Voucher | null; personal: boolean; welcome?: boolean; used: number; usedByUser: number }[], ctx: { item: string; listBase: number; now?: number }, strict: boolean): StackResult {
   const res: StackResult = { steps: [], reasons: {} };
-  if (loaded.length === 2 && loaded.every((x) => x.v) && loaded.filter((x) => x.personal).length !== 1) { res.stackError = "stack_not_allowed"; return res; }
-  const ordered = [...loaded].sort((a, b) => Number(a.personal) - Number(b.personal));   // mã chung trước, mã cá nhân sau
+  const cls = (x: { personal: boolean; welcome?: boolean }) => (x.welcome ? 2 : x.personal ? 1 : 0);
+  if (loaded.length >= 2 && loaded.every((x) => x.v) && new Set(loaded.map(cls)).size !== loaded.length) { res.stackError = "stack_not_allowed"; return res; }
+  const ordered = [...loaded].sort((a, b) => cls(a) - cls(b));   // mã chung trước, rồi mã thưởng, cuối cùng mã chào mừng
   let running = ctx.listBase;
   for (const x of ordered) {
     const r = checkVoucher(x.v, { item: ctx.item, base: running, minBase: ctx.listBase, now: ctx.now, used: x.used, usedByUser: x.usedByUser });
@@ -223,17 +224,17 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
     };
 
     // Nạp một mã giảm giá. Chống dò mã: mỗi tài khoản tối đa 10 lần nhập sai trong 10 phút.
-    type Loaded = { code: string; v: Voucher | null; personal: boolean; used: number; usedByUser: number };
+    type Loaded = { code: string; v: Voucher | null; personal: boolean; welcome?: boolean; used: number; usedByUser: number };
     const loadVoucher = async (code: string): Promise<Loaded | "too_many"> => {
       const since = new Date(nowMs - 10 * 60_000).toISOString();
       const { count: bad } = await admin.from("voucher_tries").select("id", { count: "exact", head: true }).eq("user_id", user.id).gte("at", since);
       if ((bad ?? 0) >= 10) return "too_many";
       let { data: v } = await admin.from("vouchers").select("*").eq("code", code).maybeSingle();
-      let personal = false;
+      let personal = false, welcome = false;
       if (v) {   // mã thưởng thử thách là mã CÁ NHÂN: chỉ chủ mã dùng được (chống mua bán, chuyển mã giữa nhiều tài khoản)
-        try { const { data: own } = await admin.from("challenge_rewards").select("user_id").eq("code", code).maybeSingle(); if (own && own.user_id) { if (own.user_id !== user.id) v = null; else personal = true; } } catch { /* chưa có bảng thử thách */ }
+        try { const { data: own } = await admin.from("challenge_rewards").select("user_id,tier").eq("code", code).maybeSingle(); if (own && own.user_id) { if (own.user_id !== user.id) v = null; else if (Number(own.tier) === 3) welcome = true; else personal = true; } } catch { /* chưa có bảng thử thách */ }
       }
-      if (v && !personal) {   // mã ĐỐI TÁC đã duyệt cũng chiếm chỗ "mã thứ hai" để cộng dồn với mã chung (TUHAOVIETNAM) mà không mất hoa hồng của đối tác
+      if (v && !personal && !welcome) {   // mã ĐỐI TÁC đã duyệt cũng chiếm chỗ "mã thứ hai" để cộng dồn với mã chung (TUHAOVIETNAM) mà không mất hoa hồng của đối tác
         try { const { data: pt } = await admin.from("partners").select("user_id").eq("code", code).eq("status", "approved").maybeSingle(); if (pt && pt.user_id) personal = true; } catch { /* chưa có bảng đối tác */ }
       }
 
@@ -247,16 +248,20 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
         };
         const [a, b] = await Promise.all([q("voucher_code", "PAID"), q("voucher_code", "PENDING", hold)]);
         let n = (a.count ?? 0) + (b.count ?? 0);
-        try { const [c, d] = await Promise.all([q("voucher_code2", "PAID"), q("voucher_code2", "PENDING", hold)]); if (!c.error && !d.error) n += (c.count ?? 0) + (d.count ?? 0); } catch { /* chưa có cột voucher_code2: chưa thể có đơn cộng dồn */ }
+        for (const col of ["voucher_code2", "voucher_code3"]) {
+          try { const [c, d] = await Promise.all([q(col, "PAID"), q(col, "PENDING", hold)]); if (!c.error && !d.error) n += (c.count ?? 0) + (d.count ?? 0); } catch { /* chưa có cột: chưa thể có đơn cộng dồn */ }
+        }
         return n;
       };
       const used = v ? await cnt() : 0, usedByUser = v ? await cnt(user.id) : 0;
-      return { code, v: v as Voucher | null, personal, used, usedByUser };
+      return { code, v: v as Voucher | null, personal, welcome, used, usedByUser };
     };
     // Tính các mã cho một mặt hàng. strict: tạo đơn (một mã lỗi là dừng); không strict: báo giá (mã không áp dụng được cho gói này chỉ bị bỏ qua).
+    const loadedWelcome = new Set<string>(), loadedPersonal = new Set<string>();
     const stackFor = async (codes: string[], it: string, listBase: number, strict: boolean): Promise<StackResult & { tooMany?: boolean }> => {
       const loaded: Loaded[] = [];
       for (const c of codes) { const l = await loadVoucher(c); if (l === "too_many") return { steps: [], reasons: {}, tooMany: true }; loaded.push(l); }
+      for (const x of loaded) { if (x.welcome) loadedWelcome.add(x.code); else if (x.personal) loadedPersonal.add(x.code); }
       const r = stackVouchers(loaded, { item: it, listBase, now: nowMs }, strict);
       for (const x of loaded) if (r.reasons[x.code] === "invalid") await admin.from("voucher_tries").insert({ user_id: user.id });   // chống dò mã: chỉ tính mã không tồn tại / không hợp lệ
       return r;
@@ -321,7 +326,7 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
     const b = await baseOf(item);
     if ("error" in b) return json({ error: b.error }, b.status);
     let amount = b.amount; const label = b.label, listAmount = b.amount;
-    let vcode: string | null = null, vcode2: string | null = null, discount = 0, discount2 = 0, applied: string[] = [];
+    let vcode: string | null = null, vcode2: string | null = null, vcode3: string | null = null, discount = 0, discount2 = 0, discount3 = 0, applied: string[] = [];
     const wantCodes = voucherCodes(body, item);
     if (wantCodes === "too_many_codes") return json({ error: "voucher", reason: "too_many_codes" }, 400);
     if (wantCodes.length) {
@@ -332,7 +337,12 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
       if (bad || r.steps.length !== wantCodes.length) return json({ error: "voucher", reason: bad ? bad[1] : "invalid", code: bad ? bad[0] : undefined }, 400);   // mã không dùng được: KHÔNG lặng lẽ tính giá đầy đủ
       applied = r.steps.map((x) => x.code); discount = listAmount - r.steps[r.steps.length - 1].total; amount = listAmount - discount;
       if (r.steps.length === 1) vcode = r.steps[0].code;
-      else { vcode2 = r.steps[0].code; discount2 = r.steps[0].discount; vcode = r.steps[1].code; }   // voucher_code = mã cá nhân (để thống kê thử thách đúng), voucher_code2 = mã chung
+      else {   // voucher_code = mã thưởng/cá nhân (để thống kê thử thách đúng), voucher_code2 = mã chung, voucher_code3 = mã chào mừng khi đơn có cả mã thưởng
+        const cl = (c: string) => (loadedWelcome.has(c) ? 2 : loadedPersonal.has(c) ? 1 : 0);
+        for (let i = 0; i < r.steps.length; i++) { const st = r.steps[i], prev = i ? r.steps[i - 1].total : listAmount, dd = prev - st.total, k = cl(st.code);
+          if (k === 0) { vcode2 = st.code; discount2 = dd; } else if (k === 1 || !loadedPersonal.size) { vcode = st.code; } else { vcode3 = st.code; discount3 = dd; } }
+        if (!vcode) { vcode = vcode3; vcode3 = null; discount3 = 0; }
+      }
     }
     let credit = 0, creditDays = 0;
     if (item in SP_DAYS) {   // nâng cấp từ Academy: trừ giá trị còn lại theo ngày
@@ -356,9 +366,10 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
     const description = ("WS" + String(orderCode % 10_000_000)).slice(0, 9);
     const row: Record<string, unknown> = { order_code: orderCode, user_id: user.id, email: user.email, item, amount, status: "PENDING", voucher_code: vcode, discount, list_amount: listAmount };
     if (vcode2) { row.voucher_code2 = vcode2; row.discount2 = discount2; }   // cần schema-v38; chưa chạy thì không tạo đơn (không thanh toán sai giá)
+    if (vcode3) { row.voucher_code3 = vcode3; row.discount3 = discount3; }   // cần schema-v43
     if (credit > 0) { row.credit_amount = credit; row.credit_days = creditDays; }   // cần schema-v30
     const { error: ie } = await admin.from("orders").insert(row);
-    if (ie) return vcode2 ? json({ error: "voucher", reason: "stack_unavailable" }, 503) : json({ error: "order_insert" }, 500);
+    if (ie) return vcode2 || vcode3 ? json({ error: "voucher", reason: "stack_unavailable" }, 503) : json({ error: "order_insert" }, 500);
 
     const isSp = item in SP_DAYS, supreme = (env("SUPREME_URL") || site).replace(/\/$/, "");   // Supreme: quay về diễn đàn; còn lại về khu học viên
     const returnUrl = isSp ? `${supreme}/forum.html?order=${orderCode}` : `${academy}/account.html?order=${orderCode}`, cancelUrl = isSp ? `${supreme}/forum.html?cancel=1` : `${academy}/account.html?cancel=1`;
