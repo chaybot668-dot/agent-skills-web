@@ -233,6 +233,10 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
       if (v) {   // mã thưởng thử thách là mã CÁ NHÂN: chỉ chủ mã dùng được (chống mua bán, chuyển mã giữa nhiều tài khoản)
         try { const { data: own } = await admin.from("challenge_rewards").select("user_id").eq("code", code).maybeSingle(); if (own && own.user_id) { if (own.user_id !== user.id) v = null; else personal = true; } } catch { /* chưa có bảng thử thách */ }
       }
+      if (v && !personal) {   // mã ĐỐI TÁC đã duyệt cũng chiếm chỗ "mã thứ hai" để cộng dồn với mã chung (TUHAOVIETNAM) mà không mất hoa hồng của đối tác
+        try { const { data: pt } = await admin.from("partners").select("user_id").eq("code", code).eq("status", "approved").maybeSingle(); if (pt && pt.user_id) personal = true; } catch { /* chưa có bảng đối tác */ }
+      }
+
       const hold = new Date(nowMs - 35 * 60_000).toISOString();   // đơn đang chờ trả tiền trong 35 phút vẫn giữ chỗ lượt dùng
       const cnt = async (uid?: string) => {   // lượt đã dùng = đơn đã trả tiền + đơn còn chờ trả tiền trong 35 phút; mã có thể nằm ở cột voucher_code hoặc voucher_code2 (đơn cộng dồn, SQL v38)
         const q = (col: string, status: string, since?: string) => {
