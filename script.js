@@ -1041,3 +1041,24 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   const put = () => document.querySelectorAll("[data-acct], #menu .menu-sup").forEach(a => { a.dataset.unread = String(n); a.setAttribute("aria-description", n + (document.documentElement.lang === "vi" ? " thông báo mới" : " new notifications")); });
   if (document.body) put(); else document.addEventListener("DOMContentLoaded", put);
 })();
+
+/* ---------- Bấm liên kết #mục phải dừng đúng mục đó ----------
+   Cuộn mượt đi xa trong lúc ảnh/khối phía trên còn đang tải và đổi chiều cao thì trang dừng lệch sang nội dung khác.
+   Sau khi cuộn, canh lại vị trí mục vài lần cho tới khi trang ổn định; người dùng tự cuộn/chạm thì dừng canh ngay. */
+(function () {
+  let timer = 0, n = 0;
+  const stop = () => { clearTimeout(timer); timer = 0; };
+  const off = () => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  function target() { let h = location.hash.slice(1); if (!h) return null; try { h = decodeURIComponent(h); } catch (e) { } return document.getElementById(h); }
+  function step() {
+    const t = target(); if (!t || t.hidden || !t.offsetParent) return stop();
+    const d = t.getBoundingClientRect().top - off();
+    if (Math.abs(d) > 6) window.scrollTo({ top: window.scrollY + d, behavior: "instant" });
+    if (++n < 9) timer = setTimeout(step, 280); else stop();
+  }
+  function settle(delay) { stop(); n = 0; timer = setTimeout(step, delay); }
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(ev => addEventListener(ev, e => { if (timer && !(e.type === "mousedown" && e.target.closest && e.target.closest('a[href*="#"]'))) stop(); }, { passive: true }));
+  document.addEventListener("click", e => { const a = e.target.closest && e.target.closest('a[href*="#"]'); if (!a) return; const u = new URL(a.href, location.href); if (u.pathname === location.pathname && u.hash.length > 1) settle(900); });
+  addEventListener("hashchange", () => settle(900));
+  addEventListener("load", () => { if (location.hash.length > 1) settle(500); });
+})();

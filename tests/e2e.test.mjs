@@ -441,7 +441,7 @@ test("cộng dồn 2 mã: mã mặc định + mã thưởng Thử thách, hiện
     assert.equal(await p.locator("[data-co=total]").innerText(), "588.000 đ");
     assert.match(await p.locator("[data-co=save]").innerText(), /tiết kiệm 1\.986\.000 đ \(77%\)/);
     assert.equal(await p.locator("[data-vx]").count(), 2);
-    assert.equal(await p.locator("#mbVc").count(), 0, "đủ 2 mã thì ẩn ô nhập");
+    assert.equal(await p.locator("#mbVc").count(), 1, "mới 2 mã: vẫn còn ô nhập mã thứ 3");
     await p.locator("#mbAck").check(); await p.locator(".mb-co-pay").click();
     await p.waitForFunction(() => (window.__fn || []).some(x => x[1].item));
     const body = await p.evaluate(() => window.__fn.find(x => x[1].item)[1]);
@@ -488,7 +488,7 @@ test("máy chủ cũ chưa hỗ trợ 2 mã: báo rõ, không gửi cặp mã đ
     await p.goto("http://site.test/account.html");
     await p.waitForSelector("#mbCo [data-vx]");
     await p.locator("#mbVchT").click(); await p.fill("#mbVc", "DOC100-AAAAAAA"); await p.locator("#mbVchF button").click();
-    await p.waitForFunction(() => /chưa hỗ trợ dùng 2 mã/.test(document.querySelector(".mb-vch-m").textContent));
+    await p.waitForFunction(() => /chưa hỗ trợ dùng nhiều mã/.test(document.querySelector(".mb-vch-m").textContent));
     assert.equal(await p.locator("[data-co=total]").innerText(), "688.000 đ");
   } finally { await b.close(); }
 });
@@ -755,7 +755,7 @@ test("Voucher của tôi: đếm số mã, hạn thật, mã chung + mã chào m
     assert.equal((await p.locator("#mbWal .mb-wal-n").innerText()).trim(), "2", "chỉ 2 mã dùng được: TUHAOVIETNAM và WELCOME");
     assert.match(tx, /TUHAOVIETNAM/); assert.match(tx, /WELCOME100-ABCDEFG/); assert.match(tx, /quà chào mừng/i); assert.match(tx, /Đơn từ 500\.000/);
     assert.doesNotMatch(tx, /DOC100-USED001|DOC500-OLD0001|USD20-XXXXXXX/);
-    assert.match(tx, /tối đa 2 mã/i); assert.match(tx, /1 lần/);
+    assert.match(tx, /tối đa 3 mã/i); assert.match(tx, /1 lần/);
     assert.match(tx, /\b\d+ ngày \d\d:\d\d:\d\d|\b[012]\d:\d\d:\d\d/, "đồng hồ đếm ngược theo hạn thật");
     assert.equal(await p.locator("#mbWal [data-wuse]").count(), 2);
   } finally { await b.close(); }
@@ -848,5 +848,39 @@ test("Admin > Đối tác: chi tiết (đăng ký, ngân hàng, giao dịch), m�
     await q.goto("http://site.test/admin.html#partners"); await q.waitForSelector("[data-pview]");
     await q.locator('[data-pview="audit"]').click();
     assert.match(await q.locator(".ad-msg.is-warn").first().innerText(), /schema-v42/);
+  } finally { await b.close(); }
+});
+
+test("liên kết #mục trên menu dừng đúng mục (không lệch sang nội dung khác dù trang còn đang đổi chiều cao)", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await mockPage(b, {}, { lang: "vi" });
+    await p.goto("http://site.test/index.html?intro=1"); await p.waitForTimeout(800);
+    for (const [name, id] of [["Giới thiệu", "about"], ["Thư viện đầu tư", "library"]]) {
+      await p.locator("#menu a", { hasText: name }).first().click();
+      await p.evaluate(() => { const s = document.createElement("div"); s.id = "__shift"; s.style.height = "700px"; document.querySelector("#home, main, body").prepend(s); });   // giả lập khối phía trên đổi chiều cao khi đang cuộn
+      await p.waitForTimeout(3500);
+      const top = await p.evaluate(i => Math.round(document.getElementById(i).getBoundingClientRect().top), id);
+      assert.ok(top >= 0 && top < 140, `#${id} phải nằm ngay dưới thanh menu, đang ở ${top}px`);
+      await p.evaluate(() => document.getElementById("__shift").remove());
+    }
+  } finally { await b.close(); }
+});
+
+test("cộng dồn 3 loại mã: TUHAOVIETNAM + mã thưởng + mã chào mừng; đủ 3 mã thì ẩn ô nhập; gửi đủ 3 mã lên máy chủ", async () => {
+  const b = await chromium.launch();
+  try {
+    const QTHREE = { valid: true, stack: true, code: "DEFX", codes: ["DEFX", "DOC100-AAAAAAA", "WELCOME100-ZZZZZZZ"], quote: { m3: { base: 1014000, discount: 0, total: 1014000 }, m6: { base: 1794000, discount: 0, total: 1794000 }, y1: { base: 2574000, discount: 2086000, total: 488000, steps: [{ code: "DEFX", discount: 1886000, total: 688000 }, { code: "DOC100-AAAAAAA", discount: 100000, total: 588000 }, { code: "WELCOME100-ZZZZZZZ", discount: 100000, total: 488000 }] } } };
+    const p = await acPage(b, acDb({ quotes: { DEFX: QDEFX, "DEFX+DOC100-AAAAAAA": QBOTH, "DEFX+DOC100-AAAAAAA+WELCOME100-ZZZZZZZ": QTHREE } }), "account.html?vc=DOC100-AAAAAAA", { intent: { plan: "y1" } });
+    await p.waitForSelector("#mbCo [data-co=disc2]");
+    await p.locator("#mbVchT").click(); await p.locator("#mbVc").fill("welcome100-zzzzzzz"); await p.locator("#mbVchF button[type=submit]").click();
+    await p.waitForSelector("#mbCo [data-co=disc3]");
+    assert.equal(await p.locator("[data-co=disc3]").innerText(), "−100.000 đ");
+    assert.equal(await p.locator("[data-co=total]").innerText(), "488.000 đ");
+    assert.match(await p.locator("#mbCo").innerText(), /Quà chào mừng/);
+    assert.equal(await p.locator("#mbVc").count(), 0, "đủ 3 mã thì ẩn ô nhập");
+    await p.locator("#mbAck").check(); await p.locator(".mb-co-pay").click();
+    await p.waitForFunction(() => (window.__fn || []).some(x => x[1].item));
+    assert.deepEqual(await p.evaluate(() => window.__fn.find(x => x[1].item)[1]), { item: "y1", voucher: "DEFX", vouchers: ["DEFX", "DOC100-AAAAAAA", "WELCOME100-ZZZZZZZ"] });
   } finally { await b.close(); }
 });
