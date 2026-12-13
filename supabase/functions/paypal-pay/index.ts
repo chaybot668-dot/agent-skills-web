@@ -6,8 +6,8 @@
 // Secrets cần đặt trong Supabase: PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET. PAYPAL_ENV = "live" để thu tiền thật; bất kỳ giá trị khác (hoặc bỏ trống) = sandbox thử nghiệm.
 // Tùy chọn: SITE_URL. Deploy với "Verify JWT" TẮT (hàm tự kiểm tra người dùng bên trong).
 
-export const PLAN_DAYS: Record<string, number> = { m3: 90, m6: 183, y1: 365 };
-export const PLAN_LABEL: Record<string, string> = { m3: "3 months", m6: "6 months", y1: "12 months" };
+export const PLAN_DAYS: Record<string, number | null> = { m3: 183, m6: 1095, y1: null };   // 6 tháng, 3 năm, trọn đời (từ 2026-12-14)
+export const PLAN_LABEL: Record<string, string> = { m3: "6 months", m6: "3 years", y1: "Lifetime" };
 
 export type Offer = {
   promo_end: string | null; promo_cap: number | null;
@@ -57,6 +57,14 @@ export function pickApproveUrl(links: Array<{ rel?: string; href?: string }> | u
 export function newExpiry(existing: string | null | undefined, days: number, now = Date.now()): string {
   const base = existing && new Date(existing).getTime() > now ? new Date(existing).getTime() : now;
   return new Date(base + days * 864e5).toISOString();
+}
+
+// Thời hạn gói Academy (từ 2026-12-14): m3 = 6 tháng (Bạc), m6 = 3 năm (Vàng), y1 = trọn đời (Kim cương, null = không hết hạn).
+// Đã trọn đời thì mua gói nào cũng giữ trọn đời (không bao giờ hạ xuống có hạn).
+export function planExpiry(cur: { expires_at: string | null } | null | undefined, item: string, now = Date.now()): string | null {
+  if (cur && cur.expires_at === null) return null;
+  const d = PLAN_DAYS[item];
+  return d == null ? null : newExpiry(cur?.expires_at, d, now);
 }
 // Đối chiếu kết quả chốt thanh toán với đơn của chúng ta. Chỉ "completed" mới được mở khóa.
 export function checkCapture(order: any, expected: { orderCode: number; amount: number }): { state: "completed" | "pending" | "declined" | "mismatch"; reason?: string } {
@@ -131,7 +139,7 @@ export async function handler(req: Request, deps: { env?: (k: string) => string 
       let grantErr: unknown = null;
       if (order.item in PLAN_DAYS) {
         const { data: cur } = await admin.from("entitlements").select("expires_at").eq("user_id", order.user_id).eq("product_id", "plan-all").maybeSingle();
-        const r = await admin.from("entitlements").upsert({ user_id: order.user_id, product_id: "plan-all", source: "paypal", expires_at: newExpiry(cur?.expires_at, PLAN_DAYS[order.item]) }, { onConflict: "user_id,product_id" });
+        const r = await admin.from("entitlements").upsert({ user_id: order.user_id, product_id: "plan-all", source: "paypal", expires_at: planExpiry(cur, order.item) }, { onConflict: "user_id,product_id" });
         grantErr = r.error;
       } else if (String(order.item).startsWith("prod:")) {
         const r = await admin.from("entitlements").upsert({ user_id: order.user_id, product_id: String(order.item).slice(5), source: "paypal", expires_at: null }, { onConflict: "user_id,product_id" });

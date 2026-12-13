@@ -144,13 +144,13 @@ const created = async (c, item = "y1") => { const r = await call({ action: "crea
 { const c = mk(); const { code, id } = await created(c);
   const r = await call({ action: "capture", orderCode: code, token: id }, c); assert.deepEqual(r.body, { status: "paid" });
   assert.equal(c.db.orders[0].status, "PAID"); const e = c.db.entitlements.find((x) => x.product_id === "plan-all");
-  assert.equal(e.user_id, "u1"); assert.equal(e.source, "paypal"); assert.ok(Math.abs(new Date(e.expires_at).getTime() - (Date.now() + 365 * 864e5)) < 5000);
+  assert.equal(e.user_id, "u1"); assert.equal(e.source, "paypal"); assert.equal(e.expires_at, null, "Kim cương = trọn đời");
   const cap = c.pay.calls.find((x) => x.path.endsWith("/capture")); assert.equal(cap.headers["PayPal-Request-Id"], "capture-" + code);
   // bấm lần hai: không cấp thêm, vẫn paid
   const r2 = await call({ action: "capture", orderCode: code, token: id }, c); assert.equal(r2.body.status, "paid"); assert.equal(c.db.entitlements.length, 1); }
 // cộng dồn khi còn hạn
 { const c = mk({ entitlements: [{ user_id: "u1", product_id: "plan-all", source: "payos", expires_at: new Date(Date.now() + 30 * 864e5).toISOString() }] }); const { code, id } = await created(c, "m3");
-  await call({ action: "capture", orderCode: code, token: id }, c); assert.ok(Math.abs(new Date(c.db.entitlements[0].expires_at).getTime() - (Date.now() + 120 * 864e5)) < 5000); }
+  await call({ action: "capture", orderCode: code, token: id }, c); assert.ok(Math.abs(new Date(c.db.entitlements[0].expires_at).getTime() - (Date.now() + 213 * 864e5)) < 5000); }
 // tài liệu lẻ được mở đúng sản phẩm
 { const c = mk({ products: [{ id: "d1", title_en: "Doc", price_usd: 12, active: true }] }); const { code, id } = await created(c, "prod:d1");
   await call({ action: "capture", orderCode: code, token: id }, c); const e = c.db.entitlements.find((x) => x.product_id === "d1"); assert.ok(e && e.expires_at === null); }

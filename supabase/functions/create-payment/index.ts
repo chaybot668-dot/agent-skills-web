@@ -21,7 +21,10 @@ export type Offer = {
   promo_end: string | null; promo_cap: number | null;
   price_m3_sale: number; price_m3_list: number; price_m6_sale?: number | null; price_m6_list?: number | null; price_y1_sale: number; price_y1_list: number;
 };
-export const PLAN_DAYS: Record<string, number> = { m3: 90, m6: 183, y1: 365 };
+export const PLAN_DAYS: Record<string, number | null> = { m3: 183, m6: 1095, y1: null };   // từ 2026-12-14: 6 tháng, 3 năm, trọn đời
+// Đơn Academy đã trả TRƯỚC mốc này mang thời hạn cũ (3 tháng, 6 tháng, 12 tháng): dùng khi quy đổi bù trừ lên Supreme.
+export const PLAN_CUTOVER = Date.parse("2026-12-14T00:00:00+07:00");
+export const PLAN_DAYS_OLD: Record<string, number> = { m3: 90, m6: 183, y1: 365 };
 
 // Khuyến mãi đang chạy khi: có ngày kết thúc (giờ VN) chưa qua, và (không giới hạn suất hoặc còn suất).
 export function promoActive(o: Offer, claimed: number, now = Date.now()): boolean {
@@ -139,7 +142,9 @@ export function academyCredit(orders: AcadOrder[], expiresAt: string | null | un
   let end = E, value = 0, covered = 0; const parts: AcadPart[] = [];
   for (const o of list) {
     if (!(end > now)) break;
-    const span = PLAN_DAYS[o.item] * 864e5, start = end - span;
+    const pd = new Date(o.paid_at).getTime() < PLAN_CUTOVER ? PLAN_DAYS_OLD[o.item] : PLAN_DAYS[o.item];
+    if (pd == null) continue;   // gói trọn đời: không có thời hạn để quy đổi
+    const span = pd * 864e5, start = end - span;
     const rem = Math.max(0, end - Math.max(start, now));
     // Số tiền THỰC TRẢ (đã trừ mọi mã giảm giá: TUHAOVIETNAM, mã thử thách, mã đối tác, mã tạo sau này...). Không bao giờ dùng giá niêm yết.
     // Chốt chặn thêm: không vượt quá (giá trước giảm - số tiền giảm) nếu đơn có ghi hai số này.
@@ -147,7 +152,7 @@ export function academyCredit(orders: AcadOrder[], expiresAt: string | null | un
     const la = Number(o.list_amount), dc = Number(o.discount) || 0;
     if (la > 0 && la - dc > 0) paid = Math.min(paid, la - dc);
     const vnd = String(o.currency || "VND").toUpperCase() === "USD" ? paid * usdRate : paid;
-    if (rem > 0 && vnd > 0) { value += (vnd * rem) / span; covered += rem; parts.push({ item: o.item, paid_at: o.paid_at, paid: paid, currency: String(o.currency || "VND").toUpperCase(), days: PLAN_DAYS[o.item], unused: Math.round((rem / 864e5) * 10) / 10, value: Math.floor((vnd * rem) / span) }); }
+    if (rem > 0 && vnd > 0) { value += (vnd * rem) / span; covered += rem; parts.push({ item: o.item, paid_at: o.paid_at, paid: paid, currency: String(o.currency || "VND").toUpperCase(), days: pd, unused: Math.round((rem / 864e5) * 10) / 10, value: Math.floor((vnd * rem) / span) }); }
     end = start;
   }
   const amount = Math.floor(value / 1000) * 1000;
