@@ -3176,3 +3176,54 @@ body.mb-cd-lock{overflow:hidden}
 .mb-evc-m{margin:10px 0 0;min-height:1.2em;color:var(--text-2);overflow-wrap:anywhere}
 .mb-evc-m.is-ok{color:var(--accent)}
 .mb-evc-was{opacity:.7;text-decoration:line-through;font-weight:400;margin-left:4px}
+
+/* ===== v41: thẻ chào mừng (khách), thông báo hoạt động thật, Voucher của tôi, giỏ hàng nổi ===== */
+.wl-card{position:fixed;left:clamp(12px,2.4vw,24px);bottom:calc(clamp(12px,2.4vw,24px) + env(safe-area-inset-bottom));z-index:390;width:min(360px,calc(100vw - 24px));display:flex;gap:14px;align-items:flex-start;padding:16px 16px 14px;border-radius:20px;border:1px solid rgba(233,199,123,.42);background:radial-gradient(120% 90% at 0 0,rgba(233,199,123,.16),transparent 60%),#141310;color:#fff;box-shadow:0 24px 60px -24px rgba(0,0,0,.85);transform:translateY(24px);opacity:0;pointer-events:none;transition:transform .45s var(--ease),opacity .45s var(--ease)}
+.wl-card.on{transform:none;opacity:1;pointer-events:auto}
+.wl-i{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#fff1c9,#c6a66b 60%,#9c7637);box-shadow:0 8px 20px -8px rgba(233,199,123,.7)}
+.wl-i svg{width:22px;height:22px;fill:none;stroke:#2a1e07;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wl-b{min-width:0;display:grid;gap:4px}
+.wl-k{font:600 .72rem/1 var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:#e9c77b}
+.wl-b b{font:700 1.05rem/1.3 var(--sans);color:#fff}
+.wl-b small{color:rgba(255,255,255,.72);font-size:.86rem;line-height:1.45}
+.wl-a{display:flex;gap:12px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.wl-l{background:none;border:0;color:rgba(255,255,255,.7);font:600 .88rem/1 var(--sans);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
+.wl-x{position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:rgba(255,255,255,.7);cursor:pointer}
+.wl-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.wl-b{padding-right:30px}
+.sp-toast{position:fixed;left:clamp(12px,2.4vw,24px);bottom:calc(clamp(12px,2.4vw,24px) + var(--sp-up,0px) + env(safe-area-inset-bottom));z-index:380;display:flex;gap:12px;align-items:center;max-width:min(360px,calc(100vw - 24px));padding:12px 8px 12px 14px;border-radius:16px;border:1px solid var(--line-hi,rgba(255,255,255,.18));background:var(--card,#101b17);color:var(--text);box-shadow:0 18px 44px -22px rgba(0,0,0,.7);transform:translateY(16px);opacity:0;pointer-events:none;transition:transform .4s var(--ease),opacity .4s var(--ease)}
+.sp-toast.on{transform:none;opacity:1;pointer-events:auto}
+.sp-dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+.sp-toast div{display:grid;gap:2px;min-width:0}
+.sp-k{font:600 .7rem/1 var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--label,var(--text-2))}
+.sp-toast b{font:600 .94rem/1.35 var(--sans);color:var(--heading)}
+.sp-toast small{color:var(--text-2);font-size:.8rem}
+.sp-x{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--text-2);cursor:pointer;border-radius:50%}
+.sp-x svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media (prefers-reduced-motion:reduce){.wl-card,.sp-toast{transition:none}}
+@media(max-width:560px){.wl-card{width:calc(100vw - 24px)}.sp-toast{max-width:calc(100vw - 96px)}}
+@media print{.wl-card,.sp-toast,.mb-fab{display:none}}
+/* Voucher của tôi */
+.mb-wal{margin:18px 0;padding:18px;border-radius:20px;border:1px solid var(--line);background:var(--card,var(--surface))}
+.mb-wal-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+.mb-wal-h h2{margin:0;font:700 1.15rem/1.2 var(--sans);color:var(--heading)}
+.mb-wal-n{min-width:24px;height:24px;padding:0 8px;border-radius:99px;background:var(--heading);color:var(--bg);font:700 .8rem/24px var(--mono,monospace);text-align:center}
+.mb-wal-r{margin:0 0 12px;color:var(--text-2);font-size:.88rem}
+.mb-wal-l{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.mb-wal-i{display:grid;gap:6px;padding:14px;border-radius:16px;border:1px dashed var(--line-hi,var(--line));background:var(--bg-soft,transparent)}
+.mb-wal-i.is-hot{border-color:var(--warn,#d9822b)}
+.mb-wal-k{font:600 .7rem/1 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;color:var(--label,var(--text-2))}
+.mb-wal-v{font:700 1.25rem/1.2 var(--sans);color:var(--heading)}
+.mb-wal-m{color:var(--text-2);font-size:.86rem}
+.mb-wal-c{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:4px}
+.mb-wal-c code{font:600 .9rem/1 var(--mono,monospace);color:var(--heading);overflow-wrap:anywhere}
+.mb-wal-e{font:600 .82rem/1.3 var(--mono,monospace);color:var(--text-2)}
+.mb-wal-e.is-hot{color:var(--warn,#d9822b)}
+.mb-wal-i .btn{min-height:44px}
+/* Giỏ hàng nổi: nằm trên nút về đầu trang */
+.mb-fab{position:fixed;right:calc(24px + 4px + env(safe-area-inset-right));bottom:calc(24px + 52px + 12px + env(safe-area-inset-bottom));z-index:150;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line-hi,var(--line));color:var(--heading);box-shadow:0 14px 30px -14px rgba(0,0,0,.6);cursor:pointer;transition:transform .25s var(--ease),border-color .25s}
+.mb-fab:hover,.mb-fab:focus-visible{border-color:var(--accent);transform:translateY(-2px)}
+.mb-fab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mb-fab .mb-cart-n{position:absolute;top:-6px;right:-6px;background:var(--heading);color:var(--bg)}
+.mb-fab[hidden]{display:none}
+@media(max-width:767px){.mb-fab{right:calc(16px + 3px + env(safe-area-inset-right));bottom:calc(16px + 46px + 10px + env(safe-area-inset-bottom))}}
