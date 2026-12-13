@@ -150,3 +150,8 @@ body.ad-app{--ag:#e9b44c;--ag2:#f6d98a;--ab:#0a0909;--ab2:#110f0b;--ab3:#17130d;
 
 .ad-tab{position:relative}.ad-new{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#e5484d;color:#fff;font:700 11px/20px system-ui,sans-serif;text-align:center}
 .ad-rate{display:inline-flex;gap:6px;align-items:center}.ad-rate input{width:84px}
+/* v42: chi tiết đối tác */
+.ad-detail{margin-top:22px;padding:18px;border:1px solid rgba(239,230,214,.18);border-radius:14px;background:rgba(255,255,255,.03)}
+.ad-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 18px;margin:8px 0 14px;overflow-wrap:anywhere}
+.ad-detail h4{margin:18px 0 8px}
+.ad-detail select,.ad-rate select{padding:8px 10px;border-radius:8px;border:1px solid rgba(239,230,214,.18);background:rgba(0,0,0,.35);color:inherit;font:inherit;font-size:.85rem}

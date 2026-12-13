@@ -10,7 +10,7 @@
     const api = {
       select(c, o) { if (o && o.head) st.head = true; return api; },
       eq(k, v) { st.f.push(r => r[k] === v); return api; }, is(k, v) { st.f.push(r => (r[k] == null ? null : r[k]) === v); return api; },
-      in(k, v) { st.f.push(r => v.includes(r[k])); return api; }, order() { return api; }, limit() { return api; }, range() { return api; }, gte() { return api; }, lte() { return api; }, neq() { return api; }, or() { return api; },
+      in(k, v) { st.f.push(r => v.includes(r[k])); return api; }, order() { return api; }, limit() { return api; }, range() { return api; }, gte() { return api; }, lte() { return api; }, neq() { return api; }, or() { return api; }, not() { return api; },
       maybeSingle() { st.single = true; return api; }, single() { st.single = true; return api; },
       insert(p) { st.op = "insert"; st.payload = p; return api; }, delete() { st.op = "delete"; return api; },
       upsert(p) { st.op = "upsert"; st.payload = p; return api; }, update(p) { st.op = "update"; st.payload = p; return api; },
@@ -33,6 +33,7 @@
     auth: { getSession: async () => ({ data: { session } }), getUser: async () => ({ data: { user: session && session.user } }), onAuthStateChange() { return { data: { subscription: { unsubscribe() { } } } }; }, signOut: async () => ({}), signInWithOAuth: async () => ({}) },
     from: q,
     rpc(n, a) { window.__rpc.push([n, a]);
+      if ((db.rpcMissing || []).includes(n)) return Promise.resolve({ data: null, error: { code: "PGRST202", message: "Could not find the function public." + n } });
       if (n === "kh_feed") { if ((db.missing || []).includes("kh_posts")) return Promise.resolve({ data: null, error: { code: "PGRST202", message: "Could not find the function public.kh_feed" } });
         let rs = (db.kh_posts || []).filter(p => (!a.p_type || p.type === a.p_type) && (!a.p_symbol || p.asset_symbol === a.p_symbol) && (!a.p_q || (p.title + " " + p.body).toLowerCase().includes(a.p_q.toLowerCase())) && (a.p_filter !== "unanswered" || !p.reply_count) && (a.p_filter !== "mine" || p.user_id === "u1"));
         rs = rs.map(p => Object.assign({ excerpt: (p.body || "").slice(0, 220), reply_count: 0, useful_count: 0, visibility: "members", status: "open", author_name: "Tester", created_at: new Date().toISOString() }, p)).slice(a.p_offset || 0, (a.p_offset || 0) + (a.p_limit || 20));

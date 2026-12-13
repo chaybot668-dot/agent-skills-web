@@ -811,3 +811,40 @@ test("tài khoản mới đăng nhập: nhận ngay voucher chào mừng (1 lầ
     assert.equal(await q.evaluate(() => window.__rpc.filter(x => x[0] === "welcome_claim").length), 0, "đã có mã chào mừng: không gọi lại");
   } finally { await b.close(); }
 });
+
+test("Admin > Đối tác: chi tiết (đăng ký, ngân hàng, giao dịch), mã giảm giá % hoặc số tiền, đối soát ghi bù; chưa chạy v42 thì vẫn dùng được", async () => {
+  const b = await chromium.launch();
+  try {
+    const U = "11111111-1111-1111-1111-111111111111", now = new Date().toISOString();
+    const partner = { user_id: U, code: "DOITAC1", status: "approved", full_name: "Nguyễn Văn Đối Tác", email: "dt@example.com", phone: "0900000001", channel: "YouTube", audience: "Nhà đầu tư dài hạn", bank_name: "Vietcombank", bank_account: "0123456789", bank_holder: "NGUYEN VAN DOI TAC", tax_id: "8000000001", admin_note: "", created_at: now, approved_at: now, rate_override: 12, clicks: 40, signups: 5, orders: 2, unpaid: 100000 };
+    const com = { id: 1, partner_id: U, code: "DOITAC1", full_name: "Nguyễn Văn Đối Tác", order_id: 9, order_code: 1234, item: "m3", buyer_hint: "kh***@y.com", currency: "VND", order_amount: 1000000, base_vnd: 1000000, rate_pct: 12, amount_vnd: 120000, source: "code", status: "review", flags: [], created_at: now, order_status: "PAID", order_amount_now: 1000000, gateway_ref: "r1", provider: "payos" };
+    const data = { partner_admin_data: { settings: { hold_days: 7, attribution_days: 90, min_payout: 500000, tax_threshold: 2000000, tax_rate: 10, open: true, tiers: [{ min: 0, pct: 10 }] }, partners: [partner], commissions: [com], payouts: [] },
+      partner_admin_vouchers: [{ user_id: U, code: "DOITAC1", kind: "amount", value: 50000, min_amount: 500000, expires_at: null, active: true, used: 3 }],
+      partner_admin_audit: { missing: [{ id: 77, order_code: 5555, item: "m6", amount: 2000000, currency: "VND", paid_at: now, voucher_code: "WELCOME100-AB", voucher_code2: "DOITAC1", partner_id: U, source: "code", partner_code: "DOITAC1", full_name: "Nguyễn Văn Đối Tác" }], errors: [{ id: 1, order_id: 77, err: "boom", created_at: now }] }, partner_admin_voucher: "ok", partner_admin_backfill: 1 };
+    const tok = () => localStorage.setItem("sb-qgmobyxanpfoclgpfwvm-auth-token", JSON.stringify({ access_token: "a", refresh_token: "r" }));
+    const p = await mockPage(b, { rpc: Object.assign({ is_admin: true }, data) }, { lang: "vi" });
+    await p.addInitScript(tok); await p.goto("http://site.test/admin.html#partners");
+    await p.waitForSelector("[data-pview]");
+    await p.locator('[data-pview="list"]').click();
+    assert.match(await p.locator("table.ad-t").first().innerText(), /50\.000/, "danh sách hiện mã giảm giá của đối tác");
+    await p.locator('[data-pdet="' + U + '"]').click();
+    const d = (await p.locator(".ad-detail").innerText()).replace(/\s+/g, " ");
+    for (const s of ["Nguyễn Văn Đối Tác", "dt@example.com", "0900000001", "Vietcombank", "0123456789", "NGUYEN VAN DOI TAC", "8000000001", "#1234", "12%"]) assert.ok(d.includes(s), "chi tiết thiếu: " + s);
+    await p.locator("#pvk").selectOption("percent"); await p.locator("#pvv").fill("15");
+    await p.locator("[data-pvform] button[type=submit]").click();
+    await p.waitForFunction(() => window.__rpc.some(x => x[0] === "partner_admin_voucher"));
+    const call = await p.evaluate(() => window.__rpc.filter(x => x[0] === "partner_admin_voucher").pop()[1]);
+    assert.deepEqual([call.p_user, call.p_kind, call.p_value, call.p_min_amount], [U, "percent", 15, 500000]);
+    await p.locator('[data-pview="audit"]').click();
+    assert.match((await p.locator(".ad-tw").first().innerText()).replace(/\s+/g, " "), /#5555.*WELCOME100-AB \+ DOITAC1.*DOITAC1/);
+    await p.locator('[data-pfill="77"]').click();
+    await p.waitForFunction(() => window.__rpc.some(x => x[0] === "partner_admin_backfill"));
+    assert.equal(await p.evaluate(() => window.__rpc.filter(x => x[0] === "partner_admin_backfill").pop()[1].p_order), 77);
+    // chưa chạy v42: các hàm mới báo lỗi, giao diện cũ vẫn chạy và chỉ cho giảm %
+    const q = await mockPage(b, { rpc: { is_admin: true, partner_admin_data: data.partner_admin_data }, rpcMissing: ["partner_admin_vouchers", "partner_admin_audit"] }, { lang: "vi" });
+    await q.addInitScript(tok);
+    await q.goto("http://site.test/admin.html#partners"); await q.waitForSelector("[data-pview]");
+    await q.locator('[data-pview="audit"]').click();
+    assert.match(await q.locator(".ad-msg.is-warn").first().innerText(), /schema-v42/);
+  } finally { await b.close(); }
+});
