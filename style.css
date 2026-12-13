@@ -3165,3 +3165,14 @@ body.mb-cd-lock{overflow:hidden}
 .ln-empty-act{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 /* Điện thoại: header có chuông thông báo không còn đè lên logo (đo ở 360 đến 430 px) */
 @media(max-width:430px){.nav-in{gap:8px}.nav-end{gap:6px}.brand{gap:8px;flex-shrink:0}.brand .mark{width:30px;height:30px}.brand-t b{font-size:.88rem;letter-spacing:.12em}.brand-t i{letter-spacing:.24em}.nav-end .nt-btn,.th-nav .th-ic{width:40px;height:40px}}
+/* Mã giảm giá USD (khách quốc tế, PayPal) */
+.mb-evc{margin:18px auto 0;max-width:640px;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(var(--accent-rgb),.05)}
+.mb-evc-h{margin:0 0 10px;font-weight:600;color:var(--heading)}
+.mb-evc-own{margin:0 0 12px;color:var(--text)}
+.mb-evc-use{margin-left:6px;padding:6px 12px;border-radius:99px;border:1px solid var(--accent);background:none;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;min-height:36px}
+.mb-evc-f{display:flex;flex-wrap:wrap;gap:8px}
+.mb-evc-f input{flex:1 1 180px;min-width:0;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;text-transform:uppercase}
+.mb-evc-f .btn{min-height:44px}
+.mb-evc-m{margin:10px 0 0;min-height:1.2em;color:var(--text-2);overflow-wrap:anywhere}
+.mb-evc-m.is-ok{color:var(--accent)}
+.mb-evc-was{opacity:.7;text-decoration:line-through;font-weight:400;margin-left:4px}

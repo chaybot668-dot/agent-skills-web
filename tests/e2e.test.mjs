@@ -629,6 +629,63 @@ test("giỏ hàng: mua lẻ nhiều tài liệu đắt hơn gói thì nêu đún
   } finally { await b.close(); }
 });
 
+const OFFER_USD = [{ id: 1, price_m3_sale: 1014000, price_m3_list: 1014000, price_m6_sale: 1794000, price_m6_list: 1794000, price_y1_sale: 2574000, price_y1_list: 2574000, usd_m3_sale: 39, usd_m3_list: null, usd_m6_sale: 69, usd_m6_list: null, usd_y1_sale: 99, usd_y1_list: null, paypal_on: true }];
+const CH_USD = (rw) => ({ settings: { open: true, t1_reads: 5, t1_amount: 100000, t1_min: 500000, t2_reads: 20, t2_amount: 500000, t2_min: 6800000, usd_t1_amount: 20, usd_t1_min: 70, usd_t2_amount: 100, usd_t2_min: 500 }, login: true, reads: [], rewards: rw });
+const usdDb = (rw, extra = {}) => ({ offer: OFFER_USD, rpc: { academy_default_voucher: null, challenge_me: CH_USD(rw) },
+  ppQuotes: { "y1|USD20-AAAAAAA": { amount: 99, total: 79, discount: 20, valid: true, code: "USD20-AAAAAAA" }, "m6|USD20-AAAAAAA": { amount: 69, total: 69, discount: 0, valid: false, reason: "min_amount" }, "m3|USD20-AAAAAAA": { amount: 39, total: 39, discount: 0, valid: false, reason: "min_amount" } },
+  ppCreate: { approveUrl: "https://www.paypal.com/checkoutnow?token=T1", withVoucher: 79, plain: 99 }, ...extra });
+const USD_RW = [{ tier: 1, code: "USD20-AAAAAAA", amount: 20, min_amount: 70, currency: "USD", expires_at: inDays(20), used: false }, { tier: 1, code: "DOC100-BBBBBBB", amount: 100000, min_amount: 500000, currency: "VND", expires_at: inDays(20), used: false }];
+
+test("khách quốc tế: mã thưởng USD hiện ở ô mã, áp giá do máy chủ tính, tạo đơn PayPal kèm mã; không lộ mã VND", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await acPage(b, usdDb(USD_RW), "account.html", { lang: "en" });
+    await p.waitForSelector("#mbEvc .mb-evc-use");
+    const own = await p.locator("#mbEvc .mb-evc-own").innerText();
+    assert.match(own, /\$20 off/); assert.match(own, /\$70 or more/); assert.ok(!/100,?000|₫|DOC100/.test(own), "không hiện mã VND cho khách quốc tế");
+    await p.locator(".mb-evc-use").click();
+    await p.waitForSelector(".mb-evc-m.is-ok");
+    const msg = await p.locator(".mb-evc-m").innerText();
+    assert.match(msg, /12 months \(-\$20\)/); assert.match(msg, /Not for 3 months and 6 months/);
+    const y1 = (await p.locator('[data-pp="y1"]').innerText()).replace(/\s+/g, " ");
+    assert.match(y1, /\$79/); assert.match(y1, /was \$99/);
+    assert.match(await p.locator('[data-pp="m6"]').innerText(), /\$69/); assert.ok(!/was/.test(await p.locator('[data-pp="m6"]').innerText()), "gói chưa đủ mốc giữ giá cũ");
+    const calls = await p.evaluate(() => window.__fn.filter(c => c[1].action === "quote").map(c => c[1].item + ":" + c[1].voucher));
+    assert.deepEqual(calls.sort(), ["m3:USD20-AAAAAAA", "m6:USD20-AAAAAAA", "y1:USD20-AAAAAAA"]);
+    const rec = []; await p.exposeFunction("__rec", (n, b) => { rec.push([n, b]); });
+    await p.route("https://www.paypal.com/**", r => r.fulfill({ body: "<html>paypal</html>", contentType: "text/html" }));
+    await p.locator("#mbAck").check();
+    await p.locator('[data-pp="y1"]').click();
+    await p.waitForURL(/paypal\.com\/checkoutnow/);   // giá máy chủ (79) khớp giá hiển thị nên được chuyển sang PayPal; lệch giá thì KHÔNG chuyển
+    const cr = rec.filter(c => c[1].action === "create").pop()[1];
+    assert.equal(cr.item, "y1"); assert.equal(cr.voucher, "USD20-AAAAAAA");
+    await p.close();
+  } finally { await b.close(); }
+});
+
+test("khách quốc tế: gói không đủ mốc không giảm; mã sai báo lỗi rõ; xoá mã trả về giá gốc; tiếng Việt không có ô mã USD", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await acPage(b, usdDb([]), "account.html", { lang: "en" });
+    await p.waitForSelector("#mbEvcF");
+    assert.equal(await p.locator(".mb-evc-own").count(), 0, "chưa có mã thưởng: không gợi ý mã");
+    await p.fill("#mbEvcI", "nope"); await p.locator("#mbEvcF button[type=submit]").click();
+    await p.waitForSelector(".mb-evc-m:not(:empty)");
+    assert.match(await p.locator(".mb-evc-m").innerText(), /cannot be applied.*not valid/);
+    assert.match(await p.locator('[data-pp="y1"]').innerText(), /\$99/);
+    await p.fill("#mbEvcI", "usd20-aaaaaaa"); await p.locator("#mbEvcF button[type=submit]").click();
+    await p.waitForSelector("[data-evc-clear]");
+    await p.locator("[data-evc-clear]").click();
+    await p.waitForSelector("#mbEvcF:not(:has([data-evc-clear]))");
+    assert.ok(!/was/.test(await p.locator('[data-pp="y1"]').innerText()));
+    await p.close();
+    const vi = await acPage(b, usdDb(USD_RW), "account.html", { lang: "vi" });
+    await vi.waitForSelector(".mb-dash, .mb-sec");
+    assert.equal(await vi.locator("#mbEvc").count(), 0, "bản tiếng Việt dùng PayOS, không có ô mã USD");
+    await vi.close();
+  } finally { await b.close(); }
+});
+
 test("điện thoại 375/390/430: trang Academy và khung thanh toán không tràn ngang", async () => {
   const b = await chromium.launch();
   try {
