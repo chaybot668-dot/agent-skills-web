@@ -102,16 +102,19 @@
   async function welcomeUser() {
     if (lang() !== "vi" || state !== "user" || !me) return;
     const have = () => (me.rewards || []).find(r => r.tier === 3 && !r.used && new Date(r.expires_at).getTime() > Date.now());
+    /* Lưu dự phòng mã chào mừng trên máy này (theo tài khoản) để mã không bị mất khi mạng lỗi hoặc tải chậm; máy chủ vẫn quyết định mã còn dùng được hay không */
+    const keep = async g => { try { if (!g || !g.code) return; const sb = await client(), { data } = await sb.auth.getSession(), uid = data && data.session && data.session.user && data.session.user.id; if (!uid) return; const all = JSON.parse(ls.get("wc_wel_bk") || "{}"); all[uid] = { code: g.code, amount: g.amount, min_amount: g.min_amount, expires_at: g.expires_at }; ls.set("wc_wel_bk", JSON.stringify(all)); } catch (e) { } };
     if (!(me.rewards || []).some(r => r.tier === 3)) {
       if (ss.get("wc_wel_try")) return;
       ss.set("wc_wel_try", "1");
       try {
         const sb = await client(), r = await sb.rpc("welcome_claim");
-        if (r && !r.error && r.data && r.data.ok && !r.data.again) { await doRefresh(); const g = have() || { code: r.data.code, amount: r.data.amount, min_amount: r.data.min_amount, expires_at: r.data.expires_at }; if (g.code && new Date(g.expires_at).getTime() > Date.now()) welcomeModal(g, true); }
+        if (r && !r.error && r.data && r.data.ok && !r.data.again) { await doRefresh(); const g = have() || { code: r.data.code, amount: r.data.amount, min_amount: r.data.min_amount, expires_at: r.data.expires_at }; keep(g); if (g.code && new Date(g.expires_at).getTime() > Date.now()) welcomeModal(g, true); }
       } catch (e) { /* chưa chạy SQL v41: bỏ qua */ }
       return;
     }
     const g = have(); if (!g) return;
+    keep(g);
     if (ss.get("wc_wel_mod")) return;
     let last = 0; try { last = Number((JSON.parse(ls.get(WELM) || "{}"))[g.code] || 0); } catch (e) { }
     if (Date.now() - last > DAY) welcomeModal(g, false);

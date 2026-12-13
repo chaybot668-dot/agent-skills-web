@@ -912,3 +912,46 @@ test("chọn gói Academy (khu thành viên) có phần lợi ích: nội dung �
     assert.match(t, /Bạn sẽ thực sự đọc được gì bên trong/); assert.match(t, /Đu đỉnh vì sợ lỡ cơ hội/); assert.match(t, /Downtrend: vận dụng để mua tài sản giá thấp/);
   } finally { await b.close(); }
 });
+
+test("mua lẻ tài liệu chưa tích đồng ý: hiện hộp xác nhận tại chỗ (không cuộn lên đầu trang), đồng ý thì tạo đơn", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await cartPage(b, cartDb({ payOk: { amount: 299000 } }), null);
+    await p.waitForSelector('[data-pay="prod:doc-a"]');
+    const btn = p.locator('[data-pay="prod:doc-a"]'); await btn.scrollIntoViewIfNeeded();
+    const y0 = await p.evaluate(() => scrollY);
+    await btn.click();
+    await p.waitForSelector("#mbAckM");
+    assert.ok(Math.abs((await p.evaluate(() => scrollY)) - y0) < 40, "không bị kéo đi chỗ khác");
+    assert.match(await p.locator("#mbAckM").innerText(), /Cẩm nang A/);
+    await p.locator('#mbAckM [data-am="go"]').click();
+    assert.ok(await p.locator("#mbAckM .mb-ack-err").isVisible(), "chưa tích thì báo cần đồng ý");
+    await p.locator("#mbAckM1").check(); await p.locator('#mbAckM [data-am="go"]').click();
+    await p.waitForSelector(".py-cancel");
+  } finally { await b.close(); }
+});
+
+test("ô nhập mã: có mã gợi ý từ ví (mã chung, chào mừng, thử thách), bấm Thêm thì nạp mã", async () => {
+  const b = await chromium.launch();
+  try {
+    const def = { code: "TUHAOVIETNAM", kind: "fixed", value: 1, plan_prices: { m3: 668000, m6: 888000, y1: 2668000 }, plans: ["m3", "m6", "y1"], min_amount: 0, per_user: 1, expires_at: null };
+    const p = await acPage(b, acDb({ rpc: { academy_default_voucher: def, challenge_me: Object.assign(CH(), { rewards: [WEL_RW] }) } }), "account.html", { intent: { plan: "m3" } });
+    await p.waitForSelector("#mbVch");
+    const sg = p.locator("#mbVch [data-vsg]");
+    assert.ok((await sg.count()) >= 1, "có gợi ý");
+    assert.match(await p.locator("#mbVch").innerText(), /WELCOME|Quà chào mừng/i);
+    assert.ok(await p.locator("#mbVch .mb-vch-in input").isVisible());
+  } finally { await b.close(); }
+});
+
+test("mã chào mừng đã lưu dự phòng trên máy: máy chủ chưa trả về thì ví vẫn hiện mã", async () => {
+  const b = await chromium.launch();
+  try {
+    const bk = { u1: { code: "WELCOME100-KEEPME1", amount: 100000, min_amount: 500000, expires_at: new Date(Date.now() + 50 * 36e5).toISOString() } };
+    const p = await cartPage(b, cartDb({ rpc: { challenge_me: Object.assign(CH(), { rewards: [] }) } }), null, { lang: "vi", rem: false });
+    await p.evaluate(v => localStorage.setItem("wc_wel_bk", v), JSON.stringify(bk));
+    await p.reload(); await p.waitForSelector("#mbWal");
+    assert.match(await p.locator("#mbWal").innerText(), /WELCOME100-KEEPME1/);
+  } finally { await b.close(); }
+});
+
