@@ -955,3 +955,47 @@ test("mã chào mừng đã lưu dự phòng trên máy: máy chủ chưa trả 
   } finally { await b.close(); }
 });
 
+test("Nhật ký giao dịch: nhập lệnh, tự tính R / đường vốn / thống kê, sửa, xóa, xuất sao lưu, tách theo tài khoản", async () => {
+  const b = await chromium.launch();
+  const p = await mockPage(b, {}, { lang: "vi" });
+  const errs = []; p.on("console", m => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errs.push(m.text()); });
+  await p.goto("http://site.test/journal.html");
+  await p.waitForSelector("#jnForm");
+  const add = async (pair, res, rr, setup) => { await p.fill("#jnForm [name=pair]", pair); await p.selectOption("#jnForm [name=res]", res); await p.fill("#jnForm [name=rr]", String(rr)); await p.fill("#jnForm [name=setup]", setup || ""); await p.click("#jnForm [type=submit]"); await p.waitForSelector("#jnForm"); };
+  await add("XAU/USD", "TP", 3, "Phương pháp A"); await add("EUR/USD", "SL", 2, "Phương pháp A"); await add("XAU/USD", "TP", 2, "Phương pháp B"); await add("BTC/USD", "BE", 1, "");
+  const k = await p.locator(".jn-kpis").innerText();
+  assert.match(k, /4\s*\n?.*TP 2 · SL 1 · BE 1/s); assert.match(k, /66,7%/); assert.match(k, /\+4R/);   /* 3 - 1 + 2 + 0 = 4R; thắng 2/3 */
+  assert.equal(await p.locator(".jn-t:not(.jn-t-s) tbody tr").count(), 4);
+  assert.ok(await p.locator(".jn-svg").count() === 1);
+  /* vốn lãi kép: 200 -> 230 -> 218.5 -> 240.35 */
+  const eq = await p.locator(".jn-t:not(.jn-t-s) tbody tr td:nth-child(7)").allInnerTexts(); assert.ok(eq.some(x => /240,35/.test(x)), eq.join("|"));
+  /* không có mô hình dựng sẵn */
+  assert.ok(!/IOB|BOB|Choch|OB HTF/i.test(await p.locator("#jnApp").innerText()));
+  /* sửa */
+  await p.locator("[data-a=edit]").first().click(); await p.fill("#jnForm [name=note]", "bài học X"); await p.click("#jnForm [type=submit]"); await p.waitForSelector("#jnForm");
+  assert.match(await p.locator("#jnApp").innerText(), /bài học X/);
+  /* xóa cần bấm 2 lần */
+  await p.locator("[data-a=del]").first().click(); assert.equal(await p.locator("[data-a=del]").count(), 4);
+  await p.locator("[data-a=del]").first().click(); await p.waitForTimeout(100);
+  assert.match(await p.locator(".jn-kpis").innerText(), /3\s*\n?.*TP/s);
+  /* sao lưu JSON */
+  const [dl] = await Promise.all([p.waitForEvent("download"), p.click("[data-a=json]")]);
+  const j = JSON.parse(fs.readFileSync(await dl.path(), "utf8")); assert.equal(j.journals[0].trades.length, 3);
+  /* tải lại: dữ liệu còn */
+  await p.reload(); await p.waitForSelector("#jnForm"); assert.match(await p.locator(".jn-kpis").innerText(), /3\s*\n?.*TP/s);
+  /* XSS: ghi chú chứa HTML không được chạy */
+  await p.fill("#jnForm [name=pair]", "<img src=x onerror=window.__x=1>"); await p.click("#jnForm [type=submit]"); await p.waitForSelector("#jnForm");
+  assert.equal(await p.evaluate(() => window.__x), undefined);
+  assert.deepEqual(errs, []);
+  await b.close();
+});
+
+test("Nhật ký giao dịch: có lối vào từ hộp hồ sơ và khu thành viên", async () => {
+  const b = await chromium.launch();
+  const p = await mockPage(b, {}, { lang: "vi" });
+  await p.goto("http://site.test/account.html"); await p.waitForSelector(".mb-jn");
+  assert.equal(await p.locator(".mb-jn").getAttribute("href"), "journal.html");
+  await p.click("#acProf2"); await p.waitForSelector(".pf-jn");
+  assert.equal(await p.locator(".pf-jn").getAttribute("href"), "journal.html");
+  await b.close();
+});

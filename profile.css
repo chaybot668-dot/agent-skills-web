@@ -162,3 +162,9 @@ html.pf-lock{overflow:hidden}
 .pf-act .pf-out svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pf-act .pf-out:hover{background:rgba(255,70,60,.16);border-color:rgba(255,90,80,.7)}
 .pf-act .pf-out.is-armed{color:#fff;background:#d93a2f;border-color:#d93a2f}
+
+.pf-jn{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid rgba(233,180,76,.35);background:rgba(233,180,76,.08);color:#efe6d6;text-decoration:none}
+.pf-jn svg{width:26px;height:26px;flex:none;fill:none;stroke:#e9b44c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pf-jn span{flex:1;min-width:0}.pf-jn b{display:block;font:700 .92rem/1.2 var(--sans,inherit)}.pf-jn small{display:block;margin-top:3px;font-size:.76rem;opacity:.7;line-height:1.4}
+.pf-jn em{font:600 .8rem/1 var(--sans,inherit);font-style:normal;color:#f6d98a}
+.pf-jn:hover{background:rgba(233,180,76,.16)}
