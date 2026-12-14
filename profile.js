@@ -27,6 +27,11 @@
     lv: "Level {n}", admin: "ADMIN", admNameH: "The ADMIN name and photo are fixed: WISTONE and the brand logo.", lvTop: "Supreme Founder", lvTopT: "ADMIN-only rank, above every member level", lvNames: ["Newcomer", "Apprentice", "Observer", "Disciplined", "Value hunter", "Strategist", "Cash-flow master", "Grandmaster", "Legend"], joined: "Joined {d}", noBio: "No bio yet.", edit: "Edit profile", exp: "{n} EXP",
     p_sp1: "Supreme", p_sp3: "Supreme Elite", p_spl: "Supreme Legacy", t_m3: "Academy Silver", t_m6: "Academy Gold", t_y1: "Academy Diamond", member: "Member", jn: "Trading journal", jnD: "Log trades and see your own equity curve, win rate and drawdown.", jnGo: "Open", okGo: "Claim offer", okK: "TRADING-FEE REBATE · OKX",
   };
+  const ptRow = () => { const C = W.partnerCta, s = C ? C.state() : "none"; const vi = document.documentElement.lang !== "en";
+    const k = s === "approved" ? (vi ? "ĐỐI TÁC WISTONE" : "WISTONE PARTNER") : (vi ? "KIẾM THÊM THU NHẬP" : "EARN EXTRA INCOME");
+    const d = s === "approved" ? (vi ? "Xem mã giới thiệu, hoa hồng và các lần chi trả của bạn" : "See your referral code, commissions and payouts") : s === "pending" ? (vi ? "Đơn đối tác của bạn đang chờ duyệt" : "Your partner application is pending") : (vi ? "Giới thiệu khách mới và nhận hoa hồng trên đơn họ thanh toán" : "Refer new customers and earn commission on what they pay");
+    const b = s === "approved" ? (vi ? "Mở bảng điều khiển" : "Open dashboard") : s === "pending" ? (vi ? "Xem đơn" : "View") : (vi ? "Trở thành đối tác" : "Become a partner");
+    return `<a class="pf-pt" href="${s === "none" ? "partner.html#apply" : "partner.html"}"><span><b>${esc(k)}</b><i>${esc(d)}</i></span><em>${esc(b)} →</em></a>`; };
   const okxRow = () => { const i = W.okx && W.okx.info && W.okx.info(); return i && i.open && i.join_link ? `<a class="pf-okx" href="${esc(i.join_link)}" target="_blank" rel="noopener noreferrer sponsored"><span><b>${esc(T("okK"))}</b><i>${esc(W.okx.line())}</i></span><em>${esc(T("okGo"))} →</em></a>` : ""; };
   const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => o[k]);
   /* 9 cấp. EXP = bài học hoàn thành + điểm tương tác Lounge (máy chủ tính, có giới hạn mỗi ngày). Cấp 9 rất khó: 8.000 EXP. Giống learn.js */
@@ -123,6 +128,7 @@
         <label>${esc(T("bio"))}<textarea id="pfBio" rows="3" maxlength="280">${esc(p.bio || "")}</textarea><small>${esc(T("bioH"))}</small></label>
         <label>${esc(T("email"))}<input value="${esc(session.user.email || "")}" disabled></label>
         ${okxRow()}
+        ${ptRow()}
         <a class="pf-jn" href="journal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-7"/></svg><span><b>${esc(T("jn"))}</b><small>${esc(T("jnD"))}</small></span><em>${esc(T("jnGo"))} →</em></a>
         <p class="pf-msg" id="pfMsg" hidden role="status"></p>
         <div class="pf-act"><button type="button" class="pf-btn pf-out" id="pfOut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>${esc(T("out"))}</button><button type="button" class="pf-btn" data-pf-x>${esc(T("cancel"))}</button><button type="submit" class="pf-btn pf-btn-gold" id="pfGo">${esc(T("save"))}</button></div>
