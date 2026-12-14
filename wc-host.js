@@ -246,14 +246,25 @@
       const s = st();
       if (s === "approved") return vi() ? { k: "ĐỐI TÁC WISTONE", t: "Bảng điều khiển đối tác" } : { k: "WISTONE PARTNER", t: "Partner dashboard" };
       if (s === "pending") return vi() ? { k: "ĐỐI TÁC WISTONE", t: "Đơn đang chờ duyệt" } : { k: "WISTONE PARTNER", t: "Application pending" };
+      if (FDI) return vi() ? { k: "KIẾM THÊM THU NHẬP", t: `Còn ${FDI.left}/${FDI.slots} suất hoa hồng ${FDI.pct}%` } : { k: "EARN EXTRA INCOME", t: `${FDI.left}/${FDI.slots} spots left at ${FDI.pct}%` };
       return vi() ? { k: "KIẾM THÊM THU NHẬP", t: "Trở thành đối tác" } : { k: "EARN EXTRA INCOME", t: "Become a partner" };
     };
+    let FDI = null;
     async function load() {
-      try { const j = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (j && Date.now() - j.t < 600000) return (open = j.o); } catch (e) { }
+      try { const j = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (j && Date.now() - j.t < 120000) { FDI = j.f || null; return (open = j.o); } } catch (e) { }
+      const H = { "Content-Type": "application/json", apikey: "sb_publishable_IWf00NPmxrOtepvJa9GQag_FQOj5-71" };
       try {
-        const r = await fetch("https://qgmobyxanpfoclgpfwvm.supabase.co/rest/v1/partner_settings?id=eq.1&select=open", { headers: { apikey: "sb_publishable_IWf00NPmxrOtepvJa9GQag_FQOj5-71" } });
-        const d = r.ok ? await r.json() : null; open = !(d && d[0] && d[0].open === false);
-        try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), o: open })); } catch (e) { }
+        let d = null;
+        try { const r = await fetch("https://qgmobyxanpfoclgpfwvm.supabase.co/rest/v1/rpc/partner_founder_public", { method: "POST", headers: H, body: "{}" }); d = r.ok ? await r.json() : null; } catch (e) { d = null; }
+        if (d && typeof d === "object" && !Array.isArray(d) && "open" in d) {
+          open = d.open !== false;
+          const left = (+d.slots || 0) - (+d.taken || 0), live = d.founder_open && left > 0 && !(d.ends_at && new Date(d.ends_at).getTime() <= Date.now());
+          FDI = live ? { left, slots: +d.slots, pct: +d.pct } : null;
+        } else {
+          const r2 = await fetch("https://qgmobyxanpfoclgpfwvm.supabase.co/rest/v1/partner_settings?id=eq.1&select=open", { headers: { apikey: H.apikey } });
+          const d2 = r2.ok ? await r2.json() : null; open = !(d2 && d2[0] && d2[0].open === false);
+        }
+        try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), o: open, f: FDI })); } catch (e) { }
       } catch (e) { open = true; }
       return open;
     }
@@ -272,7 +283,7 @@
       b.querySelector(".wc-ptx").setAttribute("aria-label", vi() ? "Đóng" : "Close");
       b.querySelector(".wc-ptgo").setAttribute("href", st() === "approved" || st() === "pending" ? "partner.html" : "partner.html#apply");
     }
-    W.partnerCta = { state: st, text: L };
+    W.partnerCta = { state: st, text: L, fd: () => FDI };
     const go = () => load().then(paint);
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
     new MutationObserver(() => paint()).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });

@@ -30,7 +30,7 @@
 
   const sb = window.supabase ? window.supabase.createClient(AUTH.url, AUTH.anonKey, { auth: Object.assign({ persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }, window.WC && WC.authStorage ? { storage: WC.authStorage } : {}) }) : null;
   if (sb && window.WC) WC.sb = sb;   // notify.js dùng chung phiên này
-  let session = null, me = null, state = "loading", busy = false, flash = null, curTier = 0;
+  let session = null, me = null, state = "loading", busy = false, flash = null, curTier = 0, FD = null, fdNo = null, fdOff = 0, fdTimer = 0;
 
   /* ---------- bậc + máy tính ---------- */
   function tiers(cur) {
@@ -60,7 +60,8 @@
     const nx = TIERS[d.tier + 1], link = `https://wistonecapital.com/?ref=${d.code}`;
     const pct = nx ? Math.min(100, Math.round((d.orders - TIERS[d.tier].min) / (nx.min - TIERS[d.tier].min) * 100)) : 100;
     box.innerHTML = `<p class="pt-dash-tag">${L("Bảng điều khiển đối tác của bạn", "Your partner dashboard")}</p>
-      <div class="pt-dash-h"><span class="pt-dash-av">${esc((d.full_name || "?").trim().split(/\s+/).slice(-2).map(w => w[0]).join("").toUpperCase())}</span><div><b>${esc(d.full_name)}</b><span class="pt-tier-chip">★ <span>${esc(tName(d.tier))} · ${d.pct}%</span></span></div></div>
+      <div class="pt-dash-h"><span class="pt-dash-av">${esc((d.full_name || "?").trim().split(/\s+/).slice(-2).map(w => w[0]).join("").toUpperCase())}</span><div><b>${esc(d.full_name)}</b><span class="pt-tier-chip">★ <span>${esc(tName(d.tier))} · ${fdNo && FD ? Math.max(+d.pct, +FD.pct) : d.pct}%</span></span></div></div>
+      ${fdNo ? `<p class="pt-fd-me">★ ${L("Đối tác sáng lập", "Founding partner")} <b>#${two(fdNo)}</b> · ${L("hoa hồng tối thiểu", "minimum commission")} ${FD ? FD.pct : 20}%</p>` : ""}
       <div class="pt-link"><code>${esc(link)}</code><button type="button" data-copy="${esc(link)}">${L("Sao chép", "Copy")}</button></div>
       <p class="pt-fine" style="margin:-8px 0 14px">${L("Mã giới thiệu", "Referral code")}: <b data-pt-code>${esc(d.code)}</b>. ${L("Gắn ?ref=" + d.code + " vào cuối bất kỳ đường dẫn nào của WISTONE cũng được.", "You can add ?ref=" + d.code + " to any WISTONE link.")}</p>
       <div class="pt-kpi"><div><b>${(+d.clicks).toLocaleString("vi-VN")}</b><span>${L("Lượt bấm", "Clicks")}</span></div><div><b>${(+d.signups).toLocaleString("vi-VN")}</b><span>${L("Khách đã gắn", "Linked customers")}</span></div><div><b>${(+d.orders).toLocaleString("vi-VN")}</b><span>${L("Đơn hợp lệ", "Valid orders")}</span></div></div>
@@ -71,6 +72,47 @@
     tiers(d.tier);
   }
 
+
+  /* ---------- SUẤT ĐỐI TÁC SÁNG LẬP: đếm số thứ tự + đồng hồ (số liệu từ máy chủ: partner_founder_public, SQL v52) ---------- */
+  const two = n => String(n).padStart(2, "0");
+  function fdClock() {
+    const el = $("#ptFdClk"); if (!el || !FD || !FD.ends_at) return;
+    const ms = new Date(FD.ends_at).getTime() - (Date.now() + fdOff);
+    if (ms <= 0) { clearInterval(fdTimer); fdTimer = 0; founder(); return; }
+    const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4), s = Math.floor(ms % 6e4 / 1e3);
+    el.innerHTML = `<span><b>${two(d)}</b>${L("ngày", "days")}</span><span><b>${two(h)}</b>${L("giờ", "hrs")}</span><span><b>${two(m)}</b>${L("phút", "min")}</span><span><b>${two(s)}</b>${L("giây", "sec")}</span>`;
+  }
+  function founder() {
+    const sec = $("#ptFd"), box = $("#ptFdBox"); if (!sec || !box) return;
+    const f = FD;
+    if (!f || !f.open || !f.founder_open || !(+f.slots > 0)) { sec.hidden = true; return; }
+    const slots = +f.slots, taken = Math.min(slots, +f.taken || 0), left = slots - taken, ended = f.ends_at && new Date(f.ends_at).getTime() <= Date.now() + fdOff, over = left <= 0 || ended;
+    const chips = Array.from({ length: slots }, (_, i) => `<li class="${i < taken ? "is-on" : i === taken && !over ? "is-next" : ""}"${fdNo === i + 1 ? ' data-me="1"' : ""}>${two(i + 1)}</li>`).join("");
+    const head = over
+      ? L(`Đã đủ ${slots} suất sáng lập`, `All ${slots} founding spots are taken`)
+      : L(`${slots} suất Đối tác sáng lập`, `${slots} founding partner spots`);
+    const lead = over
+      ? L(`Từ người thứ ${slots + 1}, hoa hồng bắt đầu ${f.base_pct}% rồi lên bậc dần tới ${TIERS[TIERS.length - 1].pct}% theo số đơn.`, `From partner #${slots + 1}, commission starts at ${f.base_pct}% and climbs to ${TIERS[TIERS.length - 1].pct}% with your order count.`)
+      : L(`${slots} đối tác được duyệt đầu tiên nhận hoa hồng tối thiểu ${f.pct}% ngay từ đơn đầu, thay vì ${f.base_pct}%. Vẫn lên bậc cao hơn khi đủ đơn. Từ người thứ ${slots + 1}, hoa hồng bắt đầu ${f.base_pct}% rồi mới lên bậc.`, `The first ${slots} approved partners earn at least ${f.pct}% from their first order, instead of ${f.base_pct}%. You still climb higher tiers as orders grow. From partner #${slots + 1}, commission starts at ${f.base_pct}% and then climbs.`);
+    const mine = fdNo ? `<p class="pt-fd-me">★ ${L("Bạn là Đối tác sáng lập", "You are founding partner")} <b>#${two(fdNo)}</b> · ${L("hoa hồng tối thiểu", "minimum commission")} ${f.pct}%</p>` : "";
+    box.innerHTML = `<p class="pt-eye">${L("ƯU ĐÃI SÁNG LẬP", "FOUNDING OFFER")}</p><h2 class="pt-h2">${esc(head)}</h2><p class="pt-lead">${esc(lead)}</p>
+      <div class="pt-fd-row"><div class="pt-fd-n"><b>${two(taken)}</b><span>/ ${slots}</span><small>${over ? L("đã có người nhận", "claimed") : L(`Còn ${left} suất`, `${left} left`)}</small></div>${!over && f.ends_at ? `<div class="pt-fd-clk" id="ptFdClk" role="timer" aria-label="${L("Thời gian còn lại", "Time left")}"></div>` : ""}</div>
+      <div class="pt-bar pt-fd-bar"><i style="width:${Math.round(taken / slots * 100)}%"></i></div><ol class="pt-fd-chips" aria-label="${L("Số thứ tự đối tác sáng lập", "Founding partner numbers")}">${chips}</ol>${mine}
+      <p class="pt-fine">${L("Số thứ tự được cấp khi đơn được duyệt, theo thứ tự duyệt. Mức mới chỉ áp dụng cho hoa hồng phát sinh sau khi được duyệt.", "Numbers are assigned on approval, in order of approval. The rate applies to commissions earned after approval.")}</p>`;
+    sec.hidden = false;
+    clearInterval(fdTimer); fdTimer = 0;
+    if (!over && f.ends_at) { fdClock(); fdTimer = setInterval(fdClock, 1000); }
+  }
+  async function loadFounder() {
+    if (!sb) return;
+    try {
+      const r = await sb.rpc("partner_founder_public");
+      if (!r.error && r.data) { FD = r.data; fdOff = r.data.now ? new Date(r.data.now).getTime() - Date.now() : 0; }
+    } catch (e) { }
+    if (session) { try { const m = await sb.rpc("partner_founder_me"); if (!m.error && m.data) fdNo = +m.data; } catch (e) { } }
+    founder();
+    if (me && me.status === "approved" && fdNo) dash();
+  }
   /* ---------- khu đăng ký / thông tin nhận tiền ---------- */
   function apply() {
     const box = $("#ptApply"); if (!box) return;
@@ -109,7 +151,7 @@
       <button class="pt-btn pt-full" type="submit">${L("Lưu thông tin nhận tiền", "Save payout details")}</button></form>`;
   }
 
-  function paint() { calc(); dash(); apply(); }
+  function paint() { calc(); dash(); apply(); founder(); }
 
   async function load() {
     if (!sb) { state = "ready"; return paint(); }
@@ -122,6 +164,7 @@
       else { me = r.data; state = "ready"; try { localStorage.setItem("wc_pt", (me && me.status) || "none"); } catch (e) { } }
     } else state = "ready";
     paint();
+    loadFounder();
   }
 
   async function onSubmit(e) {
