@@ -1050,3 +1050,18 @@ test("Nút OKX nổi + dòng ưu đãi: chỉ hiện khi cổng mở; mở hộp
   await p.click("#acProf2"); await p.waitForSelector(".pf-okx"); assert.match(await p.locator(".pf-okx").innerText(), /Hoàn phí \+ 100 USDT/);
   await b.close();
 });
+
+test("Cổng OKX tự khai báo: nhập email thì gọi okx_self_claim, báo đúng trạng thái; đã mở thì ghi rõ chờ đối soát", async () => {
+  const b = await chromium.launch();
+  const my = { open: true, join_link: "https://www.okx.com/join/WISTONE", product_id: "premium-okx", self_claim: true, link: null };
+  let p = await acPage(b, acDb({ products: [OKXDOC], rpc: { academy_default_voucher: DEFV, okx_my: my, okx_self_claim: "taken" } }), "account.html");
+  await p.waitForSelector("#okxMail"); assert.equal(await p.locator("#okxForm").count(), 0);
+  await p.fill("#okxMail [name=mail]", "abc"); await p.click("#okxMail button"); assert.match(await p.locator(".mb-okx-m").innerText(), /chưa hợp lệ/);
+  assert.equal(await p.evaluate(() => (window.__rpc || []).filter(r => r[0] === "okx_self_claim").length), 0);
+  await p.fill("#okxMail [name=mail]", "khach@mail.com"); await p.click("#okxMail button");
+  await p.waitForFunction(() => /đã được dùng cho một tài khoản/.test(document.querySelector(".mb-okx-m")?.textContent || ""));
+  assert.deepEqual(await p.evaluate(() => window.__rpc.filter(r => r[0] === "okx_self_claim")[0][1]), { p_email: "khach@mail.com" });
+  p = await acPage(b, acDb({ products: [OKXDOC], entitlements: [{ user_id: "u1", product_id: "premium-okx", source: "okx", expires_at: null, created_at: new Date().toISOString() }], rpc: { academy_default_voucher: DEFV, okx_my: Object.assign({}, my, { link: { status: "self", okx_email: "khach@mail.com" } }) } }), "account.html");
+  await p.waitForSelector("#okx.is-ok"); assert.match(await p.locator("#okx .mb-lead2").innerText(), /đối chiếu/); assert.equal(await p.locator("#okx #doc-premium-okx").count(), 1);
+  await b.close();
+});
