@@ -233,4 +233,52 @@
         return v; } catch (e) { return null; }
     };
   })();
+
+  /* ---------- NÚT OKX NỔI + DÒNG ƯU ĐÃI ----------
+     Link đăng ký và dòng ưu đãi do admin đặt (Admin > Cổng OKX, SQL v46/v47). Chưa bật cổng thì không hiện gì.
+     WC.okx.info() trả về {open, join_link, promo} đã lưu tạm 10 phút; hộp hồ sơ và khu thành viên dùng chung nguồn này. */
+  (function () {
+    if (/\/(admin|pay-stub)(\.html)?$/.test(location.pathname)) return;
+    const KEY = "wc_okx_pub", vi = () => document.documentElement.lang !== "en";
+    const DEF = { vi: "Nhận hoàn phí giao dịch + 100 USDT thưởng từ sàn OKX", en: "Get trading-fee rebates + a 100 USDT bonus from OKX" };
+    let info = null;
+    const okLink = u => typeof u === "string" && /^https:\/\/([a-z0-9-]+\.)*okx\.com\//i.test(u);
+    const line = () => (info && info.promo) || DEF[vi() ? "vi" : "en"];
+    const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    function read() { try { const j = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (j && Date.now() - j.t < 600000) return j.d; } catch (e) { } return null; }
+    async function load() {
+      const c = read(); if (c) return (info = c);
+      try {
+        const r = await fetch("https://qgmobyxanpfoclgpfwvm.supabase.co/rest/v1/rpc/okx_public", { method: "POST", headers: { "Content-Type": "application/json", apikey: "sb_publishable_IWf00NPmxrOtepvJa9GQag_FQOj5-71" }, body: "{}" });
+        const d = r.ok ? await r.json() : null; info = d && d.open && okLink(d.join_link) ? d : { open: false };
+        try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), d: info })); } catch (e) { }
+      } catch (e) { info = { open: false }; }
+      return info;
+    }
+    const L = () => vi() ? { fab: "Mở tài khoản OKX", t: "Mở tài khoản OKX qua WISTONE", go: "Mở tài khoản OKX", ver: "Đã đăng ký? Xác minh để mở Tài liệu OKX", x: "Đóng",
+      fine: "Hoàn phí và phần thưởng do OKX cấp theo điều kiện của chương trình hiện hành (có thể thay đổi, thường cần tài khoản mới đăng ký qua link, hoàn tất KYC và đạt mức nạp hoặc giao dịch tối thiểu). WISTONE nhận hoa hồng giới thiệu từ OKX. Không phải lời khuyên đầu tư; giao dịch tiền mã hóa có rủi ro mất vốn và quy định khác nhau theo nơi bạn sinh sống." }
+      : { fab: "Open an OKX account", t: "Open an OKX account via WISTONE", go: "Open an OKX account", ver: "Already signed up? Verify to unlock the OKX library", x: "Close",
+      fine: "Rebates and bonuses are provided by OKX under its current programme terms (subject to change; usually new accounts opened through the link, completed KYC and a minimum deposit or trading volume). WISTONE earns a referral commission from OKX. Not investment advice; crypto trading can lose capital and rules differ by where you live." };
+    function paint() {
+      let b = document.getElementById("wcOkxFab"), pop = document.getElementById("wcOkxPop");
+      if (!info || !info.open) { if (b) b.remove(); if (pop) pop.remove(); return; }
+      const t = L();
+      if (!b) {
+        b = document.createElement("button"); b.type = "button"; b.id = "wcOkxFab"; b.className = "wc-okxfab"; b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-expanded", "false");
+        b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="8.5" y="8.5" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>';
+        b.addEventListener("click", () => { const p = document.getElementById("wcOkxPop"); const open = p.hidden; p.hidden = !open; b.setAttribute("aria-expanded", String(open)); });
+        document.body.appendChild(b);
+        document.addEventListener("keydown", e => { if (e.key === "Escape") { const p = document.getElementById("wcOkxPop"); if (p && !p.hidden) { p.hidden = true; b.setAttribute("aria-expanded", "false"); b.focus(); } } });
+      }
+      b.setAttribute("aria-label", t.fab); b.title = t.fab;
+      if (!pop) { pop = document.createElement("div"); pop.id = "wcOkxPop"; pop.className = "wc-okxpop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", t.t); pop.hidden = true; document.body.appendChild(pop); }
+      pop.innerHTML = `<button type="button" class="wc-okxx" aria-label="${esc(t.x)}">×</button><p class="wc-okxk">OKX</p><h3>${esc(t.t)}</h3><p class="wc-okxl">${esc(line())}</p>
+        <a class="wc-okxgo" href="${esc(info.join_link)}" target="_blank" rel="noopener noreferrer sponsored">${esc(t.go)} ↗</a><a class="wc-okxv" href="account.html#okx">${esc(t.ver)}</a><p class="wc-okxf">${esc(t.fine)}</p>`;
+      pop.querySelector(".wc-okxx").addEventListener("click", () => { pop.hidden = true; b.setAttribute("aria-expanded", "false"); b.focus(); });
+    }
+    W.okx = { info: () => info, line, load, paint };
+    const go = () => load().then(() => { paint(); document.dispatchEvent(new CustomEvent("wc-okx")); });
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+    new MutationObserver(() => paint()).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  })();
 })();
