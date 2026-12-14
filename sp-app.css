@@ -469,3 +469,6 @@ html[data-theme="light"] .sp-cr b,html[data-theme="light"] .sp-cred.is-me b{colo
 .sp-cred-d li b{white-space:nowrap;color:#4ade80}.sp-cred-d li.is-free b{color:var(--tx3)}
 /* thành viên Supreme còn hạn: chỉ còn 1–2 gói cao hơn */
 @media(min-width:900px){.sp-plans.is-2{grid-template-columns:repeat(2,minmax(0,420px))!important;justify-content:center}.sp-plans.is-1{grid-template-columns:minmax(0,460px)!important;justify-content:center}}
+.sp-pp{width:100%;justify-content:center;margin-top:10px;padding:12px 18px!important;border-radius:14px!important;font:600 .88rem/1 var(--sans,inherit)!important;color:#f6d98a!important;background:transparent!important;border:1px solid rgba(233,180,76,.5)!important;cursor:pointer}
+.sp-pp:hover{background:rgba(233,180,76,.1)!important}
+.sp-ppn{margin:8px 0 0;font-size:.72rem;line-height:1.5;opacity:.7;text-align:center}

@@ -1067,6 +1067,27 @@ test("Đối tác sáng lập: trang đối tác có đếm số thứ tự + đ
   await b.close();
 });
 
+test("Supreme qua PayPal: nút PayPal USD chỉ hiện khi PayPal bật; chọn thì hỏi giá máy chủ rồi chuyển sang PayPal; mã VND được quy đổi", async () => {
+  const b = await chromium.launch();
+  const SO = [{ id: 1, open: true, rate: 26000, usd_sp1: 888, usd_sp3: 1268, usd_spl: 3568 }];
+  const data = on => ({ supreme_offer: SO, offer: [{ id: 1, paypal_on: on, price_m3_sale: 668000, price_m6_sale: 888000, promo_end: null }], rpc: { my_supreme: null, academy_default_voucher: null },
+    ppQuotes: { "sp1|": { amount: 888, total: 888, discount: 0, valid: true }, "sp1|THUONG1000-ABC": { amount: 888, total: 850, discount: 38, code: "THUONG1000-ABC", valid: true } },
+    ppCreate: { approveUrl: "https://www.paypal.com/checkoutnow?token=T1", plain: 888, withVoucher: 850 } });
+  let p = await mockPage(b, Object.assign({ supreme: false }, data(false)), { lang: "en" });
+  await p.goto("http://site.test/forum.html"); await p.waitForSelector(".sp-buy"); await p.waitForTimeout(500);
+  assert.equal(await p.locator(".sp-pp").count(), 0);
+  p = await mockPage(b, Object.assign({ supreme: false }, data(true)), { lang: "en" });
+  const calls = []; await p.exposeFunction("__rec", (n, bd) => { calls.push([n, bd]); });
+  await p.goto("http://site.test/forum.html"); await p.waitForSelector(".sp-pp");
+  assert.equal(await p.locator(".sp-pp").count(), 3); assert.match(await p.locator(".sp-pp").first().innerText(), /PayPal.*\$888/);
+  await p.evaluate(() => { const a = document.querySelector(".sp-ack input"); if (a && !a.checked) a.click(); });
+  const nav = p.waitForRequest(r => /paypal\.com\/checkoutnow/.test(r.url()), { timeout: 5000 }).catch(() => null);
+  await p.locator(".sp-pp").first().click();
+  await nav; const fns = calls;
+  assert.deepEqual(fns.filter(f => f[0] === "paypal-pay").map(f => f[1].action), ["quote", "create"]); assert.equal(fns.find(f => f[1].action === "create")[1].item, "sp1");
+  await b.close();
+});
+
 test("Nút OKX nổi + dòng ưu đãi: chỉ hiện khi cổng mở; mở hộp có link, công bố rủi ro; có trong hồ sơ và khu thành viên", async () => {
   const b = await chromium.launch();
   const okx = body => p => p.route("https://qgmobyxanpfoclgpfwvm.supabase.co/rest/v1/rpc/okx_public", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) }));
