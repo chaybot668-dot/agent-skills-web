@@ -214,7 +214,7 @@
       DISC.fields.forEach(x => { const v = d.disc[x[0]]; if (v != null && v !== "") dr[x[0]] = x[3] === "number" ? Number(v) : v; });
       const q = await sb.from("kh_disclosures").insert(dr); if (q.error) note = t("fail") + q.error.message;
     }
-    busy = false; try { localStorage.removeItem(draftKey(ty)); } catch (e) { } feed.key = ""; go("#p=" + r.data.id); loadSide();
+    busy = false; clearTimeout(dt); try { localStorage.removeItem(draftKey(ty)); } catch (e) { } feed.key = ""; go("#p=" + r.data.id); loadSide();
   }
 
   /* ---------- chi tiết bài ---------- */
@@ -305,7 +305,7 @@
     const s = e.target.closest("[data-status]"); if (s && post) { await act(sb.from("kh_posts").update({ status: s.value }).eq("id", post.id), () => loadPost(post.id)); return; }
     const a = e.target.closest("[name=adv]"); if (a) { root.querySelectorAll(".kh-adv").forEach(x => { x.hidden = !a.checked; }); saveDraft(a.form); }
   });
-  let dt = 0; const saveDraft = f => { if (!f || !f.dataset.compose) return; clearTimeout(dt); dt = setTimeout(() => { try { localStorage.setItem(draftKey(f.dataset.compose), JSON.stringify(readForm(f))); } catch (x) { } }, 400); };
+  let dt = 0; const saveDraft = f => { if (!f || !f.dataset.compose) return; clearTimeout(dt); dt = setTimeout(() => { if (!f.isConnected) return; try { localStorage.setItem(draftKey(f.dataset.compose), JSON.stringify(readForm(f))); } catch (x) { } }, 400); };
   root.addEventListener("input", e => { const f = e.target.closest("form[data-compose]"); if (f) saveDraft(f); });
   root.addEventListener("submit", async e => {
     const f = e.target; e.preventDefault();
