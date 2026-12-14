@@ -826,12 +826,12 @@
     const vf = $("#mbVchF"); if (vf) vf.addEventListener("submit", e => { e.preventDefault(); if (!vch.busy) applyVoucher($("#mbVc").value); });
     $$("[data-vx]", root).forEach(b => b.addEventListener("click", async () => {
       const rest = vch.codes.filter(c => c !== b.dataset.vx); vch.msg = ""; vch.kind = ""; vch.open = false;
-      if (!rest.length) { clearVoucher(""); paint(); return; }
+      if (!rest.length) { clearVoucher(""); paintKeep(); return; }
       vch.busy = true; const r = await quoteCodes(rest); vch.busy = false;   // còn 1 mã: hỏi lại máy chủ để giá luôn đúng
       if (r.ok) setCodes(r.codes, r.quote); else clearVoucher("");
-      paint();
+      paintKeep();
     }));
-    if (vch.refocus) { vch.refocus = false; const vi = $("#mbVc"); if (vi) { vi.focus(); } }
+    if (vch.refocus) { vch.refocus = false; const vi = $("#mbVc"); if (vi) { vi.focus({ preventScroll: true }); } }
     runNums();
     const q = $("#mbQ"); if (q) { q.addEventListener("input", () => { fQ = q.value; paintGrid(); }); if (keepQ) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }
   }
@@ -868,20 +868,27 @@
       return { ok: true, codes: used.length ? used : list, quote: data.quote, rejected: data.rejected || {} };
     } catch (e) { return { ok: false, reason: "net" }; }
   }
+  /* Giữ nguyên vị trí ô mã trên màn hình khi vẽ lại (tránh trang nhảy lên xuống mỗi lần thêm/bỏ mã) */
+  function paintKeep() {
+    const el = $("#mbVch"), y0 = el ? el.getBoundingClientRect().top : null;
+    paint();
+    const e2 = $("#mbVch"); if (y0 == null || !e2) return;
+    const d = e2.getBoundingClientRect().top - y0; if (Math.abs(d) > 1) window.scrollBy({ top: d, left: 0, behavior: "instant" });
+  }
   async function applyVoucher(raw, silent) {
     const code = cleanCode(raw);
     if (!silent) { vch.open = true; vch.refocus = true; }
-    if (!code) { vch.msg = t("vch_empty"); vch.kind = "bad"; paint(); return; }
-    if (vch.codes.includes(code)) { vch.msg = t("vch_dup"); vch.kind = "bad"; paint(); return; }
-    if (vch.codes.length >= 3) { vch.msg = t("vch_max2"); vch.kind = "bad"; paint(); return; }
+    if (!code) { vch.msg = t("vch_empty"); vch.kind = "bad"; paintKeep(); return; }
+    if (vch.codes.includes(code)) { vch.msg = t("vch_dup"); vch.kind = "bad"; paintKeep(); return; }
+    if (vch.codes.length >= 3) { vch.msg = t("vch_max2"); vch.kind = "bad"; paintKeep(); return; }
     vch.busy = true;
     const r = await quoteCodes([...vch.codes, code]);
     vch.busy = false;
-    if (!r.ok) { if (silent) { vch.failed = true; return; } vch.msg = t("vch_" + r.reason) || t("vch_invalid"); vch.kind = "bad"; paint(); return; }
+    if (!r.ok) { if (silent) { vch.failed = true; return; } vch.msg = t("vch_" + r.reason) || t("vch_invalid"); vch.kind = "bad"; paintKeep(); return; }
     setCodes(r.codes, r.quote); vch.kind = "ok";
     const n = Object.values(r.quote).filter(x => x && x.discount > 0).length;
     vch.msg = r.codes.length > 1 ? fill(t("vchOk"), { c: r.codes.join(" + ") }) : fill(t(n < viPlans().length ? "vchSome" : "vchOk"), { c: r.codes[0] });
-    paint();
+    paintKeep();
   }
   /* Lúc mở trang: gắn mã mặc định (do quản trị chọn) và mã đến từ liên kết "Dùng ngay" của Thử thách, cộng dồn nếu máy chủ cho phép */
   async function initVouchers(def, vc) {
