@@ -122,3 +122,21 @@
 .pt-chb b{display:block;font-size:1.02rem;color:#fff}
 .pt-chb p{margin:6px 0 12px;font-size:.9rem;color:#bfc3c6;line-height:1.6}
 .pt-chb div{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Suất Đối tác sáng lập */
+.pt-fd-card{position:relative;padding:30px;border-radius:22px;border:1px solid rgba(233,180,76,.5);background:linear-gradient(135deg,rgba(233,180,76,.14),rgba(233,180,76,.03));text-align:center}
+.pt-fd-card .pt-h2{margin:6px 0 8px}.pt-fd-card .pt-lead{max-width:720px;margin:0 auto 18px}
+.pt-fd-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px 44px;margin:6px 0 16px}
+.pt-fd-n{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;justify-content:center}.pt-fd-n b{font:700 3.4rem/1 var(--pt-mono,monospace);color:var(--pg)}.pt-fd-n span{font:600 1.3rem/1 var(--pt-mono,monospace);opacity:.7}.pt-fd-n small{flex-basis:100%;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.pt-fd-clk{display:flex;gap:10px}.pt-fd-clk span{display:flex;flex-direction:column;align-items:center;min-width:62px;padding:10px 8px;border-radius:12px;border:1px solid rgba(233,180,76,.4);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;opacity:.95}.pt-fd-clk b{font:700 1.6rem/1.1 var(--pt-mono,monospace);color:var(--pg)}
+.pt-fd-bar{max-width:640px;margin:0 auto 18px}
+.pt-fd-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0;margin:0 auto 14px;max-width:680px}
+.pt-fd-chips li{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:600 .78rem/1 var(--pt-mono,monospace);border:1px dashed rgba(233,180,76,.45);opacity:.65}
+.pt-fd-chips li.is-on{opacity:1;border-style:solid;background:linear-gradient(135deg,#fff3cf,#e9b44c 55%,#c98a2c);color:#1a1206}
+.pt-fd-chips li.is-next{opacity:1;border:2px solid #e9b44c;animation:ptFdP 2s infinite}
+.pt-fd-chips li[data-me]{outline:2px solid #fff;outline-offset:2px}
+@keyframes ptFdP{0%{box-shadow:0 0 0 0 rgba(233,180,76,.55)}70%,100%{box-shadow:0 0 0 10px rgba(233,180,76,0)}}
+.pt-fd-me{display:inline-block;margin:6px 0 4px;padding:8px 16px;border-radius:99px;border:1px solid rgba(233,180,76,.6);background:rgba(233,180,76,.12);font-weight:600}
+.pt-fd-me b{color:var(--pg)}
+@media(max-width:640px){.pt-fd-card{padding:20px}.pt-fd-n b{font-size:2.6rem}.pt-fd-clk span{min-width:54px}.pt-fd-chips li{width:34px;height:34px}}
+@media(prefers-reduced-motion:reduce){.pt-fd-chips li.is-next{animation:none}}

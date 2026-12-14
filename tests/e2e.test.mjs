@@ -1046,6 +1046,27 @@ test("Đối tác: có mục Đối tác trên menu, nút nổi kiếm thêm thu
   await b.close();
 });
 
+test("Đối tác sáng lập: trang đối tác có đếm số thứ tự + đồng hồ; nút nổi báo số suất còn lại; hết suất thì đổi lời", async () => {
+  const b = await chromium.launch();
+  const fd = body => p => p.route("https://qgmobyxanpfoclgpfwvm.supabase.co/rest/v1/rpc/partner_founder_public", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) }));
+  const base = { open: true, founder_open: true, slots: 20, pct: 20, base_pct: 10, taken: 7, ends_at: new Date(Date.now() + 3 * 864e5).toISOString(), now: new Date().toISOString() };
+  let p = await localPage(b, { lang: "vi" }); await fd(base)(p);
+  await p.goto("http://site.test/partner.html"); await p.waitForSelector("#ptFd:not([hidden])");
+  assert.match(await p.locator("#ptFdBox").innerText(), /20 suất Đối tác sáng lập/); assert.match(await p.locator(".pt-fd-n").innerText(), /07\s*\/ 20/); assert.match(await p.locator(".pt-fd-n").innerText(), /Còn 13 suất/i);
+  assert.equal(await p.locator(".pt-fd-chips li.is-on").count(), 7); assert.equal(await p.locator(".pt-fd-chips li").count(), 20);
+  await p.waitForSelector("#ptFdClk span"); assert.equal(await p.locator("#ptFdClk span").count(), 4);
+  const s1 = await p.locator("#ptFdClk span").last().innerText(); await p.waitForTimeout(1300); assert.notEqual(s1, await p.locator("#ptFdClk span").last().innerText());
+  p = await localPage(b, { lang: "vi" }); await fd(base)(p);
+  await p.goto("http://site.test/library.html"); await p.waitForSelector("#wcPtFab");
+  assert.match(await p.locator("#wcPtFab").innerText(), /Còn 13\/20 suất hoa hồng 20%/);
+  p = await localPage(b, { lang: "vi" }); await fd(Object.assign({}, base, { taken: 20, ends_at: null }))(p);
+  await p.goto("http://site.test/partner.html"); await p.waitForSelector("#ptFd:not([hidden])");
+  assert.match(await p.locator("#ptFdBox").innerText(), /Đã đủ 20 suất/); assert.match(await p.locator("#ptFdBox").innerText(), /người thứ 21/); assert.equal(await p.locator("#ptFdClk").count(), 0);
+  p = await localPage(b, { lang: "vi" }); await fd(Object.assign({}, base, { founder_open: false }))(p);
+  await p.goto("http://site.test/partner.html"); await p.waitForTimeout(1200); assert.equal(await p.locator("#ptFd").isHidden(), true);
+  await b.close();
+});
+
 test("Nút OKX nổi + dòng ưu đãi: chỉ hiện khi cổng mở; mở hộp có link, công bố rủi ro; có trong hồ sơ và khu thành viên", async () => {
   const b = await chromium.launch();
   const okx = body => p => p.route("https://qgmobyxanpfoclgpfwvm.supabase.co/rest/v1/rpc/okx_public", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) }));
