@@ -999,3 +999,29 @@ test("Nhật ký giao dịch: có lối vào từ hộp hồ sơ và khu thành 
   assert.equal(await p.locator(".pf-jn").getAttribute("href"), "journal.html");
   await b.close();
 });
+
+const OKXDOC = { id: "premium-okx", title_vi: "Tài liệu OKX", title_en: "OKX Library", price_vnd: null, file_path: "premium-okx.json", category: "strategy", level: "beginner", pages: null, active: true };
+test("Cổng OKX: chưa mở thì ẩn; mở thì có 3 bước, chỉ gọi máy chủ để xác minh, báo đúng từng trạng thái", async () => {
+  const b = await chromium.launch();
+  let p = await acPage(b, acDb({ products: [OKXDOC], rpc: { academy_default_voucher: DEFV, okx_my: { open: false, join_link: null, product_id: "premium-okx", link: null } } }), "account.html");
+  await p.waitForSelector(".mb-top"); assert.equal(await p.locator("#okx").count(), 0);
+  p = await acPage(b, acDb({ products: [OKXDOC], okxVerify: { status: "no_kyc" }, rpc: { academy_default_voucher: DEFV, okx_my: { open: true, join_link: "https://www.okx.com/join/WISTONE", product_id: "premium-okx", link: null } } }), "account.html");
+  await p.waitForSelector("#okx");
+  assert.equal(await p.locator("#okx .mb-okx-s li").count(), 3);
+  assert.equal(await p.locator("#okx a[href^='https://www.okx.com/join/']").count(), 1);
+  assert.match(await p.locator("#okx .mb-okx-d").innerText(), /hoa hồng giới thiệu/);
+  assert.equal(await p.locator("#premium-files #doc-premium-okx").count(), 0);   /* chưa xác minh: không lộ thẻ tài liệu */
+  await p.fill("#okxForm [name=uid]", "12ab"); await p.click("#okxForm button"); assert.match(await p.locator(".mb-okx-m").innerText(), /không hợp lệ/);
+  assert.equal(await p.evaluate(() => (window.__fn || []).filter(f => f[0] === "okx-verify").length), 0);
+  await p.fill("#okxForm [name=uid]", "123456789"); await p.click("#okxForm button"); await p.waitForFunction(() => /chưa thấy bạn hoàn tất KYC/.test(document.querySelector(".mb-okx-m")?.textContent || ""));
+  assert.deepEqual(await p.evaluate(() => window.__fn.filter(f => f[0] === "okx-verify")[0][1]), { uid: "123456789" });
+  assert.equal(await p.inputValue("#okxForm [name=uid]"), "123456789");
+  await b.close();
+});
+test("Cổng OKX: đã xác minh thì hiện thẻ tài liệu OKX để mở", async () => {
+  const b = await chromium.launch();
+  const p = await acPage(b, acDb({ products: [OKXDOC], entitlements: [{ user_id: "u1", product_id: "premium-okx", source: "okx", expires_at: null, created_at: new Date().toISOString() }], rpc: { academy_default_voucher: DEFV, okx_my: { open: true, join_link: "https://www.okx.com/join/WISTONE", product_id: "premium-okx", link: { status: "verified", okx_uid: "123456789" } } } }), "account.html");
+  await p.waitForSelector("#okx.is-ok"); assert.equal(await p.locator("#okx #doc-premium-okx").count(), 1);
+  assert.equal(await p.locator("#okx form").count(), 0);
+  await b.close();
+});

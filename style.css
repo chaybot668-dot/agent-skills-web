@@ -3290,3 +3290,11 @@ body.mb-cd-lock{overflow:hidden}
 .mb-top-a{gap:14px 16px}
 .mb-top{gap:20px 36px}
 .mb-stats{gap:12px 34px}
+.mb-okx-s{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}
+.mb-okx-s li{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(160deg,var(--glass-a),var(--glass-b))}
+.mb-okx-s i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font:800 .95rem/1 var(--display);font-style:normal;color:var(--gold-ink);background:var(--g-gold)}
+.mb-okx-s b{display:block;margin-bottom:4px}.mb-okx-s p{margin:0 0 10px;color:var(--text-2);font-size:.9rem;line-height:1.6}
+.mb-okx-f{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.mb-okx-f input{flex:1 1 220px;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--text);font:500 1rem/1.2 var(--mono)}
+.mb-okx-m{margin:10px 0 0;color:#ff8a80;font-size:.88rem}.mb-okx-m.is-ok{color:#5fd39a}
+.mb-okx-d{margin-top:14px}

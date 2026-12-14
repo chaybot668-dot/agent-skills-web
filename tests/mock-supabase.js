@@ -43,6 +43,7 @@
     channel(name) { const c = { name, subs: [], on(kind, f, cb) { c.subs.push({ f, cb }); return c; }, subscribe() { window.__ch.push(c); return c; } }; return c; },
     removeChannel() { },
     functions: { invoke: async (name, o) => { const body = (o && o.body) || {}; window.__fn = (window.__fn || []).concat([[name, body]]); if (window.__rec) window.__rec(name, body);
+      if (name === "okx-verify") return { data: db.okxVerify || null, error: db.okxErr ? { context: { json: async () => db.okxErr } } : null };
       if (body.action === "quote" && db.ppQuotes) { const r = db.ppQuotes[body.item + "|" + (body.voucher || "")] || { amount: 0, total: 0, discount: 0, valid: false, reason: "invalid" }; return { data: r, error: null }; }
       if (body.action === "create" && db.ppCreate) return { data: { approveUrl: db.ppCreate.approveUrl, orderCode: 5, amount: body.voucher ? db.ppCreate.withVoucher : db.ppCreate.plain }, error: null };
       if (body.quote) { const list = body.vouchers || [body.voucher], key = list.join("+"), r = (db.quotes || {})[key]; return r ? { data: Object.assign(list.length > 1 || r.stack ? { stack: true } : {}, r), error: null } : { data: { quote: {}, code: list[0], valid: false, reason: "invalid" }, error: null }; }
