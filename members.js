@@ -174,6 +174,8 @@
   Object.assign(T.en, {"ackMT": "Confirm before you pay", "ackMGo": "Agree and pay", "ackMX": "Not now", "vchHd": "Discount code", "vchHdD": "", "vchSg": "Suggested codes", "vchSgAdd": "Add", "vchSgNone": "", "vchSgMin": "Orders from {m}", "vchSgAny": "Any order", "vchSgGo": "Take the Challenge", "vchSgSaved": "Saved in your voucher wallet"});
   Object.assign(T.vi, {"coEy": "Đơn hàng của bạn", "coDur": "Thời hạn {d} ngày, trả một lần, không tự gia hạn.", "coBase": "Giá gói", "coVc": "Mã {c}", "coTot": "Số tiền thanh toán", "coSrv": "Số tiền do máy chủ tính lại khi tạo mã QR. Nếu khác số trên, hệ thống dừng lại và không tạo thanh toán.", "coPay": "Thanh toán {p} bằng QR", "coAfter": "Quyền truy cập được mở tự động khi cổng payOS xác nhận đã nhận tiền. Trang sẽ tự cập nhật.", "coChange": "Đổi gói", "coPick": "Chọn gói này", "coPicked": "Đang chọn", "coNoVc": "Mã {c} không áp dụng cho gói này: {r}", "coKeep": "Bạn đã chọn {p}. Đăng nhập bằng Google để tiếp tục, gói bạn chọn được giữ nguyên.", "coOwned": "Bạn đã có gói này hoặc hạng cao hơn, nên không cần mua lại.", "coDefault": "ưu đãi mặc định", "vk_percent": "Giảm {v}%", "vk_amount": "Giảm {v}", "vk_fixed": "Giá ưu đãi cố định cho gói", "vk_other": "Mã giảm giá", "vk_own": "Mã thưởng của bạn", "vchAsk2": "Có mã thưởng từ Thử thách? Nhập để cộng dồn (tối đa 3 mã)", "vchLabelDef": "Ưu đãi mặc định", "vchLabelOwn": "Mã của bạn", "vch_stack_not_allowed": "Hai mã này không dùng chung được. Mỗi đơn dùng tối đa 3 mã khác loại: 1 mã ưu đãi chung (như TUHAOVIETNAM), 1 mã thưởng từ Thử thách và 1 mã chào mừng. Hai mã cùng loại không dùng chung được.", "vch_too_many_codes": "Chỉ dùng tối đa 3 mã.", "vch_max2": "Đã đủ 3 mã. Hãy bỏ một mã trước khi thêm mã khác.", "vch_dup": "Mã này đã được áp dụng.", "vch_stack_unsupported": "Hệ thống thanh toán chưa hỗ trợ dùng nhiều mã cùng lúc. Bạn vẫn dùng được từng mã riêng.", "vch_stack_unavailable": "Chưa thể dùng nhiều mã cùng lúc lúc này. Vui lòng thử lại sau hoặc dùng từng mã riêng.", "coSave": "Bạn tiết kiệm {d} ({p}%) so với giá gói", "coStep": "Mã {c}", "coDisc": "Tổng giảm"});
   Object.assign(T.en, {"coEy": "Your order", "coDur": "{d} days, paid once, no auto-renewal.", "coBase": "Plan price", "coVc": "Code {c}", "coTot": "Amount to pay", "coSrv": "The server recalculates this amount when it creates the QR code. If it differs, checkout stops and no payment is created.", "coPay": "Pay {p} by QR", "coAfter": "Access opens automatically once payOS confirms the payment. This page updates by itself.", "coChange": "Change plan", "coPick": "Choose this plan", "coPicked": "Selected", "coNoVc": "Code {c} does not apply to this plan: {r}", "coKeep": "You picked {p}. Sign in with Google to continue; your plan stays selected.", "coOwned": "You already hold this plan or a higher one, so there is nothing to buy again.", "coDefault": "default offer", "vk_percent": "{v}% off", "vk_amount": "{v} off", "vk_fixed": "Fixed offer price for the plan", "vk_other": "Discount code", "vchAsk": "Have a discount code?", "vchLabel": "Discount code", "vchPh": "Enter a discount code", "vchApply": "Apply", "vchRemove": "Remove", "vchOff": "Code", "vchOk": "Code {c} applied. New prices show on the eligible plans.", "vchSome": "Code {c} applies to some plans only; see the prices below.", "vch_invalid": "This code is not valid.", "vch_expired": "This code has expired.", "vch_exhausted": "This code has no uses left.", "vch_user_limit": "You have already used this code.", "vch_plan_not_allowed": "This code does not apply to the plan you picked.", "vch_min_amount": "The order is below this code's minimum amount.", "vch_too_many": "Too many wrong attempts. Please try again in 10 minutes.", "vch_empty": "Please enter a code.", "vch_net": "Could not check the code. Please try again."});
+  Object.assign(T.vi, {"okT": "Tài liệu OKX: mở khóa bằng tài khoản OKX", "okLead": "Mở tài khoản OKX qua link của WISTONE, hoàn tất xác minh danh tính, rồi xác minh UID để đọc bộ tài liệu riêng. Việc xác minh do máy chủ kiểm tra trực tiếp với OKX.", "okS1": "Đăng ký OKX bằng link của WISTONE", "okS1d": "Chỉ tài khoản mới đăng ký qua link này mới được OKX ghi nhận là thành viên giới thiệu. Theo chương trình của OKX, bạn có thể được hoàn một phần phí giao dịch (mức hoàn do OKX quy định và có thể thay đổi).", "okS1b": "Mở link đăng ký OKX", "okNoLink": "Link đăng ký đang được cập nhật.", "okS2": "Hoàn tất KYC cấp 2 trên OKX", "okS2d": "Xác minh danh tính ngay trong ứng dụng OKX. Chưa KYC thì chưa mở được tài liệu.", "okS3": "Dán UID OKX và bấm Xác minh", "okS3d": "Tìm UID trong OKX: Hồ sơ cá nhân. Mỗi UID chỉ dùng cho một tài khoản WISTONE.", "okPh": "UID OKX (chỉ gồm số)", "okGo": "Xác minh và mở khóa", "okBusy": "Đang kiểm tra…", "okOk": "Đã xác minh. Tài liệu OKX đã mở cho bạn.", "okDone": "Tài khoản OKX của bạn đã được xác minh. Bộ tài liệu riêng dành cho bạn:", "okBad": "UID không hợp lệ: chỉ nhập số, từ 6 chữ số.", "okNoKyc": "Đã ghi nhận UID nhưng OKX chưa thấy bạn hoàn tất KYC cấp 2. Hoàn tất KYC rồi bấm lại.", "okNotInv": "UID này không thuộc tài khoản đăng ký qua link của WISTONE. Nếu bạn đã có OKX từ trước, hãy nhắn WISTONE để được duyệt thủ công.", "okTaken": "UID này đã được gắn với một tài khoản WISTONE khác.", "okFast": "Bạn thử lại sau vài giây.", "okClosed": "Cổng OKX đang tạm đóng.", "okSys": "Hệ thống xác minh tạm chưa sẵn sàng. Thử lại sau, hoặc nhắn WISTONE để được duyệt thủ công.", "okRisk": "Công bố: WISTONE nhận hoa hồng giới thiệu từ OKX khi bạn giao dịch qua link này. Nội dung chỉ mang tính giáo dục, không phải lời khuyên đầu tư. Giao dịch tiền mã hóa có rủi ro mất một phần hoặc toàn bộ vốn, và quy định về tiền mã hóa khác nhau theo nơi bạn sinh sống: hãy tự kiểm tra trước khi tham gia."});
+  Object.assign(T.en, {"okT": "OKX library: unlock with an OKX account", "okLead": "Open an OKX account through the WISTONE link, complete identity verification, then verify your UID to read a private library. Verification is checked by our server directly with OKX.", "okS1": "Sign up to OKX with the WISTONE link", "okS1d": "Only new accounts created through this link are recorded by OKX as referred members. Under OKX's programme you may receive a rebate on part of your trading fees (the rate is set by OKX and can change).", "okS1b": "Open the OKX sign-up link", "okNoLink": "The sign-up link is being updated.", "okS2": "Complete level-2 KYC on OKX", "okS2d": "Verify your identity inside the OKX app. Without KYC the library stays locked.", "okS3": "Paste your OKX UID and press Verify", "okS3d": "Find your UID in OKX under your profile. Each UID can be used with one WISTONE account.", "okPh": "OKX UID (digits only)", "okGo": "Verify and unlock", "okBusy": "Checking…", "okOk": "Verified. The OKX library is now open.", "okDone": "Your OKX account is verified. Your private library:", "okBad": "Invalid UID: digits only, at least 6.", "okNoKyc": "We recorded your UID but OKX does not show level-2 KYC yet. Finish KYC and try again.", "okNotInv": "This UID does not belong to an account opened through the WISTONE link. If you already had OKX before, message WISTONE for a manual review.", "okTaken": "This UID is already linked to another WISTONE account.", "okFast": "Please try again in a few seconds.", "okClosed": "The OKX gate is temporarily closed.", "okSys": "Verification is not available right now. Try again later or message WISTONE for a manual review.", "okRisk": "Disclosure: WISTONE earns a referral commission from OKX when you trade through this link. Content is educational only and not investment advice. Crypto trading can lose part or all of your capital, and crypto rules differ by where you live: check them yourself before taking part."});
   Object.assign(T.vi, {"jnLink": "Nhật ký giao dịch"});
   Object.assign(T.en, {"jnLink": "Trading journal"});
   Object.assign(T.vi, {"walT": "Voucher của tôi", "walRule": "Mỗi đơn dùng tối đa 3 mã khác loại: mã chung (TUHAOVIETNAM), mã thưởng Thử thách và mã chào mừng. Mỗi mã chỉ dùng 1 lần.", "walUse": "Dùng mã", "walDef": "Mã ưu đãi chung", "walCh": "Thưởng thử thách", "walWel": "Quà chào mừng", "walMin": "Đơn từ {m}", "walEnd": "Hết hạn {d}", "walOpen": "Không giới hạn thời gian", "walLeft": "Còn", "walAny": "Mọi đơn Academy", "walCnt": "{n} voucher đang có", "cartFab": "Mở giỏ hàng"});
@@ -187,7 +189,7 @@
   const fmtDate = d => new Date(d).toLocaleDateString(lang() === "vi" ? "vi-VN" : "en-US", { year: "numeric", month: "short", day: "numeric" });
   /* Ảnh bìa cho thẻ sản phẩm (tài liệu web Premium Files); sản phẩm khác dùng biểu tượng theo nhóm */
   let deepDone = false;
-  const PF_COVER = { "premium-co-ban": "img/pf/co-ban-cover.webp", "premium-nang-cao": "img/pf/nang-cao-cover.webp", "premium-ho-so-phan-tich": "img/pf/ho-so-card.webp" };
+  const PF_COVER = { "premium-co-ban": "img/pf/co-ban-cover.webp", "premium-nang-cao": "img/pf/nang-cao-cover.webp", "premium-ho-so-phan-tich": "img/pf/ho-so-card.webp", "premium-okx": "img/pf/okx-cover.webp" };
   const ICON = {
     foundation: '<path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/>',
     strategy: '<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/>',
@@ -199,7 +201,7 @@
   const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   const configured = /^https:\/\//i.test(AUTH.url) && AUTH.anonKey && window.supabase;
-  let sb = null, session = null, products = [], owned = new Map(), err = "", fCat = "all", fQ = "", state = "loading";
+  let okx = null, okxUid = "", okxBusy = false, okxMsg = null, sb = null, session = null, products = [], owned = new Map(), err = "", fCat = "all", fQ = "", state = "loading";
   if (configured) sb = window.supabase.createClient(AUTH.url, AUTH.anonKey, { auth: Object.assign({ persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }, window.WC && WC.authStorage ? { storage: WC.authStorage } : {}) });
   if (sb && window.WC) WC.sb = sb;   // challenge.js dùng chung phiên này
 
@@ -689,8 +691,36 @@
       <div class="mb-go-b">${next && !on ? `<a class="btn btn-primary btn-lg" href="learn.html#t=unlock">${CROWN} ${esc(t("goUp"))}</a><a class="btn btn-ghost" href="learn.html">${esc(t("goBtn"))} →</a>` : `<a class="btn btn-primary btn-lg" href="learn.html">${esc(t("goBtn"))} →</a>${on ? `<a class="btn btn-ghost" href="forum.html">${esc(t("spEnter"))}</a>` : `<a class="btn btn-ghost" href="learn.html#t=unlock">${CROWN} ${esc(t("goUp"))}</a>`}`}</div></div></section>`;
   }
   function pfShowcase() {   // Premium Files: khối riêng trong khu học viên, ngay dưới phần tài khoản
-    const list = products.filter(p => PF_COVER[p.id]); if (!list.length) return "";
+    const list = products.filter(p => PF_COVER[p.id] && p.id !== "premium-okx"); if (!list.length) return "";
     return `<section class="mb-sec mb-pfs" id="premium-files" aria-labelledby="mbPfT"><p class="eyebrow">Premium Files</p><h2 class="mb-h2" id="mbPfT">${esc(t("pfT"))}</h2><p class="mb-lead2">${esc(t("pfD"))}</p><div class="mb-grid mb-pf-grid">${list.map(cardHtml).join("")}</div></section>`;
+  }
+  const OKX_ERR = { bad_uid: "okBad", closed: "okClosed", too_fast: "okFast", not_configured: "okSys", okx_error: "okSys", okx_unreachable: "okSys", server: "okSys", save_failed: "okSys", not_signed_in: "okSys" };
+  function okxBlock() {   // cổng OKX: đăng ký OKX qua link WISTONE + KYC2, xác minh UID bằng máy chủ rồi mở tài liệu premium-okx
+    if (!okx || !okx.open) return "";
+    const pid = okx.product_id || "premium-okx", doc = products.find(p => p.id === pid), ok = owned.has(pid), lk = okx.link || {};
+    const head = `<p class="eyebrow">OKX</p><h2 class="mb-h2" id="mbOkxT">${esc(t("okT"))}</h2>`;
+    if (ok) return `<section class="mb-sec mb-okx is-ok" id="okx" aria-labelledby="mbOkxT">${head}<p class="mb-lead2">${esc(t("okDone"))}</p>${doc ? `<div class="mb-grid mb-pf-grid">${cardHtml(doc)}</div>` : ""}</section>`;
+    const m = okxMsg ? t(okxMsg) : lk.status === "pending" && lk.last_error === "no_kyc" ? t("okNoKyc") : "";
+    const link = okx.join_link ? `<a class="btn btn-primary" href="${esc(okx.join_link)}" target="_blank" rel="noopener noreferrer sponsored">${esc(t("okS1b"))} ↗</a>` : `<span class="mb-fine">${esc(t("okNoLink"))}</span>`;
+    return `<section class="mb-sec mb-okx" id="okx" aria-labelledby="mbOkxT">${head}<p class="mb-lead2">${esc(t("okLead"))}</p>
+      <ol class="mb-okx-s"><li><i>1</i><div><b>${esc(t("okS1"))}</b><p>${esc(t("okS1d"))}</p>${link}</div></li>
+      <li><i>2</i><div><b>${esc(t("okS2"))}</b><p>${esc(t("okS2d"))}</p></div></li>
+      <li><i>3</i><div><b>${esc(t("okS3"))}</b><p>${esc(t("okS3d"))}</p>
+        <form class="mb-okx-f" id="okxForm" novalidate><input name="uid" inputmode="numeric" maxlength="24" autocomplete="off" placeholder="${esc(t("okPh"))}" value="${esc(okxUid || (lk.okx_uid && !/^manual-/.test(lk.okx_uid) ? lk.okx_uid : ""))}" aria-label="UID OKX"><button type="submit" class="btn btn-primary"${okxBusy ? " disabled" : ""}>${esc(okxBusy ? t("okBusy") : t("okGo"))}</button></form>
+        <p class="mb-okx-m${okxMsg === "okOk" ? " is-ok" : ""}" role="status"${m ? "" : " hidden"}>${esc(m)}</p></div></li></ol>
+      <p class="mb-fine mb-okx-d">${esc(t("okRisk"))}</p></section>`;
+  }
+  async function okxSubmit(uid) {
+    okxUid = uid; okxBusy = true; okxMsg = null; paint();
+    try {
+      const { data, error } = await sb.functions.invoke("okx-verify", { body: { uid } });
+      let d = data, e = error;
+      if (e && e.context && typeof e.context.json === "function") { try { d = await e.context.json(); } catch (x) { } }
+      if (d && d.status === "verified") { okxMsg = "okOk"; const r = await sb.rpc("okx_my"); if (r && r.data) okx = r.data; const en = await sb.from("entitlements").select("product_id,expires_at,source").eq("user_id", session.user.id); (en.data || []).forEach(x => { if (!owned.has(x.product_id)) owned.set(x.product_id, x); }); }
+      else if (d && d.status) okxMsg = { no_kyc: "okNoKyc", not_invitee: "okNotInv", taken: "okTaken" }[d.status] || "okSys";
+      else okxMsg = OKX_ERR[(d && d.error) || ""] || "okSys";
+    } catch (x) { okxMsg = "okSys"; }
+    okxBusy = false; paint();
   }
   function memberView() {
     const email = session.user.email || "";
@@ -714,6 +744,7 @@
       ${hasAll() && !hasForum() && !isAdminUser ? supremeCard(true) : ""}
       ${walletBox()}
       ${pfShowcase()}
+      ${okxBlock()}
       <div class="ch-host ch-in-mb" id="challenge" data-challenge></div>
       ${ladderHtml(tk)}
       ${hasAll() ? "" : `<section class="mb-sec"><h2 class="mb-h2">${esc(t("mine"))}</h2>${mine.length ? `<div class="mb-grid">${mine.map(cardHtml).join("")}</div>` : `<p class="mb-empty">${esc(t("mineEmpty"))}</p>`}</section>`}
@@ -741,6 +772,7 @@
     $$(".js-google", root).forEach(b => b.addEventListener("click", login));
     const out = $("#acOut"); if (out) out.addEventListener("click", () => (window.WC && WC.logout ? WC.logout(sb) : sb.auth.signOut()));
     ["#acProf", "#acProf2"].forEach(id => { const b = $(id); if (b) b.addEventListener("click", () => { if (window.WC && WC.profile) WC.profile.edit(); }); });
+    { const f = $("#okxForm"); if (f) f.addEventListener("submit", e => { e.preventDefault(); const u = String(f.uid.value || "").trim(); if (!/^\d{6,24}$/.test(u)) { okxMsg = "okBad"; paint(); return; } okxSubmit(u); }); }
     $$("[data-open]", root).forEach(b => b.addEventListener("click", () => openDoc(b.dataset.open)));
     $$(".mb-chip", root).forEach(b => b.addEventListener("click", () => { fCat = b.dataset.cat; paint(); }));
     $$(".mb-buy", root).forEach(a => a.classList.toggle("is-locked", !ack));
@@ -1161,6 +1193,7 @@
         if (pl && forMe(pool).includes(pl)) { sel = it.plan; vch.focusCo = true; } else if (pl) { payBanner = { k: "coOwned", c: "" }; saveIntent({ plan: "" }); }
       }
     }
+    okx = null; if (session) { try { const r = await sb.rpc("okx_my"); okx = r && !r.error && r.data ? r.data : null; } catch (e) { okx = null; } }
     state = "ready"; cartClean(); paint(); cartSync(); if (session && lang() === "vi") loadCh().then(() => paint());   /* nạp mã đang có để vẽ Voucher của tôi */ setTimeout(cartRemind, 1500);
     if (!deepDone && /^#doc-[\w-]+$/.test(location.hash)) {   // liên kết từ trang Academy: account.html#doc-<mã>
       deepDone = true; const el = document.getElementById(location.hash.slice(1));

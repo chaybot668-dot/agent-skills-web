@@ -17,9 +17,9 @@
   const CATS = [["foundation", "Nền tảng"], ["strategy", "Chiến lược"], ["risk", "Quản trị rủi ro"], ["tools", "Công cụ và mẫu biểu"]];
   const LEVELS = [["beginner", "Cơ bản"], ["intermediate", "Trung cấp"], ["advanced", "Nâng cao"]];
   const catName = v => (CATS.find(c => c[0] === v) || [, v || ""])[1];
-  const TABS = [["overview", "Tổng quan"], ["docs", "Tài liệu"], ["offer", "Giá và khuyến mãi"], ["members", "Khách và quyền"], ["orders", "Đơn hàng"], ["lessons", "Bài học Supreme"], ["vouchers", "Mã giảm giá"], ["partners", "Đối tác"], ["challenge", "Thử thách tri thức"]];
+  const TABS = [["overview", "Tổng quan"], ["docs", "Tài liệu"], ["offer", "Giá và khuyến mãi"], ["members", "Khách và quyền"], ["orders", "Đơn hàng"], ["lessons", "Bài học Supreme"], ["vouchers", "Mã giảm giá"], ["partners", "Đối tác"], ["okx", "Cổng OKX"], ["challenge", "Thử thách tri thức"]];
   const TICON = { challenge: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/></svg>`, partners: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.4-1.8M17 20H7m10 0v-2c0-.7-.1-1.3-.4-1.8M7 20H2v-2a3 3 0 015.4-1.8M7 20v-2c0-.7.1-1.3.4-1.8m0 0a5 5 0 019.2 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`, overview: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>`, docs: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg>`, offer: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8zM7.5 7.5h.01"/></svg>`, members: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 10a4 4 0 100-8 4 4 0 000 8zM22 20v-2a4 4 0 00-3-3.9M16 2.1a4 4 0 010 7.8"/></svg>`, orders: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>`, lessons: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7l-7 5 7 5zM1 5h15v14H1z"/></svg>`, vouchers: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>`, out: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>` };
-  const TDESC = { challenge: "Tiến độ học viên, tỉ lệ vượt bài kiểm tra từng tài liệu và cài đặt mốc voucher.", overview: "Doanh thu, đơn hàng và lối tắt các việc hay làm.", docs: "Tải lên, sửa giá, ẩn hiện tài liệu PDF trong kho Academy.", offer: "Giá các gói thành viên và khuyến mãi theo hạn.", members: "Cấp, thu hồi quyền và danh sách chờ.", orders: "Theo dõi đơn payOS và PayPal, tải CSV đối soát.", lessons: "Đăng, sửa, sắp xếp video bài học của lớp Supreme.", vouchers: "Tạo và bật tắt mã giảm giá.", partners: "Duyệt đối tác, rà soát hoa hồng, khấu trừ thuế và chi trả." };
+  const TDESC = { okx: "Đăng ký OKX qua link của Sếp + KYC2 thì mở tài liệu riêng. Duyệt tay hoặc thu hồi từng khách.", challenge: "Tiến độ học viên, tỉ lệ vượt bài kiểm tra từng tài liệu và cài đặt mốc voucher.", overview: "Doanh thu, đơn hàng và lối tắt các việc hay làm.", docs: "Tải lên, sửa giá, ẩn hiện tài liệu PDF trong kho Academy.", offer: "Giá các gói thành viên và khuyến mãi theo hạn.", members: "Cấp, thu hồi quyền và danh sách chờ.", orders: "Theo dõi đơn payOS và PayPal, tải CSV đối soát.", lessons: "Đăng, sửa, sắp xếp video bài học của lớp Supreme.", vouchers: "Tạo và bật tắt mã giảm giá.", partners: "Duyệt đối tác, rà soát hoa hồng, khấu trừ thuế và chi trả." };
   const STATUS = { PAID: "Đã trả", PENDING: "Chờ trả", CREATE_FAILED: "Tạo đơn lỗi", AMOUNT_MISMATCH: "Lệch tiền" };
 
   if (!window.supabase) { root.innerHTML = `<div class="mb-box"><p>Không tải được thư viện Supabase.</p></div>`; return; }
@@ -196,6 +196,21 @@
   const PFLAG = { similar_email: "Email giống đối tác", new_account: "Tài khoản tạo chưa tới 15 phút đã trả tiền", repeat_buyer: "Khách mua lại", large_order: "Đơn lớn (≥ 20 triệu)", no_gateway_ref: "Thiếu mã giao dịch của cổng", usd_converted: "Đơn USD đã quy đổi", amount_changed: "Số tiền đơn đã thay đổi" };
   const PST = { holding: "Đang giữ", review: "Chờ rà soát", approved: "Đã duyệt", rejected: "Loại", paid: "Đã chi", void: "Đơn bị hủy", ready: "Chờ chuyển khoản", cancelled: "Đã hủy phiếu", pending: "Chờ duyệt", suspended: "Tạm khóa" };
   const curPeriod = () => { const d = new Date(Date.now() + 7 * 3600e3); return d.toISOString().slice(0, 7); };
+  let okxA = null, okxErr = "";
+  async function okLoad() { const r = await sb.rpc("okx_admin_list"); if (r.error) { okxA = null; okxErr = /function|does not exist|schema cache/i.test(r.error.message) ? "setup" : r.error.message; } else { okxA = r.data; okxErr = ""; } }
+  const OKST = { verified: "Đã xác minh", manual: "Duyệt tay", pending: "Chờ KYC", rejected: "Thu hồi" };
+  function vOkx() {
+    if (okxErr === "setup") return `<div class="mb-box"><p>Cổng OKX chưa được bật trên máy chủ: chạy <b>schema-v46-okx-mo-tai-lieu.sql</b> trong Supabase SQL Editor, rồi tải lại trang.</p></div>`;
+    if (okxErr) return `<p class="ad-msg is-err">${esc(okxErr)}</p>`;
+    if (!okxA) return `<p class="mb-fine">Đang tải…</p>`;
+    const st = okxA.settings || {}, L = okxA.links || [], dt = d => (d ? new Date(d).toLocaleString("vi-VN") : "—");
+    return `<section class="ad-detail"><h3 class="mb-h2">Cài đặt</h3><form class="ad-form ad-two" id="okxSet"><label>Link đăng ký OKX của Sếp<input name="link" value="${esc(st.join_link || "")}" placeholder="https://www.okx.com/join/..." maxlength="200"></label>
+      <label class="ad-chk"><input type="checkbox" name="open"${st.open ? " checked" : ""}> Mở cổng cho khách (cần đã đặt link và khóa API ở Supabase)</label><div class="ad-bar"><button type="submit" class="btn btn-primary btn-sm">Lưu</button></div></form>
+      <p class="mb-fine">Tài liệu mở khóa: sản phẩm <b>premium-okx</b>. Tải nội dung (tệp JSON) ở tab Tài liệu > Sửa "Tài liệu OKX". Khóa API OKX (chỉ đọc) đặt trong Supabase secrets: OKX_API_KEY, OKX_API_SECRET, OKX_API_PASSPHRASE.</p></section>
+      <section class="ad-detail"><h3 class="mb-h2">Khách đã liên kết (${L.length})</h3>${L.length ? `<div class="ad-tw" tabindex="0" role="region" aria-label="UID OKX"><table class="ad-t"><thead><tr><th>Email</th><th>UID OKX</th><th>Trạng thái</th><th>KYC2</th><th>Quốc gia</th><th>Kiểm tra lúc</th><th></th></tr></thead><tbody>${L.map(l => `<tr><td>${esc(l.email || "")}</td><td>${esc(l.okx_uid)}</td><td>${esc(OKST[l.status] || l.status)}${l.note ? `<br><small>${esc(l.note)}</small>` : ""}${l.last_error ? `<br><small>${esc(l.last_error)}</small>` : ""}</td><td>${esc(dt(l.kyc_time))}</td><td>${esc(l.region || "")}</td><td>${esc(dt(l.checked_at))}</td><td>${l.status === "verified" || l.status === "manual" ? `<button type="button" class="btn btn-sm" data-okrev="${esc(l.user_id)}">Thu hồi</button>` : `<button type="button" class="btn btn-sm btn-primary" data-okgrant="${esc(l.user_id)}">Duyệt tay</button>`}</td></tr>`).join("")}</tbody></table></div>` : `<p class="mb-fine">Chưa có ai.</p>`}
+      <form class="ad-form ad-two" id="okxManual"><label>Duyệt tay theo email (người đã có OKX từ trước)<input name="email" type="email" placeholder="email@..." maxlength="120"></label><label>Ghi chú<input name="note" maxlength="120" placeholder="Lý do duyệt"></label><div class="ad-bar"><button type="submit" class="btn btn-sm btn-primary">Duyệt và mở tài liệu</button></div></form></section>`;
+  }
+  async function okDo(fn) { if (busy) return; busy = true; try { await fn(); } catch (e) { msg = { type: "err", text: "Lỗi: " + (e.message || e) }; } busy = false; await okLoad(); paint(); }
   async function paLoad() {
     const r = await sb.rpc("partner_admin_data");
     if (r.error) { pa = null; paErr = /function|does not exist|schema cache/i.test(r.error.message) ? "setup" : r.error.message; } else { pa = r.data; paErr = ""; }
@@ -529,7 +544,7 @@
   function view() {
     if (!session) return `<div class="mb-box"><h1 class="mb-h2">Quản trị</h1><p>Đăng nhập bằng tài khoản Google quản trị để tiếp tục.</p><button type="button" class="btn btn-primary btn-lg" id="adLogin">Đăng nhập bằng Google</button></div>`;
     if (!isAdmin) return `<div class="mb-box"><h1 class="mb-h2">Không có quyền</h1><p>Tài khoản <b>${esc(session.user.email)}</b> không phải quản trị viên.</p><button type="button" class="btn btn-ghost" id="adOut">Đăng xuất</button></div>`;
-    const body = { overview: vOverview, docs: vDocs, offer: vOffer, members: vMembers, orders: vOrders, vouchers: vVouchers, lessons: vLessons, partners: vPartners, challenge: vChallenge }[tab]();
+    const body = { overview: vOverview, docs: vDocs, offer: vOffer, members: vMembers, orders: vOrders, vouchers: vVouchers, lessons: vLessons, partners: vPartners, okx: vOkx, challenge: vChallenge }[tab]();
     const cur = TABS.find(t => t[0] === tab) || TABS[0];
     return `<div class="ad-shell"><aside class="ad-side"><a class="ad-brand" href="account.html"><img src="img/logo-96.webp" alt="" width="22" height="34"><span><b>WISTONE</b><i>Quản trị</i></span></a>
         <nav class="ad-tabs" aria-label="Mục quản trị">${TABS.map(([k, l]) => `<button type="button" class="ad-tab${tab === k ? " on" : ""}" data-tab="${k}" aria-pressed="${tab === k}">${TICON[k] || ""}<span>${esc(l)}</span>${k === "lessons" && lessons ? `<em>${lessons.length}</em>` : ""}${badge(k) ? `<b class="ad-new" aria-label="${badge(k)} việc mới">${badge(k)}</b>` : ""}</button>`).join("")}</nav>
@@ -591,6 +606,10 @@
     on("[data-lfree]", "click", e => lFree(Number(e.currentTarget.dataset.lfree)));
     on("[data-ldel]", "click", e => lDel(Number(e.currentTarget.dataset.ldel)));
     paWire(on);
+    on("#okxSet", "submit", e => { e.preventDefault(); const f = e.currentTarget; okDo(async () => { const r = await sb.rpc("okx_admin_save", { p_open: f.open.checked, p_link: f.link.value }); if (r.error) throw new Error(/bad_link/.test(r.error.message) ? "Link phải bắt đầu bằng https://…okx.com/" : r.error.message); msg = { type: "ok", text: "Đã lưu cài đặt OKX." }; }); });
+    on("[data-okgrant]", "click", e => { const id = e.currentTarget.dataset.okgrant; okDo(async () => { const r = await sb.rpc("okx_admin_set", { p_user: id, p_grant: true, p_note: "Duyệt tay" }); if (r.error) throw new Error(r.error.message); msg = { type: "ok", text: "Đã duyệt và mở tài liệu OKX." }; }); });
+    on("[data-okrev]", "click", e => { const id = e.currentTarget.dataset.okrev; okDo(async () => { const r = await sb.rpc("okx_admin_set", { p_user: id, p_grant: false, p_note: "Thu hồi" }); if (r.error) throw new Error(r.error.message); msg = { type: "ok", text: "Đã thu hồi quyền xem tài liệu OKX." }; }); });
+    on("#okxManual", "submit", e => { e.preventDefault(); const f = e.currentTarget, em = f.email.value.trim().toLowerCase(); okDo(async () => { const r = await sb.rpc("okx_admin_grant_email", { p_email: em, p_note: f.note.value.trim() || "Duyệt tay" }); if (r.error) throw new Error(r.error.message); if (r.data !== true) throw new Error("Không tìm thấy email này trong danh sách tài khoản."); msg = { type: "ok", text: "Đã duyệt và mở tài liệu OKX cho " + em + "." }; }); });
     if (keep != null) { const q = $("#dQ"); if (q) q.setSelectionRange(keep, keep); }
   }
 
@@ -643,7 +662,7 @@
           sb.from("supreme_settings").select("*").eq("key", "chat_url").maybeSingle(),
         ]);
         try { const pr = await sb.from("profiles").select("display_name").eq("user_id", session.user.id).maybeSingle(); adminName = "WISTONE"; } catch (e) { adminName = ""; }
-        await Promise.all([paLoad(), chLoad()]);
+        await Promise.all([paLoad(), chLoad(), okLoad()]);
         chatUrl = cfg && !cfg.error && cfg.data && cfg.data.value || "";
         lessons = lsn && !lsn.error && Array.isArray(lsn.data) ? lsn.data : null;
         vouchers = vc && !vc.error && Array.isArray(vc.data) ? vc.data : null;
