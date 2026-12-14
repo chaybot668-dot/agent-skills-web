@@ -8,7 +8,7 @@ const lang = process.argv[2] || "vi";
 const AUTH = process.argv[3] === "auth"; // đăng nhập giả lập (tests/mock-supabase.js, dữ liệu minh hoạ)
 const MOCK = fs.readFileSync(path.join(ROOT, "tests/mock-supabase.js"));
 const PAGES = AUTH ? ["account","learn","forum","community","partner"].map(x => x + ".html") : ["index", "academy", "supreme", "library", "rankings", "account", "learn", "forum", "community", "partner", "privacy", "terms", "admin", "offline"].map(x => x + ".html");
-const VPS = [[2560,1440],[1920,1080],[1600,900],[1440,900],[1366,768],[1280,800],[1024,768],[820,1180],[768,1024],[430,932],[412,915],[390,844],[375,812],[360,800]];
+const VPS = [[3840,2160],[2560,1440],[1920,1080],[1600,900],[1440,900],[1366,768],[1280,800],[1024,768],[820,1180],[768,1024],[430,932],[412,915],[390,844],[375,812],[360,800],[320,640]];
 const b = await chromium.launch(); const out = []; const dead = new Set();
 for (const f of PAGES) for (const [w, h] of VPS) {
   const p = await b.newPage({ viewport: { width: w, height: h } });
