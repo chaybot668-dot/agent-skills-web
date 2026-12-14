@@ -3315,3 +3315,7 @@ body:has(.mb-fab:not([hidden])) .wc-okxpop{bottom:calc(210px + env(safe-area-ins
 .wc-okxx{position:absolute;top:8px;right:12px;border:0;background:none;color:#efe6d6;font-size:1.4rem;line-height:1;cursor:pointer}
 @media print{.wc-okxfab,.wc-okxpop{display:none}}
 .mb-okxl{display:inline-block;margin-top:2px;font-size:.78rem;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
+.mb-okx-w{margin:0 0 10px;padding:12px 14px;border-radius:12px;border:1px dashed rgba(233,180,76,.5);background:rgba(233,180,76,.07)}
+.mb-okx-w b{display:block;margin-bottom:2px}.mb-okx-w p{margin:0;font-size:.88rem}
+.mb-okx-w.is-rej{border-color:rgba(255,138,128,.55);background:rgba(255,90,80,.07)}
