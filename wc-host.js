@@ -255,9 +255,9 @@
       } catch (e) { info = { open: false }; }
       return info;
     }
-    const L = () => vi() ? { fab: "Mở tài khoản OKX", t: "Mở tài khoản OKX qua WISTONE", go: "Mở tài khoản OKX", ver: "Đã đăng ký? Gửi email để WISTONE duyệt và mở Hồ sơ phân tích", x: "Đóng",
+    const L = () => vi() ? { fab: "Mở tài khoản OKX", fk: "HOÀN PHÍ GIAO DỊCH", fs: "Ưu đãi từ sàn OKX", t: "Mở tài khoản OKX qua WISTONE", go: "Mở tài khoản OKX", ver: "Đã đăng ký? Gửi email để WISTONE duyệt và mở Hồ sơ phân tích", x: "Đóng",
       fine: "Hoàn phí và phần thưởng do OKX cấp theo điều kiện của chương trình hiện hành (có thể thay đổi, thường cần tài khoản mới đăng ký qua link, hoàn tất KYC và đạt mức nạp hoặc giao dịch tối thiểu). WISTONE nhận hoa hồng giới thiệu từ OKX. Không phải lời khuyên đầu tư; giao dịch tiền mã hóa có rủi ro mất vốn và quy định khác nhau theo nơi bạn sinh sống." }
-      : { fab: "Open an OKX account", t: "Open an OKX account via WISTONE", go: "Open an OKX account", ver: "Already signed up? Send your email for WISTONE to approve and unlock the Analysis Dossier", x: "Close",
+      : { fab: "Open an OKX account", fk: "TRADING-FEE REBATE", fs: "Offer from OKX", t: "Open an OKX account via WISTONE", go: "Open an OKX account", ver: "Already signed up? Send your email for WISTONE to approve and unlock the Analysis Dossier", x: "Close",
       fine: "Rebates and bonuses are provided by OKX under its current programme terms (subject to change; usually new accounts opened through the link, completed KYC and a minimum deposit or trading volume). WISTONE earns a referral commission from OKX. Not investment advice; crypto trading can lose capital and rules differ by where you live." };
     function paint() {
       let b = document.getElementById("wcOkxFab"), pop = document.getElementById("wcOkxPop");
@@ -265,12 +265,12 @@
       const t = L();
       if (!b) {
         b = document.createElement("button"); b.type = "button"; b.id = "wcOkxFab"; b.className = "wc-okxfab"; b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-expanded", "false");
-        b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="8.5" y="8.5" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>';
+        b.innerHTML = '<span class="wc-okxi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="8.5" y="8.5" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="wc-okxt"><b></b><i></i></span><span class="wc-okxd" aria-hidden="true"></span>';
         b.addEventListener("click", () => { const p = document.getElementById("wcOkxPop"); const open = p.hidden; p.hidden = !open; b.setAttribute("aria-expanded", String(open)); });
         document.body.appendChild(b);
         document.addEventListener("keydown", e => { if (e.key === "Escape") { const p = document.getElementById("wcOkxPop"); if (p && !p.hidden) { p.hidden = true; b.setAttribute("aria-expanded", "false"); b.focus(); } } });
       }
-      b.setAttribute("aria-label", t.fab); b.title = t.fab;
+      b.setAttribute("aria-label", t.fab); b.title = t.fab; b.querySelector(".wc-okxt b").textContent = t.fk; b.querySelector(".wc-okxt i").textContent = t.fs;
       if (!pop) { pop = document.createElement("div"); pop.id = "wcOkxPop"; pop.className = "wc-okxpop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", t.t); pop.hidden = true; document.body.appendChild(pop); }
       pop.innerHTML = `<button type="button" class="wc-okxx" aria-label="${esc(t.x)}">×</button><p class="wc-okxk">OKX</p><h3>${esc(t.t)}</h3><p class="wc-okxl">${esc(line())}</p>
         <a class="wc-okxgo" href="${esc(info.join_link)}" target="_blank" rel="noopener noreferrer sponsored">${esc(t.go)} ↗</a><a class="wc-okxv" href="account.html#okx">${esc(t.ver)}</a><p class="wc-okxf">${esc(t.fine)}</p>`;
