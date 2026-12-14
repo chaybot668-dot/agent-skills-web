@@ -17,7 +17,7 @@
     out: "Đăng xuất", outSure: "Bấm lần nữa để đăng xuất", save: "Lưu hồ sơ", saving: "Đang lưu…", cancel: "Đóng", saved: "Đã lưu hồ sơ.", errName: "Tên gọi cần từ 2 đến 40 ký tự.", errImg: "Ảnh phải là JPG, PNG hoặc WebP.",
     errSetup: "Hồ sơ chưa được bật trên máy chủ: quản trị viên cần chạy supabase/schema-v23-profiles.sql.", errSave: "Không lưu được: ", errUp: "Không tải được ảnh: ",
     lv: "Cấp {n}", admin: "ADMIN", admNameH: "Tên và ảnh của ADMIN được cố định: WISTONE và logo thương hiệu.", lvTop: "Tối Thượng", lvTopT: "Cấp riêng của ADMIN, cao hơn mọi cấp thành viên", lvNames: ["Người mới", "Học việc", "Người quan sát", "Có kỷ luật", "Săn giá trị", "Chiến lược gia", "Bậc thầy dòng tiền", "Đại sư", "Huyền thoại"], joined: "Tham gia {d}", noBio: "Chưa có lời giới thiệu.", edit: "Sửa hồ sơ", exp: "{n} EXP",
-    p_sp1: "Supreme", p_sp3: "Supreme Elite", p_spl: "Supreme Legacy", t_m3: "Academy Bạc", t_m6: "Academy Vàng", t_y1: "Academy Kim cương", member: "Thành viên", jn: "Nhật ký giao dịch", jnD: "Ghi lệnh, xem đường vốn, tỷ lệ thắng và sụt giảm của riêng bạn.", jnGo: "Mở",
+    p_sp1: "Supreme", p_sp3: "Supreme Elite", p_spl: "Supreme Legacy", t_m3: "Academy Bạc", t_m6: "Academy Vàng", t_y1: "Academy Kim cương", member: "Thành viên", jn: "Nhật ký giao dịch", jnD: "Ghi lệnh, xem đường vốn, tỷ lệ thắng và sụt giảm của riêng bạn.", jnGo: "Mở", okGo: "Mở tài khoản",
   };
   const EN = {
     title: "My profile", photo: "Profile photo", pick: "Choose photo", rm: "Remove photo", name: "Display name", nameH: "2 to 40 characters. Shown in the classroom and Supreme Lounge.",
@@ -25,8 +25,9 @@
     out: "Sign out", outSure: "Click again to sign out", save: "Save profile", saving: "Saving…", cancel: "Close", saved: "Profile saved.", errName: "Display name must be 2 to 40 characters.", errImg: "Photo must be JPG, PNG or WebP.",
     errSetup: "Profiles are not enabled on the server yet: an admin needs to run supabase/schema-v23-profiles.sql.", errSave: "Could not save: ", errUp: "Could not upload photo: ",
     lv: "Level {n}", admin: "ADMIN", admNameH: "The ADMIN name and photo are fixed: WISTONE and the brand logo.", lvTop: "Supreme Founder", lvTopT: "ADMIN-only rank, above every member level", lvNames: ["Newcomer", "Apprentice", "Observer", "Disciplined", "Value hunter", "Strategist", "Cash-flow master", "Grandmaster", "Legend"], joined: "Joined {d}", noBio: "No bio yet.", edit: "Edit profile", exp: "{n} EXP",
-    p_sp1: "Supreme", p_sp3: "Supreme Elite", p_spl: "Supreme Legacy", t_m3: "Academy Silver", t_m6: "Academy Gold", t_y1: "Academy Diamond", member: "Member", jn: "Trading journal", jnD: "Log trades and see your own equity curve, win rate and drawdown.", jnGo: "Open",
+    p_sp1: "Supreme", p_sp3: "Supreme Elite", p_spl: "Supreme Legacy", t_m3: "Academy Silver", t_m6: "Academy Gold", t_y1: "Academy Diamond", member: "Member", jn: "Trading journal", jnD: "Log trades and see your own equity curve, win rate and drawdown.", jnGo: "Open", okGo: "Open account",
   };
+  const okxRow = () => { const i = W.okx && W.okx.info && W.okx.info(); return i && i.open && i.join_link ? `<a class="pf-okx" href="${esc(i.join_link)}" target="_blank" rel="noopener noreferrer sponsored"><span>🎁 ${esc(W.okx.line())}</span><em>${esc(T("okGo"))} ↗</em></a>` : ""; };
   const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => o[k]);
   /* 9 cấp. EXP = bài học hoàn thành + điểm tương tác Lounge (máy chủ tính, có giới hạn mỗi ngày). Cấp 9 rất khó: 8.000 EXP. Giống learn.js */
   const RANKS = [0, 100, 300, 600, 1000, 1600, 2500, 4000, 8000];
@@ -121,6 +122,7 @@
         <label>${esc(T("loc"))}<input id="pfLoc" maxlength="60" value="${esc(p.location || "")}"></label>
         <label>${esc(T("bio"))}<textarea id="pfBio" rows="3" maxlength="280">${esc(p.bio || "")}</textarea><small>${esc(T("bioH"))}</small></label>
         <label>${esc(T("email"))}<input value="${esc(session.user.email || "")}" disabled></label>
+        ${okxRow()}
         <a class="pf-jn" href="journal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-7"/></svg><span><b>${esc(T("jn"))}</b><small>${esc(T("jnD"))}</small></span><em>${esc(T("jnGo"))} →</em></a>
         <p class="pf-msg" id="pfMsg" hidden role="status"></p>
         <div class="pf-act"><button type="button" class="pf-btn pf-out" id="pfOut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>${esc(T("out"))}</button><button type="button" class="pf-btn" data-pf-x>${esc(T("cancel"))}</button><button type="submit" class="pf-btn pf-btn-gold" id="pfGo">${esc(T("save"))}</button></div>

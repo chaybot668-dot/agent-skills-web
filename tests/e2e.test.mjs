@@ -1025,3 +1025,28 @@ test("Cổng OKX: đã xác minh thì hiện thẻ tài liệu OKX để mở", 
   assert.equal(await p.locator("#okx form").count(), 0);
   await b.close();
 });
+
+test("Nút OKX nổi + dòng ưu đãi: chỉ hiện khi cổng mở; mở hộp có link, công bố rủi ro; có trong hồ sơ và khu thành viên", async () => {
+  const b = await chromium.launch();
+  const okx = body => p => p.route("https://qgmobyxanpfoclgpfwvm.supabase.co/rest/v1/rpc/okx_public", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) }));
+  let p = await localPage(b, { lang: "vi" }); await okx({ open: false, join_link: null })(p);
+  await p.goto("http://site.test/library.html"); await p.waitForTimeout(800); assert.equal(await p.locator("#wcOkxFab").count(), 0);
+  p = await localPage(b, { lang: "vi" }); await okx({ open: true, join_link: "https://www.okx.com/join/WISTONE", promo: null })(p);
+  await p.goto("http://site.test/library.html"); await p.waitForSelector("#wcOkxFab");
+  assert.equal(await p.locator("#wcOkxPop").isHidden(), true);
+  await p.click("#wcOkxFab"); assert.equal(await p.locator("#wcOkxPop").isVisible(), true);
+  assert.match(await p.locator(".wc-okxl").innerText(), /hoàn phí giao dịch \+ 100 USDT thưởng/);
+  assert.equal(await p.locator(".wc-okxgo").getAttribute("href"), "https://www.okx.com/join/WISTONE");
+  assert.match(await p.locator(".wc-okxf").innerText(), /hoa hồng giới thiệu/); assert.match(await p.locator(".wc-okxf").innerText(), /rủi ro/);
+  await p.keyboard.press("Escape"); assert.equal(await p.locator("#wcOkxPop").isHidden(), true);
+  /* link lạ (không phải okx.com) bị bỏ */
+  p = await localPage(b, { lang: "vi" }); await okx({ open: true, join_link: "https://evil.example/x" })(p);
+  await p.goto("http://site.test/library.html"); await p.waitForTimeout(800); assert.equal(await p.locator("#wcOkxFab").count(), 0);
+  /* khu thành viên + hộp hồ sơ */
+  p = await mockPage(b, { products: [], rpc: { academy_default_voucher: DEFV, okx_my: { open: true, join_link: "https://www.okx.com/join/WISTONE", promo: "Hoàn phí + 100 USDT", product_id: "premium-okx", link: null } } }, { lang: "vi" });
+  await okx({ open: true, join_link: "https://www.okx.com/join/WISTONE", promo: "Hoàn phí + 100 USDT" })(p);
+  await p.goto("http://site.test/account.html"); await p.waitForSelector(".mb-okxl");
+  assert.match(await p.locator(".mb-okxl").innerText(), /Hoàn phí \+ 100 USDT/); assert.equal(await p.locator(".mb-okxl").getAttribute("href"), "https://www.okx.com/join/WISTONE");
+  await p.click("#acProf2"); await p.waitForSelector(".pf-okx"); assert.match(await p.locator(".pf-okx").innerText(), /Hoàn phí \+ 100 USDT/);
+  await b.close();
+});
