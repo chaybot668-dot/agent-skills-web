@@ -1010,7 +1010,7 @@ test("Cổng OKX: chưa mở thì ẩn; mở thì có 3 bước, chỉ gọi má
   assert.equal(await p.locator("#okx .mb-okx-s li").count(), 3);
   assert.equal(await p.locator("#okx a[href^='https://www.okx.com/join/']").count(), 1);
   assert.match(await p.locator("#okx .mb-okx-d").innerText(), /hoa hồng giới thiệu/);
-  assert.equal(await p.locator("#premium-files #doc-premium-okx").count(), 0);   /* chưa xác minh: không lộ thẻ tài liệu */
+  assert.equal(await p.locator("#okx [data-open]").count(), 0);   /* chưa xác minh: không có nút mở tài liệu */
   await p.fill("#okxForm [name=uid]", "12ab"); await p.click("#okxForm button"); assert.match(await p.locator(".mb-okx-m").innerText(), /không hợp lệ/);
   assert.equal(await p.evaluate(() => (window.__fn || []).filter(f => f[0] === "okx-verify").length), 0);
   await p.fill("#okxForm [name=uid]", "123456789"); await p.click("#okxForm button"); await p.waitForFunction(() => /chưa thấy bạn hoàn tất KYC/.test(document.querySelector(".mb-okx-m")?.textContent || ""));
@@ -1021,7 +1021,7 @@ test("Cổng OKX: chưa mở thì ẩn; mở thì có 3 bước, chỉ gọi má
 test("Cổng OKX: đã xác minh thì hiện thẻ tài liệu OKX để mở", async () => {
   const b = await chromium.launch();
   const p = await acPage(b, acDb({ products: [OKXDOC], entitlements: [{ user_id: "u1", product_id: "premium-okx", source: "okx", expires_at: null, created_at: new Date().toISOString() }], rpc: { academy_default_voucher: DEFV, okx_my: { open: true, join_link: "https://www.okx.com/join/WISTONE", product_id: "premium-okx", link: { status: "verified", okx_uid: "123456789" } } } }), "account.html");
-  await p.waitForSelector("#okx.is-ok"); assert.equal(await p.locator("#okx #doc-premium-okx").count(), 1);
+  await p.waitForSelector("#okx.is-ok"); assert.equal(await p.locator("#okx [data-open=premium-okx]").count(), 1);
   assert.equal(await p.locator("#okx form").count(), 0);
   await b.close();
 });
@@ -1062,6 +1062,6 @@ test("Cổng OKX tự khai báo: nhập email thì gọi okx_self_claim, báo đ
   await p.waitForFunction(() => /đã được dùng cho một tài khoản/.test(document.querySelector(".mb-okx-m")?.textContent || ""));
   assert.deepEqual(await p.evaluate(() => window.__rpc.filter(r => r[0] === "okx_self_claim")[0][1]), { p_email: "khach@mail.com" });
   p = await acPage(b, acDb({ products: [OKXDOC], entitlements: [{ user_id: "u1", product_id: "premium-okx", source: "okx", expires_at: null, created_at: new Date().toISOString() }], rpc: { academy_default_voucher: DEFV, okx_my: Object.assign({}, my, { link: { status: "self", okx_email: "khach@mail.com" } }) } }), "account.html");
-  await p.waitForSelector("#okx.is-ok"); assert.match(await p.locator("#okx .mb-lead2").innerText(), /đối chiếu/); assert.equal(await p.locator("#okx #doc-premium-okx").count(), 1);
+  await p.waitForSelector("#okx.is-ok"); assert.match(await p.locator("#okx .mb-lead2").innerText(), /đối chiếu/); assert.equal(await p.locator("#okx [data-open=premium-okx]").count(), 1);
   await b.close();
 });

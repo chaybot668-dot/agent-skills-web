@@ -255,9 +255,9 @@
       } catch (e) { info = { open: false }; }
       return info;
     }
-    const L = () => vi() ? { fab: "Mở tài khoản OKX", t: "Mở tài khoản OKX qua WISTONE", go: "Mở tài khoản OKX", ver: "Đã đăng ký? Xác minh để mở Tài liệu OKX", x: "Đóng",
+    const L = () => vi() ? { fab: "Mở tài khoản OKX", t: "Mở tài khoản OKX qua WISTONE", go: "Mở tài khoản OKX", ver: "Đã đăng ký? Nhập email để mở Hồ sơ phân tích miễn phí", x: "Đóng",
       fine: "Hoàn phí và phần thưởng do OKX cấp theo điều kiện của chương trình hiện hành (có thể thay đổi, thường cần tài khoản mới đăng ký qua link, hoàn tất KYC và đạt mức nạp hoặc giao dịch tối thiểu). WISTONE nhận hoa hồng giới thiệu từ OKX. Không phải lời khuyên đầu tư; giao dịch tiền mã hóa có rủi ro mất vốn và quy định khác nhau theo nơi bạn sinh sống." }
-      : { fab: "Open an OKX account", t: "Open an OKX account via WISTONE", go: "Open an OKX account", ver: "Already signed up? Verify to unlock the OKX library", x: "Close",
+      : { fab: "Open an OKX account", t: "Open an OKX account via WISTONE", go: "Open an OKX account", ver: "Already signed up? Enter your email to unlock the free Analysis Dossier", x: "Close",
       fine: "Rebates and bonuses are provided by OKX under its current programme terms (subject to change; usually new accounts opened through the link, completed KYC and a minimum deposit or trading volume). WISTONE earns a referral commission from OKX. Not investment advice; crypto trading can lose capital and rules differ by where you live." };
     function paint() {
       let b = document.getElementById("wcOkxFab"), pop = document.getElementById("wcOkxPop");
