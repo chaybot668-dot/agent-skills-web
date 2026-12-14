@@ -17,7 +17,7 @@
     out: "Đăng xuất", outSure: "Bấm lần nữa để đăng xuất", save: "Lưu hồ sơ", saving: "Đang lưu…", cancel: "Đóng", saved: "Đã lưu hồ sơ.", errName: "Tên gọi cần từ 2 đến 40 ký tự.", errImg: "Ảnh phải là JPG, PNG hoặc WebP.",
     errSetup: "Hồ sơ chưa được bật trên máy chủ: quản trị viên cần chạy supabase/schema-v23-profiles.sql.", errSave: "Không lưu được: ", errUp: "Không tải được ảnh: ",
     lv: "Cấp {n}", admin: "ADMIN", admNameH: "Tên và ảnh của ADMIN được cố định: WISTONE và logo thương hiệu.", lvTop: "Tối Thượng", lvTopT: "Cấp riêng của ADMIN, cao hơn mọi cấp thành viên", lvNames: ["Người mới", "Học việc", "Người quan sát", "Có kỷ luật", "Săn giá trị", "Chiến lược gia", "Bậc thầy dòng tiền", "Đại sư", "Huyền thoại"], joined: "Tham gia {d}", noBio: "Chưa có lời giới thiệu.", edit: "Sửa hồ sơ", exp: "{n} EXP",
-    p_sp1: "Supreme", p_sp3: "Supreme Elite", p_spl: "Supreme Legacy", t_m3: "Academy Bạc", t_m6: "Academy Vàng", t_y1: "Academy Kim cương", member: "Thành viên", jn: "Nhật ký giao dịch", jnD: "Ghi lệnh, xem đường vốn, tỷ lệ thắng và sụt giảm của riêng bạn.", jnGo: "Mở", okGo: "Mở tài khoản",
+    p_sp1: "Supreme", p_sp3: "Supreme Elite", p_spl: "Supreme Legacy", t_m3: "Academy Bạc", t_m6: "Academy Vàng", t_y1: "Academy Kim cương", member: "Thành viên", jn: "Nhật ký giao dịch", jnD: "Ghi lệnh, xem đường vốn, tỷ lệ thắng và sụt giảm của riêng bạn.", jnGo: "Mở", okGo: "Nhận ưu đãi", okK: "HOÀN PHÍ GIAO DỊCH · OKX",
   };
   const EN = {
     title: "My profile", photo: "Profile photo", pick: "Choose photo", rm: "Remove photo", name: "Display name", nameH: "2 to 40 characters. Shown in the classroom and Supreme Lounge.",
@@ -25,9 +25,9 @@
     out: "Sign out", outSure: "Click again to sign out", save: "Save profile", saving: "Saving…", cancel: "Close", saved: "Profile saved.", errName: "Display name must be 2 to 40 characters.", errImg: "Photo must be JPG, PNG or WebP.",
     errSetup: "Profiles are not enabled on the server yet: an admin needs to run supabase/schema-v23-profiles.sql.", errSave: "Could not save: ", errUp: "Could not upload photo: ",
     lv: "Level {n}", admin: "ADMIN", admNameH: "The ADMIN name and photo are fixed: WISTONE and the brand logo.", lvTop: "Supreme Founder", lvTopT: "ADMIN-only rank, above every member level", lvNames: ["Newcomer", "Apprentice", "Observer", "Disciplined", "Value hunter", "Strategist", "Cash-flow master", "Grandmaster", "Legend"], joined: "Joined {d}", noBio: "No bio yet.", edit: "Edit profile", exp: "{n} EXP",
-    p_sp1: "Supreme", p_sp3: "Supreme Elite", p_spl: "Supreme Legacy", t_m3: "Academy Silver", t_m6: "Academy Gold", t_y1: "Academy Diamond", member: "Member", jn: "Trading journal", jnD: "Log trades and see your own equity curve, win rate and drawdown.", jnGo: "Open", okGo: "Open account",
+    p_sp1: "Supreme", p_sp3: "Supreme Elite", p_spl: "Supreme Legacy", t_m3: "Academy Silver", t_m6: "Academy Gold", t_y1: "Academy Diamond", member: "Member", jn: "Trading journal", jnD: "Log trades and see your own equity curve, win rate and drawdown.", jnGo: "Open", okGo: "Claim offer", okK: "TRADING-FEE REBATE · OKX",
   };
-  const okxRow = () => { const i = W.okx && W.okx.info && W.okx.info(); return i && i.open && i.join_link ? `<a class="pf-okx" href="${esc(i.join_link)}" target="_blank" rel="noopener noreferrer sponsored"><span>🎁 ${esc(W.okx.line())}</span><em>${esc(T("okGo"))} ↗</em></a>` : ""; };
+  const okxRow = () => { const i = W.okx && W.okx.info && W.okx.info(); return i && i.open && i.join_link ? `<a class="pf-okx" href="${esc(i.join_link)}" target="_blank" rel="noopener noreferrer sponsored"><span><b>${esc(T("okK"))}</b><i>${esc(W.okx.line())}</i></span><em>${esc(T("okGo"))} →</em></a>` : ""; };
   const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => o[k]);
   /* 9 cấp. EXP = bài học hoàn thành + điểm tương tác Lounge (máy chủ tính, có giới hạn mỗi ngày). Cấp 9 rất khó: 8.000 EXP. Giống learn.js */
   const RANKS = [0, 100, 300, 600, 1000, 1600, 2500, 4000, 8000];
