@@ -44,6 +44,7 @@
       ack: "Tôi đã đọc và đồng ý với Điều khoản, Chính sách và quy định hoàn tiền, và hiểu rằng nội dung chỉ mang tính giáo dục, không phải khuyến nghị đầu tư.", terms: "Xem Điều khoản", ackNeed: "Hãy tích ô đồng ý trước khi đăng ký.",
       risk: "Nội dung và chỉ báo trong Supreme Lounge dùng để học tập và chia sẻ quan điểm của đội ngũ, không phải lời khuyên hay khuyến nghị mua bán bất kỳ tài sản nào, và không cam kết lợi nhuận. Đầu tư luôn có rủi ro mất vốn. Chỉ báo chỉ lưu hành nội bộ, không sao chép hay chia sẻ ra ngoài.",
       login: "Đăng nhập để đăng ký", loginD: "Bạn cần đăng nhập Google trước khi đăng ký.", closed: "Supreme Lounge đang tạm đóng đăng ký. Bạn có thể quay lại sau.", loadErr: "Chưa tải được bảng giá. Hãy tải lại trang.",
+      ppBtn: "Thanh toán PayPal (USD)", ppNote: "Khách quốc tế: trả bằng PayPal, giá USD. Mã thưởng 1 triệu được quy đổi sang USD khi thanh toán.", ppErr: "Chưa tạo được đơn PayPal. Hãy thử lại.", ppCode: "Mã này chưa dùng được trên PayPal: ",
       creating: "Đang tạo mã…", err: "Chưa tạo được đơn thanh toán. Hãy thử lại.", errDown: "Thanh toán đang bảo trì. Hãy thử lại sau ít phút.", errOwned: "Bạn đã có gói Supreme trọn đời.", errMismatch: "Giá hiển thị và giá máy chủ không khớp. Hãy tải lại trang.", errClosed: "Đăng ký đang tạm đóng.", errPending: "Bạn đang có một mã QR nâng cấp chưa thanh toán. Hãy dùng mã đó, hoặc thử lại sau khoảng {m} phút khi mã cũ hết hạn.",
       meTitle: "Gói Supreme của bạn", left: "Còn", days: "ngày", lifeT: "Trọn đời", lifeD: "Không giới hạn thời hạn", expires: "Hết hạn ngày {d}", expired: "Gói đã hết hạn", expiredD: "Gia hạn để tiếp tục dùng Supreme Lounge và chỉ báo.", soon: "Sắp hết hạn", renewSum: "Gia hạn hoặc nâng cấp gói", perks: "Đặc quyền của bạn",
       checking: "Đang xác nhận thanh toán của bạn…", paidOk: "Thanh toán thành công. Gói Supreme của bạn đã được mở.", paidWait: "Chưa thấy xác nhận. Nếu bạn đã chuyển khoản, hệ thống sẽ tự mở khi nhận được tiền (thường trong vài phút).", doneBtn: "Vào Supreme Lounge",
@@ -80,6 +81,7 @@
       ack: "I have read and agree to the Terms, Policy and refund rules, and understand the content is educational and not investment advice.", terms: "View Terms", ackNeed: "Please tick the agreement box before joining.",
       risk: "Content and indicators in the Supreme Lounge are for learning and for sharing the team's views. They are not advice or a recommendation to buy or sell any asset, and no profit is promised. Investing always carries a risk of losing capital. Indicators are internal only and must not be copied or shared.",
       login: "Sign in to join", loginD: "Please sign in with Google before joining.", closed: "Supreme Lounge registration is temporarily closed. Please check back later.", loadErr: "Could not load pricing. Please reload.",
+      ppBtn: "Pay with PayPal (USD)", ppNote: "International customers: pay with PayPal in USD. A VND reward code is converted to USD at checkout.", ppErr: "Could not create the PayPal order. Please retry.", ppCode: "This code cannot be used with PayPal: ",
       creating: "Creating…", err: "Could not create the payment. Please retry.", errDown: "Payments are under maintenance. Please retry in a few minutes.", errOwned: "You already hold a lifetime Supreme plan.", errMismatch: "The displayed price and the server price differ. Please reload.", errClosed: "Registration is temporarily closed.", errPending: "You already have an unpaid upgrade QR code. Use it, or try again in about {m} minutes when it expires.",
       meTitle: "Your Supreme plan", left: "", days: "days left", lifeT: "Lifetime", lifeD: "No time limit", expires: "Expires {d}", expired: "Your plan has expired", expiredD: "Renew to keep using the Supreme Lounge and the indicators.", soon: "Expiring soon", renewSum: "Renew or upgrade your plan", perks: "Your privileges",
       checking: "Confirming your payment…", paidOk: "Payment received. Your Supreme plan is now open.", paidWait: "No confirmation yet. If you already transferred, access opens automatically once we receive it (usually within minutes).", doneBtn: "Enter the Supreme Lounge",
@@ -119,11 +121,13 @@
   // Quà Academy 1 năm = 2 lần gói Bạc (6 tháng); quà Academy 3 năm = đúng gói Vàng (3 năm). Gói trọn đời: không ghi giá trị.
   const giftVal = id => id === "sp1" ? 2 * acadPlan("m3") : id === "sp3" ? acadPlan("m6") : 0;
 
+  let ppOn = false;
   async function loadOffer() {
     if (offerState === "loading" || offerState === "ok") return;
     offerState = "loading";
     try { const r = await sbOf().from("supreme_offer").select("*").eq("id", 1).maybeSingle(); offer = r && r.data || null; offerState = offer ? "ok" : "err"; } catch (e) { offerState = "err"; }
     try { const a = await sbOf().from("offer").select("price_m3_sale,price_m3_list,price_m6_sale,price_m6_list,promo_end").eq("id", 1).maybeSingle(); acadOffer = a && a.data || null; } catch (e) { acadOffer = null; }
+    try { const pp = await sbOf().from("offer").select("paypal_on").eq("id", 1).maybeSingle(); ppOn = !!(pp && pp.data && pp.data.paypal_on === true); } catch (e) { ppOn = false; }
     render(); loadCredit();
   }
   // Phần Academy còn lại quy ra tiền: máy chủ tính (create-payment, quote), trang chỉ hiển thị.
@@ -160,6 +164,34 @@
     vch.busy = false; render();
   }
 
+  /* ---------- thanh toán PayPal (USD) cho Supreme: máy chủ (paypal-pay) báo giá rồi tạo đơn; trang chỉ so khớp số tiền trước khi chuyển sang PayPal ---------- */
+  async function payPal(id) {
+    if (busy) return; err = "";
+    if (!ctx.session) { ctx.login && ctx.login(); return; }
+    if (!ack) { err = t("ackNeed"); render(); const a = host && host.querySelector(".sp-ack"); if (a) a.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
+    busy = id; render();
+    try {
+      if (window.WC && WC.refClaim) await WC.refClaim(sbOf());
+      const voucher = vch.applied || undefined;
+      const qr = await sbOf().functions.invoke("paypal-pay", { body: { action: "quote", item: id, voucher } });
+      const qd = qr && qr.data;
+      if (qr.error || !qd || typeof qd.total !== "number") { let code = ""; try { const jb = await ((qr.error && qr.error.context) || {}).json(); code = jb.error || ""; } catch (e2) { } throw new Error(code || "x"); }
+      if (voucher && qd.valid === false) { const ex = new Error("voucher"); ex.detail = qd.reason || ""; throw ex; }
+      const { data, error } = await sbOf().functions.invoke("paypal-pay", { body: { action: "create", item: id, voucher } });
+      if (error || !data || !data.approveUrl) {
+        let code = "", detail = ""; try { const jb = await ((error && error.context) || {}).json(); code = jb.error || ""; detail = jb.reason ? String(jb.reason).slice(0, 40) : ""; } catch (e2) { }
+        const ex = new Error(code || "x"); ex.detail = detail; throw ex;
+      }
+      if (Number(data.amount) !== Number(qd.total)) throw new Error("price_mismatch");   // lệch giá: KHÔNG chuyển sang PayPal
+      if (!/^https:\/\/[a-z0-9.-]*paypal\.com\//i.test(data.approveUrl)) throw new Error("bad_url");
+      location.href = data.approveUrl;
+    } catch (e) {
+      busy = "";
+      if (e.message === "voucher") err = t("ppCode") + (e.detail ? "(" + e.detail + ")" : "");
+      else err = e.message === "already_owned" ? t("errOwned") : e.message === "price_mismatch" ? t("errMismatch") : e.message === "supreme_closed" ? t("errClosed") : /^(paypal|paypal_auth|paypal_test_mode|server|supreme_not_configured|offer_not_configured)$/.test(e.message) ? t("errDown") : t("ppErr");
+      render();
+    }
+  }
   /* ---------- thanh toán ---------- */
   async function buy(id) {
     if (busy) return; err = "";
@@ -228,10 +260,12 @@
     const base = `<details class="sp-base"><summary>${esc(id === "sp1" ? t("base") : t("baseAll"))}</summary><ul class="sp-perks">${T[lang()].common.map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join("")}</ul></details>`;
     const up = id === "sp1" && listOf("sp3") > cur ? `<p class="sp-up"><b>${esc(fill(t("upT"), { d: vnd(listOf("sp3") - cur) }))}</b><span>${esc(t("upD"))}</span></p>` : "";
     const act = `<button type="button" class="btn sp-buy" data-buy="${id}"${busy ? " disabled" : ""}>${esc(busy === id ? t("creating") : own && id === mine.plan ? t("renew") : own && RANK[id] > (RANK[mine.plan] || 0) ? fill(t("upTo"), { n: T[lang()].plan[id].name }) : L.cta)}</button>`;
+    const lifeOwn = own && mine && mine.lifetime;
+    const actPP = ppOn && offer && Number(offer["usd_" + id]) > 0 && !lifeOwn ? `<button type="button" class="btn sp-pp" data-pp="${id}"${busy ? " disabled" : ""}>${esc(t("ppBtn"))} · ${esc(usd(offer["usd_" + id]))}</button><p class="sp-ppn">${esc(t("ppNote"))}</p>` : "";
     return `<article class="sp-card is-${tier} ${rvC("c-" + id)}" data-id="${id}" ${rvA("c-" + id, { sp1: 0, sp3: 120, spl: 240 }[id])}><i class="sp-glow" aria-hidden="true"></i>
       <figure class="sp-art"><img src="${IMG[id]}" alt="${esc(L.alt)}" width="760" height="400" decoding="async"><span class="sp-lv">${esc(L.lv)}</span><figcaption>${esc(L.motto)}</figcaption></figure>
       <div class="sp-top"><span class="sp-gem">${GEM[tier]}</span><span class="sp-dur">${esc(P.dur)}</span>${ribbon}</div><h3 class="sp-name">${esc(P.name)}</h3><p class="sp-sub">${esc(P.sub)}</p>${priceHtml}${save}${gift}
-      ${below ? `<p class="sp-inc">${esc(fill(t("incl"), { n: below }))}</p>` : ""}<ul class="sp-rows">${rows}</ul>${base}${up}${act}</article>`;
+      ${below ? `<p class="sp-inc">${esc(fill(t("incl"), { n: below }))}</p>` : ""}<ul class="sp-rows">${rows}</ul>${base}${up}${act}${actPP}</article>`;
   }
   const stNum = (key, v) => `<span class="mb-num sp-stn" data-k="${key}" data-val="${v}"><span class="mb-num-v" aria-hidden="true">${esc(vnd(v))}</span><span class="sr-only">${esc(vnd(v))}</span></span>`;
   const BN_ICON = [
@@ -323,6 +357,7 @@
     if (keep) { const i = host.querySelector("#spVc"); if (i) { i.focus(); try { i.setSelectionRange(keep[0], keep[1]); } catch (e) { } } }
   }
   function onClick(e) {
+    const pb = e.target.closest("[data-pp]"); if (pb) { e.preventDefault(); payPal(pb.dataset.pp); return; }
     const b = e.target.closest("[data-buy]"); if (b) { e.preventDefault(); buy(b.dataset.buy); return; }
     if (e.target.closest("[data-vx]")) { clearV(""); vch.text = ""; render(); return; }
     if (e.target.closest("[data-login]")) { ctx.login && ctx.login(); return; }
