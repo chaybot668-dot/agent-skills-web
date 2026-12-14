@@ -1188,9 +1188,9 @@
   const lang = () => (document.documentElement.lang === "vi" ? "vi" : "en");
   const tx = o => (o && (o[lang()] || o.en)) || "";
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const FEATURED = ["quy-tac-cot-loi", "phan-bo-von", "rui-ro-sut-giam", "khi-khung-hoang", "lai-kep", "bat-dau-dau-tu"];   // 6 tài liệu hiện ở ngoài
+  const FEATURED = ["quy-tac-cot-loi", "phan-bo-von", "khi-khung-hoang"];   // 3 tài liệu hiện ở trang chủ
   const moreBtn = $("#libMore");
-  const FULL = !!tools;   // trang library.html có đủ bộ công cụ và hiện toàn bộ kho; trang chủ chỉ hiện 6 tài liệu và nút dẫn sang trang riêng
+  const FULL = !!tools;   // trang library.html có đủ bộ công cụ và hiện toàn bộ kho; trang chủ chỉ hiện 3 tài liệu và nút dẫn sang trang riêng
   let cat = "all", lvl = "all", q = "", openId = null, lastFocus = null, expanded = FULL;
 
   /* ---------- lưới tài liệu ---------- */
