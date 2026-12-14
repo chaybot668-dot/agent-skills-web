@@ -1026,6 +1026,26 @@ test("Cổng OKX: đã xác minh thì hiện thẻ tài liệu OKX để mở", 
   await b.close();
 });
 
+test("Đối tác: có mục Đối tác trên menu, nút nổi kiếm thêm thu nhập (ẩn khi chương trình đóng, đổi chữ khi đã là đối tác), thẻ CTA trong hồ sơ", async () => {
+  const b = await chromium.launch();
+  const ps = open => p => p.route("https://qgmobyxanpfoclgpfwvm.supabase.co/rest/v1/partner_settings*", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify([{ open }]) }));
+  let p = await localPage(b, { lang: "vi" }); await ps(true)(p);
+  await p.goto("http://site.test/library.html"); await p.waitForSelector("#wcPtFab");
+  assert.equal(await p.locator(".menu-pt").first().getAttribute("href"), "partner.html");
+  assert.match(await p.locator("#wcPtFab").innerText(), /KIẾM THÊM THU NHẬP/); assert.match(await p.locator("#wcPtFab").innerText(), /Trở thành đối tác/);
+  assert.equal(await p.locator("#wcPtFab a").getAttribute("href"), "partner.html#apply");
+  await p.click("#wcPtFab .wc-ptx", { force: true }); assert.equal(await p.locator("#wcPtFab").count(), 0);
+  p = await localPage(b, { lang: "vi" }); await ps(false)(p);
+  await p.goto("http://site.test/library.html"); await p.waitForTimeout(800); assert.equal(await p.locator("#wcPtFab").count(), 0);
+  p = await localPage(b, { lang: "vi" }); await ps(true)(p); await p.addInitScript(() => localStorage.setItem("wc_pt", "approved"));
+  await p.goto("http://site.test/library.html"); await p.waitForSelector("#wcPtFab");
+  assert.match(await p.locator("#wcPtFab").innerText(), /Bảng điều khiển đối tác/); assert.equal(await p.locator("#wcPtFab a").getAttribute("href"), "partner.html");
+  p = await mockPage(b, { products: [], rpc: { academy_default_voucher: DEFV } }, { lang: "vi" }); await ps(true)(p);
+  await p.goto("http://site.test/account.html"); await p.waitForSelector("#acProf2"); await p.click("#acProf2"); await p.waitForSelector(".pf-pt");
+  assert.match(await p.locator(".pf-pt").innerText(), /Trở thành đối tác/); assert.equal(await p.locator(".pf-pt").getAttribute("href"), "partner.html#apply");
+  await b.close();
+});
+
 test("Nút OKX nổi + dòng ưu đãi: chỉ hiện khi cổng mở; mở hộp có link, công bố rủi ro; có trong hồ sơ và khu thành viên", async () => {
   const b = await chromium.launch();
   const okx = body => p => p.route("https://qgmobyxanpfoclgpfwvm.supabase.co/rest/v1/rpc/okx_public", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) }));

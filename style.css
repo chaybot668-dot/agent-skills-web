@@ -3329,3 +3329,25 @@ body:has(.mb-fab:not([hidden])) .wc-okxpop{bottom:calc(210px + env(safe-area-ins
 .mb-okx-w{margin:0 0 10px;padding:12px 14px;border-radius:12px;border:1px dashed rgba(233,180,76,.5);background:rgba(233,180,76,.07)}
 .mb-okx-w b{display:block;margin-bottom:2px}.mb-okx-w p{margin:0;font-size:.88rem}
 .mb-okx-w.is-rej{border-color:rgba(255,138,128,.55);background:rgba(255,90,80,.07)}
+
+/* Nút đối tác nổi (xếp trên nút OKX và giỏ hàng) */
+.wc-ptfab{position:fixed;right:calc(28px + env(safe-area-inset-right));bottom:calc(88px + env(safe-area-inset-bottom));z-index:148;display:flex;align-items:center}
+body:has(.wc-okxfab) .wc-ptfab,body:has(.mb-fab:not([hidden])) .wc-ptfab{bottom:calc(148px + env(safe-area-inset-bottom))}
+body:has(.wc-okxfab):has(.mb-fab:not([hidden])) .wc-ptfab{bottom:calc(208px + env(safe-area-inset-bottom))}
+.wc-ptgo{display:flex;align-items:center;gap:10px;height:52px;padding:0 18px 0 6px;border-radius:99px;border:1px solid rgba(233,180,76,.4);background:linear-gradient(135deg,rgba(24,20,12,.94),rgba(12,10,6,.94));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff3df;text-decoration:none;box-shadow:0 16px 36px -14px rgba(0,0,0,.85);transition:transform .25s,border-color .25s}
+.wc-ptgo:hover,.wc-ptgo:focus-visible{transform:translateY(-2px);border-color:#f6d98a}
+.wc-pti{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(233,180,76,.14);border:1px solid rgba(233,180,76,.45);color:#f6d98a}
+.wc-pti svg{width:22px;height:22px}
+.wc-ptt{display:flex;flex-direction:column;gap:3px;line-height:1}
+.wc-ptt b{font:700 .66rem/1 var(--mono,monospace);letter-spacing:.14em;color:#f6d98a}
+.wc-ptt i{font:500 .8rem/1 var(--sans,inherit);font-style:normal;color:#efe6d6}
+.wc-ptx{position:absolute;top:-7px;left:-7px;width:20px;height:20px;border-radius:50%;border:1px solid rgba(233,180,76,.4);background:#14110b;color:#efe6d6;font-size:.85rem;line-height:1;cursor:pointer;opacity:0;transition:opacity .2s;padding:0}
+.wc-ptfab:hover .wc-ptx,.wc-ptx:focus-visible{opacity:1}
+@media(hover:none){.wc-ptx{opacity:.85}}
+@media(max-width:767px){.wc-ptfab{right:calc(16px + env(safe-area-inset-right));bottom:calc(72px + env(safe-area-inset-bottom))}
+body:has(.wc-okxfab) .wc-ptfab,body:has(.mb-fab:not([hidden])) .wc-ptfab{bottom:calc(126px + env(safe-area-inset-bottom))}
+body:has(.wc-okxfab):has(.mb-fab:not([hidden])) .wc-ptfab{bottom:calc(182px + env(safe-area-inset-bottom))}
+.wc-ptgo{height:46px;padding:0 14px 0 5px}.wc-pti{width:36px;height:36px}.wc-ptt i{display:none}}
+@media print{.wc-ptfab{display:none}}
+@media(min-width:1101px){.menu a{white-space:nowrap}}
+@media(min-width:1101px) and (max-width:1400px){.menu{gap:16px;font-size:.82rem}}

@@ -234,6 +234,50 @@
     };
   })();
 
+  /* ---------- NÚT ĐỐI TÁC NỔI ----------
+     Mời mọi người "kiếm thêm thu nhập, trở thành đối tác". Chỉ hiện khi chương trình còn nhận đối tác mới (partner_settings.open).
+     Trạng thái của chính người dùng (wc_pt) do trang đối tác ghi lại: đã duyệt thì nút dẫn tới bảng điều khiển, đang chờ thì báo đang chờ. */
+  (function () {
+    if (/\/(admin|pay-stub|partner)(\.html)?$/.test(location.pathname)) return;
+    const vi = () => document.documentElement.lang !== "en", KEY = "wc_pt_pub", XK = "wc_ptx";
+    let open = null;
+    const st = () => { try { return localStorage.getItem("wc_pt") || "none"; } catch (e) { return "none"; } };
+    const L = () => {
+      const s = st();
+      if (s === "approved") return vi() ? { k: "ĐỐI TÁC WISTONE", t: "Bảng điều khiển đối tác" } : { k: "WISTONE PARTNER", t: "Partner dashboard" };
+      if (s === "pending") return vi() ? { k: "ĐỐI TÁC WISTONE", t: "Đơn đang chờ duyệt" } : { k: "WISTONE PARTNER", t: "Application pending" };
+      return vi() ? { k: "KIẾM THÊM THU NHẬP", t: "Trở thành đối tác" } : { k: "EARN EXTRA INCOME", t: "Become a partner" };
+    };
+    async function load() {
+      try { const j = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (j && Date.now() - j.t < 600000) return (open = j.o); } catch (e) { }
+      try {
+        const r = await fetch("https://qgmobyxanpfoclgpfwvm.supabase.co/rest/v1/partner_settings?id=eq.1&select=open", { headers: { apikey: "sb_publishable_IWf00NPmxrOtepvJa9GQag_FQOj5-71" } });
+        const d = r.ok ? await r.json() : null; open = !(d && d[0] && d[0].open === false);
+        try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), o: open })); } catch (e) { }
+      } catch (e) { open = true; }
+      return open;
+    }
+    function paint() {
+      let b = document.getElementById("wcPtFab"), skip = false;
+      try { skip = sessionStorage.getItem(XK) === "1"; } catch (e) { }
+      if (open === false || skip) { if (b) b.remove(); return; }
+      const t = L();
+      if (!b) {
+        b = document.createElement("div"); b.id = "wcPtFab"; b.className = "wc-ptfab";
+        b.innerHTML = '<a class="wc-ptgo" href="partner.html#apply"><span class="wc-pti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM8 12a3 3 0 100-6 3 3 0 000 6zM2.5 19c.4-2.6 2.6-4.5 5.5-4.5s5.1 1.9 5.5 4.5M13.5 19c.4-2.3 2.2-4 4.5-4s4 1.7 4.5 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wc-ptt"><b></b><i></i></span></a><button type="button" class="wc-ptx" aria-label="Close">×</button>';
+        b.querySelector(".wc-ptx").addEventListener("click", () => { try { sessionStorage.setItem(XK, "1"); } catch (e) { } b.remove(); });
+        document.body.appendChild(b);
+      }
+      b.querySelector(".wc-ptt b").textContent = t.k; b.querySelector(".wc-ptt i").textContent = t.t;
+      b.querySelector(".wc-ptx").setAttribute("aria-label", vi() ? "Đóng" : "Close");
+      b.querySelector(".wc-ptgo").setAttribute("href", st() === "approved" || st() === "pending" ? "partner.html" : "partner.html#apply");
+    }
+    W.partnerCta = { state: st, text: L };
+    const go = () => load().then(paint);
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+    new MutationObserver(() => paint()).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  })();
+
   /* ---------- NÚT OKX NỔI + DÒNG ƯU ĐÃI ----------
      Link đăng ký và dòng ưu đãi do admin đặt (Admin > Cổng OKX, SQL v46/v47). Chưa bật cổng thì không hiện gì.
      WC.okx.info() trả về {open, join_link, promo} đã lưu tạm 10 phút; hộp hồ sơ và khu thành viên dùng chung nguồn này. */
