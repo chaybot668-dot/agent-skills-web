@@ -1065,3 +1065,21 @@ test("Cổng OKX tự khai báo: nhập email thì gọi okx_self_claim, báo đ
   await p.waitForSelector("#okx.is-ok"); assert.match(await p.locator("#okx .mb-lead2").innerText(), /đối chiếu/); assert.equal(await p.locator("#okx [data-open=premium-okx]").count(), 1);
   await b.close();
 });
+
+test("Cổng OKX chờ duyệt: gửi email chỉ vào hàng chờ (không mở tài liệu), hiện trạng thái chờ / từ chối đúng", async () => {
+  const b = await chromium.launch();
+  const my = { open: true, join_link: "https://okx.com/join/WISTONE", product_id: "premium-okx", self_claim: true, link: null };
+  let p = await acPage(b, acDb({ products: [OKXDOC], rpc: { academy_default_voucher: DEFV, okx_my: my, okx_self_claim: "queued" } }), "account.html");
+  await p.waitForSelector("#okxMail");
+  await p.fill("#okxMail [name=mail]", "khach@mail.com"); await p.click("#okxMail button");
+  await p.waitForFunction(() => /WISTONE đang đối chiếu/.test(document.querySelector(".mb-okx-m")?.textContent || ""));
+  assert.equal(await p.locator("#okx [data-open]").count(), 0);   /* chưa được duyệt: tuyệt đối chưa có nút mở tài liệu */
+  p = await acPage(b, acDb({ products: [OKXDOC], rpc: { academy_default_voucher: DEFV, okx_my: Object.assign({}, my, { link: { status: "review", okx_email: "khach@mail.com", attempts: 1 } }) } }), "account.html");
+  await p.waitForSelector(".mb-okx-w"); assert.match(await p.locator(".mb-okx-w").innerText(), /Đang chờ WISTONE duyệt[\s\S]*khach@mail\.com/);
+  assert.equal(await p.locator("#okx [data-open]").count(), 0); assert.equal(await p.locator("#okxMail").count(), 1);   /* còn sửa được email */
+  p = await acPage(b, acDb({ products: [OKXDOC], rpc: { academy_default_voucher: DEFV, okx_my: Object.assign({}, my, { link: { status: "rejected", okx_email: "x@y.com", attempts: 1 } }) } }), "account.html");
+  await p.waitForSelector(".mb-okx-w.is-rej"); assert.equal(await p.locator("#okxMail").count(), 0);   /* bị từ chối: không gửi lại được */
+  p = await acPage(b, acDb({ products: [OKXDOC], rpc: { academy_default_voucher: DEFV, okx_my: Object.assign({}, my, { link: { status: "review", okx_email: "x@y.com", attempts: 3 } }) } }), "account.html");
+  await p.waitForSelector(".mb-okx-w"); assert.equal(await p.locator("#okxMail").count(), 0);   /* hết 3 lần */
+  await b.close();
+});
