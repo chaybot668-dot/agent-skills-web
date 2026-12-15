@@ -3351,3 +3351,9 @@ body:has(.wc-okxfab):has(.mb-fab:not([hidden])) .wc-ptfab{bottom:calc(182px + en
 @media print{.wc-ptfab{display:none}}
 @media(min-width:1101px){.menu a{white-space:nowrap}}
 @media(min-width:1101px) and (max-width:1400px){.menu{gap:16px;font-size:.82rem}}
+
+/* ===== Ba trụ cột: danh sách điểm nhấn ===== */
+.pil-pts{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line,rgba(127,127,127,.18));display:grid;gap:8px}
+.pil-pts li{position:relative;padding-left:22px;font-size:.88rem;line-height:1.5;color:var(--text-2,inherit)}
+.pil-pts li::before{content:"";position:absolute;left:2px;top:.5em;width:10px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg) translateY(-30%)}
+#ecosystem .card p b{color:var(--text,inherit);font-weight:600}

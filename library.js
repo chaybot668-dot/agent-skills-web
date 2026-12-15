@@ -1265,6 +1265,7 @@
   const renderMore = () => {   // trang chủ: nút "Xem thêm N tài liệu" dẫn sang library.html
     if (!moreBtn) return;
     $(".lm-text", moreBtn).textContent = `${tx(L.more)} ${DOCS.length - FEATURED.length} ${tx(L.docs)}`;
+    document.querySelectorAll("[data-doccount]").forEach(n => { n.textContent = DOCS.length; });   // số tài liệu thật ở thẻ trụ cột trang chủ
   };
 
   /* ---------- trình đọc ---------- */
