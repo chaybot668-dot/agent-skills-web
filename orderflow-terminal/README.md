@@ -1,4 +1,4 @@
-# FLOW Terminal v4 — Futures Intelligence Workstation
+# FLOW Terminal v4.1 — Futures Intelligence Workstation
 
 A Vietnamese / English, personal, read-only Binance Futures market research workspace. TradingView-inspired **original** UI built on native HTML/CSS/Canvas. No exchange credentials required; no order placement. Native browser application with standalone offline-bundled code. Requires live Internet access to Binance public REST/WebSocket endpoints.
 
@@ -8,7 +8,7 @@ A Vietnamese / English, personal, read-only Binance Futures market research work
 - Historical exchange OHLCV candles for frames >= 1m; live session aggregated aggTrade bars for 100 ms up to 30s and other micro intervals. Some frames are aggregated from genuine Binance natively supported periods. No historical 100 ms candles are claimed.
 - Chart with crosshair, pan, zoom, full-screen, custom timeframe, Vietnamese / English, dark / light theme, custom colors and browser-local preferences.
 - Real aggregated-trade buy/sell volume, Delta, locally tracked session CVD, price-level footprint **only for observed session aggTrades**, public partial depth top 20 bid/ask heatmap, DOM and tape.
-- **Potential demand/supply zones** based on confirmed fractal price pivots + subsequent price displacement >= 1.15× median true range. Original algorithm includes a no-lookahead confirmation window; historical invalidations drop zones. Score 40–89 is a fixed RULE SCORE, not a win probability. A price-structure zone does NOT demonstrate institutional orders or trapped positions.
+- **Potential demand/supply zones** based on confirmed fractal price pivots + subsequent price displacement >= 1.15× median true range. Original algorithm includes a no-lookahead confirmation window; historical invalidations drop zones. Score 30–89 is a fixed RULE SCORE, not a win probability. A price-structure zone does NOT demonstrate institutional orders or trapped positions.
 - **L2 bid/ask walls** from unusual size (>2.7× side median) among 20 public levels, displayed while recent; may cancel immediately. Does not claim hidden liquidity.
 - **Real observed forced-order public snapshots** (limited by Binance public stream sampling) plotted as dots on chart. Clusters are only formed when >=2 OBSERVED events are close in price. Does NOT claim complete liquidation data.
 - Separate **hypothetical leverage scenario** 10× / 25× / 50× based on ±(1 / leverage)×current price. Off by default. Ignores maintenance margin, fees, actual entry and margin position; NOT real liquidation levels or CoinGlass-style verified map.
@@ -44,3 +44,10 @@ Open `standalone.html` in browser or host the folder over HTTP (e.g. `python3 -m
 - Binance Futures public market REST: https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api
 - Binance aggregate trade and force order WebSocket: https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams
 - TradingView reference project, not used directly: https://github.com/tradingview/lightweight-charts
+
+## v4.1 reliability and chart improvements
+- Separate tape and depth freshness, deduplicate aggregate IDs, detect potential discontinuities, reset wall persistence on gap. No detected gap is not proof of completeness.
+- Preserve chart viewport during history refresh; keep known candles on refresh failure with explicit error. Custom frames >= 1 minute must align to whole minutes; Spot uses its own REST limit.
+- Footprint left = aggressive sell, right = aggressive buy; highlighted POC is maximum observed volume in retained session levels, same-price 3:1 imbalance is descriptive only. Historical candle totals are not a price-level footprint.
+- Supply/demand uses closed candle structure, anchored after confirmation, repeated tests lower score. Live price beyond a boundary removes the current displayed zone; OHLCV recomputation uses confirmed close history. Retained zone trades provide separate observed delta, not probability. Walls must persist across 3 snapshots and >=700ms. Public liquidation events use executed cumulative quantity.
+- Known limitations: session-only, approximate micro bars from aggTrades, no durable backend or verified complete feed. Browser rendering and live exchange connectivity must still be tested on target device.
