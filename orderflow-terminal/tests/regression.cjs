@@ -33,6 +33,7 @@ async function regression(sources){
  check('retained coverage ratio',an.coverage([{buy:2,sell:3}],10).ratio===.5);
  check('incomplete never classified live',an.classify({now:100,depthTime:99,tradeTime:99,gap:true})==='INCOMPLETE');
  check('stale trade prevents live',an.classify({now:100,depthTime:99,tradeTime:0,gap:false})==='STALE');
+ check('offline state distinct from syncing',an.classify({now:100,depthTime:0,tradeTime:0,gap:true,connection:'offline'})==='OFFLINE');
  core.observeRest('https://fapi.binance.com/fapi/v1/depth',{status:429,headers:{get:()=>'90'}},1000);
  check('UM and CM rate gates shared',(()=>{try{core.restGuard('https://dapi.binance.com/dapi/v1/depth',2000);return false}catch(e){return e.retryAfter===89}})());
  check('spot gate separate',(()=>{try{core.restGuard('https://data-api.binance.vision/api/v3/depth',2000);return true}catch{return false}})());
