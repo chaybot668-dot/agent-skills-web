@@ -1,4 +1,4 @@
-# FLOW Terminal v4.1 — Futures Intelligence Workstation
+# FLOW Terminal v5 — ONYX Chart Studio
 
 A Vietnamese / English, personal, read-only Binance Futures market research workspace. TradingView-inspired **original** UI built on native HTML/CSS/Canvas. No exchange credentials required; no order placement. Native browser application with standalone offline-bundled code. Requires live Internet access to Binance public REST/WebSocket endpoints.
 
@@ -53,3 +53,13 @@ Open `standalone.html` in browser or host the folder over HTTP (e.g. `python3 -m
 - Known limitations: session-only, approximate micro bars from aggTrades, no durable backend or verified complete feed. Browser rendering and live exchange connectivity must still be tested on target device.
 
 - Additional safeguards: restored valid custom timeframe preferences; late micro trades rebuild in exchange-time order; liquidation dots and observed clusters are anchored to their actual time bucket (never projected onto an earlier visible candle); repeated liquidation snapshots are deduplicated; a live-invalidated zone stays invalid for that session and timeframe.
+
+
+## v5 ONYX workspace
+- Original high-contrast chart design inspired by TradingView Supercharts. No licensed TradingView SDK, assets or code.
+- Left chart drawing toolbar: trend line, horizontal line, horizontal ray, vertical line, price rectangle. Draw by drag or two points; click to select; drag anchors or body; double-click or gear to edit color/fill/opacity/width/style/label/UTC/price, extend, lock, duplicate, delete. Undo/redo keyboard support. Drawings are stored per market/symbol on this browser.
+- Chart gear: independent candle body, wick and border colors; canvas/grid/text; Onyx and light presets. Flow settings: tick grouping from exchange metadata, diagonal ratio, consecutive imbalance, heat color/opacity, supply/demand colors and zone opacity, observed liquidation threshold, visible observed volume profile and UTC CVD overlay.
+- Footprint is observed AggTrade quantity, left aggressive sell / right aggressive buy; diagonal compares adjacent exchange tick-grouped rows (no invented missing levels). Stacked imbalance requires consecutive qualifying groups. No price-level footprint reconstructed from OHLC. POC and 70% value area use retained observed trades in visible bars only.
+- Optional swing sweep marks a wick beyond a previous ten-bar extreme followed by close back inside; it is price action, not proof of actual order liquidation.
+- Absorption candidate is a heuristic from a closed bar with observed trade coverage, strong opposite-side delta, volume and price rejection; not proof of passive replenishment. CVD starts at first observed execution in the UTC day and resets on day rollover; gap warning means incomplete. Heatmap uses max observed L2 size per time/pixel bin, not accumulated snapshot opacity.
+- Liquidation filter and totals use observed public force-order events, not market-wide liquidation positions or predictions. Research only. Current REST candle volume may lag between polls. No durable history or L3.
