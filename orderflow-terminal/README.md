@@ -73,3 +73,7 @@ Open `standalone.html` in browser or host the folder over HTTP (e.g. `python3 -m
 - Official depth sync: https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/How-to-manage-a-local-order-book-correctly
 - Official integration: https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/Important-CM-UM-Integration-Notice
 - Provider reference: https://databento.com/docs/datasets/glbx-mdp3
+
+### V6.0 additional data safeguards
+- Fix a retained Footprint double-add after buffer rebuild and late trades within micro-candles. Data health strip shows known L2 levels, quantity changes at shared top-20 prices (cause unknown), timestamp difference (includes clock skew), and retained aggregate count. CVD path breaks around recorded gaps; zone evidence indicates observed/incomplete. These are not proof of institutional orders.
+- Local SQLite collector and disabled-by-default Databento bridge in backend/. See backend/README.md. No credentials or paid service registered; CME, persistent replay UI and full MBO reconstruction are not connected to the frontend. The collector is not a historical backfill service.
