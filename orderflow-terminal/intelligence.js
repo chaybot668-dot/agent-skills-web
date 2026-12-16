@@ -51,7 +51,7 @@
   if(tradeCount%5===0){cvdTimeline.push(cvd);if(cvdTimeline.length>60)cvdTimeline.shift()}
   if(Date.now()-lastRender>900){lastRender=Date.now();render()}
  }
- function onBook(d){if(d.mode!==market||d.symbol!==symbol)return;const b=d.bids||[],a=d.asks||[];if(!b.length||!a.length)return;lastDepthTime=Date.now();
+ function onBook(d){if(d.mode!==market||d.symbol!==symbol)return;const b=d.bids||[],a=d.asks||[];if(!b.length||!a.length)return;lastDepthTime=Number(d.receiveTime)||Date.now();
   const mk=(levels,side)=>{const parsed=levels.map(x=>({p:+x.p,q:+x.q})).filter(x=>x.p>0&&x.q>0).slice(0,20);const mid=median(parsed.map(x=>x.q));return parsed.filter(x=>x.q>=Math.max(mid*2.7,0.0000001)).map(x=>({...x,side,ratio:x.q/(mid||1),t:Date.now()}))};
   const candidates=mk(b,'buy').concat(mk(a,'sell')).sort((x,y)=>y.ratio-x.ratio).slice(0,5);
   const now=Date.now(),nextTracks=new Map();for(const w of candidates){const key=w.side+':'+w.p,prev=wallTracks.get(key);const track=prev&&now-prev.t<2500?{...w,first:prev.first,count:prev.count+1}:{...w,first:now,count:1};nextTracks.set(key,track);}wallTracks=nextTracks;liveWalls=[...nextTracks.values()].filter(w=>w.count>=3&&now-w.first>=700);books.push({time:Date.now(),bestBid:+b[0].p,bestAsk:+a[0].p,bid:b.reduce((s,x)=>s+(+x.q||0),0),ask:a.reduce((s,x)=>s+(+x.q||0),0)});if(books.length>180)books.shift();
