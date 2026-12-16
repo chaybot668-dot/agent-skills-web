@@ -64,8 +64,8 @@
 </div><section aria-label="Candlestick price chart with integrated order-flow overlays" class="flow-chart-v3 panel" id="flow-chart-v3">
 <div class="tv-chart-head">
 <div class="tv-chart-name"><span class="tv-chart-icon">▥</span><div><strong data-v4-title="chart" id="tv-candle-title">BTCUSDT · USDⓈ-M FUTURES</strong><small id="tv-candle-source">Biểu đồ nến lịch sử từ Binance</small></div></div>
-<div class="tv-chart-actions"><span class="chart-market-live"><span class="dot-live"></span>L2 · BINANCE</span><button id="chart-fullscreen" title="Fullscreen / Toàn màn hình" type="button">⛶</button></div>
-<span class="chart-provenance">REAL MARKET DATA <i>·</i> NO SIMULATION</span></div>
+<div class="tv-chart-actions"><span class="chart-market-live">L2 · BINANCE</span><button id="chart-fullscreen" title="Fullscreen / Toàn màn hình" type="button">⛶</button></div>
+<span class="chart-provenance" id="feed-quality" role="status">L2 — · Tape —</span></div>
 <div class="tv-chart-toolbar">
 <div class="chart-timeframe-tools"><span class="chart-tf-title" id="chart-timeframe-label">Khung thời gian</span>
 <div class="chart-preset-group"><button data-chart-tf="100ms">0.1s</button><button data-chart-tf="1s">1s</button><button data-chart-tf="5s">5s</button><button data-chart-tf="1m">1m</button><button data-chart-tf="5m">5m</button><button data-chart-tf="15m">15m</button><button data-chart-tf="1h">1H</button><button data-chart-tf="4h">4H</button><button data-chart-tf="1d">1D</button><button data-chart-tf="1w">1W</button><button data-chart-tf="1M">1M</button><button data-chart-tf="12M">12M</button></div>
@@ -104,13 +104,13 @@
 <aside aria-label="Market intelligence panels" class="insight-rail">
 <section class="intel-heading"><span class="intel-section-emblem">✦</span><div><strong>MARKET INTELLIGENCE</strong><span data-custom-en="Evidence-first, no guaranteed predictions" data-custom-vi="Tổng hợp bằng chứng, không dự đoán chắc chắn">Tổng hợp bằng chứng, không dự đoán chắc chắn</span></div></section>
 <section class="intel-panel active-flow">
-<div class="intel-panel-head"><span data-custom-en="Session order flow" data-custom-vi="Dòng lệnh phiên này">Dòng lệnh phiên này</span><span class="live-badge"><span class="audit-dot"></span> LIVE L2</span></div>
+<div class="intel-panel-head"><span data-custom-en="Session order flow" data-custom-vi="Dòng lệnh phiên này">Dòng lệnh phiên này</span><span class="live-badge">PUBLIC L2</span></div>
 <div class="intel-cvd-value"><div><small>CUMULATIVE DELTA</small><strong id="intel-cvd">—</strong></div><div class="intel-upside"><small>BUY / SELL VOLUME</small><strong id="intel-flow-volume">—</strong></div></div>
 <div class="intel-spark" id="intel-spark"><span class="spark-empty">—</span></div>
 <div class="intel-pulse-grid"><div><span>AGGTRADES</span><strong id="intel-trade-count">0</strong></div><div><span data-custom-en="L2 WALLS" data-custom-vi="TƯỜNG L2">TƯỜNG L2</span><strong id="intel-wall-count">0</strong></div><div><span>LIQ CLUSTERS</span><strong id="intel-cluster-count">0</strong></div></div>
 <div class="intel-status" id="intel-feed-coverage">Dữ liệu kể từ khi mở trang</div>
 </section>
-<section class="intel-panel zones-panel"><div class="intel-panel-head"><span data-custom-en="Contextual price zones" data-custom-vi="Vùng giá thông minh">Vùng giá thông minh</span><span class="panel-counter">SWING · L2</span></div>
+<section class="intel-panel zones-panel"><div class="intel-panel-head"><span data-custom-en="Contextual price zones" data-custom-vi="Vùng giá thông minh">Vùng giá thông minh</span><span class="panel-counter">SWING · FLOW · L2</span></div>
 <div class="intel-zone-list" id="intel-zone-list"></div><div class="intel-zone-footnote" id="intel-coverage-note">Vùng từ OHLCV không phải lệnh chờ thực tế.</div>
 </section>
 <section class="intel-panel liquidation-intel"><div class="intel-panel-head"><span data-custom-en="Observed liquidations" data-custom-vi="Thanh lý đã quan sát">Thanh lý đã quan sát</span><span class="panel-counter">FORCE ORDER</span></div>
