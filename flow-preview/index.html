@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="#090a0c" name="theme-color"/>
+<meta content="TradingView-inspired bilingual Binance Futures Order Flow terminal: live L2 liquidity, footprint, Delta, CVD, verified liquidation snapshots, and transparent supply/demand market-structure overlays." name="description"/>
+<title>FLOW Terminal v6.0 · ONYX Data Foundation</title>
+<script defer src="data-core.js"></script>
+<link href="styles.css" rel="stylesheet"/>
+<script defer="" src="app.js"></script>
+<script defer="" src="chart.js"></script>
+<link href="v4.css" rel="stylesheet"/><script defer="" src="intelligence.js"></script><link href="studio.css" rel="stylesheet"/><link href="v6.css" rel="stylesheet"/><link href="v61.css" rel="stylesheet"/><script defer src="studio.js"></script><script defer src="v6-workspace.js"></script><script defer src="v6-analytics.js"></script><script defer src="v61.js"></script></head>
+<body class="theme-dark v4-design">
+<div class="app-shell">
+<aside aria-label="Navigation" class="sidebar">
+<div aria-label="FLOW" class="brand-mark">F.</div>
+<div class="side-divider"></div>
+<button aria-label="Order Flow" class="side-btn active" title="Order Flow"><svg viewbox="0 0 24 24"><path d="M3 15h5l3-8 4 12 3-7h3"></path></svg></button>
+<button aria-label="Settings" class="side-btn" id="sidebar-settings" title="Settings"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a2 2 0 0 0 .4 2.2l-2.6 2.6A2 2 0 0 0 15 19.4l-1.1 1.7h-3.8L9 19.4a2 2 0 0 0-2.2.4l-2.6-2.6A2 2 0 0 0 4.6 15L3 13.9v-3.8L4.6 9A2 2 0 0 0 4.2 6.8l2.6-2.6A2 2 0 0 0 9 4.6L10.1 3h3.8L15 4.6a2 2 0 0 0 2.2-.4l2.6 2.6A2 2 0 0 0 19.4 9l1.7 1.1v3.8z"></path></svg></button>
+<div class="side-spacer"></div>
+<div class="side-version">V4</div>
+</aside>
+<div class="app-main">
+<header class="topbar">
+<div class="header-left">
+<div class="logo-type">FLOW<span class="logo-slash">.</span><span class="logo-sub">STUDIO</span></div>
+<div class="top-divider"></div>
+<span class="workstation-label">FUTURES INTELLIGENCE</span>
+</div>
+<div class="header-right">
+<span class="source-label"><span id="top-source-label">BINANCE USDⓈ-M FUTURES / L2 · TOP 20</span></span>
+<span class="connection-pill offline" id="connection-pill"><span class="status-dot"></span><span id="connection-text">ĐANG KẾT NỐI</span></span>
+<button aria-label="Switch language" class="header-button lang-button" id="lang-btn">EN</button>
+<button class="header-button settings-button" id="settings-btn"><svg viewbox="0 0 24 24"><path d="M4 7h16M4 17h16"></path><circle cx="9" cy="7" r="3"></circle><circle cx="16" cy="17" r="3"></circle></svg><span data-i18n="settings">Tuỳ chỉnh</span></button>
+</div>
+</header>
+<div class="warning" hidden="" id="warning" role="status"><span>!</span><span id="warning-message"></span><button data-i18n="retry" id="retry-btn">Thử lại</button></div>
+<main class="dashboard"><div class="workbench">
+<aside aria-label="Instrument explorer" class="instrument-rail"><div class="rail-identity"><span class="rail-identity-dot"></span> MARKET WATCH <small>BINANCE FUTURES</small></div><section aria-label="Futures market explorer" class="market-explorer rail-market-panel">
+<div class="explorer-top">
+<div class="explorer-identity"><span class="explorer-icon">⌁</span><div><strong data-i18n="marketExplorer">Khám phá thị trường Futures</strong><small data-i18n="marketExplorerHint">Danh sách hợp đồng được tải trực tiếp từ Binance · chỉ kết nối sâu với cặp đang chọn</small></div></div>
+<div class="explorer-actions"><select aria-label="Market type" id="market-mode"><option value="um">USDⓈ-M FUTURES</option><option value="cm">COIN-M FUTURES</option><option value="spot">SPOT</option></select><button aria-label="Reload market list" class="mini-tool" id="reload-symbols" title="Reload list">↻</button></div>
+</div>
+<div class="explorer-searchbar">
+<label class="symbol-search-label" for="symbol-search"><span>⌕</span><input autocomplete="off" data-placeholder-en="Find symbol: BTCUSDT, XAUUSDT, OGUSDT..." data-placeholder-vi="Tìm mã: BTCUSDT, XAUUSDT, OGUSDT..." id="symbol-search" placeholder="Tìm mã: BTCUSDT, XAUUSDT, OGUSDT..."/></label>
+<div class="market-filters"><button class="selected" data-filter="all" data-i18n="filterAll">Tất cả</button><button data-filter="usdt">USDT</button><button data-filter="usdc">USDC</button><button data-filter="index" data-custom-vi="Chỉ số / ETF" data-custom-en="Index / ETF">Chỉ số / ETF</button><button data-filter="tradfi" data-custom-vi="TradFi" data-custom-en="TradFi">TradFi</button><button data-filter="metals" data-i18n="filterMetals">Vàng / Kim loại</button><button data-filter="new" data-i18n="filterNew">Niêm yết mới</button><button data-filter="favorites" data-i18n="filterFav">★ Yêu thích</button></div>
+</div>
+<div class="quick-picks" id="quick-picks"></div>
+<div class="market-list-header"><span data-i18n="instruments">MÃ HỢP ĐỒNG</span><span data-i18n="markLast">GIÁ CUỐI</span><span data-i18n="change24">24H %</span><span id="market-count">—</span></div>
+<div aria-live="polite" class="market-list" id="market-list"><div class="catalog-wait" data-i18n="loadingMarkets">Đang tải danh sách hợp đồng Binance...</div></div>
+<div class="explorer-footer"><span data-i18n="catalogConnecting" id="catalog-status">Đang tải dữ liệu danh mục...</span><span data-i18n="onlySelected">DOM / TAPE chỉ cho mã đang chọn · tránh quá tải thiết bị</span></div>
+</section></aside>
+<section aria-label="Primary futures chart" class="central-column"><div class="market-strip">
+<div class="market-identity">
+<span class="coin-icon" id="coin-icon">₿</span>
+<div><div class="market-name" id="market-name">Bitcoin <span class="market-sub">/ Tether</span></div><div class="market-pair"><span id="pair-text">BTC / USDT</span><span class="spot-tag" id="contract-kind">USDⓈ-M PERP</span></div></div>
+<button class="symbol-choose" data-i18n="chooseMarket" id="symbol-select" title="Choose symbol" type="button">Đổi mã ↗</button>
+</div>
+<div class="price-block"><div class="eyebrow" data-i18n="lastPrice">GIÁ KHỚP GẦN NHẤT</div><div class="price-value" id="last-price">—</div></div>
+<div class="market-mini"><div class="eyebrow" data-i18n="spread">CHÊNH LỆCH BID/ASK</div><div class="mini-value" id="spread">—</div></div>
+<div class="market-mini"><div class="eyebrow" data-i18n="midPrice">GIÁ GIỮA</div><div class="mini-value" id="mid-price">—</div></div>
+<div class="market-mini feed-meta"><div class="eyebrow" data-i18n="feedStatus">DỮ LIỆU GẦN NHẤT</div><div class="mini-value" id="data-age">—</div></div>
+</div><section aria-label="Candlestick price chart with integrated order-flow overlays" class="flow-chart-v3 panel" id="flow-chart-v3">
+<div class="tv-chart-head">
+<div class="tv-chart-name"><span class="tv-chart-icon">▥</span><div><strong data-v4-title="chart" id="tv-candle-title">BTCUSDT · USDⓈ-M FUTURES</strong><small id="tv-candle-source">Biểu đồ nến lịch sử từ Binance</small></div></div>
+<div class="tv-chart-actions"><span class="chart-market-live">L2 · BINANCE</span><button id="chart-fullscreen" title="Fullscreen / Toàn màn hình" type="button">⛶</button></div>
+<span class="chart-provenance" id="v6-instrument-meta"></span><span class="chart-provenance" id="feed-quality" role="status">L2 — · Tape —</span></div>
+<div class="tv-chart-toolbar">
+<div class="chart-timeframe-tools"><span class="chart-tf-title" id="chart-timeframe-label">Khung thời gian</span>
+<div class="chart-preset-group"><button data-chart-tf="100ms">0.1s</button><button data-chart-tf="1s">1s</button><button data-chart-tf="5s">5s</button><button data-chart-tf="1m">1m</button><button data-chart-tf="5m">5m</button><button data-chart-tf="15m">15m</button><button data-chart-tf="1h">1H</button><button data-chart-tf="4h">4H</button><button data-chart-tf="1d">1D</button><button data-chart-tf="1w">1W</button><button data-chart-tf="1M">1M</button><button data-chart-tf="12M">12M</button></div>
+<select aria-label="All timeframes from 100 ms to 12 months" id="chart-timeframes"></select><span class="tv-chart-selected-tf" id="tv-candle-tf">1M</span>
+</div>
+<div aria-label="Chart candle overlays" class="tv-chart-toggles" role="group">
+<button data-chart-label="footprint" data-overlay="footprint" type="button">Footprint</button>
+<button data-chart-label="delta" data-overlay="delta" type="button">Delta</button>
+<button data-chart-label="liquidity" data-overlay="liquidity" type="button">Liquidity L2</button>
+<button data-chart-label="volume" data-overlay="volume" type="button">Volume</button>
+</div>
+<div class="chart-nav"><button id="chart-zoom-out" title="Zoom out">−</button><button id="chart-zoom-in" title="Zoom in">+</button><button data-chart-label="auto" id="chart-auto" title="Auto scale">Auto</button><button data-chart-label="reset" id="chart-to-live" title="Jump to latest">Live ↦</button></div>
+<div aria-label="Market intelligence overlays" class="intel-toggles" role="group">
+<button aria-pressed="true" data-intel-layer="zones" type="button"><span class="toggle-indicator tone-zone"></span><span data-custom-en="Supply / Demand" data-custom-vi="Cung / Cầu">Cung / Cầu</span></button>
+<button aria-pressed="true" data-intel-layer="walls" type="button"><span class="toggle-indicator tone-wall"></span>L2 Walls</button>
+<button aria-pressed="true" data-intel-layer="liquidations" type="button"><span class="toggle-indicator tone-liquidation"></span><span data-custom-en="Liq snapshots" data-custom-vi="Thanh lý thật">Thanh lý thật</span></button>
+<button aria-pressed="false" data-intel-layer="scenarios" type="button"><span class="toggle-indicator tone-model"></span><span data-custom-en="Leverage model" data-custom-vi="Đòn bẩy giả định">Đòn bẩy giả định</span></button>
+</div></div><details class="chart-advanced"><summary><span data-custom-en="Custom timeframe" data-custom-vi="Khung tùy chỉnh">Khung tùy chỉnh</span> <b>⌄</b></summary><div class="tv-custom-row"><span data-chart-label="custom">Custom</span><input aria-label="Custom timeframe amount" id="chart-custom-number" inputmode="numeric" max="1000" min="1" type="number" value="7"/><select aria-label="Custom timeframe units" id="chart-custom-unit"><option value="ms">ms</option><option value="s">s</option><option selected="" value="m">m</option><option value="h">h</option><option value="d">d</option><option value="w">w</option><option value="M">M (month)</option></select><button id="chart-custom-apply" type="button">Apply / Áp dụng</button><span id="chart-custom-hint"></span></div></details>
+
+<div class="tv-chart-surface"><canvas aria-label="Live and historical OHLC candlestick chart, footprint delta and liquidity drawn inside candles" id="tv-candle-canvas" role="img"></canvas><div class="tv-chart-corner"><span class="tv-source-label">BINANCE · <b id="tv-chart-status">HISTORY</b></span></div><div aria-hidden="true" class="chart-surface-watermark">FLOW<span>.</span> <small>MARKET CONTEXT</small></div><div class="chart-layer-key"><span><i class="legend-swatch up"></i><span data-custom-en="Demand (OHLCV)" data-custom-vi="Cầu (suy luận)">Cầu (OHLCV)</span></span><span><i class="legend-swatch down"></i><span data-custom-en="Supply (OHLCV)" data-custom-vi="Cung (suy luận)">Cung (OHLCV)</span></span><span><i class="legend-swatch dot"></i><span data-custom-en="Observed liq" data-custom-vi="Thanh lý đã thấy">Thanh lý đã thấy</span></span></div></div>
+<div class="tv-chart-detail"><span class="chart-ohlc" id="tv-candle-crosshair">—</span><span id="tv-candle-count">—</span></div>
+<div class="tv-chart-disclaimer"><span class="tv-chart-indicator">● <span data-chart-label="indicator">Tích hợp Order Flow trực tiếp trên nến</span></span><span id="tv-candle-note">Dữ liệu Footprint chi tiết chỉ có trong phiên mở website.</span><span class="chart-audit"><span class="audit-dot"></span><span data-custom-en="Real trades · inferred zones · not entry signals" data-custom-vi="Giá thật · vùng suy luận · không phải tín hiệu vào lệnh">Giá thật · vùng suy luận · không phải tín hiệu vào lệnh</span></span></div>
+</section><div class="stats-grid">
+<section class="stat-card"><div class="stat-head"><span data-i18n="imbalance">MẤT CÂN BẰNG SỔ LỆNH</span><span class="stat-badge">L2</span></div><div class="stat-value" id="imbalance-value">—</div><div class="splitbar"><span id="split-buy"></span><span id="split-sell"></span></div><div class="stat-footer"><span data-i18n="bidLiquidity">Bid liquidity</span><span id="bid-share">—</span><span data-i18n="askLiquidity">Ask liquidity</span><span id="ask-share">—</span></div></section>
+<section class="stat-card"><div class="stat-head"><span data-i18n="buyVolume">MUA CHỦ ĐỘNG · 60 GIÂY</span><span class="stat-badge">TAPE</span></div><div class="stat-value buy" id="buy-volume">—</div><div class="stat-footnote" data-i18n="tradeNotional">Giá trị giao dịch đã khớp (USDT)</div></section>
+<section class="stat-card"><div class="stat-head"><span data-i18n="sellVolume">BÁN CHỦ ĐỘNG · 60 GIÂY</span><span class="stat-badge">TAPE</span></div><div class="stat-value sell" id="sell-volume">—</div><div class="stat-footnote" data-i18n="tradeNotional">Giá trị giao dịch đã khớp (USDT)</div></section>
+<section class="stat-card"><div class="stat-head"><span data-i18n="delta">DELTA KHỐI LƯỢNG · 60 GIÂY</span><span class="stat-badge">CVD</span></div><div class="stat-value" id="delta-value">—</div><div class="stat-footnote" data-i18n="deltaUnit">Khối lượng mua chủ động − bán chủ động</div></section>
+</div><div class="futures-stats" id="futures-stats">
+<div class="futures-data-card"><span data-i18n="markPrice">MARK PRICE</span><strong id="mark-price">—</strong></div>
+<div class="futures-data-card"><span data-i18n="indexPrice">INDEX PRICE</span><strong id="index-price">—</strong></div>
+<div class="futures-data-card"><span data-i18n="fundingRate">FUNDING RATE</span><strong id="funding-rate">—</strong></div>
+<div class="futures-data-card"><span data-i18n="nextFunding">FUNDING TIẾP THEO</span><strong id="funding-next">—</strong></div>
+<div class="futures-data-card"><span data-i18n="openInterest">OPEN INTEREST</span><strong id="open-interest">—</strong></div>
+<div class="futures-data-card"><span data-i18n="volume24">VOLUME 24H</span><strong id="volume-24h">—</strong></div>
+</div></section>
+<aside aria-label="Market intelligence panels" class="insight-rail">
+<section class="intel-heading"><span class="intel-section-emblem">✦</span><div><strong>MARKET INTELLIGENCE</strong><span data-custom-en="Evidence-first, no guaranteed predictions" data-custom-vi="Tổng hợp bằng chứng, không dự đoán chắc chắn">Tổng hợp bằng chứng, không dự đoán chắc chắn</span></div></section>
+<section class="intel-panel active-flow">
+<div class="intel-panel-head"><span data-custom-en="Session order flow" data-custom-vi="Dòng lệnh phiên này">Dòng lệnh phiên này</span><span class="live-badge">PUBLIC L2</span></div>
+<div class="intel-cvd-value"><div><small>CUMULATIVE DELTA</small><strong id="intel-cvd">—</strong></div><div class="intel-upside"><small>BUY / SELL VOLUME</small><strong id="intel-flow-volume">—</strong></div></div>
+<div class="intel-spark" id="intel-spark"><span class="spark-empty">—</span></div>
+<div class="intel-pulse-grid"><div><span>AGGTRADES</span><strong id="intel-trade-count">0</strong></div><div><span data-custom-en="L2 WALLS" data-custom-vi="TƯỜNG L2">TƯỜNG L2</span><strong id="intel-wall-count">0</strong></div><div><span>LIQ CLUSTERS</span><strong id="intel-cluster-count">0</strong></div></div>
+<div class="intel-status" id="intel-feed-coverage">Dữ liệu kể từ khi mở trang</div>
+</section>
+<section class="intel-panel zones-panel"><div class="intel-panel-head"><span data-custom-en="Contextual price zones" data-custom-vi="Vùng giá thông minh">Vùng giá thông minh</span><span class="panel-counter">SWING · FLOW · L2</span></div>
+<div class="intel-zone-list" id="intel-zone-list"></div><div class="intel-zone-footnote" id="intel-coverage-note">Vùng từ OHLCV không phải lệnh chờ thực tế.</div>
+</section>
+<section class="intel-panel liquidation-intel"><div class="intel-panel-head"><span data-custom-en="Observed liquidations" data-custom-vi="Thanh lý đã quan sát">Thanh lý đã quan sát</span><span class="panel-counter">FORCE ORDER</span></div>
+<div class="intel-tabs"><button class="is-on" data-custom-en="Observed" data-custom-vi="Thực tế" data-panel="observed" type="button">Thực tế</button><button data-custom-en="Scenario" data-custom-vi="Ước tính" data-panel="model" type="button">Ước tính</button></div>
+<div class="intel-tab-content is-on" id="panel-observed"><div class="liquidation-list" id="intel-liquidation-list"></div><p class="intel-info" data-custom-en="Binance publishes sampled force-order snapshots, not an exhaustive list of market liquidations." data-custom-vi="Binance phát sự kiện thanh lý dưới dạng ảnh chụp giới hạn; không phải toàn bộ thanh lý trên sàn.">Binance phát sự kiện thanh lý dưới dạng ảnh chụp giới hạn; không phải toàn bộ thanh lý trên sàn.</p></div>
+<div class="intel-tab-content" id="panel-model"><label class="lev-label" for="intel-leverage"><span data-custom-en="Assumed leverage" data-custom-vi="Đòn bẩy giả định">Đòn bẩy giả định</span><select id="intel-leverage"><option value="10">10×</option><option value="25">25×</option><option value="50">50×</option></select></label><strong id="intel-lev-note">—</strong><p class="intel-info" data-custom-en="Illustrative ±1/leverage from current price. No user position data; excludes maintenance margin and fees." data-custom-vi="Chỉ tính thay đổi giá ±1/đòn bẩy từ giá hiện tại. Không có dữ liệu mức thanh lý của người khác, bỏ qua ký quỹ duy trì và phí.">Chỉ tính thay đổi giá ±1/đòn bẩy từ giá hiện tại. Không có dữ liệu mức thanh lý của người khác, bỏ qua ký quỹ duy trì và phí.</p></div>
+</section>
+<section class="intel-provenance"><span>◈ DATA PROVENANCE</span><p><b>BINANCE PUBLIC</b> · AGGTRADE · L2 SYNC · TOP 20 VIEW · OHLCV · FORCE ORDER</p><p data-custom-en="No Level 3 or verified market-wide liquidation position map. Read-only." data-custom-vi="Không có dữ liệu Level 3 hoặc bản đồ vị thế thanh lý toàn thị trường. Không gửi lệnh.">Không có dữ liệu Level 3 hoặc bản đồ vị thế thanh lý toàn thị trường. Không gửi lệnh.</p></section>
+</aside>
+</div><details class="lower-workspace" id="lower-workspace"><summary><span class="lower-heading"><b>⌘</b> <span data-custom-en="Order Flow / DOM / Tape details" data-custom-vi="Chi tiết Order Flow / DOM / Tape">Chi tiết Order Flow / DOM / Tape</span></span><span class="lower-sub">L2 DOM · AGGTRADES · MARKET DEPTH <span class="lower-chevron">⌄</span></span></summary><div class="workspace">
+<div class="left-column">
+<section class="panel heatmap-panel" hidden="">
+<div class="panel-header"><div class="panel-heading"><span class="panel-title" data-i18n="heatmapTitle">Bản đồ nhiệt thanh khoản</span><span class="panel-subtitle" data-i18n="heatmapSubtitle">Sổ lệnh theo thời gian · 20 mức giá mỗi bên</span></div>
+<div class="panel-controls"><span class="legend"><i class="legend-color liq"></i><span data-i18n="liquidity">Thanh khoản chờ</span></span><span class="legend"><i class="legend-color trades"></i><span data-i18n="executions">Giao dịch khớp</span></span><div aria-label="History window" class="segments" role="group"><button class="selected" data-window="30">30s</button><button data-window="60">1m</button><button data-window="180">3m</button></div></div>
+</div>
+<div class="heatmap-area"><canvas aria-label="Liquidity heatmap" id="heatmap-canvas" role="img"></canvas><div class="canvas-empty" id="heatmap-empty"><div class="empty-spinner"></div><strong data-i18n="waitingData">Đang chờ dữ liệu trực tiếp...</strong><small data-i18n="waitingHint">Biểu đồ chỉ hiển thị khi nhận được dữ liệu thật từ Binance.</small></div></div>
+<div class="heatmap-bottom"><span><span class="dot-live"></span><span data-i18n="bookTop">TOP 20 · dữ liệu từ Binance</span></span><span id="chart-meta">—</span></div>
+</section>
+<section class="panel tape-panel"><div class="panel-header compact"><div class="panel-heading"><span class="panel-title" data-i18n="tradesTitle">Giao dịch vừa khớp</span><span class="panel-subtitle" data-i18n="tradesSubtitle">AggTrade trực tiếp · Giá trị USDT</span></div><div class="tape-counter" id="trade-count">0 TRADES</div></div><div class="table-wrap"><table class="trade-table"><thead><tr><th data-i18n="time">THỜI GIAN</th><th data-i18n="side">PHÍA CHỦ ĐỘNG</th><th data-i18n="price">GIÁ (USDT)</th><th data-i18n="quantity">KHỐI LƯỢNG</th><th data-i18n="value">GIÁ TRỊ (USDT)</th></tr></thead><tbody id="trades-body"><tr class="empty-row"><td colspan="5" data-i18n="waitingTrades">Đang chờ giao dịch thực...</td></tr></tbody></table></div></section>
+</div>
+<div class="right-column">
+<section class="panel dom-panel"><div class="panel-header compact"><div class="panel-heading"><span class="panel-title" data-i18n="domTitle">Sổ lệnh thị trường</span><span class="panel-subtitle" data-i18n="domSubtitle">Độ sâu thị trường · Market Depth</span></div><span class="book-level">20 × 2</span></div>
+<div class="dom-head"><span data-i18n="price">GIÁ (USDT)</span><span data-i18n="quantity">KHỐI LƯỢNG</span><span data-i18n="total">TỔNG</span></div>
+<div class="dom-side" id="asks-book"></div>
+<div class="dom-mid"><span data-i18n="midPrice">GIÁ GIỮA</span><strong id="dom-middle">—</strong><span id="dom-spread">—</span></div>
+<div class="dom-side" id="bids-book"></div>
+<div class="dom-legend"><span class="dot" style="background:var(--sell)"></span><span data-i18n="sellers">Lệnh bán</span><span class="dot" style="background:var(--buy)"></span><span data-i18n="buyers">Lệnh mua</span></div>
+</section>
+<section class="panel info-panel"><div class="panel-header compact"><span class="panel-title" data-i18n="dataIntegrity">Minh bạch dữ liệu</span><span class="info-icon">i</span></div><p data-i18n="dataNote">Dữ liệu Level 2 công khai: 20 mức giá bid/ask mỗi bên. Không có thông tin từng lệnh Level 3, không có dữ liệu đặt lệnh ẩn.</p><div class="info-row"><span data-i18n="source">Nguồn</span><strong><span id="current-source">Binance Futures</span></strong></div><div class="info-row"><span data-i18n="mode">Chế độ</span><strong data-i18n="readOnly">Chỉ quan sát · không đặt lệnh</strong></div><div class="info-row"><span data-i18n="key">API Key</span><strong data-i18n="notNeeded">Không cần</strong></div></section>
+<section class="panel liquidation-panel" id="liquidation-panel"><div class="panel-header compact"><div class="panel-heading"><span class="panel-title" data-i18n="liquidations">Thanh lý gần đây</span><span class="panel-subtitle" data-i18n="liquidationSubtitle">Các sự kiện được Binance phát qua luồng công khai</span></div></div><div class="liquidation-events" id="liquidation-events"><span data-i18n="noLiquidation">Chưa nhận được sự kiện thanh lý</span></div></section>
+</div>
+</div></details><footer class="footer"><span>FLOW TERMINAL <span class="footer-muted">/ ADVANCED ORDER FLOW RESEARCH</span></span><span data-i18n="footnote">Hỗ trợ nghiên cứu cá nhân, không tạo lệnh hoặc dự đoán chắc chắn</span></footer>
+
+
+
+
+
+
+
+</main>
+</div>
+</div>
+<div class="drawer-mask" hidden="" id="drawer-mask"></div>
+<aside aria-hidden="true" aria-labelledby="settings-title" aria-modal="true" class="settings-drawer" id="settings-drawer" role="dialog">
+<div class="drawer-header"><div><div class="eyebrow">WORKSPACE / APPEARANCE</div><h2 data-i18n="appearance" id="settings-title">Tuỳ chỉnh giao diện</h2></div><button aria-label="Close settings" class="icon-close" id="close-settings">×</button></div>
+<div class="drawer-scroll"><div class="control-group"><label data-i18n="theme">Chủ đề giao diện</label><div class="theme-options"><button class="theme-option selected" id="theme-dark"><span class="theme-thumb dark-swatch"></span><span data-i18n="darkTheme">Dark Pro</span></button><button class="theme-option" id="theme-light"><span class="theme-thumb light-swatch"></span><span data-i18n="lightTheme">Light</span></button></div></div>
+<div class="control-group"><label data-i18n="colors">Màu sắc biểu đồ</label><div class="color-input"><div><span data-i18n="buyColor">Màu bên mua</span><small>Bid / Buy</small></div><input aria-label="Buy colour" id="color-buy" type="color" value="#24d6a0"/></div><div class="color-input"><div><span data-i18n="sellColor">Màu bên bán</span><small>Ask / Sell</small></div><input aria-label="Sell colour" id="color-sell" type="color" value="#ff647b"/></div><div class="color-input"><div><span data-i18n="accentColor">Màu nhấn</span><small>Accent</small></div><input aria-label="Accent colour" id="color-accent" type="color" value="#7ba5ff"/></div><div class="color-input"><div><span data-i18n="heatColor">Màu heatmap</span><small>Liquidity</small></div><input aria-label="Heatmap colour" id="color-heat" type="color" value="#f6a84b"/></div></div>
+<div class="control-group"><label data-i18n="heatDensity" for="heat-opacity">Cường độ heatmap</label><input id="heat-opacity" max="1.8" min="0.2" step="0.1" type="range" value="1"/><div class="range-label"><span data-i18n="dim">Nhẹ</span><strong id="heat-level">100%</strong><span data-i18n="bright">Rõ</span></div></div>
+<div class="control-group"><label data-i18n="language">Ngôn ngữ / Language</label><div class="language-switch"><button class="selected" id="drawer-vi">Tiếng Việt</button><button id="drawer-en">English</button></div></div>
+<button class="reset-button" data-i18n="reset" id="reset-settings">Khôi phục màu mặc định</button><p class="local-note" data-i18n="settingsSaved">Tuỳ chỉnh chỉ lưu trong trình duyệt thiết bị của bạn.</p>
+</div>
+</aside>
+</body>
+</html>
