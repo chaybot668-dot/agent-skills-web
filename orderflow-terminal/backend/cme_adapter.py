@@ -6,11 +6,12 @@ import argparse, json, os, re, sys
 from decimal import Decimal
 
 def normalize(record, schema):
-    header = getattr(record, "hd", None)
-    if header is None or not hasattr(record, "price") or not hasattr(record, "size"):
+    header = getattr(record, "hd", record)
+    if not hasattr(header, "instrument_id") or not hasattr(header, "ts_event") or not hasattr(record, "price") or not hasattr(record, "size"):
         return None
     def enum_text(value):
-        return str(getattr(value, "value", value))
+        value = getattr(value, "value", value)
+        return value.decode('ascii', errors='replace') if isinstance(value, bytes) else str(value)
     raw = int(record.price)
     # DBN fixed-price representation; sentinel indicates undefined price.
     price = None if raw == 9223372036854775807 else str(Decimal(raw) / Decimal(10**9))
