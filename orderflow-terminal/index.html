@@ -4,13 +4,13 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
-<meta content="#0b101b" name="theme-color"/>
+<meta content="#090a0c" name="theme-color"/>
 <meta content="TradingView-inspired bilingual Binance Futures Order Flow terminal: live L2 liquidity, footprint, Delta, CVD, verified liquidation snapshots, and transparent supply/demand market-structure overlays." name="description"/>
-<title>FLOW Terminal v4 · Futures Intelligence Workspace</title>
+<title>FLOW Terminal v5 · ONYX Chart Studio</title>
 <link href="styles.css" rel="stylesheet"/>
 <script defer="" src="app.js"></script>
 <script defer="" src="chart.js"></script>
-<link href="v4.css" rel="stylesheet"/><script defer="" src="intelligence.js"></script></head>
+<link href="v4.css" rel="stylesheet"/><script defer="" src="intelligence.js"></script><link href="studio.css" rel="stylesheet"/><script defer src="studio.js"></script></head>
 <body class="theme-dark v4-design">
 <div class="app-shell">
 <aside aria-label="Navigation" class="sidebar">
@@ -85,7 +85,7 @@
 <button aria-pressed="false" data-intel-layer="scenarios" type="button"><span class="toggle-indicator tone-model"></span><span data-custom-en="Leverage model" data-custom-vi="Đòn bẩy giả định">Đòn bẩy giả định</span></button>
 </div></div><details class="chart-advanced"><summary><span data-custom-en="Custom timeframe" data-custom-vi="Khung tùy chỉnh">Khung tùy chỉnh</span> <b>⌄</b></summary><div class="tv-custom-row"><span data-chart-label="custom">Custom</span><input aria-label="Custom timeframe amount" id="chart-custom-number" inputmode="numeric" max="1000" min="1" type="number" value="7"/><select aria-label="Custom timeframe units" id="chart-custom-unit"><option value="ms">ms</option><option value="s">s</option><option selected="" value="m">m</option><option value="h">h</option><option value="d">d</option><option value="w">w</option><option value="M">M (month)</option></select><button id="chart-custom-apply" type="button">Apply / Áp dụng</button><span id="chart-custom-hint"></span></div></details>
 
-<div class="tv-chart-surface"><canvas aria-label="Live and historical OHLC candlestick chart, footprint delta and liquidity drawn inside candles" id="tv-candle-canvas" role="img"></canvas><div class="tv-chart-corner"><span class="tv-source-label">BINANCE · <b id="tv-chart-status">HISTORY</b></span></div><div aria-hidden="true" class="chart-surface-watermark">FLOW<span>.</span> <small>MARKET CONTEXT</small></div><div class="chart-layer-key"><span><i class="legend-swatch up"></i><span data-custom-en="Demand (OHLCV)" data-custom-vi="Cầu (OHLCV)">Cầu (OHLCV)</span></span><span><i class="legend-swatch down"></i><span data-custom-en="Supply (OHLCV)" data-custom-vi="Cung (OHLCV)">Cung (OHLCV)</span></span><span><i class="legend-swatch dot"></i><span data-custom-en="Observed liq" data-custom-vi="Thanh lý đã thấy">Thanh lý đã thấy</span></span></div></div>
+<div class="tv-chart-surface"><canvas aria-label="Live and historical OHLC candlestick chart, footprint delta and liquidity drawn inside candles" id="tv-candle-canvas" role="img"></canvas><div class="tv-chart-corner"><span class="tv-source-label">BINANCE · <b id="tv-chart-status">HISTORY</b></span></div><div aria-hidden="true" class="chart-surface-watermark">FLOW<span>.</span> <small>MARKET CONTEXT</small></div><div class="chart-layer-key"><span><i class="legend-swatch up"></i><span data-custom-en="Demand (OHLCV)" data-custom-vi="Cầu (suy luận)">Cầu (OHLCV)</span></span><span><i class="legend-swatch down"></i><span data-custom-en="Supply (OHLCV)" data-custom-vi="Cung (suy luận)">Cung (OHLCV)</span></span><span><i class="legend-swatch dot"></i><span data-custom-en="Observed liq" data-custom-vi="Thanh lý đã thấy">Thanh lý đã thấy</span></span></div></div>
 <div class="tv-chart-detail"><span class="chart-ohlc" id="tv-candle-crosshair">—</span><span id="tv-candle-count">—</span></div>
 <div class="tv-chart-disclaimer"><span class="tv-chart-indicator">● <span data-chart-label="indicator">Tích hợp Order Flow trực tiếp trên nến</span></span><span id="tv-candle-note">Dữ liệu Footprint chi tiết chỉ có trong phiên mở website.</span><span class="chart-audit"><span class="audit-dot"></span><span data-custom-en="Real trades · inferred zones · not entry signals" data-custom-vi="Giá thật · vùng suy luận · không phải tín hiệu vào lệnh">Giá thật · vùng suy luận · không phải tín hiệu vào lệnh</span></span></div>
 </section><div class="stats-grid">
