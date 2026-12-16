@@ -1,4 +1,4 @@
-# FLOW Terminal v5 — ONYX Chart Studio
+# FLOW Terminal v6.0 — ONYX Data Foundation (development preview)
 
 A Vietnamese / English, personal, read-only Binance Futures market research workspace. TradingView-inspired **original** UI built on native HTML/CSS/Canvas. No exchange credentials required; no order placement. Native browser application with standalone offline-bundled code. Requires live Internet access to Binance public REST/WebSocket endpoints.
 
@@ -63,3 +63,13 @@ Open `standalone.html` in browser or host the folder over HTTP (e.g. `python3 -m
 - Optional swing sweep marks a wick beyond a previous ten-bar extreme followed by close back inside; it is price action, not proof of actual order liquidation.
 - Absorption candidate is a heuristic from a closed bar with observed trade coverage, strong opposite-side delta, volume and price rejection; not proof of passive replenishment. CVD starts at first observed execution in the UTC day and resets on day rollover; gap warning means incomplete. Heatmap uses max observed L2 size per time/pixel bin, not accumulated snapshot opacity.
 - Liquidation filter and totals use observed public force-order events, not market-wide liquidation positions or predictions. Research only. Current REST candle volume may lag between polls. No durable history or L3.
+
+
+## v6.0 development preview
+- V5 branch remains untouched. This branch integrates a sequence-validated local public MBP book: socket buffer, REST 1,000-level snapshot, futures U/u/pu bridge, Spot U/u bridge, zero deletion, duplicate and invalid/crossed book rejection, bounded buffer and capacity, resync with capped exponential backoff. Only 20 levels per side are rendered; finite snapshot + diffs is not all exchange liquidity. On failure the displayed book is cleared; gaps remain visible on chart. Exchange and receive times are separate when supplied.
+- UM/CM st filtering, instrument metadata from exchangeInfo, reference ETF/TradFi filters and QQQ/SPY quick picks only if present in the actual catalog. CME root directory is explicitly NOT ENTITLED, not a live instrument feed. No fabricated price.
+- ONYX Focus layout preserves drawing and settings keys. Existing session-only analytics are retained; no durable browser data, L3, full replay, or multi-market CME analytics claimed.
+- COIN-M quote volume is not displayed as USD because feed quantities have different units. Trade notional uses contract multiplier for inverse contracts.
+- Official depth sync: https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/How-to-manage-a-local-order-book-correctly
+- Official integration: https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/Important-CM-UM-Integration-Notice
+- Provider reference: https://databento.com/docs/datasets/glbx-mdp3
