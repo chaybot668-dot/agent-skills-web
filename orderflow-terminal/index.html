@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b101b">
+  <meta name="description" content="Bilingual real-time Order Flow dashboard for Binance BTC/USDT and ETH/USDT spot markets.">
+  <title>FLOW / Order Flow Terminal</title>
+  <style>:root{color-scheme:dark;--bg:#090f1a;--panel:#111927;--panel2:#151f30;--sidebar:#0d1421;--line:#263144;--line-soft:#1c2939;--text:#e8eef9;--muted:#8090a6;--dim:#5b6b7f;--buy:#24d6a0;--sell:#ff647b;--accent:#7ba5ff;--heat:#f6a84b;--shadow:0 8px 32px #00000018;--mono:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}html{min-width:320px}body{margin:0;background:var(--bg);color:var(--text);font:13px/1.48 Inter,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-synthesis:none}button,select,input{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}[hidden]{display:none!important}.app-shell{min-height:100vh;display:flex}.sidebar{background:var(--sidebar);width:62px;flex:0 0 62px;border-right:1px solid var(--line);padding:18px 9px 12px;display:flex;flex-direction:column;align-items:center;gap:12px;position:sticky;top:0;height:100vh}.brand-mark{font-size:24px;font-weight:800;letter-spacing:-2px;color:var(--text);line-height:29px}.brand-mark span{color:var(--accent)}.side-divider{height:1px;width:26px;background:var(--line);margin:8px 0}.side-btn{border:0;background:transparent;color:var(--muted);width:42px;height:42px;border-radius:10px;display:grid;place-items:center}.side-btn svg{height:20px;width:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.side-btn.active,.side-btn:hover{color:var(--accent);background:color-mix(in srgb,var(--accent) 11%,transparent)}.side-spacer{flex:1}.side-version{font:10px var(--mono);color:var(--dim);writing-mode:vertical-rl}.app-main{min-width:0;flex:1}.topbar{display:flex;justify-content:space-between;gap:12px;align-items:center;height:65px;border-bottom:1px solid var(--line);padding:0 25px;background:var(--sidebar)}.header-left,.header-right{display:flex;align-items:center;gap:18px;min-width:0}.logo-type{font-weight:840;letter-spacing:1.4px;font-size:16px;white-space:nowrap}.logo-slash{color:var(--accent);margin:0 5px}.logo-sub{color:var(--muted);font-weight:550;font-size:12px}.top-divider{height:22px;border-left:1px solid var(--line)}.workstation-label,.source-label{color:var(--muted);font-size:12px;white-space:nowrap}.source-label{font:11px var(--mono);letter-spacing:.2px}.source-separator{color:var(--dim)}.connection-pill{border:1px solid color-mix(in srgb,var(--muted) 28%,var(--line));background:color-mix(in srgb,var(--muted) 7%,transparent);border-radius:5px;padding:7px 10px;display:flex;align-items:center;gap:7px;white-space:nowrap;color:var(--muted);font:10px var(--mono);letter-spacing:.35px}.connection-pill.live{border-color:color-mix(in srgb,var(--buy) 25%,var(--line));background:color-mix(in srgb,var(--buy) 9%,transparent);color:var(--buy)}.connection-pill.connecting{border-color:color-mix(in srgb,var(--heat) 30%,var(--line));color:var(--heat)}.status-dot{width:7px;height:7px;background:currentColor;border-radius:50%;box-shadow:0 0 10px currentColor}.header-button{border:1px solid var(--line);border-radius:7px;background:var(--panel2);color:var(--text);display:flex;align-items:center;gap:8px;padding:9px 12px;white-space:nowrap}.header-button:hover{border-color:var(--accent)}.lang-button{font:bold 11px var(--mono);padding:9px 11px}.settings-button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7}.dashboard{max-width:1880px;margin:auto;padding:20px 24px 9px}.warning{display:flex;align-items:center;gap:9px;border-bottom:1px solid color-mix(in srgb,var(--sell) 20%,var(--line));padding:8px 24px;color:var(--sell);background:color-mix(in srgb,var(--sell) 8%,var(--bg));font-size:12px}.warning>span:first-child{border:1px solid currentColor;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;font-weight:bold}.warning button{margin-left:auto;border:1px solid color-mix(in srgb,var(--sell) 40%,var(--line));border-radius:4px;color:inherit;background:transparent;padding:5px 9px}.market-strip{min-height:86px;display:flex;align-items:center;gap:clamp(15px,3.5vw,58px);padding:5px 3px 18px}.market-identity{display:flex;align-items:center;gap:11px;min-width:248px}.coin-icon{display:grid;place-items:center;width:40px;height:40px;background:#f59c2430;color:#f7ad40;border:1px solid #f59c2450;border-radius:50%;font-size:26px;font-weight:650}.market-name{font-size:14px;font-weight:740;white-space:nowrap}.market-sub{font-size:12px;font-weight:500;color:var(--muted)}.market-pair{font:11px var(--mono);color:var(--muted);margin-top:3px;display:flex;align-items:center;gap:8px}.spot-tag{font:9px var(--mono);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));padding:2px 4px;border-radius:3px}.market-identity select{max-width:24px;border:0;color:var(--muted);background:transparent;cursor:pointer;margin-left:0;padding:3px 0}.market-identity select option{background:var(--panel);color:var(--text)}.eyebrow{font:10px var(--mono);color:var(--muted);letter-spacing:.8px}.price-value{font:bold clamp(23px,2.5vw,32px) var(--mono);margin-top:3px;letter-spacing:-1.3px}.mini-value{font:600 15px var(--mono);margin-top:9px;white-space:nowrap}.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}.stat-card{border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:15px 16px;min-width:0;box-shadow:var(--shadow)}.stat-head{display:flex;justify-content:space-between;align-items:center;gap:7px;color:var(--muted);font:10px var(--mono);letter-spacing:.45px;min-height:16px}.stat-badge{border:1px solid var(--line);border-radius:3px;padding:2px 5px;color:var(--dim);font-size:9px}.stat-value{font:600 clamp(20px,2.3vw,28px) var(--mono);letter-spacing:-.9px;margin:12px 0 5px}.buy{color:var(--buy)!important}.sell{color:var(--sell)!important}.stat-footnote{color:var(--muted);font-size:10px;margin-top:11px}.splitbar{display:flex;gap:3px;height:5px;margin-top:7px;border-radius:3px;overflow:hidden;background:var(--line)}#split-buy{background:var(--buy);width:50%;transition:width .3s}#split-sell{background:var(--sell);width:50%;transition:width .3s}.stat-footer{color:var(--muted);font-size:10px;display:flex;justify-content:space-between;gap:4px;margin-top:9px}.stat-footer span:nth-child(2){color:var(--buy);margin-right:auto}.stat-footer span:nth-child(4){color:var(--sell)}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 319px;gap:14px;align-items:start}.left-column,.right-column{display:flex;flex-direction:column;gap:14px;min-width:0}.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden;box-shadow:var(--shadow)}.panel-header{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:70px;padding:15px 18px;border-bottom:1px solid var(--line-soft)}.panel-header.compact{min-height:63px}.panel-heading{display:flex;flex-direction:column;gap:3px}.panel-title{font-size:13px;font-weight:690;white-space:nowrap}.panel-subtitle{font-size:11px;color:var(--muted)}.panel-controls{display:flex;align-items:center;gap:14px}.legend{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:10px;white-space:nowrap}.legend-color{width:10px;height:7px;border-radius:2px;background:var(--heat)}.legend-color.trades{background:var(--buy);border-radius:50%;width:7px;height:7px}.segments{padding:3px;display:flex;background:var(--bg);border:1px solid var(--line);border-radius:6px}.segments button{border:0;border-radius:4px;background:transparent;color:var(--muted);font:10px var(--mono);padding:5px 9px}.segments button.selected{background:var(--panel2);color:var(--text)}.heatmap-area{position:relative;height:418px;background:var(--bg)}#heatmap-canvas{display:block;width:100%;height:100%}.canvas-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);gap:8px;text-align:center;padding:20px}.canvas-empty strong{font-size:13px;font-weight:550}.canvas-empty small{font-size:11px;max-width:320px}.empty-spinner{width:22px;height:22px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite;margin-bottom:7px}@keyframes spin{to{transform:rotate(360deg)}}.heatmap-bottom{padding:10px 16px;display:flex;justify-content:space-between;gap:9px;color:var(--muted);font-size:10px;font-family:var(--mono);border-top:1px solid var(--line-soft)}.dot-live{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--buy);margin-right:7px}.tape-counter{font:10px var(--mono);color:var(--muted);white-space:nowrap}.table-wrap{max-height:322px;overflow:auto}.trade-table{width:100%;border-spacing:0;text-align:right;font:11px var(--mono);white-space:nowrap}.trade-table th{text-align:right;position:sticky;top:0;background:var(--panel);font:10px var(--mono);letter-spacing:.35px;color:var(--muted);padding:12px 18px;border-bottom:1px solid var(--line-soft);z-index:1}.trade-table td{padding:8px 18px;border-bottom:1px solid var(--line-soft);color:var(--text)}.trade-table th:first-child,.trade-table td:first-child{text-align:left;color:var(--muted)}.trade-table tr:hover td{background:var(--panel2)}.trade-table td.side-cell{font-weight:700}.trade-table .empty-row td{text-align:center;color:var(--muted);height:100px}.book-level{font:10px var(--mono);color:var(--muted);border:1px solid var(--line);padding:5px 7px;border-radius:4px}.dom-head,.dom-row{display:grid;grid-template-columns:1.2fr 1fr .85fr;gap:5px;align-items:center}.dom-head{padding:11px 14px;color:var(--muted);font:10px var(--mono);border-bottom:1px solid var(--line-soft)}.dom-head span:not(:first-child){text-align:right}.dom-side{padding:2px 0;min-height:263px}.dom-row{position:relative;padding:3px 14px;font:11px/1.45 var(--mono);height:22px;overflow:hidden}.dom-row .book-fill{position:absolute;right:0;top:0;bottom:0;opacity:.11;z-index:0;transition:width .12s}.dom-row.ask .book-fill{background:var(--sell)}.dom-row.bid .book-fill{background:var(--buy)}.dom-row span:not(.book-fill){z-index:1;position:relative;text-align:right}.dom-row .book-price{text-align:left!important}.dom-row.ask .book-price{color:var(--sell)}.dom-row.bid .book-price{color:var(--buy)}.dom-row.loading span{color:var(--dim)}.dom-mid{display:flex;align-items:baseline;gap:9px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 14px;background:var(--panel2)}.dom-mid span{font:10px var(--mono);color:var(--muted);white-space:nowrap}.dom-mid strong{font:650 15px var(--mono);margin-left:auto}.dom-legend{border-top:1px solid var(--line-soft);padding:12px 14px;display:flex;align-items:center;justify-content:center;gap:8px;font:10px var(--mono);color:var(--muted)}.dot{width:7px;height:7px;border-radius:2px;display:inline-block}.dom-legend .dot:not(:first-child){margin-left:14px}.info-panel{padding-bottom:6px}.info-panel .panel-header{padding:14px 16px;min-height:52px}.info-icon{border:1px solid var(--muted);color:var(--muted);width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font:11px var(--mono)}.info-panel p{font-size:11px;line-height:1.7;color:var(--muted);padding:0 16px;margin:14px 0}.info-row{display:flex;justify-content:space-between;gap:8px;padding:9px 16px;font-size:10px;color:var(--muted);border-top:1px solid var(--line-soft)}.info-row strong{color:var(--text);font-weight:550;text-align:right}.footer{display:flex;justify-content:space-between;gap:10px;color:var(--dim);font:10px var(--mono);padding:17px 1px}.footer-muted{color:var(--dim)}.drawer-mask{position:fixed;inset:0;background:#000a;z-index:49}.settings-drawer{position:fixed;z-index:50;top:0;right:0;height:100dvh;width:min(100%,380px);background:var(--panel);border-left:1px solid var(--line);box-shadow:-15px 0 45px #0005;transform:translateX(105%);transition:transform .2s ease;display:flex;flex-direction:column}.settings-drawer.open{transform:none}.drawer-header{display:flex;align-items:flex-start;justify-content:space-between;padding:25px 24px;border-bottom:1px solid var(--line)}.drawer-header h2{margin:7px 0 0;font-size:20px}.icon-close{width:30px;height:30px;font-size:24px;border:1px solid var(--line);border-radius:6px;background:var(--panel2);color:var(--muted)}.drawer-scroll{padding:4px 24px 26px;overflow:auto}.control-group{padding:22px 0;border-bottom:1px solid var(--line)}.control-group>label{display:block;color:var(--text);font-weight:650;margin-bottom:15px}.theme-options{display:grid;grid-template-columns:1fr 1fr;gap:11px}.theme-option{display:flex;align-items:center;gap:8px;background:transparent;border:1px solid var(--line);border-radius:7px;padding:8px;color:var(--muted)}.theme-option.selected{border-color:var(--accent);color:var(--text)}.theme-thumb{width:31px;height:25px;border-radius:4px;border:1px solid #67778a66}.dark-swatch{background:linear-gradient(130deg,#141e2b 50%,#283c54 50%)}.light-swatch{background:linear-gradient(130deg,#e9eef6 50%,#bfc9d9 50%)}.color-input{display:flex;justify-content:space-between;align-items:center;padding:10px 0}.color-input>div{display:flex;flex-direction:column;gap:1px}.color-input small{color:var(--dim);font-size:10px}.color-input input[type=color]{border:1px solid var(--line);background:var(--bg);width:46px;height:32px;border-radius:5px;padding:3px;cursor:pointer}.control-group input[type=range]{width:100%;accent-color:var(--accent)}.range-label{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:6px}.range-label strong{color:var(--text)}.language-switch{display:flex;padding:3px;background:var(--bg);border:1px solid var(--line);border-radius:7px}.language-switch button{width:50%;padding:9px;border:0;border-radius:5px;background:transparent;color:var(--muted)}.language-switch button.selected{background:var(--panel2);color:var(--text)}.reset-button{width:100%;margin-top:26px;border:1px solid var(--line);color:var(--text);background:var(--panel2);border-radius:6px;padding:11px}.reset-button:hover{border-color:var(--accent)}.local-note{color:var(--muted);font-size:10px;line-height:1.6;text-align:center}.theme-light{color-scheme:light;--bg:#edf2f8;--panel:#ffffff;--panel2:#f2f6fc;--sidebar:#f9fbff;--line:#d7e0ed;--line-soft:#e7ecf4;--text:#1c2b3e;--muted:#60718b;--dim:#8fa1b5;--shadow:0 5px 22px #2538520b}.theme-light .heatmap-area{background:#e8eff9}.theme-light .canvas-empty{color:#526984}.theme-light .warning{background:#fff0f1}.theme-light .settings-drawer{box-shadow:-15px 0 45px #19334a2a}
+@media (min-width:1600px){.heatmap-area{height:480px}}@media (max-width:1260px){.header-left .workstation-label{display:none}.topbar{padding:0 16px}.dashboard{padding:15px 14px}.workspace{grid-template-columns:minmax(0,1fr) 285px}.panel-controls{gap:8px}.legend{display:none}.market-strip{gap:22px}.market-identity{min-width:220px}.stats-grid{gap:8px}.stat-card{padding:12px}}@media (max-width:930px){.workspace{grid-template-columns:1fr}.right-column{display:grid;grid-template-columns:1fr 1fr;align-items:start}.dom-side{min-height:263px}.market-strip{flex-wrap:wrap;gap:14px 30px}.market-identity{min-width:220px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.source-label{display:none}.heatmap-area{height:385px}}@media (max-width:640px){.app-shell{display:block}.sidebar{display:none}.topbar{height:59px;padding:0 12px}.logo-type{font-size:14px}.logo-sub{font-size:10px}.header-left,.header-right{gap:8px}.top-divider,.source-label{display:none}.settings-button{padding:8px}.settings-button span{display:none}.connection-pill{font-size:9px;padding:7px}.dashboard{padding:12px 9px 8px}.market-strip{padding:5px 3px 15px;gap:13px 22px}.market-identity{min-width:calc(100% - 12px)}.market-identity select{margin-left:auto;max-width:30px}.price-block{flex:1;min-width:140px}.market-mini{flex:1;min-width:110px}.market-mini.feed-meta{display:none}.stats-grid{gap:8px;margin-bottom:10px}.stat-card{padding:11px 10px}.stat-head{font-size:9px;letter-spacing:0}.stat-value{font-size:21px}.stat-footer{font-size:9px}.stat-footnote{font-size:9px}.workspace,.left-column{gap:10px}.panel-header{padding:12px;flex-wrap:wrap;min-height:68px}.panel-subtitle{font-size:10px}.panel-controls{width:100%;justify-content:flex-end}.heatmap-area{height:340px}.heatmap-bottom{font-size:9px;padding:8px}.right-column{grid-template-columns:1fr}.trade-table th,.trade-table td{padding:9px 7px;font-size:10px}.trade-table th:nth-child(4),.trade-table td:nth-child(4){display:none}.footer{font-size:8px;flex-wrap:wrap}.settings-drawer{width:min(100%,355px)}}
+</style>
+  
+</head>
+<body class="theme-dark">
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navigation">
+      <div class="brand-mark" aria-label="FLOW">F<span>·</span></div>
+      <div class="side-divider"></div>
+      <button class="side-btn active" title="Order Flow" aria-label="Order Flow"><svg viewBox="0 0 24 24"><path d="M3 15h5l3-8 4 12 3-7h3"/></svg></button>
+      <button id="sidebar-settings" class="side-btn" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a2 2 0 0 0 .4 2.2l-2.6 2.6A2 2 0 0 0 15 19.4l-1.1 1.7h-3.8L9 19.4a2 2 0 0 0-2.2.4l-2.6-2.6A2 2 0 0 0 4.6 15L3 13.9v-3.8L4.6 9A2 2 0 0 0 4.2 6.8l2.6-2.6A2 2 0 0 0 9 4.6L10.1 3h3.8L15 4.6a2 2 0 0 0 2.2-.4l2.6 2.6A2 2 0 0 0 19.4 9l1.7 1.1v3.8z"/></svg></button>
+      <div class="side-spacer"></div>
+      <div class="side-version">v1.0</div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="header-left">
+          <div class="logo-type">FLOW<span class="logo-slash">/</span><span class="logo-sub">TERMINAL</span></div>
+          <div class="top-divider"></div>
+          <span class="workstation-label" data-i18n="workstation">Bảng điều khiển Order Flow</span>
+        </div>
+        <div class="header-right">
+          <span class="source-label">BINANCE SPOT <span class="source-separator">/</span> L2 · TOP 20</span>
+          <span id="connection-pill" class="connection-pill offline"><span class="status-dot"></span><span id="connection-text">ĐANG KẾT NỐI</span></span>
+          <button id="lang-btn" class="header-button lang-button" aria-label="Switch language">EN</button>
+          <button id="settings-btn" class="header-button settings-button"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg><span data-i18n="settings">Tuỳ chỉnh</span></button>
+        </div>
+      </header>
+
+      <div id="warning" class="warning" role="status" hidden><span>!</span><span id="warning-message"></span><button id="retry-btn" data-i18n="retry">Thử lại</button></div>
+
+      <main class="dashboard">
+        <div class="market-strip">
+          <div class="market-identity">
+            <span class="coin-icon" id="coin-icon">₿</span>
+            <div><div class="market-name" id="market-name">Bitcoin <span class="market-sub">/ Tether</span></div><div class="market-pair"><span id="pair-text">BTC / USDT</span><span class="spot-tag">SPOT</span></div></div>
+            <select id="symbol-select" aria-label="Market symbol"><option value="btcusdt">BTC / USDT</option><option value="ethusdt">ETH / USDT</option></select>
+          </div>
+          <div class="price-block"><div class="eyebrow" data-i18n="lastPrice">GIÁ KHỚP GẦN NHẤT</div><div class="price-value" id="last-price">—</div></div>
+          <div class="market-mini"><div class="eyebrow" data-i18n="spread">CHÊNH LỆCH BID/ASK</div><div class="mini-value" id="spread">—</div></div>
+          <div class="market-mini"><div class="eyebrow" data-i18n="midPrice">GIÁ GIỮA</div><div class="mini-value" id="mid-price">—</div></div>
+          <div class="market-mini feed-meta"><div class="eyebrow" data-i18n="feedStatus">DỮ LIỆU GẦN NHẤT</div><div class="mini-value" id="data-age">—</div></div>
+        </div>
+
+        <div class="stats-grid">
+          <section class="stat-card"><div class="stat-head"><span data-i18n="imbalance">MẤT CÂN BẰNG SỔ LỆNH</span><span class="stat-badge">L2</span></div><div class="stat-value" id="imbalance-value">—</div><div class="splitbar"><span id="split-buy"></span><span id="split-sell"></span></div><div class="stat-footer"><span data-i18n="bidLiquidity">Bid liquidity</span><span id="bid-share">—</span><span data-i18n="askLiquidity">Ask liquidity</span><span id="ask-share">—</span></div></section>
+          <section class="stat-card"><div class="stat-head"><span data-i18n="buyVolume">MUA CHỦ ĐỘNG · 60 GIÂY</span><span class="stat-badge">TAPE</span></div><div class="stat-value buy" id="buy-volume">—</div><div class="stat-footnote" data-i18n="tradeNotional">Giá trị giao dịch đã khớp (USDT)</div></section>
+          <section class="stat-card"><div class="stat-head"><span data-i18n="sellVolume">BÁN CHỦ ĐỘNG · 60 GIÂY</span><span class="stat-badge">TAPE</span></div><div class="stat-value sell" id="sell-volume">—</div><div class="stat-footnote" data-i18n="tradeNotional">Giá trị giao dịch đã khớp (USDT)</div></section>
+          <section class="stat-card"><div class="stat-head"><span data-i18n="delta">DELTA KHỐI LƯỢNG · 60 GIÂY</span><span class="stat-badge">CVD</span></div><div class="stat-value" id="delta-value">—</div><div class="stat-footnote" data-i18n="deltaUnit">Khối lượng mua chủ động − bán chủ động</div></section>
+        </div>
+
+        <div class="workspace">
+          <div class="left-column">
+            <section class="panel heatmap-panel">
+              <div class="panel-header"><div class="panel-heading"><span class="panel-title" data-i18n="heatmapTitle">Bản đồ nhiệt thanh khoản</span><span class="panel-subtitle" data-i18n="heatmapSubtitle">Sổ lệnh theo thời gian · 20 mức giá mỗi bên</span></div>
+                <div class="panel-controls"><span class="legend"><i class="legend-color liq"></i><span data-i18n="liquidity">Thanh khoản chờ</span></span><span class="legend"><i class="legend-color trades"></i><span data-i18n="executions">Giao dịch khớp</span></span><div class="segments" role="group" aria-label="History window"><button data-window="30" class="selected">30s</button><button data-window="60">1m</button><button data-window="180">3m</button></div></div>
+              </div>
+              <div class="heatmap-area"><canvas id="heatmap-canvas" role="img" aria-label="Liquidity heatmap"></canvas><div id="heatmap-empty" class="canvas-empty"><div class="empty-spinner"></div><strong data-i18n="waitingData">Đang chờ dữ liệu trực tiếp...</strong><small data-i18n="waitingHint">Biểu đồ chỉ hiển thị khi nhận được dữ liệu thật từ Binance.</small></div></div>
+              <div class="heatmap-bottom"><span><span class="dot-live"></span><span data-i18n="bookTop">TOP 20 · dữ liệu từ Binance</span></span><span id="chart-meta">—</span></div>
+            </section>
+
+            <section class="panel tape-panel"><div class="panel-header compact"><div class="panel-heading"><span class="panel-title" data-i18n="tradesTitle">Giao dịch vừa khớp</span><span class="panel-subtitle" data-i18n="tradesSubtitle">AggTrade trực tiếp · Giá trị USDT</span></div><div class="tape-counter" id="trade-count">0 TRADES</div></div><div class="table-wrap"><table class="trade-table"><thead><tr><th data-i18n="time">THỜI GIAN</th><th data-i18n="side">PHÍA CHỦ ĐỘNG</th><th data-i18n="price">GIÁ (USDT)</th><th data-i18n="quantity">KHỐI LƯỢNG</th><th data-i18n="value">GIÁ TRỊ (USDT)</th></tr></thead><tbody id="trades-body"><tr class="empty-row"><td colspan="5" data-i18n="waitingTrades">Đang chờ giao dịch thực...</td></tr></tbody></table></div></section>
+          </div>
+          <div class="right-column">
+            <section class="panel dom-panel"><div class="panel-header compact"><div class="panel-heading"><span class="panel-title" data-i18n="domTitle">Sổ lệnh thị trường</span><span class="panel-subtitle" data-i18n="domSubtitle">Độ sâu thị trường · Market Depth</span></div><span class="book-level">20 × 2</span></div>
+              <div class="dom-head"><span data-i18n="price">GIÁ (USDT)</span><span data-i18n="quantity">KHỐI LƯỢNG</span><span data-i18n="total">TỔNG</span></div>
+              <div class="dom-side" id="asks-book"></div>
+              <div class="dom-mid"><span data-i18n="midPrice">GIÁ GIỮA</span><strong id="dom-middle">—</strong><span id="dom-spread">—</span></div>
+              <div class="dom-side" id="bids-book"></div>
+              <div class="dom-legend"><span class="dot" style="background:var(--sell)"></span><span data-i18n="sellers">Lệnh bán</span><span class="dot" style="background:var(--buy)"></span><span data-i18n="buyers">Lệnh mua</span></div>
+            </section>
+            <section class="panel info-panel"><div class="panel-header compact"><span class="panel-title" data-i18n="dataIntegrity">Minh bạch dữ liệu</span><span class="info-icon">i</span></div><p data-i18n="dataNote">Dữ liệu Level 2 công khai: 20 mức giá bid/ask mỗi bên. Không có thông tin từng lệnh Level 3, không có dữ liệu đặt lệnh ẩn.</p><div class="info-row"><span data-i18n="source">Nguồn</span><strong>Binance Spot WebSocket</strong></div><div class="info-row"><span data-i18n="mode">Chế độ</span><strong data-i18n="readOnly">Chỉ quan sát · không đặt lệnh</strong></div><div class="info-row"><span data-i18n="key">API Key</span><strong data-i18n="notNeeded">Không cần</strong></div></section>
+          </div>
+        </div>
+        <footer class="footer"><span>FLOW TERMINAL <span class="footer-muted">/ RESEARCH WORKSTATION</span></span><span data-i18n="footnote">Công cụ phân tích cá nhân · Không phải tín hiệu giao dịch</span></footer>
+      </main>
+    </div>
+  </div>
+
+  <div id="drawer-mask" class="drawer-mask" hidden></div>
+  <aside id="settings-drawer" class="settings-drawer" role="dialog" aria-modal="true" aria-labelledby="settings-title" aria-hidden="true">
+    <div class="drawer-header"><div><div class="eyebrow">WORKSPACE / APPEARANCE</div><h2 id="settings-title" data-i18n="appearance">Tuỳ chỉnh giao diện</h2></div><button id="close-settings" class="icon-close" aria-label="Close settings">×</button></div>
+    <div class="drawer-scroll"><div class="control-group"><label data-i18n="theme">Chủ đề giao diện</label><div class="theme-options"><button id="theme-dark" class="theme-option selected"><span class="theme-thumb dark-swatch"></span><span data-i18n="darkTheme">Dark Pro</span></button><button id="theme-light" class="theme-option"><span class="theme-thumb light-swatch"></span><span data-i18n="lightTheme">Light</span></button></div></div>
+      <div class="control-group"><label data-i18n="colors">Màu sắc biểu đồ</label><div class="color-input"><div><span data-i18n="buyColor">Màu bên mua</span><small>Bid / Buy</small></div><input id="color-buy" type="color" value="#24d6a0" aria-label="Buy colour"></div><div class="color-input"><div><span data-i18n="sellColor">Màu bên bán</span><small>Ask / Sell</small></div><input id="color-sell" type="color" value="#ff647b" aria-label="Sell colour"></div><div class="color-input"><div><span data-i18n="accentColor">Màu nhấn</span><small>Accent</small></div><input id="color-accent" type="color" value="#7ba5ff" aria-label="Accent colour"></div><div class="color-input"><div><span data-i18n="heatColor">Màu heatmap</span><small>Liquidity</small></div><input id="color-heat" type="color" value="#f6a84b" aria-label="Heatmap colour"></div></div>
+      <div class="control-group"><label for="heat-opacity" data-i18n="heatDensity">Cường độ heatmap</label><input id="heat-opacity" type="range" min="0.2" max="1.8" step="0.1" value="1"><div class="range-label"><span data-i18n="dim">Nhẹ</span><strong id="heat-level">100%</strong><span data-i18n="bright">Rõ</span></div></div>
+      <div class="control-group"><label data-i18n="language">Ngôn ngữ / Language</label><div class="language-switch"><button id="drawer-vi" class="selected">Tiếng Việt</button><button id="drawer-en">English</button></div></div>
+      <button id="reset-settings" class="reset-button" data-i18n="reset">Khôi phục màu mặc định</button><p class="local-note" data-i18n="settingsSaved">Tuỳ chỉnh chỉ lưu trong trình duyệt thiết bị của bạn.</p>
+    </div>
+  </aside>
+<script>/* FLOW Terminal — real Binance Spot market data, no API keys, no simulated prices. */
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const DEFAULTS = Object.freeze({language:'vi', theme:'dark', buy:'#24d6a0',sell:'#ff647b',accent:'#7ba5ff',heat:'#f6a84b',heatOpacity:1,windowSec:60});
+  const I18N = {
+    vi: {workstation:'Bảng điều khiển Order Flow', settings:'Tuỳ chỉnh',retry:'Thử lại',lastPrice:'GIÁ KHỚP GẦN NHẤT',spread:'CHÊNH LỆCH BID/ASK',midPrice:'GIÁ GIỮA',feedStatus:'DỮ LIỆU GẦN NHẤT',imbalance:'MẤT CÂN BẰNG SỔ LỆNH',bidLiquidity:'Bid',askLiquidity:'Ask',buyVolume:'MUA CHỦ ĐỘNG · 60 GIÂY',sellVolume:'BÁN CHỦ ĐỘNG · 60 GIÂY',tradeNotional:'Giá trị giao dịch đã khớp (USDT)',delta:'DELTA KHỐI LƯỢNG · 60 GIÂY',deltaUnit:'Khối lượng mua chủ động − bán chủ động',heatmapTitle:'Bản đồ nhiệt thanh khoản',heatmapSubtitle:'Sổ lệnh theo thời gian · 20 mức giá mỗi bên',liquidity:'Thanh khoản chờ',executions:'Giao dịch khớp',waitingData:'Đang chờ dữ liệu trực tiếp...',waitingHint:'Biểu đồ chỉ hiển thị khi nhận được dữ liệu thật từ Binance.',bookTop:'TOP 20 · dữ liệu từ Binance',tradesTitle:'Giao dịch vừa khớp',tradesSubtitle:'AggTrade trực tiếp · Giá trị USDT',time:'THỜI GIAN',side:'PHÍA CHỦ ĐỘNG',price:'GIÁ (USDT)',quantity:'KHỐI LƯỢNG',value:'GIÁ TRỊ (USDT)',waitingTrades:'Đang chờ giao dịch thực...',domTitle:'Sổ lệnh thị trường',domSubtitle:'Độ sâu thị trường · Market Depth',total:'TỔNG',sellers:'Lệnh bán',buyers:'Lệnh mua',dataIntegrity:'Minh bạch dữ liệu',dataNote:'Dữ liệu Level 2 công khai: chỉ 20 mức giá bid/ask mỗi bên. Không có thông tin từng lệnh Level 3, không có dữ liệu đặt lệnh ẩn.',source:'Nguồn',mode:'Chế độ',readOnly:'Chỉ quan sát · không đặt lệnh',key:'API Key',notNeeded:'Không cần',footnote:'Công cụ phân tích cá nhân · Không phải tín hiệu giao dịch',appearance:'Tuỳ chỉnh giao diện',theme:'Chủ đề giao diện',darkTheme:'Dark Pro',lightTheme:'Light',colors:'Màu sắc biểu đồ',buyColor:'Màu bên mua',sellColor:'Màu bên bán',accentColor:'Màu nhấn',heatColor:'Màu heatmap',heatDensity:'Cường độ heatmap',dim:'Nhẹ',bright:'Rõ',language:'Ngôn ngữ / Language',reset:'Khôi phục màu mặc định',settingsSaved:'Tuỳ chỉnh chỉ lưu trong trình duyệt thiết bị của bạn.',connecting:'ĐANG KẾT NỐI',live:'ĐANG TRỰC TIẾP',offline:'MẤT KẾT NỐI',warning:'Không kết nối được dữ liệu Binance. Có thể mạng hoặc khu vực đang chặn luồng dữ liệu. Không hiển thị dữ liệu giả.',noTrades:'Chưa có giao dịch',buySide:'MUA',sellSide:'BÁN',ageSec:'giây trước',justNow:'vừa xong',chartSamples:'khung dữ liệu',trades:'GIAO DỊCH',emptyRow:'—'},
+    en: {workstation:'Order Flow Workstation',settings:'Appearance',retry:'Retry',lastPrice:'LAST TRADED PRICE',spread:'BID/ASK SPREAD',midPrice:'MID PRICE',feedStatus:'LAST MARKET UPDATE',imbalance:'ORDER BOOK IMBALANCE',bidLiquidity:'Bid',askLiquidity:'Ask',buyVolume:'AGGRESSIVE BUY · 60 SEC',sellVolume:'AGGRESSIVE SELL · 60 SEC',tradeNotional:'Executed notional (USDT)',delta:'VOLUME DELTA · 60 SEC',deltaUnit:'Aggressive buy volume − sell volume',heatmapTitle:'Liquidity Heatmap',heatmapSubtitle:'Book over time · 20 levels per side',liquidity:'Resting liquidity',executions:'Executions',waitingData:'Waiting for live market data...',waitingHint:'Charts only appear when real Binance data is received.',bookTop:'TOP 20 · sourced from Binance',tradesTitle:'Recent Executions',tradesSubtitle:'Live aggregated trades · USDT notional',time:'TIME',side:'AGGRESSOR',price:'PRICE (USDT)',quantity:'QUANTITY',value:'NOTIONAL (USDT)',waitingTrades:'Waiting for live executions...',domTitle:'Order Book',domSubtitle:'Depth of Market · Market Depth',total:'TOTAL',sellers:'Sell limits',buyers:'Buy limits',dataIntegrity:'Data transparency',dataNote:'Public Level 2 data: only 20 bid/ask price levels per side. Not order-by-order Level 3 data and not hidden orders.',source:'Source',mode:'Mode',readOnly:'Read-only · no order entry',key:'API Key',notNeeded:'Not required',footnote:'Personal market research · Not a trading signal',appearance:'Customise workspace',theme:'Appearance theme',darkTheme:'Dark Pro',lightTheme:'Light',colors:'Chart colours',buyColor:'Buy side colour',sellColor:'Sell side colour',accentColor:'Accent colour',heatColor:'Heatmap colour',heatDensity:'Heatmap intensity',dim:'Dim',bright:'Bright',language:'Language / Ngôn ngữ',reset:'Reset colours to default',settingsSaved:'Settings are saved only in this device’s browser.',connecting:'CONNECTING',live:'LIVE DATA',offline:'DISCONNECTED',warning:'Unable to connect to Binance market data. Your network or region may block the feed. No synthetic data is shown.',noTrades:'No trades yet',buySide:'BUY',sellSide:'SELL',ageSec:'sec ago',justNow:'just now',chartSamples:'snapshots',trades:'TRADES',emptyRow:'—'}
+  };
+  let cfg={...DEFAULTS};
+  try{cfg={...cfg,...JSON.parse(localStorage.getItem('flow-terminal-preferences')||'{}')}}catch(_e){}
+  let socket=null,connectToken=0,endpointIndex=0,reconnectTimeout=null,watchdogTimeout=null,connection='connecting';
+  let symbol='btcusdt',bids=[],asks=[],lastPrice=null,lastDepthAt=0,prevPrice=null;
+  let bookHistory=[],executionHistory=[],recentTrades=[],flowBuckets=new Map(),tradeCounter=0,seenTrade=false;
+  let lastBookHistoryAt=0,renderNeeded=true,lastPaintAt=0,drawInitialized=false;
+  const ENDPOINTS=['wss://data-stream.binance.vision/stream?streams=', 'wss://stream.binance.com:9443/stream?streams='];
+  const shortNum = n => n >= 1000000 ? (n/1000000).toFixed(2)+'M' : n>=1000 ? (n/1000).toFixed(2)+'K' : n.toLocaleString('en-US',{maximumFractionDigits:2});
+  const fmtPrice = n => Number.isFinite(n) ? n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}) : '—';
+  const fmtQty = n => Number.isFinite(n) ? n.toLocaleString('en-US',{minimumFractionDigits:4,maximumFractionDigits:5}) : '—';
+  const t = key => (I18N[cfg.language]||I18N.vi)[key]||key;
+  const css = name => getComputedStyle(document.body).getPropertyValue('--'+name).trim();
+  const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const save=()=>{try{localStorage.setItem('flow-terminal-preferences',JSON.stringify(cfg))}catch(_e){}};
+  function applySettings(){
+    document.body.classList.toggle('theme-light',cfg.theme==='light');document.body.classList.toggle('theme-dark',cfg.theme!=='light');
+    [['buy',cfg.buy],['sell',cfg.sell],['accent',cfg.accent],['heat',cfg.heat]].forEach(([k,v])=>document.documentElement.style.setProperty('--'+k,v));
+    ['buy','sell','accent','heat'].forEach(k=>{const node=$('color-'+k);if(node) node.value=cfg[k]});
+    $('heat-opacity').value=cfg.heatOpacity;$('heat-level').textContent=Math.round(cfg.heatOpacity*100)+'%';
+    $('theme-dark').classList.toggle('selected',cfg.theme==='dark');$('theme-light').classList.toggle('selected',cfg.theme==='light');
+    $('drawer-vi').classList.toggle('selected',cfg.language==='vi');$('drawer-en').classList.toggle('selected',cfg.language==='en');
+    $('lang-btn').textContent=cfg.language==='vi'?'EN':'VI';document.documentElement.lang=cfg.language;
+    document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(I18N[cfg.language][key])el.textContent=t(key)});
+    document.querySelectorAll('[data-window]').forEach(el=>el.classList.toggle('selected',Number(el.dataset.window)===cfg.windowSec));
+    $('connection-text').textContent=t(connection);updateWarning();renderNeeded=true;save();
+  }
+  function setLanguage(lang){cfg.language=lang;applySettings();renderTrades();setConnection(connection)}
+  function openSettings(){$('drawer-mask').hidden=false;$('settings-drawer').classList.add('open');$('settings-drawer').setAttribute('aria-hidden','false');$('close-settings').focus()}
+  function closeSettings(){$('drawer-mask').hidden=true;$('settings-drawer').classList.remove('open');$('settings-drawer').setAttribute('aria-hidden','true');$('settings-btn').focus()}
+  function setConnection(next){connection=next;$('connection-pill').className='connection-pill '+next;$('connection-text').textContent=t(next);updateWarning()}
+  function updateWarning(){const failed=connection==='offline';$('warning').hidden=!failed;$('warning-message').textContent=t('warning')}
+  function resetMarket(){bids=[];asks=[];lastPrice=null;prevPrice=null;lastDepthAt=0;bookHistory=[];executionHistory=[];recentTrades=[];flowBuckets.clear();tradeCounter=0;seenTrade=false;lastBookHistoryAt=0;
+    ['last-price','spread','mid-price','data-age','imbalance-value','buy-volume','sell-volume','delta-value','bid-share','ask-share','dom-middle','dom-spread'].forEach(id=>$(id).textContent='—');$('split-buy').style.width='50%';$('split-sell').style.width='50%';$('heatmap-empty').hidden=false;renderBook();renderTrades();renderNeeded=true;}
+  function connect(){
+    clearTimeout(reconnectTimeout);clearTimeout(watchdogTimeout);const token=++connectToken;let gotDepth=false;
+    if(socket){const old=socket;socket=null;old.onopen=old.onmessage=old.onerror=old.onclose=null;try{old.close(1000,'switch')}catch(_e){}}
+    setConnection('connecting');
+    const suffix=`${symbol}@depth20@100ms/${symbol}@aggTrade`;
+    let ws;try{ws=new WebSocket(ENDPOINTS[endpointIndex]+suffix)}catch(_e){scheduleFallback(token);return}
+    socket=ws;
+    watchdogTimeout=setTimeout(()=>{if(token===connectToken && !gotDepth){try{ws.close()}catch(_e){}scheduleFallback(token)}},9500);
+    ws.onopen=()=>{};
+    ws.onmessage=e=>{
+      if(token!==connectToken)return;
+      let outer;try{outer=JSON.parse(e.data)}catch(_e){return}
+      const payload=outer.data||outer;const stream=String(outer.stream||payload.e||'');
+      if(stream.includes('depth20') || (Array.isArray(payload.bids) && Array.isArray(payload.asks))){
+        const nb=normalizeSide(payload.bids),na=normalizeSide(payload.asks);
+        if(!nb.length||!na.length)return;
+        const firstDepth=!gotDepth;gotDepth=true;
+        bids=nb.sort((a,b)=>b.p-a.p).slice(0,20);asks=na.sort((a,b)=>a.p-b.p).slice(0,20);lastDepthAt=Date.now();
+        if(firstDepth)clearTimeout(watchdogTimeout);
+        setConnection('live');$('heatmap-empty').hidden=true;
+        if(lastDepthAt-lastBookHistoryAt>=320){bookHistory.push({time:lastDepthAt,bids:bids.map(x=>({...x})),asks:asks.map(x=>({...x}))});if(bookHistory.length>700)bookHistory.shift();lastBookHistoryAt=lastDepthAt;}
+        renderNeeded=true;
+      } else if(stream.includes('aggTrade') || payload.e==='aggTrade'){
+        const p=Number(payload.p),q=Number(payload.q),stamp=Number(payload.T||Date.now()),sell=payload.m===true;
+        if(!Number.isFinite(p)||!Number.isFinite(q)||p<=0||q<=0)return;
+        prevPrice=lastPrice;lastPrice=p;seenTrade=true;tradeCounter++;
+        const trade={time:stamp,p,q,sell,n:p*q};recentTrades.unshift(trade);if(recentTrades.length>32)recentTrades.length=32;
+        const sec=Math.floor(stamp/1000),entry=flowBuckets.get(sec)||{buyQ:0,sellQ:0,buyN:0,sellN:0};
+        if(sell){entry.sellQ+=q;entry.sellN+=p*q}else{entry.buyQ+=q;entry.buyN+=p*q}flowBuckets.set(sec,entry);
+        if(trade.n>=1500 || tradeCounter%5===0){executionHistory.push(trade);if(executionHistory.length>3000)executionHistory.splice(0,executionHistory.length-3000)}
+        renderNeeded=true;
+      }
+    };
+    ws.onerror=()=>{};
+    ws.onclose=()=>{if(token!==connectToken)return;clearTimeout(watchdogTimeout);scheduleFallback(token)};
+  }
+  function scheduleFallback(token){
+    if(token!==connectToken)return;
+    clearTimeout(watchdogTimeout);clearTimeout(reconnectTimeout);if(socket){socket.onclose=null;try{socket.close()}catch(_e){}}socket=null;
+    setConnection('offline');endpointIndex=(endpointIndex+1)%ENDPOINTS.length;
+    reconnectTimeout=setTimeout(()=>{if(token===connectToken)connect()},endpointIndex===0?6500:2400);
+  }
+  const normalizeSide = levels => levels.filter(x=>Array.isArray(x)&&x.length>=2).map(([p,q])=>({p:Number(p),q:Number(q)})).filter(x=>Number.isFinite(x.p)&&Number.isFinite(x.q)&&x.p>0&&x.q>0);
+  function renderBook(){
+    if(!bids.length||!asks.length){const skeleton=Array.from({length:12},()=>'<div class="dom-row loading"><span>—</span><span>—</span><span>—</span></div>').join('');$('asks-book').innerHTML=skeleton;$('bids-book').innerHTML=skeleton;return}
+    const maxQ=Math.max(...bids.map(x=>x.q),...asks.map(x=>x.q),.000001);
+    function rows(list,isAsk){let cumulative=0;const ordered=list.slice(0,12).map(x=>({...x,total:(cumulative+=x.q)}));if(isAsk)ordered.reverse();return ordered.map(o=>`<div class="dom-row ${isAsk?'ask':'bid'}"><span class="book-fill" style="width:${Math.max(1,o.q/maxQ*100).toFixed(1)}%"></span><span class="book-price">${fmtPrice(o.p)}</span><span>${fmtQty(o.q)}</span><span>${fmtQty(o.total)}</span></div>`).join('')}
+    $('asks-book').innerHTML=rows(asks,true);$('bids-book').innerHTML=rows(bids,false);
+    const mid=(bids[0].p+asks[0].p)/2;$('dom-middle').textContent=fmtPrice(mid);$('dom-spread').textContent=fmtPrice(asks[0].p-bids[0].p);
+  }
+  function renderTrades(){
+    const body=$('trades-body');if(!recentTrades.length){body.innerHTML=`<tr class="empty-row"><td colspan="5">${esc(t('waitingTrades'))}</td></tr>`;return}
+    body.innerHTML=recentTrades.slice(0,19).map(x=>`<tr><td>${new Date(x.time).toLocaleTimeString(cfg.language==='vi'?'vi-VN':'en-GB',{hour12:false})}</td><td class="side-cell ${x.sell?'sell':'buy'}">${t(x.sell?'sellSide':'buySide')}</td><td>${fmtPrice(x.p)}</td><td>${fmtQty(x.q)}</td><td>${shortNum(x.n)}</td></tr>`).join('');
+    $('trade-count').textContent=tradeCounter.toLocaleString('en-US')+' '+t('trades');
+  }
+  function renderStats(){
+    if(!bids.length||!asks.length)return;
+    const bidQ=bids.reduce((s,x)=>s+x.q,0),askQ=asks.reduce((s,x)=>s+x.q,0),imbalance=100*bidQ/(bidQ+askQ);
+    $('imbalance-value').textContent=imbalance.toFixed(1)+'%';$('imbalance-value').style.color=imbalance>=50?css('buy'):css('sell');
+    $('bid-share').textContent=imbalance.toFixed(1)+'%';$('ask-share').textContent=(100-imbalance).toFixed(1)+'%';
+    $('split-buy').style.width=imbalance.toFixed(2)+'%';$('split-sell').style.width=(100-imbalance).toFixed(2)+'%';
+    const mid=(bids[0].p+asks[0].p)/2;
+    $('mid-price').textContent=fmtPrice(mid);$('spread').textContent=fmtPrice(asks[0].p-bids[0].p)+' USDT';
+    if(lastPrice!==null){$('last-price').textContent=fmtPrice(lastPrice);$('last-price').style.color=prevPrice===null?css('text'):lastPrice>prevPrice?css('buy'):lastPrice<prevPrice?css('sell'):css('text')}
+    const boundary=Math.floor((Date.now()-60000)/1000);let bq=0,sq=0,bn=0,sn=0;
+    for(const [sec,b] of flowBuckets){if(sec<boundary){flowBuckets.delete(sec);continue}bq+=b.buyQ;sq+=b.sellQ;bn+=b.buyN;sn+=b.sellN}
+    if(seenTrade){$('buy-volume').textContent=shortNum(bn);$('sell-volume').textContent=shortNum(sn);$('delta-value').textContent=(bq-sq>0?'+':'')+fmtQty(bq-sq)+' '+symbol.replace('usdt','').toUpperCase();$('delta-value').style.color=bq>=sq?css('buy'):css('sell')}
+  }
+  const c=$('heatmap-canvas'),ctx=c.getContext('2d',{alpha:false});
+  function rgba(hex,alpha){const m=/^#([0-9a-f]{6})$/i.exec(hex);if(!m)return `rgba(255,170,50,${alpha})`;const v=m[1];return `rgba(${parseInt(v.slice(0,2),16)},${parseInt(v.slice(2,4),16)},${parseInt(v.slice(4,6),16)},${alpha})`}
+  function draw(){
+    if(!ctx)return;
+    const rect=c.getBoundingClientRect(),w=rect.width,h=rect.height;if(!w||!h)return;
+    const dpr=Math.min(2,window.devicePixelRatio||1),pw=Math.round(w*dpr),ph=Math.round(h*dpr);
+    if(c.width!==pw||c.height!==ph){c.width=pw;c.height=ph}ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.fillStyle=css('bg');ctx.fillRect(0,0,w,h);
+    const plot={l:14,t:16,r:w-77,b:h-29};if(plot.r<=plot.l+30)return;
+    const phh=plot.b-plot.t, pww=plot.r-plot.l,now=Date.now(),start=now-cfg.windowSec*1000;
+    ctx.font='10px ui-monospace, Menlo, Consolas, monospace';ctx.lineWidth=1;
+    // Faint time grid; the time axis is true elapsed time, not arbitrary columns.
+    const ticks=cfg.windowSec<=30?5:cfg.windowSec<=60?10:30;
+    for(let s=0;s<=cfg.windowSec;s+=ticks){const x=plot.r-s/cfg.windowSec*pww;ctx.strokeStyle=css('line-soft');ctx.beginPath();ctx.moveTo(x,plot.t);ctx.lineTo(x,plot.b);ctx.stroke();ctx.fillStyle=css('muted');const label=s===0?'NOW':'-'+s+'s';ctx.fillText(label,Math.max(plot.l,x-15),h-10)}
+    if(!bookHistory.length){drawInitialized=true;return}
+    const mostRecent=bookHistory[bookHistory.length-1];
+    const all=[...mostRecent.bids,...mostRecent.asks];let bottom=Math.min(...all.map(x=>x.p)),top=Math.max(...all.map(x=>x.p));
+    const span=Math.max(top-bottom,mostRecent.asks[0].p*.000005);
+    bottom-=span*.12;top+=span*.12;
+    function y(p){return plot.t+(top-p)/(top-bottom)*phh}
+    for(let i=0;i<=6;i++){const yy=plot.t+phh*i/6;ctx.strokeStyle=css('line-soft');ctx.beginPath();ctx.moveTo(plot.l,yy);ctx.lineTo(plot.r,yy);ctx.stroke();ctx.fillStyle=css('muted');ctx.fillText(fmtPrice(top-(top-bottom)*i/6),plot.r+5,yy+3)}
+    const active=bookHistory.filter(x=>x.time>=start);if(!active.length){drawInitialized=true;return}
+    let maxQ=0;for(const snap of active.slice(-450)){for(const z of snap.bids)maxQ=Math.max(maxQ,z.q);for(const z of snap.asks)maxQ=Math.max(maxQ,z.q)}maxQ=Math.max(1e-9,maxQ);
+    const width=Math.max(2,pww/Math.max(1,cfg.windowSec*2.5));
+    for(const snap of active){const x=plot.r-(now-snap.time)/(cfg.windowSec*1000)*pww;if(x<plot.l||x>plot.r)continue;
+      for(const level of snap.bids.concat(snap.asks)){
+        const yy=y(level.p);if(yy<plot.t||yy>plot.b)continue;
+        const intensity=Math.min(1,Math.sqrt(level.q/maxQ));const alpha=Math.min(.93,(.07+intensity*.78)*cfg.heatOpacity);
+        ctx.fillStyle=rgba(cfg.heat,alpha);ctx.fillRect(x,Math.max(plot.t,yy-2.7),width,5.4);
+      }
+    }
+    for(const trade of executionHistory){if(trade.time<start)continue;const x=plot.r-(now-trade.time)/(cfg.windowSec*1000)*pww,yy=y(trade.p);if(x<plot.l||x>plot.r||yy<plot.t||yy>plot.b)continue;
+      const r=Math.max(1.8,Math.min(10,Math.sqrt(trade.n/5000)*2.8));ctx.fillStyle=rgba(trade.sell?cfg.sell:cfg.buy,.74);ctx.beginPath();ctx.arc(x,yy,r,0,Math.PI*2);ctx.fill();
+    }
+    const mid=(mostRecent.bids[0].p+mostRecent.asks[0].p)/2,midY=y(mid);
+    if(midY>plot.t&&midY<plot.b){ctx.strokeStyle=rgba(cfg.accent,.65);ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(plot.l,midY);ctx.lineTo(plot.r,midY);ctx.stroke();ctx.setLineDash([])}
+    $('chart-meta').textContent=active.length.toLocaleString('en-US')+' '+t('chartSamples');drawInitialized=true;
+  }
+  function frame(ts){if(renderNeeded && ts-lastPaintAt>=190){renderBook();renderTrades();renderStats();draw();renderNeeded=false;lastPaintAt=ts}requestAnimationFrame(frame)}
+  function wire(){
+    $('settings-btn').addEventListener('click',openSettings);$('sidebar-settings').addEventListener('click',openSettings);$('close-settings').addEventListener('click',closeSettings);$('drawer-mask').addEventListener('click',closeSettings);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('settings-drawer').classList.contains('open'))closeSettings()});
+    $('lang-btn').addEventListener('click',()=>setLanguage(cfg.language==='vi'?'en':'vi'));
+    $('drawer-vi').addEventListener('click',()=>setLanguage('vi'));$('drawer-en').addEventListener('click',()=>setLanguage('en'));
+    $('theme-dark').addEventListener('click',()=>{cfg.theme='dark';applySettings()});$('theme-light').addEventListener('click',()=>{cfg.theme='light';applySettings()});
+    ['buy','sell','accent','heat'].forEach(k=>$('color-'+k).addEventListener('input',e=>{cfg[k]=e.target.value;applySettings()}));
+    $('heat-opacity').addEventListener('input',e=>{cfg.heatOpacity=Number(e.target.value);applySettings()});
+    $('reset-settings').addEventListener('click',()=>{Object.assign(cfg,{buy:DEFAULTS.buy,sell:DEFAULTS.sell,accent:DEFAULTS.accent,heat:DEFAULTS.heat,heatOpacity:1});applySettings()});
+    document.querySelectorAll('[data-window]').forEach(node=>node.addEventListener('click',()=>{cfg.windowSec=Number(node.dataset.window);applySettings()}));
+    $('symbol-select').addEventListener('change',e=>{symbol=e.target.value;endpointIndex=0;resetMarket();if(symbol==='ethusdt'){$('coin-icon').textContent='Ξ';$('coin-icon').style.cssText='color:#a9b6e6;background:#7886cf25;border-color:#7886cf50';$('market-name').innerHTML='Ethereum <span class="market-sub">/ Tether</span>';$('pair-text').textContent='ETH / USDT'}else{$('coin-icon').textContent='₿';$('coin-icon').style.cssText='';$('market-name').innerHTML='Bitcoin <span class="market-sub">/ Tether</span>';$('pair-text').textContent='BTC / USDT'}connect()});
+    $('retry-btn').addEventListener('click',()=>{endpointIndex=(endpointIndex+1)%ENDPOINTS.length;connect()});
+    window.addEventListener('resize',()=>{renderNeeded=true});
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderNeeded=true});
+    if(window.ResizeObserver)new ResizeObserver(()=>{renderNeeded=true}).observe(c);
+    setInterval(()=>{if(lastDepthAt){const age=Math.round((Date.now()-lastDepthAt)/1000);$('data-age').textContent=age===0?t('justNow'):age+' '+t('ageSec');if(age>12 && connection==='live') {++connectToken; if(socket){try{socket.close()}catch(_e){}}socket=null;setConnection('offline');endpointIndex=(endpointIndex+1)%ENDPOINTS.length;clearTimeout(reconnectTimeout);reconnectTimeout=setTimeout(connect,2400)}}renderNeeded=true},1000);
+  }
+  wire();applySettings();resetMarket();connect();requestAnimationFrame(frame);
+})();
+</script></body>
+</html>
