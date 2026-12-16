@@ -57,7 +57,7 @@
   function setLanguage(lang){cfg.language=lang;applySettings();document.querySelectorAll('[data-custom-vi]').forEach(el=>{el.textContent=el.dataset[lang==='en'?'customEn':'customVi']||el.textContent});renderTrades();renderList();renderQuickPicks();updateCatalogStatus();renderLiquidations()}
   function openSettings(){$('drawer-mask').hidden=false;$('settings-drawer').classList.add('open');$('settings-drawer').setAttribute('aria-hidden','false');$('close-settings').focus()}
   function closeSettings(){$('drawer-mask').hidden=true;$('settings-drawer').classList.remove('open');$('settings-drawer').setAttribute('aria-hidden','true');$('settings-btn').focus()}
-  function setConnection(next){connection=next;$('connection-pill').className='connection-pill '+(next==='live'&&feedGap?'connecting':next);$('connection-text').textContent=next==='live'&&feedGap?(cfg.language==='vi'?'LIVE · THIẾU DỮ LIỆU':'LIVE · INCOMPLETE'):t(next);updateWarning()}
+  function setConnection(next){connection=next;$('connection-pill').className='connection-pill '+(next==='live'&&feedGap?'connecting':next);$('connection-text').textContent=next==='live'&&feedGap?(cfg.language==='vi'?'LIVE · THIẾU DỮ LIỆU':'LIVE · INCOMPLETE'):t(next);updateWarning();window.dispatchEvent(new CustomEvent('flow:connection',{detail:{mode,symbol,status:next,feedGap}}))}
   function updateWarning(){const failed=connection==='offline' || catalogError;$('warning').hidden=!failed;$('warning-message').textContent=catalogError?t('catalogFail'):t('warning')}
   function resetMarket(preserveIntegrity=false){
     if(!preserveIntegrity){seenAggIds.clear();seenAggQueue=[];lastAggId=null;feedGap=false;}lastTradeAt=0;lastDepthSeq=null;localBook=null;depthHealth='SYNCING';if(!preserveIntegrity)reconnectAttempt=0;
@@ -155,7 +155,7 @@
   function connectSelected(){if(!selectedMeta)return;closeSelected();const token=++connectToken;let gotDepth=false;setConnection('connecting');
     const sym=symbol.toLowerCase();const src=SOURCES[mode];const selectedMode=mode,selectedSymbol=symbol;const depthUrl=src.publicWs+sym+'@depth@100ms';const book=localBook=new window.FLOW_DATA.Book(mode,symbol);depthHealth='SYNCING';
     const streams=[sym+'@aggTrade'];if(mode!=='spot')streams.push(sym+'@markPrice@1s',sym+'@forceOrder');const marketUrl=src.marketWs+streams.join('/');
-    let depth,market;try{depth=new WebSocket(depthUrl);market=new WebSocket(marketUrl)}catch(_e){scheduleReconnect(token);return}
+    let depth,market;try{depth=new WebSocket(depthUrl);market=new WebSocket(marketUrl)}catch(_e){try{depth?.close()}catch{}try{market?.close()}catch{}scheduleReconnect(token);return}
     sockets.depth=depth;sockets.market=market;
     watchdogTimeout=setTimeout(()=>{if(token===connectToken&&!gotDepth)scheduleReconnect(token,'snapshot timeout')},22000);
     function publish(){
