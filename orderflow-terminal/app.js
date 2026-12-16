@@ -113,7 +113,7 @@
   function updateSelectionUI(){
     const m=selectedMeta;if(!m)return;const base=m.baseAsset||symbol.replace(/USDT|USDC|BUSD|USD_PERP$/,'');
     $('market-name').textContent=m.alias|| (base==='XAU'?'Gold · XAU':base==='XAG'?'Silver · XAG':base==='BTC'?'Bitcoin':base==='ETH'?'Ethereum':base||symbol);
-    const md=$('v6-instrument-meta');if(md)md.textContent=[m.contractType,m.underlying,m.deliveryDate&&m.contractType!=='PERPETUAL'?new Date(m.deliveryDate).toISOString().slice(0,10):'',m.filters.find(f=>f.filterType==='PRICE_FILTER')?.tickSize?'Tick '+m.filters.find(f=>f.filterType==='PRICE_FILTER').tickSize:'',mode==='cm'?'USD × '+m.contractSize:m.quoteAsset].filter(Boolean).join(' · ');
+    const md=$('v6-instrument-meta');if(md)md.textContent=[m.contractType,m.alias?'Reference / ETF':m.underlying,m.deliveryDate&&m.contractType!=='PERPETUAL'?new Date(m.deliveryDate).toISOString().slice(0,10):'',m.filters.find(f=>f.filterType==='PRICE_FILTER')?.tickSize?'Tick '+m.filters.find(f=>f.filterType==='PRICE_FILTER').tickSize:'',mode==='cm'?'USD × '+m.contractSize:m.quoteAsset].filter(Boolean).join(' · ');
     $('pair-text').textContent=symbol;$('coin-icon').textContent=base==='BTC'?'₿':base==='ETH'?'Ξ':base==='XAU'?'Au':base==='XAG'?'Ag':'◈';
     $('coin-icon').style.cssText=isMetals(m)?'color:#ffd076;background:#f6ac3520;border-color:#f6ac3560':base==='ETH'?'color:#a9b6e6;background:#7886cf25;border-color:#7886cf50':'';
     $('contract-kind').textContent=mode==='spot'?'SPOT':m.contractType==='PERPETUAL'?'PERP · '+SOURCES[mode].short:SOURCES[mode].short+' · '+m.contractType;
@@ -277,7 +277,7 @@
     $('market-list').addEventListener('scroll',()=>{const el=$('market-list');if(el.scrollTop+el.clientHeight>=el.scrollHeight-80&&listLimit<filteredCount){listLimit+=120;renderList()}});
     $('symbol-select').addEventListener('click',()=>{document.querySelector('.market-explorer')?.classList.remove('is-collapsed');document.querySelector('.market-explorer')?.scrollIntoView({behavior:'smooth',block:'start'});$('symbol-search').focus()});
     $('reload-symbols').addEventListener('click',()=>bootstrapMarket(true));
-    $('retry-btn').addEventListener('click',()=>catalogError?bootstrapMarket(true):connectSelected());
+    $('retry-btn').addEventListener('click',()=>{if(catalogError)return bootstrapMarket(true);if(selectedMeta){feedGap=true;window.dispatchEvent(new CustomEvent('flow:gap',{detail:{mode,symbol,reason:'manual reconnect',time:Date.now()}}));resetMarket(true);connectSelected();}});
     window.addEventListener('resize',()=>{renderNeeded=true});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&selectedMeta&&connection==='offline')connectSelected();renderNeeded=true});
     if(window.ResizeObserver)new ResizeObserver(()=>{renderNeeded=true}).observe(c);
     setInterval(()=>{
