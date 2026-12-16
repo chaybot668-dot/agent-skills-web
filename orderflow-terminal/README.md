@@ -1,38 +1,46 @@
-# FLOW Terminal v3.0 — Trading Chart & Footprint
+# FLOW Terminal v4 — Futures Intelligence Workstation
 
-A bilingual (Vietnamese / English), **read-only**, self-hostable Binance Futures/Spot **candlestick chart with live order-flow overlays on the candles**. Designed for an individual's browser and GitHub Pages/static hosting. No trading credentials are needed; it never places orders or creates synthetic prices.
+A Vietnamese / English, personal, read-only Binance Futures market research workspace. TradingView-inspired **original** UI built on native HTML/CSS/Canvas. No exchange credentials required; no order placement. Native browser application with standalone offline-bundled code. Requires live Internet access to Binance public REST/WebSocket endpoints.
 
-## What changed from v2
+## What works
 
-- Full-height native Canvas candlestick chart with OHLC, time and price axes, candlestick scrolling, zoom, crosshair / OHLC inspect, current-price marker, dark/light palettes, mobile responsive layout and optional fullscreen. TradingView-style layout but **not the official TradingView Charting Library**.
-- **36 built-in timeframes** grouped by microseconds/minutes/hours/days/weeks/months, from **100 ms / 0.1s** to **12 months**, plus user-defined integer custom timeframes with a validity bound of 100ms–12M. Timeframes are UTC-aligned; weeks begin Monday; month-based frames use true UTC calendar months, not 30-day approximations.
-- Exchange **REST `klines` historical OHLCV** for frame >= 1 minute. If requested interval is non-native (2m, 10m, 20m, 45m, 3h, 2d, 2w, 2M, 3M, 6M, 9M, 12M, etc), request the nearest compatible native Binance candle resolution and **aggregate only actual Binance OHLCV bars** to the requested UTC time buckets. Rate and 1500-source-bar limits mean that not every requested long frame has hundreds of candles; an instrument listed recently may have one or no 12-month bars.
-- **Below 1 minute** (100ms, 250ms, 500ms, 1s, 2s, 5s, 10s, 15s, 30s): aggregate received `aggTrade` execution messages into OHLCV candles **only while the browser session is open**. They are not guaranteed by Binance to arrive at strictly 100ms intervals and are not historical 100ms bars. Frames with no execution have no candle rather than invented constant-price bars.
-- Overlay toggles on the same **candle plot**: **Footprint** (session-only price-level aggressive buy/sell volume), **Delta** (relative buy-sell at each candle), **Liquidity L2** (resting top-20 book-price heat cells recorded during this session), and **Volume** (semi-transparent columns at the bottom of the same price plot). There is no extra standalone heatmap plot in the new default UI. Zoom in to ~80 pixels per bar for annotated footprint price rows (sell | buy).
-- For **historical 1m+ Binance candles**, Binance reports aggregate volume and taker-buy-base-volume (field 9), which allows a verified *whole-candle* aggressive Buy/Sell volume split, **not** a historical per-price footprint. A specific historical price-level footprint cannot be reconstructed from OHLCV. For COIN-M, quantity conventions reflect contracts.
-- Existing Binance USDⓈ-M, COIN-M and Spot instrument explorers, search for gold / metals / new listings, live top-20 market depth, trade tape, order book, funding, mark / index price, OI snapshots, liquidation snapshots and appearance settings all remain.
-- Full symbol catalog isn't streamed at high frequency per instrument. Only the active instrument receives deep feeds; this is essential for responsiveness and exchange rate limits.
+- Futures instrument explorer from exchangeInfo for USDⓈ-M and COIN-M; Spot as optional mode. Search BTC, ETH, XAUUSDT, XAGUSDT, newly listed and favorites. Markets not found in the live exchange catalog are not manufactured.
+- Historical exchange OHLCV candles for frames >= 1m; live session aggregated aggTrade bars for 100 ms up to 30s and other micro intervals. Some frames are aggregated from genuine Binance natively supported periods. No historical 100 ms candles are claimed.
+- Chart with crosshair, pan, zoom, full-screen, custom timeframe, Vietnamese / English, dark / light theme, custom colors and browser-local preferences.
+- Real aggregated-trade buy/sell volume, Delta, locally tracked session CVD, price-level footprint **only for observed session aggTrades**, public partial depth top 20 bid/ask heatmap, DOM and tape.
+- **Potential demand/supply zones** based on confirmed fractal price pivots + subsequent price displacement >= 1.15× median true range. Original algorithm includes a no-lookahead confirmation window; historical invalidations drop zones. Score 40–89 is a fixed RULE SCORE, not a win probability. A price-structure zone does NOT demonstrate institutional orders or trapped positions.
+- **L2 bid/ask walls** from unusual size (>2.7× side median) among 20 public levels, displayed while recent; may cancel immediately. Does not claim hidden liquidity.
+- **Real observed forced-order public snapshots** (limited by Binance public stream sampling) plotted as dots on chart. Clusters are only formed when >=2 OBSERVED events are close in price. Does NOT claim complete liquidation data.
+- Separate **hypothetical leverage scenario** 10× / 25× / 50× based on ±(1 / leverage)×current price. Off by default. Ignores maintenance margin, fees, actual entry and margin position; NOT real liquidation levels or CoinGlass-style verified map.
+- Funding / Open Interest snapshot / Mark Price; native DOM and tape available under expandable analysis section. No simulation fallback in production.
 
-## Run and deploy
+## Deployment
 
-- Open `standalone.html` directly in your browser (network and cross-origin restrictions may affect connectivity); or run `python3 -m http.server 8080` in this directory, then visit `http://localhost:8080` to run `index.html` with `styles.css`, `app.js` and `chart.js`.
-- The `standalone.html` is fully self-contained in one file, requiring **no external JavaScript libraries or CDN**. It still requires public Binance APIs / WebSockets to fetch prices.
-- On GitHub Pages host as a public static project on a branch or folder. A `raw.githack.com` preview can work as a temporary host but is not controlled by GitHub Pages and is not a guaranteed production deployment.
+Open `standalone.html` in browser or host the folder over HTTP (e.g. `python3 -m http.server 8080` then `http://localhost:8080`). For GitHub Pages, publish the `index.html` and assets under an accessible public path on a selected branch. GitHub repository is in `chaybot668-dot/agent-skills-web`, branch `flow-terminal-demo`, subfolder `orderflow-terminal/`.
 
-## Real data integrity and limitations
+## Market data provenance / boundaries
 
-1. All display prices, OHLCV, liquidity and executed trades are sourced from Binance public market data. The app **never falls back to invented prices**. The test suite uses mocked fixture data separately; fixture data is not built into the release.
-2. Historical OHLC candles are fetched from REST. Live movement of current candles is updated by fresh trades and historical current-candle volume is refreshed by polling to avoid double-counting. During network failure historical candles may be unavailable, and live-only candles remain incomplete.
-3. Historical price-by-price footprint **cannot** be calculated from REST OHLCV alone. Live session footprints come from **aggregated executions (`aggTrade`)**, not a full raw match feed. Bid/Ask refers to trade aggressor interpretation; a trade-driven footprint is not Level 3.
-4. The liquidity feed is **partial top-20 aggregated market-by-price (L2)**, not historical full-depth, not order-by-order Level 3, not hidden orders, not full raw order-book reconstruction. Heat depth is sampled only while the tab is open; it can miss fleeting order additions or cancellations.
-5. COIN-M market quantities can be **contract counts** rather than underlying asset volumes. Inconsistent units are not automatically converted to another economic measure.
-6. Exchange service availability, rate limits, CORS policy, regional network restrictions and symbol status can block data; no signal-generation or automated order entry.
-7. 100 ms candle bucket timestamp resolution does not guarantee a 100 ms feed, exact latency, or every trade match. There are no synthetic candles during no-trade periods. The local tape retains a bounded number of latest aggregated executions.
-8. Browser memory/state is transient: do not treat this as a historical complete order-flow dataset or audited execution feed. For multi-day order-flow backtests and historical footprints, use a persistent backend collector + database.
+- Binance Futures feed endpoint layout **split** for USDⓈ-M market streams vs public depth. App uses the appropriate documented stream URLs. Some regions block futures endpoints/CORS: offline state is explicit; no fabricated price is used.
+- Top-20 L2 partial book snapshots are NOT full order-by-order L3, and are not a full reconstructed order book. Current snapshots and sampled local heatmap expire when the tab closes.
+- `aggTrade` aggregates executions; one message is not one individual match. Delta and footprint are inferred aggressor side from maker field, not a hidden-order detector. Partial OHLCV history cannot yield per-price historical footprint.
+- Forced-liquidation WebSocket emits only the latest snapshot within each window per symbol (not all liquidations). There is NO verified distribution of all traders' liquidation prices in this public API.
+- A price structure-based supply/demand zone is only a screening heuristic, not a trading instruction. Past pivot detection does not assure future response. Leverage scenario is illustrative, not an actual liquidation price formula.
+- All front-end calculation is local, only while the page is open. Persistent multi-day historical footprint/heatmaps/replay and low latency monitoring would require an always-on data collector, storage and data quality process. There is no backend in this demo.
+- Do not treat browser output as a source for audited execution or financial decisions without independent validation. **Research, not order execution.**
+
+## Files
+- `index.html` — responsive workspace markup
+- `styles.css` — v3 compatibility/base tokens
+- `v4.css` — chart-first UI/UX and responsive design system
+- `app.js` — exchange streams and classic order-flow panels
+- `chart.js` — custom native Canvas chart engine
+- `intelligence.js` — evidence-backed zone and liquidation visualization engine
+- `standalone.html` — all app code and styles in one HTML file
+- `test_v4.py` — browser tests with isolated fixtures, not deployed as live data
 
 ## References
 
-- Binance Futures REST Klines: https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Kline-Candlestick-Data
-- Binance Futures aggTrade WebSocket: https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/Aggregate-Trade-Streams
-- Binance Futures partial book depth: https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/Partial-Book-Depth-Streams
-- Binance COIN-M market streams: https://developers.binance.com/docs/derivatives/coin-margined-futures/websocket-market-streams
+- Binance USDⓈ-M WebSocket market / public feed split: https://developers.binance.me/en/docs/products/derivatives-trading-usds-futures/websocket-market-streams/Important-WebSocket-Change-Notice
+- Binance Futures public market REST: https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api
+- Binance aggregate trade and force order WebSocket: https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams
+- TradingView reference project, not used directly: https://github.com/tradingview/lightweight-charts
