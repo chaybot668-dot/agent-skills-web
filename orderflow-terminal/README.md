@@ -80,3 +80,6 @@ Open `standalone.html` in browser or host the folder over HTTP (e.g. `python3 -m
 
 - Extended selectable native/aggregated chart intervals: 100 ms to 12 months including every minute 1–59, hour 1–23 and month 1–12; actual availability/history depends on source and finite REST page. Candle, hollow candle, OHLC bar, close line and close area modes. No Heikin Ashi or synthetic price used. Object Tree manages visibility, lock, properties and deletion per instrument; existing local drawing storage preserved.
 - Shared UM/CM REST cooldown handles HTTP 429/418, honoring Retry-After when exposed. Finite snapshot boundaries are checked before trusting the visible 20 levels. No claim of exchange-wide book completeness.
+
+### Reproduce checks
+From orderflow-terminal run `node tests/regression.cjs`. These are deterministic, synthetic fixture tests of exact source modules, including mocked DOM/WebSocket integration, not browser end-to-end or real exchange verification. See `V6-STATUS.md` for coverage, outstanding work, and deployment limits.
