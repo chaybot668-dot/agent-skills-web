@@ -6,11 +6,12 @@
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <meta content="#090a0c" name="theme-color"/>
 <meta content="TradingView-inspired bilingual Binance Futures Order Flow terminal: live L2 liquidity, footprint, Delta, CVD, verified liquidation snapshots, and transparent supply/demand market-structure overlays." name="description"/>
-<title>FLOW Terminal v5 · ONYX Chart Studio</title>
+<title>FLOW Terminal v6.0 · ONYX Data Foundation</title>
+<script defer src="data-core.js"></script>
 <link href="styles.css" rel="stylesheet"/>
 <script defer="" src="app.js"></script>
 <script defer="" src="chart.js"></script>
-<link href="v4.css" rel="stylesheet"/><script defer="" src="intelligence.js"></script><link href="studio.css" rel="stylesheet"/><script defer src="studio.js"></script></head>
+<link href="v4.css" rel="stylesheet"/><script defer="" src="intelligence.js"></script><link href="studio.css" rel="stylesheet"/><link href="v6.css" rel="stylesheet"/><script defer src="studio.js"></script><script defer src="v6-workspace.js"></script></head>
 <body class="theme-dark v4-design">
 <div class="app-shell">
 <aside aria-label="Navigation" class="sidebar">
@@ -44,7 +45,7 @@
 </div>
 <div class="explorer-searchbar">
 <label class="symbol-search-label" for="symbol-search"><span>⌕</span><input autocomplete="off" data-placeholder-en="Find symbol: BTCUSDT, XAUUSDT, OGUSDT..." data-placeholder-vi="Tìm mã: BTCUSDT, XAUUSDT, OGUSDT..." id="symbol-search" placeholder="Tìm mã: BTCUSDT, XAUUSDT, OGUSDT..."/></label>
-<div class="market-filters"><button class="selected" data-filter="all" data-i18n="filterAll">Tất cả</button><button data-filter="usdt">USDT</button><button data-filter="usdc">USDC</button><button data-filter="metals" data-i18n="filterMetals">Vàng / Kim loại</button><button data-filter="new" data-i18n="filterNew">Niêm yết mới</button><button data-filter="favorites" data-i18n="filterFav">★ Yêu thích</button></div>
+<div class="market-filters"><button class="selected" data-filter="all" data-i18n="filterAll">Tất cả</button><button data-filter="usdt">USDT</button><button data-filter="usdc">USDC</button><button data-filter="index" data-custom-vi="Chỉ số / ETF" data-custom-en="Index / ETF">Chỉ số / ETF</button><button data-filter="tradfi" data-custom-vi="TradFi" data-custom-en="TradFi">TradFi</button><button data-filter="metals" data-i18n="filterMetals">Vàng / Kim loại</button><button data-filter="new" data-i18n="filterNew">Niêm yết mới</button><button data-filter="favorites" data-i18n="filterFav">★ Yêu thích</button></div>
 </div>
 <div class="quick-picks" id="quick-picks"></div>
 <div class="market-list-header"><span data-i18n="instruments">MÃ HỢP ĐỒNG</span><span data-i18n="markLast">GIÁ CUỐI</span><span data-i18n="change24">24H %</span><span id="market-count">—</span></div>
@@ -65,7 +66,7 @@
 <div class="tv-chart-head">
 <div class="tv-chart-name"><span class="tv-chart-icon">▥</span><div><strong data-v4-title="chart" id="tv-candle-title">BTCUSDT · USDⓈ-M FUTURES</strong><small id="tv-candle-source">Biểu đồ nến lịch sử từ Binance</small></div></div>
 <div class="tv-chart-actions"><span class="chart-market-live">L2 · BINANCE</span><button id="chart-fullscreen" title="Fullscreen / Toàn màn hình" type="button">⛶</button></div>
-<span class="chart-provenance" id="feed-quality" role="status">L2 — · Tape —</span></div>
+<span class="chart-provenance" id="v6-instrument-meta"></span><span class="chart-provenance" id="feed-quality" role="status">L2 — · Tape —</span></div>
 <div class="tv-chart-toolbar">
 <div class="chart-timeframe-tools"><span class="chart-tf-title" id="chart-timeframe-label">Khung thời gian</span>
 <div class="chart-preset-group"><button data-chart-tf="100ms">0.1s</button><button data-chart-tf="1s">1s</button><button data-chart-tf="5s">5s</button><button data-chart-tf="1m">1m</button><button data-chart-tf="5m">5m</button><button data-chart-tf="15m">15m</button><button data-chart-tf="1h">1H</button><button data-chart-tf="4h">4H</button><button data-chart-tf="1d">1D</button><button data-chart-tf="1w">1W</button><button data-chart-tf="1M">1M</button><button data-chart-tf="12M">12M</button></div>
@@ -118,7 +119,7 @@
 <div class="intel-tab-content is-on" id="panel-observed"><div class="liquidation-list" id="intel-liquidation-list"></div><p class="intel-info" data-custom-en="Binance publishes sampled force-order snapshots, not an exhaustive list of market liquidations." data-custom-vi="Binance phát sự kiện thanh lý dưới dạng ảnh chụp giới hạn; không phải toàn bộ thanh lý trên sàn.">Binance phát sự kiện thanh lý dưới dạng ảnh chụp giới hạn; không phải toàn bộ thanh lý trên sàn.</p></div>
 <div class="intel-tab-content" id="panel-model"><label class="lev-label" for="intel-leverage"><span data-custom-en="Assumed leverage" data-custom-vi="Đòn bẩy giả định">Đòn bẩy giả định</span><select id="intel-leverage"><option value="10">10×</option><option value="25">25×</option><option value="50">50×</option></select></label><strong id="intel-lev-note">—</strong><p class="intel-info" data-custom-en="Illustrative ±1/leverage from current price. No user position data; excludes maintenance margin and fees." data-custom-vi="Chỉ tính thay đổi giá ±1/đòn bẩy từ giá hiện tại. Không có dữ liệu mức thanh lý của người khác, bỏ qua ký quỹ duy trì và phí.">Chỉ tính thay đổi giá ±1/đòn bẩy từ giá hiện tại. Không có dữ liệu mức thanh lý của người khác, bỏ qua ký quỹ duy trì và phí.</p></div>
 </section>
-<section class="intel-provenance"><span>◈ DATA PROVENANCE</span><p><b>BINANCE PUBLIC</b> · AGGTRADE · L2 TOP 20 · OHLCV · FORCE ORDER</p><p data-custom-en="No Level 3 or verified market-wide liquidation position map. Read-only." data-custom-vi="Không có dữ liệu Level 3 hoặc bản đồ vị thế thanh lý toàn thị trường. Không gửi lệnh.">Không có dữ liệu Level 3 hoặc bản đồ vị thế thanh lý toàn thị trường. Không gửi lệnh.</p></section>
+<section class="intel-provenance"><span>◈ DATA PROVENANCE</span><p><b>BINANCE PUBLIC</b> · AGGTRADE · L2 SYNC · TOP 20 VIEW · OHLCV · FORCE ORDER</p><p data-custom-en="No Level 3 or verified market-wide liquidation position map. Read-only." data-custom-vi="Không có dữ liệu Level 3 hoặc bản đồ vị thế thanh lý toàn thị trường. Không gửi lệnh.">Không có dữ liệu Level 3 hoặc bản đồ vị thế thanh lý toàn thị trường. Không gửi lệnh.</p></section>
 </aside>
 </div><details class="lower-workspace" id="lower-workspace"><summary><span class="lower-heading"><b>⌘</b> <span data-custom-en="Order Flow / DOM / Tape details" data-custom-vi="Chi tiết Order Flow / DOM / Tape">Chi tiết Order Flow / DOM / Tape</span></span><span class="lower-sub">L2 DOM · AGGTRADES · MARKET DEPTH <span class="lower-chevron">⌄</span></span></summary><div class="workspace">
 <div class="left-column">
