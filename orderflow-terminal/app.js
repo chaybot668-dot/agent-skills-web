@@ -19,7 +19,7 @@
   let catalog=[],catalogCache={},catalogError=false,filteredCount=0,listLimit=120,activeFilter='all',listSearch='';
   let allTickers=new Map(),marketTickerSnapshot={},lastAllDataAt=0,catalogSymbols=new Set();
   let bids=[],asks=[],lastPrice=null,lastDepthAt=0,prevPrice=null,bookHistory=[],executionHistory=[],recentTrades=[],flowBuckets=new Map(),tradeCounter=0,seenTrade=false,liquidations=[];
-  let seenAggIds=new Set(),seenAggQueue=[],lastTradeAt=0,feedGap=false,lastAggId=null,lastDepthSeq=null;
+  let seenAggIds=new Set(),seenAggQueue=[],lastTradeAt=0,feedGap=false,lastAggId=null,lastDepthSeq=null,localBook=null,reconnectAttempt=0,lastReconnectAt=0,depthHealth='SYNCING';
   let lastBookHistoryAt=0,renderNeeded=true,lastPaintAt=0,drawInitialized=false,lastCatalogAt=0;
   const shortNum = n => !Number.isFinite(n)?'—':Math.abs(n)>=1e9?(n/1e9).toFixed(2)+'B':Math.abs(n)>=1e6?(n/1e6).toFixed(2)+'M':Math.abs(n)>=1e3?(n/1e3).toFixed(2)+'K':n.toLocaleString('en-US',{maximumFractionDigits:2});
   const fmtPrice = n => Number.isFinite(n) ? n.toLocaleString('en-US',{minimumFractionDigits:n>=1?2:Math.min(6,n>=.1?4:n>=.01?5:6),maximumFractionDigits:n>=100?2:n>=1?4:n>=.01?6:9}) : '—';
@@ -34,7 +34,7 @@
   const isFav=s=>cfg.favorites.includes(favKey(s));
   const notional=(p,q)=>mode==='cm' ? q*(Number(selectedMeta?.contractSize)||0) : p*q;
   function applyModeLabels(){
-    const quote=displayQuote();$('top-source-label').textContent=SOURCES[mode].name+' / L2 · TOP 20';$('current-source').textContent=SOURCES[mode].name+' WebSocket';
+    const quote=displayQuote();$('top-source-label').textContent=SOURCES[mode].name+' / L2 · SYNC / 20';$('current-source').textContent=SOURCES[mode].name+' WebSocket';
     document.querySelectorAll('[data-i18n="price"]').forEach(e=>e.textContent=(cfg.language==='vi'?'GIÁ':'PRICE')+' ('+quote+')');
     document.querySelectorAll('[data-i18n="value"]').forEach(e=>e.textContent=(cfg.language==='vi'?'GIÁ TRỊ':'NOTIONAL')+' ('+quote+')');
     document.querySelectorAll('[data-i18n="tradeNotional"]').forEach(e=>e.textContent=(cfg.language==='vi'?'Giá trị giao dịch đã khớp':'Executed notional')+' ('+quote+')');
@@ -60,35 +60,35 @@
   function setConnection(next){connection=next;$('connection-pill').className='connection-pill '+next;$('connection-text').textContent=t(next);updateWarning()}
   function updateWarning(){const failed=connection==='offline' || catalogError;$('warning').hidden=!failed;$('warning-message').textContent=catalogError?t('catalogFail'):t('warning')}
   function resetMarket(preserveIntegrity=false){
-    if(!preserveIntegrity){seenAggIds.clear();seenAggQueue=[];lastAggId=null;feedGap=false;}lastTradeAt=0;lastDepthSeq=null;
+    if(!preserveIntegrity){seenAggIds.clear();seenAggQueue=[];lastAggId=null;feedGap=false;}lastTradeAt=0;lastDepthSeq=null;localBook=null;depthHealth='SYNCING';if(!preserveIntegrity)reconnectAttempt=0;
     bids=[];asks=[];lastPrice=null;prevPrice=null;lastDepthAt=0;bookHistory=[];executionHistory=[];recentTrades=[];flowBuckets.clear();tradeCounter=0;seenTrade=false;lastBookHistoryAt=0;liquidations=[];
     ['last-price','spread','mid-price','data-age','imbalance-value','buy-volume','sell-volume','delta-value','bid-share','ask-share','dom-middle','dom-spread','mark-price','index-price','funding-rate','funding-next','open-interest','volume-24h'].forEach(id=>$(id).textContent='—');
     $('split-buy').style.width='50%';$('split-sell').style.width='50%';$('heatmap-empty').hidden=false;renderBook();renderTrades();renderLiquidations();renderNeeded=true;
   }
   function closeSocket(key){const ws=sockets[key];if(ws){ws.onmessage=ws.onerror=ws.onopen=ws.onclose=null;try{ws.close(1000,'switch')}catch(_e){}}sockets[key]=null}
-  function closeSelected(){++connectToken;clearTimeout(reconnectTimeout);clearTimeout(watchdogTimeout);closeSocket('depth');closeSocket('market')}
+  function closeSelected(){++connectToken;localBook=null;depthHealth='SYNCING';clearTimeout(reconnectTimeout);clearTimeout(watchdogTimeout);closeSocket('depth');closeSocket('market')}
   function stopAll(){closeSelected();closeSocket('all')}
-  async function getJson(url,timeout=12000){const ctl=new AbortController();const id=setTimeout(()=>ctl.abort(),timeout);try{const res=await fetch(url,{signal:ctl.signal,cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);return await res.json()}finally{clearTimeout(id)}}
+  async function getJson(url,timeout=12000){const ctl=new AbortController();const id=setTimeout(()=>ctl.abort(),timeout);try{const res=await fetch(url,{signal:ctl.signal,cache:'no-store'});if(!res.ok){const err=Error('HTTP '+res.status);err.status=res.status;err.retryAfter=Number(res.headers.get('Retry-After'))||0;throw err;}return await res.json()}finally{clearTimeout(id)}}
   function isTradeable(s){return (mode==='spot'?s.status:s.contractStatus||s.status)==='TRADING'}
-  function toMeta(s){return {symbol:s.symbol,baseAsset:s.baseAsset||s.pair||'',quoteAsset:s.quoteAsset||'USD',contractType:s.contractType||'SPOT',onboardDate:Number(s.onboardDate||s.listingDate||0),contractSize:Number(s.contractSize||0),pair:s.pair||'',filters:s.filters||[]}}
+  function toMeta(s){return {symbol:s.symbol,baseAsset:s.baseAsset||s.pair||'',quoteAsset:s.quoteAsset||'USD',contractType:s.contractType||'SPOT',onboardDate:Number(s.onboardDate||s.listingDate||0),contractSize:Number(s.contractSize||0),pair:s.pair||'',filters:s.filters||[],deliveryDate:Number(s.deliveryDate||0),...window.FLOW_DATA.instrument(s)}}
   const newListing=s=>s.onboardDate>0&&Date.now()-s.onboardDate<=30*86400000;
   const isMetals=s=>/^(XAU|XAG|XPT|XPD|GOLD|SILVER|PAXG|XAUT)/i.test(s.symbol);
   function updateCatalogStatus(){const node=$('catalog-status');node.className=catalogError?'failed':catalog.length?'ok':'';node.textContent=catalogError?t('catalogFail'):catalog.length?`${catalog.length} ${t(mode==='spot'?'pairs':'contracts')} · ${t('catalogAvailable')}`:t('catalogConnecting')}
-  function normalizeTicker(x){return {last:Number(x.c??x.lastPrice),open:Number(x.o??x.openPrice),quoteVolume:Number(x.q??x.quoteVolume),change:Number.isFinite(Number(x.P??x.priceChangePercent))?Number(x.P??x.priceChangePercent):NaN,time:Number(x.E??x.closeTime??Date.now())}}
-  function updateTicker(x){const code=String(x.s||x.symbol||'');if(!catalogSymbols.has(code))return;const v=normalizeTicker(x);if(!Number.isFinite(v.change)&&Number.isFinite(v.open)&&v.open>0&&Number.isFinite(v.last)){v.change=(v.last/v.open-1)*100}if(!Number.isFinite(v.last)||v.last<=0)return;allTickers.set(code,v);if(code===symbol){if(!seenTrade){lastPrice=v.last;$('last-price').textContent=fmtPrice(lastPrice)}$('volume-24h').textContent=shortNum(v.quoteVolume)+' '+displayQuote()}}
+  function normalizeTicker(x){return {last:Number(x.c??x.lastPrice),open:Number(x.o??x.openPrice),quoteVolume:mode==='cm'?NaN:Number(x.q??x.quoteVolume),change:Number.isFinite(Number(x.P??x.priceChangePercent))?Number(x.P??x.priceChangePercent):NaN,time:Number(x.E??x.closeTime??Date.now())}}
+  function updateTicker(x){const code=String(x.s||x.symbol||'');if(!catalogSymbols.has(code)||!window.FLOW_DATA.matching(mode,code,x))return;const v=normalizeTicker(x);if(!Number.isFinite(v.change)&&Number.isFinite(v.open)&&v.open>0&&Number.isFinite(v.last)){v.change=(v.last/v.open-1)*100}if(!Number.isFinite(v.last)||v.last<=0)return;allTickers.set(code,v);if(code===symbol){if(!seenTrade){lastPrice=v.last;$('last-price').textContent=fmtPrice(lastPrice)}$('volume-24h').textContent=shortNum(v.quoteVolume)+' '+displayQuote()}}
   async function seedTickers(token){const cfgSrc=SOURCES[mode];const m=mode;
     try{const data=await getJson(cfgSrc.rest+'ticker/24hr',18000);if(token!==catalogToken||m!==mode)return;for(const item of Array.isArray(data)?data:[]){if(item?.symbol)updateTicker(item)}renderList();}
     catch(_e){/* All market stream will fill values as they change. */}
   }
   function renderQuickPicks(){
-    const picks=(mode==='cm'?['BTCUSD_PERP','ETHUSD_PERP']:['BTCUSDT','ETHUSDT','XAUUSDT','XAGUSDT','OGUSDT','OPGUSDT']).filter(x=>catalog.some(s=>s.symbol===x));
+    const picks=(mode==='cm'?['BTCUSD_PERP','ETHUSD_PERP']:['BTCUSDT','ETHUSDT','QQQUSDT','SPYUSDT','XAUUSDT','XAGUSDT','AAPLUSDT','TSMUSDT','OGUSDT','OPGUSDT']).filter(x=>catalog.some(s=>s.symbol===x));
     $('quick-picks').innerHTML=picks.map(x=>`<button type="button" data-quick="${esc(x)}" class="${x===symbol?'selected':''}">${isMetals({symbol:x})?'◆ ':''}${esc(x)}</button>`).join('');
     $('quick-picks').querySelectorAll('[data-quick]').forEach(btn=>btn.addEventListener('click',()=>selectSymbol(btn.dataset.quick)));
   }
   function getFiltered(){let items=catalog.filter(s=>{
-      if(listSearch&&!s.symbol.toLowerCase().includes(listSearch)&&!s.baseAsset.toLowerCase().includes(listSearch))return false;
+      if(listSearch&&!s.symbol.toLowerCase().includes(listSearch)&&!s.baseAsset.toLowerCase().includes(listSearch)&&!(s.alias||'').toLowerCase().includes(listSearch))return false;
       if(activeFilter==='usdt'&&!s.symbol.endsWith('USDT'))return false;if(activeFilter==='usdc'&&!s.symbol.endsWith('USDC'))return false;
-      if(activeFilter==='metals'&&!isMetals(s))return false;if(activeFilter==='new'&&!newListing(s))return false;
+      if(activeFilter==='metals'&&!isMetals(s)&&s.category!=='metals')return false;if(activeFilter==='index'&&s.category!=='index')return false;if(activeFilter==='tradfi'&&!['index','tradfi','metals'].includes(s.category))return false;if(activeFilter==='new'&&!newListing(s))return false;
       if(activeFilter==='favorites'&&!isFav(s.symbol))return false;return true;
     });
     const pin=x=>x.symbol===symbol?-1:((x.symbol==='BTCUSDT'||x.symbol==='BTCUSD_PERP')?0:((x.symbol==='ETHUSDT'||x.symbol==='ETHUSD_PERP')?1:isMetals(x)?2:3));
@@ -112,7 +112,8 @@
   }
   function updateSelectionUI(){
     const m=selectedMeta;if(!m)return;const base=m.baseAsset||symbol.replace(/USDT|USDC|BUSD|USD_PERP$/,'');
-    $('market-name').textContent=base==='XAU'?'Gold · XAU':base==='XAG'?'Silver · XAG':base==='BTC'?'Bitcoin':base==='ETH'?'Ethereum':base||symbol;
+    $('market-name').textContent=m.alias|| (base==='XAU'?'Gold · XAU':base==='XAG'?'Silver · XAG':base==='BTC'?'Bitcoin':base==='ETH'?'Ethereum':base||symbol);
+    const md=$('v6-instrument-meta');if(md)md.textContent=[m.contractType,m.underlying,m.deliveryDate&&m.contractType!=='PERPETUAL'?new Date(m.deliveryDate).toISOString().slice(0,10):'',m.filters.find(f=>f.filterType==='PRICE_FILTER')?.tickSize?'Tick '+m.filters.find(f=>f.filterType==='PRICE_FILTER').tickSize:'',mode==='cm'?'USD × '+m.contractSize:m.quoteAsset].filter(Boolean).join(' · ');
     $('pair-text').textContent=symbol;$('coin-icon').textContent=base==='BTC'?'₿':base==='ETH'?'Ξ':base==='XAU'?'Au':base==='XAG'?'Ag':'◈';
     $('coin-icon').style.cssText=isMetals(m)?'color:#ffd076;background:#f6ac3520;border-color:#f6ac3560':base==='ETH'?'color:#a9b6e6;background:#7886cf25;border-color:#7886cf50':'';
     $('contract-kind').textContent=mode==='spot'?'SPOT':m.contractType==='PERPETUAL'?'PERP · '+SOURCES[mode].short:SOURCES[mode].short+' · '+m.contractType;
@@ -150,23 +151,30 @@
     ws.onclose=()=>{if(token!==catalogToken)return;setTimeout(()=>{if(token===catalogToken && (!sockets.all||sockets.all.readyState!==WebSocket.OPEN))startAllTickers(token)},4500)};
     ws.onerror=()=>{};
   }
-  function scheduleReconnect(token){if(token!==connectToken)return;feedGap=true;window.dispatchEvent(new CustomEvent('flow:gap',{detail:{mode,symbol,reason:'reconnect'}}));clearTimeout(watchdogTimeout);clearTimeout(reconnectTimeout);closeSocket('depth');closeSocket('market');resetMarket(true);setConnection('offline');reconnectTimeout=setTimeout(()=>{if(token===connectToken&&selectedMeta)connectSelected()},5000)}
+  function scheduleReconnect(token,reason='reconnect',minDelay=0){if(token!==connectToken)return;++connectToken;const retryToken=connectToken;feedGap=true;depthHealth='INCOMPLETE';window.dispatchEvent(new CustomEvent('flow:gap',{detail:{mode,symbol,reason,time:Date.now()}}));clearTimeout(watchdogTimeout);clearTimeout(reconnectTimeout);closeSocket('depth');closeSocket('market');resetMarket(true);setConnection('offline');depthHealth='INCOMPLETE';const delay=Math.min(120000,Math.max(minDelay,2000*2**Math.min(reconnectAttempt++,6)));reconnectTimeout=setTimeout(()=>{if(retryToken===connectToken&&selectedMeta)connectSelected()},delay)}
   function connectSelected(){if(!selectedMeta)return;closeSelected();const token=++connectToken;let gotDepth=false;setConnection('connecting');
-    const sym=symbol.toLowerCase();const src=SOURCES[mode];const depthUrl=src.publicWs+sym+'@depth20@100ms';
+    const sym=symbol.toLowerCase();const src=SOURCES[mode];const selectedMode=mode,selectedSymbol=symbol;const depthUrl=src.publicWs+sym+'@depth@100ms';const book=localBook=new window.FLOW_DATA.Book(mode,symbol);depthHealth='SYNCING';
     const streams=[sym+'@aggTrade'];if(mode!=='spot')streams.push(sym+'@markPrice@1s',sym+'@forceOrder');const marketUrl=src.marketWs+streams.join('/');
     let depth,market;try{depth=new WebSocket(depthUrl);market=new WebSocket(marketUrl)}catch(_e){scheduleReconnect(token);return}
     sockets.depth=depth;sockets.market=market;
-    watchdogTimeout=setTimeout(()=>{if(token===connectToken&&!gotDepth)scheduleReconnect(token)},14000);
-    depth.onmessage=e=>{if(token!==connectToken)return;let data;try{data=JSON.parse(e.data)}catch(_e){return};const d=data.data||data;
-      const rawBids=d.bids||d.b,rawAsks=d.asks||d.a;if(!Array.isArray(rawBids)||!Array.isArray(rawAsks))return;const nb=normalizeSide(rawBids),na=normalizeSide(rawAsks);if(!nb.length||!na.length)return;const seq=Number(d.u??d.lastUpdateId);if(Number.isSafeInteger(seq)&&lastDepthSeq!==null&&seq<=lastDepthSeq)return;if(Number.isSafeInteger(seq))lastDepthSeq=seq;
-      bids=nb.sort((a,b)=>b.p-a.p).slice(0,20);asks=na.sort((a,b)=>a.p-b.p).slice(0,20);lastDepthAt=Date.now();window.dispatchEvent(new CustomEvent('flow:depth',{detail:{mode,symbol,time:lastDepthAt,bids,asks}}));gotDepth=true;clearTimeout(watchdogTimeout);if(lastTradeAt&&connection!=='live')setConnection('live');$('heatmap-empty').hidden=true;
+    watchdogTimeout=setTimeout(()=>{if(token===connectToken&&!gotDepth)scheduleReconnect(token,'snapshot timeout')},22000);
+    function publish(){
+      if(token!==connectToken||book.state!=='LIVE')return;
+      const v=book.top(20);if(!v.bids.length||!v.asks.length){scheduleReconnect(token,'empty book');return;}
+      bids=v.bids;asks=v.asks;lastDepthAt=Date.now();depthHealth='LIVE';gotDepth=true;clearTimeout(watchdogTimeout);
+      if(lastTradeAt){if(connection!=='live')setConnection('live');if(Date.now()-lastReconnectAt>30000)reconnectAttempt=0;}
+      $('heatmap-empty').hidden=true;
+      window.dispatchEvent(new CustomEvent('flow:depth',{detail:{mode,symbol,time:v.exchangeTime||v.receiveTime,receiveTime:v.receiveTime,exchangeTime:v.exchangeTime,sequence:v.sequence,knownBidLevels:v.knownBidLevels,knownAskLevels:v.knownAskLevels,bids,asks}}));
       if(lastDepthAt-lastBookHistoryAt>=350){bookHistory.push({time:lastDepthAt,bids:bids.map(x=>({...x})),asks:asks.map(x=>({...x}))});if(bookHistory.length>700)bookHistory.shift();lastBookHistoryAt=lastDepthAt}renderNeeded=true;
-    };
+    }
+    lastReconnectAt=Date.now();
+    depth.onopen=async()=>{try{const raw=await getJson(src.rest+'depth?symbol='+encodeURIComponent(selectedSymbol)+'&limit=1000',15000);if(token!==connectToken||mode!==selectedMode||symbol!==selectedSymbol)return;const result=book.snapshot(raw);if(result.status==='gap')scheduleReconnect(token,result.reason);else if(result.status==='live')publish();}catch(e){if(token===connectToken)scheduleReconnect(token,'snapshot REST failed',e.status===418?120000:e.status===429?Math.max(60000,(e.retryAfter||0)*1000):0);}};
+    depth.onmessage=e=>{if(token!==connectToken)return;let data;try{data=JSON.parse(e.data)}catch(_e){scheduleReconnect(token,'invalid depth payload');return;}const d=data.data||data;const result=book.push(d,Date.now());if(result.status==='gap'){scheduleReconnect(token,result.reason);return;}if(result.status==='live')publish();};
     depth.onclose=()=>{if(token===connectToken)scheduleReconnect(token)};depth.onerror=()=>{};
-    market.onmessage=e=>{if(token!==connectToken)return;let outer;try{outer=JSON.parse(e.data)}catch(_e){return}const d=outer.data||outer;
-      if(d.e==='aggTrade'){const p=Number(d.p),q=Number(d.q),stamp=Number(d.T||Date.now()),sell=d.m===true;if(!Number.isFinite(p)||!Number.isFinite(q)||p<=0||q<=0)return;
-        const id=Number(d.a);if(Number.isSafeInteger(id)){if(seenAggIds.has(id))return;if(lastAggId!==null&&id>lastAggId+1){feedGap=true;window.dispatchEvent(new CustomEvent('flow:gap',{detail:{mode,symbol,reason:'aggregate id discontinuity'}}));}lastAggId=Math.max(lastAggId??id,id);seenAggIds.add(id);seenAggQueue.push(id);if(seenAggQueue.length>20000)seenAggIds.delete(seenAggQueue.shift());}lastTradeAt=Date.now();if(gotDepth&&connection!=='live')setConnection('live');
-        prevPrice=lastPrice;lastPrice=p;seenTrade=true;tradeCounter++;const trade={time:stamp,p,q,sell,n:notional(p,q),id:Number.isSafeInteger(id)?id:null};window.dispatchEvent(new CustomEvent('flow:trade',{detail:{mode,symbol,...trade}}));
+    market.onmessage=e=>{if(token!==connectToken)return;let outer;try{outer=JSON.parse(e.data)}catch(_e){return}const d=outer.data||outer;if(!window.FLOW_DATA.matching(mode,symbol,d)||d.o?.s&&d.o.s!==symbol)return;
+      if(d.e==='aggTrade'){const norm=window.FLOW_DATA.normalizeTrade(mode,symbol,d);if(!norm){feedGap=true;window.dispatchEvent(new CustomEvent('flow:gap',{detail:{mode,symbol,reason:'invalid trade',time:Date.now()}}));return;}const {p,q,time:stamp,sell}=norm;
+        const id=Number(d.a);if(Number.isSafeInteger(id)){if(seenAggIds.has(id)||lastAggId!==null&&id<lastAggId){if(!seenAggIds.has(id)){feedGap=true;window.dispatchEvent(new CustomEvent('flow:gap',{detail:{mode,symbol,reason:'late aggregate ID',time:stamp}}));}return;}if(lastAggId!==null&&id>lastAggId+1){feedGap=true;window.dispatchEvent(new CustomEvent('flow:gap',{detail:{mode,symbol,reason:'aggregate id discontinuity',time:stamp}}));}lastAggId=Math.max(lastAggId??id,id);seenAggIds.add(id);seenAggQueue.push(id);if(seenAggQueue.length>20000)seenAggIds.delete(seenAggQueue.shift());}lastTradeAt=Date.now();if(gotDepth&&connection!=='live')setConnection('live');
+        prevPrice=lastPrice;lastPrice=p;seenTrade=true;tradeCounter++;const trade={...norm,n:notional(p,q)};window.dispatchEvent(new CustomEvent('flow:trade',{detail:{mode,symbol,...trade}}));
         recentTrades.unshift(trade);if(recentTrades.length>32)recentTrades.length=32;
         const sec=Math.floor(stamp/1000),entry=flowBuckets.get(sec)||{buyQ:0,sellQ:0,buyN:0,sellN:0};if(sell){entry.sellQ+=q;entry.sellN+=trade.n}else{entry.buyQ+=q;entry.buyN+=trade.n}flowBuckets.set(sec,entry);
         if(trade.n>=1500 || tradeCounter%5===0){executionHistory.push(trade);if(executionHistory.length>3000)executionHistory.splice(0,executionHistory.length-3000)}renderNeeded=true;
@@ -273,7 +281,7 @@
     window.addEventListener('resize',()=>{renderNeeded=true});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&selectedMeta&&connection==='offline')connectSelected();renderNeeded=true});
     if(window.ResizeObserver)new ResizeObserver(()=>{renderNeeded=true}).observe(c);
     setInterval(()=>{
-      const qnode=$('feed-quality');if(qnode){const now=Date.now(),dAge=lastDepthAt?Math.floor((now-lastDepthAt)/1000):null,tAge=lastTradeAt?Math.floor((now-lastTradeAt)/1000):null;qnode.textContent=`L2 ${dAge===null?'—':dAge+'s'} · Tape ${tAge===null?'—':tAge+'s'} · ${feedGap?(cfg.language==='vi'?'Có gián đoạn':'Gap possible'):(cfg.language==='vi'?'Chưa thấy gián đoạn':'No gap detected')}`;qnode.dataset.state=feedGap||dAge===null||dAge>14||tAge===null||tAge>30?'warn':'ok';}if(lastDepthAt){const age=Math.round((Date.now()-lastDepthAt)/1000);$('data-age').textContent=age===0?t('justNow'):age+' '+t('ageSec');if(age>14 && (connection==='live'||connection==='connecting'))scheduleReconnect(connectToken)}
+      const qnode=$('feed-quality');if(qnode){const now=Date.now(),dAge=lastDepthAt?Math.floor((now-lastDepthAt)/1000):null,tAge=lastTradeAt?Math.floor((now-lastTradeAt)/1000):null;qnode.textContent=`L2 ${dAge!==null&&dAge>14?'STALE':depthHealth} ${dAge===null?'—':dAge+'s'} · Tape ${tAge===null?'—':tAge+'s'} · ${feedGap?(cfg.language==='vi'?'Có gián đoạn':'Gap possible'):(cfg.language==='vi'?'Chưa thấy gián đoạn':'No gap detected')}`;qnode.dataset.state=feedGap||dAge===null||dAge>14||tAge===null||tAge>30?'warn':'ok';}if(lastDepthAt){const age=Math.round((Date.now()-lastDepthAt)/1000);$('data-age').textContent=age===0?t('justNow'):age+' '+t('ageSec');if(connection==='live'&&(!lastTradeAt||Date.now()-lastTradeAt>30000))setConnection('connecting');if(age>14 && (connection==='live'||connection==='connecting'))scheduleReconnect(connectToken,'stale depth')}
       if(Date.now()-lastCatalogAt>15*60*1000 && lastCatalogAt&&!catalogError)refreshCatalogInPlace();
       refreshVisiblePrices();renderNeeded=true;
     },3000);
