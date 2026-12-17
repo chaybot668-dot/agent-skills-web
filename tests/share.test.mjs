@@ -159,3 +159,17 @@ test("Lượt vào từ link giới thiệu: ghi một lần mỗi phiên, khôn
   p = await page(b, { init: "Object.defineProperty(navigator,'doNotTrack',{value:'1'})" }); await p.goto("http://site.test/library.html?intro=1&ref=ABCD12"); await p.waitForTimeout(500); assert.equal(p.events.filter(e => e.p_event === "referral_visit").length, 0);
   await b.close();
 });
+
+test("Rà soát hoa hồng: điểm rủi ro chỉ để sắp xếp/hiển thị, dòng rủi ro cao lên đầu, không tự đổi trạng thái", async () => {
+  const b = await chromium.launch(); const MOCK = fs.readFileSync(path.join(ROOT, "tests/mock-supabase.js")); const U = "11111111-1111-1111-1111-111111111111", now = new Date().toISOString();
+  const base = { partner_id: U, code: "DOITAC1", full_name: "Đối Tác", order_code: 1, item: "m3", buyer_hint: "a***@y.com", currency: "VND", order_amount: 1000000, base_vnd: 1000000, rate_pct: 10, amount_vnd: 100000, source: "code", status: "review", created_at: now, order_status: "PAID", order_amount_now: 1000000, gateway_ref: "g" };
+  const coms = [{ ...base, id: 1, order_id: 1, order_code: 111, flags: [] }, { ...base, id: 2, order_id: 2, order_code: 222, flags: ["no_gateway_ref", "similar_email"], gateway_ref: null }, { ...base, id: 3, order_id: 3, order_code: 333, flags: ["repeat_buyer"] }];
+  const p = await page(b); await p.route("http://site.test/vendor/supabase.js", r => r.fulfill({ body: MOCK, contentType: "text/javascript" }));
+  await p.addInitScript(d => { window.__db = d; localStorage.setItem("sb-qgmobyxanpfoclgpfwvm-auth-token", JSON.stringify({ access_token: "a", refresh_token: "r" })); },
+    { rpc: { is_admin: true, partner_admin_data: { settings: { hold_days: 7, attribution_days: 36500, min_payout: 500000, tax_threshold: 2000000, tax_rate: 10, open: true, tiers: [{ min: 0, pct: 10 }] }, partners: [], commissions: coms, payouts: [] } } });
+  await p.goto("http://site.test/admin.html#partners"); await p.waitForSelector(".ad-risk-high");
+  const rows = await p.$$eval("table.ad-t tbody tr", r => r.map(x => x.innerText));
+  assert.match(rows[0], /222/); assert.match(rows[0], /Rủi ro cao · 70/); assert.match(rows[1] + rows[2], /Rủi ro thấp · 0/);
+  assert.equal((await p.$$eval(".ad-risk-mid", e => e.length)), 0, "khách mua lại không tính điểm");
+  assert.equal(await p.evaluate(() => (window.__rpc || []).filter(r => /admin_review|admin_pay|admin_set/.test(r[0])).length), 0, "không tự gọi duyệt/chi/khóa"); await b.close();
+});
