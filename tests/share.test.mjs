@@ -199,3 +199,16 @@ test("Admin: cảnh báo hoa hồng đã chi/vào phiếu chi nhưng đơn đã 
   const t = await p.innerText(".ad-claw"); assert.match(t, /2 khoản hoa hồng/); assert.match(t, /#111/); assert.match(t, /#222/); assert.doesNotMatch(t, /#333|#444/); assert.match(t, /KHÔNG tự trừ tiền/);
   assert.equal(await p.evaluate(() => (window.__rpc || []).filter(r => /admin_(pay|cancel|review|set|build)/.test(r[0])).length), 0); await b.close();
 });
+
+test("Admin: ô 'Trần hoa hồng mỗi khách' chỉ hiện khi đã chạy SQL v58 (cột có trong cài đặt), để trống = không trần", async () => {
+  const b = await chromium.launch(); const MOCK = fs.readFileSync(path.join(ROOT, "tests/mock-supabase.js"));
+  for (const withCap of [false, true]) {
+    const st = { hold_days: 7, attribution_days: 36500, min_payout: 500000, tax_threshold: 2000000, tax_rate: 10, open: true, tiers: [{ min: 0, pct: 10 }] }; if (withCap) st.cap_per_buyer_vnd = null;
+    const p = await page(b); await p.route("http://site.test/vendor/supabase.js", r => r.fulfill({ body: MOCK, contentType: "text/javascript" }));
+    await p.addInitScript(d => { window.__db = d; localStorage.setItem("sb-qgmobyxanpfoclgpfwvm-auth-token", JSON.stringify({ access_token: "a", refresh_token: "r" })); },
+      { rpc: { is_admin: true, partner_admin_data: { settings: st, partners: [], commissions: [], payouts: [] } } });
+    await p.goto("http://site.test/admin.html#partners"); await p.click("[data-pview=settings]"); await p.waitForSelector("#psA");
+    assert.equal(await p.locator("#psCap").count(), withCap ? 1 : 0); if (withCap) assert.equal(await p.inputValue("#psCap"), ""); await p.close();
+  }
+  await b.close();
+});
