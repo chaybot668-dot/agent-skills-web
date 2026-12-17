@@ -7,6 +7,7 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith(".html"))) test("CSP
   const s = fs.readFileSync(path.join(ROOT, f), "utf8");
   const m = s.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/); assert.ok(m, "thiếu meta CSP");
   const csp = m[1];
+  for (const h of ["academy", "supreme", "vn", "en"]) assert.ok(new RegExp("script-src[^;]*https://" + h + "\\.wistonecapital\\.com").test(csp), "thiếu nguồn wc-ping " + h);
   assert.match(csp, /object-src 'none'/); assert.match(csp, /base-uri 'self'/);
   assert.doesNotMatch(csp, /script-src[^;]*'unsafe-(inline|eval)'/);
   for (const x of s.matchAll(/<script>([\s\S]*?)<\/script>/g)) assert.ok(csp.includes("'sha256-" + crypto.createHash("sha256").update(x[1]).digest("base64") + "'"), "hash script nội tuyến không khớp");
