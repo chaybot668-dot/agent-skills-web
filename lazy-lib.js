@@ -15,5 +15,5 @@
     ["library", "challenge"].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   }
   ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (t) { addEventListener(t, go, { once: true, passive: true }); });
-  addEventListener("load", function () { (window.requestIdleCallback || setTimeout)(go, 2500); });
+  addEventListener("load", function () { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 2000 }); else go(); }, 2500); });
 })();
