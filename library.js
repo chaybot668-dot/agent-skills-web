@@ -1162,6 +1162,7 @@
      Nằm ở lib-deep.js, lib-deep2.js (tài chính cá nhân, thay cho cẩm nang PDF cũ) và lib-crypto.js (tiền mã hóa). Các tệp này phải nạp TRƯỚC library.js. */
   DOCS.push(...(window.WC_LIB_MORE || []).slice().sort((a, b) => +a.num - +b.num));
   DOCS.forEach(d => { if (!d.src && window.WC_LIB_SRC && WC_LIB_SRC[d.id]) d.src = WC_LIB_SRC[d.id]; });
+  window.WC_LIB_DOCS = DOCS;   // chỉ đọc: script/build-share.mjs dùng để sinh trang chia sẻ + Social Card
   Object.assign(LVL_EXTRA, {"quy-khan-cap": "beginner", "lai-kep-camnang": "beginner", "lam-phat-camnang": "beginner", "ngan-sach-ca-nhan": "beginner", "dca-camnang": "beginner", "etf-camnang": "beginner", "quan-tri-rui-ro-camnang": "intermediate", "tam-ly-camnang": "beginner", "nhan-dien-lua-dao-camnang": "beginner", "da-dang-hoa-camnang": "beginner", "dau-tu-toan-cau": "beginner",
     "bitcoin-gia-tri": "beginner", "khoa-bitcoin": "intermediate", "cau-tao-blockchain": "intermediate", "ethereum-hop-dong": "intermediate", "stablecoin": "intermediate"});
 
@@ -1343,16 +1344,19 @@
     body.innerHTML =
       `<figure class="lr-cov"><img src="img/lib/${d.id}.webp" alt="" width="960" height="540" decoding="async"></figure>` +
       `<header class="lr-head"><p class="eyebrow">${esc(catName(d.cat))}</p><h2 id="libRTitle">${esc(tx(d.title))}</h2>` +
+      (window.WC && WC.share ? WC.share.mini(d.id, tx(d.title)) : "") +
       `<ul class="lib-meta"><li>${esc(tx(d.fmt))}</li><li>${d.read} ${esc(tx(L.read))}</li><li>${esc(tx(L.upd))} ${dtx(d.upd)}</li><li class="lib-free">${esc(tx(L.free))}</li></ul></header>` +
       tocBlock(d) +
       `<div class="lr-body">${d.blocks.filter(only).map(block).join("")}</div>` +
       `<aside class="lr-take"><h3>${esc(tx(L.take))}</h3><ul>${d.take.map(t => `<li>${esc(tx(t))}</li>`).join("")}</ul></aside>` +
       `<section class="qz" id="libQuiz" aria-live="polite">${qHtml()}</section>` +
       supBlock(d) + srcBlock(d) +
+      (window.WC && WC.share ? WC.share.cta(d.id, tx(d.title), tx(d.sum)) : "") +
       `<p class="lr-disc">${esc(tx(L.disc))}</p>` +
       `<nav class="lr-nav" aria-label="Documents">` +
       (p ? `<button type="button" data-doc="${p.id}"><small>${esc(tx(L.prev))}</small><b>${esc(tx(p.title))}</b></button>` : `<span></span>`) +
       (n ? `<button type="button" data-doc="${n.id}" class="nx"><small>${esc(tx(L.next))}</small><b>${esc(tx(n.title))}</b></button>` : `<span></span>`) + `</nav>`;
+    if (window.WC && WC.share) WC.share.scan(body);
     $("#libRBack").textContent = tx(L.back);
     $("#libRClose").setAttribute("aria-label", tx(L.close));
     if (qz.doc !== openId) { reader.scrollTop = 0; jSeen = false; qReset(); }   // đổi ngôn ngữ thì giữ nguyên bài đang làm

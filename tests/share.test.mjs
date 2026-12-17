@@ -1,0 +1,126 @@
+/* Kiểm thử Smart Share. Chạy: node --test tests/share.test.mjs  (không cần mạng, không dùng tài khoản thật) */
+import { test, after } from "node:test"; import assert from "node:assert/strict"; import { createRequire } from "node:module";
+import fs from "node:fs"; import path from "node:path"; import url from "node:url";
+const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const ROOT = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), "..");
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".json": "application/json", ".webmanifest": "application/json" };
+const DOC = "quy-tac-cot-loi";
+const _launch = chromium.launch.bind(chromium), _bs = []; chromium.launch = async (...a) => { const b = await _launch(...a); _bs.push(b); return b; };
+after(async () => { for (const b of _bs) await b.close().catch(() => { }); });
+const CLIP = "window.__clip='';Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async t=>{window.__clip=t},readText:async()=>window.__clip}})";
+async function page(b, o = {}) {
+  const ctx = await b.newContext({ viewport: o.vp || { width: 1440, height: 900 }, permissions: ["clipboard-read", "clipboard-write"] });
+  const p = await ctx.newPage(); p.events = [];
+  await p.route("http://site.test/**", r => { const u = new URL(r.request().url()); let f = path.join(ROOT, decodeURIComponent(u.pathname)); if (f.endsWith("/")) f += "index.html";
+    if (!fs.existsSync(f)) return r.fulfill({ status: 404, body: "" }); r.fulfill({ status: 200, contentType: TYPES[path.extname(f)] || "application/octet-stream", body: fs.readFileSync(f) }); });
+  await p.route(/^https?:\/\/(?!site\.test)/, r => { const u = r.request().url(); if (/rpc\/growth_log/.test(u)) { p.events.push(JSON.parse(r.request().postData())); return r.fulfill({ status: 200, body: "null", contentType: "application/json" }); } r.abort(); });
+  await p.addInitScript(s => { localStorage.setItem("lang", "vi"); localStorage.setItem("langSrc", "user"); for (const k in s) localStorage.setItem(k, s[k]); }, o.ls || {});
+  await p.addInitScript(CLIP);
+  if (o.init) await p.addInitScript(o.init);
+  return p;
+}
+const openDoc = async p => { await p.goto("http://site.test/library.html?intro=1#doc-" + DOC); await p.waitForSelector(".wcs-cta"); };
+
+test("CTA cuối bài + nút nhỏ có mặt, mở modal, không báo 'đã chia sẻ'", async () => {
+  const b = await chromium.launch(); const p = await page(b); await openDoc(p);
+  assert.match(await p.textContent(".wcs-cta h3"), /Kiến thức có giá trị hơn khi được chia sẻ\./);
+  assert.match(await p.textContent(".wcs-cta"), /Chia sẻ bài viết/);
+  assert.equal(await p.locator(".wcs-mini").count(), 1);
+  await p.click(".wcs-cta-b"); await p.waitForSelector(".wcs-ov.is-on");
+  assert.equal(await p.locator("[data-wcs-p]").count(), 6);
+  const names = await p.$$eval(".wcs-pn", n => n.map(x => x.textContent));
+  for (const n of ["Facebook", "Messenger", "Zalo", "Discord", "TikTok"]) assert.ok(names.includes(n), n);
+  for (const id of ["zalo", "discord", "tiktok", "messenger", "copy"]) {
+    await p.click(`[data-wcs-p=${id}]`); await p.waitForFunction(() => document.querySelector("[data-wcs-st]").textContent.length > 0);
+    const st = await p.textContent("[data-wcs-st]"); assert.match(st, /Đã sao chép/); assert.doesNotMatch(st, /thành công|đã chia sẻ/i);
+    assert.equal(await p.evaluate(() => navigator.clipboard.readText()), "http://site.test/s/" + DOC + ".html");
+  }
+  await b.close();
+});
+
+test("Facebook mở cửa sổ sharer đúng URL, thông báo chỉ nói đã mở cửa sổ", async () => {
+  const b = await chromium.launch(); const p = await page(b, { init: "window.__w=[];window.open=(u)=>{__w.push(u);return {}}" }); await openDoc(p);
+  await p.click(".wcs-cta-b"); await p.click("[data-wcs-p=facebook]");
+  const w = await p.evaluate(() => window.__w); assert.equal(w.length, 1);
+  assert.match(w[0], /^https:\/\/www\.facebook\.com\/sharer\/sharer\.php\?u=/);
+  assert.match(await p.textContent("[data-wcs-st]"), /Đã mở cửa sổ Facebook/); assert.doesNotMatch(await p.textContent("[data-wcs-st]"), /thành công/i);
+  await b.close();
+});
+
+test("Native Share: chỉ hiện khi có navigator.share; resolve không khẳng định ai nhận", async () => {
+  const b = await chromium.launch(); let p = await page(b, { init: "delete navigator.share; Object.defineProperty(navigator,'share',{value:undefined,configurable:true})" }); await openDoc(p);
+  await p.click(".wcs-cta-b"); assert.equal(await p.locator("[data-wcs-native]").count(), 0);
+  p = await page(b, { init: "navigator.share=async d=>{window.__s=d}" }); await openDoc(p); await p.click(".wcs-cta-b"); await p.click("[data-wcs-native]");
+  await p.waitForFunction(() => window.__s);
+  assert.match((await p.evaluate(() => window.__s)).url, /\/s\/quy-tac-cot-loi\.html$/);
+  assert.match(await p.textContent("[data-wcs-st]"), /Hệ thống đã nhận yêu cầu/);
+  assert.ok(p.events.some(e => e.p_event === "native_share_resolved"));
+  p = await page(b, { init: "navigator.share=async()=>{const e=new Error('x');e.name='AbortError';throw e}" }); await openDoc(p); await p.click(".wcs-cta-b"); await p.click("[data-wcs-native]");
+  await p.waitForFunction(() => document.querySelector("[data-wcs-st]").textContent);
+  assert.ok(!p.events.some(e => e.p_event === "native_share_resolved")); await b.close();
+});
+
+test("Bàn phím, focus, scroll lock; đóng xong trả focus và mở khóa cuộn", async () => {
+  const b = await chromium.launch(); const p = await page(b); await openDoc(p);
+  await p.focus(".wcs-cta-b"); await p.keyboard.press("Enter"); await p.waitForSelector(".wcs-ov.is-on");
+  assert.ok(await p.evaluate(() => document.documentElement.classList.contains("wcs-lock")));
+  for (let i = 0; i < 14; i++) await p.keyboard.press("Tab");
+  assert.ok(await p.evaluate(() => !!document.activeElement.closest(".wcs-box")), "focus không được thoát khỏi hộp");
+  await p.keyboard.press("Escape"); await p.waitForTimeout(300);
+  assert.ok(await p.evaluate(() => !document.documentElement.classList.contains("wcs-lock")));
+  assert.ok(await p.evaluate(() => document.activeElement.classList.contains("wcs-cta-b")));
+  assert.ok(await p.evaluate(() => !document.getElementById("libReader").hidden), "ESC không được đóng cả bài đọc");
+  assert.equal(await p.evaluate(() => document.querySelector(".wcs-box").getAttribute("aria-modal")), "true"); await b.close();
+});
+
+test("Điện thoại: bottom sheet bám đáy, không tràn ngang", async () => {
+  const b = await chromium.launch(); const p = await page(b, { vp: { width: 375, height: 700 } }); await openDoc(p);
+  await p.click(".wcs-cta-b"); await p.waitForSelector(".wcs-ov.is-on"); await p.waitForTimeout(350);
+  const r = await p.evaluate(() => { const x = document.querySelector(".wcs-box").getBoundingClientRect(); return { b: x.bottom, w: x.width, l: x.left, sw: document.documentElement.scrollWidth }; });
+  assert.ok(Math.abs(r.b - 700) < 2, "bám đáy " + r.b); assert.ok(r.w <= 375 && r.l >= 0); assert.ok(r.sw <= 375); await b.close();
+});
+
+test("Trạng thái người dùng: khách / chờ duyệt / đối tác (không gắn mã nếu chưa chọn)", async () => {
+  const b = await chromium.launch();
+  let p = await page(b); await openDoc(p); await p.click(".wcs-cta-b");
+  const t = await p.textContent("[data-wcs-aff-slot]");
+  assert.match(t, /Chia sẻ giá trị\. Tạo thêm thu nhập\./); assert.match(t, /Trở thành đối tác/); assert.match(t, /Tìm hiểu chương trình đối tác/);
+  assert.doesNotMatch(t, /\d\s?%/, "CTA không được nêu mức hoa hồng");
+  p = await page(b, { ls: { wc_pt: "pending" } }); await openDoc(p); await p.click(".wcs-cta-b");
+  assert.match(await p.textContent("[data-wcs-aff-slot]"), /đang chờ duyệt/);
+  p = await page(b, { ls: { wc_pt: "approved", wc_pt_code: "ABCD12" } }); await openDoc(p); await p.click(".wcs-cta-b");
+  assert.equal(await p.inputValue("[data-wcs-url]"), "http://site.test/s/" + DOC + ".html", "mặc định KHÔNG gắn mã");
+  await p.check("[data-wcs-pt]"); assert.equal(await p.inputValue("[data-wcs-url]"), "http://site.test/s/" + DOC + ".html?ref=ABCD12");
+  await p.uncheck("[data-wcs-pt]"); assert.equal(await p.inputValue("[data-wcs-url]"), "http://site.test/s/" + DOC + ".html");
+  p = await page(b, { ls: { wc_pt: "none" }, init: "sessionStorage.setItem('wc_pt_pub',JSON.stringify({t:Date.now(),o:false}))" }); await openDoc(p); await p.click(".wcs-cta-b");
+  assert.equal((await p.textContent("[data-wcs-aff-slot]")).trim(), "", "chương trình đóng: không mời đăng ký"); await b.close();
+});
+
+test("Sự kiện: phân biệt bấm CTA, mở hộp, chọn nền tảng, sao chép; không gửi nếu DNT", async () => {
+  const b = await chromium.launch(); let p = await page(b); await openDoc(p); await p.click(".wcs-cta-b"); await p.click("[data-wcs-p=copy]");
+  await p.waitForFunction(() => document.querySelector("[data-wcs-st]").textContent); await p.waitForTimeout(200);
+  const ev = p.events.map(e => e.p_event);
+  for (const e of ["share_cta_click", "share_modal_open", "share_platform_select", "share_link_copied"]) assert.ok(ev.includes(e), e);
+  assert.ok(!ev.includes("share_intent"), "copy trực tiếp không phải share_intent"); assert.ok(p.events.every(e => /^[0-9a-f]{16}$/.test(e.p_sid)));
+  p = await page(b, { init: "Object.defineProperty(navigator,'doNotTrack',{value:'1'})" }); await openDoc(p); await p.click(".wcs-cta-b"); await p.waitForTimeout(200);
+  assert.equal(p.events.length, 0); await b.close();
+});
+
+test("Trang chia sẻ tĩnh: OG đủ, ảnh 1200x630, chuyển về bài, giữ ?ref hợp lệ", async () => {
+  const b = await chromium.launch(); const p = await page(b);
+  await p.goto("http://site.test/s/" + DOC + ".html?ref=ABCD12"); await p.waitForURL(/library\.html/);
+  assert.equal(new URL(p.url()).search, "?ref=ABCD12"); assert.equal(new URL(p.url()).hash, "#doc-" + DOC);
+  const html = fs.readFileSync(path.join(ROOT, "s", DOC + ".html"), "utf8");
+  for (const k of ["og:title", "og:description", "og:image\"", "og:url", "twitter:card", "rel=\"canonical\"", "og:image:width\" content=\"1200\"", "og:image:height\" content=\"630\""]) assert.ok(html.includes(k), k);
+  const dim = await p.evaluate(async u => { const i = new Image(); i.src = u; await i.decode(); return [i.naturalWidth, i.naturalHeight]; }, "http://site.test/img/og/" + DOC + ".jpg"); assert.deepEqual(dim, [1200, 630]);
+  const p2 = await page(b); await p2.goto("http://site.test/s/" + DOC + ".html?ref=<script>"); await p2.waitForURL(/library\.html/); assert.equal(new URL(p2.url()).search, "", "ref lạ bị bỏ");
+  await b.close();
+});
+
+test("Mọi bài thư viện đều có trang chia sẻ vi + en và ảnh OG; không có nội dung trả phí", async () => {
+  const b = await chromium.launch(); const p = await page(b); await p.goto("http://site.test/library.html?intro=1");
+  const ids = await p.evaluate(() => WC_LIB_DOCS.map(d => d.id)); assert.ok(ids.length >= 40);
+  for (const id of ids) for (const f of ["s/" + id + ".html", "s/en/" + id + ".html", "img/og/" + id + ".jpg"]) assert.ok(fs.existsSync(path.join(ROOT, f)), f);
+  const pages = fs.readdirSync(path.join(ROOT, "s")).filter(f => f.endsWith(".html")); assert.equal(pages.length, ids.length);
+  assert.ok(!fs.readdirSync(path.join(ROOT, "s")).some(f => /premium|^pf-/i.test(f))); await b.close();
+});

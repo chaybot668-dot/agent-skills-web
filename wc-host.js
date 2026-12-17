@@ -148,7 +148,7 @@
      3) chuyển về trang chủ công khai đúng ngôn ngữ bằng location.replace (nút Back không trả lại trang thành viên) */
   W.logout = async function (sb) {
     try { if (sb) { const r = await sb.auth.signOut({ scope: "global" }); if (r && r.error) await sb.auth.signOut({ scope: "local" }); } } catch (e) { try { await sb.auth.signOut({ scope: "local" }); } catch (e2) { } }
-    try { Object.keys(localStorage).forEach(k => { if (/^sb-.+-auth-token/.test(k) || /^(wc_tier|wc_fm_unread|wc_own)$/.test(k)) localStorage.removeItem(k); }); } catch (e) { }
+    try { Object.keys(localStorage).forEach(k => { if (/^sb-.+-auth-token/.test(k) || /^(wc_tier|wc_fm_unread|wc_own|wc_pt|wc_pt_code|wc_share_pt)$/.test(k)) localStorage.removeItem(k); }); } catch (e) { }
     try { (document.cookie || "").split("; ").forEach(c => { const n = c.split("=")[0]; if (/^wcs/.test(n) || n === "wc_own") { delCkAny(n); } }); if (prod) setCk("wclo", "1", 400); } catch (e) { }
     try { sessionStorage.clear(); } catch (e) { }
     W.own.mark();

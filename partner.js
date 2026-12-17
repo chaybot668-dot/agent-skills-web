@@ -161,7 +161,7 @@
       if (window.WC && WC.refClaim) WC.refClaim(sb);
       const r = await sb.rpc("partner_me");
       if (r.error) state = /function|does not exist|schema cache/i.test(r.error.message) ? "nosetup" : "ready";
-      else { me = r.data; state = "ready"; try { localStorage.setItem("wc_pt", (me && me.status) || "none"); } catch (e) { } }
+      else { me = r.data; state = "ready"; try { localStorage.setItem("wc_pt", (me && me.status) || "none"); if (me && me.status === "approved" && /^[A-Z0-9]{4,20}$/.test(me.code || "")) localStorage.setItem("wc_pt_code", me.code); else localStorage.removeItem("wc_pt_code"); } catch (e) { } }
     } else state = "ready";
     paint();
     loadFounder();
