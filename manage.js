@@ -190,7 +190,7 @@
   const markSeen = k => { try { localStorage.setItem(seenKey(k), String(Date.now())); } catch (e) { } };
   function badge(k) {
     if (k === "orders") { const s = seenAt("orders"); return s ? orders.filter(o => o.status === "PAID" && new Date(o.paid_at || o.created_at).getTime() > s).length : 0; }
-    if (k === "partners" && pa) return (pa.partners || []).filter(p => p.status === "pending").length + (pa.commissions || []).filter(c => c.status === "review").length + (pau ? (pau.missing || []).length : 0);
+    if (k === "partners" && pa) return (pa.partners || []).filter(p => p.status === "pending").length + (pa.commissions || []).filter(c => c.status === "review").length + (pa.commissions || []).filter(clawOf).length + (pau ? (pau.missing || []).length : 0);
     return 0;
   }
   /* Điểm rủi ro hoa hồng: CHỈ để sắp xếp và hiển thị cho người rà soát. Không tự khóa, không tự từ chối, không đổi trạng thái nào.
@@ -202,6 +202,9 @@
     if (c.order_amount_now != null && +c.order_amount_now !== +c.order_amount) n += 40;
     n = Math.min(100, n); return { n, lv: n >= 50 ? "high" : n >= 20 ? "mid" : "low" };
   }
+  /* Hoàn tiền SAU KHI đã vào đợt chi / đã chi: hệ thống chỉ hủy được hoa hồng chưa lập phiếu, nên khoản này cần Sếp xử lý TAY.
+     Quyết định của Sếp (2026-12-17): chỉ cảnh báo, không tự trừ tiền. Tính trực tiếp từ trạng thái đơn hiện tại, không cần SQL mới. */
+  const clawOf = c => !!c && (c.status === "paid" || (!!c.payout_id && c.status === "approved")) && !!c.order_status && c.order_status !== "PAID";
   const RISK_L = { high: "Rủi ro cao", mid: "Rủi ro vừa", low: "Rủi ro thấp" };
   const PFLAG = { similar_email: "Email giống đối tác", new_account: "Tài khoản tạo chưa tới 15 phút đã trả tiền", repeat_buyer: "Khách mua lại", large_order: "Đơn lớn (≥ 20 triệu)", no_gateway_ref: "Thiếu mã giao dịch của cổng", usd_converted: "Đơn USD đã quy đổi", amount_changed: "Số tiền đơn đã thay đổi" };
   const PST = { holding: "Đang giữ", review: "Chờ rà soát", approved: "Đã duyệt", rejected: "Loại", paid: "Đã chi", void: "Đơn bị hủy", ready: "Chờ chuyển khoản", cancelled: "Đã hủy phiếu", pending: "Chờ duyệt", suspended: "Tạm khóa" };
@@ -314,7 +317,7 @@
     } else {
       const T = Array.isArray(S.tiers) ? S.tiers : [];
       body = `<form id="paSet" class="ad-form"><fieldset class="ad-fs"><legend>Bậc hoa hồng (số đơn hợp lệ tối thiểu → %)</legend>${T.map((t, i) => `<div class="ad-two"><label>Bậc ${i + 1}: từ số đơn<input type="number" min="0" id="ptm-${i}" value="${esc(t.min)}"${i === 0 ? " readonly" : ""}></label><label>Hoa hồng %<input type="number" min="1" max="60" step="0.5" id="ptp-${i}" value="${esc(t.pct)}"></label></div>`).join("")}</fieldset>
-        <div class="ad-two"><label>Số ngày giữ trước khi rà soát<input type="number" id="psH" min="0" max="60" value="${esc(S.hold_days)}"></label><label>Số ngày khách thuộc về đối tác sau khi gắn<input type="number" id="psA" min="1" max="36500" value="${esc(S.attribution_days)}"></label></div>
+        <div class="ad-two"><label>Số ngày giữ trước khi rà soát<input type="number" id="psH" min="0" max="60" value="${esc(S.hold_days)}"></label><label>Số ngày khách thuộc về đối tác sau khi gắn<input type="number" id="psA" min="1" max="36500" value="${esc(S.attribution_days)}"></label></div>${"cap_per_buyer_vnd" in S ? `<div class="ad-two"><label>Trần hoa hồng mỗi khách (đ) — để trống = không trần<input type="number" id="psCap" min="1000" step="1000" value="${esc(S.cap_per_buyer_vnd ?? "")}"></label></div>` : ""}
         <div class="ad-two"><label>Mức chi tối thiểu (VND)<input type="number" id="psM" min="0" step="10000" value="${esc(S.min_payout)}"></label><label>Ngưỡng khấu trừ thuế mỗi lần chi (VND)<input type="number" id="psT" min="0" step="100000" value="${esc(S.tax_threshold)}"></label></div>
         <div class="ad-two"><label>Thuế suất khấu trừ (%)<input type="number" id="psR" min="0" max="50" step="0.5" value="${esc(S.tax_rate)}"></label><label class="ad-chk"><input type="checkbox" id="psO"${S.open ? " checked" : ""}> Đang nhận đối tác mới</label></div>
         ${S.founder_slots !== undefined ? `<fieldset class="ad-fs"><legend>Đối tác sáng lập (số suất, mức hoa hồng, đồng hồ)</legend>
@@ -325,7 +328,8 @@
         <p class="mb-fine">Đổi tỷ lệ chỉ áp dụng cho đơn mới; hoa hồng đã ghi nhận giữ nguyên tỷ lệ lúc phát sinh. Mặc định thuế theo quy định hiện hành: khấu trừ 10% cho mỗi lần chi từ 2.000.000 đ cho cá nhân không ký hợp đồng lao động. Hãy hỏi kế toán trước khi đổi.</p>
         <button type="submit" class="btn btn-primary">Lưu cài đặt</button></form>`;
     }
-    return `<div class="ad-cards ad-cards-sm">${card(P.filter(p => p.status === "approved").length, "Đối tác hoạt động")}${card(pend.length, "Đơn đăng ký chờ duyệt")}${card(vnd(sum(rev, "amount_vnd")) || "0 đ", "Chờ rà soát")}${card(vnd(sum(appr, "amount_vnd")) || "0 đ", "Đã duyệt, chưa lập phiếu")}${card(vnd(sum(Y.filter(y => y.status === "paid"), "net")) || "0 đ", "Đã chi (thực nhận)")}</div>
+    const claw = C.filter(clawOf), clawBox = claw.length ? `<div class="ad-msg is-warn ad-claw" role="alert"><b>⚠ ${claw.length} khoản hoa hồng đã vào đợt chi hoặc đã chi, nhưng đơn đã hoàn/hủy (tổng ${esc(vnd(sum(claw, "amount_vnd")))}).</b> Hệ thống KHÔNG tự trừ tiền. Hãy xử lý thủ công với đối tác trước khi chi tiếp.<div class="ad-tw" tabindex="0" role="region" aria-label="Hoa hồng cần thu hồi"><table class="ad-t"><thead><tr><th>Đối tác</th><th>Đơn</th><th>Trạng thái đơn</th><th>Hoa hồng</th><th>Tình trạng</th></tr></thead><tbody>${claw.map(c => `<tr><td>${esc(c.full_name)} <small>(${esc(c.code)})</small></td><td>#${esc(c.order_code)}</td><td>${esc(c.order_status)}</td><td>${esc(vnd(c.amount_vnd))}</td><td>${c.status === "paid" ? "Đã chi" : "Đã vào phiếu chi, chưa chi"}</td></tr>`).join("")}</tbody></table></div></div>` : "";
+    return clawBox + `<div class="ad-cards ad-cards-sm">${card(P.filter(p => p.status === "approved").length, "Đối tác hoạt động")}${card(pend.length, "Đơn đăng ký chờ duyệt")}${card(vnd(sum(rev, "amount_vnd")) || "0 đ", "Chờ rà soát")}${card(vnd(sum(appr, "amount_vnd")) || "0 đ", "Đã duyệt, chưa lập phiếu")}${card(vnd(sum(Y.filter(y => y.status === "paid"), "net")) || "0 đ", "Đã chi (thực nhận)")}</div>
       <div class="ad-subtabs">${sub.map(([k, l]) => `<button type="button" class="btn btn-sm${paView === k ? " btn-primary" : ""}" data-pview="${k}">${esc(l)}</button>`).join("")}</div>${body}`;
   }
   /* nén ảnh bill về WebP ≤1600px (PDF giữ nguyên), tối đa 5 MB */
@@ -389,7 +393,7 @@
     on("#pfBack", "click", () => paDo(async () => { const r = await sb.rpc("partner_founder_backfill"); if (r.error) throw r.error; msg = { type: "ok", text: "Đã gán số sáng lập cho " + r.data + " đối tác." }; }));
     on("#paSet", "submit", e => { e.preventDefault(); const T = (pa.settings.tiers || []).map((t, i) => ({ min: Number($("#ptm-" + i).value), pct: Number($("#ptp-" + i).value) }));
       if (T.some((t, i) => !(t.pct > 0) || !(t.min >= 0) || (i && t.min <= T[i - 1].min))) return note("warn", "Số đơn mỗi bậc phải tăng dần và tỷ lệ phải lớn hơn 0.");
-      paDo(async () => { const r = await sb.from("partner_settings").update({ tiers: T, hold_days: Number($("#psH").value), attribution_days: Number($("#psA").value), min_payout: Number($("#psM").value), tax_threshold: Number($("#psT").value), tax_rate: Number($("#psR").value), open: $("#psO").checked, ...($("#pfN") ? { founder_slots: Number($("#pfN").value), founder_pct: Number($("#pfP").value), founder_open: $("#pfO").checked, founder_ends_at: $("#pfE").value ? new Date($("#pfE").value).toISOString() : null } : {}), updated_at: new Date().toISOString() }).eq("id", 1); if (r.error) throw r.error; msg = { type: "ok", text: "Đã lưu cài đặt đối tác." }; }); });
+      paDo(async () => { const r = await sb.from("partner_settings").update({ tiers: T, hold_days: Number($("#psH").value), attribution_days: Number($("#psA").value), ...($("#psCap") ? { cap_per_buyer_vnd: $("#psCap").value === "" ? null : Number($("#psCap").value) } : {}), min_payout: Number($("#psM").value), tax_threshold: Number($("#psT").value), tax_rate: Number($("#psR").value), open: $("#psO").checked, ...($("#pfN") ? { founder_slots: Number($("#pfN").value), founder_pct: Number($("#pfP").value), founder_open: $("#pfO").checked, founder_ends_at: $("#pfE").value ? new Date($("#pfE").value).toISOString() : null } : {}), updated_at: new Date().toISOString() }).eq("id", 1); if (r.error) throw r.error; msg = { type: "ok", text: "Đã lưu cài đặt đối tác." }; }); });
   }
   /* ---------- BÀI HỌC VIDEO SUPREME ---------- */
   let lQ = "", lLv = "all", lEdit = null, lMedia = null;

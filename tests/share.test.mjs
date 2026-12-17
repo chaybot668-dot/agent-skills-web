@@ -186,3 +186,29 @@ test("Trang chia sẻ tĩnh có CSP chặt, không script nội tuyến", async 
   for (const f of fs.readdirSync(path.join(ROOT, "s")).filter(f => f.endsWith(".html"))) { const h = fs.readFileSync(path.join(ROOT, "s", f), "utf8");
     assert.match(h, /Content-Security-Policy" content="default-src 'none'; script-src 'self'/, f); assert.doesNotMatch(h, /<script>/, f); }
 });
+
+test("Admin: cảnh báo hoa hồng đã chi/vào phiếu chi nhưng đơn đã hoàn; không tự trừ tiền, không gọi lệnh chi/hủy", async () => {
+  const b = await chromium.launch(); const MOCK = fs.readFileSync(path.join(ROOT, "tests/mock-supabase.js")); const U = "11111111-1111-1111-1111-111111111111", now = new Date().toISOString();
+  const base = { partner_id: U, code: "DOITAC1", full_name: "Đối Tác", item: "m3", buyer_hint: "a***@y.com", currency: "VND", order_amount: 1000000, base_vnd: 1000000, rate_pct: 10, amount_vnd: 100000, source: "code", created_at: now, order_amount_now: 1000000, gateway_ref: "g" };
+  const coms = [{ ...base, id: 1, order_id: 1, order_code: 111, status: "paid", payout_id: 5, order_status: "REFUNDED" }, { ...base, id: 2, order_id: 2, order_code: 222, status: "approved", payout_id: 6, order_status: "CANCELLED" },
+    { ...base, id: 3, order_id: 3, order_code: 333, status: "paid", payout_id: 5, order_status: "PAID" }, { ...base, id: 4, order_id: 4, order_code: 444, status: "void", payout_id: null, order_status: "REFUNDED" }];
+  const p = await page(b); await p.route("http://site.test/vendor/supabase.js", r => r.fulfill({ body: MOCK, contentType: "text/javascript" }));
+  await p.addInitScript(d => { window.__db = d; localStorage.setItem("sb-qgmobyxanpfoclgpfwvm-auth-token", JSON.stringify({ access_token: "a", refresh_token: "r" })); },
+    { rpc: { is_admin: true, partner_admin_data: { settings: { hold_days: 7, attribution_days: 36500, min_payout: 500000, tax_threshold: 2000000, tax_rate: 10, open: true, tiers: [{ min: 0, pct: 10 }] }, partners: [], commissions: coms, payouts: [] } } });
+  await p.goto("http://site.test/admin.html#partners"); await p.waitForSelector(".ad-claw");
+  const t = await p.innerText(".ad-claw"); assert.match(t, /2 khoản hoa hồng/); assert.match(t, /#111/); assert.match(t, /#222/); assert.doesNotMatch(t, /#333|#444/); assert.match(t, /KHÔNG tự trừ tiền/);
+  assert.equal(await p.evaluate(() => (window.__rpc || []).filter(r => /admin_(pay|cancel|review|set|build)/.test(r[0])).length), 0); await b.close();
+});
+
+test("Admin: ô 'Trần hoa hồng mỗi khách' chỉ hiện khi đã chạy SQL v58 (cột có trong cài đặt), để trống = không trần", async () => {
+  const b = await chromium.launch(); const MOCK = fs.readFileSync(path.join(ROOT, "tests/mock-supabase.js"));
+  for (const withCap of [false, true]) {
+    const st = { hold_days: 7, attribution_days: 36500, min_payout: 500000, tax_threshold: 2000000, tax_rate: 10, open: true, tiers: [{ min: 0, pct: 10 }] }; if (withCap) st.cap_per_buyer_vnd = null;
+    const p = await page(b); await p.route("http://site.test/vendor/supabase.js", r => r.fulfill({ body: MOCK, contentType: "text/javascript" }));
+    await p.addInitScript(d => { window.__db = d; localStorage.setItem("sb-qgmobyxanpfoclgpfwvm-auth-token", JSON.stringify({ access_token: "a", refresh_token: "r" })); },
+      { rpc: { is_admin: true, partner_admin_data: { settings: st, partners: [], commissions: [], payouts: [] } } });
+    await p.goto("http://site.test/admin.html#partners"); await p.click("[data-pview=settings]"); await p.waitForSelector("#psA");
+    assert.equal(await p.locator("#psCap").count(), withCap ? 1 : 0); if (withCap) assert.equal(await p.inputValue("#psCap"), ""); await p.close();
+  }
+  await b.close();
+});
