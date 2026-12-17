@@ -173,3 +173,16 @@ test("Rà soát hoa hồng: điểm rủi ro chỉ để sắp xếp/hiển th�
   assert.equal((await p.$$eval(".ad-risk-mid", e => e.length)), 0, "khách mua lại không tính điểm");
   assert.equal(await p.evaluate(() => (window.__rpc || []).filter(r => /admin_review|admin_pay|admin_set/.test(r[0])).length), 0, "không tự gọi duyệt/chi/khóa"); await b.close();
 });
+
+test("Facebook: cửa sổ thật mở ra (không giả lập window.open) và giao diện không báo bị chặn", async () => {
+  const b = await chromium.launch(); const p = await page(b); await openDoc(p);
+  await p.click(".wcs-cta-b"); const [pop] = await Promise.all([p.context().waitForEvent("page", { timeout: 8000 }), p.click("[data-wcs-p=facebook]")]);
+  assert.match(pop.url() + (await pop.evaluate(() => location.href).catch(() => "")), /facebook\.com\/sharer\/sharer\.php\?u=http/);
+  assert.match(await p.textContent("[data-wcs-st]"), /Đã mở cửa sổ Facebook/); assert.doesNotMatch(await p.textContent("[data-wcs-st]"), /chặn/);
+  await b.close();
+});
+
+test("Trang chia sẻ tĩnh có CSP chặt, không script nội tuyến", async () => {
+  for (const f of fs.readdirSync(path.join(ROOT, "s")).filter(f => f.endsWith(".html"))) { const h = fs.readFileSync(path.join(ROOT, "s", f), "utf8");
+    assert.match(h, /Content-Security-Policy" content="default-src 'none'; script-src 'self'/, f); assert.doesNotMatch(h, /<script>/, f); }
+});

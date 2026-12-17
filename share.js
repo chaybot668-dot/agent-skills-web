@@ -140,7 +140,8 @@
     const p = PLAT.find(x => x.id === id);
     if (p.mode === "direct") {
       log("share_intent", cur.id, id);
-      const w = window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url), "_blank", "noopener,noreferrer");
+      const w = window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url), "_blank");   // KHÔNG dùng "noopener" trong tham số: trình duyệt khi đó luôn trả null nên không phân biệt được bị chặn popup
+      if (w) { try { w.opener = null; } catch (x) { } }
       say(w ? L("Đã mở cửa sổ Facebook. Việc đăng bài chỉ hoàn tất khi bạn xác nhận ở đó.", "Facebook window opened. Nothing is posted until you confirm there.") : L("Trình duyệt chặn cửa sổ mới. Hãy cho phép cửa sổ bật lên hoặc sao chép liên kết.", "The browser blocked the window. Allow pop-ups or copy the link."), w ? "" : "err");
       return;
     }
