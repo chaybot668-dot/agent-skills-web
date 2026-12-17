@@ -190,7 +190,7 @@
   const markSeen = k => { try { localStorage.setItem(seenKey(k), String(Date.now())); } catch (e) { } };
   function badge(k) {
     if (k === "orders") { const s = seenAt("orders"); return s ? orders.filter(o => o.status === "PAID" && new Date(o.paid_at || o.created_at).getTime() > s).length : 0; }
-    if (k === "partners" && pa) return (pa.partners || []).filter(p => p.status === "pending").length + (pa.commissions || []).filter(c => c.status === "review").length + (pau ? (pau.missing || []).length : 0);
+    if (k === "partners" && pa) return (pa.partners || []).filter(p => p.status === "pending").length + (pa.commissions || []).filter(c => c.status === "review").length + (pa.commissions || []).filter(clawOf).length + (pau ? (pau.missing || []).length : 0);
     return 0;
   }
   /* Điểm rủi ro hoa hồng: CHỈ để sắp xếp và hiển thị cho người rà soát. Không tự khóa, không tự từ chối, không đổi trạng thái nào.
@@ -202,6 +202,9 @@
     if (c.order_amount_now != null && +c.order_amount_now !== +c.order_amount) n += 40;
     n = Math.min(100, n); return { n, lv: n >= 50 ? "high" : n >= 20 ? "mid" : "low" };
   }
+  /* Hoàn tiền SAU KHI đã vào đợt chi / đã chi: hệ thống chỉ hủy được hoa hồng chưa lập phiếu, nên khoản này cần Sếp xử lý TAY.
+     Quyết định của Sếp (2026-12-17): chỉ cảnh báo, không tự trừ tiền. Tính trực tiếp từ trạng thái đơn hiện tại, không cần SQL mới. */
+  const clawOf = c => !!c && (c.status === "paid" || (!!c.payout_id && c.status === "approved")) && !!c.order_status && c.order_status !== "PAID";
   const RISK_L = { high: "Rủi ro cao", mid: "Rủi ro vừa", low: "Rủi ro thấp" };
   const PFLAG = { similar_email: "Email giống đối tác", new_account: "Tài khoản tạo chưa tới 15 phút đã trả tiền", repeat_buyer: "Khách mua lại", large_order: "Đơn lớn (≥ 20 triệu)", no_gateway_ref: "Thiếu mã giao dịch của cổng", usd_converted: "Đơn USD đã quy đổi", amount_changed: "Số tiền đơn đã thay đổi" };
   const PST = { holding: "Đang giữ", review: "Chờ rà soát", approved: "Đã duyệt", rejected: "Loại", paid: "Đã chi", void: "Đơn bị hủy", ready: "Chờ chuyển khoản", cancelled: "Đã hủy phiếu", pending: "Chờ duyệt", suspended: "Tạm khóa" };
@@ -325,7 +328,8 @@
         <p class="mb-fine">Đổi tỷ lệ chỉ áp dụng cho đơn mới; hoa hồng đã ghi nhận giữ nguyên tỷ lệ lúc phát sinh. Mặc định thuế theo quy định hiện hành: khấu trừ 10% cho mỗi lần chi từ 2.000.000 đ cho cá nhân không ký hợp đồng lao động. Hãy hỏi kế toán trước khi đổi.</p>
         <button type="submit" class="btn btn-primary">Lưu cài đặt</button></form>`;
     }
-    return `<div class="ad-cards ad-cards-sm">${card(P.filter(p => p.status === "approved").length, "Đối tác hoạt động")}${card(pend.length, "Đơn đăng ký chờ duyệt")}${card(vnd(sum(rev, "amount_vnd")) || "0 đ", "Chờ rà soát")}${card(vnd(sum(appr, "amount_vnd")) || "0 đ", "Đã duyệt, chưa lập phiếu")}${card(vnd(sum(Y.filter(y => y.status === "paid"), "net")) || "0 đ", "Đã chi (thực nhận)")}</div>
+    const claw = C.filter(clawOf), clawBox = claw.length ? `<div class="ad-msg is-warn ad-claw" role="alert"><b>⚠ ${claw.length} khoản hoa hồng đã vào đợt chi hoặc đã chi, nhưng đơn đã hoàn/hủy (tổng ${esc(vnd(sum(claw, "amount_vnd")))}).</b> Hệ thống KHÔNG tự trừ tiền. Hãy xử lý thủ công với đối tác trước khi chi tiếp.<div class="ad-tw" tabindex="0" role="region" aria-label="Hoa hồng cần thu hồi"><table class="ad-t"><thead><tr><th>Đối tác</th><th>Đơn</th><th>Trạng thái đơn</th><th>Hoa hồng</th><th>Tình trạng</th></tr></thead><tbody>${claw.map(c => `<tr><td>${esc(c.full_name)} <small>(${esc(c.code)})</small></td><td>#${esc(c.order_code)}</td><td>${esc(c.order_status)}</td><td>${esc(vnd(c.amount_vnd))}</td><td>${c.status === "paid" ? "Đã chi" : "Đã vào phiếu chi, chưa chi"}</td></tr>`).join("")}</tbody></table></div></div>` : "";
+    return clawBox + `<div class="ad-cards ad-cards-sm">${card(P.filter(p => p.status === "approved").length, "Đối tác hoạt động")}${card(pend.length, "Đơn đăng ký chờ duyệt")}${card(vnd(sum(rev, "amount_vnd")) || "0 đ", "Chờ rà soát")}${card(vnd(sum(appr, "amount_vnd")) || "0 đ", "Đã duyệt, chưa lập phiếu")}${card(vnd(sum(Y.filter(y => y.status === "paid"), "net")) || "0 đ", "Đã chi (thực nhận)")}</div>
       <div class="ad-subtabs">${sub.map(([k, l]) => `<button type="button" class="btn btn-sm${paView === k ? " btn-primary" : ""}" data-pview="${k}">${esc(l)}</button>`).join("")}</div>${body}`;
   }
   /* nén ảnh bill về WebP ≤1600px (PDF giữ nguyên), tối đa 5 MB */
