@@ -3357,3 +3357,7 @@ body:has(.wc-okxfab):has(.mb-fab:not([hidden])) .wc-ptfab{bottom:calc(182px + en
 .pil-pts li{position:relative;padding-left:22px;font-size:.88rem;line-height:1.5;color:var(--text-2,inherit)}
 .pil-pts li::before{content:"";position:absolute;left:2px;top:.5em;width:10px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg) translateY(-30%)}
 #ecosystem .card p b{color:var(--text,inherit);font-weight:600}
+
+/* Trang chủ nạp thư viện muộn (lazy-lib.js): giữ chỗ để không bị nhảy bố cục khi lưới tài liệu hiện ra. */
+#libGrid:empty{min-height:560px}
+@media(max-width:700px){#libGrid:empty{min-height:1500px}}
