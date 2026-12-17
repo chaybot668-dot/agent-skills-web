@@ -140,3 +140,10 @@
 .pt-fd-me b{color:var(--pg)}
 @media(max-width:640px){.pt-fd-card{padding:20px}.pt-fd-n b{font-size:2.6rem}.pt-fd-clk span{min-width:54px}.pt-fd-chips li{width:34px;height:34px}}
 @media(prefers-reduced-motion:reduce){.pt-fd-chips li.is-next{animation:none}}
+
+.pt-docs{margin:0 0 16px;border:1px solid rgba(198,166,107,.28);border-radius:14px;padding:10px 14px}
+.pt-docs summary{cursor:pointer;font-weight:600;font-size:.9rem}
+.pt-docs-q{width:100%;box-sizing:border-box;margin:12px 0 8px;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.18);color:inherit;font:inherit}
+.pt-docs-l{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto}
+.pt-docs-l li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:.85rem}
+.pt-docs-l button{flex:none;padding:5px 12px;border-radius:999px;border:1px solid rgba(198,166,107,.4);background:transparent;color:var(--champagne,#C6A66B);cursor:pointer;font:inherit;font-size:.78rem}

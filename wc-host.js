@@ -148,7 +148,7 @@
      3) chuyển về trang chủ công khai đúng ngôn ngữ bằng location.replace (nút Back không trả lại trang thành viên) */
   W.logout = async function (sb) {
     try { if (sb) { const r = await sb.auth.signOut({ scope: "global" }); if (r && r.error) await sb.auth.signOut({ scope: "local" }); } } catch (e) { try { await sb.auth.signOut({ scope: "local" }); } catch (e2) { } }
-    try { Object.keys(localStorage).forEach(k => { if (/^sb-.+-auth-token/.test(k) || /^(wc_tier|wc_fm_unread|wc_own)$/.test(k)) localStorage.removeItem(k); }); } catch (e) { }
+    try { Object.keys(localStorage).forEach(k => { if (/^sb-.+-auth-token/.test(k) || /^(wc_tier|wc_fm_unread|wc_own|wc_pt|wc_pt_code|wc_share_pt)$/.test(k)) localStorage.removeItem(k); }); } catch (e) { }
     try { (document.cookie || "").split("; ").forEach(c => { const n = c.split("=")[0]; if (/^wcs/.test(n) || n === "wc_own") { delCkAny(n); } }); if (prod) setCk("wclo", "1", 400); } catch (e) { }
     try { sessionStorage.clear(); } catch (e) { }
     W.own.mark();
@@ -218,7 +218,13 @@
       if (okc(c)) {
         save(c);
         try { if (sessionStorage.getItem("wc_refc") !== c) { sessionStorage.setItem("wc_refc", c);
-          fetch("https://qgmobyxanpfoclgpfwvm.supabase.co/rest/v1/rpc/partner_click", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json", apikey: "sb_publishable_IWf00NPmxrOtepvJa9GQag_FQOj5-71" }, body: JSON.stringify({ p_code: c }) }).catch(() => { }); } } catch (e) { }
+          fetch("https://qgmobyxanpfoclgpfwvm.supabase.co/rest/v1/rpc/partner_click", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json", apikey: "sb_publishable_IWf00NPmxrOtepvJa9GQag_FQOj5-71" }, body: JSON.stringify({ p_code: c }) }).catch(() => { });
+          /* lượt vào từ link giới thiệu, ẩn danh (SQL v57): một lần mỗi phiên và mỗi mã; không IP, không cookie; tôn trọng Do Not Track. KHÔNG dùng để tính hoa hồng. */
+          if (navigator.doNotTrack !== "1" && navigator.globalPrivacyControl !== true) {
+            let sd = sessionStorage.getItem("wcs_sid"); if (!sd) { sd = Array.from(crypto.getRandomValues(new Uint8Array(8)), x => x.toString(16).padStart(2, "0")).join(""); sessionStorage.setItem("wcs_sid", sd); }
+            const dm = /^#doc-([a-z0-9-]{2,60})$/.exec(location.hash);
+            fetch("https://qgmobyxanpfoclgpfwvm.supabase.co/rest/v1/rpc/growth_log", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json", apikey: "sb_publishable_IWf00NPmxrOtepvJa9GQag_FQOj5-71" }, body: JSON.stringify({ p_event: "referral_visit", p_doc: dm ? dm[1] : null, p_ref: c, p_sid: sd, p_lang: document.documentElement.lang === "en" ? "en" : "vi" }) }).catch(() => { });
+          } } } catch (e) { }
       }
     }
     W.refCode = read;

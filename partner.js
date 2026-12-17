@@ -55,6 +55,16 @@
   /* ---------- bảng điều khiển thật ---------- */
   const ST = { holding: ["Đang giữ", "Holding", "is-wait"], review: ["Chờ rà soát", "In review", "is-wait"], approved: ["Đã duyệt", "Approved", "is-ok"], paid: ["Đã chi", "Paid", "is-ok"], rejected: ["Không hợp lệ", "Rejected", "is-bad"], void: ["Đơn bị hủy", "Cancelled", "is-bad"], ready: ["Chờ chuyển khoản", "Payout ready", "is-wait"] };
   const st = k => { const x = ST[k] || [k, k, ""]; return `<em class="${x[2]}">${esc(L(x[0], x[1]))}</em>`; };
+  /* Liên kết theo bài: lấy danh sách từ s/index.json (chỉ bài công khai), dựng link /s/<id>.html?ref=MÃ. Mã chỉ là nhãn giới thiệu, không phải quyền truy cập. */
+  let docsIdx = null;
+  async function docsList(box) {
+    const ul = box.querySelector("[data-pt-docl]"), q = box.querySelector("[data-pt-docq]"), code = me && me.code; if (!ul || !/^[A-Z0-9]{4,20}$/.test(code || "")) return;
+    try { if (!docsIdx) { const r = await fetch("s/index.json", { cache: "no-cache" }); docsIdx = r.ok ? await r.json() : []; } } catch (e) { docsIdx = []; }
+    const draw = () => { const f = (q.value || "").toLowerCase().trim(), en = !vi();
+      const rows = docsIdx.filter(d => /^[a-z0-9-]{2,60}$/.test(d.id) && (!f || (d.vi + " " + d.en).toLowerCase().includes(f))).slice(0, 60);
+      ul.innerHTML = rows.length ? rows.map(d => { const u = `https://wistonecapital.com/s/${en ? "en/" : ""}${d.id}.html?ref=${code}`; return `<li><span>${esc(en ? d.en : d.vi)}</span><button type="button" data-copy="${esc(u)}">${L("Sao chép", "Copy")}</button></li>`; }).join("") : `<li class="pt-fine">${L("Không có bài phù hợp.", "No matching article.")}</li>`; };
+    q.oninput = draw; draw();
+  }
   function dash() {
     const d = me, box = $("#ptDash"); if (!box || !d || d.status !== "approved") return;
     const nx = TIERS[d.tier + 1], link = `https://wistonecapital.com/?ref=${d.code}`;
@@ -63,6 +73,7 @@
       <div class="pt-dash-h"><span class="pt-dash-av">${esc((d.full_name || "?").trim().split(/\s+/).slice(-2).map(w => w[0]).join("").toUpperCase())}</span><div><b>${esc(d.full_name)}</b><span class="pt-tier-chip">★ <span>${esc(tName(d.tier))} · ${fdNo && FD ? Math.max(+d.pct, +FD.pct) : d.pct}%</span></span></div></div>
       ${fdNo ? `<p class="pt-fd-me">★ ${L("Đối tác sáng lập", "Founding partner")} <b>#${two(fdNo)}</b> · ${L("hoa hồng tối thiểu", "minimum commission")} ${FD ? FD.pct : 20}%</p>` : ""}
       <div class="pt-link"><code>${esc(link)}</code><button type="button" data-copy="${esc(link)}">${L("Sao chép", "Copy")}</button></div>
+      <details class="pt-docs" data-pt-docs><summary>${L("Liên kết theo bài viết (tài liệu miễn phí)", "Links per article (free documents)")}</summary><div class="pt-docs-b"><input type="search" class="pt-docs-q" data-pt-docq placeholder="${esc(L("Tìm bài viết…", "Search articles…"))}" aria-label="${esc(L("Tìm bài viết", "Search articles"))}"><ul class="pt-docs-l" data-pt-docl><li class="pt-fine">${L("Đang tải…", "Loading…")}</li></ul><p class="pt-fine">${L("Liên kết dẫn tới trang chia sẻ công khai của bài, chỉ đọc được tài liệu miễn phí; mã của bạn không mở khóa nội dung trả phí.", "Links go to the article's public share page, free documents only; your code never unlocks paid content.")}</p></div></details>
       <p class="pt-fine" style="margin:-8px 0 14px">${L("Mã giới thiệu", "Referral code")}: <b data-pt-code>${esc(d.code)}</b>. ${L("Gắn ?ref=" + d.code + " vào cuối bất kỳ đường dẫn nào của WISTONE cũng được.", "You can add ?ref=" + d.code + " to any WISTONE link.")}</p>
       <div class="pt-kpi"><div><b>${(+d.clicks).toLocaleString("vi-VN")}</b><span>${L("Lượt bấm", "Clicks")}</span></div><div><b>${(+d.signups).toLocaleString("vi-VN")}</b><span>${L("Khách đã gắn", "Linked customers")}</span></div><div><b>${(+d.orders).toLocaleString("vi-VN")}</b><span>${L("Đơn hợp lệ", "Valid orders")}</span></div></div>
       <div class="pt-prog"><p><span>${nx ? L("Lên " + tName(d.tier + 1), "To " + tName(d.tier + 1)) : L("Bậc cao nhất", "Top tier")}</span><b>${nx ? `${d.orders} / ${nx.min}` : "★"}</b></p><div class="pt-bar"><i style="width:${pct}%"></i></div><p class="pt-fine">${nx ? L(`Còn ${nx.min - d.orders} đơn để nhận ${nx.pct}%`, `${nx.min - d.orders} more orders to reach ${nx.pct}%`) : L("Bạn đang hưởng tỷ lệ cao nhất", "You are on the highest rate")}</p></div>
@@ -70,6 +81,7 @@
       ${(d.recent || []).length ? `<table class="pt-tbl"><thead><tr><th>${L("Ngày", "Date")}</th><th>${L("Gói", "Plan")}</th><th>${L("Hoa hồng", "Commission")}</th><th>${L("Trạng thái", "Status")}</th></tr></thead><tbody>${d.recent.slice(0, 8).map(r => `<tr><td>${esc(date(r.created_at))}</td><td>${esc(ITEM[r.item] || r.item)}<br><small>${esc(r.buyer_hint)}</small></td><td>${money(r.amount_vnd)}<br><small>${r.rate_pct}% × ${money(r.base_vnd)}</small></td><td>${st(r.status)}</td></tr>`).join("")}</tbody></table>` : `<p class="pt-fine">${L("Chưa có đơn nào. Hãy chia sẻ link của bạn tới những người thật sự cần.", "No orders yet. Share your link with people who truly need it.")}</p>`}
       ${(d.payouts || []).length ? `<h3 class="pt-h3">${L("Các lần chi trả", "Payouts")}</h3><table class="pt-tbl"><thead><tr><th>${L("Kỳ", "Period")}</th><th>${L("Tổng", "Gross")}</th><th>${L("Thuế TNCN", "Tax")}</th><th>${L("Thực nhận", "Net")}</th><th>${L("Trạng thái", "Status")}</th></tr></thead><tbody>${d.payouts.map(p => `<tr><td>${esc(p.period)}</td><td>${money(p.gross)}</td><td>${money(p.tax)}</td><td><b>${money(p.net)}</b>${p.transfer_ref ? `<br><small>${esc(p.transfer_ref)}</small>` : ""}</td><td>${st(p.status)}${p.receipt_path ? `<br><button type="button" class="pt-mini" data-bill="${esc(p.receipt_path)}">${L("Xem bill", "View receipt")}</button>` : ""}</td></tr>`).join("")}</tbody></table>` : ""}`;
     tiers(d.tier);
+    const dd = box.querySelector("[data-pt-docs]"); if (dd) dd.addEventListener("toggle", () => { if (dd.open) docsList(dd); }, { once: true });
   }
 
 
@@ -161,7 +173,7 @@
       if (window.WC && WC.refClaim) WC.refClaim(sb);
       const r = await sb.rpc("partner_me");
       if (r.error) state = /function|does not exist|schema cache/i.test(r.error.message) ? "nosetup" : "ready";
-      else { me = r.data; state = "ready"; try { localStorage.setItem("wc_pt", (me && me.status) || "none"); } catch (e) { } }
+      else { me = r.data; state = "ready"; try { localStorage.setItem("wc_pt", (me && me.status) || "none"); if (me && me.status === "approved" && /^[A-Z0-9]{4,20}$/.test(me.code || "")) localStorage.setItem("wc_pt_code", me.code); else localStorage.removeItem("wc_pt_code"); } catch (e) { } }
     } else state = "ready";
     paint();
     loadFounder();

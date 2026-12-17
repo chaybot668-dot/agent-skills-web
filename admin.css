@@ -155,3 +155,7 @@ body.ad-app{--ag:#e9b44c;--ag2:#f6d98a;--ab:#0a0909;--ab2:#110f0b;--ab3:#17130d;
 .ad-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 18px;margin:8px 0 14px;overflow-wrap:anywhere}
 .ad-detail h4{margin:18px 0 8px}
 .ad-detail select,.ad-rate select{padding:8px 10px;border-radius:8px;border:1px solid rgba(239,230,214,.18);background:rgba(0,0,0,.35);color:inherit;font:inherit;font-size:.85rem}
+
+.ad-risk-high{background:rgba(220,80,60,.18);color:#f0a08a;border-color:rgba(220,80,60,.5)}
+.ad-risk-mid{background:rgba(230,170,60,.15);color:#e6c070;border-color:rgba(230,170,60,.45)}
+.ad-risk-low{background:rgba(80,180,120,.12);color:#7fd1a0;border-color:rgba(80,180,120,.4)}
