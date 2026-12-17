@@ -17,7 +17,7 @@
   const CATS = [["foundation", "Nền tảng"], ["strategy", "Chiến lược"], ["risk", "Quản trị rủi ro"], ["tools", "Công cụ và mẫu biểu"]];
   const LEVELS = [["beginner", "Cơ bản"], ["intermediate", "Trung cấp"], ["advanced", "Nâng cao"]];
   const catName = v => (CATS.find(c => c[0] === v) || [, v || ""])[1];
-  const TABS = [["overview", "Tổng quan"], ["docs", "Tài liệu"], ["offer", "Giá và khuyến mãi"], ["members", "Khách và quyền"], ["orders", "Đơn hàng"], ["lessons", "Bài học Supreme"], ["vouchers", "Mã giảm giá"], ["partners", "Đối tác"], ["okx", "Cổng OKX"], ["challenge", "Thử thách tri thức"]];
+  const TABS = [["overview", "Tổng quan"], ["docs", "Tài liệu"], ["offer", "Giá và khuyến mãi"], ["members", "Khách và quyền"], ["orders", "Đơn hàng"], ["lessons", "Bài học Supreme"], ["vouchers", "Mã giảm giá"], ["partners", "Đối tác"], ["growth", "Tăng trưởng"], ["okx", "Cổng OKX"], ["challenge", "Thử thách tri thức"]];
   const TICON = { challenge: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/></svg>`, partners: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.4-1.8M17 20H7m10 0v-2c0-.7-.1-1.3-.4-1.8M7 20H2v-2a3 3 0 015.4-1.8M7 20v-2c0-.7.1-1.3.4-1.8m0 0a5 5 0 019.2 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`, overview: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>`, docs: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg>`, offer: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8zM7.5 7.5h.01"/></svg>`, members: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 10a4 4 0 100-8 4 4 0 000 8zM22 20v-2a4 4 0 00-3-3.9M16 2.1a4 4 0 010 7.8"/></svg>`, orders: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>`, lessons: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7l-7 5 7 5zM1 5h15v14H1z"/></svg>`, vouchers: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>`, out: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>` };
   const TDESC = { okx: "Đăng ký OKX qua link của Sếp + KYC2 thì mở tài liệu riêng. Duyệt tay hoặc thu hồi từng khách.", challenge: "Tiến độ học viên, tỉ lệ vượt bài kiểm tra từng tài liệu và cài đặt mốc voucher.", overview: "Doanh thu, đơn hàng và lối tắt các việc hay làm.", docs: "Tải lên, sửa giá, ẩn hiện tài liệu PDF trong kho Academy.", offer: "Giá các gói thành viên và khuyến mãi theo hạn.", members: "Cấp, thu hồi quyền và danh sách chờ.", orders: "Theo dõi đơn payOS và PayPal, tải CSV đối soát.", lessons: "Đăng, sửa, sắp xếp video bài học của lớp Supreme.", vouchers: "Tạo và bật tắt mã giảm giá.", partners: "Duyệt đối tác, rà soát hoa hồng, khấu trừ thuế và chi trả." };
   const STATUS = { PAID: "Đã trả", PENDING: "Chờ trả", CREATE_FAILED: "Tạo đơn lỗi", AMOUNT_MISMATCH: "Lệch tiền" };
@@ -237,6 +237,28 @@
       <h4 class="mb-h2">Giao dịch (${cs.length})</h4>${cs.length ? `<div class="ad-tw" tabindex="0" role="region" aria-label="Giao dịch của đối tác"><table class="ad-t"><thead><tr><th>Ngày</th><th>Đối tác</th><th>Đơn</th><th>Khách trả</th><th>Cổng / mã GD</th><th>Đối chiếu</th><th>Tỷ lệ</th><th>Hoa hồng</th><th>Trạng thái</th></tr></thead><tbody>${cs.map(c => paCrow(c)).join("")}</tbody></table></div>` : `<p class="mb-fine">Chưa có giao dịch.</p>`}
       ${ys.length ? `<h4 class="mb-h2">Phiếu chi (${ys.length})</h4><div class="ad-tw" tabindex="0" role="region" aria-label="Phiếu chi của đối tác"><table class="ad-t"><thead><tr><th>Kỳ</th><th>Tổng</th><th>Thuế</th><th>Thực chi</th><th>Trạng thái</th><th>Mã GD</th></tr></thead><tbody>${ys.map(y => `<tr><td>${esc(y.period)}</td><td>${esc(vnd(y.gross))}</td><td>${esc(vnd(y.tax))}</td><td>${esc(vnd(y.net))}</td><td>${esc(PST[y.status] || y.status)}</td><td>${esc(y.transfer_ref || "")}</td></tr>`).join("")}</tbody></table></div>` : ""}</section>`;
   }
+  /* ---------- TĂNG TRƯỞNG (chia sẻ): số liệu ẨN DANH từ growth_events (SQL v55). Không dùng để tính tiền. ---------- */
+  let gr = null, grErr = "", grDays = 30, grBusy = false;
+  async function grLoad() {
+    try { const r = await sb.rpc("growth_admin_summary", { p_days: grDays });
+      if (r.error) { gr = null; grErr = /function|does not exist|schema cache/i.test(r.error.message) ? "setup" : r.error.message; } else { gr = r.data; grErr = ""; }
+    } catch (e) { gr = null; grErr = String(e.message || e); }
+  }
+  function vGrowth() {
+    if (grErr === "setup") return `<p class="ad-msg is-warn">Chưa bật số liệu chia sẻ: hãy chạy schema-v55-chia-se-su-kien.sql trong SQL Editor, rồi tải lại trang.</p>`;
+    if (!gr) return `<p class="mb-fine">${grErr ? esc("Lỗi: " + grErr) : "Đang tải…"}</p>`;
+    const E = gr.by_event || {}, n = k => +E[k] || 0, card = (v, l) => `<div class="ad-card"><b>${esc(v)}</b><span>${esc(l)}</span></div>`;
+    const PN = { facebook: "Facebook", messenger: "Messenger", zalo: "Zalo", discord: "Discord", tiktok: "TikTok", copy: "Sao chép liên kết", native: "Chia sẻ của thiết bị" };
+    const EN = { share_platform_select: "Chọn", share_intent: "Mở cửa sổ/ý định", share_link_copied: "Đã sao chép", native_share_resolved: "Thiết bị đã nhận" };
+    const byP = {}; (gr.by_platform || []).forEach(x => { (byP[x.platform] = byP[x.platform] || {})[x.event] = +x.n; });
+    const rows = Object.keys(byP).map(k => `<tr><td>${esc(PN[k] || k)}</td>${Object.keys(EN).map(e => `<td>${byP[k][e] || 0}</td>`).join("")}</tr>`).join("");
+    const docs = (gr.top_docs || []).map(d => `<tr><td>${esc(d.doc)}</td><td>${+d.n}</td></tr>`).join("");
+    return `<div class="ad-two"><label>Khoảng thời gian<select id="grDays">${[7, 30, 90].map(d => `<option value="${d}"${d === grDays ? " selected" : ""}>${d} ngày</option>`).join("")}</select></label></div>
+      <div class="ad-cards">${card(n("share_cta_view"), "Lượt thấy CTA cuối bài")}${card(n("share_cta_click"), "Lượt bấm nút chia sẻ")}${card(n("share_modal_open"), "Lượt mở hộp chia sẻ")}${card(n("share_link_copied"), "Lượt sao chép liên kết")}${card(n("affiliate_cta_view"), "Lượt thấy mời đối tác")}${card(n("affiliate_cta_click"), "Lượt bấm mời đối tác")}</div>
+      <p class="mb-fine">Đây là lượt thao tác trên trang, KHÔNG phải số người đã nhận hay đã xem link (các nền tảng không cung cấp). Lượt truy cập từ link chia sẻ và giao dịch đủ điều kiện sẽ được đo ở bước sau; hoa hồng chỉ tính từ đơn PAID ở backend, không từ bảng này.</p>
+      <h3 class="ad-h3">Theo nền tảng</h3>${rows ? `<table class="ad-t"><thead><tr><th>Nền tảng</th>${Object.values(EN).map(l => `<th>${esc(l)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>` : `<p class="mb-fine">Chưa có dữ liệu.</p>`}
+      <h3 class="ad-h3">Bài được mở hộp chia sẻ nhiều nhất</h3>${docs ? `<table class="ad-t"><thead><tr><th>Bài</th><th>Lượt mở</th></tr></thead><tbody>${docs}</tbody></table>` : `<p class="mb-fine">Chưa có dữ liệu.</p>`}`;
+  }
   function vPartners() {
     if (paErr === "setup") return `<p class="ad-msg is-warn">Chưa bật chương trình đối tác: hãy chạy supabase/schema-v25-partners.sql trong SQL Editor, rồi tải lại trang.</p>`;
     if (!pa) return `<p class="mb-fine">${paErr ? esc("Lỗi: " + paErr) : "Đang tải…"}</p>`;
@@ -282,7 +304,7 @@
     } else {
       const T = Array.isArray(S.tiers) ? S.tiers : [];
       body = `<form id="paSet" class="ad-form"><fieldset class="ad-fs"><legend>Bậc hoa hồng (số đơn hợp lệ tối thiểu → %)</legend>${T.map((t, i) => `<div class="ad-two"><label>Bậc ${i + 1}: từ số đơn<input type="number" min="0" id="ptm-${i}" value="${esc(t.min)}"${i === 0 ? " readonly" : ""}></label><label>Hoa hồng %<input type="number" min="1" max="60" step="0.5" id="ptp-${i}" value="${esc(t.pct)}"></label></div>`).join("")}</fieldset>
-        <div class="ad-two"><label>Số ngày giữ trước khi rà soát<input type="number" id="psH" min="0" max="60" value="${esc(S.hold_days)}"></label><label>Số ngày khách thuộc về đối tác sau khi gắn<input type="number" id="psA" min="1" max="365" value="${esc(S.attribution_days)}"></label></div>
+        <div class="ad-two"><label>Số ngày giữ trước khi rà soát<input type="number" id="psH" min="0" max="60" value="${esc(S.hold_days)}"></label><label>Số ngày khách thuộc về đối tác sau khi gắn<input type="number" id="psA" min="1" max="36500" value="${esc(S.attribution_days)}"></label></div>
         <div class="ad-two"><label>Mức chi tối thiểu (VND)<input type="number" id="psM" min="0" step="10000" value="${esc(S.min_payout)}"></label><label>Ngưỡng khấu trừ thuế mỗi lần chi (VND)<input type="number" id="psT" min="0" step="100000" value="${esc(S.tax_threshold)}"></label></div>
         <div class="ad-two"><label>Thuế suất khấu trừ (%)<input type="number" id="psR" min="0" max="50" step="0.5" value="${esc(S.tax_rate)}"></label><label class="ad-chk"><input type="checkbox" id="psO"${S.open ? " checked" : ""}> Đang nhận đối tác mới</label></div>
         ${S.founder_slots !== undefined ? `<fieldset class="ad-fs"><legend>Đối tác sáng lập (số suất, mức hoa hồng, đồng hồ)</legend>
@@ -552,7 +574,8 @@
   function view() {
     if (!session) return `<div class="mb-box"><h1 class="mb-h2">Quản trị</h1><p>Đăng nhập bằng tài khoản Google quản trị để tiếp tục.</p><button type="button" class="btn btn-primary btn-lg" id="adLogin">Đăng nhập bằng Google</button></div>`;
     if (!isAdmin) return `<div class="mb-box"><h1 class="mb-h2">Không có quyền</h1><p>Tài khoản <b>${esc(session.user.email)}</b> không phải quản trị viên.</p><button type="button" class="btn btn-ghost" id="adOut">Đăng xuất</button></div>`;
-    const body = { overview: vOverview, docs: vDocs, offer: vOffer, members: vMembers, orders: vOrders, vouchers: vVouchers, lessons: vLessons, partners: vPartners, okx: vOkx, challenge: vChallenge }[tab]();
+    if (tab === "growth" && !gr && !grErr && !grBusy) { grBusy = true; grLoad().then(() => { grBusy = false; paint(); }); }
+    const body = { overview: vOverview, docs: vDocs, offer: vOffer, members: vMembers, orders: vOrders, vouchers: vVouchers, lessons: vLessons, partners: vPartners, growth: vGrowth, okx: vOkx, challenge: vChallenge }[tab]();
     const cur = TABS.find(t => t[0] === tab) || TABS[0];
     return `<div class="ad-shell"><aside class="ad-side"><a class="ad-brand" href="account.html"><img src="img/logo-96.webp" alt="" width="22" height="34"><span><b>WISTONE</b><i>Quản trị</i></span></a>
         <nav class="ad-tabs" aria-label="Mục quản trị">${TABS.map(([k, l]) => `<button type="button" class="ad-tab${tab === k ? " on" : ""}" data-tab="${k}" aria-pressed="${tab === k}">${TICON[k] || ""}<span>${esc(l)}</span>${k === "lessons" && lessons ? `<em>${lessons.length}</em>` : ""}${badge(k) ? `<b class="ad-new" aria-label="${badge(k)} việc mới">${badge(k)}</b>` : ""}</button>`).join("")}</nav>
@@ -574,6 +597,7 @@
     const on = (sel, ev, fn) => $$(sel, root).forEach(e => e.addEventListener(ev, fn));
     on("#adLogin", "click", () => sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: new URL(AUTH.redirectPath, location.href).href } }));
     on("#adOut", "click", () => (window.WC && WC.logout ? WC.logout(sb) : sb.auth.signOut()));
+    on("#grDays", "change", e => { grDays = +e.target.value || 30; gr = null; grErr = ""; paint(); });
     on("[data-tab]", "click", e => { tab = e.currentTarget.dataset.tab; msg = null; if (tab === "orders") markSeen("orders"); try { history.replaceState(null, "", "#" + tab); } catch (x) { } paint(); window.scrollTo(0, 0); });
     on("[data-go]", "click", e => { const g = e.currentTarget.dataset.go; if (g === "docs-new") { tab = "docs"; paint(); openDlg(null); } else { tab = g; paint(); } });
     on("#dNew", "click", () => openDlg(null));

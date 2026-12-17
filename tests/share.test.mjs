@@ -124,3 +124,13 @@ test("Mọi bài thư viện đều có trang chia sẻ vi + en và ảnh OG; kh
   const pages = fs.readdirSync(path.join(ROOT, "s")).filter(f => f.endsWith(".html")); assert.equal(pages.length, ids.length);
   assert.ok(!fs.readdirSync(path.join(ROOT, "s")).some(f => /premium|^pf-/i.test(f))); await b.close();
 });
+
+test("Admin > Tăng trưởng: hiện số liệu ẩn danh, nhắc rõ đây không phải số người nhận; chưa chạy v55 thì báo cách bật", async () => {
+  const b = await chromium.launch(); const MOCK = fs.readFileSync(path.join(ROOT, "tests/mock-supabase.js"));
+  const mk = async rpc => { const p = await page(b); await p.route("http://site.test/vendor/supabase.js", r => r.fulfill({ body: MOCK, contentType: "text/javascript" }));
+    await p.addInitScript(d => { window.__db = d; localStorage.setItem("sb-qgmobyxanpfoclgpfwvm-auth-token", JSON.stringify({ access_token: "a", refresh_token: "r" })); }, rpc); return p; };
+  let p = await mk({ rpc: { is_admin: true, growth_admin_summary: { by_event: { share_cta_view: 120, share_cta_click: 30, share_modal_open: 28, share_link_copied: 11 }, by_platform: [{ platform: "zalo", event: "share_link_copied", n: 7 }, { platform: "facebook", event: "share_intent", n: 4 }], top_docs: [{ doc: "quy-tac-cot-loi", n: 9 }] } } });
+  await p.goto("http://site.test/admin.html#growth"); await p.waitForSelector("#grDays");
+  const t = await p.innerText("main, body"); assert.match(t, /Lượt bấm nút chia sẻ/); assert.match(t, /KHÔNG phải số người đã nhận/); assert.match(t, /Zalo/); assert.match(t, /quy-tac-cot-loi/);
+  p = await mk({ rpc: { is_admin: true }, rpcMissing: ["growth_admin_summary"] }); await p.goto("http://site.test/admin.html#growth"); await p.waitForFunction(() => /schema-v55/.test(document.body.innerText), null, { timeout: 8000 }); await b.close();
+});
