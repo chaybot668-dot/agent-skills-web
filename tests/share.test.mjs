@@ -212,3 +212,17 @@ test("Admin: ô 'Trần hoa hồng mỗi khách' chỉ hiện khi đã chạy SQ
   }
   await b.close();
 });
+
+test("Admin: chọn nhanh gồm dòng chỉ có cờ khách-mua-lại/sáng-lập, bỏ dòng cờ nguy cơ; tab Tăng trưởng có phễu đối tác", async () => {
+  const b = await chromium.launch(); const MOCK = fs.readFileSync(path.join(ROOT, "tests/mock-supabase.js")); const U = "11111111-1111-1111-1111-111111111111", now = new Date().toISOString();
+  const base = { partner_id: U, code: "DOITAC1", full_name: "Đối Tác", item: "m3", buyer_hint: "a***@y.com", currency: "VND", order_amount: 1000000, base_vnd: 1000000, rate_pct: 10, amount_vnd: 100000, source: "code", status: "review", created_at: now, order_status: "PAID", order_amount_now: 1000000, gateway_ref: "g" };
+  const coms = [{ ...base, id: 1, order_id: 1, order_code: 111, flags: [] }, { ...base, id: 2, order_id: 2, order_code: 222, flags: ["repeat_buyer", "founder"] }, { ...base, id: 3, order_id: 3, order_code: 333, flags: ["similar_email"] }];
+  const partners = [{ user_id: U, code: "DOITAC1", full_name: "Đối Tác", email: "p@x.com", status: "approved", clicks: 40, signups: 7, orders: 3, unpaid: 0 }];
+  const p = await page(b); await p.route("http://site.test/vendor/supabase.js", r => r.fulfill({ body: MOCK, contentType: "text/javascript" }));
+  await p.addInitScript(d => { window.__db = d; localStorage.setItem("sb-qgmobyxanpfoclgpfwvm-auth-token", JSON.stringify({ access_token: "a", refresh_token: "r" })); },
+    { rpc: { is_admin: true, growth_admin_summary: { by_event: { share_cta_click: 5 }, by_platform: [], top_docs: [] }, partner_admin_data: { settings: { hold_days: 14, attribution_days: 36500, min_payout: 500000, tax_threshold: 2000000, tax_rate: 10, open: true, tiers: [{ min: 0, pct: 10 }] }, partners, commissions: coms, payouts: [] } } });
+  await p.goto("http://site.test/admin.html#partners"); await p.waitForSelector("[data-pall]"); await p.click("[data-pall]");
+  assert.equal(await p.$$eval("[data-pck]:checked", e => e.map(x => x.dataset.pck).sort().join(",")), "1,2");
+  await p.goto("http://site.test/admin.html#growth"); await p.waitForFunction(() => /Phễu từ link đối tác/.test(document.body.innerText), null, { timeout: 8000 });
+  const t = await p.innerText("body"); assert.match(t, /40/); assert.match(t, /Khách đăng ký/); await b.close();
+});
