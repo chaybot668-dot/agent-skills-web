@@ -51,5 +51,6 @@ for (const d of docs) {
     fs.writeFileSync(path.join(ROOT, dir, d.id + ".html"), html);
   }
 }
+fs.writeFileSync(path.join(ROOT, "s/index.json"), JSON.stringify(docs.map(d => ({ id: d.id, vi: d.title.vi, en: d.title.en }))));   // danh sách bài cho bảng điều khiển đối tác (chỉ bài công khai)
 await b.close();
 console.log(`Trang chia sẻ: ${docs.length * 2}; Social Card mới render: ${rendered}/${docs.length}`);

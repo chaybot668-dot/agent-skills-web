@@ -134,3 +134,28 @@ test("Admin > Tăng trưởng: hiện số liệu ẩn danh, nhắc rõ đây kh
   const t = await p.innerText("main, body"); assert.match(t, /Lượt bấm nút chia sẻ/); assert.match(t, /KHÔNG phải số người đã nhận/); assert.match(t, /Zalo/); assert.match(t, /quy-tac-cot-loi/);
   p = await mk({ rpc: { is_admin: true }, rpcMissing: ["growth_admin_summary"] }); await p.goto("http://site.test/admin.html#growth"); await p.waitForFunction(() => /schema-v55/.test(document.body.innerText), null, { timeout: 8000 }); await b.close();
 });
+
+test("Đối tác: liên kết theo bài dùng mã của đối tác, chỉ bài công khai, đủ vi/en", async () => {
+  const b = await chromium.launch(); const MOCK = fs.readFileSync(path.join(ROOT, "tests/mock-supabase.js"));
+  const p = await page(b); await p.route("http://site.test/vendor/supabase.js", r => r.fulfill({ body: MOCK, contentType: "text/javascript" }));
+  const me = { status: "approved", code: "MAUTEST1", full_name: "Đối Tác Thử", tier: 0, pct: 10, orders: 0, clicks: 0, signups: 0, holding: 0, approved: 0, paid_net: 0, paid_gross: 0, recent: [], payouts: [], bank_ok: false };
+  await p.addInitScript(d => { window.__db = d; localStorage.setItem("sb-qgmobyxanpfoclgpfwvm-auth-token", JSON.stringify({ access_token: "a", refresh_token: "r" })); }, { rpc: { partner_me: me } });
+  await p.goto("http://site.test/partner.html"); await p.waitForSelector("[data-pt-docs]");
+  await p.click("[data-pt-docs] summary"); await p.waitForSelector("[data-pt-docl] button");
+  const urls = await p.$$eval("[data-pt-docl] button", bs => bs.map(x => x.dataset.copy));
+  assert.ok(urls.length >= 40); assert.ok(urls.every(u => /^https:\/\/wistonecapital\.com\/s\/[a-z0-9-]+\.html\?ref=MAUTEST1$/.test(u)), urls[0]);
+  await p.fill("[data-pt-docq]", "quy tắc"); assert.ok((await p.locator("[data-pt-docl] button").count()) < urls.length);
+  assert.match(await p.innerText("[data-pt-docs]"), /không mở khóa nội dung trả phí/);
+  await p.click("[data-pt-docl] button"); assert.equal(await p.evaluate(() => window.__clip), (await p.$$eval("[data-pt-docl] button", bs => bs[0].dataset.copy)));
+  await b.close();
+});
+
+test("Lượt vào từ link giới thiệu: ghi một lần mỗi phiên, không ghi mã sai, không ghi khi DNT", async () => {
+  const b = await chromium.launch(); let p = await page(b);
+  await p.goto("http://site.test/library.html?intro=1&ref=abcd12#doc-" + DOC); await p.waitForTimeout(600);
+  let v = p.events.filter(e => e.p_event === "referral_visit"); assert.equal(v.length, 1); assert.equal(v[0].p_ref, "ABCD12"); assert.equal(v[0].p_doc, DOC); assert.match(v[0].p_sid, /^[0-9a-f]{16}$/);
+  await p.reload(); await p.waitForTimeout(500); assert.equal(p.events.filter(e => e.p_event === "referral_visit").length, 1, "tải lại cùng phiên không đếm thêm");
+  p = await page(b); await p.goto("http://site.test/library.html?intro=1&ref=%3Cx%3E"); await p.waitForTimeout(500); assert.equal(p.events.filter(e => e.p_event === "referral_visit").length, 0);
+  p = await page(b, { init: "Object.defineProperty(navigator,'doNotTrack',{value:'1'})" }); await p.goto("http://site.test/library.html?intro=1&ref=ABCD12"); await p.waitForTimeout(500); assert.equal(p.events.filter(e => e.p_event === "referral_visit").length, 0);
+  await b.close();
+});
