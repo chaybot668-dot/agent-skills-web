@@ -252,10 +252,13 @@
   }
   /* ---------- TĂNG TRƯỞNG (chia sẻ): số liệu ẨN DANH từ growth_events (SQL v55). Không dùng để tính tiền. ---------- */
   let gr = null, grErr = "", grDays = 30, grBusy = false;
+  const SAFE_FLAGS = ["repeat_buyer", "founder"];
+  let grP = null;
   async function grLoad() {
     try { const r = await sb.rpc("growth_admin_summary", { p_days: grDays });
       if (r.error) { gr = null; grErr = /function|does not exist|schema cache/i.test(r.error.message) ? "setup" : r.error.message; } else { gr = r.data; grErr = ""; }
     } catch (e) { gr = null; grErr = String(e.message || e); }
+    try { const r = await sb.rpc("partner_admin_data"); if (!r.error && r.data) { const P = (r.data.partners || []).filter(x => x.status !== "pending"), C = (r.data.commissions || []).filter(x => x.status !== "void" && x.status !== "rejected"); grP = { clicks: P.reduce((t, x) => t + (+x.clicks || 0), 0), signups: P.reduce((t, x) => t + (+x.signups || 0), 0), orders: C.length, amount: C.reduce((t, x) => t + (+x.amount_vnd || 0), 0) }; } else grP = null; } catch (e) { grP = null; }
   }
   function vGrowth() {
     if (grErr === "setup") return `<p class="ad-msg is-warn">Chưa bật số liệu chia sẻ: hãy chạy schema-v55-chia-se-su-kien.sql trong SQL Editor, rồi tải lại trang.</p>`;
@@ -269,6 +272,7 @@
     return `<div class="ad-two"><label>Khoảng thời gian<select id="grDays">${[7, 30, 90].map(d => `<option value="${d}"${d === grDays ? " selected" : ""}>${d} ngày</option>`).join("")}</select></label></div>
       <div class="ad-cards">${card(n("share_cta_view"), "Lượt thấy CTA cuối bài")}${card(n("share_cta_click"), "Lượt bấm nút chia sẻ")}${card(n("share_modal_open"), "Lượt mở hộp chia sẻ")}${card(n("share_link_copied"), "Lượt sao chép liên kết")}${card(n("referral_visit"), "Lượt vào từ link giới thiệu (mỗi phiên)")}${card(n("affiliate_cta_view"), "Lượt thấy mời đối tác")}${card(n("affiliate_cta_click"), "Lượt bấm mời đối tác")}</div>
       <p class="mb-fine">Đây là lượt thao tác trên trang, KHÔNG phải số người đã nhận hay đã xem link (các nền tảng không cung cấp). Lượt truy cập từ link chia sẻ và giao dịch đủ điều kiện sẽ được đo ở bước sau; hoa hồng chỉ tính từ đơn PAID ở backend, không từ bảng này.</p>
+      ${grP ? `<h3 class="ad-h3">Phễu từ link đối tác (toàn thời gian)</h3><div class="ad-cards">${card(grP.clicks, "Lượt bấm link")}${card(grP.signups, "Khách đăng ký/gắn")}${card(grP.orders, "Đơn có hoa hồng (không tính hủy)")}${card(vnd(grP.amount), "Tổng hoa hồng ghi nhận")}</div><p class="mb-fine">Lấy từ dữ liệu đối tác (lượt bấm, khách gắn, đơn từ backend), không phải từ bảng sự kiện bên trên; tỉ lệ giữa các bước chỉ để tham khảo.</p>` : ""}
       <h3 class="ad-h3">Theo nền tảng</h3>${rows ? `<table class="ad-t"><thead><tr><th>Nền tảng</th>${Object.values(EN).map(l => `<th>${esc(l)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>` : `<p class="mb-fine">Chưa có dữ liệu.</p>`}
       <h3 class="ad-h3">Bài được mở hộp chia sẻ nhiều nhất</h3>${docs ? `<table class="ad-t"><thead><tr><th>Bài</th><th>Lượt mở</th></tr></thead><tbody>${docs}</tbody></table>` : `<p class="mb-fine">Chưa có dữ liệu.</p>`}`;
   }
@@ -287,7 +291,7 @@
     paCrow = c => crow(c, false);
     if (paView === "review") {
       body = `<p class="mb-fine">Hoa hồng được giữ ${esc(S.hold_days)} ngày rồi mới vào danh sách rà soát. Hệ thống đã tự đối chiếu: đơn vẫn PAID, số tiền không đổi, có mã giao dịch của cổng. Dòng "Cần xem" hoặc có cờ thì mở đơn trong cổng thanh toán để kiểm tra trước khi duyệt. Chỉ duyệt được khi đơn vẫn PAID.</p>
-        ${rev.length ? `<div class="ad-bar"><button type="button" class="btn btn-sm" data-pall>Chọn tất cả dòng "Khớp" không có cờ</button><input id="paNote" placeholder="Ghi chú (bắt buộc khi loại)" maxlength="200"><button type="button" class="btn btn-primary btn-sm" data-prev="1">Duyệt mục đã chọn</button><button type="button" class="btn btn-sm" data-prev="0">Loại mục đã chọn</button></div>
+        ${rev.length ? `<div class="ad-bar"><button type="button" class="btn btn-sm" data-pall>Chọn tất cả dòng "Khớp" không có cờ nguy cơ (bỏ qua cờ khách mua lại / sáng lập)</button><input id="paNote" placeholder="Ghi chú (bắt buộc khi loại)" maxlength="200"><button type="button" class="btn btn-primary btn-sm" data-prev="1">Duyệt mục đã chọn</button><button type="button" class="btn btn-sm" data-prev="0">Loại mục đã chọn</button></div>
         <div class="ad-tw" tabindex="0" role="region" aria-label="Hoa hồng chờ rà soát"><table class="ad-t"><thead><tr><th></th><th>Ngày</th><th>Đối tác</th><th>Đơn</th><th>Khách trả</th><th>Cổng / mã GD</th><th>Đối chiếu</th><th>Tỷ lệ</th><th>Hoa hồng</th></tr></thead><tbody>${rev.slice().sort((x, y) => riskOf(y).n - riskOf(x).n).map(c => crow(c, true)).join("")}</tbody></table></div>` : `<p class="ad-msg is-ok">Không có hoa hồng nào chờ rà soát.</p>`}
         ${hold.length ? `<h3 class="mb-h2">Đang trong thời gian giữ (${hold.length} dòng · ${esc(vnd(sum(hold, "amount_vnd")))})</h3><div class="ad-tw" tabindex="0" role="region" aria-label="Đang giữ"><table class="ad-t"><thead><tr><th>Ngày</th><th>Đối tác</th><th>Đơn</th><th>Khách trả</th><th>Cổng / mã GD</th><th>Đối chiếu</th><th>Tỷ lệ</th><th>Hoa hồng</th><th>Trạng thái</th></tr></thead><tbody>${hold.map(c => crow(c, false)).join("")}</tbody></table></div>` : ""}`;
     } else if (paView === "apps") {
@@ -352,7 +356,7 @@
   function paWire(on) {
     on("[data-pview]", "click", e => { paView = e.currentTarget.dataset.pview; paSel.clear(); paint(); });
     on("[data-pck]", "change", e => { const id = +e.currentTarget.dataset.pck; e.currentTarget.checked ? paSel.add(id) : paSel.delete(id); });
-    on("[data-pall]", "click", () => { (pa.commissions || []).filter(c => c.status === "review" && c.order_status === "PAID" && +c.order_amount_now === +c.order_amount && c.gateway_ref && !(c.flags || []).length).forEach(c => paSel.add(c.id)); paint(); });
+    on("[data-pall]", "click", () => { (pa.commissions || []).filter(c => c.status === "review" && c.order_status === "PAID" && +c.order_amount_now === +c.order_amount && c.gateway_ref && !(c.flags || []).some(f => !SAFE_FLAGS.includes(f))).forEach(c => paSel.add(c.id)); paint(); });
     on("[data-prev]", "click", e => { const ok = e.currentTarget.dataset.prev === "1", note2 = ($("#paNote") || {}).value || "";
       if (!paSel.size) return note("warn", "Chưa chọn dòng nào."); if (!ok && note2.trim().length < 3) return note("warn", "Nhập lý do khi loại hoa hồng.");
       paDo(async () => { const r = await sb.rpc("partner_admin_review", { p_ids: [...paSel], p_ok: ok, p_note: note2 }); if (r.error) throw r.error; msg = { type: "ok", text: `${ok ? "Đã duyệt" : "Đã loại"} ${r.data} dòng.${ok && r.data < paSel.size ? " Một số dòng không duyệt được vì đơn không còn PAID." : ""}` }; paSel.clear(); }); });
