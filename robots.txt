@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /flow-preview/
 
 Sitemap: https://wistonecapital.com/sitemap.xml
