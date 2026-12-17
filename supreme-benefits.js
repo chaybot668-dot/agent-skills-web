@@ -77,6 +77,8 @@
 
   /* quyền lợi chỉ có ở đúng gói này (không kế thừa) */
   function own(plan) { return ITEMS.filter(function (i) { return live(i) && i.from === plan; }).sort(byOrder); }
+  /* quyền lợi hiển thị trên thẻ gói: của riêng gói + quyền lợi kế thừa nhưng có lời văn riêng theo gói (ví dụ Indicator theo thời hạn) */
+  function shown(plan) { return ITEMS.filter(function (i) { return live(i) && (i.from === plan || (i.plan && i.plan[plan] && RANK[i.from] < RANK[plan])); }).sort(byOrder); }
   /* toàn bộ quyền lợi gói này được hưởng (kế thừa), mỗi quyền lợi một lần */
   function all(plan) { return ITEMS.filter(function (i) { return live(i) && RANK[i.from] <= RANK[plan]; }).sort(byOrder); }
   function text(item, plan, lg) { return pick(item.plan && item.plan[plan], lg) || pick(item, lg); }
@@ -88,7 +90,7 @@
   function listHtml(plan, lg) {
     var below = { sp3: PLANS.sp1.name, spl: PLANS.sp3.name }[plan];
     var head = below ? '<li class="spb-inh">' + CHECK + "<span><b>" + esc(lg === "vi" ? "Bao gồm toàn bộ quyền lợi của " : "Includes every benefit of ") + esc(below) + "</b></span></li>" : "";
-    var mine = own(plan);
+    var mine = shown(plan);
     /* gói 1 năm: tách các quyền lợi hiện có (nền tảng) khỏi phần học tập mới */
     return head + mine.map(function (i) { return "<li>" + CHECK + "<span>" + esc(text(i, plan, lg)) + "</span></li>"; }).join("");
   }
@@ -107,5 +109,5 @@
       '<ul class="spb-notes">' + NOTES[lg].map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>";
   }
 
-  window.WC_SPB = { ITEMS: ITEMS, MATRIX: MATRIX, PLANS: PLANS, NOTES: NOTES, ORDER: ORDER, own: own, all: all, text: text, listHtml: listHtml, matrixHtml: matrixHtml, pick: pick };
+  window.WC_SPB = { ITEMS: ITEMS, MATRIX: MATRIX, PLANS: PLANS, NOTES: NOTES, ORDER: ORDER, own: own, shown: shown, all: all, text: text, listHtml: listHtml, matrixHtml: matrixHtml, pick: pick };
 })();

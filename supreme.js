@@ -254,7 +254,7 @@
     const lockName = T[lang()].plan.spl.name;
     const row = k => V[k] ? `<li class="sp-row${k === "one" || k === "keep" ? " is-x" : ""}">${CHECK}<span><small>${esc(R[k])}</small><b>${esc(V[k])}</b></span></li>`
       : `<li class="sp-row is-lock">${LOCK}<span><small>${esc(R[k])}</small><b>${esc(fill(t("lockAt"), { n: lockName }))}</b></span></li>`;
-    const SPB = window.WC_SPB, rows = ["term", "keep"].map(row).join("") + (SPB ? SPB.own(id).filter(i => i.kind === "new").map(i => `<li class="sp-row is-x">${CHECK}<span><b>${esc(SPB.text(i, id, lang()))}</b></span></li>`).join("") : "");
+    const SPB = window.WC_SPB, rows = ["term", "keep"].map(row).join("") + (SPB ? SPB.shown(id).filter(i => i.kind === "new").map(i => `<li class="sp-row is-x">${CHECK}<span><b>${esc(SPB.text(i, id, lang()))}</b></span></li>`).join("") : "");
     const gv = giftVal(id), gift = `<div class="sp-gift is-${tier}"><span class="sp-gift-i" aria-hidden="true">${GIFT}</span><span class="sp-gift-t"><small>${esc(t("giftK"))}</small><b>${esc(T[lang()].gift[id])}</b><em>${esc(id === "spl" ? t("giftL") : gv ? fill(t("giftV"), { v: vnd(gv) }) : t("giftL"))}</em></span></div>`;
     const below = id === "sp3" ? T[lang()].plan.sp1.name : id === "spl" ? T[lang()].plan.sp3.name : "";
     const base = `<details class="sp-base"><summary>${esc(id === "sp1" ? t("base") : t("baseAll"))}</summary><ul class="sp-perks">${(window.WC_SPB ? window.WC_SPB.own("sp1").filter(i => i.kind === "base").map(i => window.WC_SPB.text(i, "sp1", lang())) : T[lang()].common).map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join("")}</ul></details>`;

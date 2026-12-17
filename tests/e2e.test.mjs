@@ -1088,6 +1088,23 @@ test("Supreme qua PayPal: nút PayPal USD chỉ hiện khi PayPal bật; chọn 
   await b.close();
 });
 
+test("Supreme: thẻ ba gói + bảng so sánh lấy quyền lợi từ danh mục dùng chung, số buổi đúng brief, không nêu số người mỗi nhóm", async () => {
+  const b = await chromium.launch();
+  const SO = [{ id: 1, open: true, rate: 26000, usd_sp1: 888, usd_sp3: 1268, usd_spl: 3568 }];
+  const p = await mockPage(b, { supreme: false, supreme_offer: SO, offer: [{ id: 1, paypal_on: false, price_m3_sale: 668000, price_m6_sale: 888000, promo_end: null }], rpc: { my_supreme: null, academy_default_voucher: null } }, { lang: "vi" });
+  await p.goto("http://site.test/forum.html"); await p.waitForSelector(".sp-card"); await p.waitForSelector(".spb-tbl");
+  const card = id => p.locator('.sp-card[data-id="' + id + '"] .sp-rows').innerText();
+  const c1 = await card("sp1"), c3 = await card("sp3"), cl = await card("spl");
+  assert.match(c1, /10 buổi học nhóm/); assert.match(c1, /Indicator độc quyền trong thời hạn thành viên 1 năm/); assert.doesNotMatch(c1, /1:1/);
+  assert.match(c3, /05 buổi đào tạo cá nhân 1:1/); assert.match(await p.locator('.sp-card[data-id="sp3"] .sp-inc').innerText(), /Mọi quyền lợi của Supreme/i); assert.doesNotMatch(c3, /10 buổi học nhóm/, "học nhóm không cộng dồn trùng");
+  assert.match(cl, /tổng cộng 10 buổi đào tạo cá nhân 1:1/); assert.match(cl, /Indicator độc quyền trọn đời/); assert.match(cl, /Phân tích chuyên sâu danh mục/);
+  const all = await p.locator(".sp-join").innerText();
+  assert.doesNotMatch(all, /người (mỗi|trong mỗi) nhóm|thành viên mỗi nhóm|bán chạy nhất|24\/7 hỗ trợ/i);
+  assert.equal(await p.locator(".spb-tbl thead th").count(), 4);
+  assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true, "không cuộn ngang");
+  await b.close();
+});
+
 test("Nút OKX nổi + dòng ưu đãi: chỉ hiện khi cổng mở; mở hộp có link, công bố rủi ro; có trong hồ sơ và khu thành viên", async () => {
   const b = await chromium.launch();
   const okx = body => p => p.route("https://qgmobyxanpfoclgpfwvm.supabase.co/rest/v1/rpc/okx_public", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) }));
