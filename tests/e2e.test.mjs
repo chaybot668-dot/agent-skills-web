@@ -1180,6 +1180,7 @@ test("Lịch 1:1: thành viên Elite đặt giờ trong khung cho phép, thấy 
   await p.locator(".bk-slot.is-free").first().click();
   assert.match(await p.locator(".bk-sheet").innerText(), /Sẽ trừ 1 buổi, bạn còn 3 buổi/);
   await p.click("[data-yes]"); await p.waitForSelector(".bk-msg.is-ok");
+  assert.equal(await p.locator(".bk-sheet").count(), 0, "hộp xác nhận đóng sau khi đặt xong");
   const call = await p.evaluate(() => window.__rpc.filter(r => r[0] === "b11_book").pop());
   assert.ok(call, "đã gọi b11_book"); const d = new Date(new Date(call[1].p_start).getTime() + 7 * 36e5);
   assert.ok(d.getUTCDay() >= 1 && d.getUTCDay() <= 5 && [13, 14, 15, 16, 19, 20, 21].includes(d.getUTCHours()) && d.getUTCMinutes() === 0, "giờ đặt nằm trong khung");
