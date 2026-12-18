@@ -127,3 +127,14 @@ html[data-theme=light] .spb-box h4,html[data-theme=light] .spb-mh{color:#6b4a14}
 html[data-theme=light] .spb-box.is-eco{background:linear-gradient(160deg,rgba(233,180,76,.2),#fff)}
 html[data-theme=light] .spb-px{color:#b03a2a}html[data-theme=light] .spb-box svg{color:#0b7a53}
 @media(prefers-reduced-motion:reduce){.spb-anim .spb-rv,.spb-anim .spb-ft .spb-fa{transition:none!important;animation:none!important}}
+
+/* Người dẫn đường */
+.spb-guide{margin-top:40px;padding:26px 22px;border-radius:24px;border:1px solid rgba(233,180,76,.5);background:radial-gradient(120% 120% at 0% 0%,rgba(233,180,76,.2),transparent 60%),#100d08;color:#f3ecdf}
+.spb-guide .spb-eye{color:#e9b44c}
+.spb-gh{margin:0 0 8px;font-size:clamp(1.4rem,3vw,2rem);line-height:1.2;color:#fff3cf}
+.spb-guide .spb-s{color:rgba(243,236,223,.82);max-width:640px}
+.spb-gl{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:18px}
+.spb-g{padding:18px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(233,180,76,.3)}
+.spb-gt{display:inline-block;margin-bottom:10px;padding:4px 9px;border-radius:999px;font:700 .66rem/1.2 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;color:#1a1204;background:#e9b44c}
+.spb-g h5{margin:0 0 8px;font-size:1.1rem;line-height:1.3;color:#fff}
+.spb-g p{margin:0;font-size:.92rem;line-height:1.6;color:rgba(243,236,223,.85)}
