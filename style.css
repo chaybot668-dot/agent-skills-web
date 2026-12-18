@@ -3385,3 +3385,32 @@ body:has(.wc-okxfab):has(.mb-fab:not([hidden])) .wc-ptfab{bottom:calc(182px + en
 [data-theme="light"] #ecosystem .card[data-tier]>.card-wm{opacity:.12}
 [data-theme="light"] #ecosystem .card[data-tier="gold"]>.card-wm{opacity:.2}
 [data-theme="light"] #ecosystem .card[data-tier="royal"]>.card-wm{opacity:.3}
+/* Pearl (sáng): ba cấp bậc nổi bật. Bạc trắng < Vàng champagne < Hoàng kim đen-vàng */
+[data-theme="light"] #ecosystem .card[data-tier="silver"]{background:linear-gradient(160deg,#fff,#EEF0F2);border-color:rgba(120,128,138,.4);box-shadow:0 18px 36px -28px rgba(23,25,27,.3)}
+[data-theme="light"] #ecosystem .card[data-tier="silver"]>.card-wm{filter:grayscale(1) contrast(1.15);opacity:.22}
+[data-theme="light"] #ecosystem .card[data-tier="gold"]{background:linear-gradient(155deg,#FFF8E1 0%,#F6E3B0 55%,#EBCB82 100%);border-color:#B8913F;box-shadow:0 22px 44px -26px rgba(143,109,52,.6),0 0 34px -8px rgba(212,175,55,.55)}
+[data-theme="light"] #ecosystem .card[data-tier="gold"]>.card-wm{filter:sepia(.6) saturate(2) contrast(1.1);opacity:.42;-webkit-mask-image:radial-gradient(ellipse 70% 62% at 100% 100%,#000 0%,rgba(0,0,0,.55) 45%,transparent 100%);mask-image:radial-gradient(ellipse 70% 62% at 100% 100%,#000 0%,rgba(0,0,0,.55) 45%,transparent 100%)}
+[data-theme="light"] #ecosystem .card[data-tier="gold"] p,[data-theme="light"] #ecosystem .card[data-tier="gold"] li,[data-theme="light"] #ecosystem .card[data-tier="gold"] .text-link{color:#1f1404}
+[data-theme="light"] #ecosystem .card[data-tier="gold"] .pil-pts{border-top-color:rgba(107,79,34,.35)}
+[data-theme="light"] #ecosystem .card[data-tier="gold"] .pil-pts li::before{border-color:#6B4F22}
+[data-theme="light"] #ecosystem .card[data-tier="royal"]{--pt-top:#FFF3CF;--pt-mid:#F0CE76;--pt-low:#D4A93F;--pt-edge:rgba(255,236,180,.5);--pt-core:#fff;--pt-base:linear-gradient(180deg,#FFF3CF 0%,#F0CE76 52%,#D4A93F 100%);--pt-sweep:linear-gradient(100deg,transparent 41%,rgba(255,236,180,.5) 46%,#fff 50%,rgba(255,236,180,.5) 54%,transparent 59%);
+  background:linear-gradient(155deg,#1d170b 0%,#0d0b07 60%,#17110a 100%);border-color:#ECC65A;color:#F3EAD6;box-shadow:0 26px 50px -24px rgba(0,0,0,.65),0 0 48px -8px rgba(236,198,90,.7),inset 0 1px 0 rgba(255,236,180,.55),inset 0 0 60px -30px rgba(236,198,90,.5)}
+[data-theme="light"] #ecosystem .card[data-tier="royal"]::after{background:radial-gradient(ellipse 70% 60% at 85% 85%,rgba(236,198,90,.3),transparent 70%)}
+[data-theme="light"] #ecosystem .card[data-tier="royal"]>.card-wm{filter:sepia(.5) saturate(1.9) brightness(1.5) contrast(1.15);opacity:.9;-webkit-mask-image:radial-gradient(ellipse 42% 72% at 100% 100%,#000 0%,rgba(0,0,0,.6) 50%,transparent 100%);mask-image:radial-gradient(ellipse 42% 72% at 100% 100%,#000 0%,rgba(0,0,0,.6) 50%,transparent 100%)}
+[data-theme="light"] #ecosystem .card[data-tier="royal"] p,[data-theme="light"] #ecosystem .card[data-tier="royal"] li{color:#F6EEDC;text-shadow:0 1px 8px rgba(0,0,0,.85)}
+[data-theme="light"] #ecosystem .card[data-tier="royal"] p b{color:#FFF3CF}
+[data-theme="light"] #ecosystem .card[data-tier="royal"] .pil-pts{border-top-color:rgba(236,198,90,.35);border-radius:12px;background:rgba(10,8,4,.3);box-shadow:0 0 14px 8px rgba(10,8,4,.3)}
+[data-theme="light"] #ecosystem .card[data-tier="royal"] .pil-pts li::before{border-color:#F0CE76}
+[data-theme="light"] #ecosystem .card[data-tier="royal"] .text-link{color:#F6D98A}
+[data-theme="light"] #ecosystem .card[data-tier="royal"] .text-link::after{background:#F6D98A}
+[data-theme="light"] #ecosystem .card[data-tier="royal"] .ico{color:#F6D98A;background:rgba(236,198,90,.12);border-color:rgba(236,198,90,.55)}
+@media(hover:hover){
+[data-theme="light"] #ecosystem .card[data-tier="silver"]:hover>.card-wm{opacity:.32}
+[data-theme="light"] #ecosystem .card[data-tier="gold"]:hover>.card-wm{opacity:.52}
+[data-theme="light"] #ecosystem .card[data-tier="royal"]:hover>.card-wm{opacity:1}
+[data-theme="light"] #ecosystem .card[data-tier="royal"]:hover{border-color:#F6D98A}
+[data-theme="light"] #ecosystem .card[data-tier="royal"]:hover .text-link{color:#FFF3CF}}
+@media(max-width:600px){
+[data-theme="light"] #ecosystem .card[data-tier="silver"]>.card-wm{opacity:.18}
+[data-theme="light"] #ecosystem .card[data-tier="gold"]>.card-wm{opacity:.34}
+[data-theme="light"] #ecosystem .card[data-tier="royal"]>.card-wm{opacity:.55}}
