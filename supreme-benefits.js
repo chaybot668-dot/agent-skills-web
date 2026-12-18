@@ -64,9 +64,11 @@
   var NOTES = {
     vi: ["Nội dung đào tạo và phân tích tham khảo nhằm mục đích giáo dục, không phải tư vấn đầu tư được cấp phép, không khuyến nghị mua bán và không cam kết lợi nhuận hay kết quả đầu tư.",
       "Phần tham vấn danh mục là ý kiến chuyên môn mang tính tham khảo trên danh mục của chính thành viên; mọi quyết định mua, bán, phân bổ do thành viên tự đưa ra và tự chịu trách nhiệm. Supreme không quản lý tài sản, không giao dịch thay thành viên.",
+      "Mọi trao đổi trong Supreme, kể cả các buổi 1:1 và phần góp ý về danh mục, chỉ là lời khuyên mang tính tham khảo, không phải khuyến nghị đầu tư. WISTONE CAPITAL và ADMIN từ chối trách nhiệm đối với các quyết định đầu tư và kết quả phát sinh của thành viên.",
       "Buổi học bổ sung của gói trọn đời căn cứ nhu cầu kiến thức và mức độ phức tạp của vấn đề, không phải cam kết học không giới hạn hay hỗ trợ 24/7."],
     en: ["Training and reference analysis are for education only, not licensed investment advice, not a recommendation to buy or sell, and no profit or investment result is promised.",
       "Portfolio consultation is professional opinion for reference on the member's own portfolio; every decision to buy, sell or allocate is the member's own and at their own responsibility. Supreme does not manage assets or trade on a member's behalf.",
+      "Everything discussed in Supreme, including the 1:1 sessions and any portfolio comments, is advice for reference only and not an investment recommendation. WISTONE CAPITAL and ADMIN disclaim responsibility for members' investment decisions and their results.",
       "Extra lifetime sessions depend on knowledge needs and the complexity of the issue, and are not a promise of unlimited study or 24/7 support."]
   };
 
