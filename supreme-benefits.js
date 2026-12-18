@@ -20,9 +20,9 @@
     { id: "group10", from: "sp1", on: true, order: 70, kind: "new", vi: "Tham gia 10 buổi học nhóm", en: "Join 10 group learning sessions" },
     { id: "method", from: "sp1", on: true, order: 80, kind: "new", vi: "Tiếp cận kiến thức và phương pháp đầu tư thông qua chương trình học nhóm", en: "Access investing knowledge and methods through the group program" },
     { id: "replay", from: "sp1", on: true, order: 90, kind: "new", vi: "Xem lại video ghi hình và recap sau mỗi buổi học được ghi hình", en: "Rewatch recordings and recaps after each recorded session" },
-    { id: "private", from: "sp1", on: true, order: 100, kind: "new", vi: "Truy cập video riêng tư qua tài khoản hoặc email được cấp quyền", en: "Private video access through an authorised account or email" },
+    { id: "private", from: "sp1", on: true, order: 100, kind: "new", vi: "Xem video riêng tư (YouTube) qua đúng email bạn đăng ký, được ADMIN cấp quyền xem", en: "Private video (YouTube) viewed through the email you registered, with viewing access granted by ADMIN" },
     { id: "indicator", from: "sp1", on: true, order: 110, kind: "new", vi: "Sử dụng Indicator độc quyền trong thời hạn thành viên", en: "Use the proprietary Indicator during your membership",
-      plan: { sp1: { vi: "Indicator độc quyền trong thời hạn thành viên 1 năm", en: "Proprietary Indicator for the 1-year membership" }, sp3: { vi: "Indicator độc quyền trong thời hạn thành viên 3 năm", en: "Proprietary Indicator for the 3-year membership" }, spl: { vi: "Indicator độc quyền trọn đời theo điều kiện thành viên", en: "Proprietary Indicator for life, per membership terms" } } },
+      plan: { sp1: { vi: "Indicator độc quyền trên TradingView và các nền tảng được hỗ trợ, trong thời hạn thành viên 1 năm", en: "Proprietary Indicator on TradingView and other supported platforms, for the 1-year membership" }, sp3: { vi: "Indicator độc quyền trên TradingView và các nền tảng được hỗ trợ, trong thời hạn thành viên 3 năm", en: "Proprietary Indicator on TradingView and other supported platforms, for the 3-year membership" }, spl: { vi: "Indicator độc quyền trên TradingView và các nền tảng được hỗ trợ, trọn đời theo điều kiện thành viên", en: "Proprietary Indicator on TradingView and other supported platforms, for life per membership terms" } } },
     /* ---- Thêm ở gói 3 năm ---- */
     { id: "one5", from: "sp3", on: true, order: 120, kind: "new", vi: "05 buổi đào tạo cá nhân 1:1", en: "5 personal 1:1 training sessions" },
     { id: "talk", from: "sp3", on: true, order: 130, kind: "new", vi: "Trao đổi trực tiếp về kiến thức và phương pháp đầu tư của từng thành viên", en: "Direct discussion of each member's investing knowledge and methods" },
@@ -36,7 +36,7 @@
     { id: "deep", from: "spl", on: true, order: 200, kind: "new", vi: "Hỗ trợ giải quyết các vấn đề đầu tư ở mức chuyên sâu hơn", en: "Support with investing issues at a deeper level" },
     { id: "pf_deep", from: "spl", on: true, order: 210, kind: "new", vi: "Phân tích chuyên sâu danh mục đầu tư", en: "In-depth portfolio analysis" },
     { id: "pf_rebal", from: "spl", on: true, order: 220, kind: "new", vi: "Hỗ trợ xây dựng và tái cơ cấu danh mục đầu tư", en: "Support building and restructuring the portfolio" },
-    { id: "mentor", from: "spl", on: true, order: 230, kind: "new", vi: "Đồng hành trong vai trò cố vấn chuyên môn, trong phạm vi dịch vụ và quy định được phê duyệt", en: "Accompaniment as an expert mentor, within the approved service scope and rules" }
+    { id: "mentor", from: "spl", on: true, order: 230, kind: "new", vi: "Tham vấn danh mục của chính bạn: ADMIN góp ý hướng xử lý để bạn tham khảo và tự quyết định", en: "Consultation on your own portfolio: ADMIN offers views on how to approach it, for you to consider and decide" }
   ];
 
   /* Bảng so sánh: mỗi hàng một tiêu chí; cell = chữ hiển thị, true = có, false = không. Thứ tự theo brief. */
@@ -48,7 +48,7 @@
     { id: "more", on: true, tier: 3, order: 50, vi: "Khả năng bổ sung buổi học", en: "Extra sessions", c: { sp1: false, sp3: false, spl: { vi: "Tùy nhu cầu, thống nhất trong quá trình đào tạo", en: "By need, agreed during training" } } },
     { id: "post", on: true, tier: 2, order: 60, vi: "Quyền đăng bài, gửi câu hỏi, trình bày danh mục", en: "Post, ask questions, present a portfolio", c: { sp1: false, sp3: true, spl: true } },
     { id: "pf", on: true, tier: 2, order: 70, vi: "Hỗ trợ danh mục đầu tư", en: "Portfolio support", c: { sp1: false, sp3: { vi: "Hỗ trợ phân tích và xây dựng", en: "Analysis and building support" }, spl: { vi: "Phân tích chuyên sâu, xây dựng và tái cơ cấu", en: "In-depth analysis, building and restructuring" } } },
-    { id: "mentor", on: true, tier: 3, order: 80, vi: "Cố vấn chuyên sâu", en: "In-depth mentoring", c: { sp1: false, sp3: false, spl: true } },
+    { id: "mentor", on: true, tier: 3, order: 80, vi: "Tham vấn danh mục chuyên sâu", en: "In-depth portfolio consultation", c: { sp1: false, sp3: false, spl: true } },
     { id: "recap", on: true, tier: 1, order: 90, vi: "Video ghi hình và recap riêng tư", en: "Private recordings and recaps", c: { sp1: true, sp3: true, spl: true } },
     { id: "ind", on: true, tier: 1, order: 100, vi: "Indicator độc quyền", en: "Proprietary Indicator", c: { sp1: { vi: "Trong 1 năm", en: "For 1 year" }, sp3: { vi: "Trong 3 năm", en: "For 3 years" }, spl: { vi: "Trọn đời theo điều kiện thành viên", en: "For life, per membership terms" } } }
   ];
@@ -57,16 +57,16 @@
   var PLANS = {
     sp1: { name: "Supreme", dur: { vi: "1 năm", en: "1 year" }, tag: { vi: "Xây dựng nền tảng. Phát triển năng lực. Hoàn thiện phương pháp đầu tư.", en: "Build the foundation. Develop skill. Refine your investing method." } },
     sp3: { name: "Supreme Elite", dur: { vi: "3 năm", en: "3 years" }, tag: { vi: "Đào tạo cá nhân hóa. Nâng cao năng lực phân tích và xây dựng danh mục đầu tư.", en: "Personalised training. Stronger analysis and portfolio building." } },
-    spl: { name: "Supreme Legacy", dur: { vi: "Trọn đời", en: "Lifetime" }, tag: { vi: "Đồng hành chuyên sâu. Phát triển chiến lược. Cố vấn đầu tư cá nhân hóa.", en: "Deep accompaniment. Strategy development. Personalised mentoring." } }
+    spl: { name: "Supreme Legacy", dur: { vi: "Trọn đời", en: "Lifetime" }, tag: { vi: "Đồng hành chuyên sâu. Phát triển chiến lược. Tham vấn danh mục cá nhân hóa.", en: "Deep accompaniment. Strategy development. Personalised portfolio consultation." } }
   };
 
   /* Ghi chú pháp lý/phạm vi hiển thị cùng bảng so sánh (cần chủ sở hữu duyệt lời văn cuối) */
   var NOTES = {
     vi: ["Nội dung đào tạo và phân tích tham khảo nhằm mục đích giáo dục, không phải tư vấn đầu tư được cấp phép, không khuyến nghị mua bán và không cam kết lợi nhuận hay kết quả đầu tư.",
-      "Mọi hỗ trợ danh mục và cố vấn nằm trong phạm vi dịch vụ được phê duyệt. Supreme không quản lý tài sản, không giao dịch thay thành viên.",
+      "Phần tham vấn danh mục là ý kiến chuyên môn mang tính tham khảo trên danh mục của chính thành viên; mọi quyết định mua, bán, phân bổ do thành viên tự đưa ra và tự chịu trách nhiệm. Supreme không quản lý tài sản, không giao dịch thay thành viên.",
       "Buổi học bổ sung của gói trọn đời căn cứ nhu cầu kiến thức và mức độ phức tạp của vấn đề, không phải cam kết học không giới hạn hay hỗ trợ 24/7."],
     en: ["Training and reference analysis are for education only, not licensed investment advice, not a recommendation to buy or sell, and no profit or investment result is promised.",
-      "All portfolio support and mentoring stay within the approved service scope. Supreme does not manage assets or trade on a member's behalf.",
+      "Portfolio consultation is professional opinion for reference on the member's own portfolio; every decision to buy, sell or allocate is the member's own and at their own responsibility. Supreme does not manage assets or trade on a member's behalf.",
       "Extra lifetime sessions depend on knowledge needs and the complexity of the issue, and are not a promise of unlimited study or 24/7 support."]
   };
 
@@ -127,7 +127,7 @@
       title: "Buổi làm việc 1:1 với ADMIN", sub: "Một giờ làm việc riêng, tập trung vào đúng những vấn đề của bạn.",
       unit: "1 buổi · 60 phút", read: "Những gì bạn nhận được",
       get: ["ADMIN trực tiếp đồng hành giải quyết những vấn đề đặc thù và cá nhân trong đầu tư tài chính.", "Đi sâu vào giao dịch và cấu trúc thị trường: xác định điểm nghẽn và nguyên nhân.", "Thực hành tìm các vùng cung cầu mang lại giá trị, trên chính những tài sản bạn quan tâm.", "Làm việc từng bước cùng ADMIN, theo hướng ứng dụng thay vì chỉ lý thuyết."],
-      giftK: "ĐẶC QUYỀN", giftN: "{n} buổi làm việc 1:1", giftV: "giá trị tham chiếu {v}, theo mức {p} mỗi buổi", giftW: "Đã bao gồm trong giá gói, không phát sinh thêm.",
+      giftK: "ĐẶC QUYỀN", giftN: "{n} buổi làm việc 1:1", giftV: "giá trị {v}, theo đơn giá lẻ {p} mỗi buổi", giftW: "Đã bao gồm trong giá gói, không phát sinh thêm.",
       note: "Nội dung đào tạo cá nhân, không phải tư vấn đầu tư được cấp phép, không khuyến nghị mua bán, không cam kết lợi nhuận. Hình thức đặt lịch và nội dung từng buổi thống nhất giữa ADMIN và thành viên.",
       cta: "Xem các gói có kèm buổi 1:1"
     },
@@ -135,7 +135,7 @@
       title: "Private 1:1 session with the ADMIN", sub: "One hour of private work focused on your own issues.",
       unit: "1 session · 60 minutes", read: "What you receive",
       get: ["The ADMIN works with you directly on your specific, personal issues in financial investing.", "A deep look at trading and market structure: where the bottleneck is and why.", "Practise finding the supply and demand zones that carry value, on assets you care about.", "Work step by step with the ADMIN, applied rather than purely theoretical."],
-      giftK: "PRIVILEGE", giftN: "{n} private 1:1 sessions", giftV: "reference value {v}, at {p} per session", giftW: "Included in the plan price, nothing further to pay.",
+      giftK: "PRIVILEGE", giftN: "{n} private 1:1 sessions", giftV: "value {v}, at the standalone rate of {p} per session", giftW: "Included in the plan price, nothing further to pay.",
       note: "Personal training, not licensed investment advice, no recommendation to buy or sell, no promise of profit. Scheduling and the content of each session are agreed between the ADMIN and the member.",
       cta: "See the plans that include 1:1 sessions"
     }
