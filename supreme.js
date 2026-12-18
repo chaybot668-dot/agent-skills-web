@@ -354,7 +354,7 @@
     if (!vcDone && ctx && ctx.session && offerState === "ok" && !vch.applied && !vch.busy) { const c = new URLSearchParams(location.search).get("vc"); if (c) { vcDone = true; setTimeout(() => applyV(c), 0); } }
     if (!host || !host.isConnected) return;
     const f = document.activeElement && document.activeElement.id === "spVc" ? document.activeElement : null; const keep = f ? [f.selectionStart, f.selectionEnd] : null;
-    host.innerHTML = joinHtml(); runNums(); runStakes(); runReveal();
+    host.innerHTML = joinHtml(); runNums(); runStakes(); runReveal(); if (window.WC_SPB) window.WC_SPB.observe(host);
     if (keep) { const i = host.querySelector("#spVc"); if (i) { i.focus(); try { i.setSelectionRange(keep[0], keep[1]); } catch (e) { } } }
   }
   function onClick(e) {

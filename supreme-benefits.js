@@ -177,8 +177,8 @@
      "en": "Prices surge, the crowd cheers and you buy at the worst price."
     },
     "w": {
-     "vi": "Học luật chơi và cách quan sát khi giá chạy theo đám đông, thay vì lao theo.",
-     "en": "Learn the rules and how to observe when price runs with the crowd, instead of chasing."
+     "vi": "Khi cả đám đông hô hào mua một tài sản đang tăng nóng, bạn học luật chơi và cách quan sát để không lao theo.",
+     "en": "When the whole crowd is shouting to buy a red-hot asset, you learn the rules and how to observe so you do not rush in."
     }
    },
    {
@@ -311,6 +311,20 @@
   "items": [
    {
     "t": {
+     "vi": "Không có thời gian canh thị trường",
+     "en": "No time to watch the market"
+    },
+    "p": {
+     "vi": "",
+     "en": ""
+    },
+    "w": {
+     "vi": "Indicator của ADMIN giúp quan sát vùng giá trị để tham khảo điểm vào lệnh, hợp với người bận muốn đầu tư dài hạn có kỷ luật. Không phải tín hiệu mua bán.",
+     "en": "The ADMIN indicators help you observe value zones as a reference for entries, suited to busy people investing long term with discipline. Not buy or sell signals."
+    }
+   },
+   {
+    "t": {
      "vi": "Lặp lại lỗi cũ mà không biết vì sao",
      "en": "Repeating old mistakes without knowing why"
     },
@@ -405,18 +419,38 @@
  }
 ];
   var PAINS_TXT = {
-    vi: { eye: "Vì sao bạn ở đây", h: "Bạn đến Supreme để giải quyết điều gì?", lead: "Câu hỏi đúng không phải là mua gói nào, mà là bạn đang gặp vấn đề gì. Dưới đây là những vấn đề thật mà Supreme giúp bạn học cách giải quyết.", pain: "Vấn đề", gain: "Bạn sẽ học cách", note: "Nội dung giáo dục, không phải khuyến nghị mua bán và không cam kết lợi nhuận. Học cách tránh một sai lầm không có nghĩa là không bao giờ mắc lại. Mọi khoản đầu tư đều có rủi ro, kể cả mất vốn." },
-    en: { eye: "Why you are here", h: "What do you come to Supreme to solve?", lead: "The right question is not which plan to buy but which problem you have. These are the real problems Supreme helps you learn to solve.", pain: "The problem", gain: "You will learn to", note: "Educational content, not a recommendation to buy or sell and no promise of returns. Learning to avoid a mistake does not mean never repeating it. All investing carries risk, including loss of capital." }
+    vi: { eye: "Vì sao bạn ở đây", h: "Lướt xuống: từng nỗi đau, và cách Supreme giúp bạn học để giải quyết", pain: "Nỗi đau", gain: "Cách giải quyết", fitH: "Supreme hợp với ai", ecoH: "Trong hệ sinh thái Supreme bạn có", note: "Nội dung giáo dục, không phải khuyến nghị mua bán và không cam kết lợi nhuận. Học cách tránh một sai lầm không có nghĩa là không bao giờ mắc lại. Mọi khoản đầu tư đều có rủi ro, kể cả mất vốn.",
+      fit: ["Người bận rộn, không có thời gian canh bảng giá", "Người muốn xây tài sản dài hạn bằng kỷ luật", "Người từng đu đỉnh hoặc bán đáy và muốn thôi lặp lại", "Người muốn có hệ thống riêng thay vì nghe theo đám đông"],
+      eco: ["Lớp học video theo lộ trình, học về cấu trúc thị trường", "Indicator của ADMIN để quan sát vùng giá trị", "Nhật ký đầu tư để nhìn ra lỗi lặp lại của chính bạn", "Cộng đồng tri thức, Supreme Lounge và phòng chat", "EXP, cấp và theo dõi tiến độ học", "Kho tài liệu Academy đi kèm cùng thời hạn"] },
+    en: { eye: "Why you are here", h: "Scroll down: each pain, and how Supreme helps you learn to solve it", pain: "The pain", gain: "How it is solved", fitH: "Who Supreme is for", ecoH: "Inside the Supreme ecosystem you get", note: "Educational content, not a recommendation to buy or sell and no promise of returns. Learning to avoid a mistake does not mean never repeating it. All investing carries risk, including loss of capital.",
+      fit: ["Busy people with no time to watch prices", "People building long-term wealth through discipline", "People who chased tops or sold bottoms and want to stop repeating it", "People who want their own system instead of following the crowd"],
+      eco: ["Video classroom on a learning path, including market structure", "ADMIN indicators to observe value zones", "An investing journal to spot your own repeating mistakes", "Knowledge community, Supreme Lounge and chat room", "EXP, ranks and learning-progress tracking", "The Academy library included for the same term"] }
   };
+  var XI = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  var ARW = '<svg viewBox="0 0 48 16" width="44" height="14" aria-hidden="true" class="spb-arw"><path d="M1 8h44M38 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  /* Mỗi nỗi đau là một dòng: nỗi đau hiện trước, mũi tên, rồi cách giải quyết. Ngắn gọn, lướt đến đâu hiện đến đó (xem observe) */
   function painsHtml(lg) {
-    var X = PAINS_TXT[lg] || PAINS_TXT.vi;
-    return '<section class="spb-pains" aria-labelledby="spbPh"><p class="spb-eye">' + esc(X.eye) + '</p><h3 id="spbPh">' + esc(X.h) + '</h3><p class="spb-s">' + esc(X.lead) + "</p>" +
+    var X = PAINS_TXT[lg] || PAINS_TXT.vi, n = 0;
+    return '<section class="spb-pains" aria-labelledby="spbPh"><p class="spb-eye">' + esc(X.eye) + '</p><h3 id="spbPh">' + esc(X.h) + "</h3>" +
       PAINS.map(function (g) {
-        return '<div class="spb-pg"><h4>' + esc(pick(g.g, lg)) + '</h4><ul class="spb-pl">' + g.items.map(function (i) {
-          return "<li><h5>" + esc(pick(i.t, lg)) + '</h5><p class="spb-pp"><small>' + esc(X.pain) + "</small>" + esc(pick(i.p, lg)) + '</p><p class="spb-pw"><small>' + esc(X.gain) + "</small>" + esc(pick(i.w, lg)) + "</p></li>";
-        }).join("") + "</ul></div>";
-      }).join("") + '<p class="spb-s1-n">' + esc(X.note) + "</p></section>";
+        return '<div class="spb-pg"><h4>' + esc(pick(g.g, lg)) + '</h4><ol class="spb-pl">' + g.items.map(function (i) {
+          n++;
+          return '<li class="spb-pr"><span class="spb-pn" aria-hidden="true">' + (n < 10 ? "0" + n : n) + '</span><div class="spb-pb"><span class="spb-px">' + XI + '</span><b><span class="sr-only">' + esc(X.pain) + ": </span>" + esc(pick(i.t, lg)) + "</b></div>" + ARW +
+            '<div class="spb-pv"><span class="sr-only">' + esc(X.gain) + ": </span>" + esc(pick(i.w, lg)) + "</div></li>";
+        }).join("") + "</ol></div>";
+      }).join("") +
+      '<div class="spb-two"><div class="spb-box"><h4>' + esc(X.fitH) + "</h4><ul>" + X.fit.map(function (x) { return "<li>" + CHECK + "<span>" + esc(x) + "</span></li>"; }).join("") + '</ul></div><div class="spb-box is-eco"><h4>' + esc(X.ecoH) + "</h4><ul>" + X.eco.map(function (x) { return "<li>" + CHECK + "<span>" + esc(x) + "</span></li>"; }).join("") + "</ul></div></div>" +
+      '<p class="spb-s1-n">' + esc(X.note) + "</p></section>";
+  }
+  /* Lướt đến đâu hiện đến đó. Không có IntersectionObserver hoặc người dùng tắt chuyển động: hiện hết ngay. */
+  function observe(root) {
+    var rows = (root || document).querySelectorAll(".spb-pr:not(.in)"); if (!rows.length) return;
+    var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still || !("IntersectionObserver" in window)) { rows.forEach(function (r) { r.classList.add("in"); }); return; }
+    document.documentElement.classList.add("spb-anim");
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.35, rootMargin: "0px 0px -8% 0px" });
+    rows.forEach(function (r) { io.observe(r); });
   }
 
-  window.WC_SPB = { ITEMS: ITEMS, MATRIX: MATRIX, PLANS: PLANS, NOTES: NOTES, ORDER: ORDER, own: own, shown: shown, SESSION: SESSION, sessionGift: sessionGift, sessionHtml: sessionHtml, PAINS: PAINS, painsHtml: painsHtml, all: all, text: text, listHtml: listHtml, matrixHtml: matrixHtml, pick: pick };
+  window.WC_SPB = { ITEMS: ITEMS, MATRIX: MATRIX, PLANS: PLANS, NOTES: NOTES, ORDER: ORDER, own: own, shown: shown, SESSION: SESSION, sessionGift: sessionGift, sessionHtml: sessionHtml, PAINS: PAINS, painsHtml: painsHtml, observe: observe, all: all, text: text, listHtml: listHtml, matrixHtml: matrixHtml, pick: pick };
 })();
