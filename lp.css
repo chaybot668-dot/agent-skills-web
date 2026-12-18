@@ -96,7 +96,7 @@
 .lp-plan{position:relative;display:flex;flex-direction:column;gap:14px;padding:30px 24px;border-radius:24px;background:linear-gradient(170deg,rgba(255,255,255,.07),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.12);transition:transform .3s,box-shadow .3s}
 .lp-plan:hover{transform:translateY(-8px);box-shadow:0 36px 70px -30px var(--glow)}
 .lp-plan.is-hot{border-color:var(--a2);box-shadow:0 0 0 1px var(--a2) inset,0 40px 80px -30px var(--glow);background:radial-gradient(120% 90% at 50% 0%,var(--glow),transparent 62%),linear-gradient(170deg,rgba(255,255,255,.09),rgba(255,255,255,.02))}
-.lp-ribbon{position:absolute;top:-13px;left:50%;transform:translateX(-50%);padding:7px 16px;border-radius:99px;font:700 .72rem/1 var(--mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:#08060a;background:var(--foil);white-space:nowrap}
+.lp-ribbon{position:absolute;top:-13px;left:50%;transform:translateX(-50%);padding:7px 16px;border-radius:99px;font:700 .72rem/1 var(--mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:#08060a;background:var(--foil);white-space:normal;text-align:center;width:max-content;max-width:calc(100% - 16px);line-height:1.35;box-sizing:border-box;text-wrap:balance}
 .lp-plan h3{font-size:1.25rem;color:#fff}
 .lp-per{font:600 .78rem/1 var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--a2)}
 .lp-price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-family:var(--display,inherit)}
@@ -165,19 +165,16 @@ html[data-theme=light] .lp h1 .lp-foil,html[data-theme=light] .lp h2 .lp-foil{-w
 html[data-theme=light] .lp .lp-foil .wi{-webkit-text-fill-color:transparent!important}
 html[data-theme=light] .lp-price b,html[data-theme=light] .lp-row b,html[data-theme=light] .lp-final-b h2{color:var(--tx)}
 html[data-theme=light] .lp-aur i{opacity:.28}
-html[data-theme=light] .lp-card,html[data-theme=light] .lp-step,html[data-theme=light] .lp-plan,html[data-theme=light] .lp-mock,html[data-theme=light] .lp-final-b,html[data-theme=light] .lp-cmp,html[data-theme=light] .lp-faq details{background:linear-gradient(165deg,var(--sf),var(--sf2));border-color:var(--bd);box-shadow:0 1px 0 #fff inset,0 24px 50px -30px rgba(80,55,10,.35)}
-html[data-theme=light] .lp-plan.is-hot{border-color:var(--a2);box-shadow:0 0 0 1px var(--a2) inset,0 36px 70px -30px var(--glow);background:radial-gradient(120% 90% at 50% 0%,var(--glow),transparent 62%),linear-gradient(165deg,#fff,rgba(255,255,255,.7))}
+html[data-theme=light] .lp-card,html[data-theme=light] .lp-step,html[data-theme=light] .lp-mock,html[data-theme=light] .lp-final-b,html[data-theme=light] .lp-cmp,html[data-theme=light] .lp-faq details{background:linear-gradient(165deg,var(--sf),var(--sf2));border-color:var(--bd);box-shadow:0 1px 0 #fff inset,0 24px 50px -30px rgba(80,55,10,.35)}
 html[data-theme=light] .lp-row{background:rgba(255,255,255,.75);border-color:var(--bd)}
 html[data-theme=light] .lp-row i{color:var(--ink)}html[data-theme=light] .lp-row.is-lk i{color:var(--a2);background:rgba(29,23,16,.05)}
 html[data-theme=light] .lp-chips li,html[data-theme=light] .lp-eye,html[data-theme=light] .lp-btn-ghost{background:rgba(255,255,255,.7);border-color:var(--bd);color:var(--tx)}
 html[data-theme=light] .lp-btn-ghost:hover{background:#fff}
 html[data-theme=light] .lp-cmp thead th{background:rgba(29,23,16,.04);color:var(--a2)}
 html[data-theme=light] .lp-cmp td,html[data-theme=light] .lp-cmp th{border-color:var(--bd)}
-html[data-theme=light] .lp-cmp td:last-child,html[data-theme=light] .lp-cmp th:last-child{background:rgba(201,144,58,.08)}
-html[data-theme=light] .lp-cmp .y,html[data-theme=light] .lp-tag{color:#0b7a53}html[data-theme=light] .lp-tag{background:rgba(11,122,83,.1);border-color:rgba(11,122,83,.4)}
+html[data-theme=light] .lp-cmp .y{color:#0b7a53}html[data-theme=light] .lp-tag{color:#0a6b4a;background:rgba(11,122,83,.1);border-color:rgba(11,122,83,.4)}
 html[data-theme=light] .lp-tag.pro{color:#4c1d95;background:rgba(124,58,237,.1);border-color:rgba(124,58,237,.4)}
 html[data-theme=light] .lp-ac .lp-tag.pro{color:#064e3b;background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.45)}
-html[data-theme=light] .lp-list svg{color:#0b7a53}
 html[data-theme=light] .lp-prog{background:rgba(29,23,16,.1)}
 html[data-theme=light] .lp-ic{background:linear-gradient(145deg,rgba(201,144,58,.2),rgba(201,144,58,.04));box-shadow:0 0 0 1px var(--ln) inset}
 html[data-theme=light] .lp-faq summary::after{border-color:var(--ln)}
@@ -360,3 +357,97 @@ html[data-theme=light] .lp-topics a{background:#fff}
 @media(max-width:520px){.lp-eye{line-height:1.4;font-size:.66rem;letter-spacing:.06em;margin-top:10px;text-wrap:balance;border-radius:16px;padding:8px 12px;align-items:flex-start;max-width:100%}.lp-eye::before{margin-top:.35em;flex:none}}
 
 .lp-memb{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 18px;padding:10px 16px;background:linear-gradient(90deg,rgba(201,162,75,.16),rgba(201,162,75,.06));border-bottom:1px solid var(--line,rgba(0,0,0,.1));font-size:.92rem;color:var(--text-2,inherit)}.lp-memb .lp-btn{padding:8px 18px;min-height:0}
+
+/* ===== Giao diện SÁNG: thẻ nổi khối, bậc thang gói (1 năm < Elite < Legacy), bảng so sánh nhấn cột Supreme. Chỉ áp dụng khi data-theme=light ===== */
+html[data-theme="light"] .lp{--ed:rgba(120,90,30,.28);--sh:rgba(80,55,10,.55);--hd:#B8913F}
+html[data-theme="light"] .lp-ac{--ed:rgba(10,110,80,.3);--sh:rgba(6,70,50,.5);--hd:#0a7a58}
+html[data-theme="light"] .lp .lp-card,html[data-theme="light"] .lp .lp-step,html[data-theme="light"] .lp .lp-s5,html[data-theme="light"] .lp .lp-faq details,html[data-theme="light"] .lp .lp-cmp,html[data-theme="light"] .lp .lp-tw{background:linear-gradient(165deg,#fff,#FBF8F1);border:1px solid var(--ed);box-shadow:0 1px 0 #fff inset,0 2px 6px rgba(80,55,10,.1),0 20px 36px -22px var(--sh)}
+html[data-theme="light"] .lp .lp-card:hover{border-color:var(--hd);box-shadow:0 1px 0 #fff inset,0 2px 6px rgba(80,55,10,.1),0 28px 44px -22px var(--sh)}
+html[data-theme="light"] .lp .lp-ic{background:linear-gradient(145deg,rgba(201,144,58,.34),rgba(201,144,58,.1));box-shadow:0 0 0 1px var(--hd) inset}
+html[data-theme="light"] .lp-ac .lp-ic{background:linear-gradient(145deg,rgba(16,185,129,.3),rgba(16,185,129,.08))}
+html[data-theme="light"] .lp .lp-fine.lp-credit{color:#0a6b4a;font-weight:600}
+html[data-theme="light"] .lp .lp-cmp thead th{background:rgba(29,23,16,.07)}
+html[data-theme="light"] .lp .lp-vs{background:#fff}
+html[data-theme="light"] .lp .lp-vs th:last-child,html[data-theme="light"] .lp .lp-vs td:last-child{background:linear-gradient(180deg,rgba(233,180,76,.3),rgba(233,180,76,.16))}
+html[data-theme="light"] .lp-ac .lp-card,html[data-theme="light"] .lp-ac .lp-step,html[data-theme="light"] .lp-ac .lp-s5,html[data-theme="light"] .lp-ac .lp-faq details,html[data-theme="light"] .lp-ac .lp-cmp,html[data-theme="light"] .lp-ac .lp-tw{background:linear-gradient(165deg,#fff,#F4FBF8)}
+.lp:not(.lp-ac) .lp-plan.is-hot{padding-top:54px}
+html[data-theme="light"] .lp .lp-cmp .y,html[data-theme="light"] .lp .spb-tbl .y{color:#0a6b4a}
+html[data-theme="light"] .lp .spb-tbl thead th small,html[data-theme="light"] .lp .lp-cmp thead th small{color:rgba(29,23,16,.68)}
+
+
+/* Ảnh chìm luxury trong các thẻ chính (Supreme + Academy): ::before dưới nội dung, chủ thể nằm ở vùng trống phía phải, mờ dần về phía chữ.
+   Bậc: bạc < vàng < hoàng kim (độ sáng, màu, độ đậm tăng dần). Ảnh WebP nhỏ ở img/wm/. */
+.lp .lp-plan[data-usd],.lp .lp-plan[data-ac],.lp .lp-card.is-key,.lp .spb-s1,.lp .spb-box,.lp-ac #for .lp-card{position:relative;isolation:isolate}
+.lp .lp-plan[data-usd]::before,.lp .lp-plan[data-ac]::before,.lp .lp-card.is-key::before,.lp .spb-s1::before,.lp .spb-box::before,.lp-ac #for .lp-card::before{content:"";position:absolute;inset:var(--wi,0);height:var(--wh,auto);z-index:-1;border-radius:inherit;pointer-events:none;background:var(--wm) var(--wp,center)/cover no-repeat;opacity:var(--wo,.4);filter:var(--wf,none);-webkit-mask-image:var(--wk);mask-image:var(--wk);transition:opacity .5s ease}
+.lp{--wk-c:radial-gradient(ellipse 50% 55% at 55% 45%,#000 0%,rgba(0,0,0,.65) 50%,transparent 100%);--wk-g:linear-gradient(90deg,transparent 0,#000 40%)}
+.lp .lp-plan[data-usd],.lp-ac .lp-plan[data-ac]{--wk:var(--wk-c);--wi:0 0 auto 62%;--wh:270px}
+.lp .lp-plan[data-usd]>:is(.lp-per,h3,.spb-tag,.lp-pd,.lp-vnd,.lp-pm,.lp-psv),.lp-ac .lp-plan[data-ac]>:is(.lp-per,h3,.spb-tag,.lp-pd,.lp-vnd,.lp-pm,.lp-psv){margin-right:36%}
+.lp .lp-plan[data-usd]>.lp-price,.lp-ac .lp-plan[data-ac]>.lp-price{margin-right:28%}
+/* Thẻ chữ dày: chừa "lề ảnh" bên phải (padding-right) để chủ thể sáng rõ mà không đè lên chữ */
+.lp .spb-box.is-eco,.lp .lp-card.is-key,.lp-ac #for .lp-card{padding-right:28%;--wi:0 0 0 70%;--wk:var(--wk-g);--wp:center}
+@media(min-width:900px){.lp .spb-s1{padding-right:25%;--wi:0 0 0 75%;--wk:var(--wk-g);--wp:60% 50%}}
+@media(max-width:899px){.lp .spb-s1{--wi:90px 0 auto 55%;--wh:105px;--wk:var(--wk-c);--wp:70% 45%;--wo:.5}}
+/* Supreme: Hourglass (1 năm, bạc) < La bàn (3 năm, vàng) < Vua cờ (trọn đời, hoàng kim) */
+.lp .lp-plan[data-usd="sp1"]{--wm:url(img/wm/hourglass.webp);--wf:grayscale(1) brightness(1.15);--wo:.6;--wp:50% 50%}
+.lp .lp-plan[data-usd="sp3"]{--wm:url(img/wm/compass.webp);--wf:sepia(.55) saturate(1.7) brightness(1.1);--wo:.7;--wp:45% 50%}
+.lp .lp-plan[data-usd="spl"]{--wm:url(img/wm/king.webp);--wf:sepia(.5) saturate(1.9) brightness(1.2) contrast(1.1);--wo:.85;--wp:50% 30%;--wh:250px}
+.lp .spb-s1{--wm:url(img/wm/mirror.webp);--wf:sepia(.35) saturate(1.3) brightness(1.1);--wo:.7}
+.lp .spb-box.is-eco{--wm:url(img/wm/reader.webp);--wf:sepia(.4) saturate(1.4);--wo:.75;--wp:50% 30%}
+.lp .spb-box:not(.is-eco){--wm:url(img/wm/dart.webp);--wf:grayscale(.6) brightness(1.1);--wo:.26;--wk:var(--wk-g);--wi:0 0 0 45%}
+.lp .lp-card.is-key{--wm:url(img/wm/ingot.webp);--wf:saturate(1.2) brightness(1.2);--wo:.75}
+/* Academy (xanh lục): Sổ tay (bạc) < Thỏi vàng (vàng) < Aurum ngọc lục (Diamond) */
+.lp-ac .lp-plan[data-ac="m3"]{--wm:url(img/wm/notebook.webp);--wf:grayscale(1) brightness(1.1);--wo:.6;--wp:60% 50%;--wh:235px}
+.lp-ac .lp-plan[data-ac="m6"]{--wm:url(img/wm/ingot.webp);--wf:sepia(.4) saturate(1.5);--wo:.7;--wp:70% 50%;--wh:235px}
+.lp-ac .lp-plan[data-ac="y1"]{--wm:url(img/wm/aurum.webp);--wf:sepia(1) hue-rotate(80deg) saturate(1.8) brightness(1.1);--wo:.6;--wp:50% 40%;--wh:235px}
+.lp-ac #for .lp-card{--wo:.75;--wf:grayscale(.3) brightness(1.05)}
+.lp-ac #for .lp-card:nth-child(1){--wm:url(img/wm/notebook.webp)}
+.lp-ac #for .lp-card:nth-child(2){--wm:url(img/wm/dart.webp);--wp:85% 50%}
+.lp-ac #for .lp-card:nth-child(3){--wm:url(img/wm/journal.webp)}
+.lp-ac #for .lp-card:nth-child(4){--wm:url(img/wm/reader.webp)}
+html .lp :is(.spb-s1,.spb-box,.lp-plan[data-usd],.lp-plan[data-ac],.lp-card.is-key) :is(h3,h4,p,li,small,b,em,span):not(.lp-btn *),html .lp-ac #for .lp-card p{text-shadow:0 1px 6px rgba(0,0,0,.75)}
+@media(hover:hover){.lp .lp-plan[data-usd]:hover::before,.lp .lp-plan[data-ac]:hover::before,.lp .lp-card.is-key:hover::before,.lp-ac #for .lp-card:hover::before{opacity:calc(var(--wo,.4) + .04)}}
+@media(max-width:600px){.lp .lp-plan[data-usd]::before,.lp .lp-plan[data-ac]::before,.lp .lp-card.is-key::before,.lp .spb-s1::before,.lp .spb-box::before,.lp-ac #for .lp-card::before{opacity:calc(var(--wo,.4) * .8)}}
+
+
+/* ===== Giao diện SÁNG: mọi thẻ NỔI BẬT đổi sang khung tối đen-vàng (cùng ngôn ngữ giao diện tối), nổi hẳn lên trên nền kem.
+   Bậc thang: bạc (than chì + chữ trắng bạc) < vàng (đen + viền vàng) < hoàng kim (đen sâu + viền vàng sáng + phát sáng). Academy: bạc < vàng < ngọc lục (Kim cương).
+   Khối nổi bật: thẻ gói, khối 1:1, hộp hệ sinh thái / phù hợp với ai, thẻ chìa khóa, thẻ "Academy phù hợp với bạn", cột Supreme của bảng so sánh.
+   Cách làm: đặt lại token màu của .lp (--tx, --a2, --foil...) ngay trên thẻ, nên toàn bộ chữ/nút/huy hiệu bên trong tự đọc được trên nền tối; ảnh chìm dùng lại bộ lọc của giao diện tối. ===== */
+html[data-theme="light"] .lp .lp-plan[data-usd],html[data-theme="light"] .lp .lp-plan[data-ac],html[data-theme="light"] .lp .lp-card.is-key,html[data-theme="light"] .lp .spb-s1,html[data-theme="light"] .lp .spb-box,html[data-theme="light"] .lp #for .lp-card{--tx:#F6EEDC;--tx2:#EADFC8;--tx3:#D9CDB2;--a1:#FFF3CF;--a2:#ECC65A;--rgb:236,198,90;--ink:#1a1204;--foil:linear-gradient(115deg,#fff3cf 0%,#ecc65a 32%,#d4af37 55%,#f6d98a 78%,#fff3cf 100%);--bfoil:linear-gradient(115deg,#fff3cf 0%,#f0cf78 48%,#d4af37 100%);--ln:rgba(236,198,90,.38);--glow:rgba(236,198,90,.22);--bd:rgba(236,198,90,.38);color:var(--tx)}
+html[data-theme="light"] .lp .lp-plan[data-usd="sp1"],html[data-theme="light"] .lp .lp-plan[data-ac="m3"]{--tx:#F4F6F8;--tx2:#E3E7EC;--tx3:#CBD2DA;--a1:#FFFFFF;--a2:#DDE2E9;--rgb:221,226,233;--ink:#14171a;--foil:linear-gradient(115deg,#fff 0%,#dfe4ea 32%,#b4bcc6 55%,#f3f5f8 78%,#fff 100%);--bfoil:linear-gradient(115deg,#fff 0%,#e3e7ec 48%,#b9c1cb 100%);--ln:rgba(221,226,233,.4);--glow:rgba(221,226,233,.18);--bd:rgba(221,226,233,.4);color:var(--tx)}
+html[data-theme="light"] .lp .lp-plan[data-ac="y1"],html[data-theme="light"] .lp #for .lp-card{--tx:#EAF8F1;--tx2:#D7F0E4;--tx3:#BCE0CE;--a1:#E2FFF0;--a2:#3ddc9a;--rgb:61,220,154;--ink:#04170f;--foil:linear-gradient(115deg,#f2fff8 0%,#3ddc9a 34%,#0f8a68 58%,#b6f5d8 80%,#f2fff8 100%);--bfoil:linear-gradient(115deg,#d3f9e6 0%,#6fe0b0 48%,#22b27c 100%);--ln:rgba(61,220,154,.4);--glow:rgba(16,185,129,.28);--bd:rgba(61,220,154,.4);color:var(--tx)}
+html[data-theme="light"] .lp .lp-plan[data-usd="sp1"],html[data-theme="light"] .lp .lp-plan[data-ac="m3"]{background:linear-gradient(165deg,#32373c 0%,#16191c 100%);border:1.5px solid rgba(214,220,230,.6);box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 28px 50px -26px rgba(20,22,26,.65),0 0 28px -12px rgba(214,220,230,.4)}
+html[data-theme="light"] .lp .lp-plan[data-ac="m6"]{background:linear-gradient(165deg,#191309 0%,#0a0804 100%);border:1.5px solid rgba(212,175,55,.7);box-shadow:0 1px 0 rgba(255,236,180,.12) inset,0 28px 50px -26px rgba(20,12,0,.65),0 0 34px -10px rgba(212,175,55,.5)}
+html[data-theme="light"] .lp .lp-plan[data-usd="sp3"],html[data-theme="light"] .lp .lp-card.is-key,html[data-theme="light"] .lp .spb-box.is-eco{background:radial-gradient(120% 60% at 50% 0%,rgba(212,175,55,.22),transparent 62%),linear-gradient(165deg,#1c1609 0%,#0b0905 100%);border:2px solid #D4AF37;box-shadow:0 0 0 1px rgba(255,236,180,.2) inset,0 34px 60px -26px rgba(20,12,0,.7),0 0 46px -6px rgba(212,175,55,.55)}
+html[data-theme="light"] .lp .spb-box:not(.is-eco){--wo:.5;--wi:0 0 0 38%}
+html[data-theme="light"] .lp .spb-s1{background:radial-gradient(120% 60% at 50% 0%,rgba(236,170,70,.3),transparent 62%),linear-gradient(165deg,#2a1b0a 0%,#140d05 100%);border:2px solid #C9983A;box-shadow:0 0 0 1px rgba(255,220,150,.2) inset,0 34px 60px -26px rgba(20,12,0,.7),0 0 40px -6px rgba(201,152,58,.5)}
+html[data-theme="light"] .lp .lp-plan[data-usd="spl"],html[data-theme="light"] .lp .spb-box:not(.is-eco){background:radial-gradient(120% 60% at 50% 0%,rgba(236,198,90,.3),transparent 62%),linear-gradient(165deg,#15100a 0%,#040302 100%);border:2px solid #ECC65A;box-shadow:0 0 0 1px rgba(255,236,180,.34) inset,0 40px 70px -26px rgba(20,12,0,.8),0 0 64px -4px rgba(236,198,90,.7)}
+html[data-theme="light"] .lp .lp-plan[data-ac="y1"]{background:radial-gradient(120% 60% at 50% 0%,rgba(16,185,129,.3),transparent 62%),linear-gradient(165deg,#0b2d23 0%,#04110c 100%);border:2px solid #3ddc9a;box-shadow:0 0 0 1px rgba(182,245,216,.25) inset,0 34px 60px -26px rgba(2,24,17,.75),0 0 50px -6px rgba(16,185,129,.6)}
+html[data-theme="light"] .lp #for .lp-card{background:linear-gradient(165deg,#0d2b22 0%,#06140f 100%);border:1.5px solid rgba(61,220,154,.45);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 24px 44px -24px rgba(2,24,17,.7),0 0 24px -12px rgba(61,220,154,.4)}
+html[data-theme="light"] .lp .lp-card.is-key:hover,html[data-theme="light"] .lp #for .lp-card:hover{border-color:var(--a2)}
+html[data-theme="light"] .lp .lp-plan[data-usd] :is(h3,h4),html[data-theme="light"] .lp .lp-plan[data-ac] :is(h3,h4),html[data-theme="light"] .lp .lp-card.is-key :is(h3,h4),html[data-theme="light"] .lp .spb-s1 :is(h3,h4),html[data-theme="light"] .lp .spb-box :is(h3,h4),html[data-theme="light"] .lp #for .lp-card :is(h3,h4){color:var(--a1);-webkit-text-fill-color:var(--a1)}
+html[data-theme="light"] .lp .lp-plan[data-usd] .lp-ic,html[data-theme="light"] .lp .lp-plan[data-ac] .lp-ic,html[data-theme="light"] .lp .lp-card.is-key .lp-ic,html[data-theme="light"] .lp .spb-s1 .lp-ic,html[data-theme="light"] .lp .spb-box .lp-ic,html[data-theme="light"] .lp #for .lp-card .lp-ic{color:var(--a2);background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.02));box-shadow:0 0 0 1px var(--ln) inset,0 10px 22px -10px var(--glow)}
+html[data-theme="light"] .lp .lp-plan .lp-price b,html[data-theme="light"] .lp .spb-s1-p b{color:var(--a1);-webkit-text-fill-color:var(--a1)}
+html[data-theme="light"] .lp .spb-s1-g li,html[data-theme="light"] .lp .spb-box li{color:var(--tx2)}
+html[data-theme="light"] .lp .spb-s1 h4,html[data-theme="light"] .lp .spb-s1-gf li b,html[data-theme="light"] .lp .spb-eco b{color:var(--tx)}
+html[data-theme="light"] .lp :is(.spb-s1-g svg,.spb-gift svg,.spb-box svg,.lp-list svg){color:#34d399}
+html[data-theme="light"] .lp .lp-plan .lp-list li.lp-gift{background:linear-gradient(135deg,rgba(var(--rgb),.22),rgba(var(--rgb),.06));border-color:rgba(var(--rgb),.55);color:var(--a1)}
+html[data-theme="light"] .lp .lp-plan .spb-gift,html[data-theme="light"] .lp .spb-s1-gf{background:rgba(var(--rgb),.12);border:1px solid rgba(var(--rgb),.5);box-shadow:none}
+html[data-theme="light"] .lp :is(.spb-gift small,.spb-s1-gf li em,.spb-gift em){color:var(--a2);background:none;-webkit-text-fill-color:currentColor}
+html[data-theme="light"] .lp .spb-gift em{color:var(--tx)}
+html[data-theme="light"] .lp .spb-s1-c{background:var(--bfoil);border-color:transparent;color:var(--ink);-webkit-text-fill-color:var(--ink);box-shadow:0 14px 24px -12px rgba(var(--rgb),.5)}
+html[data-theme="light"] .lp .lp-plan .lp-btn-ghost{background:rgba(var(--rgb),.1);border:1.5px solid var(--a2);color:var(--a1);font-weight:700}
+html[data-theme="light"] .lp .lp-plan .lp-btn-ghost:hover{background:rgba(var(--rgb),.22)}
+html[data-theme="light"] .lp .lp-plan[data-usd="spl"] .lp-btn-ghost{background:var(--bfoil);border-color:#F6D98A;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;box-shadow:0 14px 26px -12px rgba(212,175,55,.6)}
+html[data-theme="light"] .lp .lp-plan .lp-ribbon{box-shadow:0 8px 18px -6px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.35) inset}
+/* cột Supreme của bảng so sánh: cột tối đen-vàng chạy suốt bảng, tiêu đề chữ vàng */
+html[data-theme="light"] .lp .lp-cmp td:last-child,html[data-theme="light"] .lp .lp-cmp th:last-child,html[data-theme="light"] .lp .spb-tbl td.is-spl{background:linear-gradient(180deg,#1d1608,#120d05);color:#F6EEDC;border-color:rgba(236,198,90,.2);font-weight:700}
+html[data-theme="light"] .lp .lp-cmp thead th:last-child,html[data-theme="light"] .lp .spb-tbl thead th.is-spl{background:linear-gradient(180deg,#2e2208,#0f0b04);color:#F0CE76;box-shadow:inset 0 3px 0 #ECC65A}
+html[data-theme="light"] .lp .spb-tbl thead th.is-spl b{color:#F0CE76}
+html[data-theme="light"] .lp .spb-tbl thead th.is-spl small,html[data-theme="light"] .lp .lp-cmp thead th:last-child small{color:#E8D9AE}
+html[data-theme="light"] .lp :is(.lp-cmp td:last-child,.spb-tbl td.is-spl) .y{color:#6fe0b0}
+html[data-theme="light"] .lp :is(.lp-cmp td:last-child,.spb-tbl td.is-spl) .n{color:#D6CBB2}
+html[data-theme="light"] .lp .spb-tbl td.is-spl.is-new{box-shadow:inset 3px 0 0 #ECC65A}
+@media(max-width:760px){html[data-theme="light"] .lp .spb-tbl td.is-spl::before{color:#E8D9AE}}
+html[data-theme="light"] .lp .lp-vs td:last-child:not([colspan]),html[data-theme="light"] .lp .lp-vs th:last-child{background:linear-gradient(180deg,#0b2a21,#06150f);color:#EAF8F1;border-color:rgba(61,220,154,.22);font-weight:700}
+html[data-theme="light"] .lp .lp-vs thead th:last-child{background:linear-gradient(180deg,#0e3a2d,#06150f);color:#6fe0b0;box-shadow:inset 0 3px 0 #3ddc9a}

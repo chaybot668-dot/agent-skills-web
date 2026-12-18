@@ -140,3 +140,10 @@ html[data-theme=light] .spb-px{color:#8a5a0e}html[data-theme=light] .spb-box svg
 .spb-g p{margin:0;font-size:.92rem;line-height:1.6;color:rgba(243,236,223,.85)}
 
 .spb-bklink{display:inline-flex;align-items:center;margin-top:12px;padding:11px 18px;border-radius:12px;background:linear-gradient(160deg,#f6d98a,#e9b44c);color:#2a1c05!important;font-weight:800;text-decoration:none}
+
+/* ===== Giao diện SÁNG (trong .lp): bảng + thẻ quyền lợi thường. Các khối nổi bật (1:1, PRIVILEGE, hộp hệ sinh thái, cột Supreme) dùng khung tối ở cuối lp.css ===== */
+html[data-theme="light"] .lp .spb-wrap{background:#fff;border:1px solid rgba(120,90,30,.3);box-shadow:0 1px 0 #fff inset,0 2px 6px rgba(80,55,10,.1),0 22px 40px -24px rgba(80,55,10,.55)}
+html[data-theme="light"] .lp .spb-tbl thead th{background:rgba(29,23,16,.07)}
+html[data-theme="light"] .lp .spb-tbl .spb-grp th{background:#F6E3B0}
+html[data-theme="light"] .lp .spb-mr{background:linear-gradient(165deg,#fff,#FBF8F1);border:1px solid rgba(120,90,30,.28);box-shadow:0 1px 0 #fff inset,0 2px 6px rgba(80,55,10,.1),0 18px 32px -20px rgba(80,55,10,.5)}
+html[data-theme="light"] .lp .spb-px{background:linear-gradient(145deg,#F6E3B0,#EBCB82);box-shadow:0 0 0 1px #B8913F inset;color:#5b3a08}
