@@ -96,7 +96,7 @@
 .lp-plan{position:relative;display:flex;flex-direction:column;gap:14px;padding:30px 24px;border-radius:24px;background:linear-gradient(170deg,rgba(255,255,255,.07),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.12);transition:transform .3s,box-shadow .3s}
 .lp-plan:hover{transform:translateY(-8px);box-shadow:0 36px 70px -30px var(--glow)}
 .lp-plan.is-hot{border-color:var(--a2);box-shadow:0 0 0 1px var(--a2) inset,0 40px 80px -30px var(--glow);background:radial-gradient(120% 90% at 50% 0%,var(--glow),transparent 62%),linear-gradient(170deg,rgba(255,255,255,.09),rgba(255,255,255,.02))}
-.lp-ribbon{position:absolute;top:-13px;left:50%;transform:translateX(-50%);padding:7px 16px;border-radius:99px;font:700 .72rem/1 var(--mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:#08060a;background:var(--foil);white-space:nowrap}
+.lp-ribbon{position:absolute;top:-13px;left:50%;transform:translateX(-50%);padding:7px 16px;border-radius:99px;font:700 .72rem/1 var(--mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:#08060a;background:var(--foil);white-space:normal;text-align:center;width:max-content;max-width:calc(100% - 16px);line-height:1.35;box-sizing:border-box;text-wrap:balance}
 .lp-plan h3{font-size:1.25rem;color:#fff}
 .lp-per{font:600 .78rem/1 var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--a2)}
 .lp-price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-family:var(--display,inherit)}
@@ -406,10 +406,45 @@ html[data-theme="light"] .lp .lp-vs thead th:last-child{background:#EBCB82;color
 html[data-theme="light"] .lp-ac .lp-vs thead th:last-child{background:#8FDDB9;color:#052e22;box-shadow:inset 0 3px 0 #0a7a58}
 html[data-theme="light"] .lp-ac .lp-card,html[data-theme="light"] .lp-ac .lp-step,html[data-theme="light"] .lp-ac .lp-s5,html[data-theme="light"] .lp-ac .lp-faq details,html[data-theme="light"] .lp-ac .lp-cmp,html[data-theme="light"] .lp-ac .lp-tw{background:linear-gradient(165deg,#fff,#F4FBF8)}
 html[data-theme="light"] .lp-ac .lp-plan.is-hot .lp-btn-gold{background:linear-gradient(180deg,#0a7a58,#065f46);color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:0 14px 26px -12px rgba(6,70,50,.6)}
-@media(max-width:520px){html[data-theme="light"] .lp .lp-ribbon{white-space:normal;text-align:center;width:max-content;max-width:calc(100% - 24px);line-height:1.35;padding:8px 14px}}
-@media(max-width:520px){html[data-theme="light"] .lp .lp-plan.is-hot{padding-top:56px}}
+.lp:not(.lp-ac) .lp-plan.is-hot{padding-top:54px}
 html[data-theme="light"] .lp .lp-cmp .y,html[data-theme="light"] .lp .spb-tbl .y{color:#0a6b4a}
 html[data-theme="light"] .lp .spb-tbl thead th small,html[data-theme="light"] .lp .lp-cmp thead th small{color:rgba(29,23,16,.68)}
 html[data-theme="light"] .lp .spb-tbl thead th.is-spl small{color:#2a1a03}
 html[data-theme="light"] .lp:not(.lp-ac) .lp-plan[data-usd="sp3"] .lp-btn-gold::after{background:linear-gradient(110deg,transparent 30%,rgba(255,226,150,.38) 50%,transparent 70%);background-size:250% 100%;background-repeat:no-repeat}
 html[data-theme="light"] .lp-ac .lp-plan.is-hot .lp-btn-gold::after{background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.25) 50%,transparent 70%);background-size:250% 100%;background-repeat:no-repeat}
+
+
+/* Ảnh chìm luxury trong các thẻ chính (Supreme + Academy): ::before dưới nội dung, chủ thể nằm ở vùng trống phía phải, mờ dần về phía chữ.
+   Bậc: bạc < vàng < hoàng kim (độ sáng, màu, độ đậm tăng dần). Ảnh WebP nhỏ ở img/wm/. */
+.lp .lp-plan[data-usd],.lp .lp-plan[data-ac],.lp .lp-card.is-key,.lp .spb-s1,.lp .spb-box,.lp-ac #for .lp-card{position:relative;isolation:isolate}
+.lp .lp-plan[data-usd]::before,.lp .lp-plan[data-ac]::before,.lp .lp-card.is-key::before,.lp .spb-s1::before,.lp .spb-box::before,.lp-ac #for .lp-card::before{content:"";position:absolute;inset:var(--wi,0);height:var(--wh,auto);z-index:-1;border-radius:inherit;pointer-events:none;background:var(--wm) var(--wp,center)/cover no-repeat;opacity:var(--wo,.4);filter:var(--wf,none);-webkit-mask-image:var(--wk);mask-image:var(--wk);transition:opacity .5s ease}
+.lp{--wk-c:radial-gradient(ellipse 50% 55% at 55% 45%,#000 0%,rgba(0,0,0,.65) 50%,transparent 100%);--wk-g:linear-gradient(90deg,transparent 0,#000 40%)}
+.lp .lp-plan[data-usd],.lp-ac .lp-plan[data-ac]{--wk:var(--wk-c);--wi:0 0 auto 62%;--wh:270px}
+.lp .lp-plan[data-usd]>:is(.lp-per,h3,.spb-tag,.lp-pd,.lp-vnd,.lp-pm,.lp-psv),.lp-ac .lp-plan[data-ac]>:is(.lp-per,h3,.spb-tag,.lp-pd,.lp-vnd,.lp-pm,.lp-psv){margin-right:36%}
+.lp .lp-plan[data-usd]>.lp-price,.lp-ac .lp-plan[data-ac]>.lp-price{margin-right:28%}
+/* Thẻ chữ dày: chừa "lề ảnh" bên phải (padding-right) để chủ thể sáng rõ mà không đè lên chữ */
+.lp .spb-box.is-eco,.lp .lp-card.is-key,.lp-ac #for .lp-card{padding-right:28%;--wi:0 0 0 70%;--wk:var(--wk-g);--wp:center}
+@media(min-width:900px){.lp .spb-s1{padding-right:25%;--wi:0 0 0 75%;--wk:var(--wk-g);--wp:60% 50%}}
+@media(max-width:899px){.lp .spb-s1{--wi:90px 0 auto 55%;--wh:105px;--wk:var(--wk-c);--wp:70% 45%;--wo:.5}}
+/* Supreme: Hourglass (1 năm, bạc) < La bàn (3 năm, vàng) < Vua cờ (trọn đời, hoàng kim) */
+.lp .lp-plan[data-usd="sp1"]{--wm:url(img/wm/hourglass.webp);--wf:grayscale(1) brightness(1.15);--wfl:grayscale(1) invert(1) brightness(1.2) contrast(1.1);--wo:.6;--wp:50% 50%}
+.lp .lp-plan[data-usd="sp3"]{--wm:url(img/wm/compass.webp);--wf:sepia(.55) saturate(1.7) brightness(1.1);--wo:.7;--wp:45% 50%}
+.lp .lp-plan[data-usd="spl"]{--wm:url(img/wm/king.webp);--wf:sepia(.5) saturate(1.9) brightness(1.2) contrast(1.1);--wo:.85;--wp:50% 30%;--wh:250px}
+.lp .spb-s1{--wm:url(img/wm/mirror.webp);--wf:sepia(.35) saturate(1.3) brightness(1.1);--wo:.7}
+.lp .spb-box.is-eco{--wm:url(img/wm/reader.webp);--wf:sepia(.4) saturate(1.4);--wo:.75;--wp:50% 30%}
+.lp .spb-box:not(.is-eco){--wm:url(img/wm/dart.webp);--wf:grayscale(.6) brightness(1.1);--wo:.26;--wk:var(--wk-g);--wi:0 0 0 45%}
+.lp .lp-card.is-key{--wm:url(img/wm/ingot.webp);--wf:saturate(1.2) brightness(1.2);--wo:.75}
+/* Academy (xanh lục): Sổ tay (bạc) < Thỏi vàng (vàng) < Aurum ngọc lục (Diamond) */
+.lp-ac .lp-plan[data-ac="m3"]{--wm:url(img/wm/notebook.webp);--wf:grayscale(1) brightness(1.1);--wfl:grayscale(1) invert(1) brightness(1.2) contrast(1.1);--wo:.6;--wp:60% 50%;--wh:235px}
+.lp-ac .lp-plan[data-ac="m6"]{--wm:url(img/wm/ingot.webp);--wf:sepia(.4) saturate(1.5);--wo:.7;--wp:70% 50%;--wh:235px}
+.lp-ac .lp-plan[data-ac="y1"]{--wm:url(img/wm/aurum.webp);--wfl:grayscale(1) invert(1) sepia(1) hue-rotate(115deg) saturate(2.2) brightness(1.2) contrast(1.1);--wf:sepia(1) hue-rotate(80deg) saturate(1.8) brightness(1.1);--wo:.6;--wp:50% 40%;--wh:235px}
+.lp-ac #for .lp-card{--wo:.75;--wf:grayscale(.3) brightness(1.05)}
+.lp-ac #for .lp-card:nth-child(1){--wm:url(img/wm/notebook.webp)}
+.lp-ac #for .lp-card:nth-child(2){--wm:url(img/wm/dart.webp);--wp:85% 50%}
+.lp-ac #for .lp-card:nth-child(3){--wm:url(img/wm/journal.webp)}
+.lp-ac #for .lp-card:nth-child(4){--wm:url(img/wm/reader.webp)}
+html:not([data-theme="light"]) .lp :is(.spb-s1,.spb-box,.lp-plan[data-usd],.lp-plan[data-ac],.lp-card.is-key) :is(h3,h4,p,li,small,b,em,span):not(.lp-btn *),html:not([data-theme="light"]) .lp-ac #for .lp-card p,html[data-theme="light"] .lp .lp-plan[data-usd="spl"] :is(p,li,span,b,small,em):not(.lp-btn *){text-shadow:0 1px 6px rgba(0,0,0,.75)}
+@media(hover:hover){.lp .lp-plan[data-usd]:hover::before,.lp .lp-plan[data-ac]:hover::before,.lp .lp-card.is-key:hover::before,.lp-ac #for .lp-card:hover::before{opacity:calc(var(--wo,.4) + .04)}}
+@media(max-width:600px){.lp .lp-plan[data-usd]::before,.lp .lp-plan[data-ac]::before,.lp .lp-card.is-key::before,.lp .spb-s1::before,.lp .spb-box::before,.lp-ac #for .lp-card::before{opacity:calc(var(--wo,.4) * .8)}}
+/* Sáng: ảnh nền tối làm bẩn thẻ kem/trắng, nên đảo sáng (hue giữ màu) + multiply: nền ảnh thành trắng, chủ thể thành nét tối. Thẻ tối (Legacy, "Who it is for") giữ nguyên */
+html[data-theme="light"] :is(.lp .lp-plan[data-usd]:not([data-usd="spl"]),.lp-ac .lp-plan[data-ac],.lp .spb-box.is-eco,.lp .lp-card.is-key,.lp-ac #for .lp-card)::before{mix-blend-mode:multiply;filter:var(--wfl,invert(1) hue-rotate(180deg) brightness(1.2) contrast(1.1))}
