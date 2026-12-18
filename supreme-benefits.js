@@ -158,299 +158,63 @@
   }
 
 
-  /* Vì sao khách tìm đến Supreme: vấn đề thật họ gặp -> điều họ sẽ học cách làm. Là nội dung giáo dục, KHÔNG cam kết kết quả.
-     Chủ sở hữu sửa/thêm nhóm hoặc mục ở đây, giao diện tự cập nhật. */
-  var PAINS = [
- {
-  "g": {
-   "vi": "Những sai lầm bạn sẽ học cách tránh",
-   "en": "Mistakes you will learn to avoid"
-  },
-  "items": [
-   {
-    "t": {
-     "vi": "Đu đỉnh vì FOMO",
-     "en": "Chasing tops out of FOMO"
-    },
-    "p": {
-     "vi": "Giá tăng phi mã, đám đông reo hò, bạn mua ở mức giá tệ nhất.",
-     "en": "Prices surge, the crowd cheers and you buy at the worst price."
-    },
-    "w": {
-     "vi": "Khi cả đám đông hô hào mua một tài sản đang tăng nóng, bạn học luật chơi và cách quan sát để không lao theo.",
-     "en": "When the whole crowd is shouting to buy a red-hot asset, you learn the rules and how to observe so you do not rush in."
-    }
-   },
-   {
-    "t": {
-     "vi": "Bán đáy vì sợ hãi",
-     "en": "Selling the bottom out of fear"
-    },
-    "p": {
-     "vi": "Thị trường giảm sâu và bạn bán tài sản tốt với giá rẻ.",
-     "en": "The market falls hard and you sell good assets cheaply."
-    },
-    "w": {
-     "vi": "Học góc nhìn dòng tiền và chu kỳ để đánh giá bối cảnh và rèn sự bình tĩnh.",
-     "en": "Learn cash flow and cycle views to assess the context and train calm."
-    }
-   },
-   {
-    "t": {
-     "vi": "Mua theo dự đoán, đoán mò",
-     "en": "Buying on predictions and guesses"
-    },
-    "p": {
-     "vi": "Mua vì cảm giác \"chắc nó sẽ tăng\", không có tiêu chí nào.",
-     "en": "Buying on a hunch that it will rise, with no criteria."
-    },
-    "w": {
-     "vi": "Học cách quyết định theo tiêu chí rõ ràng và xác suất thay vì linh cảm. Không ai chắc thắng.",
-     "en": "Learn to decide by clear criteria and probabilities instead of hunches. Nobody wins every time."
-    }
-   },
-   {
-    "t": {
-     "vi": "Mua theo cảm xúc",
-     "en": "Buying on emotion"
-    },
-    "p": {
-     "vi": "Tham lam khi phấn khích, hoảng loạn khi lo lắng.",
-     "en": "Greedy when excited, panicked when worried."
-    },
-    "w": {
-     "vi": "Có quy trình lặp lại được để tách cảm xúc ra khỏi quyết định.",
-     "en": "Have a repeatable process that separates emotion from the decision."
-    }
-   },
-   {
-    "t": {
-     "vi": "Mua theo người khác",
-     "en": "Buying because someone else did"
-    },
-    "p": {
-     "vi": "Nghe tin đồn, theo nhóm chat, theo người nổi tiếng mà không hiểu vì sao.",
-     "en": "Following rumours, chat groups and famous names without knowing why."
-    },
-    "w": {
-     "vi": "Tự phân tích và tự giải thích được vì sao mình hành động, không phụ thuộc vào bất kỳ ai, kể cả đội ngũ ADMIN.",
-     "en": "Analyse for yourself and explain why you act, without depending on anyone, the ADMIN team included."
-    }
-   }
-  ]
- },
- {
-  "g": {
-   "vi": "Hệ thống bạn sẽ có",
-   "en": "The system you will have"
-  },
-  "items": [
-   {
-    "t": {
-     "vi": "Không biết khi nào vào, khi nào đứng ngoài",
-     "en": "Not knowing when to be in or out"
-    },
-    "p": {
-     "vi": "Lúc nào cũng phân vân, hoặc lúc nào cũng ở trong thị trường kể cả khi không có lý do.",
-     "en": "Always unsure, or always in the market even with no reason."
-    },
-    "w": {
-     "vi": "Hệ thống hóa việc đầu tư tài chính: tiêu chí để vào, điều kiện để đứng ngoài và khi nào giữ tiền mặt.",
-     "en": "A system for financial investing: criteria to enter, conditions to stand aside and when to hold cash."
-    }
-   },
-   {
-    "t": {
-     "vi": "Không phân biệt giá trị thật và câu chuyện",
-     "en": "Can't tell real value from a story"
-    },
-    "p": {
-     "vi": "Ý kiến khắp nơi nhưng không có khung phân tích.",
-     "en": "Opinions everywhere, no framework to analyse them."
-    },
-    "w": {
-     "vi": "Phân tích dòng tiền tự do và dùng indicator của ADMIN để tham khảo vùng giá trị, không phải tín hiệu mua bán.",
-     "en": "Analyse free cash flow and use the ADMIN indicators to reference value zones, not buy or sell signals."
-    }
-   },
-   {
-    "t": {
-     "vi": "Không hiểu cấu trúc thị trường",
-     "en": "Not reading market structure"
-    },
-    "p": {
-     "vi": "Nhìn biểu đồ mà không biết giá đang tăng, giảm hay đi ngang, và vì sao.",
-     "en": "Looking at a chart without knowing if price is rising, falling or ranging, or why."
-    },
-    "w": {
-     "vi": "Đọc cấu trúc giá, thanh khoản và vùng cung cầu mang lại giá trị.",
-     "en": "Read price structure, liquidity and the supply and demand zones that carry value."
-    }
-   },
-   {
-    "t": {
-     "vi": "Không có kế hoạch vốn và rủi ro",
-     "en": "No plan for capital and risk"
-    },
-    "p": {
-     "vi": "Dồn vốn một chỗ, vay mượn, không có kịch bản khi sai.",
-     "en": "All capital in one place, borrowing, no scenario for being wrong."
-    },
-    "w": {
-     "vi": "Chia vốn, giữ tiền mặt, không vay mượn và có kịch bản sai cho mỗi quyết định.",
-     "en": "Split capital, hold cash, avoid borrowing and have a failure scenario for every decision."
-    }
-   }
-  ]
- },
- {
-  "g": {
-   "vi": "Thói quen và công cụ",
-   "en": "Habits and tools"
-  },
-  "items": [
-   {
-    "t": {
-     "vi": "Không có thời gian canh thị trường",
-     "en": "No time to watch the market"
-    },
-    "p": {
-     "vi": "",
-     "en": ""
-    },
-    "w": {
-     "vi": "Indicator của ADMIN giúp quan sát vùng giá trị để tham khảo điểm vào lệnh, hợp với người bận muốn đầu tư dài hạn có kỷ luật. Không phải tín hiệu mua bán.",
-     "en": "The ADMIN indicators help you observe value zones as a reference for entries, suited to busy people investing long term with discipline. Not buy or sell signals."
-    }
-   },
-   {
-    "t": {
-     "vi": "Lặp lại lỗi cũ mà không biết vì sao",
-     "en": "Repeating old mistakes without knowing why"
-    },
-    "p": {
-     "vi": "Thắng thua đều không rõ nguyên nhân nên sai lại sai.",
-     "en": "Wins and losses both unexplained, so the same errors return."
-    },
-    "w": {
-     "vi": "Nhật ký ghi lại lý do, cảm xúc và kết quả để nhìn ra lỗi lặp lại của chính mình.",
-     "en": "A journal of reason, emotion and result to spot your own repeating mistakes."
-    }
-   },
-   {
-    "t": {
-     "vi": "Đọc báo cáo tài chính quá tốn thời gian",
-     "en": "Financial reports take too long to read"
-    },
-    "p": {
-     "vi": "Báo cáo dài, nhiều số, dễ bỏ qua điều quan trọng.",
-     "en": "Long reports full of numbers, easy to miss what matters."
-    },
-    "w": {
-     "vi": "Thiết lập trợ lý AI hỗ trợ đọc và tóm tắt báo cáo. AI tiết kiệm thời gian, quyết định cuối cùng vẫn là của bạn.",
-     "en": "Set up an AI assistant that helps read and summarise reports. AI saves time; the final decision stays yours."
-    }
-   },
-   {
-    "t": {
-     "vi": "Học vụn vặt giữa quá nhiều nguồn",
-     "en": "Learning in fragments from too many sources"
-    },
-    "p": {
-     "vi": "Video rời rạc, nguồn tin mâu thuẫn nhau, học xong lại phải học lại.",
-     "en": "Scattered videos, conflicting sources, starting over each time."
-    },
-    "w": {
-     "vi": "Một lộ trình bài bản, cộng đồng cùng mục tiêu và thông báo trực tiếp từ ADMIN.",
-     "en": "A structured path, a community with the same goal and direct announcements from the ADMIN."
-    }
-   },
-   {
-    "t": {
-     "vi": "Vấn đề riêng không ai giải đáp",
-     "en": "Personal issues nobody answers"
-    },
-    "p": {
-     "vi": "Câu hỏi của riêng bạn không nằm trong video nào.",
-     "en": "Your own question is not in any video."
-    },
-    "w": {
-     "vi": "Gói 3 năm và trọn đời có buổi gặp 1:1: ADMIN giải quyết vấn đề cá nhân của bạn và cầm tay chỉ việc.",
-     "en": "The 3-year and lifetime plans include 1:1 sessions: the ADMIN works through your personal issues hands-on."
-    }
-   }
-  ]
- },
- {
-  "g": {
-   "vi": "Nền tảng dài hạn",
-   "en": "Long-term foundation"
-  },
-  "items": [
-   {
-    "t": {
-     "vi": "Hoảng loạn khi khủng hoảng",
-     "en": "Panic in a crisis"
-    },
-    "p": {
-     "vi": "Khủng hoảng đến khi bạn chưa có kế hoạch.",
-     "en": "A crisis arrives and you have no plan."
-    },
-    "w": {
-     "vi": "Xây thói quen và kế hoạch để quản trị rủi ro khi thị trường giảm sâu. Không gì loại bỏ hoàn toàn rủi ro.",
-     "en": "Build habits and a plan to manage risk when markets fall hard. Nothing removes risk entirely."
-    }
-   },
-   {
-    "t": {
-     "vi": "Tri thức rời rạc, khó truyền lại",
-     "en": "Knowledge too scattered to pass on"
-    },
-    "p": {
-     "vi": "Kiến thức đầu tư nằm lộn xộn trong đầu, khó dạy lại cho người thân.",
-     "en": "Investing knowledge sits in your head in pieces, hard to teach to family."
-    },
-    "w": {
-     "vi": "Nền tảng kiến thức vững để học cách xây dựng tài sản và một hệ thống tri thức đủ rõ để truyền đạt lại cho thế hệ sau.",
-     "en": "A solid knowledge base to learn how to build assets and a system clear enough to hand down to the next generation."
-    }
-   }
-  ]
- }
-];
+  /* Vì sao khách tìm đến Supreme. FEAT: 3 chuyển đổi lớn (Trước -> Sau). MORE: các nỗi đau còn lại, mỗi cái một dòng ngắn.
+     Là nội dung giáo dục: nói về thói quen và hệ thống ra quyết định, KHÔNG cam kết lợi nhuận hay kết quả đầu tư.
+     Chủ sở hữu sửa/thêm ở đây, giao diện tự cập nhật. */
+  var FEAT = [
+    { img: "mountain", t: { vi: "Thôi đu đỉnh", en: "Stop chasing tops" },
+      b: { vi: "Thấy cả đám đông hô hào mua một tài sản đang tăng nóng là lao vào.", en: "The whole crowd shouts to buy a red-hot asset and you rush in." },
+      a: { vi: "Bạn có luật rõ ràng để nhận ra đỉnh nóng và biết khi nào nên đứng ngoài, thay vì chạy theo đám đông.", en: "You have clear rules to spot a hot top and know when to stand aside, instead of following the crowd." } },
+    { img: "psych", t: { vi: "Thôi mua bán theo cảm xúc", en: "Stop trading on emotion" },
+      b: { vi: "Tham lam khi phấn khích, hoảng loạn khi lo lắng. Mỗi lần một kiểu.", en: "Greedy when excited, panicked when worried. A different call every time." },
+      a: { vi: "Mỗi quyết định đi qua một quy trình bạn làm lại được, và nhật ký giúp bạn nhìn ra lỗi lặp lại của chính mình.", en: "Every decision goes through a process you can repeat, and a journal shows you your own repeating mistakes." } },
+    { img: "chess", t: { vi: "Quyết định thành một hệ thống logic", en: "Decisions become a logical system" },
+      b: { vi: "Mua theo dự đoán, đoán mò hoặc theo người khác. Không rõ khi nào vào, khi nào đứng ngoài.", en: "Buying on predictions, guesses or other people. Unclear when to be in or out." },
+      a: { vi: "Bạn có hệ thống riêng: tiêu chí để vào, điều kiện để đứng ngoài, quản trị vốn và lý do cho từng quyết định.", en: "You have your own system: criteria to enter, conditions to stand aside, capital management and a reason for every decision." } }
+  ];
+  var MORE = [
+    { t: { vi: "Bán đáy vì sợ hãi", en: "Selling the bottom out of fear" }, s: { vi: "Góc nhìn dòng tiền và chu kỳ để giữ bình tĩnh khi thị trường rung lắc.", en: "Cash flow and cycle views to stay calm when markets shake." } },
+    { t: { vi: "Không phân biệt giá trị thật và câu chuyện", en: "Can't tell value from a story" }, s: { vi: "Phân tích dòng tiền tự do, dùng indicator của ADMIN để tham khảo vùng giá trị.", en: "Analyse free cash flow and use the ADMIN indicators to reference value zones." } },
+    { t: { vi: "Không hiểu cấu trúc thị trường", en: "Not reading market structure" }, s: { vi: "Đọc cấu trúc giá, thanh khoản và vùng cung cầu mang lại giá trị.", en: "Read price structure, liquidity and the supply and demand zones that carry value." } },
+    { t: { vi: "Không có kế hoạch vốn và rủi ro", en: "No plan for capital and risk" }, s: { vi: "Chia vốn, giữ tiền mặt, không vay mượn, có kịch bản khi sai.", en: "Split capital, hold cash, avoid borrowing, have a scenario for being wrong." } },
+    { t: { vi: "Không có thời gian canh thị trường", en: "No time to watch the market" }, s: { vi: "Indicator giúp quan sát vùng giá trị, hợp người bận. Không phải tín hiệu mua bán.", en: "Indicators help you observe value zones, suited to busy people. Not buy or sell signals." } },
+    { t: { vi: "Đọc báo cáo tài chính quá tốn thời gian", en: "Financial reports take too long" }, s: { vi: "Trợ lý AI hỗ trợ đọc và tóm tắt. Quyết định cuối cùng vẫn là của bạn.", en: "An AI assistant helps read and summarise. The final decision stays yours." } },
+    { t: { vi: "Học vụn vặt giữa quá nhiều nguồn", en: "Learning in fragments" }, s: { vi: "Một lộ trình bài bản cùng cộng đồng có chung mục tiêu.", en: "A structured path with a community that shares your goal." } },
+    { t: { vi: "Vấn đề riêng không ai giải đáp", en: "Personal issues nobody answers" }, s: { vi: "Gói 3 năm và trọn đời có buổi gặp 1:1, ADMIN cầm tay chỉ việc.", en: "The 3-year and lifetime plans include 1:1 sessions, hands-on with the ADMIN." } },
+    { t: { vi: "Hoảng loạn khi khủng hoảng", en: "Panic in a crisis" }, s: { vi: "Thói quen và kế hoạch quản trị rủi ro khi thị trường giảm sâu.", en: "Habits and a plan to manage risk when markets fall hard." } },
+    { t: { vi: "Tri thức rời rạc, khó truyền lại", en: "Knowledge too scattered to pass on" }, s: { vi: "Nền tảng kiến thức để xây tài sản và truyền đạt lại cho thế hệ sau.", en: "A knowledge base to build assets and hand down to the next generation." } }
+  ];
   var PAINS_TXT = {
-    vi: { eye: "Vì sao bạn ở đây", h: "Lướt xuống: từng nỗi đau, và cách Supreme giúp bạn học để giải quyết", pain: "Nỗi đau", gain: "Cách giải quyết", fitH: "Supreme hợp với ai", ecoH: "Trong hệ sinh thái Supreme bạn có", note: "Nội dung giáo dục, không phải khuyến nghị mua bán và không cam kết lợi nhuận. Học cách tránh một sai lầm không có nghĩa là không bao giờ mắc lại. Mọi khoản đầu tư đều có rủi ro, kể cả mất vốn.",
+    vi: { eye: "Vì sao bạn ở đây", h: "Vào Supreme, cách bạn ra quyết định thay đổi", lead: "Supreme không chỉ dạy kiến thức. Nó biến việc đầu tư của bạn thành một hệ thống, trong một môi trường giúp bạn giữ được kỷ luật đó.", before: "Trước", after: "Sau khi vào Supreme", moreH: "Và còn nhiều điều nữa Supreme giúp bạn giải quyết", fitH: "Supreme hợp với ai", ecoH: "Môi trường để bạn phát triển", note: "Nội dung giáo dục, không phải khuyến nghị mua bán và không cam kết lợi nhuận. Kết quả mỗi người khác nhau và không ai chắc thắng. Mọi khoản đầu tư đều có rủi ro, kể cả mất vốn.",
       fit: ["Người bận rộn, không có thời gian canh bảng giá", "Người muốn xây tài sản dài hạn bằng kỷ luật", "Người từng đu đỉnh hoặc bán đáy và muốn thôi lặp lại", "Người muốn có hệ thống riêng thay vì nghe theo đám đông"],
-      eco: ["Lớp học video theo lộ trình, học về cấu trúc thị trường", "Indicator của ADMIN để quan sát vùng giá trị", "Nhật ký đầu tư để nhìn ra lỗi lặp lại của chính bạn", "Cộng đồng tri thức, Supreme Lounge và phòng chat", "EXP, cấp và theo dõi tiến độ học", "Kho tài liệu Academy đi kèm cùng thời hạn"] },
-    en: { eye: "Why you are here", h: "Scroll down: each pain, and how Supreme helps you learn to solve it", pain: "The pain", gain: "How it is solved", fitH: "Who Supreme is for", ecoH: "Inside the Supreme ecosystem you get", note: "Educational content, not a recommendation to buy or sell and no promise of returns. Learning to avoid a mistake does not mean never repeating it. All investing carries risk, including loss of capital.",
+      eco: [["Lớp học video", "Theo lộ trình, học cả cấu trúc thị trường"], ["Indicator của ADMIN", "Quan sát vùng giá trị"], ["Nhật ký đầu tư", "Nhìn ra lỗi lặp lại của chính bạn"], ["Cộng đồng", "Tri thức, Lounge và phòng chat"], ["EXP và tiến độ", "Giữ thói quen học đều"], ["Academy kèm theo", "Cùng thời hạn gói"]] },
+    en: { eye: "Why you are here", h: "Inside Supreme, the way you decide changes", lead: "Supreme does more than teach knowledge. It turns your investing into a system, in an environment that helps you keep that discipline.", before: "Before", after: "After joining Supreme", moreH: "And more that Supreme helps you solve", fitH: "Who Supreme is for", ecoH: "An environment to grow in", note: "Educational content, not a recommendation to buy or sell and no promise of returns. Results differ for everyone and nobody wins every time. All investing carries risk, including loss of capital.",
       fit: ["Busy people with no time to watch prices", "People building long-term wealth through discipline", "People who chased tops or sold bottoms and want to stop repeating it", "People who want their own system instead of following the crowd"],
-      eco: ["Video classroom on a learning path, including market structure", "ADMIN indicators to observe value zones", "An investing journal to spot your own repeating mistakes", "Knowledge community, Supreme Lounge and chat room", "EXP, ranks and learning-progress tracking", "The Academy library included for the same term"] }
+      eco: [["Video classroom", "On a path, including market structure"], ["ADMIN indicators", "Observe value zones"], ["Investing journal", "Spot your own repeating mistakes"], ["Community", "Knowledge hub, Lounge and chat room"], ["EXP and progress", "Keep a steady learning habit"], ["Academy included", "For the same term"]] }
   };
-  var XI = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
-  var ARW = '<svg viewBox="0 0 48 16" width="44" height="14" aria-hidden="true" class="spb-arw"><path d="M1 8h44M38 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  /* Mỗi nỗi đau là một dòng: nỗi đau hiện trước, mũi tên, rồi cách giải quyết. Ngắn gọn, lướt đến đâu hiện đến đó (xem observe) */
+  var XI = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
   function painsHtml(lg) {
-    var X = PAINS_TXT[lg] || PAINS_TXT.vi, n = 0;
-    return '<section class="spb-pains" aria-labelledby="spbPh"><p class="spb-eye">' + esc(X.eye) + '</p><h3 id="spbPh">' + esc(X.h) + "</h3>" +
-      PAINS.map(function (g) {
-        return '<div class="spb-pg"><h4>' + esc(pick(g.g, lg)) + '</h4><ol class="spb-pl">' + g.items.map(function (i) {
-          n++;
-          return '<li class="spb-pr"><span class="spb-pn" aria-hidden="true">' + (n < 10 ? "0" + n : n) + '</span><div class="spb-pb"><span class="spb-px">' + XI + '</span><b><span class="sr-only">' + esc(X.pain) + ": </span>" + esc(pick(i.t, lg)) + "</b></div>" + ARW +
-            '<div class="spb-pv"><span class="sr-only">' + esc(X.gain) + ": </span>" + esc(pick(i.w, lg)) + "</div></li>";
-        }).join("") + "</ol></div>";
-      }).join("") +
-      '<div class="spb-two"><div class="spb-box"><h4>' + esc(X.fitH) + "</h4><ul>" + X.fit.map(function (x) { return "<li>" + CHECK + "<span>" + esc(x) + "</span></li>"; }).join("") + '</ul></div><div class="spb-box is-eco"><h4>' + esc(X.ecoH) + "</h4><ul>" + X.eco.map(function (x) { return "<li>" + CHECK + "<span>" + esc(x) + "</span></li>"; }).join("") + "</ul></div></div>" +
+    var X = PAINS_TXT[lg] || PAINS_TXT.vi;
+    var feat = FEAT.map(function (f, i) {
+      return '<article class="spb-ft spb-rv" style="--img:url(img/lux/' + f.img + '.webp)"><span class="spb-fn" aria-hidden="true">0' + (i + 1) + "</span><h4>" + esc(pick(f.t, lg)) + '</h4><p class="spb-fb"><small>' + XI + esc(X.before) + "</small>" + esc(pick(f.b, lg)) + '</p><p class="spb-fa"><small>' + CHECK + esc(X.after) + "</small>" + esc(pick(f.a, lg)) + "</p></article>";
+    }).join("");
+    var more = MORE.map(function (m) {
+      return '<li class="spb-mr spb-rv"><span class="spb-px">' + XI + "</span><div><b>" + esc(pick(m.t, lg)) + "</b><span>" + esc(pick(m.s, lg)) + "</span></div></li>";
+    }).join("");
+    return '<section class="spb-pains" aria-labelledby="spbPh"><p class="spb-eye">' + esc(X.eye) + '</p><h3 id="spbPh">' + esc(X.h) + '</h3><p class="spb-s">' + esc(X.lead) + '</p><div class="spb-fts">' + feat + "</div>" +
+      '<h4 class="spb-mh">' + esc(X.moreH) + '</h4><ul class="spb-ml">' + more + "</ul>" +
+      '<div class="spb-two"><div class="spb-box is-eco"><h4>' + esc(X.ecoH) + '</h4><ul class="spb-eco">' + X.eco.map(function (x) { return "<li>" + CHECK + "<span><b>" + esc(x[0]) + "</b>" + esc(x[1]) + "</span></li>"; }).join("") + '</ul></div><div class="spb-box"><h4>' + esc(X.fitH) + "</h4><ul>" + X.fit.map(function (x) { return "<li>" + CHECK + "<span>" + esc(x) + "</span></li>"; }).join("") + "</ul></div></div>" +
       '<p class="spb-s1-n">' + esc(X.note) + "</p></section>";
   }
   /* Lướt đến đâu hiện đến đó. Không có IntersectionObserver hoặc người dùng tắt chuyển động: hiện hết ngay. */
   function observe(root) {
-    var rows = (root || document).querySelectorAll(".spb-pr:not(.in)"); if (!rows.length) return;
+    var rows = (root || document).querySelectorAll(".spb-rv:not(.in)"); if (!rows.length) return;
     var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (still || !("IntersectionObserver" in window)) { rows.forEach(function (r) { r.classList.add("in"); }); return; }
     document.documentElement.classList.add("spb-anim");
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.35, rootMargin: "0px 0px -8% 0px" });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.25, rootMargin: "0px 0px -6% 0px" });
     rows.forEach(function (r) { io.observe(r); });
   }
 
-  window.WC_SPB = { ITEMS: ITEMS, MATRIX: MATRIX, PLANS: PLANS, NOTES: NOTES, ORDER: ORDER, own: own, shown: shown, SESSION: SESSION, sessionGift: sessionGift, sessionHtml: sessionHtml, PAINS: PAINS, painsHtml: painsHtml, observe: observe, all: all, text: text, listHtml: listHtml, matrixHtml: matrixHtml, pick: pick };
+  window.WC_SPB = { ITEMS: ITEMS, MATRIX: MATRIX, PLANS: PLANS, NOTES: NOTES, ORDER: ORDER, own: own, shown: shown, SESSION: SESSION, sessionGift: sessionGift, sessionHtml: sessionHtml, FEAT: FEAT, MORE: MORE, painsHtml: painsHtml, observe: observe, all: all, text: text, listHtml: listHtml, matrixHtml: matrixHtml, pick: pick };
 })();
