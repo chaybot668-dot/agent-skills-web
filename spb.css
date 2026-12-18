@@ -140,3 +140,34 @@ html[data-theme=light] .spb-px{color:#8a5a0e}html[data-theme=light] .spb-box svg
 .spb-g p{margin:0;font-size:.92rem;line-height:1.6;color:rgba(243,236,223,.85)}
 
 .spb-bklink{display:inline-flex;align-items:center;margin-top:12px;padding:11px 18px;border-radius:12px;background:linear-gradient(160deg,#f6d98a,#e9b44c);color:#2a1c05!important;font-weight:800;text-decoration:none}
+
+/* ===== Giao diện SÁNG: khối 1:1, hộp PRIVILEGE, thẻ quyền lợi, bảng quyền lợi nổi khối; hộp "Phù hợp với ai" kiểu đen vàng ===== */
+html[data-theme="light"] .lp .spb-s1{background:linear-gradient(160deg,#FFFBEF 0%,#F8EBC4 100%);border:1.5px solid #B8913F;box-shadow:0 1px 0 #fff inset,0 28px 50px -26px rgba(143,109,52,.65),0 0 36px -10px rgba(212,175,55,.45)}
+html[data-theme="light"] .lp .spb-s1-p b{color:#1d1710}
+html[data-theme="light"] .lp .spb-s1-p span,html[data-theme="light"] .lp .spb-s1-n,html[data-theme="light"] .lp .spb-s1-gf p{color:#4a3a1c}
+html[data-theme="light"] .lp .spb-s1-gf{background:linear-gradient(135deg,#F6E3B0,#EBCB82);border:1.5px solid #8f5f0f;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 18px 30px -18px rgba(107,69,16,.65)}
+html[data-theme="light"] .lp .spb-s1-gf li small{color:#4a3a1c}
+html[data-theme="light"] .lp .spb-s1-gf li em,html[data-theme="light"] .lp .spb-gift small{color:#5b3a08}
+html[data-theme="light"] .lp .spb-s1-k{color:#FFE9A8;background:#1d1203}
+html[data-theme="light"] .lp .spb-s1-c{background:#1d1203;border-color:#1d1203;color:#FFE9A8;box-shadow:0 14px 24px -12px rgba(0,0,0,.5)}
+html[data-theme="light"] .lp .spb-gift{background:rgba(255,251,235,.85);border:1px solid #8f5f0f;box-shadow:0 8px 16px -10px rgba(107,69,16,.6)}
+html[data-theme="light"] .lp .lp-plan[data-usd="spl"] .spb-gift{background:rgba(240,206,118,.14);border-color:rgba(240,206,118,.6);box-shadow:none}
+html[data-theme="light"] .lp .lp-plan[data-usd="spl"] .spb-gift small{color:#F0CE76}
+html[data-theme="light"] .lp .lp-plan[data-usd="spl"] .spb-gift svg{color:#6fe0b0}
+html[data-theme="light"] .lp .spb-wrap{background:#fff;border:1px solid rgba(120,90,30,.3);box-shadow:0 1px 0 #fff inset,0 2px 6px rgba(80,55,10,.1),0 22px 40px -24px rgba(80,55,10,.55)}
+html[data-theme="light"] .lp .spb-tbl thead th{background:rgba(29,23,16,.07)}
+html[data-theme="light"] .lp .spb-tbl td.is-spl,html[data-theme="light"] .lp .spb-tbl thead th.is-spl{background:linear-gradient(180deg,rgba(233,180,76,.32),rgba(233,180,76,.16))}
+html[data-theme="light"] .lp .spb-tbl thead th.is-spl{background:linear-gradient(180deg,#EBCB82,#E3B24A);box-shadow:inset 0 3px 0 #8f5f0f}
+html[data-theme="light"] .lp .spb-tbl thead th.is-spl b,html[data-theme="light"] .lp .spb-tbl thead th.is-spl small{color:#2a1a03}
+html[data-theme="light"] .lp .spb-tbl .spb-grp th{background:#F6E3B0}
+html[data-theme="light"] .lp .spb-mr,html[data-theme="light"] .lp .spb-box{background:linear-gradient(165deg,#fff,#FBF8F1);border:1px solid rgba(120,90,30,.28);box-shadow:0 1px 0 #fff inset,0 2px 6px rgba(80,55,10,.1),0 18px 32px -20px rgba(80,55,10,.5)}
+html[data-theme="light"] .lp .spb-px{background:linear-gradient(145deg,#F6E3B0,#EBCB82);box-shadow:0 0 0 1px #B8913F inset;color:#5b3a08}
+html[data-theme="light"] .lp .spb-box.is-eco{background:linear-gradient(155deg,#FFF8E1 0%,#F6E3B0 60%,#EBCB82 100%);border:2px solid #B8913F;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 28px 50px -24px rgba(143,109,52,.7),0 0 36px -8px rgba(212,175,55,.5)}
+html[data-theme="light"] .lp .spb-box.is-eco h4{color:#4a2f06}
+html[data-theme="light"] .lp .spb-box.is-eco li,html[data-theme="light"] .lp .spb-box.is-eco .spb-eco b{color:#1f1404}
+html[data-theme="light"] .lp .spb-box:not(.is-eco){background:radial-gradient(120% 70% at 50% 0%,rgba(212,175,55,.24),transparent 62%),linear-gradient(165deg,#1d1608,#0a0805);border:2px solid #D4A93F;box-shadow:0 0 0 1px rgba(255,236,180,.25) inset,0 28px 50px -24px rgba(20,12,0,.7),0 0 36px -8px rgba(212,175,55,.45)}
+html[data-theme="light"] .lp .spb-box:not(.is-eco) h4{color:#FFF3CF}
+html[data-theme="light"] .lp .spb-box:not(.is-eco) li{color:#F6EEDC}
+html[data-theme="light"] .lp .spb-box:not(.is-eco) svg{color:#6fe0b0}
+html[data-theme="light"] .lp .spb-s1-gf li em,html[data-theme="light"] .lp .spb-gift em{background:none;color:#5b3a08;-webkit-text-fill-color:#5b3a08}
+html[data-theme="light"] .lp .lp-plan[data-usd="spl"] .spb-gift em{color:#F0CE76;-webkit-text-fill-color:#F0CE76}
