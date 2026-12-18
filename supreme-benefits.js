@@ -41,16 +41,16 @@
 
   /* Bảng so sánh: mỗi hàng một tiêu chí; cell = chữ hiển thị, true = có, false = không. Thứ tự theo brief. */
   var MATRIX = [
-    { id: "term", on: true, order: 10, vi: "Thời hạn thành viên", en: "Membership term", c: { sp1: { vi: "1 năm", en: "1 year" }, sp3: { vi: "3 năm", en: "3 years" }, spl: { vi: "Trọn đời", en: "Lifetime" } } },
-    { id: "common", on: true, order: 20, vi: "Quyền lợi Supreme hiện có (Lounge, lớp học video, điểm vào lệnh, Academy kèm theo)", en: "Existing Supreme benefits (Lounge, video classroom, entry points, bundled Academy)", c: { sp1: true, sp3: true, spl: true } },
-    { id: "group", on: true, order: 30, vi: "Buổi học nhóm", en: "Group sessions", c: { sp1: { vi: "10 buổi", en: "10 sessions" }, sp3: { vi: "Đã gồm 10 buổi của gói 1 năm", en: "10 sessions already included from 1 year" }, spl: { vi: "Đã gồm 10 buổi của gói 1 năm", en: "10 sessions already included from 1 year" } } },
-    { id: "one", on: true, order: 40, vi: "Buổi đào tạo 1:1", en: "1:1 training sessions", c: { sp1: false, sp3: { vi: "05 buổi", en: "5 sessions" }, spl: { vi: "10 buổi (tổng)", en: "10 sessions (total)" } } },
-    { id: "more", on: true, order: 50, vi: "Khả năng bổ sung buổi học", en: "Extra sessions", c: { sp1: false, sp3: false, spl: { vi: "Tùy nhu cầu, thống nhất trong quá trình đào tạo", en: "By need, agreed during training" } } },
-    { id: "post", on: true, order: 60, vi: "Quyền đăng bài, gửi câu hỏi, trình bày danh mục", en: "Post, ask questions, present a portfolio", c: { sp1: false, sp3: true, spl: true } },
-    { id: "pf", on: true, order: 70, vi: "Hỗ trợ danh mục đầu tư", en: "Portfolio support", c: { sp1: false, sp3: { vi: "Hỗ trợ phân tích và xây dựng", en: "Analysis and building support" }, spl: { vi: "Phân tích chuyên sâu, xây dựng và tái cơ cấu", en: "In-depth analysis, building and restructuring" } } },
-    { id: "mentor", on: true, order: 80, vi: "Cố vấn chuyên sâu", en: "In-depth mentoring", c: { sp1: false, sp3: false, spl: true } },
-    { id: "recap", on: true, order: 90, vi: "Video ghi hình và recap riêng tư", en: "Private recordings and recaps", c: { sp1: true, sp3: true, spl: true } },
-    { id: "ind", on: true, order: 100, vi: "Indicator độc quyền", en: "Proprietary Indicator", c: { sp1: { vi: "Trong 1 năm", en: "For 1 year" }, sp3: { vi: "Trong 3 năm", en: "For 3 years" }, spl: { vi: "Trọn đời theo điều kiện thành viên", en: "For life, per membership terms" } } }
+    { id: "term", on: true, tier: 1, order: 10, vi: "Thời hạn thành viên", en: "Membership term", c: { sp1: { vi: "1 năm", en: "1 year" }, sp3: { vi: "3 năm", en: "3 years" }, spl: { vi: "Trọn đời", en: "Lifetime" } } },
+    { id: "common", on: true, tier: 1, order: 20, vi: "Quyền lợi Supreme hiện có (Lounge, lớp học video, điểm vào lệnh, Academy kèm theo)", en: "Existing Supreme benefits (Lounge, video classroom, entry points, bundled Academy)", c: { sp1: true, sp3: true, spl: true } },
+    { id: "group", on: true, tier: 1, order: 30, vi: "Buổi học nhóm", en: "Group sessions", c: { sp1: { vi: "10 buổi", en: "10 sessions" }, sp3: { vi: "10 buổi (cùng 10 buổi của gói 1 năm, không cộng thêm)", en: "10 sessions (the same 10 as the 1-year plan, not added on top)" }, spl: { vi: "10 buổi (cùng 10 buổi của gói 1 năm, không cộng thêm)", en: "10 sessions (the same 10 as the 1-year plan, not added on top)" } } },
+    { id: "one", on: true, tier: 2, order: 40, vi: "Buổi đào tạo 1:1", en: "1:1 training sessions", c: { sp1: false, sp3: { vi: "05 buổi", en: "5 sessions" }, spl: { vi: "10 buổi (tổng)", en: "10 sessions (total)" } } },
+    { id: "more", on: true, tier: 3, order: 50, vi: "Khả năng bổ sung buổi học", en: "Extra sessions", c: { sp1: false, sp3: false, spl: { vi: "Tùy nhu cầu, thống nhất trong quá trình đào tạo", en: "By need, agreed during training" } } },
+    { id: "post", on: true, tier: 2, order: 60, vi: "Quyền đăng bài, gửi câu hỏi, trình bày danh mục", en: "Post, ask questions, present a portfolio", c: { sp1: false, sp3: true, spl: true } },
+    { id: "pf", on: true, tier: 2, order: 70, vi: "Hỗ trợ danh mục đầu tư", en: "Portfolio support", c: { sp1: false, sp3: { vi: "Hỗ trợ phân tích và xây dựng", en: "Analysis and building support" }, spl: { vi: "Phân tích chuyên sâu, xây dựng và tái cơ cấu", en: "In-depth analysis, building and restructuring" } } },
+    { id: "mentor", on: true, tier: 3, order: 80, vi: "Cố vấn chuyên sâu", en: "In-depth mentoring", c: { sp1: false, sp3: false, spl: true } },
+    { id: "recap", on: true, tier: 1, order: 90, vi: "Video ghi hình và recap riêng tư", en: "Private recordings and recaps", c: { sp1: true, sp3: true, spl: true } },
+    { id: "ind", on: true, tier: 1, order: 100, vi: "Indicator độc quyền", en: "Proprietary Indicator", c: { sp1: { vi: "Trong 1 năm", en: "For 1 year" }, sp3: { vi: "Trong 3 năm", en: "For 3 years" }, spl: { vi: "Trọn đời theo điều kiện thành viên", en: "For life, per membership terms" } } }
   ];
 
   /* Tên gói, định vị và nhãn thời hạn: giữ tên hiện có (Supreme / Supreme Elite / Supreme Legacy); đây là chữ hiển thị, KHÔNG phải giá */
@@ -89,7 +89,7 @@
   /* Danh sách quyền lợi dạng <li>: phần của gói mình + dòng "gồm toàn bộ quyền lợi của gói dưới" (không liệt kê trùng) */
   function listHtml(plan, lg) {
     var below = { sp3: PLANS.sp1.name, spl: PLANS.sp3.name }[plan];
-    var head = below ? '<li class="spb-inh">' + CHECK + "<span><b>" + esc(lg === "vi" ? "Bao gồm toàn bộ quyền lợi của " : "Includes every benefit of ") + esc(below) + "</b></span></li>" : "";
+    var head = below ? '<li class="spb-inh">' + CHECK + "<span><b>" + esc(lg === "vi" ? "Bao gồm toàn bộ quyền lợi của " : "Includes every benefit of ") + esc(below) + (lg === "vi" ? ", gồm cả 10 buổi học nhóm" : ", including the 10 group sessions") + "</b></span></li>" : "";
     var mine = shown(plan);
     /* gói 1 năm: tách các quyền lợi hiện có (nền tảng) khỏi phần học tập mới */
     var sg = sessionGift(plan, lg), gl = sg ? '<li class="spb-gift">' + CHECK + "<span><small>" + esc(sg.k) + "</small><b>" + esc(sg.n) + "</b><em>" + esc(sg.v) + "</em></span></li>" : "";
@@ -102,11 +102,18 @@
     return "<span>" + esc(pick(v, lg)) + "</span>";
   }
   /* Bảng so sánh ba gói. Cột đầu là tiêu chí; mỗi ô có chữ cụ thể để đọc được trên màn hình đọc */
+  var TIER_HEAD = { 1: { vi: "Có ở cả ba gói", en: "In all three plans" }, 2: { vi: "Thêm từ gói 3 năm", en: "Added from the 3-year plan" }, 3: { vi: "Chỉ có ở gói trọn đời", en: "Only in the lifetime plan" } };
   function matrixHtml(lg) {
-    var rows = MATRIX.filter(live).sort(byOrder);
+    var rows = MATRIX.filter(live).sort(function (a, b) { return (a.tier - b.tier) || (a.order - b.order); }), last = 0, out = "";
+    rows.forEach(function (r) {
+      if (r.tier !== last) { last = r.tier; out += '<tr class="spb-grp"><th scope="colgroup" colspan="4">' + esc(pick(TIER_HEAD[r.tier], lg)) + "</th></tr>"; }
+      out += '<tr><th scope="row">' + esc(pick(r, lg)) + "</th>" + ORDER.map(function (p) {
+        var v = r.c[p], isNew = r.tier > 1 && v && RANK[p] >= r.tier;
+        return '<td data-l="' + esc(PLANS[p].name) + '" class="is-' + p + (isNew ? " is-new" : "") + '">' + cell(v, lg) + "</td>";
+      }).join("") + "</tr>";
+    });
     return '<div class="spb-wrap" role="region" tabindex="0" aria-label="' + (lg === "vi" ? "Bảng so sánh quyền lợi ba gói Supreme" : "Supreme plan benefit comparison") + '"><table class="spb-tbl"><caption class="sr-only">' + (lg === "vi" ? "So sánh quyền lợi giữa Supreme 1 năm, 3 năm và trọn đời" : "Benefit comparison across Supreme 1 year, 3 years and lifetime") + "</caption><thead><tr><th scope=\"col\">" + (lg === "vi" ? "Quyền lợi" : "Benefit") + "</th>" +
-      ORDER.map(function (p) { return '<th scope="col" class="is-' + p + '"><b>' + esc(PLANS[p].name) + "</b><small>" + esc(pick(PLANS[p].dur, lg)) + "</small></th>"; }).join("") + "</tr></thead><tbody>" +
-      rows.map(function (r) { return '<tr><th scope="row">' + esc(pick(r, lg)) + "</th>" + ORDER.map(function (p) { return '<td data-l="' + esc(PLANS[p].name) + '" class="is-' + p + '">' + cell(r.c[p], lg) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>" +
+      ORDER.map(function (p) { return '<th scope="col" class="is-' + p + '"><b>' + esc(PLANS[p].name) + "</b><small>" + esc(pick(PLANS[p].dur, lg)) + "</small></th>"; }).join("") + "</tr></thead><tbody>" + out + "</tbody></table></div>" +
       '<ul class="spb-notes">' + NOTES[lg].map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>";
   }
 

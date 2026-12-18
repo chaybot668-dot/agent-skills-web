@@ -64,3 +64,20 @@ html[data-theme=light] .spb-s1-p b,html[data-theme=light] .spb-s1 h4,html[data-t
 html[data-theme=light] .spb-s1-g svg,html[data-theme=light] .spb-gift svg{color:#0b7a53}
 html[data-theme=light] .spb-s1-gf li em,html[data-theme=light] .spb-gift small{color:#8a5a0e}
 html[data-theme=light] .spb-s1-g li{color:#3b3226}
+/* Phân nhóm bảng so sánh: từ nhỏ đến lớn, ô quyền lợi thêm được nhấn */
+.spb-tbl .spb-grp th{padding:10px 16px;background:rgba(233,180,76,.12);font:700 .76rem/1.2 var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--a2,#b9771f);width:auto}
+.spb-tbl td.is-new{box-shadow:inset 3px 0 0 var(--a2,#e9b44c);font-weight:600}
+.spb-tbl td.is-new .y{font-weight:800}
+@media(max-width:760px){.spb-tbl .spb-grp{padding:0}.spb-tbl .spb-grp th{display:block;padding:9px 16px}.spb-tbl td.is-new{box-shadow:inset 3px 0 0 var(--a2,#e9b44c)}}
+html[data-theme=light] .spb-tbl .spb-grp th{color:#8a5a0e}
+/* Gói 3 năm nổi bật nhất: to nhất, giữa */
+@media(min-width:900px){
+  .sp-plans{grid-template-columns:1fr 1.22fr 1fr!important}
+  .sp-card.is-three{padding:34px 28px!important;border-width:2px!important;box-shadow:0 0 0 1px rgba(233,180,76,.5),0 40px 90px -36px rgba(233,180,76,.8)!important;margin-top:-14px;margin-bottom:-14px}
+  .sp-card.is-three .sp-name{font-size:1.5rem}
+  .sp-card.is-three .sp-num{font-size:1.15em}
+  .lp-plans{grid-template-columns:1fr 1.2fr 1fr}
+  .lp-plan.is-hot{padding:40px 30px;margin:-14px 0;border-width:2px}
+  .lp-plan.is-hot h3{font-size:1.5rem}
+  .lp-plan.is-hot .lp-price b{font-size:1.2em}
+}
