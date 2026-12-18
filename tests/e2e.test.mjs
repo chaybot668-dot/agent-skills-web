@@ -1100,6 +1100,10 @@ test("Supreme: thẻ ba gói + bảng so sánh lấy quyền lợi từ danh m�
   assert.match(cl, /tổng cộng 10 buổi đào tạo cá nhân 1:1/); assert.match(cl, /Indicator độc quyền trọn đời/); assert.match(cl, /Phân tích chuyên sâu danh mục/);
   const all = await p.locator(".sp-join").innerText();
   assert.doesNotMatch(all, /người (mỗi|trong mỗi) nhóm|thành viên mỗi nhóm|bán chạy nhất|24\/7 hỗ trợ/i);
+  const s1 = await p.locator(".spb-s1").innerText();
+  assert.match(s1, /\$368/); assert.match(s1, /60 phút/); assert.match(s1, /cầm tay chỉ việc/i); assert.match(s1, /vùng cung cầu/);
+  assert.match(c3, /5 buổi gặp 1:1/); assert.match(c3, /\$1,840/); assert.match(cl, /10 buổi gặp 1:1/); assert.match(cl, /\$3,680/); assert.doesNotMatch(c1, /trị giá \$/);
+  assert.ok(await p.locator(".spb-s1").evaluate(el => el.compareDocumentPosition(document.querySelector(".sp-plans")) & Node.DOCUMENT_POSITION_FOLLOWING), "mục 1:1 nằm trước thẻ gói");
   assert.equal(await p.locator(".spb-tbl thead th").count(), 4);
   assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true, "không cuộn ngang");
   await b.close();

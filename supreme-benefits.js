@@ -92,7 +92,8 @@
     var head = below ? '<li class="spb-inh">' + CHECK + "<span><b>" + esc(lg === "vi" ? "Bao gồm toàn bộ quyền lợi của " : "Includes every benefit of ") + esc(below) + "</b></span></li>" : "";
     var mine = shown(plan);
     /* gói 1 năm: tách các quyền lợi hiện có (nền tảng) khỏi phần học tập mới */
-    return head + mine.map(function (i) { return "<li>" + CHECK + "<span>" + esc(text(i, plan, lg)) + "</span></li>"; }).join("");
+    var sg = sessionGift(plan, lg), gl = sg ? '<li class="spb-gift">' + CHECK + "<span><small>" + esc(sg.k) + "</small><b>" + esc(sg.n) + "</b><em>" + esc(sg.v) + "</em></span></li>" : "";
+    return head + gl + mine.map(function (i) { return "<li>" + CHECK + "<span>" + esc(text(i, plan, lg)) + "</span></li>"; }).join("");
   }
 
   function cell(v, lg) {
@@ -109,5 +110,45 @@
       '<ul class="spb-notes">' + NOTES[lg].map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>";
   }
 
-  window.WC_SPB = { ITEMS: ITEMS, MATRIX: MATRIX, PLANS: PLANS, NOTES: NOTES, ORDER: ORDER, own: own, shown: shown, all: all, text: text, listHtml: listHtml, matrixHtml: matrixHtml, pick: pick };
+
+  /* Buổi gặp 1:1 trực tiếp. usd/phút do chủ sở hữu quy định (Sếp, 2026-12-18); nên chuyển vào DB cùng danh mục quyền lợi.
+     Số buổi tặng theo gói lấy từ count; giá trị = count x usd, KHÔNG gõ cứng số tiền. */
+  var SESSION = {
+    usd: 368, minutes: 60,
+    gift: { sp3: { count: 5 }, spl: { count: 10 } },
+    vi: {
+      title: "Buổi gặp 1:1 trực tiếp với ADMIN", sub: "Một giờ làm việc riêng, tập trung vào đúng vấn đề của bạn.",
+      unit: "1 buổi · 60 phút", read: "Đọc kỹ trước khi đăng ký: bạn sẽ nhận được gì",
+      get: ["ADMIN trực tiếp giải quyết những vấn đề nhỏ và cá nhân của riêng bạn trong đầu tư tài chính.", "Đi vào giao dịch và cấu trúc thị trường: bạn đang vướng ở đâu, vì sao.", "Học cách tìm vùng cung cầu mang lại giá trị, áp dụng trên chính tài sản bạn quan tâm.", "Cầm tay chỉ việc: làm cùng bạn từng bước thay vì chỉ giải thích lý thuyết."],
+      giftK: "QUÀ TẶNG", giftN: "{n} buổi gặp 1:1", giftV: "trị giá {v} theo giá {p} một buổi", giftW: "Đã nằm sẵn trong giá gói, không phải trả thêm.",
+      note: "Nội dung đào tạo cá nhân, không phải tư vấn đầu tư được cấp phép, không khuyến nghị mua bán, không cam kết lợi nhuận. Hình thức đặt lịch và nội dung từng buổi thống nhất giữa ADMIN và thành viên.",
+      cta: "Xem các gói có kèm buổi 1:1"
+    },
+    en: {
+      title: "Live 1:1 session with the ADMIN", sub: "One hour of private work focused on your own issues.",
+      unit: "1 session · 60 minutes", read: "Read before you sign up: what you will receive",
+      get: ["The ADMIN works directly on your own small, personal issues in financial investing.", "Go into trading and market structure: where you are stuck and why.", "Learn to find the supply and demand zones that carry value, applied to assets you care about.", "Hands-on guidance: done step by step with you, not just theory."],
+      giftK: "INCLUDED GIFT", giftN: "{n} one-on-one sessions", giftV: "worth {v} at {p} per session", giftW: "Already inside the plan price, nothing more to pay.",
+      note: "Personal training, not licensed investment advice, no recommendation to buy or sell, no promise of profit. Scheduling and the content of each session are agreed between the ADMIN and the member.",
+      cta: "See the plans that include 1:1 sessions"
+    }
+  };
+  var fmtUsd = function (n) { return "$" + Number(n).toLocaleString("en-US"); };
+  var fill = function (t, o) { return t.replace(/\{(\w+)\}/g, function (_, k) { return o[k]; }); };
+  /* quà tặng 1:1 của một gói (null nếu gói không có) */
+  function sessionGift(plan, lg) {
+    var g = SESSION.gift[plan]; if (!g) return null; var L = SESSION[lg] || SESSION.vi;
+    return { k: L.giftK, n: fill(L.giftN, { n: g.count }), v: fill(L.giftV, { v: fmtUsd(g.count * SESSION.usd), p: fmtUsd(SESSION.usd) }), w: L.giftW, value: g.count * SESSION.usd };
+  }
+  /* Mục "Buổi gặp 1:1": nằm TRƯỚC thẻ gói để người đọc biết mình nhận gì trước khi đăng ký */
+  function sessionHtml(lg, anchor) {
+    var L = SESSION[lg] || SESSION.vi;
+    var gifts = ["sp3", "spl"].map(function (p) { var g = sessionGift(p, lg); return '<li class="is-' + p + '"><small>' + esc(PLANS[p].name) + '</small><b>' + esc(g.n) + '</b><em>' + esc(g.v) + "</em></li>"; }).join("");
+    return '<section class="spb-s1 spb-sec" aria-labelledby="spbS1"><div class="spb-s1-h"><div><h3 id="spbS1">' + esc(L.title) + '</h3><p class="spb-s">' + esc(L.sub) + '</p></div><p class="spb-s1-p"><b>' + fmtUsd(SESSION.usd) + "</b><span>" + esc(L.unit) + "</span></p></div>" +
+      '<h4>' + esc(L.read) + '</h4><ul class="spb-s1-g">' + L.get.map(function (x) { return "<li>" + CHECK + "<span>" + esc(x) + "</span></li>"; }).join("") + "</ul>" +
+      '<div class="spb-s1-gf"><span class="spb-s1-k">' + esc(L.giftK) + "</span><ul>" + gifts + "</ul><p>" + esc(L.giftW) + "</p></div>" +
+      '<p class="spb-s1-n">' + esc(L.note) + '</p><a class="spb-s1-c" href="#' + (anchor || "plans") + '">' + esc(L.cta) + "</a></section>";
+  }
+
+  window.WC_SPB = { ITEMS: ITEMS, MATRIX: MATRIX, PLANS: PLANS, NOTES: NOTES, ORDER: ORDER, own: own, shown: shown, SESSION: SESSION, sessionGift: sessionGift, sessionHtml: sessionHtml, all: all, text: text, listHtml: listHtml, matrixHtml: matrixHtml, pick: pick };
 })();
