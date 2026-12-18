@@ -3362,10 +3362,26 @@ body:has(.wc-okxfab):has(.mb-fab:not([hidden])) .wc-ptfab{bottom:calc(182px + en
 #libGrid:empty{min-height:560px}
 @media(max-width:700px){#libGrid:empty{min-height:1500px}}
 
-/* Ảnh chìm luxury trong 3 thẻ hệ sinh thái: rất mờ, nằm sau chữ */
-#ecosystem .card>.card-wm{position:absolute;right:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:right bottom;opacity:.34;pointer-events:none;z-index:0;
-  -webkit-mask-image:radial-gradient(ellipse 85% 80% at 100% 100%,#000 0%,rgba(0,0,0,.5) 45%,transparent 100%);mask-image:radial-gradient(ellipse 85% 80% at 100% 100%,#000 0%,rgba(0,0,0,.5) 45%,transparent 100%);transition:opacity .5s ease}
+/* Ảnh chìm luxury trong 3 thẻ hệ sinh thái: lộ chủ thể ở nửa phải/dưới, mờ dần về phía chữ */
+#ecosystem .card>.card-wm{position:absolute;right:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.55;pointer-events:none;z-index:0;filter:saturate(1.1) contrast(1.05);
+  -webkit-mask-image:radial-gradient(ellipse 95% 85% at 100% 100%,#000 0%,rgba(0,0,0,.8) 35%,rgba(0,0,0,.25) 70%,transparent 100%);mask-image:radial-gradient(ellipse 95% 85% at 100% 100%,#000 0%,rgba(0,0,0,.8) 35%,rgba(0,0,0,.25) 70%,transparent 100%);transition:opacity .5s ease}
 #ecosystem .card>:not(.card-wm){position:relative;z-index:1}
-[data-theme="light"] #ecosystem .card>.card-wm{opacity:.07}
-@media(hover:hover){#ecosystem .card:hover>.card-wm{opacity:.44}[data-theme="light"] #ecosystem .card:hover>.card-wm{opacity:.11}}
-@media(max-width:600px){#ecosystem .card>.card-wm{opacity:.28}[data-theme="light"] #ecosystem .card>.card-wm{opacity:.07}}
+#ecosystem .card p,#ecosystem .card li{text-shadow:0 1px 8px rgba(0,0,0,.85)}
+[data-theme="light"] #ecosystem .card p,[data-theme="light"] #ecosystem .card li{text-shadow:none}
+[data-theme="light"] #ecosystem .card>.card-wm{opacity:.12}
+@media(hover:hover){#ecosystem .card:hover>.card-wm{opacity:.68}[data-theme="light"] #ecosystem .card:hover>.card-wm{opacity:.16}}
+@media(max-width:600px){#ecosystem .card>.card-wm{opacity:.42}[data-theme="light"] #ecosystem .card>.card-wm{opacity:.1}}
+
+/* Ba cấp bậc rõ ràng: Bạc (Thư viện) < Vàng (Academy) < Hoàng kim (Supreme) */
+#ecosystem .card[data-tier="silver"]>.card-wm{filter:grayscale(1) brightness(1.05) contrast(1.05);opacity:.4}
+#ecosystem .card[data-tier="gold"]>.card-wm{filter:sepia(.35) saturate(1.5) brightness(1.15) contrast(1.1);opacity:.62}
+#ecosystem .card[data-tier="royal"]>.card-wm{filter:sepia(.5) saturate(1.9) brightness(1.5) contrast(1.15);opacity:.9}
+#ecosystem .card[data-tier="gold"]{border-color:rgba(212,175,55,.35);box-shadow:0 24px 48px -36px rgba(0,0,0,.6),0 0 28px -14px rgba(212,175,55,.45)}
+#ecosystem .card[data-tier="royal"]{border-color:rgba(236,198,90,.75);box-shadow:0 24px 48px -30px rgba(0,0,0,.7),0 0 46px -10px rgba(236,198,90,.55),inset 0 0 60px -30px rgba(236,198,90,.5)}
+#ecosystem .card[data-tier="royal"]::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 70% 60% at 85% 85%,rgba(236,198,90,.28),transparent 70%);transform:none;transition:none}
+#ecosystem .card[data-tier="silver"]{border-color:rgba(190,196,206,.28)}
+@media(hover:hover){#ecosystem .card[data-tier="silver"]:hover>.card-wm{opacity:.55}#ecosystem .card[data-tier="gold"]:hover>.card-wm{opacity:.78}#ecosystem .card[data-tier="royal"]:hover>.card-wm{opacity:1}}
+@media(max-width:600px){#ecosystem .card[data-tier="silver"]>.card-wm{opacity:.34}#ecosystem .card[data-tier="gold"]>.card-wm{opacity:.5}#ecosystem .card[data-tier="royal"]>.card-wm{opacity:.62}}
+[data-theme="light"] #ecosystem .card[data-tier]>.card-wm{opacity:.12}
+[data-theme="light"] #ecosystem .card[data-tier="gold"]>.card-wm{opacity:.2}
+[data-theme="light"] #ecosystem .card[data-tier="royal"]>.card-wm{opacity:.3}
