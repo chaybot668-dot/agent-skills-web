@@ -1,0 +1,226 @@
+/* Danh mục quyền lợi Supreme: MỘT nguồn dữ liệu duy nhất cho thẻ gói (supreme.js), trang giới thiệu (supreme.html) và bảng so sánh.
+   Không chứa giá, khuyến mãi hay thời hạn thanh toán: những thứ đó vẫn lấy từ máy chủ (supreme_offer, create-payment).
+   Mỗi quyền lợi: id, from (gói đầu tiên có), on (bật/tắt), order (thứ tự hiển thị), vi/en (mô tả), plan (mô tả riêng theo gói nếu khác).
+   Gói cao kế thừa gói thấp: quyền lợi chỉ khai báo MỘT lần ở gói đầu tiên có nó, không cộng dồn trùng.
+   Muốn thêm/sửa/ẩn một quyền lợi: sửa đúng một dòng trong ITEMS, không đụng tới giao diện.
+   Sau này có thể thay ITEMS bằng dữ liệu đọc từ bảng cơ sở dữ liệu (xem báo cáo kế hoạch), cấu trúc dòng giữ nguyên. */
+(function () {
+  "use strict";
+  var ORDER = ["sp1", "sp3", "spl"], RANK = { sp1: 1, sp3: 2, spl: 3 };
+
+  /* kind: "base" = quyền lợi hiện có từ trước (giữ nguyên) | "new" = quyền lợi theo brief nâng cấp (cần phê duyệt cuối của chủ sở hữu) */
+  var ITEMS = [
+    /* ---- Quyền lợi hiện có, giữ nguyên nội dung ---- */
+    { id: "lounge", from: "sp1", on: true, order: 10, kind: "base", vi: "Vào Supreme Lounge: nhận thông báo trực tiếp và thảo luận cùng các thành viên", en: "Supreme Lounge: live announcements and discussion with members" },
+    { id: "entries", from: "sp1", on: true, order: 20, kind: "base", vi: "Xem các điểm vào lệnh ADMIN chia sẻ khi chính họ đầu tư", en: "See the entry points the ADMIN shares when investing" },
+    { id: "views", from: "sp1", on: true, order: 30, kind: "base", vi: "Kinh nghiệm, góc nhìn và tầm nhìn dài hạn được chia sẻ thường xuyên", en: "Experience, views and long-term outlook shared regularly" },
+    { id: "trends", from: "sp1", on: true, order: 40, kind: "base", vi: "Định hướng danh mục theo xu hướng tương lai: bán dẫn, AI, phần cứng, y tế, chăm sóc sức khỏe", en: "Portfolio direction by future trends: semiconductors, AI, hardware, healthcare, wellness" },
+    { id: "classroom", from: "sp1", on: true, order: 50, kind: "base", vi: "Lớp học video theo lộ trình của đội ngũ ADMIN", en: "Video classroom following the ADMIN team's learning path" },
+    /* ---- Học nhóm, video, Indicator: chung cho cả ba gói (theo brief) ---- */
+    { id: "group10", from: "sp1", on: true, order: 70, kind: "new", vi: "Tham gia 10 buổi học nhóm", en: "Join 10 group learning sessions" },
+    { id: "method", from: "sp1", on: true, order: 80, kind: "new", vi: "Tiếp cận kiến thức và phương pháp đầu tư thông qua chương trình học nhóm", en: "Access investing knowledge and methods through the group program" },
+    { id: "replay", from: "sp1", on: true, order: 90, kind: "new", vi: "Xem lại video ghi hình và recap sau mỗi buổi học được ghi hình", en: "Rewatch recordings and recaps after each recorded session" },
+    { id: "private", from: "sp1", on: true, order: 100, kind: "new", vi: "Xem video riêng tư (YouTube) qua đúng email bạn đăng ký, được ADMIN cấp quyền xem", en: "Private video (YouTube) viewed through the email you registered, with viewing access granted by ADMIN" },
+    { id: "indicator", from: "sp1", on: true, order: 110, kind: "new", vi: "Sử dụng Indicator độc quyền trong thời hạn thành viên", en: "Use the proprietary Indicator during your membership",
+      plan: { sp1: { vi: "Indicator độc quyền trên TradingView và các nền tảng được hỗ trợ, trong thời hạn thành viên 1 năm", en: "Proprietary Indicator on TradingView and other supported platforms, for the 1-year membership" }, sp3: { vi: "Indicator độc quyền trên TradingView và các nền tảng được hỗ trợ, trong thời hạn thành viên 3 năm", en: "Proprietary Indicator on TradingView and other supported platforms, for the 3-year membership" }, spl: { vi: "Indicator độc quyền trên TradingView và các nền tảng được hỗ trợ, trọn đời theo điều kiện thành viên", en: "Proprietary Indicator on TradingView and other supported platforms, for life per membership terms" } } },
+    /* ---- Thêm ở gói 3 năm ---- */
+    { id: "one5", from: "sp3", on: true, order: 120, kind: "new", vi: "05 buổi đào tạo cá nhân 1:1", en: "5 personal 1:1 training sessions" },
+    { id: "talk", from: "sp3", on: true, order: 130, kind: "new", vi: "Trao đổi trực tiếp về kiến thức và phương pháp đầu tư của từng thành viên", en: "Direct discussion of each member's investing knowledge and methods" },
+    { id: "pf_help", from: "sp3", on: true, order: 140, kind: "new", vi: "Hỗ trợ phân tích và xây dựng danh mục đầu tư", en: "Support analysing and building an investment portfolio" },
+    { id: "post", from: "sp3", on: true, order: 150, kind: "new", vi: "Quyền đăng bài, gửi câu hỏi hoặc trình bày danh mục để nhận phản hồi chuyên môn", en: "Right to post, ask questions or present a portfolio for expert feedback" },
+    { id: "alloc", from: "sp3", on: true, order: 160, kind: "new", vi: "Trao đổi về cơ cấu danh mục và chiến lược phân bổ vốn, trong phạm vi dịch vụ được phê duyệt", en: "Discuss portfolio structure and capital allocation, within the approved service scope" },
+    { id: "recap_priv", from: "sp3", on: true, order: 170, kind: "new", vi: "Video recap riêng tư từ các buổi học được ghi hình mà bạn có quyền tham gia", en: "Private recap videos from recorded sessions you are entitled to join" },
+    /* ---- Thêm ở gói trọn đời ---- */
+    { id: "one10", from: "spl", on: true, order: 180, kind: "new", vi: "Thêm 05 buổi 1:1, tổng cộng 10 buổi đào tạo cá nhân 1:1", en: "5 more 1:1 sessions, 10 personal 1:1 training sessions in total" },
+    { id: "extra", from: "spl", on: true, order: 190, kind: "new", vi: "Có thể bổ sung buổi học nhóm hoặc 1:1 tùy nhu cầu kiến thức và vấn đề thực tế, thống nhất trong quá trình đào tạo", en: "Extra group or 1:1 sessions may be added by knowledge needs and real issues, agreed during training" },
+    { id: "deep", from: "spl", on: true, order: 200, kind: "new", vi: "Hỗ trợ giải quyết các vấn đề đầu tư ở mức chuyên sâu hơn", en: "Support with investing issues at a deeper level" },
+    { id: "pf_deep", from: "spl", on: true, order: 210, kind: "new", vi: "Phân tích chuyên sâu danh mục đầu tư", en: "In-depth portfolio analysis" },
+    { id: "pf_rebal", from: "spl", on: true, order: 220, kind: "new", vi: "Hỗ trợ xây dựng và tái cơ cấu danh mục đầu tư", en: "Support building and restructuring the portfolio" },
+    { id: "mentor", from: "spl", on: true, order: 230, kind: "new", vi: "Tham vấn danh mục của chính bạn: ADMIN góp ý hướng xử lý để bạn tham khảo và tự quyết định", en: "Consultation on your own portfolio: ADMIN offers views on how to approach it, for you to consider and decide" }
+  ];
+
+  /* Bảng so sánh: mỗi hàng một tiêu chí; cell = chữ hiển thị, true = có, false = không. Thứ tự theo brief. */
+  var MATRIX = [
+    { id: "term", on: true, tier: 1, order: 10, vi: "Thời hạn thành viên", en: "Membership term", c: { sp1: { vi: "1 năm", en: "1 year" }, sp3: { vi: "3 năm", en: "3 years" }, spl: { vi: "Trọn đời", en: "Lifetime" } } },
+    { id: "common", on: true, tier: 1, order: 20, vi: "Quyền lợi Supreme hiện có (Lounge, lớp học video, điểm vào lệnh, Academy kèm theo)", en: "Existing Supreme benefits (Lounge, video classroom, entry points, bundled Academy)", c: { sp1: true, sp3: true, spl: true } },
+    { id: "group", on: true, tier: 1, order: 30, vi: "Buổi học nhóm", en: "Group sessions", c: { sp1: { vi: "10 buổi", en: "10 sessions" }, sp3: { vi: "10 buổi (cùng 10 buổi của gói 1 năm, không cộng thêm)", en: "10 sessions (the same 10 as the 1-year plan, not added on top)" }, spl: { vi: "10 buổi (cùng 10 buổi của gói 1 năm, không cộng thêm)", en: "10 sessions (the same 10 as the 1-year plan, not added on top)" } } },
+    { id: "one", on: true, tier: 2, order: 40, vi: "Buổi đào tạo 1:1", en: "1:1 training sessions", c: { sp1: false, sp3: { vi: "05 buổi", en: "5 sessions" }, spl: { vi: "10 buổi (tổng)", en: "10 sessions (total)" } } },
+    { id: "more", on: true, tier: 3, order: 50, vi: "Khả năng bổ sung buổi học", en: "Extra sessions", c: { sp1: false, sp3: false, spl: { vi: "Tùy nhu cầu, thống nhất trong quá trình đào tạo", en: "By need, agreed during training" } } },
+    { id: "post", on: true, tier: 2, order: 60, vi: "Quyền đăng bài, gửi câu hỏi, trình bày danh mục", en: "Post, ask questions, present a portfolio", c: { sp1: false, sp3: true, spl: true } },
+    { id: "pf", on: true, tier: 2, order: 70, vi: "Hỗ trợ danh mục đầu tư", en: "Portfolio support", c: { sp1: false, sp3: { vi: "Hỗ trợ phân tích và xây dựng", en: "Analysis and building support" }, spl: { vi: "Phân tích chuyên sâu, xây dựng và tái cơ cấu", en: "In-depth analysis, building and restructuring" } } },
+    { id: "mentor", on: true, tier: 3, order: 80, vi: "Tham vấn danh mục chuyên sâu", en: "In-depth portfolio consultation", c: { sp1: false, sp3: false, spl: true } },
+    { id: "recap", on: true, tier: 1, order: 90, vi: "Video ghi hình và recap riêng tư", en: "Private recordings and recaps", c: { sp1: true, sp3: true, spl: true } },
+    { id: "ind", on: true, tier: 1, order: 100, vi: "Indicator độc quyền", en: "Proprietary Indicator", c: { sp1: { vi: "Trong 1 năm", en: "For 1 year" }, sp3: { vi: "Trong 3 năm", en: "For 3 years" }, spl: { vi: "Trọn đời theo điều kiện thành viên", en: "For life, per membership terms" } } }
+  ];
+
+  /* Tên gói, định vị và nhãn thời hạn: giữ tên hiện có (Supreme / Supreme Elite / Supreme Legacy); đây là chữ hiển thị, KHÔNG phải giá */
+  var PLANS = {
+    sp1: { name: "Supreme", dur: { vi: "1 năm", en: "1 year" }, tag: { vi: "Xây dựng nền tảng. Phát triển năng lực. Hoàn thiện phương pháp đầu tư.", en: "Build the foundation. Develop skill. Refine your investing method." } },
+    sp3: { name: "Supreme Elite", dur: { vi: "3 năm", en: "3 years" }, tag: { vi: "Đào tạo cá nhân hóa. Nâng cao năng lực phân tích và xây dựng danh mục đầu tư.", en: "Personalised training. Stronger analysis and portfolio building." } },
+    spl: { name: "Supreme Legacy", dur: { vi: "Trọn đời", en: "Lifetime" }, tag: { vi: "Đồng hành chuyên sâu. Phát triển chiến lược. Tham vấn danh mục cá nhân hóa.", en: "Deep accompaniment. Strategy development. Personalised portfolio consultation." } }
+  };
+
+  /* Ghi chú pháp lý/phạm vi hiển thị cùng bảng so sánh (cần chủ sở hữu duyệt lời văn cuối) */
+  var NOTES = {
+    vi: ["Nội dung đào tạo và phân tích tham khảo nhằm mục đích giáo dục, không phải tư vấn đầu tư được cấp phép, không khuyến nghị mua bán và không cam kết lợi nhuận hay kết quả đầu tư.",
+      "Phần tham vấn danh mục là ý kiến chuyên môn mang tính tham khảo trên danh mục của chính thành viên; mọi quyết định mua, bán, phân bổ do thành viên tự đưa ra và tự chịu trách nhiệm. Supreme không quản lý tài sản, không giao dịch thay thành viên.",
+      "Buổi học bổ sung của gói trọn đời căn cứ nhu cầu kiến thức và mức độ phức tạp của vấn đề, không phải cam kết học không giới hạn hay hỗ trợ 24/7."],
+    en: ["Training and reference analysis are for education only, not licensed investment advice, not a recommendation to buy or sell, and no profit or investment result is promised.",
+      "Portfolio consultation is professional opinion for reference on the member's own portfolio; every decision to buy, sell or allocate is the member's own and at their own responsibility. Supreme does not manage assets or trade on a member's behalf.",
+      "Extra lifetime sessions depend on knowledge needs and the complexity of the issue, and are not a promise of unlimited study or 24/7 support."]
+  };
+
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var pick = function (o, lg) { return o ? (o[lg] || o.vi) : ""; };
+  var live = function (x) { return x.on !== false; };
+  var byOrder = function (a, b) { return a.order - b.order; };
+
+  /* quyền lợi chỉ có ở đúng gói này (không kế thừa) */
+  function own(plan) { return ITEMS.filter(function (i) { return live(i) && i.from === plan; }).sort(byOrder); }
+  /* quyền lợi hiển thị trên thẻ gói: của riêng gói + quyền lợi kế thừa nhưng có lời văn riêng theo gói (ví dụ Indicator theo thời hạn) */
+  function shown(plan) { return ITEMS.filter(function (i) { return live(i) && (i.from === plan || (i.plan && i.plan[plan] && RANK[i.from] < RANK[plan])); }).sort(byOrder); }
+  /* toàn bộ quyền lợi gói này được hưởng (kế thừa), mỗi quyền lợi một lần */
+  function all(plan) { return ITEMS.filter(function (i) { return live(i) && RANK[i.from] <= RANK[plan]; }).sort(byOrder); }
+  function text(item, plan, lg) { return pick(item.plan && item.plan[plan], lg) || pick(item, lg); }
+
+  var CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var DASH = '<span aria-hidden="true">—</span>';
+
+  /* Danh sách quyền lợi dạng <li>: phần của gói mình + dòng "gồm toàn bộ quyền lợi của gói dưới" (không liệt kê trùng) */
+  function listHtml(plan, lg) {
+    var below = { sp3: PLANS.sp1.name, spl: PLANS.sp3.name }[plan];
+    var head = below ? '<li class="spb-inh">' + CHECK + "<span><b>" + esc(lg === "vi" ? "Bao gồm toàn bộ quyền lợi của " : "Includes every benefit of ") + esc(below) + (lg === "vi" ? ", gồm cả 10 buổi học nhóm" : ", including the 10 group sessions") + "</b></span></li>" : "";
+    var mine = shown(plan);
+    /* gói 1 năm: tách các quyền lợi hiện có (nền tảng) khỏi phần học tập mới */
+    var sg = sessionGift(plan, lg), gl = sg ? '<li class="spb-gift">' + CHECK + "<span><small>" + esc(sg.k) + "</small><b>" + esc(sg.n) + "</b><em>" + esc(sg.v) + "</em></span></li>" : "";
+    return head + gl + mine.map(function (i) { return "<li>" + CHECK + "<span>" + esc(text(i, plan, lg)) + "</span></li>"; }).join("");
+  }
+
+  function cell(v, lg) {
+    if (v === true) return '<span class="y" aria-label="' + (lg === "vi" ? "Có" : "Included") + '">✓</span>';
+    if (v === false || v == null) return '<span class="n" aria-label="' + (lg === "vi" ? "Không có" : "Not included") + '">—</span>';
+    return "<span>" + esc(pick(v, lg)) + "</span>";
+  }
+  /* Bảng so sánh ba gói. Cột đầu là tiêu chí; mỗi ô có chữ cụ thể để đọc được trên màn hình đọc */
+  var TIER_HEAD = { 1: { vi: "Có ở cả ba gói", en: "In all three plans" }, 2: { vi: "Thêm từ gói 3 năm", en: "Added from the 3-year plan" }, 3: { vi: "Chỉ có ở gói trọn đời", en: "Only in the lifetime plan" } };
+  function matrixHtml(lg) {
+    var rows = MATRIX.filter(live).sort(function (a, b) { return (a.tier - b.tier) || (a.order - b.order); }), last = 0, out = "";
+    rows.forEach(function (r) {
+      if (r.tier !== last) { last = r.tier; out += '<tr class="spb-grp"><th scope="colgroup" colspan="4">' + esc(pick(TIER_HEAD[r.tier], lg)) + "</th></tr>"; }
+      out += '<tr><th scope="row">' + esc(pick(r, lg)) + "</th>" + ORDER.map(function (p) {
+        var v = r.c[p], isNew = r.tier > 1 && v && RANK[p] >= r.tier;
+        return '<td data-l="' + esc(PLANS[p].name) + '" class="is-' + p + (isNew ? " is-new" : "") + '">' + cell(v, lg) + "</td>";
+      }).join("") + "</tr>";
+    });
+    return '<div class="spb-wrap" role="region" tabindex="0" aria-label="' + (lg === "vi" ? "Bảng so sánh quyền lợi ba gói Supreme" : "Supreme plan benefit comparison") + '"><table class="spb-tbl"><caption class="sr-only">' + (lg === "vi" ? "So sánh quyền lợi giữa Supreme 1 năm, 3 năm và trọn đời" : "Benefit comparison across Supreme 1 year, 3 years and lifetime") + "</caption><thead><tr><th scope=\"col\">" + (lg === "vi" ? "Quyền lợi" : "Benefit") + "</th>" +
+      ORDER.map(function (p) { return '<th scope="col" class="is-' + p + '"><b>' + esc(PLANS[p].name) + "</b><small>" + esc(pick(PLANS[p].dur, lg)) + "</small></th>"; }).join("") + "</tr></thead><tbody>" + out + "</tbody></table></div>" +
+      '<ul class="spb-notes">' + NOTES[lg].map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>";
+  }
+
+
+  /* Buổi gặp 1:1 trực tiếp. usd/phút do chủ sở hữu quy định (Sếp, 2026-12-18); nên chuyển vào DB cùng danh mục quyền lợi.
+     Số buổi tặng theo gói lấy từ count; giá trị = count x usd, KHÔNG gõ cứng số tiền. */
+  var SESSION = {
+    usd: 368, minutes: 60,
+    gift: { sp3: { count: 5 }, spl: { count: 10 } },
+    vi: {
+      title: "Buổi làm việc 1:1 với ADMIN", sub: "Một giờ làm việc riêng, tập trung vào đúng những vấn đề của bạn.",
+      unit: "1 buổi · 60 phút", read: "Những gì bạn nhận được",
+      get: ["ADMIN trực tiếp đồng hành giải quyết những vấn đề đặc thù và cá nhân trong đầu tư tài chính.", "Đi sâu vào giao dịch và cấu trúc thị trường: xác định điểm nghẽn và nguyên nhân.", "Thực hành tìm các vùng cung cầu mang lại giá trị, trên chính những tài sản bạn quan tâm.", "Làm việc từng bước cùng ADMIN, theo hướng ứng dụng thay vì chỉ lý thuyết."],
+      giftK: "ĐẶC QUYỀN", giftN: "{n} buổi làm việc 1:1", giftV: "giá trị {v}, theo đơn giá lẻ {p} mỗi buổi", giftW: "Đã bao gồm trong giá gói, không phát sinh thêm.",
+      note: "Nội dung đào tạo cá nhân, không phải tư vấn đầu tư được cấp phép, không khuyến nghị mua bán, không cam kết lợi nhuận. Hình thức đặt lịch và nội dung từng buổi thống nhất giữa ADMIN và thành viên.",
+      cta: "Xem các gói có kèm buổi 1:1"
+    },
+    en: {
+      title: "Private 1:1 session with the ADMIN", sub: "One hour of private work focused on your own issues.",
+      unit: "1 session · 60 minutes", read: "What you receive",
+      get: ["The ADMIN works with you directly on your specific, personal issues in financial investing.", "A deep look at trading and market structure: where the bottleneck is and why.", "Practise finding the supply and demand zones that carry value, on assets you care about.", "Work step by step with the ADMIN, applied rather than purely theoretical."],
+      giftK: "PRIVILEGE", giftN: "{n} private 1:1 sessions", giftV: "value {v}, at the standalone rate of {p} per session", giftW: "Included in the plan price, nothing further to pay.",
+      note: "Personal training, not licensed investment advice, no recommendation to buy or sell, no promise of profit. Scheduling and the content of each session are agreed between the ADMIN and the member.",
+      cta: "See the plans that include 1:1 sessions"
+    }
+  };
+  var fmtUsd = function (n) { return "$" + Number(n).toLocaleString("en-US"); };
+  var fill = function (t, o) { return t.replace(/\{(\w+)\}/g, function (_, k) { return o[k]; }); };
+  /* quà tặng 1:1 của một gói (null nếu gói không có) */
+  function sessionGift(plan, lg) {
+    var g = SESSION.gift[plan]; if (!g) return null; var L = SESSION[lg] || SESSION.vi;
+    return { k: L.giftK, n: fill(L.giftN, { n: g.count }), v: fill(L.giftV, { v: fmtUsd(g.count * SESSION.usd), p: fmtUsd(SESSION.usd) }), w: L.giftW, value: g.count * SESSION.usd };
+  }
+  /* Mục "Buổi gặp 1:1": nằm TRƯỚC thẻ gói để người đọc biết mình nhận gì trước khi đăng ký */
+  function sessionHtml(lg, anchor) {
+    var L = SESSION[lg] || SESSION.vi;
+    var gifts = ["sp3", "spl"].map(function (p) { var g = sessionGift(p, lg); return '<li class="is-' + p + '"><small>' + esc(PLANS[p].name) + '</small><b>' + esc(g.n) + '</b><em>' + esc(g.v) + "</em></li>"; }).join("");
+    return '<section class="spb-s1 spb-sec" aria-labelledby="spbS1"><div class="spb-s1-h"><div><h3 id="spbS1">' + esc(L.title) + '</h3><p class="spb-s">' + esc(L.sub) + '</p></div><p class="spb-s1-p"><b>' + fmtUsd(SESSION.usd) + "</b><span>" + esc(L.unit) + "</span></p></div>" +
+      '<h4>' + esc(L.read) + '</h4><ul class="spb-s1-g">' + L.get.map(function (x) { return "<li>" + CHECK + "<span>" + esc(x) + "</span></li>"; }).join("") + "</ul>" +
+      '<div class="spb-s1-gf"><span class="spb-s1-k">' + esc(L.giftK) + "</span><ul>" + gifts + "</ul><p>" + esc(L.giftW) + "</p></div>" +
+      '<p class="spb-s1-n">' + esc(L.note) + '</p><a class="spb-s1-c" href="#' + (anchor || "plans") + '">' + esc(L.cta) + "</a></section>";
+  }
+
+
+  /* Vì sao khách tìm đến Supreme. FEAT: 3 chuyển đổi lớn (Trước -> Sau). MORE: các nỗi đau còn lại, mỗi cái một dòng ngắn.
+     Là nội dung giáo dục: nói về thói quen và hệ thống ra quyết định, KHÔNG cam kết lợi nhuận hay kết quả đầu tư.
+     Chủ sở hữu sửa/thêm ở đây, giao diện tự cập nhật. */
+  var FEAT = [
+    { img: "mountain", t: { vi: "Kiểm soát nhịp tham gia thị trường", en: "Command of your market timing" },
+      b: { vi: "Khi thị trường sôi động và đồng thuận cao, rất dễ tham gia ở vùng giá đã phản ánh quá nhiều kỳ vọng.", en: "When the market is exuberant and consensus is high, it is easy to enter at prices that already reflect too much expectation." },
+      a: { vi: "Bạn được trang bị bộ nguyên tắc để nhận diện vùng giá nóng và quyết định khi nào nên đứng ngoài, thay vì đi theo số đông.", en: "You are equipped with principles to recognise overheated price zones and decide when to stand aside, rather than follow the crowd." } },
+    { img: "psych", t: { vi: "Quyết định bằng quy trình, không bằng cảm xúc", en: "Decisions by process, not by emotion" },
+      b: { vi: "Hưng phấn và lo âu làm lệch phán đoán của cả những nhà đầu tư giàu kinh nghiệm.", en: "Exhilaration and anxiety skew the judgement of even seasoned investors." },
+      a: { vi: "Mỗi quyết định đi qua một quy trình có thể lặp lại, cùng nhật ký đầu tư giúp bạn nhận diện những thiên kiến của chính mình.", en: "Every decision passes through a repeatable process, with an investing journal that reveals your own biases." } },
+    { img: "chess", t: { vi: "Một hệ thống ra quyết định nhất quán", en: "One consistent decision system" },
+      b: { vi: "Quyết định rời rạc, thiếu tiêu chí chung, khó giải thích lý do và khó rà soát lại.", en: "Scattered decisions with no shared criteria, hard to explain and hard to review." },
+      a: { vi: "Bạn xây dựng khung riêng: tiêu chí tham gia, điều kiện đứng ngoài, quản trị vốn và lý do rõ ràng cho từng quyết định.", en: "You build your own framework: entry criteria, conditions to stand aside, capital management and a clear rationale for every decision." } }
+  ];
+  /* Đồng hành chuyên môn: 3 điều khách nhận từ ADMIN. Điểm vào chỉ để tham khảo, không phải tín hiệu. */
+  var GUIDE = [
+    { k: "grp", tag: { vi: "Cả ba gói", en: "All three plans" }, t: { vi: "Các buổi học nhóm", en: "Group sessions" }, d: { vi: "10 buổi học nhóm: trao đổi trực tiếp, lắng nghe câu hỏi của các thành viên khác và quan sát ADMIN vận dụng phương pháp vào những tình huống thực tế.", en: "10 group sessions: direct discussion, hearing other members' questions and watching the ADMIN apply the method to real situations." } },
+    { k: "one", tag: { vi: "Gói 3 năm và trọn đời", en: "3-year and lifetime plans" }, t: { vi: "Buổi làm việc 1:1", en: "Private 1:1 sessions" }, d: { vi: "Một giờ làm việc riêng về những vấn đề đặc thù của bạn. ADMIN cùng bạn đi từng bước: sàng lọc tài sản, xác định vùng vào lệnh để cân nhắc, đọc cấu trúc thị trường.", en: "A private hour on your own specific issues. The ADMIN works through it with you step by step: screening assets, defining entry zones to consider, reading market structure." } },
+    { k: "entry", tag: { vi: "Cả ba gói", en: "All three plans" }, t: { vi: "Góc nhìn từ ADMIN", en: "The ADMIN's perspective" }, d: { vi: "Các điểm vào lệnh ADMIN công bố khi chính họ đầu tư, kèm lý do. Đây là góc nhìn để tham khảo và học cách tư duy, không phải tín hiệu bắt buộc phải làm theo.", en: "The entries the ADMIN shares when investing, with the reasoning. A perspective to reference and learn how they think, not a signal you are required to follow." } }
+  ];
+  var MORE = [
+    { t: { vi: "Biến động và tâm lý thị trường", en: "Volatility and market psychology" }, s: { vi: "Góc nhìn dòng tiền và chu kỳ giúp bạn giữ sự điềm tĩnh khi thị trường điều chỉnh.", en: "Cash flow and cycle perspectives help you stay composed when markets correct." } },
+    { t: { vi: "Nhận diện giá trị thực", en: "Identifying real value" }, s: { vi: "Phân tích dòng tiền tự do và Indicator độc quyền để tham chiếu các vùng giá trị.", en: "Free cash flow analysis and the proprietary Indicator to reference value zones." } },
+    { t: { vi: "Cấu trúc thị trường", en: "Market structure" }, s: { vi: "Đọc cấu trúc giá, thanh khoản và các vùng cung cầu có ý nghĩa.", en: "Read price structure, liquidity and the supply and demand zones that matter." } },
+    { t: { vi: "Quản trị vốn và rủi ro", en: "Capital and risk management" }, s: { vi: "Phân bổ vốn, duy trì tiền mặt hợp lý, hạn chế đòn bẩy và chuẩn bị kịch bản cho từng quyết định.", en: "Allocate capital, hold sensible cash, limit leverage and prepare scenarios for every decision." } },
+    { t: { vi: "Quỹ thời gian có hạn", en: "Limited time" }, s: { vi: "Indicator giúp quan sát vùng giá trị hiệu quả, phù hợp với người bận rộn. Là công cụ tham khảo, không phải tín hiệu giao dịch.", en: "The Indicator helps you observe value zones efficiently, suited to busy people. A reference tool, not a trading signal." } },
+    { t: { vi: "Phân tích báo cáo tài chính", en: "Financial report analysis" }, s: { vi: "Cách đọc báo cáo tài chính và dòng tiền tự do. Quyết định cuối cùng luôn thuộc về bạn.", en: "How to read financial reports and free cash flow. The final decision is always yours." } },
+    { t: { vi: "Hệ thống kiến thức bài bản", en: "A structured body of knowledge" }, s: { vi: "Lộ trình có cấu trúc, đi cùng một cộng đồng chung định hướng dài hạn.", en: "A structured path alongside a community with a shared long-term outlook." } },
+    { t: { vi: "Vấn đề đặc thù của riêng bạn", en: "Your own specific questions" }, s: { vi: "Các buổi làm việc 1:1 (gói 3 năm và trọn đời) dành riêng cho tình huống của bạn.", en: "Private 1:1 sessions (3-year and lifetime plans) dedicated to your situation." } },
+    { t: { vi: "Giai đoạn thị trường suy giảm", en: "Market downturns" }, s: { vi: "Thói quen và kế hoạch quản trị rủi ro cho những giai đoạn thị trường suy giảm sâu.", en: "Habits and a risk-management plan for deep market downturns." } },
+    { t: { vi: "Di sản tri thức", en: "A legacy of knowledge" }, s: { vi: "Nền tảng kiến thức để xây dựng tài sản và truyền đạt lại cho thế hệ kế tiếp.", en: "A knowledge foundation to build assets and pass on to the next generation." } }
+  ];
+  var PAINS_TXT = {
+    vi: { eye: "Triết lý đầu tư", h: "Đầu tư bằng hệ thống, không bằng phản xạ", lead: "Supreme dành cho những nhà đầu tư coi trọng kỷ luật. Mỗi quyết định của bạn được đặt trên một khung phân tích rõ ràng, trong một cộng đồng tri thức riêng.", before: "Thách thức", after: "Cách Supreme đồng hành", guideEye: "Đồng hành chuyên môn", guideH: "Một người dẫn đường cùng bạn", guideLead: "Bạn không phải tự định hướng giữa khối lượng thông tin khổng lồ. ADMIN đồng hành để bạn xác định rõ điều nên ưu tiên và điều nên tránh.", moreH: "Những khía cạnh khác Supreme đồng hành cùng bạn", fitH: "Dành cho ai", ecoH: "Hệ sinh thái Supreme", note: "Nội dung giáo dục, không phải khuyến nghị mua bán và không cam kết lợi nhuận. Kết quả của mỗi người khác nhau và không ai chắc chắn thắng. Mọi khoản đầu tư đều có rủi ro, kể cả mất vốn.",
+      fit: ["Nhà đầu tư bận rộn, ưu tiên hiệu quả về thời gian", "Người xây dựng tài sản dài hạn bằng kỷ luật", "Người muốn chuyển từ quyết định theo kinh nghiệm sang một quy trình có hệ thống", "Người ưu tiên tự chủ trong phân tích thay vì phụ thuộc vào ý kiến số đông"],
+      eco: [["Lớp học video", "Lộ trình có cấu trúc, ghi nhận tiến độ"], ["Indicator của ADMIN", "Quan sát vùng giá trị"], ["Học nhóm", "Trao đổi trực tiếp"], ["Buổi 1:1", "Gói 3 năm và trọn đời"], ["Nhật ký đầu tư", "Nhận diện thiên kiến của chính bạn"], ["Cộng đồng tri thức", "Lounge và phòng chat riêng"], ["Góc nhìn từ ADMIN", "Điểm vào để tham khảo"], ["Academy", "Đi kèm cùng thời hạn gói"]] },
+    en: { eye: "Investment philosophy", h: "Invest by system, not by reflex", lead: "Supreme is for investors who value discipline. Every decision rests on a clear analytical framework, inside a private knowledge community.", before: "The challenge", after: "How Supreme accompanies you", guideEye: "Expert accompaniment", guideH: "A guide beside you", guideLead: "You do not have to navigate an enormous volume of information alone. The ADMIN accompanies you so you are clear on what to prioritise and what to avoid.", moreH: "Other areas where Supreme accompanies you", fitH: "Who it is for", ecoH: "The Supreme ecosystem", note: "Educational content, not a recommendation to buy or sell and no promise of returns. Results differ for everyone and no one wins with certainty. All investing carries risk, including loss of capital.",
+      fit: ["Busy investors who value time efficiency", "People building long-term wealth through discipline", "People moving from experience-based decisions to a systematic process", "People who prefer independence in analysis over dependence on the majority view"],
+      eco: [["Video classroom", "A structured path with progress tracking"], ["ADMIN Indicator", "Observe value zones"], ["Group sessions", "Direct discussion"], ["1:1 sessions", "3-year and lifetime plans"], ["Investing journal", "Recognise your own biases"], ["Knowledge community", "Lounge and private chat room"], ["The ADMIN's perspective", "Entries to reference"], ["Academy", "Included for the same term"]] }
+  };
+  var XI = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 3l8 9-8 9-8-9z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+  function painsHtml(lg) {
+    var X = PAINS_TXT[lg] || PAINS_TXT.vi;
+    var feat = FEAT.map(function (f, i) {
+      return '<article class="spb-ft spb-rv" style="--img:url(img/lux/' + f.img + '.webp)"><span class="spb-fn" aria-hidden="true">0' + (i + 1) + "</span><h4>" + esc(pick(f.t, lg)) + '</h4><p class="spb-fb"><small>' + XI + esc(X.before) + "</small>" + esc(pick(f.b, lg)) + '</p><p class="spb-fa"><small>' + CHECK + esc(X.after) + "</small>" + esc(pick(f.a, lg)) + "</p></article>";
+    }).join("");
+    var more = MORE.map(function (m) {
+      return '<li class="spb-mr spb-rv"><span class="spb-px">' + XI + "</span><div><b>" + esc(pick(m.t, lg)) + "</b><span>" + esc(pick(m.s, lg)) + "</span></div></li>";
+    }).join("");
+    return '<section class="spb-pains" aria-labelledby="spbPh"><p class="spb-eye">' + esc(X.eye) + '</p><h3 id="spbPh">' + esc(X.h) + '</h3><p class="spb-s">' + esc(X.lead) + '</p><div class="spb-fts">' + feat + "</div>" +
+      '<div class="spb-guide"><p class="spb-eye">' + esc(X.guideEye) + '</p><h4 class="spb-gh">' + esc(X.guideH) + '</h4><p class="spb-s">' + esc(X.guideLead) + '</p><div class="spb-gl">' + GUIDE.map(function (g) { return '<article class="spb-g spb-rv"><span class="spb-gt">' + esc(pick(g.tag, lg)) + '</span><h5>' + esc(pick(g.t, lg)) + '</h5><p>' + esc(pick(g.d, lg)) + '</p></article>'; }).join("") + '</div></div>' + '<h4 class="spb-mh">' + esc(X.moreH) + '</h4><ul class="spb-ml">' + more + "</ul>" +
+      '<div class="spb-two"><div class="spb-box is-eco"><h4>' + esc(X.ecoH) + '</h4><ul class="spb-eco">' + X.eco.map(function (x) { return "<li>" + CHECK + "<span><b>" + esc(x[0]) + "</b>" + esc(x[1]) + "</span></li>"; }).join("") + '</ul></div><div class="spb-box"><h4>' + esc(X.fitH) + "</h4><ul>" + X.fit.map(function (x) { return "<li>" + CHECK + "<span>" + esc(x) + "</span></li>"; }).join("") + "</ul></div></div>" +
+      '<p class="spb-s1-n">' + esc(X.note) + "</p></section>";
+  }
+  /* Lướt đến đâu hiện đến đó. Không có IntersectionObserver hoặc người dùng tắt chuyển động: hiện hết ngay. */
+  function observe(root) {
+    var rows = (root || document).querySelectorAll(".spb-rv:not(.in)"); if (!rows.length) return;
+    var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still || !("IntersectionObserver" in window)) { rows.forEach(function (r) { r.classList.add("in"); }); return; }
+    document.documentElement.classList.add("spb-anim");
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.25, rootMargin: "0px 0px -6% 0px" });
+    rows.forEach(function (r) { io.observe(r); });
+  }
+
+  window.WC_SPB = { ITEMS: ITEMS, MATRIX: MATRIX, PLANS: PLANS, NOTES: NOTES, ORDER: ORDER, own: own, shown: shown, SESSION: SESSION, sessionGift: sessionGift, sessionHtml: sessionHtml, FEAT: FEAT, MORE: MORE, GUIDE: GUIDE, painsHtml: painsHtml, observe: observe, all: all, text: text, listHtml: listHtml, matrixHtml: matrixHtml, pick: pick };
+})();
