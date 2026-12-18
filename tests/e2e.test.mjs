@@ -1166,3 +1166,41 @@ test("Cổng OKX chờ duyệt: gửi UID chỉ vào hàng chờ (không mở t�
   await p.waitForSelector(".mb-okx-w"); assert.equal(await p.locator("#okxMail").count(), 0);   /* hết 3 lần */
   await b.close();
 });
+
+test("Lịch 1:1: thành viên Elite đặt giờ trong khung cho phép, thấy số buổi còn lại, ô kín không bấm được, ADMIN thấy tab Lịch 1:1", async () => {
+  const b = await chromium.launch();
+  const p = await mockPage(b, { supreme: true, rpc: { b11_me: { plan: "sp3", quota: 5, used: 1, left: 4, bookings: [] }, b11_slots: [], b11_book: "OK" } }, { lang: "vi" });
+  await p.goto("http://site.test/lich-1-1.html"); await p.waitForSelector(".bk-day");
+  assert.equal(await p.locator(".bk-day").count(), 5, "chỉ 5 ngày trong tuần, không có T7 và CN");
+  assert.match(await p.locator(".bk-top").innerText(), /4\/5 buổi|Còn 4\/5/);
+  const days = await p.locator(".bk-day small").allInnerTexts(); assert.deepEqual(days.map(x => x.trim().toLowerCase()), ["t2", "t3", "t4", "t5", "t6"]);
+  const slots = await p.locator(".bk-slot b").allInnerTexts(); assert.deepEqual(slots.map(x => x.slice(0, 2)), ["13", "14", "15", "16", "19", "20", "21"]);
+  /* chọn ngày cuối tuần sau để chắc chắn đủ 12 giờ đặt trước */
+  await p.click(".bk-nav[data-w='1']"); await p.waitForSelector(".bk-slot.is-free");
+  await p.locator(".bk-slot.is-free").first().click();
+  assert.match(await p.locator(".bk-sheet").innerText(), /Sẽ trừ 1 buổi, bạn còn 3 buổi/);
+  await p.click("[data-yes]"); await p.waitForSelector(".bk-msg.is-ok");
+  const call = await p.evaluate(() => window.__rpc.filter(r => r[0] === "b11_book").pop());
+  assert.ok(call, "đã gọi b11_book"); const d = new Date(new Date(call[1].p_start).getTime() + 7 * 36e5);
+  assert.ok(d.getUTCDay() >= 1 && d.getUTCDay() <= 5 && [13, 14, 15, 16, 19, 20, 21].includes(d.getUTCHours()) && d.getUTCMinutes() === 0, "giờ đặt nằm trong khung");
+  assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true, "không cuộn ngang");
+  await p.close();
+  /* ô đã kín / của bạn */
+  const mon = new Date(); const wd = (mon.getUTCDay() + 6) % 7; const nxt = Date.UTC(mon.getUTCFullYear(), mon.getUTCMonth(), mon.getUTCDate() - wd + 7, 14) - 7 * 36e5;
+  const q = await mockPage(b, { supreme: true, rpc: { b11_me: { plan: "sp3", quota: 5, used: 5, left: 0, bookings: [] }, b11_slots: [{ starts_at: new Date(nxt).toISOString(), state: "taken", mine: false }] } }, { lang: "vi" });
+  await q.goto("http://site.test/lich-1-1.html"); await q.waitForSelector(".bk-day");
+  assert.match(await q.locator(".bk-note").innerText(), /hết số buổi/);
+  assert.equal(await q.locator("button.bk-slot").count(), 0, "hết buổi thì không có ô nào bấm được");
+  await q.close();
+  /* thành viên gói 1 năm */
+  const r = await mockPage(b, { supreme: true, rpc: { b11_me: { plan: "sp1", quota: 0, used: 0, left: 0, bookings: [] }, b11_slots: [] } }, { lang: "vi" });
+  await r.goto("http://site.test/lich-1-1.html"); await r.waitForSelector(".bk-center");
+  assert.match(await r.locator(".bk-center").innerText(), /Supreme Elite/);
+  await r.close();
+  /* ADMIN: tab Lịch 1:1 */
+  const a = await mockPage(b, { supreme: true, rpc: { is_admin: true, b11_admin_list: [] } }, { lang: "vi" });
+  await a.goto("http://site.test/admin.html#bk"); await a.waitForSelector("#adBk .bk-day");
+  assert.ok(await a.locator("#adBk button.bk-slot").count() > 0, "admin thấy ô trống để báo bận");
+  await a.click("[data-bday='1']"); assert.ok(await a.evaluate(() => window.__rpc.some(r => r[0] === "b11_admin_busy_day")));
+  await a.close(); await b.close();
+});
