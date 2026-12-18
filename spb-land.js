@@ -9,6 +9,7 @@
       ul.insertAdjacentHTML("beforeend", B.listHtml(ul.getAttribute("data-spb"), lg));
     });
     document.querySelectorAll("[data-spb-tag]").forEach(function (p) { p.textContent = B.pick(B.PLANS[p.getAttribute("data-spb-tag")].tag, lg); });
+    var pn = document.getElementById("spbPains"); if (pn) pn.innerHTML = B.painsHtml(lg);
     var ss = document.getElementById("spbSession"); if (ss) ss.innerHTML = B.sessionHtml(lg, "plans");
     var m = document.getElementById("spbMatrix"); if (m) m.innerHTML = B.matrixHtml(lg);
   }

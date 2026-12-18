@@ -334,7 +334,7 @@
       // Đang là thành viên Supreme còn hạn: chỉ hiện gói CAO hơn (và gói đang có khi còn dưới 30 ngày). Hết hạn thì hiện đủ để gia hạn.
       const live = own && mine.active !== false && (mine.lifetime || daysLeft(mine.expires_at) > 0);
       const ids = ["sp1", "sp3", "spl"].filter(id => !live || RANK[id] > rank || (id === mine.plan && !mine.lifetime && daysLeft(mine.expires_at) <= 30));
-      body = !ids.length ? `<p class="sp-note">${esc(t("topTier"))}</p>` : `${live ? "" : learnHtml() + stakesHtml() + ladderHtml()}${window.WC_SPB ? window.WC_SPB.sessionHtml(lang(), "spPlans") : ""}${giftHtml()}<div class="sp-plans${ids.length < 3 ? " is-" + ids.length : ""}" id="spPlans">${ids.map(id => cardHtml(id, own)).join("")}</div>
+      body = !ids.length ? `<p class="sp-note">${esc(t("topTier"))}</p>` : `${live ? "" : (window.WC_SPB ? window.WC_SPB.painsHtml(lang()) : learnHtml()) + stakesHtml() + ladderHtml()}${window.WC_SPB ? window.WC_SPB.sessionHtml(lang(), "spPlans") : ""}${giftHtml()}<div class="sp-plans${ids.length < 3 ? " is-" + ids.length : ""}" id="spPlans">${ids.map(id => cardHtml(id, own)).join("")}</div>
         ${ctx.session ? voucherHtml() : `<p class="sp-login"><button type="button" class="btn btn-primary" data-login>${esc(t("login"))}</button><span>${esc(t("loginD"))}</span></p>`}
         ${window.WC_SPB && ids.length > 1 ? `<section class="spb-sec" aria-labelledby="spbH"><h3 id="spbH">${esc(t("cmpT"))}</h3><p class="spb-s">${esc(t("cmpS"))}</p>${window.WC_SPB.matrixHtml(lang())}</section>` : ""}
         <label class="sp-ack"><input type="checkbox" data-ack${ack ? " checked" : ""}><span>${esc(t("ack"))} <a href="terms.html" target="_blank" rel="noopener">${esc(t("terms"))}</a></span></label>
