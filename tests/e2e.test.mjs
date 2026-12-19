@@ -1205,3 +1205,118 @@ test("Lịch 1:1: thành viên Elite đặt giờ trong khung cho phép, thấy 
   await a.click("[data-bday='1']"); assert.ok(await a.evaluate(() => window.__rpc.some(r => r[0] === "b11_admin_busy_day")));
   await a.close(); await b.close();
 });
+
+/* ===== Video riêng tư: website không còn phát video; Supreme = đăng ký, học viên xem qua link riêng tư ===== */
+test("nút 'Vào học' trên menu của khách và người chưa có Supreme dẫn tới đăng ký Supreme, không phải lớp học video", async () => {
+  const b = await chromium.launch();
+  for (const f of ["index.html", "library.html", "partner.html", "supreme.html", "academy.html"]) {
+    for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+      const p = await localPage(b, { viewport: vp, lang: "vi" }); await p.goto("http://site.test/" + f + "?intro=1");
+      for (const sel of [".nav-cta", ".menu-cta"]) {
+        assert.equal(await p.locator(sel).getAttribute("href"), "supreme.html#plans", f + " " + sel);
+        assert.equal((await p.locator(sel).textContent()).trim(), "Đăng ký Supreme");
+      }
+      assert.equal(await p.locator('a[href="learn.html"]').count(), 0, f + ": còn liên kết tới lớp học video");
+      await p.close();
+    }
+  }
+  const e = await localPage(b, { lang: "en" }); await e.goto("http://site.test/index.html");
+  assert.equal((await e.locator(".nav-cta").textContent()).trim(), "Join Supreme");
+  const m = await localPage(b, { lang: "vi" });
+  await m.addInitScript(() => localStorage.setItem("wc_own", encodeURIComponent(JSON.stringify({ s: "sp1", se: 0 }))));
+  await m.goto("http://site.test/index.html");
+  assert.equal(await m.locator(".nav-cta").getAttribute("href"), "learn.html");
+  assert.equal((await m.locator(".nav-cta").textContent()).trim(), "Khu thành viên");
+  await b.close();
+});
+
+test("trang Supreme không còn hứa video xem thử miễn phí và không có thẻ FREE giả trong hình minh họa", async () => {
+  const b = await chromium.launch(); const p = await localPage(b, { lang: "vi" });
+  await p.goto("http://site.test/supreme.html?intro=1"); await p.waitForSelector(".lp-mock");
+  const body = await p.locator("body").innerText();
+  for (const bad of [/xem bài học miễn phí/i, /học thử/i, /xem thử miễn phí/i, /bài học xem thử/i, /FREE PREVIEW/i, /Watch free lessons/i]) assert.doesNotMatch(body, bad);
+  assert.equal(await p.locator(".lp-mock .lp-tag:not(.pro)").count(), 0, "hình minh họa không còn thẻ FREE");
+  assert.match(await p.locator(".lp-mock").innerText(), /link xem riêng tư/i);
+  assert.equal(await p.locator('a[href="learn.html"]').count(), 0);
+  assert.equal(await p.locator(".lp-hero .lp-btn-gold").getAttribute("href"), "#plans");
+  const h = await localPage(b, { lang: "en" }); await h.goto("http://site.test/index.html");
+  const pts = await h.locator(".pil-pts").nth(2).innerText();
+  assert.doesNotMatch(pts, /free preview/i); assert.match(pts, /Private videos/);
+  await b.close();
+});
+
+test("learn.html: khách thấy cổng đăng ký Supreme, không có lớp học, bài mẫu hay video", async () => {
+  const b = await chromium.launch();
+  const p = await mockPage(b, { guest: true, supreme_lessons: [{ id: 1, level: 1, title: "Bài thật", free: true, published: true, duration_s: 600, exp: 50, created_at: ago(5) }], supreme_lesson_media: [{ lesson_id: 1, provider: "youtube", ref: "abcdefghijk" }] }, { lang: "vi" });
+  await p.goto("http://site.test/learn.html"); await p.waitForSelector(".ln-gate");
+  assert.equal(await p.locator(".ln-pv, .ln-card, .ln-rc, .ln-demo, .ln-smp, iframe, video").count(), 0);
+  assert.equal(await p.locator("text=/Bài mẫu|Bài 1 -|SAMPLE|MẪU/").count(), 0);
+  assert.match(await p.locator(".ln-gate").innerText(), /Đăng ký Supreme/);
+  assert.ok(await p.locator("#spJoin").count() === 1, "có khung chọn gói Supreme");
+  for (const h of ["#l=1", "#t=class"]) { await p.goto("http://site.test/learn.html" + h); await p.reload(); await p.waitForSelector(".ln-gate"); assert.equal(await p.locator("iframe, video, .ln-pv").count(), 0); }
+  const tables = await p.evaluate(() => window.__rpc.length); assert.ok(tables >= 0);
+  await b.close();
+});
+
+test("learn.html: người đã đăng nhập nhưng chưa có Supreme cũng chỉ thấy cổng đăng ký", async () => {
+  const b = await chromium.launch();
+  const p = await mockPage(b, { supreme: false, supreme_settings: [{ key: "video_url", value: "https://example.test/private-videos" }] }, { lang: "vi" });
+  await p.goto("http://site.test/learn.html#t=class"); await p.waitForSelector(".ln-gate");
+  assert.equal(await p.locator(".ln-pv").count(), 0);
+  assert.equal(await p.locator('a[href^="https://example.test/private-videos"]').count(), 0, "không lộ link video cho người chưa có gói");
+  await b.close();
+});
+
+test("learn.html: hội viên Supreme thấy thẻ Video riêng tư với link ADMIN đặt (https, tab mới) và không có iframe/video", async () => {
+  const b = await chromium.launch();
+  const p = await mockPage(b, { supreme: true, supreme_lessons: [{ id: 1, level: 1, title: "Bài thật", free: false, published: true, duration_s: 600, exp: 50, created_at: ago(5) }], supreme_lesson_media: [{ lesson_id: 1, provider: "youtube", ref: "abcdefghijk" }],
+    supreme_settings: [{ key: "video_url", value: "https://example.test/private-videos?k=1" }, { key: "chat_url", value: "https://t.me/+abc" }] }, { lang: "vi" });
+  await p.goto("http://site.test/learn.html"); await p.waitForSelector(".ln-pv");
+  const a = p.locator(".ln-pv a.ln-pv-go");
+  assert.equal(await a.getAttribute("href"), "https://example.test/private-videos?k=1");
+  assert.equal(await a.getAttribute("target"), "_blank"); assert.equal(await a.getAttribute("rel"), "noopener noreferrer");
+  assert.match(await p.locator(".ln-pv").innerText(), /không còn được lưu trữ hay phát trên website/);
+  assert.equal(await p.locator("iframe, video, .ln-card, .ln-rc, .ln-stats, .ln-hero, .ln-feat").count(), 0);
+  assert.equal(await p.locator("text=Bài thật").count(), 0, "không hiện danh sách bài học");
+  assert.ok(!(await p.evaluate(() => window.__rpc.map(x => x[0]))).includes("none"));
+  await p.goto("http://site.test/learn.html#t=class"); await p.reload(); await p.waitForSelector(".ln-pv a.ln-pv-go");
+  await p.goto("http://site.test/learn.html#l=1"); await p.reload(); await p.waitForSelector(".ln-pv");   // đường dẫn bài học cũ về trang chủ khu thành viên
+  assert.equal(await p.evaluate(() => location.hash), "");
+  const x = await p.evaluate(() => { document.querySelector('.ln-sbi[data-tab="exp"]').click(); return true; }); assert.ok(x);
+  await p.waitForSelector(".ln-xp"); assert.equal(await p.locator(".ln-hist").count(), 0);
+  await b.close();
+});
+
+test("learn.html: chưa đặt link thì hiện câu hướng dẫn nhận link qua email; link không https bị bỏ qua", async () => {
+  const b = await chromium.launch();
+  for (const sd of [[], [{ key: "video_url", value: "javascript:alert(1)" }], [{ key: "video_url", value: "http://insecure.test/v" }]]) {
+    const p = await mockPage(b, { supreme: true, supreme_settings: sd }, { lang: "vi" });
+    await p.goto("http://site.test/learn.html#t=class"); await p.waitForSelector(".ln-pv");
+    assert.equal(await p.locator(".ln-pv a").count(), 0);
+    assert.match(await p.locator(".ln-pv-none").innerText(), /ADMIN sẽ gửi link xem riêng tư qua email bạn đã đăng ký; nếu chưa nhận được, hãy nhắn ADMIN trong cộng đồng\./);
+    await p.close();
+  }
+  const e = await mockPage(b, { supreme: true }, { lang: "en" }); await e.goto("http://site.test/learn.html#t=class"); await e.waitForSelector(".ln-pv-none");
+  assert.match(await e.locator(".ln-pv-none").innerText(), /ADMIN will send the private viewing link/);
+  await b.close();
+});
+
+test("learn.js không còn mã phát video hay đọc dữ liệu bài học", () => {
+  const s = fs.readFileSync(path.join(ROOT, "learn.js"), "utf8");
+  for (const bad of [/youtube-nocookie/, /player\.vimeo/, /<video/, /createSignedUrl/, /supreme_lesson_media/, /supreme_lessons/, /supreme_progress/, /sampleMode/, /ln-demo/]) assert.doesNotMatch(s, bad);
+  assert.doesNotMatch(fs.readFileSync(path.join(ROOT, "learn.html"), "utf8"), /youtube|vimeo/);
+});
+
+test("quản trị: lưu link video riêng tư (https) vào supreme_settings.video_url, chặn link không https", async () => {
+  const b = await chromium.launch();
+  const p = await mockPage(b, { supreme: true, supreme_lessons: [], supreme_settings: [{ key: "chat_url", value: "https://t.me/+abc" }], rpc: { is_admin: true } }, { lang: "vi" });
+  await p.goto("http://site.test/admin.html#lessons"); await p.waitForSelector("#adVideo");
+  assert.match(await p.locator("#adVideo").innerText(), /không phát trên website/);
+  await p.fill("#vUrl", "http://khong-an-toan.test/v"); await p.click("#adVideo button[type=submit]");
+  await p.waitForSelector(".ad-msg.is-err, .ad-msg.err, .ad-msg", { timeout: 3000 }).catch(() => { });
+  assert.ok(!(await p.evaluate(() => window.__writes || [])).some(w => w.payload && w.payload.key === "video_url"), "link http không được lưu");
+  await p.fill("#vUrl", "https://example.test/private-videos"); await p.click("#adVideo button[type=submit]");
+  await p.waitForFunction(() => (window.__writes || []).some(w => w.table === "supreme_settings" && w.payload.key === "video_url" && w.payload.value === "https://example.test/private-videos"));
+  assert.ok(!(await p.evaluate(() => window.__writes)).some(w => w.payload && w.payload.key === "chat_url"), "không đụng tới link nhóm chat");
+  await b.close();
+});

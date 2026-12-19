@@ -127,14 +127,14 @@ const I18N = {
       if (/^sb-.+-auth-token$/.test(k)) { const v = JSON.parse(localStorage.getItem(k) || "null"); signedIn = !!(v && (v.access_token || (v.currentSession && v.currentSession.access_token))); }
     }
   } catch { }
-  // Nút "Vào học" trên thanh điều hướng: đã đăng nhập thì vào khu học viên (academy/account.html);
-  // đang ở chính khu học viên thì nút đổi thành SUPREME CLASSROOM (màu riêng, nổi bật) và mở lớp học Supreme.
-  const PROD = !!(window.WC && WC.host && WC.host.prod);
-  if (/(^|\/)account\.html$/.test(location.pathname)) {
-    $$(".nav-cta, .menu-cta").forEach(a => { a.setAttribute("href", "learn.html"); a.dataset.vi = "SUPREME CLASSROOM"; a.dataset.en = "SUPREME CLASSROOM"; a.textContent = "SUPREME CLASSROOM"; a.classList.add("cta-sup"); });
-  } else if (signedIn) {
-    const acad = PROD ? "https://academy.wistonecapital.com/account.html" : "account.html";
-    $$(".nav-cta, .menu-cta").forEach(a => a.setAttribute("href", acad));
+  // Nút CTA trên thanh điều hướng: khách và người chưa có Supreme đi tới ĐĂNG KÝ Supreme (supreme.html#plans, wc-host đổi sang đúng tên miền);
+  // chỉ hội viên Supreme đang có gói mới vào khu thành viên (learn.html). Không còn lớp học video trên web.
+  let ownSup = false; try { const o = window.WC && WC.own && WC.own.get(); ownSup = !!(o && o.s && (o.se === 0 || !o.se || o.se > Date.now())); } catch { }
+  const relabel = (a, vi, en) => { a.dataset.vi = vi; a.dataset.en = en; a.textContent = I18N.lang === "vi" ? vi : en; };
+  if (ownSup) {
+    $$(".nav-cta, .menu-cta").forEach(a => { a.setAttribute("href", "learn.html"); relabel(a, "Khu thành viên", "Member area"); });
+  } else if (/(^|\/)account\.html$/.test(location.pathname)) {
+    $$(".nav-cta, .menu-cta").forEach(a => { a.setAttribute("href", "supreme.html#plans"); relabel(a, "ĐĂNG KÝ SUPREME", "JOIN SUPREME"); a.classList.add("cta-sup"); });
   }
   if (!signedIn && !/(^|\/)account\.html$/.test(location.pathname)) {   // khách chưa đăng nhập: luôn có nút Đăng nhập rõ ràng (mở khu học viên, nơi có nút Google)
     const mk = cls => { const a = document.createElement("a"); a.href = "account.html"; a.className = cls; a.setAttribute("data-i18n", ""); a.dataset.vi = "Đăng nhập"; a.dataset.en = "Sign in"; a.textContent = I18N.lang === "vi" ? "Đăng nhập" : "Sign in"; return a; };

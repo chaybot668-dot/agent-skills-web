@@ -24,7 +24,7 @@
 
   if (!window.supabase) { root.innerHTML = `<div class="mb-box"><p>Không tải được thư viện Supabase.</p></div>`; return; }
   const sb = window.supabase.createClient(AUTH.url, AUTH.anonKey, { auth: Object.assign({ persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }, window.WC && WC.authStorage ? { storage: WC.authStorage } : {}) });
-  let session = null, isAdmin = false, tab = "overview", products = [], orders = [], members = [], waitlist = [], offer = null, stats = null, claimed = null, lessons = null, vouchers = null, chatUrl = "";
+  let session = null, isAdmin = false, tab = "overview", products = [], orders = [], members = [], waitlist = [], offer = null, stats = null, claimed = null, lessons = null, vouchers = null, chatUrl = "", videoUrl = "";
   let adminName = "", msg = null, busy = false, pdfjs = null, editId = null, dFilter = "all", dQ = "", oFilter = "all";
 
   const note = (type, text) => { msg = { type, text }; const m = $("#adMsg"); if (m) { m.className = "ad-msg is-" + type; m.textContent = text; m.hidden = false; m.scrollIntoView({ block: "nearest", behavior: "smooth" }); } };
@@ -418,14 +418,17 @@
           <div class="ad-li-b"><b>${esc(l.title)}</b><small>${l.duration_s ? Math.round(l.duration_s / 60) + " phút · " : ""}${l.exp} EXP${l.summary ? " · " + esc(l.summary.slice(0, 90)) + (l.summary.length > 90 ? "…" : "") : ""}</small>
             <div class="ad-li-t"><span class="ad-st ${l.published ? "st-PAID" : "st-PENDING"}">${l.published ? "Đang hiện" : "Bản nháp"}</span><span class="ad-st ${l.free ? "st-free" : "st-sup"}">${l.free ? "Xem thử miễn phí" : "Chỉ Supreme"}</span></div></div>
           <div class="ad-li-a"><button type="button" class="ad-ib" data-lmv="${l.id}" data-d="-1" aria-label="Đưa lên"${i === 0 ? " disabled" : ""}>↑</button><button type="button" class="ad-ib" data-lmv="${l.id}" data-d="1" aria-label="Đưa xuống"${i === all.length - 1 ? " disabled" : ""}>↓</button>
-            <button type="button" class="btn btn-primary btn-sm" data-ledit="${l.id}">Sửa</button><a class="btn btn-ghost btn-sm" href="learn.html#l=${l.id}" target="_blank" rel="noopener">Xem</a>
+            <button type="button" class="btn btn-primary btn-sm" data-ledit="${l.id}">Sửa</button>
             <button type="button" class="btn btn-ghost btn-sm" data-lpub="${l.id}">${l.published ? "Ẩn" : "Hiện"}</button><button type="button" class="btn btn-ghost btn-sm" data-lfree="${l.id}">${l.free ? "Khóa lại" : "Cho xem thử"}</button><button type="button" class="btn btn-ghost btn-sm ad-danger" data-ldel="${l.id}">Xóa</button></div></li>`; }).join("")}</ol></section>`;
     }).join("");
     return `<div class="ad-cards ad-cards-sm">${card(lessons.length, "Tổng số bài")}${card(pub, "Đang hiện")}${card(lessons.length - pub, "Bản nháp")}${card(free, "Bài xem thử")}${card(levels.length, "Level")}${card(mins + " phút", "Tổng thời lượng")}</div>
       <div class="ad-bar"><input type="search" id="lQ" aria-label="Tìm bài học" placeholder="Tìm bài theo tên hoặc mô tả" value="${esc(lQ)}"><select id="lF" aria-label="Lọc theo level"><option value="all">Mọi level</option>${levels.map(v => `<option value="${v}"${lLv === String(v) ? " selected" : ""}>Level ${v}</option>`).join("")}</select><button type="button" class="btn btn-primary" data-lnew="${levels.length ? levels[levels.length - 1] : 1}">+ Thêm bài học</button><a class="btn btn-ghost" href="learn.html" target="_blank" rel="noopener">Mở lớp học</a></div>
-      ${lessons.length ? (groups || `<p class="mb-empty">Không có bài phù hợp.</p>`) : `<div class="ad-empty"><b>Chưa có bài học nào</b><p>Lớp học đang hiện 10 bài MẪU để khách xem trước giao diện. Khi bạn đăng bài đầu tiên, bài mẫu tự ẩn và lớp học chỉ hiện bài thật.</p><button type="button" class="btn btn-primary btn-lg" data-lnew="1">+ Đăng bài đầu tiên</button></div>`}
+      ${lessons.length ? (groups || `<p class="mb-empty">Không có bài phù hợp.</p>`) : `<div class="ad-empty"><b>Chưa có bài học nào</b><p>Website không còn phát video. Học viên xem video qua link riêng tư (đặt ở mục "Link video riêng tư Supreme" bên dưới); danh sách bài chỉ để lưu trữ.</p><button type="button" class="btn btn-primary btn-lg" data-lnew="1">+ Đăng bài đầu tiên</button></div>`}
       <details class="ad-fold"${chatUrl ? "" : " open"}><summary>Link nhóm chat Supreme ${chatUrl ? `<span class="ad-st st-PAID">Đã đặt</span>` : `<span class="ad-st st-PENDING">Chưa đặt</span>`}</summary>
         <form class="ad-form" id="adChat" novalidate><label>Telegram, Zalo, Discord… (chỉ thành viên Supreme còn hạn thấy)<input id="cUrl" maxlength="300" placeholder="https://t.me/+xxxx" value="${esc(chatUrl)}"></label><button type="submit" class="btn btn-primary">Lưu link nhóm chat</button></form></details>
+      <details class="ad-fold"${videoUrl ? "" : " open"}><summary>Link video riêng tư Supreme ${videoUrl ? `<span class="ad-st st-PAID">Đã đặt</span>` : `<span class="ad-st st-PENDING">Chưa đặt</span>`}</summary>
+        <form class="ad-form" id="adVideo" novalidate><label>Link xem video riêng tư cho học viên (https). Video không phát trên website; chỉ thành viên Supreme còn hạn thấy nút mở link<input id="vUrl" maxlength="300" placeholder="https://..." value="${esc(videoUrl)}"></label><button type="submit" class="btn btn-primary">Lưu link video riêng tư</button></form></details>
+      <p class="ad-msg is-warn">Website không còn phát video: học viên xem video qua link riêng tư ở mục bên trên. Danh sách bài và tệp video bên dưới chỉ còn để lưu trữ, không hiển thị cho học viên trên website.</p>
       <p class="mb-fine">Mọi người thấy tên bài và lộ trình; video bài khóa chỉ thành viên Supreme còn hạn xem được, bài "Xem thử miễn phí" thì ai đăng nhập cũng xem. Bản nháp chỉ admin thấy. Có thể dán link YouTube (nên để chế độ "Không công khai"), Vimeo, hoặc tải tệp video lên kho riêng của Supabase.</p>
       ${lessonDlg()}`;
   }
@@ -448,7 +451,7 @@
       <div class="ad-three"><label>Level (1–20)<input id="lLv" type="number" min="1" max="20" value="${lv}"></label><label>Thứ tự trong level<input id="lPos" type="number" min="0" value="${add ? nextPos : l.pos}"></label><label>Thời lượng (phút)<input id="lMin" type="number" min="0" max="600" step="1" value="${add ? 10 : Math.round((l.duration_s || 0) / 60)}"></label></div>
       <div class="ad-two"><label>EXP khi học xong (0–1000)<input id="lExp" type="number" min="0" max="1000" value="${add ? 50 : l.exp}"></label><div class="ad-sws"><label class="ad-chk"><input id="lFree" type="checkbox"${l.free ? " checked" : ""}> Xem thử miễn phí</label><label class="ad-chk"><input id="lPub" type="checkbox"${add || l.published ? " checked" : ""}> Hiện ngay cho học viên</label></div></div>
       <p id="lDlgMsg" class="ad-msg" hidden role="alert"></p>
-      <div class="ad-dact">${add ? "" : `<a class="btn btn-ghost" href="learn.html#l=${l.id}" target="_blank" rel="noopener">Xem trên lớp học</a>`}<button type="button" class="btn btn-ghost" id="lCancel">Hủy</button><button type="submit" class="btn btn-primary btn-lg" id="lGo">${add ? "Đăng bài" : "Lưu thay đổi"}</button></div></form></dialog>`;
+      <div class="ad-dact"><button type="button" class="btn btn-ghost" id="lCancel">Hủy</button><button type="submit" class="btn btn-primary btn-lg" id="lGo">${add ? "Đăng bài" : "Lưu thay đổi"}</button></div></form></dialog>`;
   }
   function parseRef(prov, raw) {
     raw = String(raw || "").trim();
@@ -543,6 +546,13 @@
     busy = true; const r = await sb.from("supreme_settings").upsert({ key: "chat_url", value: v }, { onConflict: "key" }); busy = false;
     if (r.error) return note("err", "Không lưu được: " + r.error.message);
     msg = { type: "ok", text: v ? "Đã lưu link nhóm chat." : "Đã xóa link nhóm chat." }; await load();
+  }
+  async function onVideo(e) {
+    e.preventDefault(); if (busy) return; const v = $("#vUrl").value.trim();
+    if (v && !/^https:\/\/[^\s"'<>]{4,290}$/i.test(v)) return note("err", "Link video riêng tư phải bắt đầu bằng https://");
+    busy = true; const r = await sb.from("supreme_settings").upsert({ key: "video_url", value: v }, { onConflict: "key" }); busy = false;
+    if (r.error) return note("err", "Không lưu được: " + r.error.message);
+    msg = { type: "ok", text: v ? "Đã lưu link video riêng tư." : "Đã xóa link video riêng tư." }; await load();
   }
   async function lDel(id) {
     const l = (lessons || []).find(x => x.id === id); if (!l || !confirm(`Xóa bài "${l.title}"? Tiến độ học của thành viên ở bài này cũng bị xóa. Không hoàn tác được.`)) return;
@@ -654,6 +664,7 @@
     on("#lF", "change", e => { lLv = e.target.value; paint(); });
     on("[data-lpub]", "click", e => lToggle(Number(e.currentTarget.dataset.lpub)));
     on("#adChat", "submit", onChat);
+    on("#adVideo", "submit", onVideo);
     on("[data-lfree]", "click", e => lFree(Number(e.currentTarget.dataset.lfree)));
     on("[data-ldel]", "click", e => lDel(Number(e.currentTarget.dataset.ldel)));
     paWire(on);
@@ -703,7 +714,7 @@
     if (session) {
       const r = await sb.rpc("is_admin"); isAdmin = !!(r && r.data === true);
       if (isAdmin) {
-        const [p, o, of, st, mb, cl, wl, vc, lsn, cfg] = await Promise.all([
+        const [p, o, of, st, mb, cl, wl, vc, lsn, cfg, vcfg] = await Promise.all([
           sb.from("products").select("*").not("id", "in", "(plan-all,plan-forum)").order("sort", { ascending: true }),
           sb.from("orders").select("*").order("created_at", { ascending: false }).limit(200),
           sb.from("offer").select("*").eq("id", 1).maybeSingle(),
@@ -711,10 +722,12 @@
           sb.from("vouchers").select("*").order("created_at", { ascending: false }),
           sb.from("supreme_lessons").select("*").order("level").order("pos").order("id"),
           sb.from("supreme_settings").select("*").eq("key", "chat_url").maybeSingle(),
+          sb.from("supreme_settings").select("*").eq("key", "video_url").maybeSingle(),
         ]);
         try { const pr = await sb.from("profiles").select("display_name").eq("user_id", session.user.id).maybeSingle(); adminName = "WISTONE"; } catch (e) { adminName = ""; }
         await Promise.all([paLoad(), chLoad(), okLoad()]);
         chatUrl = cfg && !cfg.error && cfg.data && cfg.data.value || "";
+        videoUrl = vcfg && !vcfg.error && vcfg.data && vcfg.data.value || "";
         lessons = lsn && !lsn.error && Array.isArray(lsn.data) ? lsn.data : null;
         vouchers = vc && !vc.error && Array.isArray(vc.data) ? vc.data : null;
         products = p.data || []; orders = o.data || []; offer = (of && of.data) || null;
