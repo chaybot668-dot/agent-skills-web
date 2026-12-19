@@ -487,3 +487,18 @@ html[data-theme="light"] .sp-cr b,html[data-theme="light"] .sp-cred.is-me b{colo
 .ln-gate .ln-h2{margin:0 0 6px;color:#fff6df}.ln-gate .ln-hp{margin:0;color:#d8cdb4}
 .ln-gate-i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;color:#1a1206;background:linear-gradient(135deg,#fff3cf,#e9b44c 55%,#b9771f)}
 @media(max-width:560px){.ln-pv{grid-template-columns:1fr}.ln-pv-go{width:100%;justify-content:center}.ln-gate{flex-direction:column}}
+
+/* Cổng "Video học nhóm" (YouTube riêng tư): biểu ngữ quyền xem + danh sách link, khung tối vàng như thẻ video riêng tư */
+.ln-yt{margin:0 0 22px;padding:clamp(18px,2.6vw,30px);border-radius:22px;border:1px solid rgba(233,180,76,.42);background:linear-gradient(160deg,#1b150a,#0b0a09 62%);box-shadow:0 40px 80px -50px rgba(0,0,0,.9);color:#f4ecda;position:relative;overflow:hidden}
+.ln-yt::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#b9771f,#fff3cf,#e9b44c)}
+.ln-yt .ln-k{color:#e9b44c}.ln-yt .ln-h2{margin:6px 0 8px;color:#fff6df}.ln-yt .ln-hp{max-width:680px;color:#d8cdb4}.ln-yt .ln-fine{color:#b9ad92}
+.ln-yt-b{display:flex;gap:14px;align-items:flex-start;margin:16px 0 18px;padding:14px 16px;border-radius:16px;border:1px solid}
+.ln-yt-b b{display:block;font-size:1.02rem;margin-bottom:4px}.ln-yt-b p{margin:0;line-height:1.55;font-size:.9rem;overflow-wrap:anywhere}
+.ln-yt-dot{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-weight:800;color:#0b0a09}
+.ln-yt-b.is-ok{border-color:rgba(80,200,130,.6);background:rgba(80,200,130,.12)}.ln-yt-b.is-ok b{color:#8be0ae}.ln-yt-b.is-ok .ln-yt-dot{background:#5fd48f}
+.ln-yt-b.is-no{border-color:rgba(240,160,80,.65);background:rgba(240,160,80,.12)}.ln-yt-b.is-no b{color:#ffc58a}.ln-yt-b.is-no .ln-yt-dot{background:#f0a050}
+.ln-yt-l{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ln-yt-i{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border-radius:14px;border:1px solid rgba(233,180,76,.28);background:rgba(255,243,207,.05)}
+.ln-yt-m{min-width:0}.ln-yt-m b{display:block;color:#fff6df;overflow-wrap:anywhere}.ln-yt-m small{color:#b9ad92}
+.ln-yt-go{display:inline-flex;align-items:center;gap:8px;flex:none}.ln-yt-go svg{width:18px;height:18px}
+@media(max-width:560px){.ln-yt-i{flex-direction:column;align-items:stretch}.ln-yt-go{justify-content:center}}

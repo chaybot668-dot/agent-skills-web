@@ -38,6 +38,10 @@
       smpTag: "MẪU", prof: "Sửa hồ sơ cá nhân", jGo: "Xem các gói", close: "Đóng",
       libT: "Thư viện Academy", libD: "Tài liệu đầu tư của Academy: cẩm nang miễn phí cho mọi người và tài liệu chuyên sâu cho thành viên.", libFree: "Cẩm nang miễn phí", libFreeD: "Đọc ngay, không cần gói.", libMem: "Tài liệu thành viên Academy", libMemD: "Đọc trong trình xem bảo mật của Academy. Thành viên có gói mở được toàn bộ kho.", libRead: "Đọc", libOpen: "Đọc trong Academy", libLock: "Mở khóa trong Academy", libSmp: "Tài liệu MẪU để xem trước giao diện, chưa phải nội dung thật.", libPages: "trang", libOwn: "ĐÃ MỞ", libGo: "Xem các gói Academy",
       sbSite: "Về trang WISTONE", sbLang: "English", 
+      ytK: "VIDEO HỌC NHÓM", ytT: "Video học nhóm", ytD: "Bản ghi các buổi học nhóm Supreme, xem riêng tư trên YouTube. Website không phát video; hãy đăng nhập YouTube bằng đúng Gmail đã đăng ký.",
+      ytOkT: "Đã được cấp quyền xem", ytOkD: "Email {e} đã được ADMIN thêm vào danh sách người xem trên YouTube. Bấm \"Mở trên YouTube\" và đăng nhập YouTube bằng đúng Gmail này.",
+      ytNoT: "ADMIN chưa thêm email Gmail của bạn vào YouTube", ytNoD: "Email đăng nhập của bạn là {e}. Hãy nhắn ADMIN trong cộng đồng Supreme (nhóm chat hoặc Supreme Lounge) kèm Gmail bạn muốn xem video, ADMIN sẽ thêm trong YouTube Studio. Nếu bạn dùng Gmail khác để xem, hãy báo kèm email đó.",
+      ytAdmT: "Bạn đang xem với tư cách ADMIN", ytAdmD: "Tài khoản ADMIN luôn thấy danh sách video. Quyền xem thật trên YouTube vẫn do danh sách người xem trong YouTube Studio quyết định.", ytGo: "Mở trên YouTube (riêng tư)", ytNone: "Chưa có video nào được đăng. Khi có buổi học mới, video sẽ hiện ở đây.", ytSes: "Buổi học {d}", ytFine: "Link mở ở tab mới trên YouTube. Chỉ người có tên trong danh sách ADMIN mới xem được; vui lòng không chia sẻ link.",
       pvK: "VIDEO RIÊNG TƯ",
       pvT: "Video riêng tư dành cho học viên",
       pvD: "Video không còn được lưu trữ hay phát trên website. Học viên Supreme xem video qua link riêng tư do ADMIN cung cấp. Vui lòng không chia sẻ link ra ngoài.",
@@ -73,6 +77,10 @@
       smpTag: "SAMPLE", prof: "Edit your profile", jGo: "See plans", close: "Close",
       libT: "Academy library", libD: "Academy investing documents: free guides for everyone and in-depth documents for members.", libFree: "Free guides", libFreeD: "Read now, no plan needed.", libMem: "Academy member documents", libMemD: "Read in Academy's secure viewer. Members with a plan open the whole library.", libRead: "Read", libOpen: "Read in Academy", libLock: "Unlock in Academy", libSmp: "SAMPLE documents to preview the layout, not real content yet.", libPages: "pages", libOwn: "UNLOCKED", libGo: "See Academy plans",
       sbSite: "Back to WISTONE", sbLang: "Tiếng Việt", 
+      ytK: "GROUP SESSION REPLAYS", ytT: "Group session replays", ytD: "Recordings of the Supreme group sessions, watched privately on YouTube. The website does not play video; sign in to YouTube with the exact Gmail you registered.",
+      ytOkT: "Viewing access granted", ytOkD: "ADMIN has added {e} to the YouTube viewer list. Press \"Open on YouTube\" and sign in to YouTube with this exact Gmail.",
+      ytNoT: "ADMIN has not added your Gmail to YouTube yet", ytNoD: "Your sign-in email is {e}. Please message ADMIN in the Supreme community (chat group or Supreme Lounge) with the Gmail you want to watch with; ADMIN will add it in YouTube Studio. If you watch with a different Gmail, tell ADMIN that address.",
+      ytAdmT: "You are viewing as ADMIN", ytAdmD: "ADMIN accounts always see the video list. Actual viewing rights on YouTube are still decided by the viewer list in YouTube Studio.", ytGo: "Open on YouTube (private)", ytNone: "No videos have been posted yet. New session videos will appear here.", ytSes: "Session {d}", ytFine: "Opens in a new tab on YouTube. Only people on ADMIN's viewer list can watch; please do not share the link.",
       pvK: "PRIVATE VIDEOS",
       pvT: "Private videos for students",
       pvD: "Videos are no longer hosted or played on the website. Supreme students watch them through the private link provided by ADMIN. Please do not share the link.",
@@ -87,7 +95,7 @@
   const configured = window.supabase && /^https:\/\//i.test(AUTH.url) && AUTH.anonKey;
   let sb = null; if (configured) sb = window.supabase.createClient(AUTH.url, AUTH.anonKey, { auth: Object.assign({ persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }, window.WC && WC.authStorage ? { storage: WC.authStorage } : {}) });
   if (sb && window.WC) WC.sb = sb;   // challenge.js dùng chung phiên này (thẻ voucher nổi)
-  let session = null, ok = false, isAdm = false, state = "loading", flash = "", chatUrl = "", videoUrl = "", anns = [], modal = null;
+  let session = null, ok = false, isAdm = false, state = "loading", flash = "", chatUrl = "", videoUrl = "", anns = [], modal = null, ytv = null;
 
   let libDocs = null, libOwned = null;
   const chat = { st: "idle", rows: [], err: "", ch: null, busy: false, note: "" };   // phòng chat Supreme (bảng chat_messages, v35)
@@ -156,7 +164,7 @@
     return `<section class="ln-ann"><div class="ln-sech"><h3><span class="ln-ann-i">${ICON.forum}</span>${esc(t("annT"))}</h3>${ok ? `<a class="ln-hlink" href="forum.html" data-flag="forum">${esc(t("annAll"))} →</a>` : ""}</div>${body}</section>`;
   }
   function learnTab() {
-    return `<header class="ln-ch"><span class="ln-k">${esc(t("sbBrand"))}</span><h2 class="ln-h2">${esc(greet())}, ${esc(userName())}</h2><p class="ln-hp">${esc(t("sub"))}</p></header>` + videoCard() + meHtml() + `<div class="ln-two"><div class="ln-two-l">${annHtml()}</div><div class="ln-two-r">${upBox()}${checklist()}</div></div>`;
+    return `<header class="ln-ch"><span class="ln-k">${esc(t("sbBrand"))}</span><h2 class="ln-h2">${esc(greet())}, ${esc(userName())}</h2><p class="ln-hp">${esc(t("sub"))}</p></header>` + videoBlock() + meHtml() + `<div class="ln-two"><div class="ln-two-l">${annHtml()}</div><div class="ln-two-r">${upBox()}${checklist()}</div></div>`;
   }
   const MDOC_ART = [[/con số 0|from zero|lộ trình tài chính|roadmap/i, "stairs"], [/biểu mẫu|template|theo dõi|tracker/i, "journal"], [/danh mục|portfolio|mục tiêu|goal/i, "compass"], [/rủi ro|risk/i, "king"], [/chu kỳ|cycle|lịch sử|history/i, "hourglass"], [/tâm lý|psycholog|kiểm soát|self-control/i, "mirror"], [/định giá|valuation|báo cáo|report/i, "reader"], [/kỷ luật|discipline/i, "forge"]];
   const MDOC_CAT = { foundation: "ascent", strategy: "chess", risk: "king", tools: "notebook" };
@@ -187,8 +195,21 @@
     return `<section class="ln-pv" aria-labelledby="lnPvT"><i class="ln-pv-art" aria-hidden="true"></i><span class="ln-pv-i">${ICON.lock}</span><div class="ln-pv-b"><span class="ln-k">${esc(t("pvK"))}</span><h2 class="ln-h2" id="lnPvT">${esc(t("pvT"))}</h2><p class="ln-hp">${esc(t("pvD"))}</p>`
       + (link ? `<div class="ln-pv-a"><a class="fm-btn fm-btn-gold ln-pv-go" href="${esc(link)}" target="_blank" rel="noopener noreferrer" data-flag="video">${ICON.play}${esc(t("pvB"))} ↗</a></div><p class="ln-fine">${esc(t("pvN"))}</p>` : `<p class="ln-pv-none" role="note">${esc(t("pvNone"))}</p>`) + `</div></section>`;
   }
+  const ytSafe = u => (/^https:\/\/([a-z0-9-]+\.)?(youtube\.com|youtu\.be)(\/[^\s"'<>]*)?$/i.test(String(u || "")) ? String(u) : "");
+  function ytPortal() {   // cổng "Video học nhóm": danh sách link YouTube riêng tư + trạng thái quyền của chính thành viên (SQL v63). Không nhúng, không phát video.
+    const d = ytv, vids = (d.videos || []).map(v => ({ v, u: ytSafe(v.url) })).filter(x => x.u), mail = session && session.user && session.user.email || "";
+    const banner = d.admin ? `<div class="ln-yt-b is-ok" role="status"><span class="ln-yt-dot" aria-hidden="true">i</span><div><b>${esc(t("ytAdmT"))}</b><p>${esc(t("ytAdmD"))}</p></div></div>` : d.access ? `<div class="ln-yt-b is-ok" role="status"><span class="ln-yt-dot" aria-hidden="true">✓</span><div><b>${esc(t("ytOkT"))}</b><p>${esc(fill(t("ytOkD"), { e: mail }))}</p></div></div>`
+      : `<div class="ln-yt-b is-no" role="status"><span class="ln-yt-dot" aria-hidden="true">!</span><div><b>${esc(t("ytNoT"))}</b><p>${esc(fill(t("ytNoD"), { e: mail }))}</p></div></div>`;
+    const list = vids.length ? `<ol class="ln-yt-l">${vids.map(({ v, u }) => { const ti = (lang() === "vi" ? v.title_vi : v.title_en || v.title_vi) || v.title_vi || "", dt = v.session_date ? String(v.session_date).slice(0, 10) : "";
+      return `<li class="ln-yt-i"><div class="ln-yt-m"><b>${esc(ti)}</b><small>${dt ? esc(fill(t("ytSes"), { d: dt })) : ""}${dt && v.group_tag ? " · " : ""}${v.group_tag ? esc(v.group_tag) : ""}</small></div><a class="fm-btn fm-btn-gold ln-yt-go" href="${esc(u)}" target="_blank" rel="noopener noreferrer" data-flag="video">${ICON.play}${esc(t("ytGo"))} ↗</a></li>`; }).join("")}</ol><p class="ln-fine">${esc(t("ytFine"))}</p>` : `<p class="ln-pv-none" role="note">${esc(t("ytNone"))}</p>`;
+    return `<section class="ln-yt" aria-labelledby="lnYtT"><header><span class="ln-k">${esc(t("ytK"))}</span><h2 class="ln-h2" id="lnYtT">${esc(t("ytT"))}</h2><p class="ln-hp">${esc(t("ytD"))}</p></header>${banner}${list}</section>`;
+  }
+  function videoBlock() {
+    const portal = ytv && ytv.allowed;   // RPC chưa có (chưa chạy v63) hoặc không có video: giữ thẻ link riêng tư cũ làm dự phòng
+    return (portal ? ytPortal() : "") + (!portal || !(ytv.videos || []).some(v => ytSafe(v.url)) ? videoCard() : "");
+  }
   function classTab() {
-    return `<header class="ln-ch"><span class="ln-k">${esc(t("pvK"))}</span><h2 class="ln-h2">${esc(t("tLearn"))}</h2><p class="ln-hp">${esc(t("sub"))}</p></header>` + videoCard();
+    return `<header class="ln-ch"><span class="ln-k">${esc(t("pvK"))}</span><h2 class="ln-h2">${esc(t("tLearn"))}</h2><p class="ln-hp">${esc(t("sub"))}</p></header>` + videoBlock();
   }
   function expTab() {
     const exp = totalExp(), r = rankOf(exp), nx = RANKS[r], lo = RANKS[r - 1], pct = nx ? Math.round((exp - lo) / (nx - lo) * 100) : 100;
@@ -352,7 +373,9 @@
       }
       const jobs = [];   // video không còn phát trên web: không đọc bảng bài học, tiến độ hay tệp video
       if (ok || isAdm) jobs.push(sb.from("supreme_settings").select("value").eq("key", "chat_url").maybeSingle(), sb.from("supreme_settings").select("value").eq("key", "video_url").maybeSingle());
-      const [cs, vs] = await Promise.all(jobs);
+      ytv = null; if (ok || isAdm) jobs.push(sb.rpc("yt_member_videos").then(r => r, () => ({ error: 1 })));
+      const [cs, vs, yr] = await Promise.all(jobs);
+      ytv = yr && !yr.error && yr.data && typeof yr.data === "object" && yr.data.allowed === true ? yr.data : null;
       if (cs && cs.data) chatUrl = String(cs.data.value || "");
       if (vs && vs.data) videoUrl = String(vs.data.value || "");
       anns = [];
