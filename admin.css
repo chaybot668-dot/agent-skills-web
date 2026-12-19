@@ -159,3 +159,26 @@ body.ad-app{--ag:#e9b44c;--ag2:#f6d98a;--ab:#0a0909;--ab2:#110f0b;--ab3:#17130d;
 .ad-risk-high{background:rgba(220,80,60,.18);color:#f0a08a;border-color:rgba(220,80,60,.5)}
 .ad-risk-mid{background:rgba(230,170,60,.15);color:#e6c070;border-color:rgba(230,170,60,.45)}
 .ad-risk-low{background:rgba(80,180,120,.12);color:#7fd1a0;border-color:rgba(80,180,120,.4)}
+
+/* Tab Video YouTube: danh mục, nhập tệp email, đối chiếu 3 nhóm màu */
+.yt-sec{min-width:0;max-width:100%;margin:0 0 34px;padding:20px 20px 18px;border:1px solid var(--al);border-radius:18px;background:linear-gradient(160deg,#14110b,#0c0a07)}
+.yt-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px 16px;align-items:end;margin:14px 0 18px}
+.yt-form .ad-chk,.yt-form .ad-dact{grid-column:1/-1}
+.yt-imp{display:grid;gap:12px;margin:14px 0;max-width:760px}
+.yt-mode{display:flex;flex-wrap:wrap;gap:8px 22px;border:1px solid var(--al);border-radius:12px;padding:10px 14px}.yt-mode legend{padding:0 6px;color:var(--atx3);font-size:.78rem}
+.yt-mode label{display:flex;gap:8px;align-items:center}
+.yt-prev{margin:0;padding:10px 14px;border-radius:12px;background:rgba(233,180,76,.08);border:1px solid var(--al2)}.yt-prev b{color:var(--ag2);font-size:1.2rem}
+.yt-t tr.is-off td{opacity:.55}.yt-act{white-space:nowrap}.yt-act .btn{margin:2px}
+.yt-gs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:16px}
+.yt-g{border-radius:16px;padding:14px 16px;border:1px solid;min-width:0}
+.yt-g h3{margin:0 0 4px;font-size:1rem}.yt-g h3 b{margin-left:6px;padding:1px 9px;border-radius:99px;background:rgba(255,255,255,.12)}
+.yt-g>header p{margin:0 0 10px;font-size:.8rem;color:var(--atx2);line-height:1.45}
+.yt-g ul{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto;display:grid;gap:4px}
+.yt-g li{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;border-radius:8px;background:rgba(0,0,0,.35);font-size:.86rem}
+.yt-em{overflow-wrap:anywhere;min-width:0}.yt-g small{color:var(--atx3);white-space:nowrap}
+.yt-none{margin:0;color:var(--atx3);font-size:.85rem}
+.yt-g.is-ok{border-color:rgba(80,180,120,.5);background:rgba(80,180,120,.08)}.yt-g.is-ok h3{color:#7fd1a0}
+.yt-g.is-add{border-color:rgba(233,180,76,.6);background:rgba(233,180,76,.09)}.yt-g.is-add h3{color:var(--ag2)}
+.yt-g.is-rm{border-color:rgba(220,80,60,.55);background:rgba(220,80,60,.09)}.yt-g.is-rm h3{color:#f0a08a}
+.ad-app .yt-c-ok b{color:#7fd1a0}.ad-app .yt-c-add b{color:var(--ag2)}.ad-app .yt-c-rm b{color:#f0a08a}
+@media(max-width:720px){.yt-sec{padding:14px 12px}.yt-act{white-space:normal}}

@@ -44,11 +44,11 @@
     srcNote: { vi: "Số liệu được đối chiếu với nguồn tại thời điểm cập nhật bài. Nếu thấy thông tin đã cũ hoặc sai, hãy báo cho WISTONE để chỉnh sửa.", en: "Figures were checked against these sources when the article was last updated. If something looks outdated or wrong, let WISTONE know so it can be corrected." },
     supK: { vi: "Cộng đồng Supreme", en: "Supreme community" },
     supT: { vi: "Biến kiến thức thành kỷ luật đầu tư", en: "Turn knowledge into investing discipline" },
-    supHook: { vi: "Đọc hiểu là bước đầu. Supreme là lớp học video có lộ trình của đội ADMIN, cùng cộng đồng giúp bạn áp dụng kiến thức với kỷ luật, không chạy theo đám đông.", en: "Understanding is the first step. Supreme is the ADMIN team's structured video class, with a community that helps you apply knowledge with discipline instead of following the crowd." },
-    supB1: { vi: "Lớp học video theo lộ trình, từ nền tảng đến chuyên sâu", en: "A structured video class, from basics to depth" },
+    supHook: { vi: "Đọc hiểu là bước đầu. Supreme là lớp học riêng của đội ADMIN (video riêng tư qua link dành cho học viên), cùng cộng đồng giúp bạn áp dụng kiến thức với kỷ luật, không chạy theo đám đông.", en: "Understanding is the first step. Supreme is the ADMIN team's private class (private videos via a student link), with a community that helps you apply knowledge with discipline instead of following the crowd." },
+    supB1: { vi: "Video riêng tư theo lộ trình, từ nền tảng đến chuyên sâu", en: "Private videos on a structured path, from basics to depth" },
     supB2: { vi: "Thảo luận trong Supreme Lounge cùng thành viên và đội ADMIN", en: "Discussion in Supreme Lounge with members and the ADMIN team" },
     supB3: { vi: "Chỉ báo và phân tích dòng tiền để tách giá trị khỏi tin đồn", en: "Indicators and cash-flow analysis to separate value from hype" },
-    supGo: { vi: "Khám phá Supreme", en: "Explore Supreme" }, supMineK: { vi: "Thành viên Supreme", en: "Supreme member" }, supMineT: { vi: "Áp dụng bài này trong lớp Supreme", en: "Put this lesson to work in the Supreme class" }, supMineD: { vi: "Bạn đã có Supreme. Tiếp tục lộ trình video và trao đổi cách áp dụng với cộng đồng.", en: "You already have Supreme. Continue the video path and discuss how to apply it with the community." }, supMineGo: { vi: "Vào lớp học", en: "Go to class" }, supFree: { vi: "Xem các bài học thử miễn phí", en: "Watch the free preview lessons" },
+    supGo: { vi: "Khám phá Supreme", en: "Explore Supreme" }, supMineK: { vi: "Thành viên Supreme", en: "Supreme member" }, supMineT: { vi: "Áp dụng bài này cùng cộng đồng Supreme", en: "Put this lesson to work with the Supreme community" }, supMineD: { vi: "Bạn đã có Supreme. Xem video qua link riêng của ADMIN và trao đổi cách áp dụng với cộng đồng.", en: "You already have Supreme. Watch the videos via the private link from ADMIN and discuss how to apply them with the community." }, supMineGo: { vi: "Vào khu thành viên", en: "Open the member area" }, supFree: { vi: "Xem quyền lợi Supreme", en: "See Supreme benefits" },
     supNote: { vi: "Nội dung giáo dục, không phải lời khuyên đầu tư và không hứa hẹn lợi nhuận.", en: "Educational content, not investment advice, and no promised returns." },
     disc: {
       vi: "Nội dung chỉ mang tính giáo dục và tham khảo, không phải lời khuyên đầu tư cá nhân hóa. Mọi khoản đầu tư đều có rủi ro, bao gồm khả năng mất vốn. Các ví dụ và con số minh họa không phải khuyến nghị.",
@@ -1329,7 +1329,7 @@
     const hook = d.hook ? tx(d.hook) : tx(L.supHook);
     return `<aside class="lr-sup"><div class="lr-sup-glow" aria-hidden="true"></div><p class="lr-sup-k">${esc(tx(L.supK))}</p><h3>${esc(tx(L.supT))}</h3><p class="lr-sup-d">${esc(hook)}</p>` +
       `<ul class="lr-sup-b"><li>${esc(tx(L.supB1))}</li><li>${esc(tx(L.supB2))}</li><li>${esc(tx(L.supB3))}</li></ul>` +
-      `<div class="lr-sup-a"><a class="btn btn-primary" href="${esc(supUrl())}">${esc(tx(L.supGo))}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="lr-sup-free" href="${esc(supUrl("#learn"))}">${esc(tx(L.supFree))}</a></div>` +
+      `<div class="lr-sup-a"><a class="btn btn-primary" href="${esc(supUrl())}">${esc(tx(L.supGo))}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="lr-sup-free" href="${esc(supUrl("#unlock"))}">${esc(tx(L.supFree))}</a></div>` +
       `<p class="lr-sup-n">${esc(tx(L.supNote))}</p></aside>`;
   };
   const commBlock = () => {
@@ -1408,17 +1408,17 @@
     s1: { vi: "Đọc thử ngay", en: "Read now" }, s1d: { vi: "Không cần đăng ký. Chọn một tài liệu nền tảng:", en: "No sign-up needed. Pick a starter document:" },
     s1ok: { vi: "Bạn đã đọc {n} tài liệu. Đọc thêm:", en: "You have read {n} so far. Read another:" },
     s2: { vi: "Tạo tài khoản miễn phí", en: "Create a free account" }, s2d: { vi: "Đăng nhập bằng Google trong 10 giây. Không cần thẻ thanh toán.", en: "Sign in with Google in 10 seconds. No card needed." },
-    b1: { vi: "Xem các bài video học thử của lớp Supreme", en: "Watch the free preview lessons of the Supreme class" },
+    b1: { vi: "Khám phá Supreme: video riêng tư và cộng đồng dành cho học viên", en: "Discover Supreme: private videos and a community for students" },
     b2: { vi: "Đọc tài liệu mẫu trong kho Academy", en: "Read sample documents in the Academy vault" },
     b3: { vi: "Có hồ sơ riêng, cấp độ và EXP khi học", en: "Get your own profile, levels and EXP as you learn" },
     go: { vi: "Tạo tài khoản miễn phí", en: "Create a free account" },
-    s3: { vi: "Học chuyên sâu", en: "Go deeper" }, s3d: { vi: "Khi đã sẵn sàng: kho tài liệu Academy và lớp video Supreme.", en: "When you are ready: the Academy vault and the Supreme video class." },
+    s3: { vi: "Học chuyên sâu", en: "Go deeper" }, s3d: { vi: "Khi đã sẵn sàng: kho tài liệu Academy và Supreme (video riêng tư cho học viên).", en: "When you are ready: the Academy vault and Supreme (private videos for students)." },
     s3b: { vi: "Xem các gói", en: "See plans" }, s3up: { vi: "Nâng lên Supreme", en: "Upgrade to Supreme" }, s3in: { vi: "Vào khu học viên", en: "Open the member area" }, next: { vi: "Bước tiếp theo", en: "Next step" },
     later: { vi: "Để sau", en: "Maybe later" }, close: { vi: "Đóng", en: "Close" },
     nT: { vi: "Bạn vừa đọc xong một tài liệu", en: "You just finished a document" },
-    nD: { vi: "Tài khoản miễn phí mở thêm video học thử, tài liệu mẫu Academy, cấp độ và EXP. Chỉ cần Google, 10 giây.", en: "A free account unlocks preview lessons, Academy samples, levels and EXP. Just Google, 10 seconds." },
+    nD: { vi: "Tài khoản miễn phí mở thêm tài liệu mẫu Academy, lưu tiến độ đọc và tính vào Thử thách tri thức. Chỉ cần Google, 10 giây.", en: "A free account unlocks Academy samples, saved reading progress and the Knowledge Challenge. Just Google, 10 seconds." },
     eT: { vi: "Muốn đi xa hơn tài liệu này?", en: "Want to go further than this?" },
-    eD: { vi: "Tạo tài khoản miễn phí để xem video học thử, đọc tài liệu mẫu Academy và lên cấp khi học.", en: "Create a free account to watch preview lessons, read Academy samples and level up as you learn." },
+    eD: { vi: "Tạo tài khoản miễn phí để đọc tài liệu mẫu Academy và lưu tiến độ đọc.", en: "Create a free account to read Academy samples and save your reading progress." },
   };
   const jls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { } } };
   const jReads = () => { try { const a = JSON.parse(jls.get("wc_reads") || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } };

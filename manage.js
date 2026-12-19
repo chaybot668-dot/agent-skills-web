@@ -17,14 +17,14 @@
   const CATS = [["foundation", "Nền tảng"], ["strategy", "Chiến lược"], ["risk", "Quản trị rủi ro"], ["tools", "Công cụ và mẫu biểu"]];
   const LEVELS = [["beginner", "Cơ bản"], ["intermediate", "Trung cấp"], ["advanced", "Nâng cao"]];
   const catName = v => (CATS.find(c => c[0] === v) || [, v || ""])[1];
-  const TABS = [["overview", "Tổng quan"], ["docs", "Tài liệu"], ["offer", "Giá và khuyến mãi"], ["members", "Khách và quyền"], ["orders", "Đơn hàng"], ["lessons", "Bài học Supreme"], ["vouchers", "Mã giảm giá"], ["partners", "Đối tác"], ["growth", "Tăng trưởng"], ["okx", "Cổng OKX"], ["challenge", "Thử thách tri thức"], ["bk", "Lịch 1:1"]];
-  const TICON = { challenge: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/></svg>`, partners: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.4-1.8M17 20H7m10 0v-2c0-.7-.1-1.3-.4-1.8M7 20H2v-2a3 3 0 015.4-1.8M7 20v-2c0-.7.1-1.3.4-1.8m0 0a5 5 0 019.2 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`, overview: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>`, docs: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg>`, offer: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8zM7.5 7.5h.01"/></svg>`, members: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 10a4 4 0 100-8 4 4 0 000 8zM22 20v-2a4 4 0 00-3-3.9M16 2.1a4 4 0 010 7.8"/></svg>`, orders: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>`, lessons: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7l-7 5 7 5zM1 5h15v14H1z"/></svg>`, vouchers: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>`, out: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>` };
-  const TDESC = { bk: "Lịch đặt buổi 1:1 của thành viên Elite và Legacy. Bấm ô trống để báo bận, bấm buổi đã đặt để gửi liên kết, đánh dấu đã học hoặc báo bận và hoàn buổi.", okx: "Đăng ký OKX qua link của Sếp + KYC2 thì mở tài liệu riêng. Duyệt tay hoặc thu hồi từng khách.", challenge: "Tiến độ học viên, tỉ lệ vượt bài kiểm tra từng tài liệu và cài đặt mốc voucher.", overview: "Doanh thu, đơn hàng và lối tắt các việc hay làm.", docs: "Tải lên, sửa giá, ẩn hiện tài liệu PDF trong kho Academy.", offer: "Giá các gói thành viên và khuyến mãi theo hạn.", members: "Cấp, thu hồi quyền và danh sách chờ.", orders: "Theo dõi đơn payOS và PayPal, tải CSV đối soát.", lessons: "Đăng, sửa, sắp xếp video bài học của lớp Supreme.", vouchers: "Tạo và bật tắt mã giảm giá.", partners: "Duyệt đối tác, rà soát hoa hồng, khấu trừ thuế và chi trả." };
+  const TABS = [["overview", "Tổng quan"], ["docs", "Tài liệu"], ["offer", "Giá và khuyến mãi"], ["members", "Khách và quyền"], ["orders", "Đơn hàng"], ["lessons", "Bài học Supreme"], ["vouchers", "Mã giảm giá"], ["partners", "Đối tác"], ["growth", "Tăng trưởng"], ["okx", "Cổng OKX"], ["challenge", "Thử thách tri thức"], ["bk", "Lịch 1:1"], ["yt", "Video YouTube"]];
+  const TICON = { yt: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a3 3 0 013-3h12a3 3 0 013 3v10a3 3 0 01-3 3H6a3 3 0 01-3-3zM10 9l5 3-5 3z"/></svg>`, challenge: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/></svg>`, partners: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.4-1.8M17 20H7m10 0v-2c0-.7-.1-1.3-.4-1.8M7 20H2v-2a3 3 0 015.4-1.8M7 20v-2c0-.7.1-1.3.4-1.8m0 0a5 5 0 019.2 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`, overview: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>`, docs: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg>`, offer: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8zM7.5 7.5h.01"/></svg>`, members: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 10a4 4 0 100-8 4 4 0 000 8zM22 20v-2a4 4 0 00-3-3.9M16 2.1a4 4 0 010 7.8"/></svg>`, orders: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>`, lessons: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7l-7 5 7 5zM1 5h15v14H1z"/></svg>`, vouchers: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>`, out: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>` };
+  const TDESC = { yt: "Danh mục video học nhóm trên YouTube (riêng tư) và đối chiếu danh sách email Sếp đã thêm bên YouTube với thành viên Supreme.", bk: "Lịch đặt buổi 1:1 của thành viên Elite và Legacy. Bấm ô trống để báo bận, bấm buổi đã đặt để gửi liên kết, đánh dấu đã học hoặc báo bận và hoàn buổi.", okx: "Đăng ký OKX qua link của Sếp + KYC2 thì mở tài liệu riêng. Duyệt tay hoặc thu hồi từng khách.", challenge: "Tiến độ học viên, tỉ lệ vượt bài kiểm tra từng tài liệu và cài đặt mốc voucher.", overview: "Doanh thu, đơn hàng và lối tắt các việc hay làm.", docs: "Tải lên, sửa giá, ẩn hiện tài liệu PDF trong kho Academy.", offer: "Giá các gói thành viên và khuyến mãi theo hạn.", members: "Cấp, thu hồi quyền và danh sách chờ.", orders: "Theo dõi đơn payOS và PayPal, tải CSV đối soát.", lessons: "Đăng, sửa, sắp xếp video bài học của lớp Supreme.", vouchers: "Tạo và bật tắt mã giảm giá.", partners: "Duyệt đối tác, rà soát hoa hồng, khấu trừ thuế và chi trả." };
   const STATUS = { PAID: "Đã trả", PENDING: "Chờ trả", CREATE_FAILED: "Tạo đơn lỗi", AMOUNT_MISMATCH: "Lệch tiền" };
 
   if (!window.supabase) { root.innerHTML = `<div class="mb-box"><p>Không tải được thư viện Supabase.</p></div>`; return; }
   const sb = window.supabase.createClient(AUTH.url, AUTH.anonKey, { auth: Object.assign({ persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }, window.WC && WC.authStorage ? { storage: WC.authStorage } : {}) });
-  let session = null, isAdmin = false, tab = "overview", products = [], orders = [], members = [], waitlist = [], offer = null, stats = null, claimed = null, lessons = null, vouchers = null, chatUrl = "";
+  let session = null, isAdmin = false, tab = "overview", products = [], orders = [], members = [], waitlist = [], offer = null, stats = null, claimed = null, lessons = null, vouchers = null, chatUrl = "", videoUrl = "";
   let adminName = "", msg = null, busy = false, pdfjs = null, editId = null, dFilter = "all", dQ = "", oFilter = "all";
 
   const note = (type, text) => { msg = { type, text }; const m = $("#adMsg"); if (m) { m.className = "ad-msg is-" + type; m.textContent = text; m.hidden = false; m.scrollIntoView({ block: "nearest", behavior: "smooth" }); } };
@@ -418,14 +418,17 @@
           <div class="ad-li-b"><b>${esc(l.title)}</b><small>${l.duration_s ? Math.round(l.duration_s / 60) + " phút · " : ""}${l.exp} EXP${l.summary ? " · " + esc(l.summary.slice(0, 90)) + (l.summary.length > 90 ? "…" : "") : ""}</small>
             <div class="ad-li-t"><span class="ad-st ${l.published ? "st-PAID" : "st-PENDING"}">${l.published ? "Đang hiện" : "Bản nháp"}</span><span class="ad-st ${l.free ? "st-free" : "st-sup"}">${l.free ? "Xem thử miễn phí" : "Chỉ Supreme"}</span></div></div>
           <div class="ad-li-a"><button type="button" class="ad-ib" data-lmv="${l.id}" data-d="-1" aria-label="Đưa lên"${i === 0 ? " disabled" : ""}>↑</button><button type="button" class="ad-ib" data-lmv="${l.id}" data-d="1" aria-label="Đưa xuống"${i === all.length - 1 ? " disabled" : ""}>↓</button>
-            <button type="button" class="btn btn-primary btn-sm" data-ledit="${l.id}">Sửa</button><a class="btn btn-ghost btn-sm" href="learn.html#l=${l.id}" target="_blank" rel="noopener">Xem</a>
+            <button type="button" class="btn btn-primary btn-sm" data-ledit="${l.id}">Sửa</button>
             <button type="button" class="btn btn-ghost btn-sm" data-lpub="${l.id}">${l.published ? "Ẩn" : "Hiện"}</button><button type="button" class="btn btn-ghost btn-sm" data-lfree="${l.id}">${l.free ? "Khóa lại" : "Cho xem thử"}</button><button type="button" class="btn btn-ghost btn-sm ad-danger" data-ldel="${l.id}">Xóa</button></div></li>`; }).join("")}</ol></section>`;
     }).join("");
     return `<div class="ad-cards ad-cards-sm">${card(lessons.length, "Tổng số bài")}${card(pub, "Đang hiện")}${card(lessons.length - pub, "Bản nháp")}${card(free, "Bài xem thử")}${card(levels.length, "Level")}${card(mins + " phút", "Tổng thời lượng")}</div>
       <div class="ad-bar"><input type="search" id="lQ" aria-label="Tìm bài học" placeholder="Tìm bài theo tên hoặc mô tả" value="${esc(lQ)}"><select id="lF" aria-label="Lọc theo level"><option value="all">Mọi level</option>${levels.map(v => `<option value="${v}"${lLv === String(v) ? " selected" : ""}>Level ${v}</option>`).join("")}</select><button type="button" class="btn btn-primary" data-lnew="${levels.length ? levels[levels.length - 1] : 1}">+ Thêm bài học</button><a class="btn btn-ghost" href="learn.html" target="_blank" rel="noopener">Mở lớp học</a></div>
-      ${lessons.length ? (groups || `<p class="mb-empty">Không có bài phù hợp.</p>`) : `<div class="ad-empty"><b>Chưa có bài học nào</b><p>Lớp học đang hiện 10 bài MẪU để khách xem trước giao diện. Khi bạn đăng bài đầu tiên, bài mẫu tự ẩn và lớp học chỉ hiện bài thật.</p><button type="button" class="btn btn-primary btn-lg" data-lnew="1">+ Đăng bài đầu tiên</button></div>`}
+      ${lessons.length ? (groups || `<p class="mb-empty">Không có bài phù hợp.</p>`) : `<div class="ad-empty"><b>Chưa có bài học nào</b><p>Website không còn phát video. Học viên xem video qua link riêng tư (đặt ở mục "Link video riêng tư Supreme" bên dưới); danh sách bài chỉ để lưu trữ.</p><button type="button" class="btn btn-primary btn-lg" data-lnew="1">+ Đăng bài đầu tiên</button></div>`}
       <details class="ad-fold"${chatUrl ? "" : " open"}><summary>Link nhóm chat Supreme ${chatUrl ? `<span class="ad-st st-PAID">Đã đặt</span>` : `<span class="ad-st st-PENDING">Chưa đặt</span>`}</summary>
         <form class="ad-form" id="adChat" novalidate><label>Telegram, Zalo, Discord… (chỉ thành viên Supreme còn hạn thấy)<input id="cUrl" maxlength="300" placeholder="https://t.me/+xxxx" value="${esc(chatUrl)}"></label><button type="submit" class="btn btn-primary">Lưu link nhóm chat</button></form></details>
+      <details class="ad-fold"${videoUrl ? "" : " open"}><summary>Link video riêng tư Supreme ${videoUrl ? `<span class="ad-st st-PAID">Đã đặt</span>` : `<span class="ad-st st-PENDING">Chưa đặt</span>`}</summary>
+        <form class="ad-form" id="adVideo" novalidate><label>Link xem video riêng tư cho học viên (https). Video không phát trên website; chỉ thành viên Supreme còn hạn thấy nút mở link<input id="vUrl" maxlength="300" placeholder="https://..." value="${esc(videoUrl)}"></label><button type="submit" class="btn btn-primary">Lưu link video riêng tư</button></form></details>
+      <p class="ad-msg is-warn">Website không còn phát video: học viên xem video qua link riêng tư ở mục bên trên. Danh sách bài và tệp video bên dưới chỉ còn để lưu trữ, không hiển thị cho học viên trên website.</p>
       <p class="mb-fine">Mọi người thấy tên bài và lộ trình; video bài khóa chỉ thành viên Supreme còn hạn xem được, bài "Xem thử miễn phí" thì ai đăng nhập cũng xem. Bản nháp chỉ admin thấy. Có thể dán link YouTube (nên để chế độ "Không công khai"), Vimeo, hoặc tải tệp video lên kho riêng của Supabase.</p>
       ${lessonDlg()}`;
   }
@@ -448,7 +451,7 @@
       <div class="ad-three"><label>Level (1–20)<input id="lLv" type="number" min="1" max="20" value="${lv}"></label><label>Thứ tự trong level<input id="lPos" type="number" min="0" value="${add ? nextPos : l.pos}"></label><label>Thời lượng (phút)<input id="lMin" type="number" min="0" max="600" step="1" value="${add ? 10 : Math.round((l.duration_s || 0) / 60)}"></label></div>
       <div class="ad-two"><label>EXP khi học xong (0–1000)<input id="lExp" type="number" min="0" max="1000" value="${add ? 50 : l.exp}"></label><div class="ad-sws"><label class="ad-chk"><input id="lFree" type="checkbox"${l.free ? " checked" : ""}> Xem thử miễn phí</label><label class="ad-chk"><input id="lPub" type="checkbox"${add || l.published ? " checked" : ""}> Hiện ngay cho học viên</label></div></div>
       <p id="lDlgMsg" class="ad-msg" hidden role="alert"></p>
-      <div class="ad-dact">${add ? "" : `<a class="btn btn-ghost" href="learn.html#l=${l.id}" target="_blank" rel="noopener">Xem trên lớp học</a>`}<button type="button" class="btn btn-ghost" id="lCancel">Hủy</button><button type="submit" class="btn btn-primary btn-lg" id="lGo">${add ? "Đăng bài" : "Lưu thay đổi"}</button></div></form></dialog>`;
+      <div class="ad-dact"><button type="button" class="btn btn-ghost" id="lCancel">Hủy</button><button type="submit" class="btn btn-primary btn-lg" id="lGo">${add ? "Đăng bài" : "Lưu thay đổi"}</button></div></form></dialog>`;
   }
   function parseRef(prov, raw) {
     raw = String(raw || "").trim();
@@ -544,6 +547,13 @@
     if (r.error) return note("err", "Không lưu được: " + r.error.message);
     msg = { type: "ok", text: v ? "Đã lưu link nhóm chat." : "Đã xóa link nhóm chat." }; await load();
   }
+  async function onVideo(e) {
+    e.preventDefault(); if (busy) return; const v = $("#vUrl").value.trim();
+    if (v && !/^https:\/\/[^\s"'<>]{4,290}$/i.test(v)) return note("err", "Link video riêng tư phải bắt đầu bằng https://");
+    busy = true; const r = await sb.from("supreme_settings").upsert({ key: "video_url", value: v }, { onConflict: "key" }); busy = false;
+    if (r.error) return note("err", "Không lưu được: " + r.error.message);
+    msg = { type: "ok", text: v ? "Đã lưu link video riêng tư." : "Đã xóa link video riêng tư." }; await load();
+  }
   async function lDel(id) {
     const l = (lessons || []).find(x => x.id === id); if (!l || !confirm(`Xóa bài "${l.title}"? Tiến độ học của thành viên ở bài này cũng bị xóa. Không hoàn tác được.`)) return;
     const md = await sb.from("supreme_lesson_media").select("provider,ref").eq("lesson_id", id).maybeSingle();
@@ -589,11 +599,100 @@
       <div class="ad-dact"><button type="button" class="btn btn-ghost" id="adCancel">Hủy</button><button type="submit" class="btn btn-primary btn-lg" id="adGo">${add ? "Tải lên và tạo" : "Lưu thay đổi"}</button></div></form></dialog>`;
   }
 
+  /* ---------- Video YouTube riêng tư: danh mục + đối chiếu email (SQL v63) ---------- */
+  const yt = { loaded: false, busy: false, noSql: false, err: "", vids: [], rec: null, edit: null, mode: "replace", text: "", fname: "", imp: null, note: null };
+  const YT_URL = /^https:\/\/([a-z0-9-]+\.)?(youtube\.com|youtu\.be)(\/[^\s"'<>]*)?$/i;
+  const ytEmails = txt => { const seen = new Set(), out = []; const m = String(txt || "").replace(/^\uFEFF/, "").match(/[a-z0-9][a-z0-9._%+'-]*@[a-z0-9-]+(?:\.[a-z0-9-]+)+/gi) || []; m.forEach(x => { x = x.toLowerCase().replace(/[.'-]+$/, ""); if (x.length <= 254 && !seen.has(x)) { seen.add(x); out.push(x); } }); return out; };
+  window.WC_YT = { extract: ytEmails };
+  const ytErr = e => { const m = String((e && (e.code || "") + " " + (e && e.message || e)) || ""); if (/PGRST202|42883|Could not find|does not exist|schema cache/i.test(m)) { yt.noSql = true; return "Chưa chạy SQL v63: hãy chạy schema-v63-video-youtube-rieng-tu.sql trong Supabase SQL Editor rồi tải lại trang."; }
+    if (/forbidden/.test(m)) return "Tài khoản này không có quyền quản trị."; if (/bad_url/.test(m)) return "Link phải là https và thuộc youtube.com hoặc youtu.be."; if (/bad_title/.test(m)) return "Hãy nhập tiêu đề tiếng Việt."; if (/too_many/.test(m)) return "Tối đa 2000 email mỗi lần nhập."; if (/empty_list/.test(m)) return "Danh sách không có email hợp lệ nào, nên chưa thay đổi gì. Hãy kiểm tra lại tệp hoặc nội dung đã dán."; return String(e && e.message || e); };
+  async function ytLoad() {
+    yt.busy = true; yt.err = "";
+    const [v, r] = await Promise.all([sb.rpc("yt_admin_videos"), sb.rpc("yt_admin_reconcile")]);
+    yt.busy = false; yt.loaded = true; yt.noSql = false;
+    if (v.error) yt.err = ytErr(v.error); else yt.vids = Array.isArray(v.data) ? v.data : [];
+    if (!v.error && r.error) yt.err = ytErr(r.error);
+    yt.rec = !r.error && r.data && typeof r.data === "object" ? r.data : null;
+    paint();
+  }
+  const ytLink = u => (YT_URL.test(String(u || "")) ? String(u) : "");
+  function ytRecGroup(cls, title, hint, rows, cols) {
+    return `<section class="yt-g ${cls}"><header><h3>${esc(title)} <b>${rows.length}</b></h3><p>${esc(hint)}</p></header>${rows.length ? `<ul>${rows.map(x => `<li><span class="yt-em">${esc(x.email)}</span>${cols ? `<small>${esc(x.plan || "")}${x.lifetime ? " · trọn đời" : x.expires_at ? " · đến " + esc(dday(x.expires_at)) : ""}</small>` : ""}</li>`).join("")}</ul>` : `<p class="yt-none">Không có.</p>`}</section>`;
+  }
+  function vYt() {
+    if (yt.noSql) return `<p class="ad-msg is-warn">${esc(yt.err)}</p>`;
+    const e = yt.edit || {}, rc = yt.rec, em = ytEmails(yt.text), lim = rc ? +rc.limit || 50 : 50;
+    const vids = yt.vids.map(x => { const ok = ytLink(x.youtube_url); return `<tr${x.active ? "" : ` class="is-off"`}><td><b>${esc(x.title_vi)}</b>${x.title_en ? `<br><small>${esc(x.title_en)}</small>` : ""}</td><td>${esc(x.session_date || "")}</td><td>${esc(x.group_tag || "")}</td><td>${ok ? `<a href="${esc(ok)}" target="_blank" rel="noopener noreferrer">Mở ↗</a>` : "Link lỗi"}</td><td><span class="ad-st ${x.active ? "st-PAID" : "st-PENDING"}">${x.active ? "Đang hiện" : "Ẩn"}</span></td><td class="yt-act"><button type="button" class="btn btn-ghost btn-sm" data-ytedit="${esc(x.id)}"${yt.busy ? " disabled" : ""}>Sửa</button><button type="button" class="btn btn-ghost btn-sm" data-yttog="${esc(x.id)}"${yt.busy ? " disabled" : ""}>${x.active ? "Ẩn" : "Hiện"}</button><button type="button" class="btn btn-ghost btn-sm ad-danger" data-ytdel="${esc(x.id)}"${yt.busy ? " disabled" : ""}>Xóa</button></td></tr>`; }).join("");
+    let recHtml = `<p class="mb-empty">Chưa có dữ liệu đối chiếu. Dán danh sách email hoặc chọn tệp rồi bấm "Nhập và đối chiếu".</p>`;
+    if (rc) {
+      const ok = rc.ok || [], miss = rc.missing || [], ex = rc.extra_expired || [], un = rc.extra_unknown || [], total = +rc.yt_total || 0, after = ok.length + miss.length;
+      const warn = total > lim ? `<p class="ad-msg is-err" role="alert">Danh sách YouTube đang có ${total} email, vượt giới hạn khoảng ${lim} người xem của một video riêng tư. Hãy gỡ bớt người hết hạn hoặc không khớp.</p>` : after > lim ? `<p class="ad-msg is-err" role="alert">Sau khi thêm ${miss.length} người còn thiếu sẽ có ${after} người xem, vượt giới hạn khoảng ${lim}. Cần chia nhóm sang video khác.</p>` : after >= lim - 5 ? `<p class="ad-msg is-warn" role="status">Sắp chạm giới hạn: ${after}/${lim} người xem sau khi thêm đủ.</p>` : "";
+      recHtml = `<div class="ad-cards ad-cards-sm"><div class="ad-card"><b>${total}/${lim}</b><span>Email trên YouTube</span></div><div class="ad-card"><b>${rc.active_total != null ? esc(rc.active_total) : ok.length + miss.length}</b><span>Thành viên Supreme còn hạn</span></div><div class="ad-card yt-c-ok"><b>${ok.length}</b><span>Đã có quyền</span></div><div class="ad-card yt-c-add"><b>${miss.length}</b><span>Cần thêm</span></div><div class="ad-card yt-c-rm"><b>${ex.length + un.length}</b><span>Cần gỡ / xem lại</span></div></div>${warn}
+        <div class="ad-qa"><button type="button" class="btn btn-primary" id="ytCopy"${miss.length ? "" : " disabled"}>Sao chép danh sách email cần thêm (${miss.length})</button><button type="button" class="btn btn-ghost" id="ytCsv">Tải báo cáo CSV</button></div>
+        <div class="yt-gs">${ytRecGroup("is-add", "Cần thêm vào YouTube", "Thành viên còn hạn nhưng email chưa có trong danh sách. Vào YouTube Studio > video > Chia sẻ riêng tư, dán các email này.", miss, true)}${ytRecGroup("is-ok", "Đã có quyền xem", "Email đã có trên YouTube và gói Supreme còn hạn.", ok, true)}${ytRecGroup("is-rm", "Cần gỡ khỏi YouTube: đã hết hạn", "Email thuộc thành viên đã hết hạn Supreme.", ex, true)}${ytRecGroup("is-rm", "Cần gỡ hoặc xem lại: không khớp thành viên nào", "Email có trên YouTube nhưng không khớp tài khoản Supreme nào (có thể học viên dùng Gmail khác để đăng nhập).", un, false)}</div>`;
+    }
+    return `${yt.err ? `<p class="ad-msg is-err">${esc(yt.err)}</p>` : ""}${yt.note ? `<p class="ad-msg is-${yt.note.type}" role="status">${esc(yt.note.text)}</p>` : ""}
+      <section class="yt-sec"><h2 class="mb-h2">Video học nhóm</h2><p class="mb-fine">Tải video lên YouTube chế độ "Riêng tư", rồi dán link vào đây. Website chỉ lưu link và hiện nút "Mở trên YouTube" cho thành viên Supreme, không nhúng và không phát video.</p>
+        <form class="ad-form yt-form" id="ytForm" novalidate><input type="hidden" name="id" value="${esc(e.id || "")}">
+          <label>Tiêu đề (tiếng Việt)<input name="title_vi" maxlength="200" value="${esc(e.title_vi || "")}" placeholder="Buổi học nhóm: quản trị danh mục"></label>
+          <label>Title (English, tùy chọn)<input name="title_en" maxlength="200" value="${esc(e.title_en || "")}"></label>
+          <label>Link YouTube (https)<input name="youtube_url" maxlength="300" value="${esc(e.youtube_url || "")}" placeholder="https://youtu.be/..."></label>
+          <label>Ngày buổi học<input type="date" name="session_date" value="${esc(e.session_date || "")}"></label>
+          <label>Nhóm<input name="group_tag" maxlength="80" value="${esc(e.group_tag || "")}" placeholder="Nhóm tháng 12"></label>
+          <label>Thứ tự<input type="number" name="sort" step="1" value="${esc(e.sort == null ? 0 : e.sort)}"></label>
+          <label class="ad-chk"><input type="checkbox" name="active"${e.active === false ? "" : " checked"}> Đang hiện cho thành viên</label>
+          <div class="ad-dact"><button type="submit" class="btn btn-primary"${yt.busy ? " disabled" : ""}>${e.id ? "Lưu thay đổi" : "+ Thêm video"}</button>${e.id ? `<button type="button" class="btn btn-ghost" id="ytCancel">Hủy sửa</button>` : ""}</div></form>
+        ${yt.vids.length ? `<div class="ad-tw" tabindex="0" role="region" aria-label="Danh mục video"><table class="ad-t yt-t"><thead><tr><th>Tiêu đề</th><th>Ngày</th><th>Nhóm</th><th>Link</th><th>Trạng thái</th><th></th></tr></thead><tbody>${vids}</tbody></table></div>` : `<p class="mb-empty">${yt.loaded ? "Chưa có video nào." : "Đang tải…"}</p>`}</section>
+      <section class="yt-sec"><h2 class="mb-h2">Đối chiếu với YouTube</h2><p class="mb-fine">Gửi danh sách email Sếp đã thêm trong YouTube Studio (tệp .csv, .txt, .tsv hoặc dán trực tiếp). Hệ thống tự tìm các địa chỉ email, bỏ trùng, đổi chữ thường và so với thành viên Supreme còn hạn.</p>
+        <div class="ad-form yt-imp"><label>Chọn tệp<input type="file" id="ytFile" accept=".csv,.txt,.tsv,text/csv,text/plain"></label>${yt.fname ? `<p class="mb-fine">Đã đọc tệp: ${esc(yt.fname)}</p>` : ""}
+          <label>Hoặc dán danh sách email<textarea id="ytText" rows="5" placeholder="a@gmail.com; b@gmail.com&#10;c@gmail.com">${esc(yt.text)}</textarea></label>
+          <fieldset class="yt-mode"><legend>Cách nhập</legend><label><input type="radio" name="ytMode" value="replace"${yt.mode === "replace" ? " checked" : ""}> Thay toàn bộ danh sách hiện có</label><label><input type="radio" name="ytMode" value="merge"${yt.mode === "merge" ? " checked" : ""}> Gộp thêm vào danh sách hiện có</label></fieldset>
+          <p class="yt-prev" id="ytPrev" role="status"><b>${em.length}</b> email hợp lệ${em.length ? ` (đã bỏ trùng)${em.length > 2000 ? " · vượt 2000, hãy chia nhỏ" : ""}` : ""}</p>
+          <div class="ad-dact"><button type="button" class="btn btn-primary" id="ytGo"${em.length && em.length <= 2000 && !yt.busy ? "" : " disabled"}>Nhập và đối chiếu</button><button type="button" class="btn btn-ghost" id="ytRecOnly"${yt.busy ? " disabled" : ""}>Chỉ đối chiếu lại</button></div></div>
+        ${yt.imp ? `<p class="ad-msg is-ok">Đã nhập ${esc(yt.imp.valid)} email hợp lệ${yt.imp.invalid ? `, bỏ ${esc(yt.imp.invalid)} dòng không hợp lệ` : ""}. Tổng danh sách YouTube: ${esc(yt.imp.total)}.</p>` : ""}
+        ${recHtml}</section>`;
+  }
+  const ytSay = (type, text) => { yt.note = { type, text }; paint(); };
+  async function ytCall(fn) { if (yt.busy) return; yt.busy = true; yt.err = ""; paint(); try { await fn(); } catch (e) { yt.err = ytErr(e); } yt.busy = false; yt.loaded = false; await ytLoad(); }
+  function ytCopy(txt, n) {
+    const done = () => ytSay("ok", `Đã sao chép ${n} email. Dán vào ô "Mời người xem" trong YouTube Studio.`);
+    const fb = () => { const t = document.createElement("textarea"); t.value = txt; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (x) { } t.remove(); ok ? done() : ytSay("warn", "Trình duyệt không cho sao chép tự động. Hãy chọn và sao chép thủ công: " + txt.slice(0, 400)); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fb); else fb();
+  }
+  function ytCsv() {
+    const rc = yt.rec; if (!rc) return; const q = v => { v = String(v == null ? "" : v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };   // chống chèn công thức khi mở bằng Excel
+    const rows = [["nhom", "email", "goi", "het_han"]];
+    [["da_co_quyen", rc.ok], ["can_them", rc.missing], ["go_het_han", rc.extra_expired], ["go_khong_khop", rc.extra_unknown]].forEach(([g, a]) => (a || []).forEach(x => rows.push([g, x.email, x.plan || "", x.lifetime ? "tron_doi" : x.expires_at ? String(x.expires_at).slice(0, 10) : ""])));
+    const blob = new Blob(["\uFEFF" + rows.map(r => r.map(q).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" }), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "doi-chieu-youtube-" + new Date().toISOString().slice(0, 10) + ".csv"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+  function ytBind(on) {
+    if (tab !== "yt") return;
+    on("#ytForm", "submit", e => { e.preventDefault(); const f = e.currentTarget, v = f.title_vi.value.trim(), u = f.youtube_url.value.trim();
+      if (!v) return note("err", "Hãy nhập tiêu đề tiếng Việt."); if (!YT_URL.test(u) || u.length > 300) return note("err", "Link phải là https và thuộc youtube.com hoặc youtu.be.");
+      const p = { id: f.id.value || null, title_vi: v, title_en: f.title_en.value.trim(), youtube_url: u, session_date: f.session_date.value || null, group_tag: f.group_tag.value.trim(), sort: Math.max(-100000, Math.min(100000, Math.trunc(Number(f.sort.value) || 0))), active: f.active.checked };
+      ytCall(async () => { const r = await sb.rpc("yt_admin_save_video", { p }); if (r.error) throw r.error; yt.edit = null; yt.note = { type: "ok", text: p.id ? "Đã lưu video." : "Đã thêm video." }; }); });
+    on("[data-ytedit]", "click", e => { yt.edit = yt.vids.find(x => String(x.id) === e.currentTarget.dataset.ytedit) || null; yt.note = null; paint(); const f = $("#ytForm", root); if (f) f.scrollIntoView({ block: "center" }); });
+    on("#ytCancel", "click", () => { yt.edit = null; paint(); });
+    on("[data-yttog]", "click", e => { const x = yt.vids.find(v => String(v.id) === e.currentTarget.dataset.yttog); if (!x) return; ytCall(async () => { const r = await sb.rpc("yt_admin_save_video", { p: Object.assign({}, x, { active: !x.active }) }); if (r.error) throw r.error; }); });
+    on("[data-ytdel]", "click", e => { const x = yt.vids.find(v => String(v.id) === e.currentTarget.dataset.ytdel); if (!x || !confirm(`Xóa video "${x.title_vi}" khỏi danh mục? Video trên YouTube không bị ảnh hưởng.`)) return; ytCall(async () => { const r = await sb.rpc("yt_admin_delete_video", { p_id: x.id }); if (r.error) throw r.error; yt.note = { type: "ok", text: "Đã xóa video khỏi danh mục." }; }); });
+    on("#ytFile", "change", e => { const f = e.target.files && e.target.files[0]; if (!f) return; if (f.size > 2e6) return note("err", "Tệp quá lớn (tối đa 2 MB)."); const rd = new FileReader(); rd.onload = () => { yt.text = String(rd.result || ""); yt.fname = f.name; yt.imp = null; paint(); }; rd.onerror = () => note("err", "Không đọc được tệp."); rd.readAsText(f); });
+    on("#ytText", "input", e => { yt.text = e.target.value; yt.fname = ""; const n = ytEmails(yt.text).length, pv = $("#ytPrev", root), go = $("#ytGo", root); if (pv) pv.innerHTML = `<b>${n}</b> email hợp lệ${n ? " (đã bỏ trùng)" + (n > 2000 ? " · vượt 2000, hãy chia nhỏ" : "") : ""}`; if (go) go.disabled = !n || n > 2000; });
+    on("[name=ytMode]", "change", e => { yt.mode = e.target.value; });
+    on("#ytGo", "click", () => { const em = ytEmails(yt.text); if (!em.length || em.length > 2000) return;
+      if (yt.mode === "replace" && !confirm(`Thay toàn bộ danh sách email YouTube hiện có bằng ${em.length} email này?`)) return;
+      ytCall(async () => { const r = await sb.rpc("yt_admin_import", { p_emails: em, p_mode: yt.mode }); if (r.error) throw r.error; yt.imp = r.data || { valid: em.length, invalid: 0, total: em.length }; yt.note = null; }); });
+    on("#ytRecOnly", "click", () => { yt.loaded = false; yt.note = null; ytLoad(); });
+    on("#ytCopy", "click", () => { const l = ((yt.rec && yt.rec.missing) || []).map(x => x.email); if (l.length) ytCopy(l.join("\n"), l.length); });
+    on("#ytCsv", "click", ytCsv);
+  }
+
   function view() {
     if (!session) return `<div class="mb-box"><h1 class="mb-h2">Quản trị</h1><p>Đăng nhập bằng tài khoản Google quản trị để tiếp tục.</p><button type="button" class="btn btn-primary btn-lg" id="adLogin">Đăng nhập bằng Google</button></div>`;
     if (!isAdmin) return `<div class="mb-box"><h1 class="mb-h2">Không có quyền</h1><p>Tài khoản <b>${esc(session.user.email)}</b> không phải quản trị viên.</p><button type="button" class="btn btn-ghost" id="adOut">Đăng xuất</button></div>`;
+    if (tab === "yt" && !yt.loaded && !yt.busy) ytLoad();
     if (tab === "growth" && !gr && !grErr && !grBusy) { grBusy = true; grLoad().then(() => { grBusy = false; paint(); }); }
-    const body = { overview: vOverview, docs: vDocs, offer: vOffer, members: vMembers, orders: vOrders, vouchers: vVouchers, lessons: vLessons, partners: vPartners, growth: vGrowth, okx: vOkx, challenge: vChallenge, bk: () => `<div id="adBk" class="bk bk-dark"></div>` }[tab]();
+    const body = { overview: vOverview, docs: vDocs, offer: vOffer, members: vMembers, orders: vOrders, vouchers: vVouchers, lessons: vLessons, partners: vPartners, growth: vGrowth, okx: vOkx, challenge: vChallenge, bk: () => `<div id="adBk" class="bk bk-dark"></div>`, yt: vYt }[tab]();
     const cur = TABS.find(t => t[0] === tab) || TABS[0];
     return `<div class="ad-shell"><aside class="ad-side"><a class="ad-brand" href="account.html"><img src="img/logo-96.webp" alt="" width="22" height="34"><span><b>WISTONE</b><i>Quản trị</i></span></a>
         <nav class="ad-tabs" aria-label="Mục quản trị">${TABS.map(([k, l]) => `<button type="button" class="ad-tab${tab === k ? " on" : ""}" data-tab="${k}" aria-pressed="${tab === k}">${TICON[k] || ""}<span>${esc(l)}</span>${k === "lessons" && lessons ? `<em>${lessons.length}</em>` : ""}${badge(k) ? `<b class="ad-new" aria-label="${badge(k)} việc mới">${badge(k)}</b>` : ""}</button>`).join("")}</nav>
@@ -654,6 +753,8 @@
     on("#lF", "change", e => { lLv = e.target.value; paint(); });
     on("[data-lpub]", "click", e => lToggle(Number(e.currentTarget.dataset.lpub)));
     on("#adChat", "submit", onChat);
+    on("#adVideo", "submit", onVideo);
+    ytBind(on);
     on("[data-lfree]", "click", e => lFree(Number(e.currentTarget.dataset.lfree)));
     on("[data-ldel]", "click", e => lDel(Number(e.currentTarget.dataset.ldel)));
     paWire(on);
@@ -703,7 +804,7 @@
     if (session) {
       const r = await sb.rpc("is_admin"); isAdmin = !!(r && r.data === true);
       if (isAdmin) {
-        const [p, o, of, st, mb, cl, wl, vc, lsn, cfg] = await Promise.all([
+        const [p, o, of, st, mb, cl, wl, vc, lsn, cfg, vcfg] = await Promise.all([
           sb.from("products").select("*").not("id", "in", "(plan-all,plan-forum)").order("sort", { ascending: true }),
           sb.from("orders").select("*").order("created_at", { ascending: false }).limit(200),
           sb.from("offer").select("*").eq("id", 1).maybeSingle(),
@@ -711,10 +812,12 @@
           sb.from("vouchers").select("*").order("created_at", { ascending: false }),
           sb.from("supreme_lessons").select("*").order("level").order("pos").order("id"),
           sb.from("supreme_settings").select("*").eq("key", "chat_url").maybeSingle(),
+          sb.from("supreme_settings").select("*").eq("key", "video_url").maybeSingle(),
         ]);
         try { const pr = await sb.from("profiles").select("display_name").eq("user_id", session.user.id).maybeSingle(); adminName = "WISTONE"; } catch (e) { adminName = ""; }
         await Promise.all([paLoad(), chLoad(), okLoad()]);
         chatUrl = cfg && !cfg.error && cfg.data && cfg.data.value || "";
+        videoUrl = vcfg && !vcfg.error && vcfg.data && vcfg.data.value || "";
         lessons = lsn && !lsn.error && Array.isArray(lsn.data) ? lsn.data : null;
         vouchers = vc && !vc.error && Array.isArray(vc.data) ? vc.data : null;
         products = p.data || []; orders = o.data || []; offer = (of && of.data) || null;
