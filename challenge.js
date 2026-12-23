@@ -151,7 +151,7 @@
     let o = null;
     try { const r = await fetch(URL0 + "/rest/v1/rpc/welcome_offer", { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: "{}" }); o = r.ok ? await r.json() : null; } catch (e) { }
     if (!o || !o.open) return;
-    const amount = cur() === "USD" ? o.usd_amount : o.amount, min = cur() === "USD" ? o.usd_min : o.min_amount;   // chưa chạy SQL v64: không có số USD, không mời
+    const amount = cur() === "USD" ? o.usd_amount : o.amount, min = cur() === "USD" ? o.usd_min : o.min_amount;   // chưa chạy SQL v65: không có số USD, không mời
     if (!(amount > 0)) return;
     welEl = document.createElement("aside"); welEl.className = "wl-card"; welEl.setAttribute("aria-label", T("welK"));
     welEl.innerHTML = `<button type="button" class="wl-x" data-wl="x" aria-label="${esc(T("welLater"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>

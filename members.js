@@ -911,7 +911,8 @@
   const cartKey = () => CART_K + (session ? "_" + String(session.user.id).slice(0, 8) : "");
   const cartOn = () => !!session && lang() === "vi" && payOn();
   function cartRaw() { try { const a = JSON.parse(localStorage.getItem(cartKey()) || "[]"); return Array.isArray(a) ? a.filter(x => x && typeof x.id === "string" && Date.now() - x.t < CART_TTL) : []; } catch (e) { return []; } }
-  function cartSave(a) { try { localStorage.setItem(cartKey(), JSON.stringify(a.slice(0, 20))); } catch (e) { } }
+  function cartSave(a) { try { localStorage.setItem(cartKey(), JSON.stringify(a.slice(0, 20))); } catch (e) { } cartTrack(a); }
+  const cartTrack = a => { if (session && window.WC && WC.track) WC.track.cart(a.slice(0, 20).map(x => x.id)); };
   const inCart = id => cartRaw().some(x => x.id === id);
   function cartList() {
     if (!cartOn()) return [];
@@ -924,7 +925,7 @@
     out.forEach(it => { if (it.kind === "doc" && plOK && (RANK[it.p.min_tier] || 0) <= RANK[pl.id]) it.covered = true; });
     return out;
   }
-  function cartClean() { if (!cartOn() || !products.length) return; const ok = cartList().map(x => x.id), raw = cartRaw(); if (raw.some(x => !ok.includes(x.id))) cartSave(raw.filter(x => ok.includes(x.id))); }
+  function cartClean() { if (!cartOn() || !products.length) return; const ok = cartList().map(x => x.id), raw = cartRaw(); if (raw.some(x => !ok.includes(x.id))) cartSave(raw.filter(x => ok.includes(x.id))); else if (raw.length) cartTrack(raw); }
   function cartFab() {
     let b = $("#mbFab");
     if (!cartOn()) { if (b) b.hidden = true; return; }
@@ -1258,6 +1259,7 @@
   }
   async function openDoc(id) {
     const p = products.find(x => x.id === id); if (!p || !canRead(p)) return;
+    if (window.WC && WC.track) WC.track.doc(id, "premium");
     viewer.hidden = false; document.body.style.overflow = "hidden";
     vTitle.textContent = lang() === "vi" ? p.title_vi : p.title_en;
     vPages.innerHTML = `<p class="acv-msg">${esc(t("loading"))}</p>`;

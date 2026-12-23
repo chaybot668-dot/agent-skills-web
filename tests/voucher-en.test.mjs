@@ -1,4 +1,4 @@
-/* v64: mã giảm giá cho khách tiếng Anh (quà chào mừng USD, mã chung WISTONE38). Dùng Supabase giả. */
+/* v65: mã giảm giá cho khách tiếng Anh (quà chào mừng USD, mã chung WISTONE38). Dùng Supabase giả. */
 import { test } from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs"; import path from "node:path"; import url from "node:url"; import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const ROOT = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), ".."), MOCK = fs.readFileSync(path.join(ROOT, "tests/mock-supabase.js"));
@@ -15,7 +15,7 @@ test("khách quốc tế chưa đăng nhập: lời mời $4 cho đơn từ $19"
   const b = await chromium.launch(); const { p, errs } = await open(b, { guest: true, offerPublic: { open: true, amount: 100000, min_amount: 500000, valid_hours: 72, usd_amount: 4, usd_min: 19 } }, "supreme.html", "en");
   await p.waitForSelector(".wl-card"); assert.match(await p.textContent(".wl-card"), /\$4 off orders from \$19/); assert.deepEqual(errs, []); await b.close();
 });
-test("chưa chạy v64: khách tiếng Anh không thấy lời mời", async () => {
+test("chưa chạy v65: khách tiếng Anh không thấy lời mời", async () => {
   const b = await chromium.launch(); const { p } = await open(b, { guest: true, offerPublic: { open: true, amount: 100000, min_amount: 500000, valid_hours: 72 } }, "supreme.html", "en");
   await p.waitForTimeout(10000); assert.equal(await p.locator(".wl-card").count(), 0); await b.close();
 });
