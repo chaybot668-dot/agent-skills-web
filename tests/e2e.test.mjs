@@ -1500,3 +1500,19 @@ test("theo dõi: bỏ vào giỏ thì gửi danh sách giỏ kèm phiên đăng 
     assert.equal(sent.find(x => x[0] === "track_visit")[2], "Bearer tk");
   } finally { await b.close(); }
 });
+
+test("Hồ sơ phân tích: thẻ có giá mốc và nút mở khóa bằng OKX khi cổng mở; cổng đóng hoặc bị từ chối thì không", async () => {
+  const b = await chromium.launch();
+  const doc = { id: "premium-ho-so-phan-tich", title_vi: "Hồ sơ phân tích", title_en: "Analysis files", price_vnd: 739000, price_usd: null, file_path: "premium-ho-so-phan-tich.json", category: "strategy", level: "beginner", pages: null, active: true };
+  const my = { open: true, join_link: "https://okx.com/join/WISTONE", product_id: doc.id, self_claim: true, link: null };
+  const open = m => acPage(b, acDb({ products: [doc], rpc: { academy_default_voucher: DEFV, okx_my: m } }), "account.html");
+  let p = await open(my); await p.waitForSelector(".mb-okx-card");
+  const card = p.locator("#doc-" + doc.id);
+  assert.match(await card.locator(".mb-price").innerText(), /739/); assert.equal(await card.locator(".mb-okx-card a").getAttribute("href"), "#okx");
+  await card.locator(".mb-okx-card a").click(); assert.equal(await p.locator("#okx").count(), 1);
+  if (process.env.SHOT) await card.screenshot({ path: process.env.SHOT });
+  for (const m of [Object.assign({}, my, { open: false }), Object.assign({}, my, { link: { status: "rejected", okx_uid: "1", attempts: 1 } })]) {
+    p = await open(m); await p.waitForSelector("#doc-" + doc.id); assert.equal(await p.locator(".mb-okx-card").count(), 0);
+  }
+  await b.close();
+});

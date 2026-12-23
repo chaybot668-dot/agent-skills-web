@@ -664,9 +664,16 @@
       <div class="mb-card-b"><p class="mb-meta">${esc(catName(p.category))}${lvl ? " · " + esc(lvl) : ""}${p.pages ? " · " + esc(p.pages) + " " + esc(t(web ? "lessons" : "pages")) : ""}${web ? " · " + esc(t("webDoc")) : ""}</p>${p.min_tier ? `<p class="mb-rank-chip mb-only" data-t="${esc(p.min_tier)}">${gem(p.min_tier, 14)}<span>${esc(t("only_" + p.min_tier))}</span></p>` : ""}
         <h3>${esc(title)}</h3>${desc ? `<p class="mb-desc">${esc(desc)}</p>` : ""}
         ${has && own && own.expires_at ? `<p class="mb-meta">${esc(t("until"))} ${esc(fmtDate(own.expires_at))}</p>` : ""}
+        ${has ? "" : okxCardHtml(p)}
         <div class="mb-card-a">${has || tl ? "" : `<span class="mb-price">${esc(money(p.price_vnd, p.price_usd))}</span>`}${action}${cartOn() && !has && !p.sample && p.price_vnd > 0 ? (inCart("prod:" + p.id) ? `<button type="button" class="mb-cart-add is-in" data-cartopen>${esc(t("cartIn"))}</button>` : `<button type="button" class="mb-cart-add" data-cart="prod:${esc(p.id)}">${esc(t("cartAdd"))}</button>`) : ""}</div>
         ${has || p.sample || tl ? "" : `<p class="mb-nr">${esc(t("nr"))}</p>`}
         ${has || tl ? "" : `<a class="mb-xsell" href="#mbPlans">${esc(t("xsell"))} <b>${esc(fprice())}</b> <small>(${esc(fday())})</small></a>`}</div></article>`;
+  }
+  function okxCardHtml(p) {   // thẻ tài liệu gắn với cổng OKX: giữ giá làm mốc, thêm lối mở miễn phí bằng đăng ký OKX (dẫn xuống khối #okx)
+    if (!okx || !okx.open || okx.product_id !== p.id) return "";
+    const st = okx.link && okx.link.status;
+    if (st === "rejected") return "";
+    return `<div class="mb-okx-card"><p>${esc(t(st === "review" ? "okWaitT" : "okCardT"))}</p><a class="btn btn-primary" href="#okx">${esc(t(st === "review" ? "okCardView" : "okCardB"))}</a></div>`;
   }
   function filtered() {
     const q = norm(fQ);
@@ -699,6 +706,8 @@
     const list = products.filter(p => PF_COVER[p.id] && p.id !== "premium-okx"); if (!list.length) return "";
     return `<section class="mb-sec mb-pfs" id="premium-files" aria-labelledby="mbPfT"><p class="eyebrow">Premium Files</p><h2 class="mb-h2" id="mbPfT">${esc(t("pfT"))}</h2><p class="mb-lead2">${esc(t("pfD"))}</p><div class="mb-grid mb-pf-grid">${list.map(cardHtml).join("")}</div></section>`;
   }
+  Object.assign(T.vi, { okCardT: "Mở miễn phí khi bạn đăng ký OKX qua WISTONE", okCardB: "Mở khóa bằng OKX", okCardView: "Xem trạng thái" });
+  Object.assign(T.en, { okCardT: "Free to unlock when you sign up to OKX via WISTONE", okCardB: "Unlock with OKX", okCardView: "View status" });
   const OKX_ERR = { bad_uid: "okBad", closed: "okClosed", too_fast: "okFast", not_configured: "okSys", okx_error: "okSys", okx_unreachable: "okSys", server: "okSys", save_failed: "okSys", not_signed_in: "okSys" };
   function okxBlock() {   // cổng OKX: đăng ký OKX qua link WISTONE + KYC2, xác minh UID bằng máy chủ rồi mở tài liệu gắn với cổng (product_id trong okx_settings, hiện là Hồ sơ phân tích)
     if (!okx || !okx.open) return "";
