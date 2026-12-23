@@ -40,7 +40,7 @@
     err: "Could not create the code, please try again shortly.",
     cdK: "Code expires in", warnT: "Expiring soon, use it early", hotT: "Expires within 24 hours", endAt: "Valid until {d}", units: "days|hrs|min|sec", dd: "{n}d",
     dockK: "Your voucher", dockUse: "Use now", dockMin: "Minimize", dockOpen: "Open voucher {a}, {t}", hint: "Your code is valid for", chipL: "left",
-    welK: "", welH: "", welD: "", welGo: "", welLater: "", welGot: "", welGotD: "", wmK: "", wmHi: "", wmHi0: "", wmFresh: "", wmBack: "", wmFor: "", wmCd: "", wmGo: "", wmD: "",
+    welK: "Welcome gift", welH: "{a} off orders from {m}", welD: "Create a free account to get it. Single use, valid for {h} hours after you receive it.", welGo: "Create account", welLater: "Later", welGot: "You received a {a} voucher", welGotD: "Use it before {t}.", wmK: "Welcome gift", wmHi: "Welcome to WISTONE CAPITAL, {n}", wmHi0: "Welcome to WISTONE CAPITAL", wmFresh: "We just added a voucher to your account. Use it before the timer runs out.", wmBack: "Your voucher is still valid. Use it before the timer runs out.", wmFor: "on orders from {m}", wmCd: "Voucher expires in", wmGo: "Use my voucher", wmD: "d",
   };
   const T = k => (lang() === "vi" ? VI : EN)[k] || VI[k] || k;
   const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => (o[k] != null ? o[k] : ""));
@@ -100,15 +100,16 @@
     try { const o = session(), u = (o && o.user) || {}, m = u.user_metadata || {}, n = m.full_name || m.name || (u.email ? String(u.email).split("@")[0] : ""); return String(n).trim().split(/\s+/).slice(-2).join(" ").slice(0, 28); } catch (e) { return ""; }
   }
   async function welcomeUser() {
-    if (lang() !== "vi" || state !== "user" || !me) return;
-    const have = () => (me.rewards || []).find(r => r.tier === 3 && !r.used && new Date(r.expires_at).getTime() > Date.now());
+    if (state !== "user" || !me) return;
+    const have = () => myRewards().find(r => r.tier === 3 && !r.used && new Date(r.expires_at).getTime() > Date.now());
     /* Lưu dự phòng mã chào mừng trên máy này (theo tài khoản) để mã không bị mất khi mạng lỗi hoặc tải chậm; máy chủ vẫn quyết định mã còn dùng được hay không */
-    const keep = async g => { try { if (!g || !g.code) return; const sb = await client(), { data } = await sb.auth.getSession(), uid = data && data.session && data.session.user && data.session.user.id; if (!uid) return; const all = JSON.parse(ls.get("wc_wel_bk") || "{}"); all[uid] = { code: g.code, amount: g.amount, min_amount: g.min_amount, expires_at: g.expires_at }; ls.set("wc_wel_bk", JSON.stringify(all)); } catch (e) { } };
-    if (!(me.rewards || []).some(r => r.tier === 3)) {
-      if (ss.get("wc_wel_try")) return;
-      ss.set("wc_wel_try", "1");
+    const keep = async g => { try { if (!g || !g.code || cur() !== "VND") return; const sb = await client(), { data } = await sb.auth.getSession(), uid = data && data.session && data.session.user && data.session.user.id; if (!uid) return; const all = JSON.parse(ls.get("wc_wel_bk") || "{}"); all[uid] = { code: g.code, amount: g.amount, min_amount: g.min_amount, expires_at: g.expires_at }; ls.set("wc_wel_bk", JSON.stringify(all)); } catch (e) { } };
+    if (!myRewards().some(r => r.tier === 3)) {
+      const tried = "wc_wel_try" + (cur() === "USD" ? "_usd" : "");
+      if (ss.get(tried)) return;
+      ss.set(tried, "1");
       try {
-        const sb = await client(), r = await sb.rpc("welcome_claim");
+        const sb = await client(), r = await sb.rpc("welcome_claim", cur() === "USD" ? { p_currency: "USD" } : undefined);
         if (r && !r.error && r.data && r.data.ok && !r.data.again) { await doRefresh(); const g = have() || { code: r.data.code, amount: r.data.amount, min_amount: r.data.min_amount, expires_at: r.data.expires_at }; keep(g); if (g.code && new Date(g.expires_at).getTime() > Date.now()) welcomeModal(g, true); }
       } catch (e) { /* chưa chạy SQL v41: bỏ qua */ }
       return;
@@ -131,7 +132,7 @@
       <span class="wl-i">${GIFT}</span><span class="wl-k">${esc(T("wmK"))}</span>
       <h2>${esc(fill(T(nm ? "wmHi" : "wmHi0"), { n: nm }))}</h2>
       <p class="wlm-p">${esc(fresh ? T("wmFresh") : T("wmBack"))}</p>
-      <div class="wlm-v"><b>${esc(kAmt(r.amount))}</b><span>${esc(fill(T("wmFor"), { m: vnd(r.min_amount) }))}</span></div>
+      <div class="wlm-v"><b>${esc(kAmt(r.amount))}</b><span>${esc(fill(T("wmFor"), { m: money(r.min_amount) }))}</span></div>
       <div class="wlm-cd" data-wm-cd="${end}"><small>${esc(T("wmCd"))}</small><span class="wlm-t">--:--:--</span><small>${esc(fill(T("endAt"), { d: fmtEnd(end) }))}</small></div>
       <div class="wl-a"><a class="btn btn-primary" data-wm="go" href="${esc(go)}">${esc(T("wmGo"))}</a><button type="button" class="wl-l" data-wm="x">${esc(T("welLater"))}</button></div></div>`;
     document.body.appendChild(welM);
@@ -145,14 +146,16 @@
   }
   let welEl = null;
   async function welcomeGuest() {
-    if (lang() !== "vi" || session() || welEl || document.querySelector(".jy.on, .py-ov.is-in, .libr:not([hidden]), .acv:not([hidden])")) return;
+    if (session() || welEl || document.querySelector(".jy.on, .py-ov.is-in, .libr:not([hidden]), .acv:not([hidden])")) return;
     try { if (Date.now() - Number(ls.get(WELK) || 0) < WELD) return; } catch (e) { }
     let o = null;
     try { const r = await fetch(URL0 + "/rest/v1/rpc/welcome_offer", { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: "{}" }); o = r.ok ? await r.json() : null; } catch (e) { }
-    if (!o || !o.open || !(o.amount > 0)) return;
+    if (!o || !o.open) return;
+    const amount = cur() === "USD" ? o.usd_amount : o.amount, min = cur() === "USD" ? o.usd_min : o.min_amount;   // chưa chạy SQL v65: không có số USD, không mời
+    if (!(amount > 0)) return;
     welEl = document.createElement("aside"); welEl.className = "wl-card"; welEl.setAttribute("aria-label", T("welK"));
     welEl.innerHTML = `<button type="button" class="wl-x" data-wl="x" aria-label="${esc(T("welLater"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      <span class="wl-i">${GIFT}</span><div class="wl-b"><span class="wl-k">${esc(T("welK"))}</span><b>${esc(fill(T("welH"), { a: kAmt(o.amount), m: vnd(o.min_amount) }))}</b><small>${esc(fill(T("welD"), { h: o.valid_hours }))}</small>
+      <span class="wl-i">${GIFT}</span><div class="wl-b"><span class="wl-k">${esc(T("welK"))}</span><b>${esc(fill(T("welH"), { a: kAmt(amount), m: money(min) }))}</b><small>${esc(fill(T("welD"), { h: o.valid_hours }))}</small>
       <div class="wl-a"><a class="btn btn-primary btn-sm" href="${esc(signUrl())}">${esc(T("welGo"))}</a><button type="button" class="wl-l" data-wl="x">${esc(T("welLater"))}</button></div></div>`;
     document.body.appendChild(welEl); requestAnimationFrame(() => requestAnimationFrame(() => welEl && welEl.classList.add("on")));
     welEl.addEventListener("click", e => { if (e.target.closest("[data-wl]")) { ls.set(WELK, String(Date.now())); welEl.classList.remove("on"); const x = welEl; welEl = null; setTimeout(() => x.remove(), 300); } });

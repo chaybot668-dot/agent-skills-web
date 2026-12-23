@@ -354,7 +354,7 @@
   const anyIntl = () => PLANS_EN.some(p => intlUrl(p));
   const enPay = () => ppOn() || anyIntl();
   /* ===== Mã giảm giá USD (thử thách quốc tế): chỉ tiếng Anh + PayPal. Giá sau mã do MÁY CHỦ tính (paypal-pay, action "quote"). ===== */
-  const evc = { code: "", q: {}, busy: false, msg: "", asked: false };
+  const evc = { code: "", q: {}, busy: false, msg: "", asked: false, auto: false };
   const EVC_PLANS = ["m3", "m6", "y1"];
   const evcOk = id => evc.q[id] && evc.q[id].valid ? evc.q[id] : null;
   const evcMin = code => { const d = chData && !chData.none ? chData : null; const r = d && (d.rewards || []).find(x => x.code === code); return r ? Number(r.min_amount) : (d && d.settings ? Number(d.settings.usd_t1_min) : 70) || 70; };
@@ -367,6 +367,9 @@
     if (mode === "guest" || !ppOn() || lang() !== "en" || !session) return "";
     if (!evc.asked) { evc.asked = true; loadCh().then(() => paint()); }
     const own = evcOwn(), applied = EVC_PLANS.some(evcOk);
+    /* "Use my voucher" (?vc=MÃ): mã USD của chính khách thì tự áp */
+    const want = String(new URLSearchParams(location.search).get("vc") || "").toUpperCase();
+    if (!evc.auto && want && chData && !chData.none && (chData.rewards || []).some(x => x.code === want && x.currency === "USD" && !x.used)) { evc.auto = true; setTimeout(() => evcApply(want), 0); }
     const ownHtml = own ? `<p class="mb-evc-own">You earned <b>$${Number(own.amount).toLocaleString("en-US")} off</b> an order of $${Number(own.min_amount).toLocaleString("en-US")} or more. <button type="button" class="mb-evc-use" data-evc-use="${esc(own.code)}">Use my code</button></p>` : "";
     return `<div class="mb-evc" id="mbEvc"><p class="mb-evc-h">Have a discount code?</p>${ownHtml}
       <form class="mb-evc-f" id="mbEvcF" novalidate><label class="sr-only" for="mbEvcI">Discount code</label><input id="mbEvcI" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="Enter code" value="${esc(evc.code)}"${evc.busy ? " disabled" : ""}>
@@ -499,7 +502,7 @@
     /* Bản lưu dự phòng của mã chào mừng trên máy này: nếu máy chủ chưa trả về (lỗi mạng, tải chậm) thì mã vẫn hiện, máy chủ vẫn là nơi quyết định mã còn dùng được hay không */
     try {
       const uid = session && session.user && session.user.id, all = JSON.parse(localStorage.getItem("wc_wel_bk") || "{}");
-      if (d) (d.rewards || []).filter(r => r.tier === 3 && !r.used && new Date(r.expires_at).getTime() > Date.now()).forEach(r => { if (uid) { all[uid] = { code: r.code, amount: r.amount, min_amount: r.min_amount, expires_at: r.expires_at }; localStorage.setItem("wc_wel_bk", JSON.stringify(all)); } });
+      if (d) (d.rewards || []).filter(r => r.tier === 3 && (r.currency || "VND") === "VND" && !r.used && new Date(r.expires_at).getTime() > Date.now()).forEach(r => { if (uid) { all[uid] = { code: r.code, amount: r.amount, min_amount: r.min_amount, expires_at: r.expires_at }; localStorage.setItem("wc_wel_bk", JSON.stringify(all)); } });
       const b = uid && all[uid], known = d && (d.rewards || []).some(r => b && r.code === b.code);
       if (b && !known && new Date(b.expires_at).getTime() > Date.now() && !out.some(x => x.code === b.code)) out.push({ code: b.code, kind: "wel", end: new Date(b.expires_at).getTime(), label: money(b.amount), min: Number(b.min_amount) || 0 });
     } catch (e) { }
