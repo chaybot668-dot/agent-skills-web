@@ -1359,7 +1359,7 @@
     if (window.WC && WC.share) WC.share.scan(body);
     $("#libRBack").textContent = tx(L.back);
     $("#libRClose").setAttribute("aria-label", tx(L.close));
-    if (qz.doc !== openId) { reader.scrollTop = 0; jSeen = false; qReset(); }   // đổi ngôn ngữ thì giữ nguyên bài đang làm
+    if (qz.doc !== openId) { reader.scrollTop = 0; jSeen = false; qReset(); if (window.WC && WC.track) WC.track.doc(openId, "library"); }   // đổi ngôn ngữ thì giữ nguyên bài đang làm
   };
   const open = (id, fromHash) => {
     if (!DOCS.some(d => d.id === id)) return;
@@ -1466,7 +1466,7 @@
   reader.addEventListener("scroll", () => {   // đọc tới 65% tài liệu: ghi nhận trên máy (để gợi ý), KHÔNG tính vào thử thách
     if (jSeen || !openId) return;
     const max = reader.scrollHeight - reader.clientHeight; if (max <= 0 || reader.scrollTop / max < .65) return;
-    jSeen = true; jMark(openId);
+    jSeen = true; jMark(openId); if (window.WC && WC.track) WC.track.doc(openId, "library", true);
   }, { passive: true });
   /* ---------- BÀI KIỂM TRA HIỂU BÀI (cuối mỗi tài liệu) ----------
      Máy chủ bốc đề ngẫu nhiên + xáo phương án mỗi lần, chấm điểm, không trả đáp án. Đúng từ quiz_pass % mới tính hoàn thành. */

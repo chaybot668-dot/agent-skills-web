@@ -1452,3 +1452,51 @@ test("quản trị YouTube: điện thoại 390px không tràn ngang, CSV chặn
   assert.match(await a.locator(".ln-yt-b").innerText(), /tư cách ADMIN/); assert.doesNotMatch(await a.locator(".ln-yt-b").innerText(), /Đã được cấp quyền xem/);
   await b2.close();
 });
+
+test("admin > Người dùng: phễu, lọc, tìm; chưa chạy SQL v64 thì báo rõ; khách vào web được ghi nhận", async () => {
+  const b = await chromium.launch();
+  const now = new Date().toISOString();
+  const users = [
+    { id: "a", email: "mua@x.com", name: "Người Mua", created_at: now, provider: "google", source: "facebook.com", cart: ["m6"], cart_first: now, paid: 1, paid_vnd: 888000, paid_usd: 0, unpaid: 0, docs: 2, docs_done: 1, doc_list: [{ id: "lai-kep", kind: "library", done: true }], quiz_passed: 0, last_seen: now, items_paid: ["m3"] },
+    { id: "b", email: "bogio@x.com", created_at: now, provider: "email", cart: ["sp1"], cart_first: now, paid: 0, unpaid: 1, docs: 0, quiz_passed: 0, last_seen: now },
+    { id: "c", email: "<img src=x onerror=window.__x=1>@x.com", created_at: now, cart: null, paid: 0, unpaid: 0, docs: 0, quiz_passed: 0 },
+  ];
+  const data = { days: 30, tracking_since: now, summary: { visitors: 9, signups: 3, with_cart: 2, cart_not_bought: 1, bought: 1, read: 1, users_total: 12 }, daily: [{ day: "2026-12-23", visitors: 9, signups: 3 }], sources: [{ source: "facebook.com", visitors: 4, signups: 1 }], users };
+  const p = await mockPage(b, { supreme: true, rpc: { is_admin: true, track_admin: data } }, { lang: "vi" });
+  await p.goto("http://site.test/admin.html#users"); await p.waitForSelector("#usList tbody tr");
+  assert.equal(await p.locator("#usList tbody tr").count(), 3);
+  assert.equal(await p.evaluate(() => window.__x), undefined);
+  await p.selectOption("#usSeg", "cart"); assert.equal(await p.locator("#usList tbody tr").count(), 1);
+  await p.selectOption("#usSeg", "all"); await p.fill("#usQ", "nguoi mua"); assert.equal(await p.locator("#usList tbody tr").count(), 1);
+  await p.selectOption("#usDays", "7"); await p.waitForFunction(() => window.__rpc.some(r => r[0] === "track_admin" && r[1].p_days === 7));
+  const q = await mockPage(b, { supreme: true, rpc: { is_admin: true }, rpcMissing: ["track_admin"] }, { lang: "vi" });
+  await q.goto("http://site.test/admin.html#users"); await q.waitForSelector("text=schema-v64");
+  const g = await mockPage(b, { guest: true }, { lang: "vi" });
+  const sent = [];
+  await g.route("**/rest/v1/rpc/track_*", r => { sent.push([r.request().url().split("/").pop(), r.request().postDataJSON()]); r.fulfill({ body: "null", contentType: "application/json" }); });
+  await g.addInitScript(() => { window.__wcTrackTest = true; });
+  await g.goto("http://site.test/library.html?utm_source=zalo#doc-lai-kep");
+  await g.waitForFunction(() => !document.querySelector("#libReader, .lib-reader")?.hidden);
+  await g.waitForTimeout(500);
+  const v = sent.find(x => x[0] === "track_visit"), d = sent.find(x => x[0] === "track_doc");
+  assert.equal(v[1].p_source, "zalo"); assert.match(v[1].p_vid, /^[a-f0-9]{24}$/);
+  assert.equal(d[1].p_doc, "lai-kep"); assert.equal(d[1].p_vid, v[1].p_vid);
+  await b.close();
+});
+
+test("theo dõi: bỏ vào giỏ thì gửi danh sách giỏ kèm phiên đăng nhập", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await mockPage(b, cartDb(), { lang: "vi" });
+    const sent = [];
+    await p.route("**/rest/v1/rpc/track_*", r => { sent.push([r.request().url().split("/").pop(), r.request().postDataJSON(), r.request().headers().authorization]); r.fulfill({ body: "null", contentType: "application/json" }); });
+    await p.addInitScript(() => { window.__wcTrackTest = true; localStorage.setItem("sb-qgmobyxanpfoclgpfwvm-auth-token", JSON.stringify({ access_token: "tk", user: { id: "u1" } })); });
+    await p.goto("http://site.test/account.html");
+    await p.waitForSelector("#mbCartB");
+    await p.locator('[data-cart="prod:doc-a"]').click();
+    await p.waitForTimeout(300);
+    const c = sent.filter(x => x[0] === "track_cart").pop();
+    assert.deepEqual(c[1].p_items, ["prod:doc-a"]); assert.equal(c[2], "Bearer tk");
+    assert.equal(sent.find(x => x[0] === "track_visit")[2], "Bearer tk");
+  } finally { await b.close(); }
+});
