@@ -142,14 +142,23 @@
   };
   W.own.mark();
 
+  /* ---------- GIỎ HÀNG DÙNG CHUNG ----------
+     members.js ghi bản sao giỏ (giỏ gốc nằm trong localStorage của từng tên miền) để khu học hiển thị. */
+  const CARTM = "wc_cartm";
+  W.cartm = {
+    get() { try { const v = prod ? ck(CARTM) : ls.get(CARTM); return v ? JSON.parse(decodeURIComponent(v)) : null; } catch (e) { return null; } },
+    set(o) { if (!o) { W.cartm.clear(); return; } const v = encodeURIComponent(JSON.stringify(o)); if (prod) setCk(CARTM, v, 30); else ls.set(CARTM, v); },
+    clear() { if (prod) delCk(CARTM); ls.del(CARTM); },
+  };
+
   /* ---------- ĐĂNG XUẤT DÙNG CHUNG ----------
      1) thu hồi phiên ở máy chủ (scope global: mọi thiết bị dùng refresh token này); lỗi mạng thì vẫn xoá phiên cục bộ
      2) xoá token đăng nhập (cookie chung + localStorage), bộ nhớ gói, cờ hạng, sessionStorage
      3) chuyển về trang chủ công khai đúng ngôn ngữ bằng location.replace (nút Back không trả lại trang thành viên) */
   W.logout = async function (sb) {
     try { if (sb) { const r = await sb.auth.signOut({ scope: "global" }); if (r && r.error) await sb.auth.signOut({ scope: "local" }); } } catch (e) { try { await sb.auth.signOut({ scope: "local" }); } catch (e2) { } }
-    try { Object.keys(localStorage).forEach(k => { if (/^sb-.+-auth-token/.test(k) || /^(wc_tier|wc_fm_unread|wc_own|wc_pt|wc_pt_code|wc_share_pt)$/.test(k)) localStorage.removeItem(k); }); } catch (e) { }
-    try { (document.cookie || "").split("; ").forEach(c => { const n = c.split("=")[0]; if (/^wcs/.test(n) || n === "wc_own") { delCkAny(n); } }); if (prod) setCk("wclo", "1", 400); } catch (e) { }
+    try { Object.keys(localStorage).forEach(k => { if (/^sb-.+-auth-token/.test(k) || /^(wc_tier|wc_fm_unread|wc_own|wc_pt|wc_pt_code|wc_share_pt|wc_cartm)$/.test(k)) localStorage.removeItem(k); }); } catch (e) { }
+    try { (document.cookie || "").split("; ").forEach(c => { const n = c.split("=")[0]; if (/^wcs/.test(n) || n === "wc_own" || n === "wc_cartm") { delCkAny(n); } }); if (prod) setCk("wclo", "1", 400); } catch (e) { }
     try { sessionStorage.clear(); } catch (e) { }
     W.own.mark();
     const l = (typeof W.langPref === "function" && W.langPref()) || document.documentElement.lang || "en";
@@ -175,7 +184,7 @@
       ls.del(k);                                           // đã có bản dùng chung, bỏ bản cũ cho gọn
     },
     removeItem(k) { const prev = +(ck(nm(k) + "_n") || 0); for (let i = 0; i < prev; i++) delCk(nm(k) + "_" + i); delCk(nm(k) + "_n"); ls.del(k);
-      if (/-auth-token$/.test(k)) { setCk("wclo", "1", 400); ["wc_tier", "wc_fm_unread"].forEach(ls.del); W.own.clear(); } },
+      if (/-auth-token$/.test(k)) { setCk("wclo", "1", 400); ["wc_tier", "wc_fm_unread"].forEach(ls.del); W.own.clear(); W.cartm.clear(); } },
   } : undefined;
 
   /* ---------- NGÔN NGỮ THEO TÊN MIỀN ----------

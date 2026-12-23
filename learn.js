@@ -116,6 +116,7 @@
     chat: I('<path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'),
     forum: I('<path d="M3 6h12v8H8l-3 3v-3H3zM17 9h4v8h-2v3l-3-3h-4v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'),
   };
+  const THEMEI = '<svg class="th-sun" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="th-moon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>';
   const CROWN = '<svg class="fm-crown" viewBox="0 0 34 26" aria-hidden="true"><path d="M2 8l7 6 8-11 8 11 7-6-3 15H5z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 
   /* ---------- tiện ích dữ liệu ---------- */
@@ -315,7 +316,7 @@
   function sidebar(cur) {
     const it = (href, ic, label, on, extra, attrs) => `<a href="${href}" class="ln-sbi${on ? " is-cur" : ""}" ${on ? 'aria-current="page"' : ""} ${attrs || ""}>${ic}<span>${esc(label)}</span>${extra || ""}</a>`;
     const nm = userName(), mem = ok ? t("sbMem") : t("sbFree");
-    return `<aside class="ln-sb" aria-label="${esc(t("title"))}"><div class="ln-sbb"><img src="img/logo-96.webp" alt="" width="26" height="40"><div><b>WISTONE</b><span>${esc(t("sbBrand"))}</span></div><button type="button" class="ln-sblang" data-act="lang" title="${esc(t("sbLang"))}">${GLOBEI}<span>${lang() === "vi" ? "EN" : "VI"}</span></button></div>
+    return `<aside class="ln-sb" aria-label="${esc(t("title"))}"><div class="ln-sbb"><img src="img/logo-96.webp" alt="" width="26" height="40"><div><b>WISTONE</b><span>${esc(t("sbBrand"))}</span></div><button type="button" class="ln-sblang ln-sbth" data-act="theme" aria-label="${lang() === "vi" ? "Đổi giao diện sáng/tối" : "Toggle light/dark"}" title="${lang() === "vi" ? "Đổi giao diện sáng/tối" : "Toggle light/dark"}">${THEMEI}</button><button type="button" class="ln-sblang" data-act="lang" title="${esc(t("sbLang"))}">${GLOBEI}<span>${lang() === "vi" ? "EN" : "VI"}</span></button></div>
       <nav class="ln-sbn"><div class="ln-sbg">
         ${it("#", HOMEI, t("sbHome"), cur === "learn", "", 'data-tab="learn"')}</div>
         <p class="ln-sbh">${esc(t("sbLearnH"))}</p><div class="ln-sbg">
@@ -403,6 +404,7 @@
     if (fl) flag(fl.dataset.flag, 1);
     const jp = e.target.closest("[data-jump]"); if (jp) { e.preventDefault(); const el = document.getElementById(jp.dataset.jump); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     const sc = e.target.closest("[data-scroll]"); if (sc) { const r = $(".ln-rail", root); if (r) r.scrollBy({ left: Number(sc.dataset.scroll) * Math.max(240, r.clientWidth * .8), behavior: "smooth" }); return; }
+    if (act === "theme") { const b = document.querySelector(".nav [data-theme-toggle]"); if (b) b.click(); return; }   // thanh trên bị ẩn trong lớp học trên máy tính
     if (act === "lang") { const nl = lang() === "vi" ? "en" : "vi"; try { if (typeof I18N !== "undefined") I18N.set(nl, true); } catch (e2) { } const u = window.WC && WC.langSwitch && WC.langSwitch(nl); if (u) location.assign(u); return; }
     if (!member()) {   // người chưa có quyền: bấm nút mở khóa thì bật bảng đăng ký Supreme ngay tại chỗ (trừ khi đang ở trang đăng ký)
       const un = e.target.closest("[data-unlock]");
