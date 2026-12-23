@@ -31,7 +31,7 @@
       ribbon: { sp3: "Giá trị tối ưu: chi phí mỗi năm thấp nhất", spl: "Đẳng cấp cao nhất" }, save: "Tiết kiệm khoảng {p}% mỗi năm so với gói 1 năm", perYear: "khoảng {v} mỗi năm",
       approx: "quy đổi từ {u} theo tỷ giá {r} đ/USD, thanh toán bằng VND", reg: "Mở khóa", renew: "Gia hạn", upTo: "Nâng lên {n}", topTier: "Bạn đang ở hạng cao nhất của Supreme (trọn đời). Không cần gia hạn hay nâng cấp.", pay: "Mở khóa · {p}", renewPay: "Gia hạn · {p}", contact: "Liên hệ để đăng ký", contactD: "Số tiền lớn nên xử lý trực tiếp: bạn liên hệ, chúng tôi hướng dẫn chuyển khoản và mở quyền thủ công.",
       vAsk: "Có mã giảm giá?", vLabel: "Mã giảm giá", vPh: "Nhập mã giảm giá", vApply: "Áp dụng", vRemove: "Bỏ mã", vOk: "Đã áp dụng mã {c}.", vSome: "Đã áp dụng mã {c} cho các gói phù hợp; gói khác giữ nguyên giá.",
-      vInvalid: "Mã không hợp lệ.", vEmpty: "Hãy nhập mã giảm giá.", vExpired: "Mã đã hết hạn.", vExhausted: "Mã đã hết lượt dùng.", vUser: "Bạn đã dùng mã này rồi.", vPlan: "Mã không áp dụng cho gói Supreme này.", vMin: "Đơn chưa đủ điều kiện dùng mã.", vMany: "Nhập sai quá nhiều lần. Hãy thử lại sau 10 phút.", vNet: "Không kiểm tra được mã lúc này. Hãy thử lại.",
+      vInvalid: "Mã không hợp lệ.", vEmpty: "Hãy nhập mã giảm giá.", vExpired: "Mã đã hết hạn.", vExhausted: "Mã đã hết lượt dùng.", vUser: "Bạn đã dùng mã này rồi.", vPlan: "Mã không áp dụng cho gói Supreme này.", vMin: "Đơn chưa đủ điều kiện dùng mã.", vMany: "Nhập sai quá nhiều lần. Hãy thử lại sau 10 phút.", vNet: "Không kiểm tra được mã lúc này. Hãy thử lại.", vPP: "Mã này áp dụng khi trả bằng PayPal.", vPPOnly: "Mã USD chỉ dùng với nút PayPal. Bỏ mã nếu muốn trả bằng VND.",
       stT: "Cùng một mục tiêu, hai con đường", stS: "Tính trên bảng giá hiện tại. Các con số dưới đây chỉ là phép tính từ giá niêm yết, không phải lời hứa lợi nhuận.",
       stGain: "Khi bạn chọn đúng gói ngay từ đầu", stLoss: "Khi bạn chần chừ, hoặc chọn gói ngắn rồi gia hạn mãi",
       stSave3: "Chọn Supreme Elite 3 năm thay vì mua gói 1 năm 3 lần", stSave10: "Chọn Supreme Legacy trọn đời thay vì gia hạn gói 1 năm liên tục trong 10 năm", stSave9: "Chọn Supreme Legacy thay vì gia hạn gói 3 năm 4 lần (12 năm)", stSaveU: "tiết kiệm",
@@ -68,7 +68,7 @@
       ribbon: { sp3: "Optimal value: lowest yearly cost", spl: "Highest tier" }, save: "Save about {p}% per year vs the 1-year plan", perYear: "about {v} per year",
       approx: "converted from {u} at {r} VND/USD, paid in VND", reg: "Unlock", renew: "Renew", upTo: "Upgrade to {n}", topTier: "You hold the highest Supreme tier (lifetime). Nothing to renew or upgrade.", pay: "Unlock · {p}", renewPay: "Renew · {p}", contact: "Contact us to join", contactD: "Because of the large amount we handle this directly: contact us and we will guide the transfer and open access manually.",
       vAsk: "Have a discount code?", vLabel: "Discount code", vPh: "Enter discount code", vApply: "Apply", vRemove: "Remove", vOk: "Code {c} applied.", vSome: "Code {c} applied to eligible plans; other plans keep their price.",
-      vInvalid: "Invalid code.", vEmpty: "Please enter a code.", vExpired: "This code has expired.", vExhausted: "This code has no uses left.", vUser: "You have already used this code.", vPlan: "This code does not apply to this Supreme plan.", vMin: "This order does not qualify for the code.", vMany: "Too many wrong attempts. Try again in 10 minutes.", vNet: "Could not check the code right now. Please retry.",
+      vInvalid: "Invalid code.", vEmpty: "Please enter a code.", vExpired: "This code has expired.", vExhausted: "This code has no uses left.", vUser: "You have already used this code.", vPlan: "This code does not apply to this Supreme plan.", vMin: "This order does not qualify for the code.", vMany: "Too many wrong attempts. Try again in 10 minutes.", vNet: "Could not check the code right now. Please retry.", vPP: "It applies when you pay with PayPal.", vPPOnly: "This code works with the PayPal button only. Remove it to pay in VND.",
       stT: "Same goal, two paths", stS: "Based on the current price list. Every figure below is arithmetic on the prices above, not a promise of returns.",
       stGain: "When you pick the right plan from the start", stLoss: "When you wait, or pick a short plan and keep renewing",
       stSave3: "Choose Supreme Elite (3 years) instead of buying the 1-year plan 3 times", stSave10: "Choose Supreme Legacy instead of renewing the 1-year plan for 10 years", stSave9: "Choose Supreme Legacy instead of renewing the 3-year plan 4 times (12 years)", stSaveU: "saved",
@@ -101,7 +101,7 @@
 
   /* ---------- trạng thái ---------- */
   let ctx = null, host = null, offer = null, offerState = "idle", mine = undefined, shown = {}, ack = false, busy = "", err = "", banner = "";
-  const vch = { text: "", applied: "", quote: null, msg: "", kind: "", busy: false };
+  const vch = { text: "", applied: "", quote: null, usd: null, msg: "", kind: "", busy: false };   // usd: giá PayPal sau mã USD (chỉ tiếng Anh)
   let cq = null, acad = null, acadState = "idle", acadOffer = null;   // cq: báo giá có bù trừ Academy (máy chủ tính); acadOffer: giá Academy để ghi giá trị quà tặng
   const seen = new Set();
   const rvA = (k, d) => `data-rv="${k}" style="--d:${d || 0}ms"`;
@@ -150,16 +150,31 @@
 
   /* ---------- mã giảm giá ---------- */
   const normCode = s => String(s || "").toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 32);
-  function clearV(msg, kind) { vch.applied = ""; vch.quote = null; vch.msg = msg || ""; vch.kind = msg ? (kind || "bad") : ""; }
+  function clearV(msg, kind) { vch.applied = ""; vch.quote = null; vch.usd = null; vch.msg = msg || ""; vch.kind = msg ? (kind || "bad") : ""; }
   async function applyV(raw) {
     const code = normCode(raw); vch.text = code;
     if (!code) { clearV(t("vEmpty")); render(); return; }
     vch.busy = true; render();
+    /* Khách tiếng Anh: thử mã USD qua PayPal trước (hỏi 1 gói; mã VND bị trả "invalid" thì đi tiếp đường VND như cũ). Mã THUONG... là mã VND, giữ đường VND. */
+    if (lang() !== "vi" && ppOn && !/^THUONG/.test(code)) {
+      try {
+        const ask = async id => { const { data, error } = await sbOf().functions.invoke("paypal-pay", { body: { action: "quote", item: id, voucher: code } }); return error || !data ? null : data; };
+        const first = await ask("sp1");
+        if (first && (first.valid === true || (first.valid === false && first.reason !== "invalid"))) {
+          const all = { sp1: first, sp3: await ask("sp3"), spl: await ask("spl") }, ok = {};
+          Object.keys(all).forEach(id => { if (all[id] && all[id].valid === true) ok[id] = Number(all[id].total); });
+          const n = Object.keys(ok).length;
+          if (!n) clearV(t(REASON[first.reason] || "vInvalid"));
+          else { vch.applied = code; vch.quote = null; vch.usd = ok; vch.kind = "ok"; vch.msg = fill(t(n < 3 ? "vSome" : "vOk"), { c: code }) + " " + t("vPP"); }
+          vch.busy = false; render(); return;
+        }
+      } catch (e) { /* không hỏi được PayPal: dùng đường VND */ }
+    }
     try {
       const { data, error } = await sbOf().functions.invoke("create-payment", { body: { quote: true, items: ["sp1", "sp3", "spl"], voucher: code } });
       if (error || !data || !data.quote) throw new Error("net");
       if (!data.valid) clearV(t(REASON[data.reason] || "vInvalid"));
-      else { const n = Object.values(data.quote).filter(x => x && x.discount > 0).length; vch.applied = code; vch.quote = data.quote; vch.kind = "ok"; vch.msg = fill(t(n < 2 ? "vSome" : "vOk"), { c: code }); if (data.academy) acad = data.academy; }
+      else { const n = Object.values(data.quote).filter(x => x && x.discount > 0).length; vch.usd = null; vch.applied = code; vch.quote = data.quote; vch.kind = "ok"; vch.msg = fill(t(n < 2 ? "vSome" : "vOk"), { c: code }); if (data.academy) acad = data.academy; }
     } catch (e) { clearV(t("vNet")); }
     vch.busy = false; render();
   }
@@ -197,6 +212,7 @@
     if (busy) return; err = "";
     if (!ctx.session) { ctx.login && ctx.login(); return; }
     if (!ack) { err = t("ackNeed"); render(); const a = host && host.querySelector(".sp-ack"); if (a) a.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
+    if (vch.usd) { err = t("vPPOnly"); render(); return; }   // mã USD không dùng cho đơn VND: không để khách trả giá đầy đủ mà tưởng đã giảm
     busy = id; render();
     try { sessionStorage.setItem("wc_after", /learn\.html$/.test(location.pathname) ? "learn.html" : "forum.html"); } catch (e2) { }
     try {
@@ -261,7 +277,7 @@
     const up = id === "sp1" && listOf("sp3") > cur ? `<p class="sp-up"><b>${esc(fill(t("upT"), { d: vnd(listOf("sp3") - cur) }))}</b><span>${esc(t("upD"))}</span></p>` : "";
     const act = `<button type="button" class="btn sp-buy" data-buy="${id}"${busy ? " disabled" : ""}>${esc(busy === id ? t("creating") : own && id === mine.plan ? t("renew") : own && RANK[id] > (RANK[mine.plan] || 0) ? fill(t("upTo"), { n: T[lang()].plan[id].name }) : L.cta)}</button>`;
     const lifeOwn = own && mine && mine.lifetime;
-    const actPP = ppOn && offer && Number(offer["usd_" + id]) > 0 && !lifeOwn ? `<button type="button" class="btn sp-pp" data-pp="${id}"${busy ? " disabled" : ""}>${esc(t("ppBtn"))} · ${esc(usd(offer["usd_" + id]))}</button><p class="sp-ppn">${esc(t("ppNote"))}</p>` : "";
+    const actPP = ppOn && offer && Number(offer["usd_" + id]) > 0 && !lifeOwn ? `<button type="button" class="btn sp-pp" data-pp="${id}"${busy ? " disabled" : ""}>${esc(t("ppBtn"))} · ${esc(usd(vch.usd && vch.usd[id] != null ? vch.usd[id] : offer["usd_" + id]))}</button><p class="sp-ppn">${esc(t("ppNote"))}</p>` : "";
     return `<article class="sp-card is-${tier} ${rvC("c-" + id)}" data-id="${id}" ${rvA("c-" + id, { sp1: 0, sp3: 120, spl: 240 }[id])}><i class="sp-glow" aria-hidden="true"></i>
       <figure class="sp-art"><img src="${IMG[id]}" alt="${esc(L.alt)}" width="760" height="400" decoding="async"><span class="sp-lv">${esc(L.lv)}</span><figcaption>${esc(L.motto)}</figcaption></figure>
       <div class="sp-top"><span class="sp-gem">${GEM[tier]}</span><span class="sp-dur">${esc(P.dur)}</span>${ribbon}</div><h3 class="sp-name">${esc(P.name)}</h3><p class="sp-sub">${esc(P.sub)}</p>${priceHtml}${save}${gift}
