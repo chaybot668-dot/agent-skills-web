@@ -22,7 +22,7 @@
     toastFast: "Đọc chậm lại một chút nhé: tài liệu này chưa được tính.", toastCap: "Hôm nay đã đủ {n} tài liệu. Ngày mai tính tiếp.", view: "Xem thử thách", closed: "Thử thách đang tạm dừng.",
     err: "Chưa nhận được mã, hãy thử lại sau ít phút.",
     cdK: "Mã hết hạn sau", warnT: "Sắp hết hạn, dùng sớm nhé", hotT: "Hết hạn trong 24 giờ tới", endAt: "Hạn cuối {d}", units: "ngày|giờ|phút|giây", dd: "{n} ngày",
-    dockK: "Voucher của bạn", dockUse: "Dùng ngay", dockMin: "Thu nhỏ", dockOpen: "Mở voucher {a}, {t}", hint: "Mã của bạn còn hạn", chipL: "còn",
+    wmMiss: "Hết giờ là mã mất hẳn: bạn mất luôn khoản giảm {a} và không nhận lại được.", rmK_d3: "Đừng để lỡ", rmH_d3: "Voucher {a} của bạn sắp hết hạn", rmD_d3: "Còn chưa đến 3 ngày. Hết hạn là không lấy lại được.", rmK_d1: "24 giờ cuối", rmH_d1: "Hôm nay là cơ hội cuối để giảm {a}", rmD_d1: "Qua giờ này, mã tự mất hiệu lực.", rmK_gone: "Bạn đã bỏ lỡ", rmH_gone: "Voucher {a} đã hết hạn", rmD_gone: "Mã này không khôi phục được. Lần sau có ưu đãi, hãy dùng sớm.", dockK: "Voucher của bạn", dockUse: "Dùng ngay", dockMin: "Thu nhỏ", dockOpen: "Mở voucher {a}, {t}", hint: "Mã của bạn còn hạn", chipL: "còn",
     welK: "Quà chào mừng", welH: "Tặng bạn {a} cho đơn từ {m}", welD: "Tạo tài khoản miễn phí để nhận ngay. Mã dùng 1 lần, có hiệu lực {h} giờ kể từ lúc bạn nhận.", welGo: "Tạo tài khoản nhận quà", welLater: "Để sau", wmK: "Quà chào mừng", wmHi: "Chào mừng {n} đến với WISTONE CAPITAL", wmHi0: "Chào mừng bạn đến với WISTONE CAPITAL", wmFresh: "Chúng tôi vừa tặng bạn một voucher dành riêng cho tài khoản của bạn. Dùng trước khi hết giờ để có mức giá tốt nhất cho khóa học đầu tiên.", wmBack: "Voucher dành riêng cho bạn vẫn còn hiệu lực. Dùng trước khi hết giờ nhé.", wmFor: "cho đơn từ {m}", wmCd: "Voucher hết hạn sau", wmGo: "Dùng voucher ngay", wmD: "ngày", welGot: "Đã tặng bạn voucher {a}", welGotD: "Dùng trước {t}. Mở Voucher của bạn để lấy mã.",
   };
   const EN = {
@@ -39,7 +39,7 @@
     toastFast: "Slow down a little: this one did not count yet.", toastCap: "{n} documents today. More tomorrow.", view: "View challenge", closed: "The challenge is paused.",
     err: "Could not create the code, please try again shortly.",
     cdK: "Code expires in", warnT: "Expiring soon, use it early", hotT: "Expires within 24 hours", endAt: "Valid until {d}", units: "days|hrs|min|sec", dd: "{n}d",
-    dockK: "Your voucher", dockUse: "Use now", dockMin: "Minimize", dockOpen: "Open voucher {a}, {t}", hint: "Your code is valid for", chipL: "left",
+    wmMiss: "When the timer ends the code is gone, and so is your {a} discount.", rmK_d3: "Do not miss it", rmH_d3: "Your {a} voucher is ending soon", rmD_d3: "Less than 3 days left. Expired codes cannot be restored.", rmK_d1: "Last 24 hours", rmH_d1: "Today is your last chance to save {a}", rmD_d1: "After that the code stops working.", rmK_gone: "You missed it", rmH_gone: "Your {a} voucher has expired", rmD_gone: "This code cannot be restored. Next time, use it early.", dockK: "Your voucher", dockUse: "Use now", dockMin: "Minimize", dockOpen: "Open voucher {a}, {t}", hint: "Your code is valid for", chipL: "left",
     welK: "Welcome gift", welH: "{a} off orders from {m}", welD: "Create a free account to get it. Single use, valid for {h} hours after you receive it.", welGo: "Create account", welLater: "Later", welGot: "You received a {a} voucher", welGotD: "Use it before {t}.", wmK: "Welcome gift", wmHi: "Welcome to WISTONE CAPITAL, {n}", wmHi0: "Welcome to WISTONE CAPITAL", wmFresh: "We just added a voucher to your account. Use it before the timer runs out.", wmBack: "Your voucher is still valid. Use it before the timer runs out.", wmFor: "on orders from {m}", wmCd: "Voucher expires in", wmGo: "Use my voucher", wmD: "d",
   };
   const T = k => (lang() === "vi" ? VI : EN)[k] || VI[k] || k;
@@ -88,7 +88,7 @@
       if (r.error) { state = /function|schema cache|does not exist/i.test(r.error.message) ? "off" : "err"; me = null; await loadSettings(); }
       else { me = r.data; settings = Object.assign({}, DEF, me.settings || {}); state = me.login ? "user" : "guest"; }
     } catch (e) { state = "guest"; }
-    paint(); welcomeUser();
+    paint(); welcomeUser().then(remind);
   }
 
 
@@ -120,6 +120,28 @@
     let last = 0; try { last = Number((JSON.parse(ls.get(WELM) || "{}"))[g.code] || 0); } catch (e) { }
     if (Date.now() - last > DAY) welcomeModal(g, false);
   }
+  /* NHẮC HẠN quà chào mừng: chuông (welcome_remind, SQL v66) + hộp nhắc ở mốc 3 ngày, 24 giờ, và khi đã lỡ. Mọi mốc theo hạn thật trên máy chủ; mỗi mốc hiện một lần. */
+  let reminded = false;
+  async function remind() {
+    if (reminded || state !== "user" || !me) return;
+    const r = myRewards().find(x => x.tier === 3 && !x.used); if (!r) return;
+    reminded = true;
+    try { const sb = await client(); await sb.rpc("welcome_remind"); } catch (e) { /* chưa chạy SQL v66 */ }
+    const left = endOf(r) - Date.now(), k = left <= 0 ? "gone" : left <= DAY ? "d1" : left <= 3 * DAY ? "d3" : "";
+    if (!k || left < -7 * DAY) return;
+    const key = "wc_wel_r_" + r.code + "_" + k; if (ls.get(key)) return;
+    const show = () => {
+      if (document.querySelector(".wlm, .py-ov.is-in, .jy.on, .libr:not([hidden]), .acv:not([hidden]), .cd-ov.is-in")) { setTimeout(show, 4000); return; }
+      ls.set(key, "1");
+      const el = document.createElement("aside"); el.className = "wl-card wl-rm is-" + k; el.setAttribute("role", "alert");
+      el.innerHTML = `<button type="button" class="wl-x" data-rm aria-label="${esc(T("welLater"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <span class="wl-i">${k === "gone" ? CLOCK : GIFT}</span><div class="wl-b"><span class="wl-k">${esc(T("rmK_" + k))}</span><b>${esc(fill(T("rmH_" + k), { a: money(r.amount) }))}</b><small>${esc(T("rmD_" + k))}</small>
+        ${k === "gone" ? "" : `<p class="wl-cd"><span data-vc-cd="${endOf(r)}" data-u="t">${esc(short(left))}</span></p><div class="wl-a"><a class="btn btn-primary btn-sm" href="${esc(useUrl(1, r.code))}">${esc(T("wmGo"))}</a></div>`}</div>`;
+      document.body.appendChild(el); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("on")));
+      el.addEventListener("click", e => { if (e.target.closest("[data-rm]")) { el.classList.remove("on"); setTimeout(() => el.remove(), 300); } });
+    };
+    show();
+  }
   let welM = null;
   function welcomeModal(r, fresh) {
     if (welM || ss.get("wc_wel_mod")) return;
@@ -133,6 +155,7 @@
       <h2>${esc(fill(T(nm ? "wmHi" : "wmHi0"), { n: nm }))}</h2>
       <p class="wlm-p">${esc(fresh ? T("wmFresh") : T("wmBack"))}</p>
       <div class="wlm-v"><b>${esc(kAmt(r.amount))}</b><span>${esc(fill(T("wmFor"), { m: money(r.min_amount) }))}</span></div>
+      <ol class="wlm-days" aria-hidden="true">${[1, 2, 3, 4, 5, 6, 7].map(i => `<li class="${i <= Math.ceil((end - Date.now()) / DAY) ? "on" : ""}"></li>`).join("")}</ol><p class="wlm-miss">${esc(fill(T("wmMiss"), { a: money(r.amount) }))}</p>
       <div class="wlm-cd" data-wm-cd="${end}"><small>${esc(T("wmCd"))}</small><span class="wlm-t">--:--:--</span><small>${esc(fill(T("endAt"), { d: fmtEnd(end) }))}</small></div>
       <div class="wl-a"><a class="btn btn-primary" data-wm="go" href="${esc(go)}">${esc(T("wmGo"))}</a><button type="button" class="wl-l" data-wm="x">${esc(T("welLater"))}</button></div></div>`;
     document.body.appendChild(welM);
@@ -173,9 +196,10 @@
   const live = () => (state === "user" ? myRewards() : []).filter(r => !r.used && endOf(r) > Date.now());
   const byCode = c => (state === "user" ? myRewards() : []).find(r => r.code === c);
   const parts = ms => { ms = Math.max(0, ms); return { d: Math.floor(ms / DAY), h: Math.floor(ms % DAY / 36e5), m: Math.floor(ms % 36e5 / 6e4), s: Math.floor(ms % 6e4 / 1e3) }; };
-  const lvl = ms => (ms <= DAY ? "hot" : ms <= 7 * DAY ? "warn" : "calm");
+  const lvl = ms => (ms <= DAY ? "hot" : ms <= 3 * DAY ? "warn" : "calm");
   const lvlK = l => T(l === "hot" ? "hotT" : l === "warn" ? "warnT" : "cdK");
-  const pct = ms => Math.max(2, Math.min(100, ms / ((settings.valid_days || 30) * DAY) * 100));
+  const pct = (ms, days) => Math.max(2, Math.min(100, ms / ((days || settings.valid_days || 30) * DAY) * 100));
+  const spanOf = r => (r && r.tier === 3 ? 7 : 0);   // quà chào mừng: 7 ngày (SQL v66)
   const short = ms => { const p = parts(ms); return (p.d ? fill(T("dd"), { n: p.d }) + " " : "") + p2(p.h) + ":" + p2(p.m) + ":" + p2(p.s); };
   const fmtEnd = ms => new Date(ms).toLocaleString(lang() === "vi" ? "vi-VN" : "en-GB", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric" });
   const kAmt = n => (cur() === "USD" ? "$" + Number(n || 0).toLocaleString("en-US") : n >= 1e6 ? (n / 1e6).toLocaleString("vi-VN", { maximumFractionDigits: 1 }) + "TR" : Math.round(n / 1e3) + "K");
@@ -184,7 +208,7 @@
     return `<div class="vcd is-${l}" data-vc-cd="${end}">
       <div class="vcd-top"><span class="vcd-k" data-vk>${esc(lvlK(l))}</span><span class="vcd-end">${esc(fill(T("endAt"), { d: fmtEnd(end) }))}</span></div>
       <div class="vcd-clock" aria-hidden="true">${["d", "h", "m", "s"].map((k, i) => `<span class="vcd-u"><b data-u="${k}">${k === "d" ? p.d : p2(p[k])}</b><i>${esc(U[i])}</i></span>`).join("")}</div>
-      <div class="vcd-bar" aria-hidden="true"><i style="width:${pct(left)}%"></i></div>
+      <div class="vcd-bar" aria-hidden="true"><i data-days="${spanOf(r)}" style="width:${pct(left, spanOf(r))}%"></i></div>
       <span class="sr-only">${esc(fill(T("endAt"), { d: fmtEnd(end) }))}</span></div>`;
   }
   /* Ô gợi ý trong khung thanh toán: members.js / supreme.js chỉ cần vẽ <span class="vc-hint" data-vc-code="MÃ"></span> */
@@ -221,7 +245,7 @@
       if ((el.dataset.vcCode || el.dataset.chCopy) !== r.code) return false;
       const b = el.getBoundingClientRect(); return b.width > 0 && b.bottom > 0 && b.top < window.innerHeight;
     });
-    const busy = !!document.querySelector(".jy-nudge.on, .ch-toast.on, .libr:not([hidden]), .acv:not([hidden]), .py-ov.is-in, .jy.on, .ln-modal, .pf-modal");
+    const busy = !!document.querySelector(".jy-nudge.on, .ch-toast.on, .wl-rm.on, .libr:not([hidden]), .acv:not([hidden]), .py-ov.is-in, .jy.on, .ln-modal, .pf-modal");
     dockEl.classList.toggle("is-away", seen || busy);
     const bar = document.querySelector(".lp-sticky.is-on"); dockEl.style.setProperty("--vd-b", bar && bar.offsetHeight ? bar.offsetHeight + 12 + "px" : "0px");
   }
@@ -235,7 +259,7 @@
       const p = parts(left), l = lvl(left);
       if (!el.classList.contains("is-" + l)) { el.className = "vcd is-" + l; const k = el.querySelector("[data-vk]"); if (k) k.textContent = lvlK(l); }
       el.querySelectorAll("b[data-u]").forEach(b => { const v = b.dataset.u === "d" ? String(p.d) : p2(p[b.dataset.u]); if (b.textContent !== v) { b.textContent = v; b.classList.remove("tk"); void b.offsetWidth; b.classList.add("tk"); } });
-      const i = el.querySelector(".vcd-bar i"); if (i) i.style.width = pct(left) + "%";
+      const i = el.querySelector(".vcd-bar i"); if (i) i.style.width = pct(left, Number(i.dataset.days)) + "%";
     });
     if (gone) { dockKey = ""; paint(); return; }
     fillHints(); dock();

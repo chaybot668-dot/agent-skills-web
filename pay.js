@@ -38,7 +38,7 @@
       scan: "Quét mã bằng ứng dụng ngân hàng", scanSub: "Mở ứng dụng ngân hàng, chọn quét mã QR rồi xác nhận. Số tiền và nội dung đã được điền sẵn.",
       left: "Mã hết hạn sau", min: "phút", waiting: "Đang chờ bạn thanh toán…", checking: "Đang kiểm tra giao dịch", secure: "Thanh toán an toàn qua payOS. Chúng tôi không lưu thông tin thẻ hay tài khoản của bạn.",
       order: "Đơn hàng", listPrice: "Giá gốc", voucher: "Mã giảm giá", total: "Cần thanh toán", acc: "Chủ tài khoản", accNo: "Số tài khoản", bank: "Ngân hàng", amount: "Số tiền", content: "Nội dung chuyển khoản",
-      copy: "Chép", copied: "Đã chép", planTag: "Gói bạn đã chọn", warnT: "KHÔNG sửa nội dung chuyển khoản", warnD: "Hệ thống nhận dạng đơn hàng và tự mở khóa dựa trên đúng nội dung này. Nếu bạn sửa, xóa hoặc thêm chữ, hệ thống sẽ không nhận ra khoản thanh toán và không mở khóa được. Hãy quét mã QR hoặc bấm Chép rồi dán nguyên văn. Số tiền cũng phải đúng.", open: "Mở trang thanh toán payOS", cancel: "Hủy thanh toán",
+      copy: "Sao chép", copied: "✓ Đã chép", copyAll: "Sao chép toàn bộ thông tin", save: "Bạn tiết kiệm được", planTag: "Gói bạn đã chọn", warnT: "KHÔNG sửa nội dung chuyển khoản", warnD: "Hệ thống nhận dạng đơn hàng và tự mở khóa dựa trên đúng nội dung này. Nếu bạn sửa, xóa hoặc thêm chữ, hệ thống sẽ không nhận ra khoản thanh toán và không mở khóa được. Hãy quét mã QR hoặc bấm Chép rồi dán nguyên văn. Số tiền cũng phải đúng.", open: "Mở trang thanh toán payOS", cancel: "Hủy thanh toán",
       okT: "Thanh toán thành công", okD: "Quyền truy cập của bạn đã được mở. Cảm ơn bạn đã tin tưởng WISTONE CAPITAL.", okBtn: "Vào xem tài liệu",
       exT: "Mã thanh toán đã hết hạn", exD: "Chưa nhận được tiền cho đơn này. Nếu bạn đã chuyển khoản, vui lòng chờ ít phút: hệ thống sẽ tự mở quyền khi nhận được tiền.", exBtn: "Tạo mã mới",
       misT: "Cần kiểm tra thủ công", misD: "Số tiền nhận được không khớp với đơn hàng. Quyền chưa được mở. Vui lòng liên hệ hỗ trợ kèm mã đơn.",
@@ -50,7 +50,7 @@
       scan: "Scan with your banking app", scanSub: "Open your banking app, choose scan QR and confirm. The amount and reference are filled in for you.",
       left: "Code expires in", min: "min", waiting: "Waiting for your payment…", checking: "Checking your transfer", secure: "Secure payment through payOS. We never store your card or account details.",
       order: "Order", listPrice: "List price", voucher: "Voucher", total: "Amount due", acc: "Account name", accNo: "Account number", bank: "Bank", amount: "Amount", content: "Transfer reference",
-      copy: "Copy", copied: "Copied", planTag: "Your selected plan", warnT: "Do NOT change the transfer reference", warnD: "Our system identifies your order and unlocks access from this exact reference. If you edit, delete or add anything, we cannot recognise the payment and access will not unlock. Scan the QR or use Copy and paste it exactly. The amount must match too.", open: "Open the payOS payment page", cancel: "Cancel payment",
+      copy: "Copy", copied: "✓ Copied", copyAll: "Copy all payment details", save: "You save", planTag: "Your selected plan", warnT: "Do NOT change the transfer reference", warnD: "Our system identifies your order and unlocks access from this exact reference. If you edit, delete or add anything, we cannot recognise the payment and access will not unlock. Scan the QR or use Copy and paste it exactly. The amount must match too.", open: "Open the payOS payment page", cancel: "Cancel payment",
       okT: "Payment received", okD: "Your access is now open. Thank you for choosing WISTONE CAPITAL.", okBtn: "Go to my documents",
       exT: "This payment code has expired", exD: "We have not received money for this order. If you already transferred, please wait a few minutes: access opens automatically once we receive it.", exBtn: "Create a new code",
       misT: "Needs a manual check", misD: "The amount received does not match the order. Access has not been opened. Please contact support with your order code.",
@@ -106,9 +106,9 @@
           <p class="py-live" role="status" aria-live="polite"><i class="py-dot" aria-hidden="true"></i><span class="py-live-t">${esc(tx("waiting"))}</span></p>
         </section>
         <section class="py-right" aria-label="${esc(tx("order"))}">
-          <div class="py-sum"><p class="py-tag">${esc(tx("planTag"))}</p><p class="py-item"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".18"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${esc(planName(d.label, lang()))}</span></p>${discount ? `<p class="py-line"><span>${esc(tx("listPrice"))}</span><del>${esc(fmtVnd(d.listAmount))}</del></p><p class="py-line is-off"><span>${esc(tx("voucher"))}${d.voucher ? ` <code>${esc(d.voucher)}</code>` : ""}</span><b>−${esc(fmtVnd(d.discount))}</b></p>` : ""}
+          <div class="py-sum"><p class="py-tag">${esc(tx("planTag"))}</p><p class="py-item"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".18"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${esc(planName(d.label, lang()))}</span></p>${discount ? `<p class="py-line"><span>${esc(tx("listPrice"))}</span><del>${esc(fmtVnd(d.listAmount))}</del></p><p class="py-line is-off"><span>${esc(tx("voucher"))}${d.voucher ? ` <code>${esc(d.voucher)}</code>` : ""}</span><b>−${esc(fmtVnd(d.discount))}</b></p><p class="py-save">✦ ${esc(tx("save"))} <b>${esc(fmtVnd(d.discount))}</b></p>` : ""}
             <p class="py-total"><span>${esc(tx("total"))}</span><b class="mb-num py-num" data-val="${esc(d.amount)}"><span class="mb-num-v" aria-hidden="true">${esc(fmtVnd(d.amount))}</span><span class="sr-only">${esc(fmtVnd(d.amount))}</span></b></p></div>
-          <dl class="py-dl">${rows}</dl><div class="py-warn" role="note"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3l10 18H2L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18.3v.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><div><b>${esc(tx("warnT"))}</b><p>${esc(tx("warnD"))}</p></div></div>
+          <dl class="py-dl">${rows}</dl><button type="button" class="py-copyall" data-copy="${esc([bank, d.accountName, d.accountNumber, d.amount ? tx("amount") + ": " + d.amount : "", d.description ? tx("content") + ": " + d.description : ""].filter(Boolean).join("\n"))}">${esc(tx("copyAll"))}</button><div class="py-warn" role="note"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3l10 18H2L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18.3v.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><div><b>${esc(tx("warnT"))}</b><p>${esc(tx("warnD"))}</p></div></div>
           <div class="py-act"><button type="button" class="py-cancel" data-close>${esc(tx("cancel"))}</button></div>
           <p class="py-secure"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>${esc(tx("secure"))} <span class="py-code">${esc(tx("code"))}: ${esc(code)}</span></p>
         </section>
@@ -132,7 +132,8 @@
         q(".py-done-t").textContent = tx("okT"); q(".py-done-d").textContent = tx("okD"); const b = q(".py-done-b"); b.textContent = opts.okText ? opts.okText(lang) : tx("okBtn");
         q(".py-big").innerHTML = '<svg viewBox="0 0 52 52" width="72" height="72"><circle class="py-ck-c" cx="26" cy="26" r="24" fill="none" stroke-width="3"/><path class="py-ck-p" d="M15 27l8 8 15-17" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
         $$s(".py-steps li", ov).forEach(li => { li.classList.remove("is-now"); li.classList.add("is-done"); });
-        dn.setAttribute("role", "status"); b.focus({ preventScroll: true });
+        dn.setAttribute("role", "status");
+        if (!calm()) dn.insertAdjacentHTML("afterbegin", `<span class="py-confetti" aria-hidden="true">${Array.from({ length: 28 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i % 7) * 90}ms;--h:${[42, 48, 150, 36][i % 4]}"></i>`).join("")}</span>`); b.focus({ preventScroll: true });
         try { opts.onPaid && opts.onPaid(); } catch (e) { }
       } else if (kind === "ex") {
         q(".py-over-ex").hidden = false; q(".py-qr").classList.add("is-expired"); live(tx("late")); q(".py-time").textContent = "00:00";
@@ -185,8 +186,11 @@
     }
     document.addEventListener("keydown", onKey, true);
     ov.addEventListener("click", e => {
-      const c = e.target.closest("[data-copy]");
-      if (c) { copy(c.dataset.copy).then(() => { const o = c.textContent; c.textContent = tx("copied"); c.classList.add("is-ok"); live(tx("copied")); setTimeout(() => { c.textContent = o; c.classList.remove("is-ok"); live(state === "ex" ? tx("late") : tx("waiting")); }, 1600); }); return; }
+      const row = e.target.closest(".py-row");
+      const c = e.target.closest("[data-copy]") || (row && !String(window.getSelection()) && row.querySelector("[data-copy]"));
+      if (c) {
+        if (c.classList.contains("is-ok")) return;
+        const flash = c.closest(".py-row") || c; flash.classList.add("is-flash"); setTimeout(() => flash.classList.remove("is-flash"), 700); copy(c.dataset.copy).then(() => { const o = c.textContent; c.textContent = tx("copied"); c.classList.add("is-ok"); live(tx("copied")); setTimeout(() => { c.textContent = o; c.classList.remove("is-ok"); live(state === "ex" ? tx("late") : tx("waiting")); }, 1600); }); return; }
       if (e.target.closest(".py-retry")) { close("retry"); try { opts.onRetry && opts.onRetry(); } catch (x) { } return; }
       if (e.target.closest(".py-done-b")) { close("paid"); return; }
       if (e.target.closest("[data-close]") || e.target === ov) close();
