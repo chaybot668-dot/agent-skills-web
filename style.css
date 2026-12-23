@@ -3398,3 +3398,36 @@ body:has(.wc-okxfab):has(.mb-fab:not([hidden])) .wc-ptfab{bottom:calc(182px + en
 [data-theme="light"] #ecosystem .card[data-tier="royal"] :is(p,.pil-pts){margin-right:16%}
 @media(min-width:601px){[data-theme="light"] #ecosystem .card[data-tier="gold"] :is(p,.pil-pts),[data-theme="light"] #ecosystem .card[data-tier="royal"] :is(p,.pil-pts){margin-right:22%}}
 @media(hover:hover){[data-theme="light"] #ecosystem .card[data-tier]:hover{border-color:#FFF3CF}}
+
+/* v66 · thanh toán cao cấp + nhắc hạn voucher */
+.py-modal{border-color:rgba(233,199,123,.45);box-shadow:0 30px 90px -20px rgba(0,0,0,.7),0 0 60px -18px rgba(233,199,123,.35)}
+.py-head{position:relative;overflow:hidden;background:linear-gradient(120deg,#14110b,#2a2112 55%,#14110b);color:#fff}
+.py-head::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,226,160,.22) 50%,transparent 65%);transform:translateX(-100%);animation:py-sheen 4.5s ease-in-out infinite;pointer-events:none}
+.py-head .py-brand{color:#e9c77b}.py-head h2{color:#fff}.py-head .py-x{position:relative;z-index:1;color:#fff}
+.py-total{border:1px solid rgba(233,199,123,.55);border-radius:16px;padding:12px 14px;background:linear-gradient(135deg,rgba(233,199,123,.2),rgba(233,199,123,.04));animation:py-glow 2.4s ease-in-out infinite}
+.py-modal .py-total .py-num,.py-modal .py-total .py-num .mb-num-v{font-size:clamp(1.8rem,5vw,2.4rem);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;color:#a87b22}
+[data-theme="dark"] .py-modal .py-total .py-num .mb-num-v{color:#f3d58c}
+.py-save{margin:8px 0;padding:8px 12px;border-radius:12px;background:rgba(63,178,127,.14);border:1px solid rgba(63,178,127,.4);font-weight:600;animation:py-pop .6s .5s both}
+.py-row{cursor:pointer;border-radius:12px;transition:background .25s,transform .2s}
+.py-row:hover{background:rgba(233,199,123,.1)}
+.py-row.is-hot{border:1.5px dashed #e9c77b;background:rgba(233,199,123,.14);padding-inline:10px}
+.py-row.is-flash{background:rgba(63,178,127,.25);transform:scale(1.015)}
+.py-copy{min-height:36px;padding:7px 14px;border-radius:999px;border:0;background:linear-gradient(135deg,#f3dca0,#c99a45);color:#1a1305;font-weight:700;white-space:nowrap}
+.py-copy.is-ok{background:#3fb27f;color:#fff;animation:py-pop .35s both}
+.py-copyall{width:100%;min-height:46px;margin:12px 0;border-radius:14px;border:1.5px solid #c99a45;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.py-copyall:hover{background:rgba(233,199,123,.14)}.py-copyall.is-ok{background:#3fb27f;border-color:#3fb27f;color:#fff}
+.py-qr-f{box-shadow:0 0 0 2px rgba(233,199,123,.7),0 0 38px -6px rgba(233,199,123,.55);border-radius:16px}
+.py-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.py-confetti i{position:absolute;top:-12px;left:var(--x);width:8px;height:14px;background:hsl(var(--h),75%,58%);animation:py-fall 2.2s var(--d) ease-in forwards}
+@keyframes py-sheen{55%,100%{transform:translateX(100%)}}
+@keyframes py-glow{50%{box-shadow:0 0 28px -4px rgba(233,199,123,.55)}}
+@keyframes py-pop{from{opacity:0;transform:scale(.9)}60%{transform:scale(1.05)}to{opacity:1;transform:none}}
+@keyframes py-fall{to{transform:translateY(520px) rotate(540deg);opacity:0}}
+.wlm-days{display:flex;width:100%;gap:6px;list-style:none;padding:0;margin:12px 0}
+.wlm-days li{flex:1;height:8px;border-radius:9px;background:rgba(127,127,127,.28)}
+.wlm-days li.on{background:linear-gradient(90deg,#f3dca0,#c99a45)}
+.wlm-miss{margin:0 0 10px;font-weight:600;color:#e07a5f}
+.wl-rm .wl-cd{margin:8px 0;font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums;color:#e9c77b}
+.wl-rm.is-d1 .wl-cd{color:#ff8a70;animation:py-pop 1s ease-in-out infinite alternate}
+.wl-rm.is-gone{filter:grayscale(.55)}
+@media (prefers-reduced-motion:reduce){.py-head::after,.py-total,.py-save,.wl-rm .wl-cd{animation:none}}
