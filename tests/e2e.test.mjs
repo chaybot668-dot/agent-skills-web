@@ -1516,3 +1516,26 @@ test("Hồ sơ phân tích: thẻ có giá mốc và nút mở khóa bằng OKX 
   }
   await b.close();
 });
+
+test("Khu học: thấy giỏ chưa thanh toán đã thêm ở trang tài khoản, đổi được sáng/tối, nút thanh toán mở giỏ", async () => {
+  const b = await chromium.launch();
+  try {
+    const p = await mockPage(b, cartDb(), { lang: "vi" });
+    await p.addInitScript(() => localStorage.setItem("sb-qgmobyxanpfoclgpfwvm-auth-token", JSON.stringify({ access_token: "tk", user: { id: "u1" } })));
+    await p.setViewportSize({ width: 1280, height: 850 });
+    await p.goto("http://site.test/account.html");
+    await p.waitForSelector("#mbCartB");
+    await p.locator('[data-cart="prod:doc-a"]').click();
+    await p.goto("http://site.test/learn.html");
+    const fab = p.locator(".lc-fab");
+    await fab.click();
+    assert.equal(await p.locator(".lc-box li").count(), 1);
+    assert.equal(await p.locator(".lc-go").getAttribute("href"), "account.html#cart");
+    const theme = () => p.evaluate(() => document.documentElement.getAttribute("data-theme"));
+    const before = await theme();
+    await p.locator(".ln-sbth").click();
+    await p.waitForFunction(t => document.documentElement.getAttribute("data-theme") !== t, before);
+    await p.locator(".lc-go").click();
+    await p.waitForSelector("#mbCartD:not([hidden]) .mb-cd-i");
+  } finally { await b.close(); }
+});

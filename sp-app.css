@@ -502,3 +502,22 @@ html[data-theme="light"] .sp-cr b,html[data-theme="light"] .sp-cred.is-me b{colo
 .ln-yt-m{min-width:0}.ln-yt-m b{display:block;color:#fff6df;overflow-wrap:anywhere}.ln-yt-m small{color:#b9ad92}
 .ln-yt-go{display:inline-flex;align-items:center;gap:8px;flex:none}.ln-yt-go svg{width:18px;height:18px}
 @media(max-width:560px){.ln-yt-i{flex-direction:column;align-items:stretch}.ln-yt-go{justify-content:center}}
+/* --- nút đổi giao diện trong thanh bên --- */
+.ln-sbth{margin-left:auto;padding:6px 7px}.ln-sbth+.ln-sblang{margin-left:6px}
+.ln-sbth .th-moon,html[data-theme=light] .ln-sbth .th-sun{display:none}
+html[data-theme=light] .ln-sbth .th-moon{display:block}
+/* --- giỏ hàng khu học (learncart.js) --- */
+.lc-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:999px;border:1px solid rgba(233,180,76,.55);background:#14110b;color:#f6d98a;font:700 .85rem/1 inherit;cursor:pointer;box-shadow:0 14px 30px -14px rgba(0,0,0,.7)}
+.lc-fab b{display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#e9b44c;color:#1a1205;font-size:.75rem}
+.lc-box{position:fixed;right:16px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:2147483000;width:min(340px,calc(100vw - 32px));max-height:min(60vh,480px);overflow:auto;padding:18px;border-radius:18px;border:1px solid rgba(233,180,76,.4);background:#100e0a;color:#efe6d6;box-shadow:0 30px 60px -24px rgba(0,0,0,.75)}
+.lc-fab[hidden],.lc-box[hidden]{display:none}
+.lc-box h2{margin:0 0 10px;font-size:1rem;color:inherit}
+.lc-box ul{list-style:none;margin:0;padding:0}
+.lc-box li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(233,180,76,.18);font-size:.88rem}
+.lc-box li small{display:block;opacity:.65;font-size:.72rem}
+.lc-box li b{white-space:nowrap}
+.lc-box p{margin:8px 0;font-size:.85rem;opacity:.8}
+.lc-t{display:flex;justify-content:space-between;padding:12px 0;font-size:.95rem}
+.lc-go{display:block;text-align:center;padding:12px;border-radius:12px;background:linear-gradient(115deg,#fff3cf,#e9b44c 45%,#b9771f);color:#1a1205;font-weight:700;text-decoration:none}
+html[data-theme=light] .lc-fab{background:#fff;color:#7a4f0a;border-color:rgba(160,112,30,.5)}
+html[data-theme=light] .lc-box{background:#fff;color:#1d1710;border-color:rgba(160,112,30,.4)}

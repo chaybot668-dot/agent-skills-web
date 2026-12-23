@@ -5,7 +5,11 @@
   const AUTH = { url: "https://qgmobyxanpfoclgpfwvm.supabase.co", anonKey: "sb_publishable_IWf00NPmxrOtepvJa9GQag_FQOj5-71", bucket: "premium-pdfs", redirectPath: "admin.html" };
   const root = document.getElementById("adRoot");
   if (!root) return;
-  document.documentElement.setAttribute("data-theme", "light"); document.documentElement.style.colorScheme = "light";
+  // Quản trị mặc định nền tối (xanh đêm); nút ở thanh bên đổi sang sáng, nhớ riêng cho trang quản trị.
+  const setTheme = v => { document.documentElement.setAttribute("data-theme", v); document.documentElement.style.colorScheme = v; const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = v === "light" ? "#f2f4f9" : "#0a1020"; };
+  let adTheme = "dark"; try { adTheme = localStorage.getItem("wc_ad_theme") === "light" ? "light" : "dark"; } catch (e) { }
+  setTheme(adTheme);
+  root.addEventListener("click", e => { if (!e.target.closest("[data-adtheme]")) return; adTheme = adTheme === "light" ? "dark" : "light"; setTheme(adTheme); try { localStorage.setItem("wc_ad_theme", adTheme); } catch (x) { } const c = root.querySelector("#adBk"); if (c) c.classList.toggle("bk-dark", adTheme === "dark"); });
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -756,9 +760,9 @@
     if (!isAdmin) return `<div class="mb-box"><h1 class="mb-h2">Không có quyền</h1><p>Tài khoản <b>${esc(session.user.email)}</b> không phải quản trị viên.</p><button type="button" class="btn btn-ghost" id="adOut">Đăng xuất</button></div>`;
     if (tab === "yt" && !yt.loaded && !yt.busy) ytLoad();
     if (tab === "growth" && !gr && !grErr && !grBusy) { grBusy = true; grLoad().then(() => { grBusy = false; paint(); }); }
-    const body = { overview: vOverview, docs: vDocs, offer: vOffer, members: vMembers, orders: vOrders, vouchers: vVouchers, lessons: vLessons, partners: vPartners, growth: vGrowth, users: vUsers, okx: vOkx, challenge: vChallenge, bk: () => `<div id="adBk" class="bk"></div>`, yt: vYt }[tab]();
+    const body = { overview: vOverview, docs: vDocs, offer: vOffer, members: vMembers, orders: vOrders, vouchers: vVouchers, lessons: vLessons, partners: vPartners, growth: vGrowth, users: vUsers, okx: vOkx, challenge: vChallenge, bk: () => `<div id="adBk" class="bk${adTheme === "dark" ? " bk-dark" : ""}"></div>`, yt: vYt }[tab]();
     const cur = TABS.find(t => t[0] === tab) || TABS[0];
-    return `<div class="ad-shell"><aside class="ad-side"><a class="ad-brand" href="account.html" title="Về khu tài khoản" aria-label="WISTONE: về khu tài khoản"><img src="img/logo-96.webp" alt="" width="22" height="34"><span><b>WISTONE</b><i>Quản trị</i><em class="ad-back" style="font-style:normal">← Khu tài khoản</em></span></a>
+    return `<div class="ad-shell"><aside class="ad-side"><div class="ad-head"><a class="ad-brand" href="account.html" title="Về khu tài khoản" aria-label="WISTONE: về khu tài khoản"><img src="img/logo-96.webp" alt="" width="22" height="34"><span><b>WISTONE</b><i>Quản trị</i><em class="ad-back" style="font-style:normal">← Khu tài khoản</em></span></a><button type="button" class="ad-theme" data-adtheme aria-label="Đổi giao diện tối/sáng" title="Đổi giao diện tối/sáng">◐</button></div>
         <nav class="ad-tabs" aria-label="Mục quản trị">${TABS.map(([k, l]) => `${GRP[k] ? `<p class="ad-grp">${GRP[k]}</p>` : ""}<button type="button" class="ad-tab${tab === k ? " on" : ""}" data-tab="${k}" aria-pressed="${tab === k}">${TICON[k] || ""}<span>${esc(l)}</span>${k === "lessons" && lessons ? `<em>${lessons.length}</em>` : ""}${badge(k) ? `<b class="ad-new" aria-label="${badge(k)} việc mới">${badge(k)}</b>` : ""}</button>`).join("")}</nav>
         <div class="ad-me"><span class="ad-av">${esc((session.user.email || "?")[0].toUpperCase())}</span><span class="ad-who">${adminName ? `<b>${esc(adminName)}</b><br>` : ""}${esc(session.user.email)}</span><button type="button" class="ad-out" id="adOut" aria-label="Đăng xuất" title="Đăng xuất">${TICON.out}</button></div>
         <div class="ad-links"><a href="learn.html">Lớp học Supreme</a><a href="forum.html">Diễn đàn</a><a href="account.html">Khu thành viên</a></div></aside>

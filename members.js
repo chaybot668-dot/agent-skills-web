@@ -940,6 +940,13 @@
     if (!cartOn()) { if (b) b.hidden = true; return; }
     if (!b) { b = document.createElement("button"); b.type = "button"; b.id = "mbFab"; b.className = "mb-fab"; b.setAttribute("aria-haspopup", "dialog"); b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a1 1 0 001 .8h8.6a1 1 0 001-.8L19 8H6.2"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="16.5" cy="19" r="1.3"/></svg><span class="mb-cart-n" hidden>0</span>'; b.addEventListener("click", () => openCart()); document.body.appendChild(b); }
     b.setAttribute("aria-label", t("cartFab")); b.hidden = false;
+    cartMirror();
+  }
+  /* Bản sao giỏ (tên + giá đang hiển thị) để khu học ở tên miền khác thấy được. Chỉ để hiển thị; thanh toán vẫn đọc lại giá ở máy chủ. */
+  function cartMirror() {
+    if (!products.length || !window.WC || !WC.cartm) return;
+    const l = cartList().filter(x => !x.covered);
+    WC.cartm.set(l.length ? { u: String(session.user.id).slice(0, 8), n: l.length, s: l.reduce((q, x) => q + x.price, 0), l: l.slice(0, 8).map(x => ({ k: x.kind, n: String(x.name).slice(0, 60), p: x.price })) } : null);
   }
   function cartSync() { cartFab(); const n = cartList().length; $$(".mb-cart-n").forEach(e => { e.textContent = n; e.hidden = !n; }); if (cartOpen) drawCart(); }
   function cartFlash(msg) {
@@ -1248,6 +1255,7 @@
     }
     okx = null; if (session) { try { const r = await sb.rpc("okx_my"); okx = r && !r.error && r.data ? r.data : null; } catch (e) { okx = null; } }
     state = "ready"; cartClean(); paint(); cartSync(); if (session && lang() === "vi") loadCh().then(() => paint());   /* nạp mã đang có để vẽ Voucher của tôi */ setTimeout(cartRemind, 1500);
+    if (!deepDone && location.hash === "#cart" && cartOn()) { deepDone = true; openCart(); }   // nút "Thanh toán" ở khu học
     if (!deepDone && /^#doc-[\w-]+$/.test(location.hash)) {   // liên kết từ trang Academy: account.html#doc-<mã>
       deepDone = true; const el = document.getElementById(location.hash.slice(1));
       if (el) setTimeout(() => { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("is-flash"); setTimeout(() => el.classList.remove("is-flash"), 1800); }, 300);
