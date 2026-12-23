@@ -240,6 +240,54 @@
     };
   })();
 
+  /* ---------- THEO DÕI NGƯỜI DÙNG (SQL v64, xem ở Admin > Người dùng) ----------
+     Ghi: khách mới (mã ngẫu nhiên, không IP), nguồn vào, tài liệu mở/đọc xong, giỏ hàng. Khách chưa đăng nhập bật Do Not Track thì không ghi.
+     Chưa chạy SQL v64 thì các lệnh gọi lỗi âm thầm, web vẫn chạy bình thường. */
+  (function () {
+    const noop = () => { };
+    W.track = { doc: noop, cart: noop };
+    if ((!prod && !window.__wcTrackTest) || /\/(admin|pay-stub|offline)(\.html)?$/.test(location.pathname)) return;
+    const API = "https://qgmobyxanpfoclgpfwvm.supabase.co/rest/v1/rpc/", KEY = "sb_publishable_IWf00NPmxrOtepvJa9GQag_FQOj5-71", TK = "sb-qgmobyxanpfoclgpfwvm-auth-token";
+    const dnt = () => navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true;
+    function auth() {
+      try { const j = JSON.parse((W.authStorage ? W.authStorage.getItem(TK) : localStorage.getItem(TK)) || "null"); if (j && j.access_token && j.user && (!j.expires_at || j.expires_at * 1000 > Date.now() + 5000)) return { t: j.access_token, u: j.user.id }; } catch (e) { }
+      return null;
+    }
+    function vid() {
+      let v = null; try { v = prod ? ck("wc_vid") : localStorage.getItem("wc_vid"); } catch (e) { }
+      if (!v || !/^[a-f0-9]{16,32}$/.test(v)) {
+        v = Array.from(crypto.getRandomValues(new Uint8Array(12)), x => x.toString(16).padStart(2, "0")).join("");
+        if (prod) setCk("wc_vid", v, 400); else ls.set("wc_vid", v);
+      }
+      return v;
+    }
+    function call(fn, body, a) {
+      const h = { "Content-Type": "application/json", apikey: KEY }; if (a) h.Authorization = "Bearer " + a.t;
+      try { fetch(API + fn, { method: "POST", keepalive: true, headers: h, body: JSON.stringify(body) }).catch(noop); } catch (e) { }
+    }
+    function source() {
+      try {
+        const q = new URLSearchParams(location.search).get("utm_source"); if (q) return q.slice(0, 80);
+        const h = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : "";
+        return !h || h === ROOT || h.endsWith("." + ROOT) || h === "accounts.google.com" || h.endsWith(".supabase.co") ? null : h;
+      } catch (e) { return null; }
+    }
+    const src = source();   // lấy ngay: tham số trên địa chỉ có thể bị trang xóa sau đó
+    function visit() {
+      const a = auth(); if (!a && dnt()) return;
+      const who = a ? a.u : "anon"; let was = null; try { was = sessionStorage.getItem("wc_tk"); } catch (e) { }
+      if (was === who || (!a && was)) return;
+      try { sessionStorage.setItem("wc_tk", who); } catch (e) { }
+      call("track_visit", { p_vid: vid(), p_source: src, p_ref: W.refCode ? W.refCode() : null, p_landing: location.pathname.slice(0, 120), p_lang: document.documentElement.lang === "en" ? "en" : "vi", p_device: matchMedia("(max-width: 720px)").matches ? "mobile" : "desktop", p_new_session: !was }, a);
+    }
+    W.track = {
+      doc(id, kind, finished) { const a = auth(); if (!a && dnt()) return; visit(); call("track_doc", { p_vid: vid(), p_doc: id, p_kind: kind, p_finished: !!finished }, a); },
+      cart(items) { const a = auth(); if (!a) return; const s = a.u + ":" + items.join(","); try { if (sessionStorage.getItem("wc_tkc") === s) return; sessionStorage.setItem("wc_tkc", s); } catch (e) { } call("track_cart", { p_items: items }, a); },
+    };
+    const run = () => { visit(); setTimeout(visit, 4000); setTimeout(visit, 15000); };   // đăng nhập Google xong phiên mới được lưu: thử lại để gắn khách với tài khoản
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+  })();
+
   /* ---------- NÚT ĐỐI TÁC NỔI ----------
      Mời mọi người "kiếm thêm thu nhập, trở thành đối tác". Chỉ hiện khi chương trình còn nhận đối tác mới (partner_settings.open).
      Trạng thái của chính người dùng (wc_pt) do trang đối tác ghi lại: đã duyệt thì nút dẫn tới bảng điều khiển, đang chờ thì báo đang chờ. */

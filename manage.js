@@ -17,9 +17,9 @@
   const CATS = [["foundation", "Nền tảng"], ["strategy", "Chiến lược"], ["risk", "Quản trị rủi ro"], ["tools", "Công cụ và mẫu biểu"]];
   const LEVELS = [["beginner", "Cơ bản"], ["intermediate", "Trung cấp"], ["advanced", "Nâng cao"]];
   const catName = v => (CATS.find(c => c[0] === v) || [, v || ""])[1];
-  const TABS = [["overview", "Tổng quan"], ["docs", "Tài liệu"], ["offer", "Giá và khuyến mãi"], ["members", "Khách và quyền"], ["orders", "Đơn hàng"], ["lessons", "Bài học Supreme"], ["vouchers", "Mã giảm giá"], ["partners", "Đối tác"], ["growth", "Tăng trưởng"], ["okx", "Cổng OKX"], ["challenge", "Thử thách tri thức"], ["bk", "Lịch 1:1"], ["yt", "Video YouTube"]];
-  const TICON = { yt: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a3 3 0 013-3h12a3 3 0 013 3v10a3 3 0 01-3 3H6a3 3 0 01-3-3zM10 9l5 3-5 3z"/></svg>`, challenge: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/></svg>`, partners: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.4-1.8M17 20H7m10 0v-2c0-.7-.1-1.3-.4-1.8M7 20H2v-2a3 3 0 015.4-1.8M7 20v-2c0-.7.1-1.3.4-1.8m0 0a5 5 0 019.2 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`, overview: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>`, docs: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg>`, offer: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8zM7.5 7.5h.01"/></svg>`, members: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 10a4 4 0 100-8 4 4 0 000 8zM22 20v-2a4 4 0 00-3-3.9M16 2.1a4 4 0 010 7.8"/></svg>`, orders: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>`, lessons: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7l-7 5 7 5zM1 5h15v14H1z"/></svg>`, vouchers: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>`, out: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>` };
-  const TDESC = { yt: "Danh mục video học nhóm trên YouTube (riêng tư) và đối chiếu danh sách email Sếp đã thêm bên YouTube với thành viên Supreme.", bk: "Lịch đặt buổi 1:1 của thành viên Elite và Legacy. Bấm ô trống để báo bận, bấm buổi đã đặt để gửi liên kết, đánh dấu đã học hoặc báo bận và hoàn buổi.", okx: "Đăng ký OKX qua link của Sếp + KYC2 thì mở tài liệu riêng. Duyệt tay hoặc thu hồi từng khách.", challenge: "Tiến độ học viên, tỉ lệ vượt bài kiểm tra từng tài liệu và cài đặt mốc voucher.", overview: "Doanh thu, đơn hàng và lối tắt các việc hay làm.", docs: "Tải lên, sửa giá, ẩn hiện tài liệu PDF trong kho Academy.", offer: "Giá các gói thành viên và khuyến mãi theo hạn.", members: "Cấp, thu hồi quyền và danh sách chờ.", orders: "Theo dõi đơn payOS và PayPal, tải CSV đối soát.", lessons: "Đăng, sửa, sắp xếp video bài học của lớp Supreme.", vouchers: "Tạo và bật tắt mã giảm giá.", partners: "Duyệt đối tác, rà soát hoa hồng, khấu trừ thuế và chi trả." };
+  const TABS = [["overview", "Tổng quan"], ["docs", "Tài liệu"], ["offer", "Giá và khuyến mãi"], ["members", "Khách và quyền"], ["users", "Người dùng"], ["orders", "Đơn hàng"], ["lessons", "Bài học Supreme"], ["vouchers", "Mã giảm giá"], ["partners", "Đối tác"], ["growth", "Tăng trưởng"], ["okx", "Cổng OKX"], ["challenge", "Thử thách tri thức"], ["bk", "Lịch 1:1"], ["yt", "Video YouTube"]];
+  const TICON = { users: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg>`, yt: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a3 3 0 013-3h12a3 3 0 013 3v10a3 3 0 01-3 3H6a3 3 0 01-3-3zM10 9l5 3-5 3z"/></svg>`, challenge: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/></svg>`, partners: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.4-1.8M17 20H7m10 0v-2c0-.7-.1-1.3-.4-1.8M7 20H2v-2a3 3 0 015.4-1.8M7 20v-2c0-.7.1-1.3.4-1.8m0 0a5 5 0 019.2 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`, overview: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>`, docs: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg>`, offer: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8zM7.5 7.5h.01"/></svg>`, members: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 10a4 4 0 100-8 4 4 0 000 8zM22 20v-2a4 4 0 00-3-3.9M16 2.1a4 4 0 010 7.8"/></svg>`, orders: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>`, lessons: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7l-7 5 7 5zM1 5h15v14H1z"/></svg>`, vouchers: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>`, out: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>` };
+  const TDESC = { users: "Theo dõi hành trình: khách mới vào web, đăng ký tài khoản, bỏ giỏ hàng, mua hàng và đọc tài liệu.", yt: "Danh mục video học nhóm trên YouTube (riêng tư) và đối chiếu danh sách email Sếp đã thêm bên YouTube với thành viên Supreme.", bk: "Lịch đặt buổi 1:1 của thành viên Elite và Legacy. Bấm ô trống để báo bận, bấm buổi đã đặt để gửi liên kết, đánh dấu đã học hoặc báo bận và hoàn buổi.", okx: "Đăng ký OKX qua link của Sếp + KYC2 thì mở tài liệu riêng. Duyệt tay hoặc thu hồi từng khách.", challenge: "Tiến độ học viên, tỉ lệ vượt bài kiểm tra từng tài liệu và cài đặt mốc voucher.", overview: "Doanh thu, đơn hàng và lối tắt các việc hay làm.", docs: "Tải lên, sửa giá, ẩn hiện tài liệu PDF trong kho Academy.", offer: "Giá các gói thành viên và khuyến mãi theo hạn.", members: "Cấp, thu hồi quyền và danh sách chờ.", orders: "Theo dõi đơn payOS và PayPal, tải CSV đối soát.", lessons: "Đăng, sửa, sắp xếp video bài học của lớp Supreme.", vouchers: "Tạo và bật tắt mã giảm giá.", partners: "Duyệt đối tác, rà soát hoa hồng, khấu trừ thuế và chi trả." };
   const STATUS = { PAID: "Đã trả", PENDING: "Chờ trả", CREATE_FAILED: "Tạo đơn lỗi", AMOUNT_MISMATCH: "Lệch tiền" };
 
   if (!window.supabase) { root.innerHTML = `<div class="mb-box"><p>Không tải được thư viện Supabase.</p></div>`; return; }
@@ -249,6 +249,68 @@
       <p class="mb-fine">Đặt hoa hồng riêng ở bảng danh sách phía trên (ô "Hoa hồng riêng"). Chỉ áp dụng cho đơn mới.</p>
       <h4 class="mb-h2">Giao dịch (${cs.length})</h4>${cs.length ? `<div class="ad-tw" tabindex="0" role="region" aria-label="Giao dịch của đối tác"><table class="ad-t"><thead><tr><th>Ngày</th><th>Đối tác</th><th>Đơn</th><th>Khách trả</th><th>Cổng / mã GD</th><th>Đối chiếu</th><th>Tỷ lệ</th><th>Hoa hồng</th><th>Trạng thái</th></tr></thead><tbody>${cs.map(c => paCrow(c)).join("")}</tbody></table></div>` : `<p class="mb-fine">Chưa có giao dịch.</p>`}
       ${ys.length ? `<h4 class="mb-h2">Phiếu chi (${ys.length})</h4><div class="ad-tw" tabindex="0" role="region" aria-label="Phiếu chi của đối tác"><table class="ad-t"><thead><tr><th>Kỳ</th><th>Tổng</th><th>Thuế</th><th>Thực chi</th><th>Trạng thái</th><th>Mã GD</th></tr></thead><tbody>${ys.map(y => `<tr><td>${esc(y.period)}</td><td>${esc(vnd(y.gross))}</td><td>${esc(vnd(y.tax))}</td><td>${esc(vnd(y.net))}</td><td>${esc(PST[y.status] || y.status)}</td><td>${esc(y.transfer_ref || "")}</td></tr>`).join("")}</tbody></table></div>` : ""}</section>`;
+  }
+  /* ---------- NGƯỜI DÙNG: hành trình khách mới -> đăng ký -> giỏ -> mua -> đọc (SQL v64; máy chủ tự kiểm tra quyền admin) ---------- */
+  let us = null, usErr = "", usDays = 30, usSeg = "all", usQ = "", usBusy = false, usMax = 100;
+  async function usLoad() {
+    if (usBusy) return; usBusy = true; const days = usDays;
+    try { const r = await sb.rpc("track_admin", { p_days: days });
+      if (r.error) { us = null; usErr = /PGRST202|Could not find|does not exist|schema cache/i.test((r.error.code || "") + r.error.message) ? "setup" : r.error.message; } else { us = r.data || {}; usErr = ""; }
+    } catch (e) { us = null; usErr = String(e.message || e); }
+    usBusy = false; if (days !== usDays) return usLoad(); paint();
+  }
+  const usHas = u => (u.cart || []).length > 0;
+  const USEG = [["all", "Tất cả", () => true], ["nocart", "Chưa bỏ giỏ, chưa mua", u => !u.cart_first && !u.unpaid && !u.paid], ["cart", "Có giỏ / đơn chờ, chưa mua", u => !u.paid && (usHas(u) || u.unpaid > 0)], ["bought", "Đã mua", u => u.paid > 0], ["noread", "Chưa đọc tài liệu nào", u => !u.docs && !u.quiz_passed], ["read", "Đã đọc tài liệu", u => u.docs > 0 || u.quiz_passed > 0]];
+  const usList = () => { const f = (USEG.find(s => s[0] === usSeg) || USEG[0])[2], q = norm(usQ.trim()); return ((us && us.users) || []).filter(u => f(u) && (!q || norm((u.email || "") + " " + (u.name || "") + " " + (u.source || "") + " " + (u.ref_code || "")).includes(q))); };
+  const usItem = id => { if (/^prod:/.test(id)) id = id.slice(5); const p = products.find(x => x.id === id); return p ? p.title_vi : ({ m3: "Gói 6 tháng", m6: "Gói 3 năm", y1: "Gói trọn đời", sp1: "Supreme 1 năm", sp3: "Supreme 3 năm", spl: "Supreme trọn đời" }[id] || id); };
+  const usVia = p => ({ google: "Google", email: "Email" }[p] || p || "—");
+  const usPaid = u => [u.paid_vnd > 0 ? vnd(u.paid_vnd) : "", u.paid_usd > 0 ? money(u.paid_usd, "USD") : ""].filter(Boolean).join(" + ");
+  function usRows() {
+    const L = usList();
+    if (!L.length) return `<p class="mb-empty">Không có ai khớp bộ lọc trong khoảng thời gian này.</p>`;
+    return `<div class="ad-tw" tabindex="0" role="region" aria-label="Danh sách người dùng"><table class="ad-t"><thead><tr><th>Tài khoản</th><th>Đăng ký</th><th>Đến từ</th><th>Giỏ hàng</th><th>Đã mua</th><th>Tài liệu đã đọc</th><th>Hoạt động cuối</th></tr></thead><tbody>${L.slice(0, usMax).map(u => `<tr>
+      <td><b>${esc(u.email || "—")}</b>${u.name ? `<br><small>${esc(u.name)}</small>` : ""}</td>
+      <td>${esc(dt(u.created_at))}<br><small>qua ${esc(usVia(u.provider))}</small></td>
+      <td>${esc(u.source || (u.first_visit ? "trực tiếp" : "chưa rõ"))}${u.ref_code ? `<br><small>mã giới thiệu ${esc(u.ref_code)}</small>` : ""}${u.device ? `<br><small>${u.device === "mobile" ? "điện thoại" : "máy tính"}</small>` : ""}</td>
+      <td>${usHas(u) ? u.cart.map(i => esc(usItem(i))).join("<br>") : u.cart_first ? "<small>từng có giỏ, giờ trống</small>" : "<small>chưa</small>"}${u.unpaid > 0 ? `<br><small>${+u.unpaid} đơn chưa trả</small>` : ""}</td>
+      <td>${u.paid > 0 ? `<b>${esc(usPaid(u) || u.paid + " đơn")}</b><br><small>${+u.paid} đơn${u.items_paid ? ": " + u.items_paid.map(i => esc(usItem(i))).join(", ") : ""}</small>` : "<small>chưa</small>"}</td>
+      <td>${u.docs > 0 ? `<details><summary><b>${+u.docs}</b> tài liệu (${+u.docs_done} đọc gần hết)</summary>${(u.doc_list || []).map(x => `<small>${esc(x.kind === "premium" ? usItem(x.id) + " (trả phí)" : x.id)}${x.done ? " ✓" : ""}</small>`).join("<br>")}</details>` : "<small>0</small>"}${u.quiz_passed > 0 ? `<br><small>qua ${+u.quiz_passed} bài kiểm tra</small>` : ""}</td>
+      <td>${esc(dt(u.last_seen))}</td></tr>`).join("")}</tbody></table></div>${L.length > usMax ? `<button type="button" class="btn btn-ghost btn-sm" id="usMore">Xem thêm (${L.length - usMax})</button>` : ""}`;
+  }
+  function vUsers() {
+    if (usErr === "setup") return `<p class="ad-msg is-warn">Chưa bật theo dõi người dùng: chạy <b>schema-v64-theo-doi-nguoi-dung.sql</b> trong Supabase SQL Editor, rồi tải lại trang.</p>`;
+    if (!us) return `<p class="mb-fine">${usErr ? esc("Lỗi: " + usErr) : "Đang tải…"}</p>`;
+    const S = us.summary || {}, card = (v, l) => `<div class="ad-card"><b>${esc(v)}</b><span>${esc(l)}</span></div>`;
+    const pc = (a, b) => (+b > 0 ? ` · ${Math.round(100 * a / b)}%` : "");
+    const days = (us.daily || []).map(x => `<tr><td>${esc(String(x.day).split("-").reverse().join("/"))}</td><td>${+x.visitors}</td><td>${+x.signups}</td></tr>`).join("");
+    const srcs = (us.sources || []).map(x => `<tr><td>${esc(x.source)}</td><td>${+x.visitors}</td><td>${+x.signups}</td></tr>`).join("");
+    const tbl = (h, rows) => rows ? `<div class="ad-tw" tabindex="0" role="region" aria-label="${esc(h[0])}" style="max-height:320px;overflow:auto"><table class="ad-t"><thead><tr>${h.map(x => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="mb-fine">Chưa có dữ liệu.</p>`;
+    return `<div style="display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0"><div class="ad-bar" style="flex-wrap:wrap"><label>Khoảng thời gian <select id="usDays">${[[1, "Hôm nay"], [7, "7 ngày"], [30, "30 ngày"], [90, "90 ngày"], [3650, "Toàn bộ"]].map(([d, l]) => `<option value="${d}"${d === usDays ? " selected" : ""}>${l}</option>`).join("")}</select></label></div>
+      <div class="ad-cards ad-cards-sm">${card(+S.visitors || 0, "Khách mới vào web")}${card((+S.signups || 0), "Tài khoản đăng ký mới")}${card((+S.with_cart || 0) + pc(S.with_cart, S.signups), "Tài khoản mới đã có giỏ / đơn")}${card((+S.cart_not_bought || 0), "Có giỏ / đơn nhưng chưa mua")}${card((+S.bought || 0) + pc(S.bought, S.signups), "Tài khoản mới đã mua")}${card((+S.read || 0) + pc(S.read, S.signups), "Tài khoản mới đã đọc tài liệu")}${card(+S.users_total || 0, "Tổng tài khoản từ trước tới nay")}</div>
+      <p class="mb-fine">Đăng ký, đơn hàng và bài kiểm tra lấy đủ từ trước. Khách mới, nguồn vào, giỏ hàng và lượt đọc chỉ có từ khi bật theo dõi${us.tracking_since ? " (" + esc(dt(us.tracking_since)) + ")" : ""}. Một người dùng hai máy được tính là hai khách; trình duyệt bật Do Not Track không được đếm khi chưa đăng nhập.</p>
+      <h3 class="mb-h2">Theo ngày</h3>${tbl(["Ngày", "Khách mới", "Đăng ký mới"], days)}
+      <h3 class="mb-h2">Khách đến từ đâu</h3>${tbl(["Nguồn", "Khách mới", "Đã đăng ký"], srcs)}
+      <h3 class="mb-h2">Từng tài khoản mới</h3>
+      <div class="ad-bar" style="flex-wrap:wrap"><label>Lọc <select id="usSeg">${USEG.map(([k, l]) => `<option value="${k}"${k === usSeg ? " selected" : ""}>${l}</option>`).join("")}</select></label><label>Tìm email, tên, nguồn <input type="search" id="usQ" value="${esc(usQ)}" autocomplete="off"></label></div>
+      <div class="ad-bar"><button type="button" class="btn btn-sm" id="usReload">Làm mới</button><button type="button" class="btn btn-sm" id="usCsv">Tải CSV (theo bộ lọc)</button></div>
+      <div id="usList">${usRows()}</div></div>`;
+  }
+  function usCsv() {
+    const head = ["Email", "Tên", "Đăng ký lúc", "Cách đăng ký", "Nguồn", "Mã giới thiệu", "Giỏ hàng", "Đơn chưa trả", "Đơn đã trả", "Tiền VND", "Tiền USD", "Tài liệu đã đọc", "Bài kiểm tra đạt", "Hoạt động cuối"];
+    const q = v => { let s = String(v == null ? "" : v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+    const lines = [head.map(q).join(",")].concat(usList().map(u => [u.email, u.name, u.created_at, usVia(u.provider), u.source, u.ref_code, (u.cart || []).map(usItem).join("; "), u.unpaid, u.paid, u.paid_vnd, u.paid_usd, u.docs, u.quiz_passed, u.last_seen].map(q).join(",")));
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" })); a.download = "wistone-nguoi-dung.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+  function usBind(on) {
+    if (tab !== "users") return;
+    if (!us && !usErr) usLoad();
+    on("#usDays", "change", e => { usDays = +e.target.value || 30; us = null; usErr = ""; usMax = 100; paint(); });
+    on("#usReload", "click", () => { us = null; usErr = ""; paint(); });
+    on("#usCsv", "click", usCsv);
+    const list = () => { const box = $("#usList", root); if (!box) return; box.innerHTML = usRows(); const m = $("#usMore", box); if (m) m.addEventListener("click", () => { usMax += 200; list(); }); };
+    on("#usSeg", "change", e => { usSeg = e.target.value; usMax = 100; list(); });
+    on("#usQ", "input", e => { usQ = e.target.value; usMax = 100; list(); });
+    on("#usMore", "click", () => { usMax += 200; list(); });
   }
   /* ---------- TĂNG TRƯỞNG (chia sẻ): số liệu ẨN DANH từ growth_events (SQL v55). Không dùng để tính tiền. ---------- */
   let gr = null, grErr = "", grDays = 30, grBusy = false;
@@ -692,7 +754,7 @@
     if (!isAdmin) return `<div class="mb-box"><h1 class="mb-h2">Không có quyền</h1><p>Tài khoản <b>${esc(session.user.email)}</b> không phải quản trị viên.</p><button type="button" class="btn btn-ghost" id="adOut">Đăng xuất</button></div>`;
     if (tab === "yt" && !yt.loaded && !yt.busy) ytLoad();
     if (tab === "growth" && !gr && !grErr && !grBusy) { grBusy = true; grLoad().then(() => { grBusy = false; paint(); }); }
-    const body = { overview: vOverview, docs: vDocs, offer: vOffer, members: vMembers, orders: vOrders, vouchers: vVouchers, lessons: vLessons, partners: vPartners, growth: vGrowth, okx: vOkx, challenge: vChallenge, bk: () => `<div id="adBk" class="bk bk-dark"></div>`, yt: vYt }[tab]();
+    const body = { overview: vOverview, docs: vDocs, offer: vOffer, members: vMembers, orders: vOrders, vouchers: vVouchers, lessons: vLessons, partners: vPartners, growth: vGrowth, users: vUsers, okx: vOkx, challenge: vChallenge, bk: () => `<div id="adBk" class="bk bk-dark"></div>`, yt: vYt }[tab]();
     const cur = TABS.find(t => t[0] === tab) || TABS[0];
     return `<div class="ad-shell"><aside class="ad-side"><a class="ad-brand" href="account.html"><img src="img/logo-96.webp" alt="" width="22" height="34"><span><b>WISTONE</b><i>Quản trị</i></span></a>
         <nav class="ad-tabs" aria-label="Mục quản trị">${TABS.map(([k, l]) => `<button type="button" class="ad-tab${tab === k ? " on" : ""}" data-tab="${k}" aria-pressed="${tab === k}">${TICON[k] || ""}<span>${esc(l)}</span>${k === "lessons" && lessons ? `<em>${lessons.length}</em>` : ""}${badge(k) ? `<b class="ad-new" aria-label="${badge(k)} việc mới">${badge(k)}</b>` : ""}</button>`).join("")}</nav>
@@ -755,6 +817,7 @@
     on("#adChat", "submit", onChat);
     on("#adVideo", "submit", onVideo);
     ytBind(on);
+    usBind(on);
     on("[data-lfree]", "click", e => lFree(Number(e.currentTarget.dataset.lfree)));
     on("[data-ldel]", "click", e => lDel(Number(e.currentTarget.dataset.ldel)));
     paWire(on);
