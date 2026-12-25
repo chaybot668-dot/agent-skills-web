@@ -52,16 +52,6 @@ const D={"an_toan":{"ten":"An toàn","m":[["2021.01",70.21],["2021.02",825.59],[
   if (calm) return;
   /* đếm số khi hiện ra */
   $$("[data-count]").forEach(el => { const to = +el.dataset.count, t0 = performance.now(); const step = now => { const p = Math.min(1, (now - t0) / 1800); el.textContent = fmt(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
-  /* bụi vàng nhiều lớp: hạt gần to và nhanh hơn hạt xa */
-  { const cv = document.createElement("canvas"); cv.className = "dust"; $(".bg").appendChild(cv); const g = cv.getContext("2d"); let W, H, mx = 0, my = 0;
-    const size = () => { const d = Math.min(devicePixelRatio || 1, 3); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cv.style.width = W + "px"; cv.style.height = H + "px"; g.setTransform(d, 0, 0, d, 0, 0); }; size(); addEventListener("resize", size);
-    const P = Array.from({ length: innerWidth < 700 ? 40 : 90 }, () => ({ x: Math.random(), y: Math.random(), z: .25 + Math.random() * .75, f: Math.random() * 6 }));
-    addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
-    const draw = now => { g.clearRect(0, 0, W, H); for (const p of P) { p.y -= .00025 * p.z; if (p.y < -.02) p.y = 1.02;
-        g.globalAlpha = (.25 + .35 * Math.sin(now / 900 + p.f) ** 2) * p.z; g.fillStyle = "#f6d98a"; g.beginPath(); g.arc(p.x * W + mx * 50 * p.z, p.y * H + my * 36 * p.z, 2.2 * p.z, 0, 7); g.fill(); }
-      requestAnimationFrame(draw); }; requestAnimationFrame(draw); }
-  /* quầng sáng theo chuột */
-  { const glow = document.createElement("i"); glow.className = "cursor"; document.body.appendChild(glow); addEventListener("pointermove", e => { glow.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`; glow.style.opacity = 1; }, { passive: true }); }
   /* hiện dần khi cuộn: chỉ ẩn khi JS chạy, nên không có JS vẫn đọc được */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
   $$("[data-rv]").forEach(el => { el.classList.add("rv"); io.observe(el); });

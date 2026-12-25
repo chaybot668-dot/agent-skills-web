@@ -4,7 +4,7 @@
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.bg-art{display:none}
+.bg-art{position:absolute;inset:0;background:url(img/dl/bg-hero.svg) center/cover;opacity:.6;transform:scale(1.08)}
 .orb{position:absolute;width:56vmax;height:56vmax;border-radius:50%;opacity:.3;animation:drift 18s ease-in-out infinite alternate}
 .o1{left:-22vmax;top:-18vmax;background:radial-gradient(circle,#b9771f,transparent 62%)}
 .o2{right:-26vmax;bottom:-22vmax;background:radial-gradient(circle,#4c1d95,transparent 62%);animation-delay:-9s}
@@ -122,3 +122,7 @@ details{margin-top:18px}summary{cursor:pointer;color:var(--soft);font-size:.9rem
 .dock{position:fixed;left:50%;bottom:16px;translate:-50% 140%;z-index:30;width:min(760px,100% - 24px);display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px 14px 12px 22px;border-radius:99px;border:1px solid var(--a);background:rgba(14,13,11,.94);box-shadow:0 20px 50px -15px #000;transition:translate .5s cubic-bezier(.2,.9,.3,1),visibility .5s;visibility:hidden;font-size:.9rem;color:var(--soft)}.dock b{color:var(--a1);margin-right:8px}.dock.show{translate:-50% 0;visibility:visible}.dock .btn{flex:none}
 @media(max-width:860px){.eqn{grid-template-columns:minmax(0,1fr)}.eqn>i{display:none}.range,.road ol{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.dock{border-radius:20px;padding:10px 12px;font-size:.78rem}}
+/* trầm và sang: bỏ các chuyển động lấp lánh */
+h1 em,h2{animation:none}h2{background:none;color:var(--tx);-webkit-text-fill-color:currentColor}
+.ring,.orb,.dust,.cursor{display:none}
+.glass::before,.sys::before,.plan.p2::before{animation:none}
