@@ -62,5 +62,5 @@ const D={"an_toan":{"ten":"An toàn","m":[["2021.01",70.21],["2021.02",825.59],[
       el.style.setProperty("--mx", (x + .5) * 100 + "%"); el.style.setProperty("--my", (y + .5) * 100 + "%"); });
     el.addEventListener("pointerleave", () => { el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); });
   });
-  const art = $(".bg-art"); addEventListener("scroll", () => { art.style.transform = `translate3d(0,${scrollY * -.04}px,0) scale(1.08)`; }, { passive: true });
 })();
+document.documentElement.dataset.theme = "dark"; document.documentElement.style.colorScheme = "dark"; /* trang này chỉ có nền tối */
