@@ -1,7 +1,21 @@
 /* Lớp chiều sâu dùng chung cho academy.html và supreme.html (nạp sau lp.css). Supreme: .lx-sup, Academy: .lp-ac */
-.lp.lx::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url(img/dl/bg-ac.svg) center/cover;opacity:.55}
-.lp.lx-sup::before{background-image:url(img/dl/bg-hero.svg);opacity:.75}
-html[data-theme=light] .lp.lx::before{opacity:.07}
+/* nền chuyển động: nhiều cảnh, ảnh trôi chậm, đổi cảnh khi cuộn, dải sáng lướt */
+.lx-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--bg)}
+.lx-scene{position:absolute;inset:-7%;opacity:0;transition:opacity 1.6s ease;translate:0 var(--sy,0px)}
+.lx-scene.on{opacity:.66}
+.lx-scene i{position:absolute;inset:0;background-size:cover;background-position:center;animation:lx-drift 19s ease-in-out infinite alternate;will-change:transform}
+.lx-scene:nth-child(even) i{animation-name:lx-drift2}
+@keyframes lx-drift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.13) translate3d(-3.2%,-2.2%,0)}}
+@keyframes lx-drift2{from{transform:scale(1.13) translate3d(2.6%,1.8%,0)}to{transform:scale(1.01) translate3d(-2%,-1.2%,0)}}
+.lx-beam{position:absolute;top:-40%;bottom:-40%;width:22vw;left:-30vw;rotate:18deg;background:linear-gradient(90deg,transparent,rgba(var(--beam),.13),transparent);animation:lx-beam 13s ease-in-out infinite}
+.lx-beam+.lx-beam{width:9vw;animation-duration:19s;animation-delay:-8s}
+@keyframes lx-beam{to{translate:160vw 0}}
+.lx-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 60%)}
+.lp.lx{--beam:61,220,154}.lp.lx-sup{--beam:246,217,138}
+html[data-theme=light] .lx-scene.on{opacity:.12}html[data-theme=light] .lx-bg::after{display:none}
+@media(max-width:760px){.lx-scene i{background-position:74% center}.lx-scene.on{opacity:.5}}
+.lx .lp-sec.has-bg::before{display:none}
+.lp-memb{position:relative;z-index:2;margin-top:var(--nav-h,76px)}.lp-memb+.lp .lp-hero{padding-top:36px}
 .lx>.lp-sec,.lx>.lp-hero,.lx>.lp-final{z-index:1}
 .lx .lx-dust{position:fixed;inset:0;z-index:0;pointer-events:none}
 .lx-k{display:block;font:600 .74rem/1.4 var(--mono,monospace);letter-spacing:.18em;text-transform:uppercase;color:var(--a2)}
@@ -38,4 +52,6 @@ html:not([data-theme=light]) .lx-sup .lp-head h2{background:linear-gradient(105d
 .lx-sup .lp-mock::after,.lx-sup .lx-feat::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;background:conic-gradient(from var(--lxa),transparent 0 55%,#fff3cf 68%,transparent 82%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:lx-spin 5s linear infinite}
 .risk-link{margin:22px 0 0;font-size:.85rem}
 @media(max-width:860px){.lx-ch,.lx-feats,.lx-upcard{grid-template-columns:minmax(0,1fr)}.lx-ch:nth-of-type(even) .lx-pic{order:0}.lx-upcard img{order:0;max-height:240px}.lx-feats{max-width:480px;margin-inline:auto}}
-@media(prefers-reduced-motion:reduce){.lx *,.lx *::after{animation:none!important}.lx-pic,.lx-feat,.lx-upcard{transform:none}}
+@media(prefers-reduced-motion:reduce){.lx *,.lx *::after{animation:none!important}.lx-beam{display:none}.lx-pic,.lx-feat,.lx-upcard{transform:none}}
+.lx .lp-hero-art{display:none}
+.lp-memb .lp-btn-gold{color:#1a1206;background:linear-gradient(115deg,#fff3cf,#e9b44c 45%,#f6d98a);box-shadow:none;animation:none}
