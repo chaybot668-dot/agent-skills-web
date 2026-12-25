@@ -1,0 +1,41 @@
+/* Lớp chiều sâu dùng chung cho academy.html và supreme.html (nạp sau lp.css). Supreme: .lx-sup, Academy: .lp-ac */
+.lp.lx::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url(img/dl/bg-ac.svg) center/cover;opacity:.55}
+.lp.lx-sup::before{background-image:url(img/dl/bg-hero.svg);opacity:.75}
+html[data-theme=light] .lp.lx::before{opacity:.07}
+.lx>.lp-sec,.lx>.lp-hero,.lx>.lp-final{z-index:1}
+.lx .lx-dust{position:fixed;inset:0;z-index:0;pointer-events:none}
+.lx-k{display:block;font:600 .74rem/1.4 var(--mono,monospace);letter-spacing:.18em;text-transform:uppercase;color:var(--a2)}
+/* câu chuyện */
+.lx-ch{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(22px,4vw,60px);align-items:center;margin:0 0 clamp(34px,6vw,76px);perspective:1100px}
+.lx-ch:nth-of-type(even) .lx-pic{order:2}
+.lx-pic{position:relative;border-radius:26px;border:1px solid var(--ln);box-shadow:0 50px 90px -45px var(--a3),0 30px 60px -30px #000;background:#08090a;transform:perspective(1100px) rotateX(var(--lx,0deg)) rotateY(var(--ly,0deg));transition:transform .25s ease-out}
+.lx-pic img{display:block;width:100%;height:auto;border-radius:inherit}
+.lx-pic b{position:absolute;right:18px;bottom:-.42em;font:800 clamp(3rem,7vw,5.6rem)/1 var(--display,Manrope,sans-serif);background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 18px #000)}
+.lx-txt h3{font-size:clamp(1.35rem,2.8vw,2.1rem);line-height:1.2;margin:12px 0}.lx-txt p{margin:0;color:var(--tx2);font-size:1.05rem;max-width:46ch}
+.lx-cta{display:flex;justify-content:center;margin:0}
+/* ba đặc quyền Supreme */
+.lx-feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;perspective:1200px}
+.lx-feat{position:relative;overflow:hidden;display:flex;flex-direction:column;border-radius:28px;padding:1.5px;color:#f3ecdf;background:#0b0a08;box-shadow:0 0 0 1px rgba(233,180,76,.55),0 60px 100px -55px rgba(233,180,76,.8);transform:perspective(1100px) rotateX(var(--lx,0deg)) rotateY(var(--ly,0deg));transition:transform .25s ease-out,opacity .7s,translate .7s}
+.lx-feat img{display:block;width:100%;aspect-ratio:1.5;object-fit:cover}
+.lx-feat>div{flex:1;display:flex;flex-direction:column;padding:22px 22px 26px;margin-top:-34px;position:relative;background:linear-gradient(transparent,#0b0a08 36px)}
+.lx .lx-feat h3{color:#fff;font-size:1.28rem;margin:10px 0}.lx-feat p{margin:0 0 12px;color:rgba(243,236,223,.76)}.lx-feat .lx-k{color:#e9b44c}
+.lx-feat a{margin-top:auto;font-weight:700;color:#f6d98a;text-decoration:none}.lx-feat a:hover{text-decoration:underline}
+.lx-num strong{display:block;font:800 2.4rem/1.1 var(--display,Manrope,sans-serif);background:linear-gradient(115deg,#fff3cf,#e9b44c 40%,#b9771f 60%,#f6d98a);-webkit-background-clip:text;background-clip:text;color:transparent}.lx-num small{display:block;color:rgba(243,236,223,.66);font-size:.8rem}
+/* mời lên Supreme (trang Academy) */
+.lx-upcard{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border-radius:32px;overflow:hidden;text-decoration:none;background:#0b0a08;border:1.5px solid #e9b44c;box-shadow:0 60px 110px -55px rgba(233,180,76,.9);transform:perspective(1200px) rotateX(var(--lx,0deg)) rotateY(var(--ly,0deg));transition:transform .25s ease-out,opacity .7s,translate .7s}
+.lx-upcard img{order:2;width:100%;height:100%;min-height:260px;object-fit:cover}
+.lx-uptxt{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:clamp(26px,5vw,60px)}.lx .lx-uptxt{color:#f3ecdf}
+.lx-uptxt .lx-k{color:#e9b44c}.lx-uptxt b{font:800 clamp(1.5rem,3.4vw,2.5rem)/1.2 var(--display,Manrope,sans-serif);color:#fff3cf}.lx-uptxt em{font-style:normal;font-weight:700;color:#f6d98a}
+/* chiều sâu cho thẻ sẵn có */
+@media(hover:hover){.lx .lp-card,.lx .lp-step{transition:transform .25s ease-out,box-shadow .25s,opacity .7s,translate .7s}
+.lx .lp-card:hover,.lx .lp-step:hover{transform:perspective(900px) rotateX(var(--lx,0deg)) rotateY(var(--ly,0deg)) translateY(-6px);box-shadow:0 36px 60px -34px var(--a2)}}
+/* Supreme nổi bật hơn hẳn */
+.lx-sup .lp-head h2{font-size:clamp(1.9rem,4.4vw,3.2rem)}
+html:not([data-theme=light]) .lx-sup .lp-head h2{background:linear-gradient(105deg,#f3ecdf 36%,#f6d98a 50%,#f3ecdf 64%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:lp-sheen 8s linear infinite;padding-bottom:.08em}
+.lx-sup>.lp-sec+.lp-sec::after{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,#e9b44c,transparent);opacity:.55}
+.lx-sup .lp-hero h1{font-size:clamp(2.4rem,6vw,4.5rem)}
+@property --lxa{syntax:"<angle>";inherits:false;initial-value:0deg}@keyframes lx-spin{to{--lxa:360deg}}
+.lx-sup .lp-mock::after,.lx-sup .lx-feat::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;background:conic-gradient(from var(--lxa),transparent 0 55%,#fff3cf 68%,transparent 82%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:lx-spin 5s linear infinite}
+.risk-link{margin:22px 0 0;font-size:.85rem}
+@media(max-width:860px){.lx-ch,.lx-feats,.lx-upcard{grid-template-columns:minmax(0,1fr)}.lx-ch:nth-of-type(even) .lx-pic{order:0}.lx-upcard img{order:0;max-height:240px}.lx-feats{max-width:480px;margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){.lx *,.lx *::after{animation:none!important}.lx-pic,.lx-feat,.lx-upcard{transform:none}}
