@@ -27,11 +27,11 @@ const D={"an_toan":{"ten":"An toàn","m":[["2021.01",70.21],["2021.02",825.59],[
     const mh = mo.clientHeight, max = Math.max(...Object.values(D).flatMap(d => d.m.map(x => Math.abs(x[1])))), z = mh / 2, bw = (w - 8) / m.length;
     mo.innerHTML = m.map((x, i) => { const H = Math.max(1.5, Math.abs(x[1]) / max * (z - 4)); return `<rect x="${i * bw}" y="${x[1] >= 0 ? z - H : z}" width="${Math.max(1, bw - 2)}" height="${H}" rx="1.5" fill="${x[1] >= 0 ? "#3ddc9a" : "#ef6b5e"}"/>`; }).join("") + `<path d="M0 ${z}H${w}" stroke="#ffffff33"/>`;
     const v = m.map(x => x[1]);
-    $("#stats").innerHTML = [[fmt(c[c.length - 1]) + " USD", "cộng dồn 2021–2026"], [`${v.filter(x => x > 0).length} / ${v.length}`, "tháng có lời"], [fmt(Math.min(...v)) + " USD", "tháng tệ nhất"], [D[cur].sut + " USD", "sụt sâu nhất từ đỉnh"]].map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
+    $("#stats").innerHTML = [[fmt(c[c.length - 1]) + " USD", "tích lũy 2021–2026"], [`${v.filter(x => x > 0).length} / ${v.length}`, "tháng tăng trưởng"], [fmt(Math.min(...v)) + " USD", "tháng thử thách nhất"], [D[cur].sut + " USD", "điều chỉnh lớn nhất từ đỉnh"]].map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
   }
   const at = e => { const r = e.currentTarget.getBoundingClientRect(), n = D[cur].m.length; read(Math.max(0, Math.min(n - 1, Math.round((e.clientX - r.left) / (r.width - 8) * (n - 1))))); };
   ["#eq", "#mo"].forEach(s => { $(s).addEventListener("pointermove", at); $(s).addEventListener("pointerdown", at); });
-  $$(".seg button[data-k]").forEach(b => b.addEventListener("click", () => { cur = b.dataset.k; $$(".seg button[data-k]").forEach(x => x.setAttribute("aria-pressed", x === b)); paint(); $("#read").textContent = "Chạm hoặc rê vào biểu đồ để xem một tháng."; }));
+  $$(".seg button[data-k]").forEach(b => b.addEventListener("click", () => { cur = b.dataset.k; $$(".seg button[data-k]").forEach(x => x.setAttribute("aria-pressed", x === b)); paint(); $("#read").textContent = "Chạm vào biểu đồ để khám phá từng tháng."; }));
   let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(paint, 150); });
   paint();
 
@@ -42,7 +42,7 @@ const D={"an_toan":{"ten":"An toàn","m":[["2021.01",70.21],["2021.02",825.59],[
   const calc = () => { const s = SIM[yr], k = 1.5 * acc;
     $("#fee").textContent = "≈ " + usd(196 * acc); $("#cap").textContent = usd(150000 * acc);
     $("#mid").textContent = usd(s.mid * k); $("#lo").textContent = usd(s.lo * k); $("#hi").textContent = usd(s.hi * k);
-    $("#zero").textContent = s.zero ? `Sau ${yr} năm, ${s.zero} trên ${s.n} lần bắt đầu vẫn chưa rút được đồng nào.` : `Sau ${yr} năm, cả ${s.n} lần bắt đầu đủ thời gian đều đã có tiền rút.`; };
+    $("#zero").textContent = s.zero ? `Sau ${yr} năm, ${s.zero} trên ${s.n} lần bắt đầu chưa đến kỳ hái quả (chưa rút được đồng nào).` : `Sau ${yr} năm, cả ${s.n} lần bắt đầu đủ thời gian đều đã rút được lợi nhuận.`; };
   $$("[data-acc],[data-y]").forEach(b => b.addEventListener("click", () => { if (b.dataset.acc) acc = +b.dataset.acc; else yr = +b.dataset.y;
     b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
     calc(); const m = $("#mid"); m.classList.remove("pop"); void m.offsetWidth; m.classList.add("pop"); }));
