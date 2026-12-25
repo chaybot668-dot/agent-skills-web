@@ -126,3 +126,17 @@ details{margin-top:18px}summary{cursor:pointer;color:var(--soft);font-size:.9rem
 h1 em,h2{animation:none}h2{background:none;color:var(--tx);-webkit-text-fill-color:currentColor}
 .ring,.orb,.dust,.cursor{display:none}
 .glass::before,.sys::before,.plan.p2::before{animation:none}
+/* nền tối giản: một màu trầm, một quầng sáng nhẹ */
+.bg-art,.orb,.grain,.floor,.fin{display:none!important}
+.bg{background:radial-gradient(90% 55% at 50% 0%,rgba(201,162,75,.08),transparent 70%),#08090a!important}
+.end-art{animation:none;opacity:.22}
+.end-card{background:#0d0c0a}
+.pts{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:18px 0 0;padding:0}
+.pts li{padding:8px 14px;border:1px solid rgba(201,162,75,.35);border-radius:999px;font-size:.85rem}
+.roi{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.roi>div{display:grid;align-content:center;gap:8px;padding:28px 22px;text-align:center;border:1px solid rgba(201,162,75,.22);border-radius:20px;background:rgba(255,255,255,.025)}
+.roi b{font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.1}
+.roi span,.roi small{opacity:.75}
+.roi .hot{border-color:#cdb06a;background:linear-gradient(170deg,rgba(205,176,106,.16),rgba(205,176,106,.02));box-shadow:0 40px 80px -45px rgba(205,176,106,.7)}
+.roi .hot b{color:#ecd9a4}
+@media(max-width:760px){.roi{grid-template-columns:1fr}}
