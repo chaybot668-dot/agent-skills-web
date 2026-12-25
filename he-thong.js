@@ -42,7 +42,7 @@ const D={"an_toan":{"ten":"An toàn","m":[["2021.01",70.21],["2021.02",825.59],[
   const calc = () => { const s = SIM[yr], k = 1.5 * acc;
     $("#fee").textContent = "≈ " + usd(196 * acc); $("#cap").textContent = usd(150000 * acc);
     $("#mid").textContent = usd(s.mid * k); $("#lo").textContent = usd(s.lo * k); $("#hi").textContent = usd(s.hi * k);
-    $("#zero").textContent = s.zero ? `Sau ${yr} năm, ${s.zero} trên ${s.n} lần bắt đầu chưa đến kỳ hái quả (chưa rút được đồng nào).` : `Sau ${yr} năm, cả ${s.n} lần bắt đầu đủ thời gian đều đã rút được lợi nhuận.`; };
+    };
   $$("[data-acc],[data-y]").forEach(b => b.addEventListener("click", () => { if (b.dataset.acc) acc = +b.dataset.acc; else yr = +b.dataset.y;
     b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
     calc(); const m = $("#mid"); m.classList.remove("pop"); void m.offsetWidth; m.classList.add("pop"); }));
