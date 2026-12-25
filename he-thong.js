@@ -31,9 +31,23 @@ const D={"an_toan":{"ten":"An toàn","m":[["2021.01",70.21],["2021.02",825.59],[
   }
   const at = e => { const r = e.currentTarget.getBoundingClientRect(), n = D[cur].m.length; read(Math.max(0, Math.min(n - 1, Math.round((e.clientX - r.left) / (r.width - 8) * (n - 1))))); };
   ["#eq", "#mo"].forEach(s => { $(s).addEventListener("pointermove", at); $(s).addEventListener("pointerdown", at); });
-  $$(".seg button").forEach(b => b.addEventListener("click", () => { cur = b.dataset.k; $$(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b)); paint(); $("#read").textContent = "Chạm hoặc rê vào biểu đồ để xem một tháng."; }));
+  $$(".seg button[data-k]").forEach(b => b.addEventListener("click", () => { cur = b.dataset.k; $$(".seg button[data-k]").forEach(x => x.setAttribute("aria-pressed", x === b)); paint(); $("#read").textContent = "Chạm hoặc rê vào biểu đồ để xem một tháng."; }));
   let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(paint, 150); });
   paint();
+
+  /* bài toán phí thi: số của một tài khoản 100.000 từ mô phỏng (thi Rủi ro cao, cầm quỹ Thận trọng); 50.000 bằng một nửa */
+  const SIM = { 2: { lo: 0, mid: 1552, hi: 4619, n: 48, zero: 15 }, 3: { lo: 527, mid: 5443, hi: 8405, n: 36, zero: 0 } };
+  let acc = 1, yr = 3;
+  const usd = n => fmt(n).slice(1) + " USD";
+  const calc = () => { const s = SIM[yr], k = 1.5 * acc;
+    $("#fee").textContent = "≈ " + usd(196 * acc); $("#cap").textContent = usd(150000 * acc);
+    $("#mid").textContent = usd(s.mid * k); $("#lo").textContent = usd(s.lo * k); $("#hi").textContent = usd(s.hi * k);
+    $("#zero").textContent = s.zero ? `Sau ${yr} năm, ${s.zero} trên ${s.n} lần bắt đầu vẫn chưa rút được đồng nào.` : `Sau ${yr} năm, cả ${s.n} lần bắt đầu đủ thời gian đều đã có tiền rút.`; };
+  $$("[data-acc],[data-y]").forEach(b => b.addEventListener("click", () => { if (b.dataset.acc) acc = +b.dataset.acc; else yr = +b.dataset.y;
+    b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    calc(); const m = $("#mid"); m.classList.remove("pop"); void m.offsetWidth; m.classList.add("pop"); }));
+  calc();
+  const dock = $("#dock"); addEventListener("scroll", () => dock.classList.toggle("show", scrollY > innerHeight * .9 && scrollY + innerHeight < document.body.scrollHeight - 420), { passive: true });
 
   if (calm) return;
   /* đếm số khi hiện ra */
