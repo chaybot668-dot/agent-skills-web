@@ -8,10 +8,10 @@ const D={"an_toan":{"ten":"An toàn","m":[["2021.01",70.21],["2021.02",825.59],[
   const line = (v, w, h, pad) => { const lo = Math.min(0, ...v), hi = Math.max(...v), X = i => i / (v.length - 1) * w, Y = y => h - pad - (y - lo) / (hi - lo) * (h - pad * 2);
     return { X, Y, d: "M" + v.map((y, i) => X(i).toFixed(1) + " " + Y(y).toFixed(1)).join("L") }; };
   const grad = id => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b44c" stop-opacity=".42"/><stop offset="1" stop-color="#e9b44c" stop-opacity="0"/></linearGradient></defs>`;
-  { const l = line(cum(D.an_toan.m), 400, 150, 8);
+  { const l = line(cum(D.rui_ro_cao.m), 400, 150, 8);
     $("#spark").innerHTML = grad("g0") + `<path d="${l.d}L400 150L0 150Z" fill="url(#g0)"/><path class="draw" pathLength="1" d="${l.d}" fill="none" stroke="#f6d98a" stroke-width="2.4" vector-effect="non-scaling-stroke"/>`; }
 
-  let cur = "an_toan", geo = null;
+  let cur = "rui_ro_cao", geo = null;
   const read = i => { const [k, v] = D[cur].m[i], c = cum(D[cur].m)[i];
     $("#read").textContent = `Tháng ${k.slice(5)}/${k.slice(0, 4)}: ${fmt(v)} USD. Cộng dồn ${fmt(c)} USD.`;
     if (!geo) return;
@@ -36,6 +36,18 @@ const D={"an_toan":{"ten":"An toàn","m":[["2021.01",70.21],["2021.02",825.59],[
   paint();
 
   if (calm) return;
+  /* đếm số khi hiện ra */
+  $$("[data-count]").forEach(el => { const to = +el.dataset.count, t0 = performance.now(); const step = now => { const p = Math.min(1, (now - t0) / 1800); el.textContent = fmt(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
+  /* bụi vàng nhiều lớp: hạt gần to và nhanh hơn hạt xa */
+  { const cv = document.createElement("canvas"); cv.className = "dust"; $(".bg").appendChild(cv); const g = cv.getContext("2d"); let W, H, mx = 0, my = 0;
+    const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; }; size(); addEventListener("resize", size);
+    const P = Array.from({ length: innerWidth < 700 ? 40 : 90 }, () => ({ x: Math.random(), y: Math.random(), z: .25 + Math.random() * .75, f: Math.random() * 6 }));
+    addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+    const draw = now => { g.clearRect(0, 0, W, H); for (const p of P) { p.y -= .00025 * p.z; if (p.y < -.02) p.y = 1.02;
+        g.globalAlpha = (.25 + .35 * Math.sin(now / 900 + p.f) ** 2) * p.z; g.fillStyle = "#f6d98a"; g.beginPath(); g.arc(p.x * W + mx * 50 * p.z, p.y * H + my * 36 * p.z, 2.2 * p.z, 0, 7); g.fill(); }
+      requestAnimationFrame(draw); }; requestAnimationFrame(draw); }
+  /* quầng sáng theo chuột */
+  { const glow = document.createElement("i"); glow.className = "cursor"; document.body.appendChild(glow); addEventListener("pointermove", e => { glow.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`; glow.style.opacity = 1; }, { passive: true }); }
   /* hiện dần khi cuộn: chỉ ẩn khi JS chạy, nên không có JS vẫn đọc được */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
   $$("[data-rv]").forEach(el => { el.classList.add("rv"); io.observe(el); });
