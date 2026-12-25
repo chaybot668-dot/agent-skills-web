@@ -140,3 +140,8 @@ h1 em,h2{animation:none}h2{background:none;color:var(--tx);-webkit-text-fill-col
 .roi .hot{border-color:#cdb06a;background:linear-gradient(170deg,rgba(205,176,106,.16),rgba(205,176,106,.02));box-shadow:0 40px 80px -45px rgba(205,176,106,.7)}
 .roi .hot b{color:#ecd9a4}
 @media(max-width:760px){.roi{grid-template-columns:1fr}}
+/* đầu trang: ảnh hố đen, chỉ một lần */
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/hero/aurum.webp) right top/cover no-repeat;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.hero .chip{display:none}
+@media(max-width:760px){.hero::before{opacity:.45}}
