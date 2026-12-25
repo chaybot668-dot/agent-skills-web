@@ -54,7 +54,7 @@ const D={"an_toan":{"ten":"An toàn","m":[["2021.01",70.21],["2021.02",825.59],[
   $$("[data-count]").forEach(el => { const to = +el.dataset.count, t0 = performance.now(); const step = now => { const p = Math.min(1, (now - t0) / 1800); el.textContent = fmt(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
   /* bụi vàng nhiều lớp: hạt gần to và nhanh hơn hạt xa */
   { const cv = document.createElement("canvas"); cv.className = "dust"; $(".bg").appendChild(cv); const g = cv.getContext("2d"); let W, H, mx = 0, my = 0;
-    const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; }; size(); addEventListener("resize", size);
+    const size = () => { const d = Math.min(devicePixelRatio || 1, 3); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cv.style.width = W + "px"; cv.style.height = H + "px"; g.setTransform(d, 0, 0, d, 0, 0); }; size(); addEventListener("resize", size);
     const P = Array.from({ length: innerWidth < 700 ? 40 : 90 }, () => ({ x: Math.random(), y: Math.random(), z: .25 + Math.random() * .75, f: Math.random() * 6 }));
     addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
     const draw = now => { g.clearRect(0, 0, W, H); for (const p of P) { p.y -= .00025 * p.z; if (p.y < -.02) p.y = 1.02;
@@ -72,5 +72,5 @@ const D={"an_toan":{"ten":"An toàn","m":[["2021.01",70.21],["2021.02",825.59],[
       el.style.setProperty("--mx", (x + .5) * 100 + "%"); el.style.setProperty("--my", (y + .5) * 100 + "%"); });
     el.addEventListener("pointerleave", () => { el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); });
   });
-  const art = $(".bg-art"); addEventListener("scroll", () => { art.style.transform = `translate3d(0,${scrollY * -.04}px,0) scale(1.15)`; }, { passive: true });
+  const art = $(".bg-art"); addEventListener("scroll", () => { art.style.transform = `translate3d(0,${scrollY * -.04}px,0) scale(1.08)`; }, { passive: true });
 })();
