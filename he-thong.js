@@ -64,3 +64,5 @@ const D={"an_toan":{"ten":"An toàn","m":[["2021.01",70.21],["2021.02",825.59],[
   });
 })();
 document.documentElement.dataset.theme = "dark"; document.documentElement.style.colorScheme = "dark"; /* trang này chỉ có nền tối */
+/* thẻ hoàn phí mở đúng hộp OKX của website; chưa có nút thì sang khu thành viên */
+document.querySelector('a[href="#okx"]')?.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); const f = document.getElementById("wcOkxFab"); if (f) f.click(); else location.href = "account.html#okx"; });
