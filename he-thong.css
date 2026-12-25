@@ -4,7 +4,7 @@
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.bg-art{position:absolute;inset:0;background:url(img/dl/bg-hero.svg) center/cover;opacity:.7;transform:scale(1.08)}
+.bg-art{display:none}
 .orb{position:absolute;width:56vmax;height:56vmax;border-radius:50%;opacity:.3;animation:drift 18s ease-in-out infinite alternate}
 .o1{left:-22vmax;top:-18vmax;background:radial-gradient(circle,#b9771f,transparent 62%)}
 .o2{right:-26vmax;bottom:-22vmax;background:radial-gradient(circle,#4c1d95,transparent 62%);animation-delay:-9s}
