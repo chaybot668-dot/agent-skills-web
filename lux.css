@@ -67,5 +67,14 @@ html[data-theme=light] .lx-scene.on{opacity:.12}html[data-theme=light] .lx-bg::a
 .lx-sup .lp-plans .lp-plan{box-shadow:0 50px 80px -48px #000,0 1px 0 rgba(244,234,210,.14) inset}
 .lx-sup .lp-plans .lp-plan.is-hot,.lx-sup .lp-plans .lp-plan[data-usd="spl"]{box-shadow:0 0 0 1px rgba(205,176,106,.7),0 60px 100px -48px rgba(205,176,106,.55)}
 .lx .lp-final-b{overflow:hidden;isolation:isolate;border:1px solid var(--ln);box-shadow:0 60px 110px -60px var(--a2),0 0 0 6px rgba(0,0,0,.35) inset}
-html:not([data-theme=light]) .lx-sup .lp-final-b{background:linear-gradient(rgba(8,7,6,.45),rgba(8,7,6,.86)),url(img/dl/king.webp) center 24%/cover}
 .lx-sup .lp-final-b.has-art::before{display:none}
+/* đầu trang có một ảnh đứng yên, phía dưới tối giản */
+.lx .lp-hero-art{display:block;transform:none!important}
+.lp.lp-ac .lp-hero-art{opacity:.75}
+.lp.lx-sup .lp-hero-art{opacity:.55}
+html[data-theme=light] .lp.lx .lp-hero-art{opacity:.16}
+.lp-ac .lx-scene.on{opacity:.2}
+.lp-ac .lx-scene i{animation:none}
+html[data-theme=light] .lp-ac .lx-scene.on{opacity:.07}
+.lp.lx-sup .fin{display:none}
+.lp.lp-ac .fin canvas{opacity:.22}

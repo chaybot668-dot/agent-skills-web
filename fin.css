@@ -12,5 +12,10 @@ body:has(>.fin-page) .section.alt{background:color-mix(in srgb,var(--alt-bg) 72%
 .eco-row>div{display:flex;align-items:center}
 .eco-row span{white-space:nowrap;padding:0 30px;border-left:1px solid rgba(201,162,75,.28);font:500 1rem/1.2 Manrope,Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.72}
 @keyframes eco{to{transform:translateX(-50%)}}
+.eco-row span{display:inline-flex;align-items:center;gap:10px}
+.eco-row img{display:block;height:22px;width:auto;filter:brightness(0) invert(1)}
+.eco-row img.ctrader{filter:grayscale(1) brightness(1.3)}
+.eco-row img.metatrader5{height:26px}.eco-row img.bybit,.eco-row img.e2t{height:18px}.eco-row img.okx{height:58px;margin:-18px 0}
+html[data-theme=light] .eco-row img{filter:brightness(0)}html[data-theme=light] .eco-row img.ctrader{filter:grayscale(1)}
 .eco:hover .eco-row{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.eco-row{animation:none;width:auto;justify-content:center}.eco-row>div{flex-wrap:wrap;justify-content:center;row-gap:12px}.eco-row>div[aria-hidden]{display:none}}
