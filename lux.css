@@ -1,16 +1,6 @@
 /* Lớp chiều sâu dùng chung cho academy.html và supreme.html (nạp sau lp.css). Supreme: .lx-sup, Academy: .lp-ac */
 /* nền: vài cảnh ảnh trôi rất chậm, đổi cảnh nhẹ khi cuộn */
-.lx-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--bg)}
-.lx-scene{position:absolute;inset:-7%;opacity:0;transition:opacity 3s ease;translate:0 var(--sy,0px)}
-.lx-scene.on{opacity:.46}
-.lx-scene i{position:absolute;inset:0;background-size:cover;background-position:center;animation:lx-drift 48s ease-in-out infinite alternate;will-change:transform}
-.lx-scene:nth-child(even) i{animation-name:lx-drift2}
-@keyframes lx-drift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.07) translate3d(-1.6%,-1.1%,0)}}
-@keyframes lx-drift2{from{transform:scale(1.07) translate3d(2.6%,1.8%,0)}to{transform:scale(1.01) translate3d(-2%,-1.2%,0)}}
-.lx-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 60%)}
 .lp.lx{--beam:61,220,154}.lp.lx-sup{--beam:246,217,138}
-html[data-theme=light] .lx-scene.on{opacity:.12}html[data-theme=light] .lx-bg::after{display:none}
-@media(max-width:760px){.lx-scene i{background-position:74% center}.lx-scene.on{opacity:.34}}
 .lx .lp-sec.has-bg::before{display:none}
 .lp-memb{position:relative;z-index:2;margin-top:var(--nav-h,76px)}.lp-memb+.lp .lp-hero{padding-top:36px}
 .lx>.lp-sec,.lx>.lp-hero,.lx>.lp-final{z-index:1}
@@ -54,7 +44,7 @@ html[data-theme=light] .lx-scene.on{opacity:.12}html[data-theme=light] .lx-bg::a
 .lx .lp-btn-gold,.lx .lp-foil,.lp.lx .lp-btn-gold{animation:none}
 .lx .lp-btn-gold::after{display:none}
 /* đứng yên và sang: chỉ ảnh nền trôi rất chậm, còn lại không lặp chuyển động */
-.lx :not(.lx-scene>i),.lx *::before,.lx *::after{animation:none!important}
+.lx *,.lx *::before,.lx *::after{animation:none!important}
 /* tông Supreme: đen than và vàng champagne, không tím */
 .lp.lx-sup{--bg:#080706;--bg2:#0d0b08;--a1:#f4ead2;--a2:#cdb06a;--a3:#8f7335;--v1:#3a2e17;--v2:#1b150a;--glow:rgba(205,176,106,.18);--ln:rgba(205,176,106,.24);--foil:linear-gradient(115deg,#f4ead2 0%,#cdb06a 45%,#a98c4c 70%,#e3cf9c 100%)}
 .lx-sup .lp-tag.pro{color:#ecdcb4;background:rgba(205,176,106,.14);border-color:rgba(205,176,106,.45)}
@@ -73,9 +63,6 @@ html[data-theme=light] .lx-scene.on{opacity:.12}html[data-theme=light] .lx-bg::a
 .lp.lp-ac .lp-hero-art{opacity:.75}
 .lp.lx-sup .lp-hero-art{opacity:.55}
 html[data-theme=light] .lp.lx .lp-hero-art{opacity:.16}
-.lp-ac .lx-scene.on{opacity:.2}
-.lp-ac .lx-scene i{animation:none}
-html[data-theme=light] .lp-ac .lx-scene.on{opacity:.07}
 .lp.lx-sup .fin{display:none}
 .lp.lp-ac .fin canvas{opacity:.22}
 /* quà tặng kèm: khối nhấn chính trước bảng gói */
@@ -91,3 +78,11 @@ html[data-theme=light] .lp-ac .lx-scene.on{opacity:.07}
 @media(max-width:860px){.lx-gift-b{grid-template-columns:1fr}}
 .lx-gift-b li em{font-style:normal;font-weight:700;color:#ecd9a4;margin-top:4px}
 .lx-gift-b .lx-sum{margin:0 0 20px}
+
+/* ảnh chỉ xuất hiện một lần ở đầu trang rồi cuộn đi; phía dưới phẳng, chiều sâu bằng tầng màu */
+.lp.lx .lp-hero-art,.lp.lp-ac .lp-hero-art,.lp.lx-sup .lp-hero-art{opacity:.95}
+.lx .lp-hero-art::after{background:linear-gradient(90deg,var(--bg) 6%,transparent 62%)}
+.lp.lx .fin,.lp.lx .lp-sec.has-bg::before{display:none}
+.lx .lp-sec.alt{box-shadow:0 1px 0 var(--ln) inset,0 -1px 0 var(--ln) inset,0 40px 80px -60px #000 inset}
+html[data-theme=light] .lp.lx .lp-hero-art{opacity:.16}
+@media(max-width:760px){.lp.lx .lp-hero-art,.lp.lp-ac .lp-hero-art,.lp.lx-sup .lp-hero-art{opacity:.42}}
