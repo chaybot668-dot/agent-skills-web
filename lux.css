@@ -78,3 +78,16 @@ html[data-theme=light] .lp.lx .lp-hero-art{opacity:.16}
 html[data-theme=light] .lp-ac .lx-scene.on{opacity:.07}
 .lp.lx-sup .fin{display:none}
 .lp.lp-ac .fin canvas{opacity:.22}
+/* quà tặng kèm: khối nhấn chính trước bảng gói */
+.lx-gift-b{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;padding:clamp(24px,4vw,48px);border:1px solid #cdb06a;border-radius:28px;background:linear-gradient(150deg,#1d170b,#0b0906 60%);box-shadow:0 60px 110px -55px rgba(205,176,106,.75),inset 0 0 0 6px rgba(0,0,0,.35);color:#f4ead2}
+.lx-gift-b h2{margin:14px 0 10px;font-size:clamp(1.6rem,3.6vw,2.5rem);color:#f4ead2}
+.lx-gift-b p{margin:0;color:rgba(244,234,210,.78);max-width:52ch}
+.lx-gift-b ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:20px 0;padding:0}
+.lx-gift-b li{display:grid;padding:10px 18px;border:1px solid rgba(205,176,106,.4);border-radius:14px;font-size:.85rem;text-align:center}
+.lx-gift-n{display:grid;align-content:center;justify-items:center;gap:10px;text-align:center;border-radius:20px;border:1px solid rgba(205,176,106,.3);padding:24px;background:rgba(205,176,106,.07)}
+.lx-gift-n b{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1;color:#ecd9a4;font-variant-numeric:tabular-nums}
+.lx-gift-n small,.lx-gift-n>span{color:rgba(244,234,210,.72)}
+.lx-gift-n a{font-size:.75rem;color:rgba(244,234,210,.55)}
+@media(max-width:860px){.lx-gift-b{grid-template-columns:1fr}}
+.lx-gift-b li em{font-style:normal;font-weight:700;color:#ecd9a4;margin-top:4px}
+.lx-gift-b .lx-sum{margin:0 0 20px}
