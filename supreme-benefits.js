@@ -23,6 +23,8 @@
     { id: "private", from: "sp1", on: true, order: 100, kind: "new", vi: "Xem video riêng tư (YouTube) qua đúng email bạn đăng ký, được ADMIN cấp quyền xem", en: "Private video (YouTube) viewed through the email you registered, with viewing access granted by ADMIN" },
     { id: "indicator", from: "sp1", on: true, order: 110, kind: "new", vi: "Sử dụng Indicator độc quyền trong thời hạn thành viên", en: "Use the proprietary Indicator during your membership",
       plan: { sp1: { vi: "Indicator độc quyền trên TradingView và các nền tảng được hỗ trợ, trong thời hạn thành viên 1 năm", en: "Proprietary Indicator on TradingView and other supported platforms, for the 1-year membership" }, sp3: { vi: "Indicator độc quyền trên TradingView và các nền tảng được hỗ trợ, trong thời hạn thành viên 3 năm", en: "Proprietary Indicator on TradingView and other supported platforms, for the 3-year membership" }, spl: { vi: "Indicator độc quyền trên TradingView và các nền tảng được hỗ trợ, trọn đời theo điều kiện thành viên", en: "Proprietary Indicator on TradingView and other supported platforms, for life per membership terms" } } },
+    { id: "auto", from: "sp1", on: true, order: 60, kind: "new", vi: "Hệ thống giao dịch tự động Định Lượng theo thời hạn thành viên", en: "Định Lượng automated trading system for your membership term",
+      plan: { sp1: { vi: "Hệ thống giao dịch tự động Định Lượng trong 1 năm", en: "Định Lượng automated trading system for 1 year" }, sp3: { vi: "Hệ thống giao dịch tự động Định Lượng trong 3 năm", en: "Định Lượng automated trading system for 3 years" }, spl: { vi: "Hệ thống giao dịch tự động Định Lượng trọn đời", en: "Định Lượng automated trading system for life" } } },
     /* ---- Thêm ở gói 3 năm ---- */
     { id: "one5", from: "sp3", on: true, order: 120, kind: "new", vi: "05 buổi đào tạo cá nhân 1:1", en: "5 personal 1:1 training sessions" },
     { id: "talk", from: "sp3", on: true, order: 130, kind: "new", vi: "Trao đổi trực tiếp về kiến thức và phương pháp đầu tư của từng thành viên", en: "Direct discussion of each member's investing knowledge and methods" },
@@ -46,6 +48,7 @@
     { id: "group", on: true, tier: 1, order: 30, vi: "Buổi học nhóm", en: "Group sessions", c: { sp1: { vi: "10 buổi", en: "10 sessions" }, sp3: { vi: "10 buổi (cùng 10 buổi của gói 1 năm, không cộng thêm)", en: "10 sessions (the same 10 as the 1-year plan, not added on top)" }, spl: { vi: "10 buổi (cùng 10 buổi của gói 1 năm, không cộng thêm)", en: "10 sessions (the same 10 as the 1-year plan, not added on top)" } } },
     { id: "one", on: true, tier: 2, order: 40, vi: "Buổi đào tạo 1:1", en: "1:1 training sessions", c: { sp1: false, sp3: { vi: "05 buổi", en: "5 sessions" }, spl: { vi: "10 buổi (tổng)", en: "10 sessions (total)" } } },
     { id: "more", on: true, tier: 3, order: 50, vi: "Khả năng bổ sung buổi học", en: "Extra sessions", c: { sp1: false, sp3: false, spl: { vi: "Tùy nhu cầu, thống nhất trong quá trình đào tạo", en: "By need, agreed during training" } } },
+    { id: "auto", on: true, tier: 1, order: 35, vi: "Hệ thống giao dịch tự động Định Lượng", en: "Định Lượng automated trading system", c: { sp1: { vi: "Trong 1 năm", en: "For 1 year" }, sp3: { vi: "Trong 3 năm", en: "For 3 years" }, spl: { vi: "Trọn đời", en: "Lifetime" } } },
     { id: "post", on: true, tier: 2, order: 60, vi: "Quyền đăng bài, gửi câu hỏi, trình bày danh mục", en: "Post, ask questions, present a portfolio", c: { sp1: false, sp3: true, spl: true } },
     { id: "pf", on: true, tier: 2, order: 70, vi: "Hỗ trợ danh mục đầu tư", en: "Portfolio support", c: { sp1: false, sp3: { vi: "Hỗ trợ phân tích và xây dựng", en: "Analysis and building support" }, spl: { vi: "Phân tích chuyên sâu, xây dựng và tái cơ cấu", en: "In-depth analysis, building and restructuring" } } },
     { id: "mentor", on: true, tier: 3, order: 80, vi: "Tham vấn danh mục chuyên sâu", en: "In-depth portfolio consultation", c: { sp1: false, sp3: false, spl: true } },
@@ -128,7 +131,7 @@
     vi: {
       title: "Buổi làm việc 1:1 với ADMIN", sub: "Một giờ làm việc riêng, tập trung vào đúng những vấn đề của bạn.",
       unit: "1 buổi · 60 phút", read: "Những gì bạn nhận được",
-      get: ["ADMIN trực tiếp đồng hành giải quyết những vấn đề đặc thù và cá nhân trong đầu tư tài chính.", "Đi sâu vào giao dịch và cấu trúc thị trường: xác định điểm nghẽn và nguyên nhân.", "Thực hành tìm các vùng cung cầu mang lại giá trị, trên chính những tài sản bạn quan tâm.", "Làm việc từng bước cùng ADMIN, theo hướng ứng dụng thay vì chỉ lý thuyết."],
+      get: ["Đồng hành cài đặt và vận hành hệ thống giao dịch tự động Định Lượng trong suốt thời hạn gói Supreme của bạn.", "ADMIN trực tiếp đồng hành giải quyết những vấn đề đặc thù và cá nhân trong đầu tư tài chính.", "Đi sâu vào giao dịch và cấu trúc thị trường: xác định điểm nghẽn và nguyên nhân.", "Thực hành tìm các vùng cung cầu mang lại giá trị, trên chính những tài sản bạn quan tâm.", "Làm việc từng bước cùng ADMIN, theo hướng ứng dụng thay vì chỉ lý thuyết."],
       giftK: "ĐẶC QUYỀN", giftN: "{n} buổi làm việc 1:1", giftV: "giá trị {v}, theo đơn giá lẻ {p} mỗi buổi", giftW: "Đã bao gồm trong giá gói, không phát sinh thêm.",
       note: "Nội dung đào tạo cá nhân, không phải tư vấn đầu tư được cấp phép, không khuyến nghị mua bán, không cam kết lợi nhuận. Hình thức đặt lịch và nội dung từng buổi thống nhất giữa ADMIN và thành viên.",
       cta: "Xem các gói có kèm buổi 1:1"
@@ -136,7 +139,7 @@
     en: {
       title: "Private 1:1 session with the ADMIN", sub: "One hour of private work focused on your own issues.",
       unit: "1 session · 60 minutes", read: "What you receive",
-      get: ["The ADMIN works with you directly on your specific, personal issues in financial investing.", "A deep look at trading and market structure: where the bottleneck is and why.", "Practise finding the supply and demand zones that carry value, on assets you care about.", "Work step by step with the ADMIN, applied rather than purely theoretical."],
+      get: ["Guidance to set up and run the Định Lượng automated trading system for the term of your Supreme plan.", "The ADMIN works with you directly on your specific, personal issues in financial investing.", "A deep look at trading and market structure: where the bottleneck is and why.", "Practise finding the supply and demand zones that carry value, on assets you care about.", "Work step by step with the ADMIN, applied rather than purely theoretical."],
       giftK: "PRIVILEGE", giftN: "{n} private 1:1 sessions", giftV: "value {v}, at the standalone rate of {p} per session", giftW: "Included in the plan price, nothing further to pay.",
       note: "Personal training, not licensed investment advice, no recommendation to buy or sell, no promise of profit. Scheduling and the content of each session are agreed between the ADMIN and the member.",
       cta: "See the plans that include 1:1 sessions"
