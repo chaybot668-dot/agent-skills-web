@@ -23,17 +23,30 @@ const D={"an_toan":{"ten":"An toàn","m":[["2021.01",70.21],["2021.02",825.59],[
     geo = line(c, w - 8, h - 22, 10);
     const years = m.map((x, i) => [x[0], i]).filter(([k]) => k.endsWith(".01"));
     eq.innerHTML = grad("g1") + years.map(([k, i]) => `<path d="M${geo.X(i)} 0V${h - 22}" stroke="#ffffff14"/><text x="${geo.X(i) + 4}" y="${h - 4}">${k.slice(0, 4)}</text>`).join("") +
-      `<path d="${geo.d}L${w - 8} ${geo.Y(0)}L0 ${geo.Y(0)}Z" fill="url(#g1)"/><path class="draw" pathLength="1" d="${geo.d}" fill="none" stroke="#f6d98a" stroke-width="2.6" stroke-linejoin="round"/><circle id="dot" r="6" fill="#fff" stroke="#e9b44c" stroke-width="3" style="opacity:0"/>`;
+      `<path d="${geo.d}L${w - 8} ${geo.Y(0)}L0 ${geo.Y(0)}Z" fill="url(#g1)"/><path class="draw" pathLength="1" d="${geo.d}" fill="none" stroke="#f6d98a" stroke-width="2.6" stroke-linejoin="round"/><circle class="halo" cx="${geo.X(c.length - 1)}" cy="${geo.Y(c[c.length - 1])}" r="14"/><circle class="tip" cx="${geo.X(c.length - 1)}" cy="${geo.Y(c[c.length - 1])}" r="5"/><text class="tipv" x="${geo.X(c.length - 1) - 10}" y="${geo.Y(c[c.length - 1]) - 14}" text-anchor="end">${fmt(c[c.length - 1])} USD</text><circle id="dot" r="6" fill="#fff" stroke="#e9b44c" stroke-width="3" style="opacity:0"/>`;
     const mh = mo.clientHeight, max = Math.max(...Object.values(D).flatMap(d => d.m.map(x => Math.abs(x[1])))), z = mh / 2, bw = (w - 8) / m.length;
     mo.innerHTML = m.map((x, i) => { const H = Math.max(1.5, Math.abs(x[1]) / max * (z - 4)); return `<rect x="${i * bw}" y="${x[1] >= 0 ? z - H : z}" width="${Math.max(1, bw - 2)}" height="${H}" rx="1.5" fill="${x[1] >= 0 ? "#3ddc9a" : "#ef6b5e"}"/>`; }).join("") + `<path d="M0 ${z}H${w}" stroke="#ffffff33"/>`;
     const v = m.map(x => x[1]);
     $("#stats").innerHTML = [[fmt(c[c.length - 1]) + " USD", "tích lũy 2021–2026"], [`${v.filter(x => x > 0).length} / ${v.length}`, "tháng tăng trưởng"], [fmt(Math.min(...v)) + " USD", "tháng thử thách nhất"], [D[cur].sut + " USD", "điều chỉnh lớn nhất từ đỉnh"]].map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
+    const yr = {}; m.forEach(([k, x]) => { yr[k.slice(0, 4)] = (yr[k.slice(0, 4)] || 0) + x; });
+    const top = Math.max(...Object.values(yr).map(Math.abs));
+    $("#years").innerHTML = Object.entries(yr).map(([y, x], i) => `<div style="--h:${Math.max(.08, Math.abs(x) / top).toFixed(3)};--i:${i}"${x < 0 ? ' class="neg"' : ""}><i></i><b>${fmt(x)}</b><span>${y}</span></div>`).join("");
+    count($("#big"), c[c.length - 1]);
+  }
+  let raf = 0;
+  function count(el, to) {
+    cancelAnimationFrame(raf);
+    if (calm) { el.textContent = fmt(to) + " USD"; return; }
+    const t0 = performance.now(), step = now => { const p = Math.min(1, (now - t0) / 1600); el.textContent = fmt(to * (1 - Math.pow(1 - p, 3))) + " USD"; if (p < 1) raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step);
   }
   const at = e => { const r = e.currentTarget.getBoundingClientRect(), n = D[cur].m.length; read(Math.max(0, Math.min(n - 1, Math.round((e.clientX - r.left) / (r.width - 8) * (n - 1))))); };
   ["#eq", "#mo"].forEach(s => { $(s).addEventListener("pointermove", at); $(s).addEventListener("pointerdown", at); });
   $$(".seg button[data-k]").forEach(b => b.addEventListener("click", () => { cur = b.dataset.k; $$(".seg button[data-k]").forEach(x => x.setAttribute("aria-pressed", x === b)); paint(); $("#read").textContent = "Chạm vào biểu đồ để khám phá từng tháng."; }));
   let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(paint, 150); });
   paint();
+  /* chỉ chạy chuyển động khi bảng hiện trên màn hình */
+  { const pf = $(".q-proof"); new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting) return; o.disconnect(); paint(); pf.classList.add("play"); }), { threshold: .2 }).observe(pf); }
 
   /* bài toán phí thi: số của một tài khoản 100.000 từ mô phỏng (thi Rủi ro cao, cầm quỹ Thận trọng); 50.000 bằng một nửa */
   const SIM = { 2: { lo: 0, mid: 1552, hi: 4619, n: 48, zero: 15 }, 3: { lo: 527, mid: 5443, hi: 8405, n: 36, zero: 0 } };

@@ -185,7 +185,7 @@
     if (!session) { paint(); return; }
     try {
       const [p, en] = await Promise.all([sb.from("products").select("id,title_vi,title_en,category,pages,sort").eq("active", true).order("sort", { ascending: true }), sb.from("entitlements").select("product_id,expires_at")]);
-      libDocs = p && !p.error && Array.isArray(p.data) ? p.data : [];
+      libDocs = p && !p.error && Array.isArray(p.data) ? p.data.filter(x => !/^quant-/.test(x.id)) : [];
       ((en && en.data) || []).forEach(r => { if (!r.expires_at || new Date(r.expires_at).getTime() > Date.now()) libOwned.add(r.product_id); });
       if (isAdm) libOwned.add("plan-all");
     } catch (e) { }

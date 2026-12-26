@@ -1218,7 +1218,7 @@
         sb.from("entitlements").select("*"),
       ]);
       if (p.error || e.error) err = t("loadErr");
-      products = p.data || [];
+      products = (p.data || []).filter(x => !/^quant-/.test(x.id));   // Quant Trading bán ở trang riêng, không phải tài liệu
       const now = Date.now();
       (e.data || []).forEach(r => { if (!r.expires_at || new Date(r.expires_at).getTime() > now) owned.set(r.product_id, r); });
       try { const a = await sb.rpc("is_admin"); isAdminUser = !!(a && a.data === true); } catch (e2) { isAdminUser = false; }
