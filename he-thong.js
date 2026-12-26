@@ -153,3 +153,5 @@
 })();
 /* thẻ hoàn phí mở đúng hộp OKX của website; chưa có nút thì sang khu thành viên */
 document.querySelector('a[href="#okx"]')?.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); const f = document.getElementById("wcOkxFab"); if (f) f.click(); else location.href = "account.html#okx"; });
+// Màn hình đầu trên điện thoại: tạm ẩn nút nổi để không che nút chính.
+(() => { const h = document.querySelector(".qx-hero"); if (h && "IntersectionObserver" in window) new IntersectionObserver(e => document.body.classList.toggle("qt-top", e[0].intersectionRatio > 0.45), { threshold: [0, 0.45, 0.46, 1] }).observe(h); })();
