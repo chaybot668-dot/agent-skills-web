@@ -47,7 +47,7 @@ const D={"an_toan":{"ten":"An toàn","m":[["2021.01",70.21],["2021.02",825.59],[
     b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
     calc(); const m = $("#mid"); m.classList.remove("pop"); void m.offsetWidth; m.classList.add("pop"); }));
   calc();
-  const dock = $("#dock"); addEventListener("scroll", () => dock.classList.toggle("show", scrollY > innerHeight * .9 && scrollY + innerHeight < document.body.scrollHeight - 420), { passive: true });
+  const dock = $("#dock"); addEventListener("scroll", () => dock.classList.toggle("show", scrollY > (document.querySelector(".qx-num")?.offsetTop || innerHeight) && scrollY + innerHeight < document.body.scrollHeight - 420), { passive: true });
 
   if (calm) return;
   /* đếm số khi hiện ra */
