@@ -254,7 +254,7 @@
      Chưa chạy SQL v64 thì các lệnh gọi lỗi âm thầm, web vẫn chạy bình thường. */
   (function () {
     const noop = () => { };
-    W.track = { doc: noop, cart: noop };
+    W.track = { doc: noop, cart: noop, event: noop };
     if ((!prod && !window.__wcTrackTest) || /\/(admin|pay-stub|offline)(\.html)?$/.test(location.pathname)) return;
     const API = "https://qgmobyxanpfoclgpfwvm.supabase.co/rest/v1/rpc/", KEY = "sb_publishable_IWf00NPmxrOtepvJa9GQag_FQOj5-71", TK = "sb-qgmobyxanpfoclgpfwvm-auth-token";
     const dnt = () => navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true;
@@ -291,6 +291,7 @@
     }
     W.track = {
       doc(id, kind, finished) { const a = auth(); if (!a && dnt()) return; visit(); call("track_doc", { p_vid: vid(), p_doc: id, p_kind: kind, p_finished: !!finished }, a); },
+      event(name) { if (dnt()) return; const k = "wc_ev_" + name; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch (e) { } call("track_event", { p_vid: vid(), p_name: name, p_path: location.pathname.slice(0, 60) }, auth()); },
       cart(items) { const a = auth(); if (!a) return; const s = a.u + ":" + items.join(","); try { if (sessionStorage.getItem("wc_tkc") === s) return; sessionStorage.setItem("wc_tkc", s); } catch (e) { } call("track_cart", { p_items: items }, a); },
     };
     const run = () => { visit(); setTimeout(visit, 4000); setTimeout(visit, 15000); };   // đăng nhập Google xong phiên mới được lưu: thử lại để gắn khách với tài khoản

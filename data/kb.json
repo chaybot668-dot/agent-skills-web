@@ -1,0 +1,400 @@
+{
+"version": "2026-12-26",
+"start": {
+"a": "Chào bạn, tôi là trợ lý tự động của WISTONE (không phải người thật). Hiện bạn đang thiếu điều gì nhất?",
+"chips": [
+"Thiếu kiến thức",
+"Thiếu phương pháp",
+"Thiếu thời gian",
+"Giá Quant Trading",
+"Gặp người hỗ trợ"
+]
+},
+"fallback": {
+"a": "Tôi chưa có thông tin đã xác minh cho câu này nên không đoán. Bạn gửi câu hỏi cho đội ngũ WISTONE nhé.",
+"links": [
+[
+"Gửi câu hỏi cho đội ngũ",
+"index.html#contact-form"
+]
+],
+"chips": [
+"Quant Trading là gì",
+"Rủi ro",
+"Dữ liệu kiểm chứng"
+]
+},
+"items": [
+{
+"id": "secret",
+"k": [
+"cong thuc",
+"diem vao lenh the nao",
+"chi bao gi",
+"ma nguon",
+"mq5",
+"chien luoc cu the"
+],
+"a": "Công thức và điều kiện vào lệnh là tài sản được giữ kín. Bạn xem được ngày giờ, chiều và giá vào của từng lệnh trong kiểm thử.",
+"links": [
+[
+"Nhật ký vào lệnh",
+"nhat-ky-lenh.html"
+]
+]
+},
+{
+"id": "cred",
+"k": [
+"mat khau",
+"private key",
+"seed",
+"dang nhap san cua toi",
+"api key"
+],
+"a": "Đừng gửi mật khẩu, khóa bí mật hay thông tin đăng nhập sàn cho bất kỳ ai, kể cả ở đây. WISTONE không cần những thông tin đó để tư vấn."
+},
+{
+"id": "loan",
+"k": [
+"vay tien",
+"di vay",
+"the tin dung",
+"cam co",
+"no nan",
+"go lo",
+"go lai",
+"go von",
+"muon go",
+"lo nang"
+],
+"a": "Xin đừng vay tiền hay dùng tiền sinh hoạt để giao dịch, và đừng mua sản phẩm với mong muốn gỡ lỗ nhanh. Giao dịch có thể làm bạn mất thêm. Nếu đang áp lực, hãy tạm dừng giao dịch và nói chuyện với người bạn tin."
+},
+{
+"id": "advice",
+"k": [
+"co nen mua",
+"nen vao lenh",
+"mua ma nao",
+"nasdaq len hay xuong",
+"du doan",
+"khuyen nghi"
+],
+"a": "Tôi không đưa khuyến nghị giao dịch hay đầu tư cho cá nhân. Tôi có thể giải thích sản phẩm, dữ liệu và rủi ro để bạn tự quyết định."
+},
+{
+"id": "guarantee",
+"k": [
+"chac chan",
+"cam ket",
+"bao dam",
+"loi nhuan bao nhieu",
+"moi thang kiem duoc",
+"co lai khong",
+"sinh loi khong",
+"dam bao",
+"dam bao loi",
+"tat ca lenh deu thang",
+"thang het"
+],
+"a": "Không. Giao dịch luôn có rủi ro. Hãy đánh giá Quant Trading bằng dữ liệu kiểm thử, kỳ vọng sau chi phí, sụt giảm và điều kiện thị trường. Kết quả quá khứ không bảo đảm tương lai.",
+"links": [
+[
+"Xem dữ liệu",
+"quant-trading.html#bang-chung"
+]
+]
+},
+{
+"id": "need-know",
+"k": [
+"thieu kien thuc",
+"moi bat dau",
+"chua biet gi",
+"hoc dau tu",
+"academy"
+],
+"a": "Bạn nên bắt đầu ở Academy: học theo lộ trình, từ nền tảng tới quản trị rủi ro. Trước khi tìm lợi nhuận, hãy học cách hiểu thị trường.",
+"links": [
+[
+"Xem Academy",
+"academy.html"
+],
+[
+"Các gói Academy",
+"academy.html#plans"
+]
+]
+},
+{
+"id": "need-method",
+"k": [
+"thieu phuong phap",
+"hoc nhieu",
+"ky luat",
+"supreme",
+"1 1",
+"kem rieng"
+],
+"a": "Supreme dành cho người muốn đi sâu về phương pháp, thực hành và được đồng hành theo quyền lợi của gói. Có gói 1 năm, 3 năm và trọn đời; quyền lợi khác nhau ghi rõ trên trang.",
+"links": [
+[
+"Xem quyền lợi Supreme",
+"supreme.html#plans"
+]
+]
+},
+{
+"id": "need-time",
+"k": [
+"thieu thoi gian",
+"ban ron",
+"khong co thoi gian",
+"tu dong"
+],
+"a": "Quant Trading tự động hóa việc tìm và thực thi lệnh theo quy tắc, nên bạn không phải canh biểu đồ liên tục. Bạn vẫn cần giám sát và vẫn chịu rủi ro.",
+"links": [
+[
+"Cách hệ thống hoạt động",
+"quant-trading.html#he-thong"
+]
+]
+},
+{
+"id": "what",
+"k": [
+"quant trading la gi",
+"tai sao phai dung",
+"he thong la gi",
+"robot",
+"bot"
+],
+"a": "Quant Trading là hệ thống giao dịch định lượng tự động trên Nasdaq 100, chạy trên MetaTrader 5 theo quy tắc lập trình sẵn. Dành cho người muốn thực thi theo hệ thống thay vì liên tục tìm lệnh thủ công.",
+"links": [
+[
+"Khám phá",
+"quant-trading.html"
+]
+]
+},
+{
+"id": "casino",
+"k": [
+"casino",
+"roulette",
+"so 0",
+"o so khong"
+],
+"a": "Ví dụ Roulette giải thích rằng một lợi thế xác suất nhỏ tạo khác biệt qua nhiều lần: thêm ô số 0 thì nhà cái có lợi thế khoảng 2,70% ở cửa chẵn lẻ. Lợi thế của casino do luật chơi, còn lợi thế của Quant Trading phải kiểm chứng bằng dữ liệu và có thể thay đổi.",
+"links": [
+[
+"Xem minh họa",
+"quant-trading.html#nguyen-ly"
+]
+]
+},
+{
+"id": "edge",
+"k": [
+"loi the thong ke",
+"ky vong",
+"expectancy",
+"edge",
+"hoa von"
+],
+"a": "Kỳ vọng = tỷ lệ thắng × lãi trung bình − tỷ lệ thua × lỗ trung bình − chi phí. Trong kiểm thử 589 lệnh: thắng 44,5%, lãi trung bình 1,57R, lỗ trung bình 0,83R, kỳ vọng khoảng +0,237R mỗi lệnh, chưa gồm trượt giá thật.",
+"links": [
+[
+"Công cụ mô phỏng",
+"quant-trading.html#mo-phong"
+]
+]
+},
+{
+"id": "winrate",
+"k": [
+"win rate",
+"ty le thang",
+"risk reward",
+"rr"
+],
+"a": "Trong kiểm thử, tỷ lệ thắng 44,5% (262/589). Thấp hơn 50% vẫn có kỳ vọng dương vì lệnh thắng trung bình lớn hơn lệnh thua. Tỷ lệ thắng không kể hết câu chuyện.",
+"links": [
+[
+"Xem dữ liệu",
+"quant-trading.html#bang-chung"
+]
+]
+},
+{
+"id": "dd",
+"k": [
+"drawdown",
+"sut giam",
+"thua lo",
+"chuoi thua",
+"lo nhieu nhat",
+"rui ro"
+],
+"a": "Có thể thua lỗ. Trong kiểm thử trên 100.000 USD: sụt giảm equity lớn nhất khoảng 10.183 USD (Rủi ro cao), 7.406 USD (Thận trọng), 4.623 USD (An toàn); chuỗi thua dài nhất 10 lệnh. Tương lai có thể xấu hơn.",
+"links": [
+[
+"Công bố rủi ro",
+"terms.html#he-thong"
+]
+]
+},
+{
+"id": "proof",
+"k": [
+"du lieu",
+"kiem chung",
+"backtest",
+"live",
+"chay that",
+"bang chung",
+"ket qua",
+"tin duoc",
+"danh gia he thong",
+"lua dao",
+"uy tin"
+],
+"a": "Toàn bộ số liệu là backtest MT5 bằng giá tick 2021–2026, chưa có forward test, demo trực tiếp hay tài khoản thật, và chưa có kiểm toán độc lập. Lưu ý: ở giai đoạn 2021–2024, phần lớn lãi đến từ 43 lệnh bị giữ qua ngày nghỉ do một lỗi giờ đóng lệnh chưa sửa.",
+"links": [
+[
+"Trung tâm dữ liệu",
+"quant-trading.html#bang-chung"
+],
+[
+"Phần đã kiểm và chưa kiểm",
+"quant-trading.html#do-ben"
+]
+]
+},
+{
+"id": "setup",
+"k": [
+"cai dat",
+"thiet lap",
+"mt5",
+"metatrader",
+"vps",
+"yeu cau"
+],
+"a": "Cần MetaTrader 5, tài khoản demo USD kiểu hedging có mã Nasdaq 100, máy tính hoặc VPS bật liên tục. Gắn tệp .ex5 vào biểu đồ, nhập cỡ tài khoản, mức rủi ro, giai đoạn. Phiên bản hiện tại từ chối tài khoản thật.",
+"links": [
+[
+"Các bước",
+"quant-trading.html#trai-nghiem"
+]
+]
+},
+{
+"id": "stop",
+"k": [
+"dung he thong",
+"ngung",
+"mat mang",
+"mat ket noi",
+"tat he thong",
+"tat bot",
+"tam dung"
+],
+"a": "Bạn dừng bằng cách tắt Algo Trading hoặc gỡ khỏi biểu đồ; lệnh đang mở cần đóng tay. Khi mất mạng hoặc máy tắt, hệ thống không gửi hay đóng lệnh được, hãy tự kiểm tra vị thế."
+},
+{
+"id": "price",
+"k": [
+"bao nhieu tien",
+"chi phi",
+"thanh toan",
+"voucher",
+"ma giam",
+"uu dai",
+"gia bao nhieu",
+"gia ban",
+"bang gia",
+"gia the nao",
+"gia goi",
+"gia quant"
+],
+"a": "Giá khai trương: 1 năm 6.800.000đ (niêm yết 8.900.000đ), 3 năm 13.700.000đ (17.900.000đ), trọn đời 22.200.000đ (29.000.000đ). Gói 3 năm và trọn đời áp được mã WISTONE1TR giảm thêm 1.000.000đ, mỗi tài khoản một lần. Chưa gồm chi phí giao dịch và VPS.",
+"links": [
+[
+"Bảng giá",
+"quant-trading.html#goi"
+]
+]
+},
+{
+"id": "fund",
+"k": [
+"quy cap von",
+"thi quy",
+"the5ers",
+"prop firm",
+"ftmo"
+],
+"a": "Lưu ý: điều khoản The5ers mục 10.1.7 cấm phần mềm của bên thứ ba khi người khác mở cùng lệnh và khi bạn không sở hữu mã nguồn. Hãy hỏi quỹ trước khi dùng.",
+"links": [
+[
+"Điều khoản",
+"terms.html#he-thong"
+]
+]
+},
+{
+"id": "human",
+"k": [
+"gap nguoi",
+"lien he",
+"ho tro",
+"tu van vien",
+"zalo",
+"hotline"
+],
+"a": "Bạn gửi thông tin qua biểu mẫu liên hệ, đội ngũ WISTONE sẽ trả lời.",
+"links": [
+[
+"Liên hệ WISTONE",
+"index.html#contact-form"
+]
+]
+},
+{
+"id": "real",
+"k": [
+"tai khoan that",
+"tien that",
+"chay that duoc khong"
+],
+"a": "Chưa. Phiên bản hiện tại chỉ chạy trên tài khoản demo và từ chối tài khoản thật. Hãy cân nhắc kỹ điều này trước khi mua.",
+"links": [
+[
+"Giới hạn hiện tại",
+"quant-trading.html#trai-nghiem"
+]
+]
+},
+{
+"id": "refund",
+"k": [
+"hoan tien",
+"tra lai tien",
+"doi tra",
+"bao hanh"
+],
+"a": "Tôi chưa có chính sách hoàn tiền riêng cho việc mua lẻ để trả lời chắc chắn. Bạn đọc điều khoản và hỏi đội ngũ trước khi thanh toán.",
+"links": [
+[
+"Điều khoản",
+"terms.html"
+],
+[
+"Hỏi đội ngũ",
+"index.html#contact-form"
+]
+]
+}
+]
+}
