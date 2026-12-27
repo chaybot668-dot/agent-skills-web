@@ -1232,11 +1232,15 @@ test("nút 'Vào học' trên menu của khách và người chưa có Supreme d
 
 test("trang Supreme không còn hứa video xem thử miễn phí và không có thẻ FREE giả trong hình minh họa", async () => {
   const b = await chromium.launch(); const p = await localPage(b, { lang: "vi" });
-  await p.goto("http://site.test/supreme.html?intro=1"); await p.waitForSelector(".lp-mock");
+  await p.goto("http://site.test/supreme.html?intro=1"); await p.waitForSelector(".sup-strip");
   const body = await p.locator("body").innerText();
   for (const bad of [/xem bài học miễn phí/i, /học thử/i, /xem thử miễn phí/i, /bài học xem thử/i, /FREE PREVIEW/i, /Watch free lessons/i]) assert.doesNotMatch(body, bad);
-  assert.equal(await p.locator(".lp-mock .lp-tag:not(.pro)").count(), 0, "hình minh họa không còn thẻ FREE");
-  assert.match(await p.locator(".lp-mock").innerText(), /link xem riêng tư/i);
+  assert.equal(await p.locator(".sup-strip li").count(), 5);
+  assert.match(body, /link xem riêng tư/i);
+  /* trọn bộ quà tặng: đúng số buổi 1:1 theo gói, gói 1 năm không có buổi 1:1 */
+  assert.match(await p.locator("#spbGift").innerText(), /5 buổi 1:1/);
+  await p.click('[data-gf="spl"]'); assert.match(await p.locator("#spbGift").innerText(), /10 buổi 1:1[\s\S]*trọn đời/);
+  await p.click('[data-gf="sp1"]'); assert.match(await p.locator("#spbGift li.off").innerText(), /Mở từ gói Elite/);
   assert.equal(await p.locator('a[href="learn.html"]').count(), 0);
   assert.equal(await p.locator(".lp-hero .lp-btn-gold").getAttribute("href"), "#plans");
   const h = await localPage(b, { lang: "en" }); await h.goto("http://site.test/index.html");

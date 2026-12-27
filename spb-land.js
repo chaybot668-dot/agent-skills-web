@@ -12,6 +12,22 @@
     var pn = document.getElementById("spbPains"); if (pn) pn.innerHTML = B.painsHtml(lg); if (pn) B.observe(pn);
     var ss = document.getElementById("spbSession"); if (ss) ss.innerHTML = B.sessionHtml(lg, "plans");
     var m = document.getElementById("spbMatrix"); if (m) m.innerHTML = B.matrixHtml(lg);
+    gifts();
+  }
+  /* trọn bộ quà tặng: giá gói đọc lại từ thẻ gói (số do máy chủ trả về), giá Academy đọc từ bảng công khai */
+  var gb = document.getElementById("spbGift"), plan = "sp3", acad = null;
+  function gifts() {
+    if (!gb) return;
+    var lg = document.documentElement.lang === "vi" ? "vi" : "en", c = document.querySelector('.lp-plan[data-usd="' + plan + '"]'), q = function (s) { var e = c && c.querySelector(s); return e ? e.textContent.trim() : ""; };
+    var vnd = q("[data-vnd]").replace(/[^\d]/g, ""), html = B.giftHtml(lg, plan, acad, lg === "vi" && vnd ? Number(vnd).toLocaleString("vi-VN") + " đ" : q(".lp-price b"));
+    if (html !== gifts.last) { var f = gb.contains(document.activeElement) && document.activeElement.getAttribute("data-gf"); gb.innerHTML = gifts.last = html; if (f) gb.querySelector('[data-gf="' + f + '"]').focus({ preventScroll: true }); }
+  }
+  if (gb) {
+    gb.addEventListener("click", function (e) { var b = e.target.closest("[data-gf]"); if (b) { plan = b.getAttribute("data-gf"); gifts(); } });
+    var tm = 0, pl = document.querySelector(".lp-plans");
+    if (pl) new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(gifts, 300); }).observe(pl, { childList: true, characterData: true, subtree: true });
+    fetch("https://qgmobyxanpfoclgpfwvm.supabase.co/rest/v1/offer?select=price_m6_sale,price_y1_sale,usd_m6_sale,usd_y1_sale&id=eq.1", { headers: { apikey: "sb_publishable_IWf00NPmxrOtepvJa9GQag_FQOj5-71" } })
+      .then(function (r) { return r.ok ? r.json() : []; }).then(function (r) { var o = r && r[0]; if (!o) return; acad = { sp3: { vnd: +o.price_m6_sale || 0, usd: +o.usd_m6_sale || 0 }, spl: { vnd: +o.price_y1_sale || 0, usd: +o.usd_y1_sale || 0 } }; gifts(); }).catch(function () { });
   }
   draw();
   new MutationObserver(function () { draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });

@@ -80,6 +80,44 @@
     else { on = true; go(); }
   }
 
+  /* ---------- nền móng và tòa tháp: mặt cắt dựng theo bốn bước đọc ---------- */
+  const fmS = $("#fmS");
+  if (fmS) {
+    const G = 420, R = (() => { let s = 7; return () => (s = s * 16807 % 2147483647) / 2147483647; })(), lit = [], dim = [];
+    /* mỗi khối: giữa x, nửa rộng mặt trước, mặt bên, đáy, đỉnh */
+    const T = [[282, 82, 54, G, 268], [282, 64, 44, 268, 150], [282, 46, 34, 150, 76], [282, 26, 20, 76, 44]];
+    const body = T.map(([x, a, b, y0, y1]) => {
+      const r = x + a, k = b * .32;
+      for (let y = y0 - 10; y > y1 + 5; y -= 7.5) {
+        for (let u = x - a + 5; u < r - 5; u += 6) (R() < .36 ? lit : dim).push(`M${u} ${y}h3.4v4h-3.4z`);
+        for (let u = 4; u < b - 4; u += 5.5) { const d = -k * u / b; (R() < .2 ? lit : dim).push(`M${r + u} ${(y + d).toFixed(1)}l3 ${(-k * 3 / b).toFixed(1)}v4l-3 ${(k * 3 / b).toFixed(1)}z`); }
+      }
+      return `<path d="M${x - a} ${y0}V${y1}H${r}V${y0}z" fill="url(#fmA)"/><path d="M${r} ${y0}V${y1}l${b} ${-k}V${y0}z" fill="url(#fmB)"/><path d="M${x - a} ${y1}H${r}l${b} ${-k}H${x - a + b}z" fill="#5b4722"/><path d="M${x - a} ${y0}V${y1}H${r}M${r} ${y0}V${y1}l${b} ${-k}" class="e"/>`;
+    }).join("");
+    const pile = [0, 1, 2, 3, 4, 5, 6].map(i => { const x = 208 + i * 31, h = 700 - Math.abs(i - 3) * 22; return `<path d="M${x} 494h13V${h}l-6.5 13-6.5-13z" fill="url(#fmP)"/><path d="M${x} 494V${h}" class="e"/>`; }).join("");
+    const strata = [[470, 9], [545, -11], [622, 8], [700, -7]].map(([y, d]) => `<path d="M0 ${y}C150 ${y + d} 300 ${y - d} 450 ${y + d / 2}S560 ${y} 600 ${y - d}" class="st"/>`).join("");
+    fmS.innerHTML = `<defs><linearGradient id="fmA" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3a2f1c"/><stop offset="1" stop-color="#15120c"/></linearGradient><linearGradient id="fmB" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#1c1710"/><stop offset="1" stop-color="#0b0a08"/></linearGradient><linearGradient id="fmP" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f0d48c"/><stop offset="1" stop-color="#6d5220"/></linearGradient><linearGradient id="fmE" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1b150c"/><stop offset="1" stop-color="#080705"/></linearGradient><radialGradient id="fmH"><stop stop-color="#e9b44c" stop-opacity=".34"/><stop offset="1" stop-color="#e9b44c" stop-opacity="0"/></radialGradient><clipPath id="fmU"><rect x="0" y="${G}" width="600" height="0"/></clipPath><clipPath id="fmD"><rect x="0" y="${G}" width="600" height="0"/></clipPath></defs>` +
+      `<ellipse cx="300" cy="250" rx="270" ry="250" fill="url(#fmH)" class="halo"/><rect y="${G}" width="600" height="${760 - G}" fill="url(#fmE)"/>${strata}<path d="M0 ${G}V352h46v-28h38v60h34v36zM600 ${G}V336h-40v-34h-44v70h-38v48z" fill="#12100b"/>` +
+      `<g clip-path="url(#fmD)"><path d="M176 ${G}h262v40H176z" fill="#2b2213"/><path d="M190 460h234v34H190z" fill="url(#fmP)"/><path d="M176 ${G}v40h14v34M438 ${G}v40h-14v34" class="e"/>${pile}</g>` +
+      `<g clip-path="url(#fmU)">${body}<path d="${dim.join("")}" fill="#e9b44c" opacity=".13"/><path d="${lit.join("")}" fill="#ffdf96"/><path d="M292 40V6" stroke="#f6d98a" stroke-width="2"/></g>` +
+      `<path d="M0 ${G}H600" class="gl"/><text x="26" y="42">Phần ai cũng thấy</text><text x="26" y="738">Phần chỉ người xây mới biết</text>`;
+    const up = fmS.querySelector("#fmU rect"), dn = fmS.querySelector("#fmD rect"), halo = fmS.querySelector(".halo"), pic = fmS.closest(".fm-pic"), li = [...document.querySelectorAll(".fm-st li")];
+    const AIM = [[.42, 0], [1, 0], [1, .56], [1, 1]], now = [0, 0]; let aim = AIM[0], raf = 0;
+    const put = () => { const h = G * now[1]; up.setAttribute("y", G - h); up.setAttribute("height", h); dn.setAttribute("height", (760 - G) * now[0]); halo.setAttribute("opacity", now[1].toFixed(2)); };
+    const tick = () => { let go = false; aim.forEach((a, i) => { const d = a - now[i]; if (Math.abs(d) > .002) { now[i] += Math.sign(d) * Math.min(Math.abs(d), .004 + Math.abs(d) * .045); go = true; } else now[i] = a; }); put(); raf = go ? requestAnimationFrame(tick) : 0; };
+    const stage = i => { if (pic.dataset.s === String(i) && raf) return; pic.dataset.s = i; li.forEach((e, k) => e.classList.toggle("on", k <= i)); aim = AIM[i]; if (!raf) raf = requestAnimationFrame(tick); };
+    put();
+    if (calm || !("IntersectionObserver" in window)) { now[0] = now[1] = 1; put(); li.forEach(e => e.classList.add("on")); }
+    else if (matchMedia("(min-width:900px)").matches) {   /* máy tính: hình đứng yên, dựng theo bước đang đọc */
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) stage(li.indexOf(e.target)); }), { rootMargin: "-45% 0px -45% 0px" });
+      li.forEach(e => io.observe(e));
+    } else {   /* điện thoại: thấy hình là móng xuống trước, tháp lên sau */
+      li.forEach(e => e.classList.add("on"));
+      const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); aim = AIM[1]; if (!raf) raf = requestAnimationFrame(tick); setTimeout(() => { aim = AIM[3]; if (!raf) raf = requestAnimationFrame(tick); }, 1500); } }, { threshold: .35 });
+      io.observe(pic);
+    }
+  }
+
   /* ---------- công cụ mô phỏng ---------- */
   const simF = $("#simF");
   if (simF) {
@@ -90,7 +128,7 @@
     const read = () => { const v = {}; ids.forEach(i => { const el = $("#" + i); v[i] = +el.value; const u = el.dataset.suf; $("#" + i + "O").textContent = i === "sR" ? num(v[i], 2) + "% vốn" : num(v[i], i === "sN" ? 0 : i === "sW" ? 1 : 2) + u; }); return v; };
     const run = () => {
       const v = read(), p = v.sW / 100, win = v.sAW - v.sC, loss = v.sAL + v.sC, N = v.sN, E = p * v.sAW - (1 - p) * v.sAL - v.sC;
-      $("#simK").innerHTML = kp([[num(100 * loss / (v.sAW + v.sAL), 1) + "%", "tỷ lệ thắng hòa vốn"], [sg(E, 3) + "R", "kỳ vọng mỗi lệnh", "gold"], [sg(E * N, 0) + "R", "kỳ vọng sau " + num(N) + " lệnh"], [num(N * p), "lệnh thắng kỳ vọng"], [num(N * (1 - p)), "lệnh thua kỳ vọng"]]);
+      $("#simK").innerHTML = kp([[sg(E, 3) + "R", "kỳ vọng mỗi lệnh", "gold"], [sg(E * N, 0) + "R", "kỳ vọng sau " + num(N) + " lệnh"], [p < 1 && loss > 0 ? num(p * win / ((1 - p) * loss), 2) : "∞", "hệ số lợi nhuận"], [num(win / loss, 2) + "×", "lãi so với lỗ trung bình"]]);
       const rnd = rand(20261226), step = Math.max(1, Math.floor(N / 100)), cols = [], ends = [], dds = [], ls = [], ws = [], paths = [];
       for (let r = 0; r < RUNS; r++) {
         let c = 0, peak = 0, dd = 0, l = 0, w = 0, ml = 0, mw = 0, k = 0; const path = r < 40 ? [0] : null;
@@ -141,12 +179,12 @@
     };
     const paint = () => {
       const L = D.levels[cur];
-      $("#bento").innerHTML = kp([[sg(L.net) + " USD", "lãi ròng 2021–2026", "big"], [num(L.pf, 2), "hệ số lợi nhuận"], [num(L.n), "tổng số lệnh"], [num(L.win, 1) + "%", "tỷ lệ thắng"], [sg(L.E_usd) + " USD", "kỳ vọng mỗi lệnh (" + sg(L.E, 3) + "R)"], [sg(L.avgW_usd) + " USD", "lãi trung bình"], ["−" + num(L.avgL_usd) + " USD", "lỗ trung bình"], ["−" + num(L.dd_equity) + " USD", "sụt giảm lớn nhất (equity)", "neg2"], [num(L.sharpe, 2), "Sharpe (năm)"], [num(L.rf, 2), "hệ số hồi phục"]]);
+      $("#bento").innerHTML = kp([[sg(L.net) + " USD", "lãi ròng 2021–2026", "big"], [num(L.pf, 2), "hệ số lợi nhuận"], [num(L.n), "tổng số lệnh"], [num(L.avgW_usd / L.avgL_usd, 2) + "×", "lãi trung bình so với lỗ trung bình"], [sg(L.E_usd) + " USD", "kỳ vọng mỗi lệnh (" + sg(L.E, 3) + "R)"], [sg(L.avgW_usd) + " USD", "lãi trung bình"], ["−" + num(L.avgL_usd) + " USD", "lỗ trung bình"], ["−" + num(L.dd_equity) + " USD", "sụt giảm lớn nhất (equity)", "neg2"], [num(L.sharpe, 2), "Sharpe (năm)"], [num(L.rf, 2), "hệ số hồi phục"]]);
       chart(eq, L.curve, p => p[1], "#f6d98a", "rgba(233,180,76,.16)", "cộng dồn");
       const m = Object.fromEntries(L.months), max = Math.max(...L.months.map(x => Math.abs(x[1])));
       $("#heat").innerHTML = '<span></span>' + Array.from({ length: 12 }, (_, i) => `<span>T${i + 1}</span>`).join("") + Object.keys(L.years).map(y => `<span>${y}</span>` + Array.from({ length: 12 }, (_, i) => { const k = y + "." + String(i + 1).padStart(2, "0"), v = m[k]; return v === undefined ? "<i></i>" : `<button type="button" style="--a:${(.18 + .82 * Math.abs(v) / max).toFixed(2)}" class="${v < 0 ? "neg" : "pos"}" data-t="Tháng ${i + 1}/${y}: ${sg(v)} USD." aria-label="Tháng ${i + 1}/${y}: ${sg(v)} USD">${sg(v / 1000, 1)}k</button>`; }).join("")).join("");
-      $("#yt").innerHTML = "<thead><tr><th>Năm</th><th>Lệnh</th><th>Thắng</th><th>Lãi ròng USD</th></tr></thead><tbody>" + Object.entries(L.years).map(([y, a]) => `<tr><td>${y}</td><td>${a.n}</td><td>${num(a.win, 1)}%</td><td class="${a.net < 0 ? "neg" : "pos"}">${sg(a.net)}</td></tr>`).join("") + "</tbody>";
-      $("#pt").innerHTML = "<thead><tr><th>Nhóm</th><th>Lệnh</th><th>Thắng</th><th>Kỳ vọng</th></tr></thead><tbody>" + [["2021–2024", L.early], ["2025–2026", L.late], ["Lệnh mua", L.long], ["Lệnh bán", L.short]].map(([t, a]) => `<tr><td>${t}</td><td>${a.n}</td><td>${num(a.win, 1)}%</td><td>${sg(a.E, 3)}R</td></tr>`).join("") + "</tbody>";
+      $("#yt").innerHTML = "<thead><tr><th>Năm</th><th>Lệnh</th><th>Trên vốn</th><th>Lãi ròng USD</th></tr></thead><tbody>" + Object.entries(L.years).map(([y, a]) => `<tr><td>${y}</td><td>${a.n}</td><td>${sg(a.net / 1000, 1)}%</td><td class="${a.net < 0 ? "neg" : "pos"}">${sg(a.net)}</td></tr>`).join("") + "</tbody>";
+      $("#pt").innerHTML = "<thead><tr><th>Nhóm</th><th>Lệnh</th><th>Lãi ròng USD</th><th>Kỳ vọng</th></tr></thead><tbody>" + [["2021–2024", L.early], ["2025–2026", L.late], ["Lệnh mua", L.long], ["Lệnh bán", L.short]].map(([t, a]) => `<tr><td>${t}</td><td>${a.n}</td><td>${sg(a.net)}</td><td>${sg(a.E, 3)}R</td></tr>`).join("") + "</tbody>";
       const h = $("#hist");
       if (h) {
         const w = h.clientWidth, H = h.clientHeight, vals = L.months.map(x => x[1]), lo = Math.floor(Math.min(...vals) / 1000) * 1000, hi = Math.ceil(Math.max(...vals) / 1000) * 1000, k = Math.round((hi - lo) / 1000), c = Array(k).fill(0);
