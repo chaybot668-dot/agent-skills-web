@@ -1,6 +1,7 @@
 /* Danh mục quyền lợi Supreme: MỘT nguồn dữ liệu duy nhất cho thẻ gói (supreme.js), trang giới thiệu (supreme.html) và bảng so sánh.
    Không chứa giá, khuyến mãi hay thời hạn thanh toán: những thứ đó vẫn lấy từ máy chủ (supreme_offer, create-payment).
    Mỗi quyền lợi: id, from (gói đầu tiên có), on (bật/tắt), order (thứ tự hiển thị), vi/en (mô tả), plan (mô tả riêng theo gói nếu khác).
+   hi: true = quyền lợi nổi bật, đứng đầu danh sách trên thẻ gói.
    Gói cao kế thừa gói thấp: quyền lợi chỉ khai báo MỘT lần ở gói đầu tiên có nó, không cộng dồn trùng.
    Muốn thêm/sửa/ẩn một quyền lợi: sửa đúng một dòng trong ITEMS, không đụng tới giao diện.
    Sau này có thể thay ITEMS bằng dữ liệu đọc từ bảng cơ sở dữ liệu (xem báo cáo kế hoạch), cấu trúc dòng giữ nguyên. */
@@ -11,16 +12,16 @@
   /* kind: "base" = quyền lợi hiện có từ trước (giữ nguyên) | "new" = quyền lợi theo brief nâng cấp (cần phê duyệt cuối của chủ sở hữu) */
   var ITEMS = [
     /* ---- Quyền lợi hiện có, giữ nguyên nội dung ---- */
-    { id: "lounge", from: "sp1", on: true, order: 10, kind: "base", vi: "Vào Supreme Lounge: nhận thông báo trực tiếp và thảo luận cùng các thành viên", en: "Supreme Lounge: live announcements and discussion with members" },
-    { id: "entries", from: "sp1", on: true, order: 20, kind: "base", vi: "Xem các điểm vào lệnh ADMIN chia sẻ khi chính họ đầu tư", en: "See the entry points the ADMIN shares when investing" },
+    { id: "lounge", hi: true, from: "sp1", on: true, order: 10, kind: "base", vi: "Vào Supreme Lounge: nhận thông báo trực tiếp và thảo luận cùng các thành viên", en: "Supreme Lounge: live announcements and discussion with members" },
+    { id: "entries", hi: true, from: "sp1", on: true, order: 20, kind: "base", vi: "Xem các điểm vào lệnh ADMIN chia sẻ khi chính họ đầu tư", en: "See the entry points the ADMIN shares when investing" },
     { id: "views", from: "sp1", on: true, order: 30, kind: "base", vi: "Kinh nghiệm, góc nhìn và tầm nhìn dài hạn được chia sẻ thường xuyên", en: "Experience, views and long-term outlook shared regularly" },
     { id: "trends", from: "sp1", on: true, order: 40, kind: "base", vi: "Định hướng danh mục theo xu hướng tương lai: bán dẫn, AI, phần cứng, y tế, chăm sóc sức khỏe", en: "Portfolio direction by future trends: semiconductors, AI, hardware, healthcare, wellness" },
     { id: "classroom", from: "sp1", on: true, order: 50, kind: "base", vi: "Video riêng tư theo lộ trình của đội ngũ ADMIN, xem qua link ADMIN gửi", en: "Private videos on the ADMIN team's learning path, watched via the link ADMIN sends" },
     /* ---- Học nhóm, video, Indicator: chung cho cả ba gói (theo brief) ---- */
     { id: "group10", from: "sp1", on: true, order: 70, kind: "new", vi: "Tham gia 10 buổi học nhóm", en: "Join 10 group learning sessions" },
     { id: "method", from: "sp1", on: true, order: 80, kind: "new", vi: "Tiếp cận kiến thức và phương pháp đầu tư thông qua chương trình học nhóm", en: "Access investing knowledge and methods through the group program" },
-    { id: "replay", from: "sp1", on: true, order: 90, kind: "new", vi: "Xem lại video ghi hình và recap sau mỗi buổi học được ghi hình", en: "Rewatch recordings and recaps after each recorded session" },
-    { id: "private", from: "sp1", on: true, order: 100, kind: "new", vi: "Xem video riêng tư (YouTube) qua đúng email bạn đăng ký, được ADMIN cấp quyền xem", en: "Private video (YouTube) viewed through the email you registered, with viewing access granted by ADMIN" },
+    { id: "replay", hi: true, from: "sp1", on: true, order: 90, kind: "new", vi: "Xem lại video ghi hình và recap sau mỗi buổi học được ghi hình", en: "Rewatch recordings and recaps after each recorded session" },
+    { id: "private", hi: true, from: "sp1", on: true, order: 100, kind: "new", vi: "Xem video riêng tư (YouTube) qua đúng email bạn đăng ký, được ADMIN cấp quyền xem", en: "Private video (YouTube) viewed through the email you registered, with viewing access granted by ADMIN" },
     { id: "indicator", from: "sp1", on: true, order: 110, kind: "new", vi: "Sử dụng Indicator độc quyền trong thời hạn thành viên", en: "Use the proprietary Indicator during your membership",
       plan: { sp1: { vi: "Indicator độc quyền trên TradingView và các nền tảng được hỗ trợ, trong thời hạn thành viên 1 năm", en: "Proprietary Indicator on TradingView and other supported platforms, for the 1-year membership" }, sp3: { vi: "Indicator độc quyền trên TradingView và các nền tảng được hỗ trợ, trong thời hạn thành viên 3 năm", en: "Proprietary Indicator on TradingView and other supported platforms, for the 3-year membership" }, spl: { vi: "Indicator độc quyền trên TradingView và các nền tảng được hỗ trợ, trọn đời theo điều kiện thành viên", en: "Proprietary Indicator on TradingView and other supported platforms, for life per membership terms" } } },
     { id: "auto", from: "sp1", on: true, order: 60, kind: "new", vi: "Hệ thống Wistone Quant Trading theo thời hạn thành viên", en: "Wistone Quant Trading system for your membership term",
@@ -28,17 +29,17 @@
     /* ---- Thêm ở gói 3 năm ---- */
     { id: "one5", from: "sp3", on: true, order: 120, kind: "new", vi: "05 buổi đào tạo cá nhân 1:1", en: "5 personal 1:1 training sessions" },
     { id: "talk", from: "sp3", on: true, order: 130, kind: "new", vi: "Trao đổi trực tiếp về kiến thức và phương pháp đầu tư của từng thành viên", en: "Direct discussion of each member's investing knowledge and methods" },
-    { id: "pf_help", from: "sp3", on: true, order: 140, kind: "new", vi: "Hỗ trợ phân tích và xây dựng danh mục đầu tư", en: "Support analysing and building an investment portfolio" },
-    { id: "post", from: "sp3", on: true, order: 150, kind: "new", vi: "Quyền đăng bài, gửi câu hỏi hoặc trình bày danh mục để nhận phản hồi chuyên môn", en: "Right to post, ask questions or present a portfolio for expert feedback" },
-    { id: "alloc", from: "sp3", on: true, order: 160, kind: "new", vi: "Trao đổi về cơ cấu danh mục và chiến lược phân bổ vốn, trong phạm vi dịch vụ được phê duyệt", en: "Discuss portfolio structure and capital allocation, within the approved service scope" },
-    { id: "recap_priv", from: "sp3", on: true, order: 170, kind: "new", vi: "Video recap riêng tư từ các buổi học được ghi hình mà bạn có quyền tham gia", en: "Private recap videos from recorded sessions you are entitled to join" },
+    { id: "pf_help", hi: true, from: "sp3", on: true, order: 140, kind: "new", vi: "Hỗ trợ phân tích và xây dựng danh mục đầu tư", en: "Support analysing and building an investment portfolio" },
+    { id: "post", hi: true, from: "sp3", on: true, order: 150, kind: "new", vi: "Quyền đăng bài, gửi câu hỏi hoặc trình bày danh mục để nhận phản hồi chuyên môn", en: "Right to post, ask questions or present a portfolio for expert feedback" },
+    { id: "alloc", hi: true, from: "sp3", on: true, order: 160, kind: "new", vi: "Trao đổi về cơ cấu danh mục và chiến lược phân bổ vốn, trong phạm vi dịch vụ được phê duyệt", en: "Discuss portfolio structure and capital allocation, within the approved service scope" },
+    { id: "recap_priv", hi: true, from: "sp3", on: true, order: 170, kind: "new", vi: "Video recap riêng tư từ các buổi học được ghi hình mà bạn có quyền tham gia", en: "Private recap videos from recorded sessions you are entitled to join" },
     /* ---- Thêm ở gói trọn đời ---- */
     { id: "one10", from: "spl", on: true, order: 180, kind: "new", vi: "Thêm 05 buổi 1:1, tổng cộng 10 buổi đào tạo cá nhân 1:1", en: "5 more 1:1 sessions, 10 personal 1:1 training sessions in total" },
     { id: "extra", from: "spl", on: true, order: 190, kind: "new", vi: "Có thể bổ sung buổi học nhóm hoặc 1:1 tùy nhu cầu kiến thức và vấn đề thực tế, thống nhất trong quá trình đào tạo", en: "Extra group or 1:1 sessions may be added by knowledge needs and real issues, agreed during training" },
-    { id: "deep", from: "spl", on: true, order: 200, kind: "new", vi: "Hỗ trợ giải quyết các vấn đề đầu tư ở mức chuyên sâu hơn", en: "Support with investing issues at a deeper level" },
-    { id: "pf_deep", from: "spl", on: true, order: 210, kind: "new", vi: "Phân tích chuyên sâu danh mục đầu tư", en: "In-depth portfolio analysis" },
-    { id: "pf_rebal", from: "spl", on: true, order: 220, kind: "new", vi: "Hỗ trợ xây dựng và tái cơ cấu danh mục đầu tư", en: "Support building and restructuring the portfolio" },
-    { id: "mentor", from: "spl", on: true, order: 230, kind: "new", vi: "Tham vấn danh mục của chính bạn: ADMIN góp ý hướng xử lý để bạn tham khảo và tự quyết định", en: "Consultation on your own portfolio: ADMIN offers views on how to approach it, for you to consider and decide" }
+    { id: "deep", hi: true, from: "spl", on: true, order: 200, kind: "new", vi: "Hỗ trợ giải quyết các vấn đề đầu tư ở mức chuyên sâu hơn", en: "Support with investing issues at a deeper level" },
+    { id: "pf_deep", hi: true, from: "spl", on: true, order: 210, kind: "new", vi: "Phân tích chuyên sâu danh mục đầu tư", en: "In-depth portfolio analysis" },
+    { id: "pf_rebal", hi: true, from: "spl", on: true, order: 220, kind: "new", vi: "Hỗ trợ xây dựng và tái cơ cấu danh mục đầu tư", en: "Support building and restructuring the portfolio" },
+    { id: "mentor", hi: true, from: "spl", on: true, order: 230, kind: "new", vi: "Tham vấn danh mục của chính bạn: ADMIN góp ý hướng xử lý để bạn tham khảo và tự quyết định", en: "Consultation on your own portfolio: ADMIN offers views on how to approach it, for you to consider and decide" }
   ];
 
   /* Bảng so sánh: mỗi hàng một tiêu chí; cell = chữ hiển thị, true = có, false = không. Thứ tự theo brief. */
@@ -91,14 +92,15 @@
   var CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var DASH = '<span aria-hidden="true">—</span>';
 
-  /* Danh sách quyền lợi dạng <li>: phần của gói mình + dòng "gồm toàn bộ quyền lợi của gói dưới" (không liệt kê trùng) */
+  /* Những quyền lợi đã nằm trong khung giá trị (valueHtml): không liệt kê lại ở danh sách bên dưới */
+  var VALUED = { auto: 1, one5: 1, one10: 1, group10: 1, indicator: 1 };
+  /* quyền lợi còn lại của gói, nổi bật đứng trước */
+  function listed(plan) { return own(plan).filter(function (i) { return !VALUED[i.id]; }).sort(function (a, b) { return (b.hi ? 1 : 0) - (a.hi ? 1 : 0) || a.order - b.order; }); }
+  /* Danh sách quyền lợi dạng <li>: dòng "gồm toàn bộ quyền lợi của gói dưới" + phần của gói mình (không liệt kê trùng) */
   function listHtml(plan, lg) {
     var below = { sp3: PLANS.sp1.name, spl: PLANS.sp3.name }[plan];
-    var head = below ? '<li class="spb-inh">' + CHECK + "<span><b>" + esc(lg === "vi" ? "Bao gồm toàn bộ quyền lợi của " : "Includes every benefit of ") + esc(below) + (lg === "vi" ? ", gồm cả 10 buổi học nhóm" : ", including the 10 group sessions") + "</b></span></li>" : "";
-    var mine = shown(plan);
-    /* gói 1 năm: tách các quyền lợi hiện có (nền tảng) khỏi phần học tập mới */
-    var sg = sessionGift(plan, lg), gl = sg ? '<li class="spb-gift">' + CHECK + "<span><small>" + esc(sg.k) + "</small><b>" + esc(sg.n) + "</b><em>" + esc(sg.v) + "</em></span></li>" : "";
-    return head + gl + mine.map(function (i) { return "<li>" + CHECK + "<span>" + esc(text(i, plan, lg)) + "</span></li>"; }).join("");
+    var head = below ? '<li class="spb-inh">' + CHECK + "<span><b>" + esc(lg === "vi" ? "Bao gồm toàn bộ quyền lợi của " : "Includes every benefit of ") + esc(below) + "</b></span></li>" : "";
+    return head + listed(plan).map(function (i) { return "<li" + (i.hi ? ' class="spb-hi"' : "") + ">" + CHECK + "<span>" + esc(text(i, plan, lg)) + "</span></li>"; }).join("");
   }
 
   function cell(v, lg) {
@@ -167,27 +169,50 @@
      Món không bán lẻ thì ghi rõ "chỉ có trong Supreme", KHÔNG gán giá. */
   var QUANT = { sp1: { vnd: 8900000, usd: 342 }, sp3: { vnd: 17900000, usd: 688 }, spl: { vnd: 29000000, usd: 1115 } }, RATE = 26000;
   var GT = {
-    vi: { only: "Chỉ có trong Supreme", inc: "Đi kèm", from: "Mở từ gói Elite", tot: "Tổng giá niêm yết của các món có bán lẻ", pay: "Giá gói", plus: "Học nhóm, Indicator, Lounge và video riêng tư không bán lẻ ở đâu khác.", cta: "Đăng ký {p}", pick: "Chọn gói để xem quà tặng",
+    vi: { only: "Chỉ có trong Supreme", inc: "Đi kèm", from: "Mở từ gói Elite", save: "Bạn tiết kiệm", saveD: "Tiền mua riêng {x} theo giá niêm yết, nay đã gồm trong gói.", vq: "Hệ thống Wistone Quant Trading", vs: "60 phút mỗi buổi, giá lẻ {p}", vi: "Trên TradingView, {d}", vg: "Có ghi hình và recap để xem lại", pay: "Giá gói", plus: "Học nhóm, Indicator, Lounge và video riêng tư không bán lẻ ở đâu khác.", cta: "Đăng ký {p}", pick: "Chọn gói để xem quà tặng",
       dur: { sp1: "trong 1 năm", sp3: "trong 3 năm", spl: "trọn đời" },
       it: [["Quant Trading", "Hệ thống giao dịch tự động Nasdaq 100, {d}. Không phải mua riêng."], ["{n} buổi 1:1 cùng ADMIN", "Mỗi buổi 60 phút, đi thẳng vào vấn đề của bạn, kèm hướng dẫn cài đặt và vận hành Quant Trading."], ["Thư viện Academy", "Mở theo thời hạn Supreme, {d}, gồm cả tài liệu mới. Không phải mua gói riêng."], ["10 buổi học nhóm", "Trao đổi trực tiếp cùng ADMIN và thành viên, xem lại được các buổi có ghi hình."], ["Indicator độc quyền", "Dùng trên TradingView {d}, giúp quan sát vùng giá trị."], ["Supreme Lounge và video riêng tư", "Xem điểm vào lệnh ADMIN chia sẻ, thảo luận kín và học theo lộ trình."]] },
-    en: { only: "Only in Supreme", inc: "Included", from: "From the Elite plan", tot: "Total list price of the items sold separately", pay: "Plan price", plus: "Group sessions, the Indicator, the Lounge and private videos are not sold anywhere else.", cta: "Join {p}", pick: "Pick a plan to see what is included",
+    en: { only: "Only in Supreme", inc: "Included", from: "From the Elite plan", save: "You save", saveD: "The list price of buying {x} separately, now included in your plan.", vq: "Wistone Quant Trading system", vs: "60 minutes each, {p} standalone", vi: "On TradingView, {d}", vg: "With recordings and recaps to rewatch", pay: "Plan price", plus: "Group sessions, the Indicator, the Lounge and private videos are not sold anywhere else.", cta: "Join {p}", pick: "Pick a plan to see what is included",
       dur: { sp1: "for 1 year", sp3: "for 3 years", spl: "for life" },
       it: [["Quant Trading", "Automated Nasdaq 100 trading system {d}. No separate purchase."], ["{n} private 1:1 sessions", "60 minutes each, straight to your own questions, with help setting up and running Quant Trading."], ["Academy library", "Opens with your Supreme term, {d}, new material included. No separate plan to buy."], ["10 group sessions", "Live discussion with the ADMIN and members, with replays of recorded sessions."], ["Proprietary Indicator", "On TradingView {d}, to help you observe value zones."], ["Supreme Lounge and private videos", "See the entries the ADMIN shares, talk in private and follow a learning path."]] }
   };
   var GI = ['<path d="M4 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/>', '<circle cx="8.500" cy="8.500" r="3"/><circle cx="16.500" cy="9.500" r="2.300"/><path d="M3 19c0-3 2.500-5 5.500-5s5.500 2 5.500 5M16 14.200c2.800 0 5 1.800 5 4.300"/>', '<path d="M4 5.500c3-1 5.500-.6 8 1 2.500-1.600 5-2 8-1V18c-3-1-5.500-.6-8 1-2.500-1.600-5-2-8-1zM12 6.500V19"/>', '<path d="M4 5h16v11h-9l-4 3.500V16H4z"/>', '<path d="M4 20V10M9.300 20V5M14.600 20v-8M20 20V8"/>', '<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7.500a4 4 0 018 0V10"/>'];
-  function giftValue(plan, lg, acad) {   /* tổng các món có giá niêm yết; vi: đồng, en: USD */
+  /* giá niêm yết Academy theo thời hạn gói, đọc từ bảng công khai offer. Gói 1 năm: cách mua rẻ nhất để đủ 1 năm (2 lần gói 6 tháng hoặc gói 3 năm) */
+  function acadValue(o) {
+    if (!o) return null;
+    var one = function (k) { var m3 = 2 * (+o[k + "_m3_sale"] || 0), m6 = +o[k + "_m6_sale"] || 0; return m3 && m6 ? Math.min(m3, m6) : m3 || m6; };
+    return { sp1: { vnd: one("price"), usd: one("usd") }, sp3: { vnd: +o.price_m6_sale || 0, usd: +o.usd_m6_sale || 0 }, spl: { vnd: +o.price_y1_sale || 0, usd: +o.usd_y1_sale || 0 } };
+  }
+  function giftValue(plan, lg, acad) {   /* các món có giá niêm yết; vi: đồng, en: USD */
     var vi = lg === "vi", s = SESSION.gift[plan], a = acad && acad[plan];
-    return { quant: vi ? QUANT[plan].vnd : QUANT[plan].usd, one: s ? s.count * SESSION.usd * (vi ? RATE : 1) : 0, acad: a ? (vi ? a.vnd : a.usd) || 0 : 0 };
+    var v = { quant: vi ? QUANT[plan].vnd : QUANT[plan].usd, one: s ? s.count * SESSION.usd * (vi ? RATE : 1) : 0, acad: a ? (vi ? a.vnd : a.usd) || 0 : 0 };
+    v.sum = v.quant + v.one + v.acad; return v;
+  }
+  var money = function (n, lg) { return lg === "vi" ? n.toLocaleString("vi-VN") + " đ" : fmtUsd(n); };
+  /* câu giải thích số tiết kiệm: chỉ nêu đúng những món đã cộng */
+  function saveNote(plan, lg, v) {
+    var s = SESSION.gift[plan], x = ["Quant Trading"], L = GT[lg] || GT.vi;
+    if (s) x.push(lg === "vi" ? s.count + " buổi 1:1" : s.count + " private 1:1 sessions"); if (v.acad) x.push("Academy");
+    var last = x.pop(); return fill(L.saveD, { x: x.length ? x.join(", ") + (lg === "vi" ? " và " : " and ") + last : last });
+  }
+  /* Khung giá trị trên thẻ gói: món đáng tiền kèm giá niêm yết, rồi tổng tiền tiết kiệm */
+  function valueHtml(plan, lg, acad) {
+    var L = GT[lg] || GT.vi, v = giftValue(plan, lg, acad), s = SESSION.gift[plan], d = L.dur[plan];
+    var rows = [[0, L.vq, d, money(v.quant, lg)]];
+    if (s) rows.push([1, fill(L.it[1][0], { n: s.count }), fill(L.vs, { p: fmtUsd(SESSION.usd) }), money(v.one, lg)]);
+    rows.push([2, L.it[2][0], d, v.acad ? money(v.acad, lg) : L.inc], [4, L.it[4][0], fill(L.vi, { d: d }), L.only], [3, L.it[3][0], L.vg, L.only]);
+    return '<div class="spb-v"><ul>' + rows.map(function (r) {
+      return '<li class="' + (r[0] ? "" : "top") + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + GI[r[0]] + "</svg><span><b>" + esc(r[1]) + "</b><small>" + esc(r[2]) + "</small></span><em" + (/\d/.test(r[3]) ? ' class="n"' : "") + ">" + esc(r[3]) + "</em></li>";
+    }).join("") + '</ul><p class="spb-v-s"><small>' + esc(L.save) + "</small><strong>" + esc(money(v.sum, lg)) + "</strong>" + (lg === "vi" ? "<i>≈ " + esc(fmtUsd(giftValue(plan, "en", acad).sum)) + " USD</i>" : "") + "<span>" + esc(saveNote(plan, lg, v)) + "</span></p></div>";
   }
   function giftHtml(lg, plan, acad, price) {
     var L = GT[lg] || GT.vi, vi = lg === "vi", v = giftValue(plan, lg, acad), s = SESSION.gift[plan];
-    var money = function (n) { return vi ? n.toLocaleString("vi-VN") + " đ" : fmtUsd(n); }, sum = v.quant + v.one + v.acad, more = sum > Number(String(price || "").replace(/[^\d]/g, ""));   /* chỉ cộng tổng khi có ý nghĩa so sánh */
-    var val = [money(v.quant), s ? money(v.one) : L.from, v.acad ? money(v.acad) : L.inc, L.only, L.only, L.only];
+    var val = [money(v.quant, lg), s ? money(v.one, lg) : L.from, v.acad ? money(v.acad, lg) : L.inc, L.only, L.only, L.only];
     var li = L.it.map(function (x, i) {
       var off = i === 1 && !s, n = off ? (vi ? "Buổi 1:1 cùng ADMIN" : "Private 1:1 sessions") : fill(x[0], { n: s ? s.count : "" });
       return '<li class="' + (off ? "off" : i < 3 ? "big" : "") + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + GI[i] + "</svg><div><b>" + esc(n) + "</b><span>" + esc(fill(x[1], { d: L.dur[plan] })) + "</span></div><em" + (/\d/.test(val[i]) ? ' class="n"' : "") + ">" + esc(val[i]) + "</em></li>";
     }).join("");
-    return '<div class="gf"><div class="gf-t" role="group" aria-label="' + esc(L.pick) + '">' + ORDER.map(function (p) { return '<button type="button" data-gf="' + p + '" aria-pressed="' + (p === plan) + '"><b>' + esc(PLANS[p].name.replace(/^Supreme (?=.)/, "")) + "</b><small>" + esc(pick(PLANS[p].dur, lg)) + "</small></button>"; }).join("") + "</div><ul>" + li + '</ul><div class="gf-f">' + (more ? "<div><small>" + esc(L.tot) + "</small><strong>" + esc(money(sum)) + "</strong></div>" : "") + (price ? "<div><small>" + esc(L.pay) + "</small><strong class=\"p\">" + esc(price) + "</strong></div>" : "") + '<a class="lp-btn lp-btn-gold" href="#plans"><span>' + esc(fill(L.cta, { p: PLANS[plan].name })) + "</span></a><p>" + esc(L.plus) + "</p></div></div>";
+    return '<div class="gf"><div class="gf-t" role="group" aria-label="' + esc(L.pick) + '">' + ORDER.map(function (p) { return '<button type="button" data-gf="' + p + '" aria-pressed="' + (p === plan) + '"><b>' + esc(PLANS[p].name.replace(/^Supreme (?=.)/, "")) + "</b><small>" + esc(pick(PLANS[p].dur, lg)) + "</small></button>"; }).join("") + "</div><ul>" + li + '</ul><div class="gf-f">' + "<div><small>" + esc(L.save) + "</small><strong>" + esc(money(v.sum, lg)) + "</strong></div>" + (price ? "<div><small>" + esc(L.pay) + "</small><strong class=\"p\">" + esc(price) + "</strong></div>" : "") + '<a class="lp-btn lp-btn-gold" href="#plans"><span>' + esc(fill(L.cta, { p: PLANS[plan].name })) + "</span></a><p>" + esc(saveNote(plan, lg, v) + " " + L.plus) + "</p></div></div>";
   }
 
   /* Vì sao khách tìm đến Supreme. FEAT: 3 chuyển đổi lớn (Trước -> Sau). MORE: các nỗi đau còn lại, mỗi cái một dòng ngắn.
@@ -254,5 +279,5 @@
     rows.forEach(function (r) { io.observe(r); });
   }
 
-  window.WC_SPB = { ITEMS: ITEMS, MATRIX: MATRIX, PLANS: PLANS, NOTES: NOTES, ORDER: ORDER, own: own, shown: shown, SESSION: SESSION, sessionGift: sessionGift, sessionHtml: sessionHtml, giftHtml: giftHtml, giftValue: giftValue, FEAT: FEAT, MORE: MORE, GUIDE: GUIDE, painsHtml: painsHtml, observe: observe, all: all, text: text, listHtml: listHtml, matrixHtml: matrixHtml, pick: pick };
+  window.WC_SPB = { ITEMS: ITEMS, MATRIX: MATRIX, PLANS: PLANS, NOTES: NOTES, ORDER: ORDER, own: own, shown: shown, SESSION: SESSION, sessionGift: sessionGift, sessionHtml: sessionHtml, giftHtml: giftHtml, giftValue: giftValue, acadValue: acadValue, valueHtml: valueHtml, listed: listed, FEAT: FEAT, MORE: MORE, GUIDE: GUIDE, painsHtml: painsHtml, observe: observe, all: all, text: text, listHtml: listHtml, matrixHtml: matrixHtml, pick: pick };
 })();

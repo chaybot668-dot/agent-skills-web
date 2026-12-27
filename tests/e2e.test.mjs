@@ -1099,6 +1099,7 @@ test("Supreme: thẻ ba gói + bảng so sánh lấy quyền lợi từ danh m�
   assert.match(c3, /05 buổi đào tạo cá nhân 1:1/); assert.match(await p.locator('.sp-card[data-id="sp3"] .sp-inc').innerText(), /Mọi quyền lợi của Supreme/i); assert.doesNotMatch(c3, /10 buổi học nhóm/, "học nhóm không cộng dồn trùng");
   assert.match(cl, /tổng cộng 10 buổi đào tạo cá nhân 1:1/); assert.match(cl, /Indicator độc quyền trên TradingView.*trọn đời/s); assert.match(cl, /Phân tích chuyên sâu danh mục/);
   const all = await p.locator(".sp-join").innerText();
+  assert.match(await p.locator('.sp-card[data-id="sp3"] .sp-save').innerText(), /Bạn tiết kiệm 66\.628\.000/); assert.doesNotMatch(all, /so với gói (1|3) năm/);
   assert.doesNotMatch(all, /người (mỗi|trong mỗi) nhóm|thành viên mỗi nhóm|bán chạy nhất|24\/7 hỗ trợ/i);
   const s1 = await p.locator(".spb-s1").innerText();
   assert.match(s1, /\$368/); assert.match(s1, /60 phút/); assert.match(s1, /từng bước cùng ADMIN/i); assert.match(s1, /vùng cung cầu/);
