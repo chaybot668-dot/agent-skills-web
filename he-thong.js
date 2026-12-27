@@ -176,7 +176,7 @@
     b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); calc(); }));
   calc();
 
-  const dock = $("#dock"); if (dock) addEventListener("scroll", () => { const g = document.getElementById("goi"), r = g && g.getBoundingClientRect(), atPrice = r && r.top < innerHeight && r.bottom > 0; /* đang xem bảng giá thì ẩn thanh mua để không che nút */ dock.classList.toggle("show", !atPrice && scrollY > innerHeight && scrollY + innerHeight < document.body.scrollHeight - 420); }, { passive: true });
+  const dock = $("#dock"); if (dock) addEventListener("scroll", () => { const g = document.getElementById("goi"), r = g && g.getBoundingClientRect(), atPrice = r && r.top < innerHeight && r.bottom > 0; document.body.classList.toggle("qt-price", !!atPrice); /* đang xem bảng giá thì ẩn thanh mua để không che nút */ dock.classList.toggle("show", !atPrice && scrollY > innerHeight && scrollY + innerHeight < document.body.scrollHeight - 420); }, { passive: true });
 
   if (calm || !matchMedia("(hover: hover)").matches) return;
   $$("[data-tilt]").forEach(el => {
@@ -189,3 +189,6 @@
 document.querySelector('a[href="#okx"]')?.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); const f = document.getElementById("wcOkxFab"); if (f) f.click(); else location.href = "account.html#okx"; });
 // Màn hình đầu trên điện thoại: tạm ẩn nút nổi để không che nút chính.
 (() => { const h = document.querySelector(".qx-hero"); if (h && "IntersectionObserver" in window) new IntersectionObserver(e => document.body.classList.toggle("qt-top", e[0].intersectionRatio > 0.45), { threshold: [0, 0.45, 0.46, 1] }).observe(h); })();
+
+/* thẻ gói: quầng sáng đi theo con trỏ */
+document.querySelectorAll(".pz").forEach(el => el.addEventListener("pointermove", e => { const r = el.getBoundingClientRect(); el.style.setProperty("--mx", (e.clientX - r.left) + "px"); el.style.setProperty("--my", (e.clientY - r.top) + "px"); }, { passive: true }));
