@@ -1,7 +1,7 @@
 /* Service worker: HTML/CSS/JS ưu tiên mạng (luôn nhận bản mới), ảnh dùng cache trước; có trang offline dự phòng.
    Khi đổi tệp tĩnh, tăng V để dọn cache cũ. */
-const V = "wistone-v110";
-const SHELL = ["./", "index.html", "style.css", "script.js", "offline.html", "manifest.webmanifest", "img/icon-192.png"];
+const V = "wistone-v111";
+const SHELL = ["./", "index.html", "style.css", "style.land.css", "script.js", "offline.html", "manifest.webmanifest", "img/icon-192.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));

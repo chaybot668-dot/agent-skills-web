@@ -16,7 +16,7 @@
   }
   if ("IntersectionObserver" in window) {
     const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { track(e.target.dataset.ev); seen.unobserve(e.target); } }), { threshold: 0.05 });
-    [["#nguyen-ly", "qt_zero"], ["#mo-phong", "qt_sim_view"], ["#bang-chung", "qt_proof_view"], ["#goi", "qt_price_view"]].forEach(([s, n]) => { const el = $(s); if (el) { el.dataset.ev = n; seen.observe(el); } });
+    [["#phu-hop", "qt_fit_view"], ["#nguyen-ly", "qt_zero"], ["#mo-phong", "qt_sim_view"], ["#bang-chung", "qt_proof_view"], ["#goi", "qt_price_view"]].forEach(([s, n]) => { const el = $(s); if (el) { el.dataset.ev = n; seen.observe(el); } });
   }
   track("qt_view");
   document.addEventListener("click", e => { const a = e.target.closest(".cta a, .qnav a, [data-buy], #buyGo"); if (!a) return; track(a.id === "buyGo" ? "qt_checkout" : a.dataset.buy ? "qt_buy_open" : "qt_cta"); }, true);
@@ -143,6 +143,7 @@
     const paint = () => {
       const L = D.levels[cur];
       $("#bento").innerHTML = kp([[sg(L.net) + " USD", "lãi ròng 2021–2026", "big"], [num(L.pf, 2), "hệ số lợi nhuận"], [num(L.n), "tổng số lệnh"], [num(L.win, 1) + "%", "tỷ lệ thắng"], [sg(L.E_usd) + " USD", "kỳ vọng mỗi lệnh (" + sg(L.E, 3) + "R)"], [sg(L.avgW_usd) + " USD", "lãi trung bình"], ["−" + num(L.avgL_usd) + " USD", "lỗ trung bình"], ["−" + num(L.dd_equity) + " USD", "sụt giảm lớn nhất (equity)", "neg2"], [num(L.recovery_days) + " ngày", "lâu nhất để lập đỉnh mới", "neg2"], [num(L.max_loss_streak) + " lệnh", "chuỗi thua dài nhất", "neg2"]]);
+      $("#ra").innerHTML = kp([[num(L.sharpe, 2), "Sharpe (năm)"], [num(L.sortino, 2), "Sortino (năm)"], [num(L.rf, 2), "hệ số hồi phục"], [num(L.uw) + "%", "số tuần nằm dưới đỉnh cũ"], [num(L.worst_month) + " USD", "tháng xấu nhất"], [num(L.neg_months) + "/72", "tháng lỗ"]]);
       chart(eq, L.curve, p => p[1], "#f6d98a", "rgba(233,180,76,.16)", "cộng dồn");
       chart($("#dd"), L.curve, p => p[2], "#ef6b5e", "rgba(239,107,94,.2)", "dưới đỉnh");
       const m = Object.fromEntries(L.months), max = Math.max(...L.months.map(x => Math.abs(x[1])));
@@ -176,7 +177,7 @@
     b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); calc(); }));
   calc();
 
-  const dock = $("#dock"); if (dock) addEventListener("scroll", () => { const g = document.getElementById("goi"), r = g && g.getBoundingClientRect(), atPrice = r && r.top < innerHeight && r.bottom > 0; document.body.classList.toggle("qt-price", !!atPrice); /* đang xem bảng giá thì ẩn thanh mua để không che nút */ dock.classList.toggle("show", !atPrice && scrollY > innerHeight && scrollY + innerHeight < document.body.scrollHeight - 420); }, { passive: true });
+  const dock = $("#dock"); if (dock) addEventListener("scroll", () => { const atPrice = ["phu-hop", "goi"].some(k => { const g = document.getElementById(k), r = g && g.getBoundingClientRect(); return r && r.top < innerHeight && r.bottom > 0; }); document.body.classList.toggle("qt-price", !!atPrice); /* đang xem bảng giá thì ẩn thanh mua để không che nút */ dock.classList.toggle("show", !atPrice && scrollY > innerHeight && scrollY + innerHeight < document.body.scrollHeight - 420); }, { passive: true });
 
   if (calm || !matchMedia("(hover: hover)").matches) return;
   $$("[data-tilt]").forEach(el => {
