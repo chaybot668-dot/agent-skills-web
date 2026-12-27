@@ -56,4 +56,11 @@ body:has(.qnav) .wc-ptfab,body:has(.wx-top) .wc-ptfab{display:none!important}
 /* Giá không bị cắt chữ đ: cỡ chữ theo bề rộng thẻ */
 #goi .pz{container-type:inline-size}#goi .pz-new{font-size:min(2.85rem,12.6cqi);white-space:nowrap}
 #goi .note.mid{text-align:center;margin:22px auto 0;max-width:none}
-#goi .q-w>.eyebrow{width:fit-content;margin-inline:auto}.qnav::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:14px;background:#08090b;pointer-events:none}#faq h2{text-align:left;margin-inline:0;max-width:none}
+#goi .q-w>.eyebrow{display:flex!important;width:fit-content;margin-inline:auto!important;justify-self:center}#faq h2{text-align:left;margin-inline:0;max-width:none}
+/* Che khe giữa menu chính và menu trang khi cuộn */
+.qnav{box-shadow:0 -14px 0 #08080a}
+/* Hộp mua ở máy rất hẹp */
+#buyDlg .buy-p{flex-wrap:wrap}@media(max-width:360px){#buyDlg .buy-p b{font-size:1.55rem}}
+/* Thanh mua: không bị nút nổi che, nút luôn rõ */
+@media(min-width:761px) and (max-width:1180px){.dock{width:min(620px,100% - 210px)}}
+.dock .btn.main{flex:none;display:inline-flex;align-items:center;min-height:42px;padding:6px 22px;border-radius:99px;font-weight:800;color:#201602!important;background:linear-gradient(180deg,#ffedba,#d9a94e 60%,#f4d182);opacity:1}
