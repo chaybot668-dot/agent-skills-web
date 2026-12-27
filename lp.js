@@ -44,17 +44,33 @@
       c.addEventListener("pointerleave", () => { c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); });
     });
   }
-  /* máy tính lãi kép: chỉ là phép tính minh họa theo số người dùng nhập, không gửi đi đâu */
+  /* cái giá của một lần sai: chỉ là phép tính minh họa theo số người dùng nhập, không gửi đi đâu */
   const cc = document.getElementById("lpCalc");
   if (cc) {
     const g = id => document.getElementById(id), vi = () => document.documentElement.lang === "vi";
     const nf = n => Math.round(n).toLocaleString(vi() ? "vi-VN" : "en-US");
     const calc = () => {
-      const p = Math.max(0, +g("cPrin").value || 0), a = Math.max(0, +g("cAdd").value || 0), r = Math.min(60, Math.max(0, +g("cRate").value || 0)) / 100, y = Math.min(60, Math.max(0, Math.round(+g("cYrs").value || 0)));
-      const i = r / 12; let v = p; for (let k = 0; k < y * 12; k++) v = v * (1 + i) + a;
-      const put = p + a * y * 12;
-      g("cOut").textContent = nf(v); g("cIn").textContent = nf(put); g("cGain").textContent = nf(Math.max(0, v - put));
-      g("cBar").style.width = (v > 0 ? Math.max(0, Math.min(100, (v - put) / v * 100)) : 0).toFixed(1) + "%";
+      const p = Math.max(0, +g("cPrin").value || 0), a = Math.max(0, +g("cAdd").value || 0), r = Math.min(60, Math.max(0, +g("cRate").value || 0)) / 100, y = Math.min(60, Math.max(1, Math.round(+g("cYrs").value || 0)));
+      const loss = +cc.querySelector('[name="cLoss"]:checked').value / 100, w = g("cWhen");
+      w.max = y; const n = Math.min(y, +w.value || 1); g("cWhenV").textContent = n;
+      const i = r / 12; let ok = p, bad = p; const A = [p], B = [p];
+      for (let k = 1; k <= y * 12; k++) {
+        ok = ok * (1 + i) + a; bad = bad * (1 + i) + a;
+        if (k === n * 12) { A.push(ok); B.push(bad); bad *= 1 - loss; A.push(ok); B.push(bad); }
+        else { A.push(ok); B.push(bad); }
+      }
+      g("cOut").textContent = nf(ok); g("cBad").textContent = nf(bad); g("cLost").textContent = nf(ok - bad);
+      const top = ok || 1, at = k => (k > n * 12 ? k - 1 : k) / (y * 12) * 320;
+      const line = V => V.map((v, k) => (k ? "L" : "M") + at(k).toFixed(1) + " " + (116 - v / top * 110).toFixed(1)).join("");
+      g("cLineOk").setAttribute("d", line(A)); g("cLineBad").setAttribute("d", line(B));
+      g("cArea").setAttribute("d", line(A) + B.map((v, k) => "L" + at(k).toFixed(1) + " " + (116 - v / top * 110).toFixed(1)).reverse().join("") + "Z");
+      /* số tháng để riêng phần lãi bù lại cú lỗ, không tính tiền góp thêm */
+      const need = Math.round(loss / (1 - loss) * 100), m = i > 0 ? Math.ceil(Math.log(1 / (1 - loss)) / Math.log(1 + i)) : 0;
+      const yy = Math.floor(m / 12), mm = m % 12;
+      const span = vi() ? [yy && yy + " năm", mm && mm + " tháng"].filter(Boolean).join(" ") : [yy && yy + (yy > 1 ? " years" : " year"), mm && mm + (mm > 1 ? " months" : " month")].filter(Boolean).join(" ");
+      g("cBack").textContent = vi()
+        ? `Lỗ ${loss * 100}% thì phải lãi ${need}% mới hòa vốn.` + (m ? ` Với lãi suất bạn nhập, riêng việc gỡ lại đã mất ${span}.` : "")
+        : `A ${loss * 100}% loss needs a ${need}% gain to break even.` + (m ? ` At your rate, just getting back takes ${span}.` : "");
     };
     cc.addEventListener("input", calc); calc();
     new MutationObserver(calc).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
