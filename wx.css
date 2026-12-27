@@ -46,3 +46,9 @@ body:has(.qnav) .wc-ptfab,body:has(.wx-top) .wc-ptfab{display:none!important}
 .note.under,.pad0{width:min(1160px,100% - 36px);margin-inline:auto;max-width:none}.note.under{text-align:center}.pad0 .btn{white-space:normal}.note.real{color:#ffcabf}
 .form-priv{font-size:.85rem;opacity:.85;margin:10px 0 0}.calc.flat .eqn .big{background:none;border-color:var(--wx-ln);box-shadow:none}.calc.flat .eqn b,.calc.flat .range b{font-size:1.45rem!important;color:var(--wx-ink)!important;-webkit-text-fill-color:currentColor;background:none;filter:none}
 .fund .road ol{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:700px){.fund .road ol{grid-template-columns:minmax(0,1fr)}}
+
+/* Tiêu đề trang chủ: mỗi vế một dòng khi đủ rộng */
+@media(min-width:1200px){#home .hero-copy h1{text-wrap:wrap;font-size:clamp(2.8rem,3.75vw,4rem)}}
+@media(max-width:600px){#home .hero-copy h1{font-size:8.3vw;letter-spacing:-.03em}}
+/* Chữ menu đọc được khi nằm trên vòng sáng */
+@media(min-width:761px){.qx-hero::before{content:"";position:absolute;left:0;right:0;top:0;height:150px;z-index:0;pointer-events:none;background:linear-gradient(rgba(0,0,0,.9),rgba(0,0,0,.72) 55%,transparent)}}
