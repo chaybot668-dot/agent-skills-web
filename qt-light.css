@@ -1,0 +1,28 @@
+/* Quant Trading giao diện sáng: nền ngà, chữ mực, vàng đậm. Mở đầu, câu chuyện thời gian, bảng giá và đoạn kết giữ nền tối;
+   các khung số liệu đặc (mô phỏng, biểu đồ, sơ đồ) giữ tối như màn hình thiết bị đặt trên nền sáng. */
+html[data-theme=light] body{background:#f5f1e8}
+html[data-theme=light] main>section:is(.v2,.faq):not(.fin2),html[data-theme=light] #nhip,html[data-theme=light] #he-sinh-thai{
+  --bg:#f5f1e8;--tx:#1c1710;--soft:rgba(28,23,16,.76);--ln:rgba(139,100,28,.28);--a:#80590f;--a1:#4f3606;--card:linear-gradient(165deg,#fff,#fbf7ee);
+  --foil:linear-gradient(115deg,#8a6113,#a87a1f 35%,#6d4a0c 60%,#96701c 80%,#8a6113);
+  --wx-ink:#1c1710;--wx-soft:rgba(28,23,16,.76);--wx-gold:#80590f;--wx-ln:rgba(139,100,28,.3);background:#f5f1e8;color:#1c1710}
+html[data-theme=light] main>section:is(.v2.dark,.v2.glow,.v2.zs,.faq){background:#eee8da}
+html[data-theme=light] main>section:is(.v2,.faq):not(.fin2) :is(h2,h3,h4,summary,b,strong),html[data-theme=light] :is(#nhip,#he-sinh-thai) :is(h2,h3,h4,b,strong){color:#1c1710;-webkit-text-fill-color:currentColor}
+html[data-theme=light] main>section .eyebrow,html[data-theme=light] main>section:is(.v2,.faq):not(.fin2) :is(h2 span,em){background:none;color:#80590f;-webkit-text-fill-color:#80590f}
+html[data-theme=light] main>section:is(.v2,.faq):not(.fin2) .bn{background:none;color:#1c1710;-webkit-text-fill-color:#1c1710}
+html[data-theme=light] main>section:is(.v2,.faq):not(.fin2) :is(.stats3 a,.tl time,.arch i,.read){color:#80590f}
+html[data-theme=light] main>section:is(.v2,.faq):not(.fin2) .kp>div,html[data-theme=light] :is(#nhip,#he-sinh-thai) .kp>div{background:linear-gradient(165deg,#fff,#fbf7ee);box-shadow:0 0 0 1px rgba(139,100,28,.2),0 22px 36px -30px rgba(80,55,10,.6)}
+/* khung đặc giữ tối: trả lại chữ sáng */
+html[data-theme=light] main :is(.sim,.real,.cine,.ch,.vsT,.arch li,.bento .big,.plan){
+  --tx:#f3ecdf;--soft:rgba(243,236,223,.74);--ln:rgba(233,180,76,.24);--a:#e9b44c;--a1:#fff3cf;--card:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.018));
+  --foil:linear-gradient(115deg,#fff3cf 0%,#e9b44c 32%,#b9771f 55%,#f6d98a 78%,#fff3cf 100%);--wx-ink:#f3ecdf;--wx-soft:rgba(243,236,223,.74);--wx-gold:#e9c675;color:#f3ecdf}
+html[data-theme=light] main>section :is(.sim,.real,.cine,.ch,.vsT,.arch li,.bento .big,.plan) :is(h2,h3,h4,b,strong){color:#f8f2e4;-webkit-text-fill-color:currentColor}
+html[data-theme=light] main>section :is(.sim,.real,.cine,.ch,.vsT,.arch li,.bento .big,.plan) :is(em,.eyebrow,.arch i,.read){color:#e9c675;-webkit-text-fill-color:#e9c675}
+html[data-theme=light] main>section .cine .cine-steps h3{color:#f6dfa4;-webkit-text-fill-color:#f6dfa4}
+html[data-theme=light] main>section:is(.v2,.faq):not(.fin2) :is(.sim,.real) .kp>div{background:linear-gradient(165deg,rgba(255,255,255,.075),rgba(255,255,255,.015));box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 0 0 1px rgba(233,180,76,.14)}
+html[data-theme=light] main>section .qcols .tb .pos,html[data-theme=light] #loi-the .tb .pos{color:#0b7a53;background:rgba(11,122,83,.1)}
+html[data-theme=light] #loi-the .tb .neg{color:#b3261e}
+html[data-theme=light] #loi-the .tb :is(th,td){border-bottom-color:rgba(28,23,16,.12)}
+html[data-theme=light] #nhip .plan :is(h3,b,strong,dd){color:#f8f2e4;-webkit-text-fill-color:currentColor}
+/* trang này có đủ hai giao diện: hiện lại nút đổi; thanh trên nền đặc khi sáng để đọc được trên ảnh tối */
+.theme-toggle{display:inline-flex!important}
+html[data-theme=light] .nav{background:rgba(247,242,232,.96);border-bottom-color:rgba(143,95,15,.25)}
