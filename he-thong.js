@@ -16,7 +16,7 @@
   }
   if ("IntersectionObserver" in window) {
     const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { track(e.target.dataset.ev); seen.unobserve(e.target); } }), { threshold: 0.05 });
-    [["#phu-hop", "qt_fit_view"], ["#nguyen-ly", "qt_zero"], ["#mo-phong", "qt_sim_view"], ["#bang-chung", "qt_proof_view"], ["#goi", "qt_price_view"]].forEach(([s, n]) => { const el = $(s); if (el) { el.dataset.ev = n; seen.observe(el); } });
+    [["#nguyen-ly", "qt_zero"], ["#mo-phong", "qt_sim_view"], ["#bang-chung", "qt_proof_view"], ["#goi", "qt_price_view"]].forEach(([s, n]) => { const el = $(s); if (el) { el.dataset.ev = n; seen.observe(el); } });
   }
   track("qt_view");
   document.addEventListener("click", e => { const a = e.target.closest(".cta a, .qnav a, [data-buy], #buyGo"); if (!a) return; track(a.id === "buyGo" ? "qt_checkout" : a.dataset.buy ? "qt_buy_open" : "qt_cta"); }, true);
@@ -120,7 +120,6 @@
     };
     simF.addEventListener("input", () => { read(); clearTimeout(timer); timer = setTimeout(run, 120); });
     simF.addEventListener("change", () => track("qt_sim_use"));
-    $("#sHalf").addEventListener("click", () => { const v = read(), E = v.sW / 100 * v.sAW - (1 - v.sW / 100) * v.sAL - v.sC; if (E <= 0) return; $("#sW").value = Math.max(20, Math.round(200 * (E / 2 + v.sAL + v.sC) / (v.sAW + v.sAL)) / 2); run(); track("qt_sim_half"); });
     $("#sReset").addEventListener("click", () => { ids.forEach((i, k) => { $("#" + i).value = init[k]; }); run(); });
     addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(draw, 150); });
     read();
@@ -142,14 +141,12 @@
     };
     const paint = () => {
       const L = D.levels[cur];
-      $("#bento").innerHTML = kp([[sg(L.net) + " USD", "lãi ròng 2021–2026", "big"], [num(L.pf, 2), "hệ số lợi nhuận"], [num(L.n), "tổng số lệnh"], [num(L.win, 1) + "%", "tỷ lệ thắng"], [sg(L.E_usd) + " USD", "kỳ vọng mỗi lệnh (" + sg(L.E, 3) + "R)"], [sg(L.avgW_usd) + " USD", "lãi trung bình"], ["−" + num(L.avgL_usd) + " USD", "lỗ trung bình"], ["−" + num(L.dd_equity) + " USD", "sụt giảm lớn nhất (equity)", "neg2"], [num(L.recovery_days) + " ngày", "lâu nhất để lập đỉnh mới", "neg2"], [num(L.max_loss_streak) + " lệnh", "chuỗi thua dài nhất", "neg2"]]);
-      $("#ra").innerHTML = kp([[num(L.sharpe, 2), "Sharpe (năm)"], [num(L.sortino, 2), "Sortino (năm)"], [num(L.rf, 2), "hệ số hồi phục"], [num(L.uw) + "%", "tuần có lệnh kết thúc dưới đỉnh cũ"], [num(L.worst_month) + " USD", "tháng xấu nhất"], [num(L.neg_months) + "/72", "tháng lỗ"]]);
+      $("#bento").innerHTML = kp([[sg(L.net) + " USD", "lãi ròng 2021–2026", "big"], [num(L.pf, 2), "hệ số lợi nhuận"], [num(L.n), "tổng số lệnh"], [num(L.win, 1) + "%", "tỷ lệ thắng"], [sg(L.E_usd) + " USD", "kỳ vọng mỗi lệnh (" + sg(L.E, 3) + "R)"], [sg(L.avgW_usd) + " USD", "lãi trung bình"], ["−" + num(L.avgL_usd) + " USD", "lỗ trung bình"], ["−" + num(L.dd_equity) + " USD", "sụt giảm lớn nhất (equity)", "neg2"], [num(L.sharpe, 2), "Sharpe (năm)"], [num(L.rf, 2), "hệ số hồi phục"]]);
       chart(eq, L.curve, p => p[1], "#f6d98a", "rgba(233,180,76,.16)", "cộng dồn");
-      chart($("#dd"), L.curve, p => p[2], "#ef6b5e", "rgba(239,107,94,.2)", "dưới đỉnh");
       const m = Object.fromEntries(L.months), max = Math.max(...L.months.map(x => Math.abs(x[1])));
       $("#heat").innerHTML = '<span></span>' + Array.from({ length: 12 }, (_, i) => `<span>T${i + 1}</span>`).join("") + Object.keys(L.years).map(y => `<span>${y}</span>` + Array.from({ length: 12 }, (_, i) => { const k = y + "." + String(i + 1).padStart(2, "0"), v = m[k]; return v === undefined ? "<i></i>" : `<button type="button" style="--a:${(.18 + .82 * Math.abs(v) / max).toFixed(2)}" class="${v < 0 ? "neg" : "pos"}" data-t="Tháng ${i + 1}/${y}: ${sg(v)} USD." aria-label="Tháng ${i + 1}/${y}: ${sg(v)} USD">${sg(v / 1000, 1)}k</button>`; }).join("")).join("");
       $("#yt").innerHTML = "<thead><tr><th>Năm</th><th>Lệnh</th><th>Thắng</th><th>Lãi ròng USD</th></tr></thead><tbody>" + Object.entries(L.years).map(([y, a]) => `<tr><td>${y}</td><td>${a.n}</td><td>${num(a.win, 1)}%</td><td class="${a.net < 0 ? "neg" : "pos"}">${sg(a.net)}</td></tr>`).join("") + "</tbody>";
-      $("#pt").innerHTML = "<thead><tr><th>Nhóm</th><th>Lệnh</th><th>Thắng</th><th>Kỳ vọng</th></tr></thead><tbody>" + [["2021–2024 (chọn luật)", L.early], ["2025–2026 (về sau)", L.late], ["Lệnh mua", L.long], ["Lệnh bán", L.short]].map(([t, a]) => `<tr><td>${t}</td><td>${a.n}</td><td>${num(a.win, 1)}%</td><td>${sg(a.E, 3)}R</td></tr>`).join("") + "</tbody>";
+      $("#pt").innerHTML = "<thead><tr><th>Nhóm</th><th>Lệnh</th><th>Thắng</th><th>Kỳ vọng</th></tr></thead><tbody>" + [["2021–2024", L.early], ["2025–2026", L.late], ["Lệnh mua", L.long], ["Lệnh bán", L.short]].map(([t, a]) => `<tr><td>${t}</td><td>${a.n}</td><td>${num(a.win, 1)}%</td><td>${sg(a.E, 3)}R</td></tr>`).join("") + "</tbody>";
       const h = $("#hist");
       if (h) {
         const w = h.clientWidth, H = h.clientHeight, vals = L.months.map(x => x[1]), lo = Math.floor(Math.min(...vals) / 1000) * 1000, hi = Math.ceil(Math.max(...vals) / 1000) * 1000, k = Math.round((hi - lo) / 1000), c = Array(k).fill(0);
@@ -177,7 +174,7 @@
     b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); calc(); }));
   calc();
 
-  const dock = $("#dock"); if (dock) addEventListener("scroll", () => { const atPrice = ["#phu-hop", "#goi", ".fin2"].some(k => { const g = document.querySelector(k), r = g && g.getBoundingClientRect(); return r && r.top < innerHeight && r.bottom > 0; }); document.body.classList.toggle("qt-price", !!atPrice); /* đang xem bảng giá thì ẩn thanh mua để không che nút */ dock.classList.toggle("show", !atPrice && scrollY > innerHeight && scrollY + innerHeight < document.body.scrollHeight - 420); }, { passive: true });
+  const dock = $("#dock"); if (dock) addEventListener("scroll", () => { const atPrice = ["#goi", ".fin2"].some(k => { const g = document.querySelector(k), r = g && g.getBoundingClientRect(); return r && r.top < innerHeight && r.bottom > 0; }); document.body.classList.toggle("qt-price", !!atPrice); /* đang xem bảng giá thì ẩn thanh mua để không che nút */ dock.classList.toggle("show", !atPrice && scrollY > innerHeight && scrollY + innerHeight < document.body.scrollHeight - 420); }, { passive: true });
 
   if (calm || !matchMedia("(hover: hover)").matches) return;
   $$("[data-tilt]").forEach(el => {
