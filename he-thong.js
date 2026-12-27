@@ -143,7 +143,7 @@
     const paint = () => {
       const L = D.levels[cur];
       $("#bento").innerHTML = kp([[sg(L.net) + " USD", "lãi ròng 2021–2026", "big"], [num(L.pf, 2), "hệ số lợi nhuận"], [num(L.n), "tổng số lệnh"], [num(L.win, 1) + "%", "tỷ lệ thắng"], [sg(L.E_usd) + " USD", "kỳ vọng mỗi lệnh (" + sg(L.E, 3) + "R)"], [sg(L.avgW_usd) + " USD", "lãi trung bình"], ["−" + num(L.avgL_usd) + " USD", "lỗ trung bình"], ["−" + num(L.dd_equity) + " USD", "sụt giảm lớn nhất (equity)", "neg2"], [num(L.recovery_days) + " ngày", "lâu nhất để lập đỉnh mới", "neg2"], [num(L.max_loss_streak) + " lệnh", "chuỗi thua dài nhất", "neg2"]]);
-      $("#ra").innerHTML = kp([[num(L.sharpe, 2), "Sharpe (năm)"], [num(L.sortino, 2), "Sortino (năm)"], [num(L.rf, 2), "hệ số hồi phục"], [num(L.uw) + "%", "số tuần nằm dưới đỉnh cũ"], [num(L.worst_month) + " USD", "tháng xấu nhất"], [num(L.neg_months) + "/72", "tháng lỗ"]]);
+      $("#ra").innerHTML = kp([[num(L.sharpe, 2), "Sharpe (năm)"], [num(L.sortino, 2), "Sortino (năm)"], [num(L.rf, 2), "hệ số hồi phục"], [num(L.uw) + "%", "tuần có lệnh kết thúc dưới đỉnh cũ"], [num(L.worst_month) + " USD", "tháng xấu nhất"], [num(L.neg_months) + "/72", "tháng lỗ"]]);
       chart(eq, L.curve, p => p[1], "#f6d98a", "rgba(233,180,76,.16)", "cộng dồn");
       chart($("#dd"), L.curve, p => p[2], "#ef6b5e", "rgba(239,107,94,.2)", "dưới đỉnh");
       const m = Object.fromEntries(L.months), max = Math.max(...L.months.map(x => Math.abs(x[1])));
@@ -168,16 +168,16 @@
 
   /* ---------- bài toán phí thi (mô phỏng) ---------- */
   const SIM = { 2: { lo: 0, mid: 1552, hi: 4619 }, 3: { lo: 527, mid: 5443, hi: 8405 } };
-  let acc = 1, yr = 3;
+  let acc = 1, yr = 2;
   const usd = n => num(Math.round(n)) + " USD";
   const calc = () => { if (!$("#fee")) return; const s = SIM[yr], k = 1.5 * acc;
-    $("#fee").textContent = "≈ " + usd(196 * acc); $("#cap").textContent = usd(150000 * acc);
+    $("#fee").textContent = "≈ " + usd(218 * acc); $("#cap").textContent = usd(150000 * acc);
     $("#mid").textContent = usd(s.mid * k); $("#lo").textContent = usd(s.lo * k); $("#hi").textContent = usd(s.hi * k); };
   $$("[data-acc],[data-y]").forEach(b => b.addEventListener("click", () => { if (b.dataset.acc) acc = +b.dataset.acc; else yr = +b.dataset.y;
     b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); calc(); }));
   calc();
 
-  const dock = $("#dock"); if (dock) addEventListener("scroll", () => { const atPrice = ["phu-hop", "goi"].some(k => { const g = document.getElementById(k), r = g && g.getBoundingClientRect(); return r && r.top < innerHeight && r.bottom > 0; }); document.body.classList.toggle("qt-price", !!atPrice); /* đang xem bảng giá thì ẩn thanh mua để không che nút */ dock.classList.toggle("show", !atPrice && scrollY > innerHeight && scrollY + innerHeight < document.body.scrollHeight - 420); }, { passive: true });
+  const dock = $("#dock"); if (dock) addEventListener("scroll", () => { const atPrice = ["#phu-hop", "#goi", ".fin2"].some(k => { const g = document.querySelector(k), r = g && g.getBoundingClientRect(); return r && r.top < innerHeight && r.bottom > 0; }); document.body.classList.toggle("qt-price", !!atPrice); /* đang xem bảng giá thì ẩn thanh mua để không che nút */ dock.classList.toggle("show", !atPrice && scrollY > innerHeight && scrollY + innerHeight < document.body.scrollHeight - 420); }, { passive: true });
 
   if (calm || !matchMedia("(hover: hover)").matches) return;
   $$("[data-tilt]").forEach(el => {

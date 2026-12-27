@@ -379,7 +379,7 @@ if (hoverOk && !reduce) {
   const box = $("#contact-form"), contactBtn = $("#ctaContact");
   const endpoint = /^https:\/\//i.test(val(SITE.formEndpoint)) ? val(SITE.formEndpoint) : "";   // chỉ nhận địa chỉ https
   /* nơi nhận mặc định: bảng contact_messages trên Supabase (SQL v69). Chưa chạy SQL thì contact_open trả lỗi và biểu mẫu vẫn ẩn như trước. */
-  const RPC = "https://qgmobyxanpfoclgpfwvm.supabase.co/rest/v1/rpc/", rpc = (n, b) => fetch(RPC + n, { method: "POST", headers: { "Content-Type": "application/json", apikey: "sb_publishable_IWf00NPmxrOtepvJa9GQag_FQOj5-71" }, body: JSON.stringify(b || {}) });
+  const RPC = "https://qgmobyxanpfoclgpfwvm.supabase.co/rest/v1/rpc/", rpc = (n, b) => fetch(RPC + n, { method: "POST", signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined, headers: { "Content-Type": "application/json", apikey: "sb_publishable_IWf00NPmxrOtepvJa9GQag_FQOj5-71" }, body: JSON.stringify(b || {}) });
   let viaDb = false;
   const canSend = !!(endpoint || email);
   const dev = location.protocol === "file:" || ["", "localhost", "127.0.0.1"].includes(location.hostname);
@@ -429,7 +429,9 @@ if (hoverOk && !reduce) {
       } else if (viaDb) {
         const r = await rpc("contact_submit", { p_name: d.name.trim(), p_email: d.email.trim(), p_message: d.message.trim(), p_lang: I18N.lang });
         const j = r.ok ? await r.json() : null;
-        if (!j || !j.ok) { if (j && j.error === "busy") { msg.textContent = I18N.lang === "vi" ? "Bạn đã gửi vài tin gần đây. Vui lòng chờ phản hồi hoặc thử lại sau." : "You have sent a few messages recently. Please wait for a reply or try again later."; msg.classList.add("bad"); return; } throw new Error("db"); }
+        if (!j || !j.ok) {
+        if (j && j.error === "closed_hour") { msg.textContent = I18N.lang === "vi" ? "Hộp thư đang nhận quá nhiều tin. Vui lòng thử lại sau một giờ." : "Our inbox is receiving too many messages. Please try again in an hour."; msg.classList.add("bad"); return; }
+        if (j && j.error === "busy") { msg.textContent = I18N.lang === "vi" ? "Bạn đã gửi vài tin gần đây. Vui lòng chờ phản hồi hoặc thử lại sau." : "You have sent a few messages recently. Please wait for a reply or try again later."; msg.classList.add("bad"); return; } throw new Error("db"); }
       } else if (email) {
         location.href = `mailto:${email}?subject=${encodeURIComponent("Message from " + d.name)}&body=${encodeURIComponent(d.message + "\n\n" + d.name + " <" + d.email + ">")}`;
       } else {
