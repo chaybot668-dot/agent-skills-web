@@ -226,3 +226,10 @@ test("Admin: chọn nhanh gồm dòng chỉ có cờ khách-mua-lại/sáng-lậ
   await p.goto("http://site.test/admin.html#growth"); await p.waitForFunction(() => /Phễu từ link đối tác/.test(document.body.innerText), null, { timeout: 8000 });
   const t = await p.innerText("body"); assert.match(t, /40/); assert.match(t, /Khách đăng ký/); await b.close();
 });
+
+test("dải logo trang chủ có khung chuyển động", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../fin.css", import.meta.url), "utf8");
+  assert.match(css, /\.eco-row\{[^}]*animation:eco /);
+  assert.match(css, /@keyframes eco\{/);
+});
