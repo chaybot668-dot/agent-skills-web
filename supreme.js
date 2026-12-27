@@ -126,7 +126,7 @@
     if (offerState === "loading" || offerState === "ok") return;
     offerState = "loading";
     try { const r = await sbOf().from("supreme_offer").select("*").eq("id", 1).maybeSingle(); offer = r && r.data || null; offerState = offer ? "ok" : "err"; } catch (e) { offerState = "err"; }
-    try { const a = await sbOf().from("offer").select("price_m3_sale,price_m3_list,price_m6_sale,price_m6_list,promo_end").eq("id", 1).maybeSingle(); acadOffer = a && a.data || null; } catch (e) { acadOffer = null; }
+    try { const a = await sbOf().from("offer").select("price_m3_sale,price_m3_list,price_m6_sale,price_m6_list,price_y1_sale,usd_m3_sale,usd_m6_sale,usd_y1_sale,promo_end").eq("id", 1).maybeSingle(); acadOffer = a && a.data || null; } catch (e) { acadOffer = null; }
     try { const pp = await sbOf().from("offer").select("paypal_on").eq("id", 1).maybeSingle(); ppOn = !!(pp && pp.data && pp.data.paypal_on === true); } catch (e) { ppOn = false; }
     render(); loadCredit();
   }

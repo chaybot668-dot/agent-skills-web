@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  document.documentElement.dataset.theme = "dark"; document.documentElement.style.colorScheme = "dark"; /* trang này chỉ có nền tối */
+
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const num = (n, d = 0) => (n < 0 ? "−" : "") + Math.abs(n).toLocaleString("vi-VN", { minimumFractionDigits: d, maximumFractionDigits: d });
   const sg = (n, d = 0) => (n > 0 ? "+" : "") + num(n, d);
