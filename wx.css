@@ -48,8 +48,8 @@ body:has(.qnav) .wc-ptfab,body:has(.wx-top) .wc-ptfab{display:none!important}
 .fund .road ol{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:700px){.fund .road ol{grid-template-columns:minmax(0,1fr)}}
 
 /* Tiêu đề trang chủ: mỗi vế một dòng khi đủ rộng */
-@media(min-width:1200px){#home .hero-copy h1{text-wrap:wrap;font-size:clamp(2.8rem,3.75vw,4rem)}}
-@media(max-width:600px){#home .hero-copy h1{font-size:8.3vw;letter-spacing:-.03em}}
+@media(min-width:1200px){#home .hero-copy h1{text-wrap:wrap;font-size:clamp(2.4rem,3.18vw,3.4rem)}}
+@media(max-width:600px){#home .hero-copy h1{font-size:7.4vw;letter-spacing:-.03em;text-wrap:balance}}
 /* Chữ menu đọc được khi nằm trên vòng sáng */
 @media(min-width:761px){.qx-hero::before{content:"";position:absolute;left:0;right:0;top:0;height:150px;z-index:0;pointer-events:none;background:linear-gradient(rgba(0,0,0,.9),rgba(0,0,0,.72) 55%,transparent)}}
 
@@ -64,3 +64,5 @@ body:has(.qnav) .wc-ptfab,body:has(.wx-top) .wc-ptfab{display:none!important}
 /* Thanh mua: không bị nút nổi che, nút luôn rõ */
 @media(min-width:761px) and (max-width:1180px){.dock{width:min(620px,100% - 210px)}}
 .dock .btn.main{flex:none;display:inline-flex;align-items:center;min-height:42px;padding:6px 22px;border-radius:99px;font-weight:800;color:#201602!important;background:linear-gradient(180deg,#ffedba,#d9a94e 60%,#f4d182);opacity:1}
+/* chữ ánh kim cắt theo nền: chừa chỗ cho chân chữ y, g và dấu tiếng Việt */
+.split .w{padding-right:.08em;margin-right:-.08em}.split>.w>.wi,.split em .wi{padding:.12em .08em .18em 0;margin:-.12em -.08em -.18em 0}

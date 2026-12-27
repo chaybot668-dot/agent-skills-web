@@ -163,6 +163,33 @@
   }
 
 
+  /* Trọn bộ quà tặng theo gói. quant = giá niêm yết bán lẻ (đ, USD) trên trang Quant Trading; buổi 1:1 lấy từ SESSION; Academy (acad) do trang truyền vào từ bảng giá công khai.
+     Món không bán lẻ thì ghi rõ "chỉ có trong Supreme", KHÔNG gán giá. */
+  var QUANT = { sp1: { vnd: 8900000, usd: 342 }, sp3: { vnd: 17900000, usd: 688 }, spl: { vnd: 29000000, usd: 1115 } }, RATE = 26000;
+  var GT = {
+    vi: { only: "Chỉ có trong Supreme", inc: "Đi kèm", from: "Mở từ gói Elite", tot: "Tổng giá niêm yết của các món có bán lẻ", pay: "Giá gói", plus: "Học nhóm, Indicator, Lounge và video riêng tư không bán lẻ ở đâu khác.", cta: "Đăng ký {p}", pick: "Chọn gói để xem quà tặng",
+      dur: { sp1: "trong 1 năm", sp3: "trong 3 năm", spl: "trọn đời" },
+      it: [["Quant Trading", "Hệ thống giao dịch tự động Nasdaq 100, {d}. Không phải mua riêng."], ["{n} buổi 1:1 cùng ADMIN", "Mỗi buổi 60 phút, đi thẳng vào vấn đề của bạn, kèm hướng dẫn cài đặt và vận hành Quant Trading."], ["Thư viện Academy", "Mở theo thời hạn Supreme, {d}, gồm cả tài liệu mới. Không phải mua gói riêng."], ["10 buổi học nhóm", "Trao đổi trực tiếp cùng ADMIN và thành viên, xem lại được các buổi có ghi hình."], ["Indicator độc quyền", "Dùng trên TradingView {d}, giúp quan sát vùng giá trị."], ["Supreme Lounge và video riêng tư", "Xem điểm vào lệnh ADMIN chia sẻ, thảo luận kín và học theo lộ trình."]] },
+    en: { only: "Only in Supreme", inc: "Included", from: "From the Elite plan", tot: "Total list price of the items sold separately", pay: "Plan price", plus: "Group sessions, the Indicator, the Lounge and private videos are not sold anywhere else.", cta: "Join {p}", pick: "Pick a plan to see what is included",
+      dur: { sp1: "for 1 year", sp3: "for 3 years", spl: "for life" },
+      it: [["Quant Trading", "Automated Nasdaq 100 trading system {d}. No separate purchase."], ["{n} private 1:1 sessions", "60 minutes each, straight to your own questions, with help setting up and running Quant Trading."], ["Academy library", "Opens with your Supreme term, {d}, new material included. No separate plan to buy."], ["10 group sessions", "Live discussion with the ADMIN and members, with replays of recorded sessions."], ["Proprietary Indicator", "On TradingView {d}, to help you observe value zones."], ["Supreme Lounge and private videos", "See the entries the ADMIN shares, talk in private and follow a learning path."]] }
+  };
+  var GI = ['<path d="M4 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/>', '<circle cx="8.500" cy="8.500" r="3"/><circle cx="16.500" cy="9.500" r="2.300"/><path d="M3 19c0-3 2.500-5 5.500-5s5.500 2 5.500 5M16 14.200c2.800 0 5 1.800 5 4.300"/>', '<path d="M4 5.500c3-1 5.500-.6 8 1 2.500-1.600 5-2 8-1V18c-3-1-5.500-.6-8 1-2.500-1.600-5-2-8-1zM12 6.500V19"/>', '<path d="M4 5h16v11h-9l-4 3.500V16H4z"/>', '<path d="M4 20V10M9.300 20V5M14.600 20v-8M20 20V8"/>', '<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7.500a4 4 0 018 0V10"/>'];
+  function giftValue(plan, lg, acad) {   /* tổng các món có giá niêm yết; vi: đồng, en: USD */
+    var vi = lg === "vi", s = SESSION.gift[plan], a = acad && acad[plan];
+    return { quant: vi ? QUANT[plan].vnd : QUANT[plan].usd, one: s ? s.count * SESSION.usd * (vi ? RATE : 1) : 0, acad: a ? (vi ? a.vnd : a.usd) || 0 : 0 };
+  }
+  function giftHtml(lg, plan, acad, price) {
+    var L = GT[lg] || GT.vi, vi = lg === "vi", v = giftValue(plan, lg, acad), s = SESSION.gift[plan];
+    var money = function (n) { return vi ? n.toLocaleString("vi-VN") + " đ" : fmtUsd(n); }, sum = v.quant + v.one + v.acad, more = sum > Number(String(price || "").replace(/[^\d]/g, ""));   /* chỉ cộng tổng khi có ý nghĩa so sánh */
+    var val = [money(v.quant), s ? money(v.one) : L.from, v.acad ? money(v.acad) : L.inc, L.only, L.only, L.only];
+    var li = L.it.map(function (x, i) {
+      var off = i === 1 && !s, n = off ? (vi ? "Buổi 1:1 cùng ADMIN" : "Private 1:1 sessions") : fill(x[0], { n: s ? s.count : "" });
+      return '<li class="' + (off ? "off" : i < 3 ? "big" : "") + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + GI[i] + "</svg><div><b>" + esc(n) + "</b><span>" + esc(fill(x[1], { d: L.dur[plan] })) + "</span></div><em" + (/\d/.test(val[i]) ? ' class="n"' : "") + ">" + esc(val[i]) + "</em></li>";
+    }).join("");
+    return '<div class="gf"><div class="gf-t" role="group" aria-label="' + esc(L.pick) + '">' + ORDER.map(function (p) { return '<button type="button" data-gf="' + p + '" aria-pressed="' + (p === plan) + '"><b>' + esc(PLANS[p].name.replace(/^Supreme (?=.)/, "")) + "</b><small>" + esc(pick(PLANS[p].dur, lg)) + "</small></button>"; }).join("") + "</div><ul>" + li + '</ul><div class="gf-f">' + (more ? "<div><small>" + esc(L.tot) + "</small><strong>" + esc(money(sum)) + "</strong></div>" : "") + (price ? "<div><small>" + esc(L.pay) + "</small><strong class=\"p\">" + esc(price) + "</strong></div>" : "") + '<a class="lp-btn lp-btn-gold" href="#plans"><span>' + esc(fill(L.cta, { p: PLANS[plan].name })) + "</span></a><p>" + esc(L.plus) + "</p></div></div>";
+  }
+
   /* Vì sao khách tìm đến Supreme. FEAT: 3 chuyển đổi lớn (Trước -> Sau). MORE: các nỗi đau còn lại, mỗi cái một dòng ngắn.
      Là nội dung giáo dục: nói về thói quen và hệ thống ra quyết định, KHÔNG cam kết lợi nhuận hay kết quả đầu tư.
      Chủ sở hữu sửa/thêm ở đây, giao diện tự cập nhật. */
@@ -227,5 +254,5 @@
     rows.forEach(function (r) { io.observe(r); });
   }
 
-  window.WC_SPB = { ITEMS: ITEMS, MATRIX: MATRIX, PLANS: PLANS, NOTES: NOTES, ORDER: ORDER, own: own, shown: shown, SESSION: SESSION, sessionGift: sessionGift, sessionHtml: sessionHtml, FEAT: FEAT, MORE: MORE, GUIDE: GUIDE, painsHtml: painsHtml, observe: observe, all: all, text: text, listHtml: listHtml, matrixHtml: matrixHtml, pick: pick };
+  window.WC_SPB = { ITEMS: ITEMS, MATRIX: MATRIX, PLANS: PLANS, NOTES: NOTES, ORDER: ORDER, own: own, shown: shown, SESSION: SESSION, sessionGift: sessionGift, sessionHtml: sessionHtml, giftHtml: giftHtml, giftValue: giftValue, FEAT: FEAT, MORE: MORE, GUIDE: GUIDE, painsHtml: painsHtml, observe: observe, all: all, text: text, listHtml: listHtml, matrixHtml: matrixHtml, pick: pick };
 })();

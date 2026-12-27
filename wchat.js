@@ -36,6 +36,9 @@
   };
   fab.addEventListener("click", open);
   document.body.appendChild(fab);
+  /* ở đầu trang Supreme (mọi cỡ), Academy và trang chủ (màn hình hẹp) nút nổi nghỉ, để không đè lên chữ */
+  const hero = document.querySelector(".sup-hero") || (matchMedia("(max-width:1100px)").matches && document.querySelector(".lp-hero,#home"));
+  if (hero && "IntersectionObserver" in window) new IntersectionObserver(es => document.documentElement.classList.toggle("fab-rest", es[0].isIntersecting), { rootMargin: "-55% 0px 0px 0px" }).observe(hero);
   const sync = () => { fab.hidden = !viPage(); if (fab.hidden) close(); };
   new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] }); sync();
 })();

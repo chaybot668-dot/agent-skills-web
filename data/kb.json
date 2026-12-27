@@ -202,7 +202,7 @@
 "edge",
 "hoa von"
 ],
-"a": "Kỳ vọng = tỷ lệ thắng × lãi trung bình − tỷ lệ thua × lỗ trung bình − chi phí. Trong kiểm thử 589 lệnh: thắng 46,0%, lãi trung bình 1,50R, lỗ trung bình 0,82R, kỳ vọng khoảng +0,249R mỗi lệnh, chưa gồm trượt giá thật.",
+"a": "Kỳ vọng = tỷ lệ thắng × lãi trung bình − tỷ lệ thua × lỗ trung bình − chi phí. Trong kiểm thử 589 lệnh: lãi trung bình 1,50R mỗi khi đúng, lỗ trung bình 0,82R mỗi khi sai, kỳ vọng khoảng +0,249R mỗi lệnh, chưa gồm trượt giá thật.",
 "links": [
 [
 "Công cụ mô phỏng",
@@ -218,11 +218,11 @@
 "risk reward",
 "rr"
 ],
-"a": "Trong kiểm thử, tỷ lệ thắng 46,0% (271/589). Thấp hơn 50% vẫn có kỳ vọng dương vì lệnh thắng trung bình lớn hơn lệnh thua. Tỷ lệ thắng không kể hết câu chuyện.",
+"a": "Quant Trading không chạy theo việc đúng nhiều lần, mà lời nhiều hơn mỗi khi đúng (1,50R) và mất ít hơn mỗi khi sai (0,82R). Kỳ vọng kiểm thử là +0,249R mỗi lệnh. Tỷ lệ lệnh thắng và thua ghi đầy đủ ở phần phương pháp trong điều khoản.",
 "links": [
 [
-"Xem dữ liệu",
-"quant-trading.html#bang-chung"
+"Phương pháp và số liệu đầy đủ",
+"terms.html#he-thong-chi-tiet"
 ]
 ]
 },
