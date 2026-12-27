@@ -3341,7 +3341,7 @@ body:has(.wc-okxfab):has(.mb-fab:not([hidden])) .wc-ptfab{bottom:calc(208px + en
 .wc-ptt{display:flex;flex-direction:column;gap:3px;line-height:1}
 .wc-ptt b{font:700 .66rem/1 var(--mono,monospace);letter-spacing:.14em;color:#f6d98a}
 .wc-ptt i{font:500 .8rem/1 var(--sans,inherit);font-style:normal;color:#efe6d6}
-.wc-ptx{position:absolute;top:-7px;left:-7px;width:20px;height:20px;border-radius:50%;border:1px solid rgba(233,180,76,.4);background:#14110b;color:#efe6d6;font-size:.85rem;line-height:1;cursor:pointer;opacity:0;transition:opacity .2s;padding:0}
+.wc-ptx{position:absolute;top:-10px;left:-10px;width:26px;height:26px;border-radius:50%;border:1px solid rgba(233,180,76,.4);background:#14110b;color:#efe6d6;font-size:.85rem;line-height:1;cursor:pointer;opacity:0;transition:opacity .2s;padding:0}
 .wc-ptfab:hover .wc-ptx,.wc-ptx:focus-visible{opacity:1}
 @media(hover:none){.wc-ptx{opacity:.85}}
 @media(max-width:767px){.wc-ptfab{right:calc(16px + env(safe-area-inset-right));bottom:calc(72px + env(safe-area-inset-bottom))}
@@ -3448,3 +3448,7 @@ body:has(.wc-okxfab):has(.mb-fab:not([hidden])) .wc-ptfab{bottom:calc(182px + en
   .nav .menu a::after{display:none}
   .nav .burger{display:block}
 }
+
+/* 1366–1600px: khi có thêm mục Cộng đồng, menu chạm logo; logo đã dẫn về trang chủ nên ẩn mục "Trang chủ" và siết khoảng cách */
+@media(min-width:1366px) and (max-width:1600px){.menu>a[href="index.html"],.menu>a[href="#home"]{display:none}.nav .menu{gap:13px;font-size:.82rem}.nav .nav-in{gap:14px}}
+.nav .mark{object-fit:contain}

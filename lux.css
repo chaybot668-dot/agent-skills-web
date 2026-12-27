@@ -86,3 +86,7 @@ html[data-theme=light] .lp.lx .lp-hero-art{opacity:.16}
 .lx .lp-sec.alt{box-shadow:0 1px 0 var(--ln) inset,0 -1px 0 var(--ln) inset,0 40px 80px -60px #000 inset}
 html[data-theme=light] .lp.lx .lp-hero-art{opacity:.16}
 @media(max-width:760px){.lp.lx .lp-hero-art,.lp.lp-ac .lp-hero-art,.lp.lx-sup .lp-hero-art{opacity:.42}}
+
+/* ảnh mở đầu: bản nhỏ cho điện thoại */
+.hb-compass{background-image:url(img/hero/compass-m.webp)}.hb-aurum{background-image:url(img/hero/aurum-m.webp)}
+@media(min-width:761px){.hb-compass{background-image:url(img/hero/compass.webp)}.hb-aurum{background-image:url(img/hero/aurum.webp)}}

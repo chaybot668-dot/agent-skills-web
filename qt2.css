@@ -152,3 +152,4 @@ main .v2 h2.in span,main #goi h2.in,.cine li.on .au{animation:qsheen 2.4s .35s c
 .buy-img[src*="di-san"]{object-position:50% 14%}
 /* đang xem bảng giá: cất nút nổi để không che giá và nút mua */
 body.qt-price .wc-ptfab,body.qt-price .wc-okxfab,body.qt-price .wch-fab{opacity:0;visibility:hidden;pointer-events:none}
+.buy-x{z-index:3;background:rgba(8,8,10,.6);border-radius:50%;text-shadow:0 1px 6px #000}
