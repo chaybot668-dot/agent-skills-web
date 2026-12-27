@@ -26,3 +26,8 @@ html[data-theme=light] #nhip .plan :is(h3,b,strong,dd){color:#f8f2e4;-webkit-tex
 /* trang này có đủ hai giao diện: hiện lại nút đổi; thanh trên nền đặc khi sáng để đọc được trên ảnh tối */
 .theme-toggle{display:inline-flex!important}
 html[data-theme=light] .nav{background:rgba(247,242,232,.96);border-bottom-color:rgba(143,95,15,.25)}
+html[data-theme=light] main>section:is(.v2,.faq):not(.fin2) .bn{text-shadow:none;filter:none}
+html[data-theme=light] .qnav{background:#efe9dc!important;border-bottom-color:rgba(143,95,15,.25)}
+html[data-theme=light] .qnav a{color:#3b3226}
+html[data-theme=light] .qnav a:is(.on,[aria-current],:hover){color:#6b4a14;border-color:rgba(143,95,15,.4)}
+html[data-theme=light] .qnav{box-shadow:0 -14px 0 #efe9dc}
