@@ -15,7 +15,7 @@
     { auth: Object.assign({ persistSession: true, autoRefreshToken: true }, window.WC && WC.authStorage ? { storage: WC.authStorage } : {}) }) : null;
   let id = "";
   const expected = () => { const p = PLAN[id], c = CODES[code.value.trim().toUpperCase()]; return p.now - (c && p.now >= c.min ? c.off : 0); };
-  const show = () => { const p = PLAN[id], e = expected(); $("#buyT").textContent = p.n; $("#buyOld").textContent = vnd(p.old); $("#buyNew").textContent = vnd(e); };
+  const show = () => { const p = PLAN[id], e = expected(); $("#buyImg").src = "img/pz/" + { "quant-1y": "khoi-hanh", "quant-3y": "tich-luy", "quant-life": "di-san" }[id] + ".webp"; $("#buyT").textContent = p.n; $("#buyOld").textContent = vnd(p.old); $("#buyNew").textContent = vnd(e); };
   const open = k => { id = k; code.value = PLAN[k].code; ack.checked = false; msg.textContent = ""; go.disabled = false; show(); dlg.showModal(); };
   document.querySelectorAll("[data-buy]").forEach(b => b.addEventListener("click", () => open(b.dataset.buy)));
   code.addEventListener("input", show);
