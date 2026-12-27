@@ -4,6 +4,7 @@
    Mọi con số tiền đều do máy chủ tính (supabase/schema-v25-partners.sql); trang này chỉ hiển thị. */
 (function () {
   "use strict";
+  document.documentElement.dataset.theme = "dark"; document.documentElement.style.colorScheme = "dark"; /* trang này chỉ có nền tối, tránh chữ tối trên nền tối */
   const AUTH = { url: "https://qgmobyxanpfoclgpfwvm.supabase.co", anonKey: "sb_publishable_IWf00NPmxrOtepvJa9GQag_FQOj5-71" };
   let TIERS = [
     { min: 0, pct: 10 }, { min: 5, pct: 15 }, { min: 15, pct: 20 }, { min: 40, pct: 25 }, { min: 100, pct: 30 },

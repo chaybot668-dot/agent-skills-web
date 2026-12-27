@@ -21,29 +21,63 @@
   track("qt_view");
   document.addEventListener("click", e => { const a = e.target.closest(".cta a, .qnav a, [data-buy], #buyGo"); if (!a) return; track(a.id === "buyGo" ? "qt_checkout" : a.dataset.buy ? "qt_buy_open" : "qt_cta"); }, true);
 
-  /* ---------- vòng roulette ---------- */
-  const wheel = $("#wheel");
-  if (wheel) {
-    let zero = false;
+  /* ---------- hoạt ảnh số 0: tự chạy 5 bước ---------- */
+  const cine = $("#edge");
+  if (cine) {
+    const wheel = $("#wheel"), lis = $$(".cine-steps li"), dots = $$(".cine-dot"), play = $("#cPlay");
+    const DUR = [4500, 4500, 6000, 7000, 10000];
     const pt = (r, a) => `${(r * Math.sin(a)).toFixed(2)} ${(-r * Math.cos(a)).toFixed(2)}`;
-    const draw = () => {
-      const n = zero ? 37 : 36, step = 2 * Math.PI / n;
-      let s = '<circle r="106" class="rim"/>';
+    let zero = null;
+    const draw = z37 => {
+      if (z37 === zero) return; zero = z37;
+      const n = z37 ? 37 : 36, step = 2 * Math.PI / n; let s = "";
       for (let i = 0; i < n; i++) {
-        const z = zero && i === 0, c = z ? "z" : ((zero ? i : i + 1) % 2 ? "o" : "e"), a = i * step - step / 2, b = a + step;
-        s += `<path class="${c}" d="M${pt(100, a)}A100 100 0 0 1 ${pt(100, b)}L${pt(62, b)}A62 62 0 0 0 ${pt(62, a)}Z"/>`;
-        s += `<text transform="rotate(${i * 360 / n}) translate(0 -84)">${zero ? i : i + 1}</text>`;
+        const z = z37 && i === 0, c = z ? "z" : ((z37 ? i : i + 1) % 2 ? "o" : "e"), a = i * step - step / 2, b = a + step;
+        const seg = `<path class="${c}" d="M${pt(100, a)}A100 100 0 0 1 ${pt(100, b)}L${pt(62, b)}A62 62 0 0 0 ${pt(62, a)}Z"/><text transform="rotate(${i * 360 / n}) translate(0 -84)">${z37 ? i : i + 1}</text>`;
+        s += z ? `<g class="zseg">${seg}</g>` : seg;
       }
-      wheel.innerHTML = s + `<circle r="56" class="hub2"/><text class="c1" y="-4">${n}</text><text class="c2" y="16">Ô</text>`;
-      $("#pE").textContent = $("#pO").textContent = zero ? "48,65%" : "50%";
-      $("#pZ").textContent = zero ? "2,70%" : "0%";
-      $("#pEV").textContent = zero ? "≈ 2,70%" : "0%";
-      $("#pF").textContent = zero ? "19/37 − 18/37 = 1/37 ≈ 2,70% số tiền cược" : "18/36 − 18/36 = 0";
-      $(".zero").classList.toggle("on", zero);
-      const b = $("#addZero"); b.textContent = zero ? "Bỏ ô số 0" : "Thêm ô số 0"; b.setAttribute("aria-pressed", zero);
+      wheel.innerHTML = `<circle r="106" class="rim"/><g class="spin">${s}</g><circle r="56" class="hub2"/><text class="c1" y="-4">${n}</text><text class="c2" y="16">Ô</text><path class="ptr" d="M-6 -110L6 -110L0 -97Z"/>`;
     };
-    $("#addZero").addEventListener("click", () => { zero = !zero; draw(); track("qt_zero_add"); });
-    draw();
+    /* một lần mô phỏng 5.000 ván từ phía nhà cái, hạt giống cố định */
+    const rounds = () => {
+      let seed = 41; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      let c = 0; const v = [0];
+      for (let i = 1; i <= 5000; i++) { c += rnd() < 19 / 37 ? 1 : -1; if (i % 25 === 0) v.push(c); }
+      const lo = Math.min(-20, ...v), hi = Math.max(150, ...v), X = i => 10 + i / (v.length - 1) * 380, Y = y => 280 - (y - lo) / (hi - lo) * 240;
+      $("#cRounds").innerHTML = `<path class="zl" d="M10 ${Y(0)}H390"/><path class="exp" d="M10 ${Y(0)}L390 ${Y(135)}"/><path class="ln" pathLength="1" d="M${v.map((y, i) => X(i).toFixed(1) + " " + Y(y).toFixed(1)).join("L")}"/><text x="10" y="24">Phía nhà cái, sau từng ván</text>`;
+    };
+    let quant = false;
+    const equity = () => {
+      if (quant) return; quant = true;
+      fetch("data/qt-metrics.json").then(r => r.json()).then(d => {
+        const v = d.levels.rui_ro_cao.curve.map(p => p[1]), lo = Math.min(0, ...v), hi = Math.max(...v), X = i => 10 + i / (v.length - 1) * 380, Y = y => 270 - (y - lo) / (hi - lo) * 230;
+        const line = v.map((y, i) => X(i).toFixed(1) + " " + Y(y).toFixed(1)).join("L");
+        $("#cQuant").innerHTML = `<path class="area" d="M${line}L390 ${Y(0)}L10 ${Y(0)}Z"/><path class="ln" pathLength="1" d="M${line}"/><text x="10" y="24">Kiểm thử 2021–2026, mức Rủi ro cao</text><text x="390" y="${Y(v[v.length - 1]) - 10}" text-anchor="end" class="end">${sg(d.levels.rui_ro_cao.net)} USD</text>`;
+      }).catch(() => { quant = false; });
+    };
+    let cur = 0, on = false, paused = false, timer = 0, left = DUR[0], t0 = 0;
+    const show = i => {
+      cur = i; cine.dataset.step = i; draw(i >= 2); if (i >= 3) equity();
+      lis.forEach((l, k) => l.classList.toggle("on", k === i)); dots.forEach((d, k) => { d.classList.toggle("on", k === i); d.classList.toggle("done", k < i); d.setAttribute("aria-current", k === i ? "step" : "false"); });
+      cine.style.setProperty("--dur", DUR[i] + "ms");
+    };
+    const stop = () => { if (timer) { clearTimeout(timer); timer = 0; left -= Date.now() - t0; } cine.classList.add("halt"); };
+    const go = () => {
+      if (calm || paused || !on || timer) return;
+      cine.classList.remove("halt"); t0 = Date.now();
+      timer = setTimeout(() => { timer = 0; if (cur < 4) { show(cur + 1); left = DUR[cur]; go(); } else { paused = true; cine.classList.add("end"); label(); } }, Math.max(400, left));
+    };
+    const label = () => { const end = cine.classList.contains("end"); play.textContent = end ? "↻" : paused ? "▶" : "❚❚"; play.setAttribute("aria-label", end ? "Xem lại" : paused ? "Phát tiếp" : "Tạm dừng"); };
+    const jump = i => { stop(); cine.classList.remove("end"); show(i); left = DUR[i]; };
+    play.addEventListener("click", () => {
+      if (cine.classList.contains("end")) { jump(0); paused = false; } else { paused = !paused; if (paused) stop(); }
+      label(); go(); track("qt_zero_ctl");
+    });
+    dots.forEach(d => d.addEventListener("click", () => { jump(+d.dataset.s); paused = true; label(); }));
+    rounds(); show(0); cine.classList.add("halt");
+    if (calm) { cine.classList.add("static"); draw(true); equity(); cine.dataset.step = 4; }
+    else if ("IntersectionObserver" in window) new IntersectionObserver(es => { on = es[0].isIntersecting; if (on) go(); else stop(); }, { threshold: 0.3 }).observe(cine.querySelector(".cine-screen"));
+    else { on = true; go(); }
   }
 
   /* ---------- công cụ mô phỏng ---------- */
@@ -69,7 +103,7 @@
       }
       const q = (a, x) => a[Math.min(a.length - 1, Math.floor(x * a.length))], srt = a => a.sort((x, y) => x - y);
       srt(ends); srt(dds); srt(ls); srt(ws); cols.forEach(srt);
-      $("#simK2").innerHTML = kp([[sg(q(ends, .5)) + "R", "kết quả trung vị"], [sg(q(ends, .05)) + "R", "kịch bản bất lợi (5%)"], [sg(q(ends, .95)) + "R", "kịch bản thuận (95%)"], [num(q(dds, .5)) + "R ≈ " + num(q(dds, .5) * v.sR, 1) + "%", "sụt giảm trung vị"], [num(q(dds, .95)) + "R ≈ " + num(q(dds, .95) * v.sR, 1) + "%", "sụt giảm xấu (95%)"], [num(q(ls, .5)) + " / " + num(q(ws, .5)), "chuỗi thua / thắng dài nhất (trung vị)"], [num(100 * ends.filter(x => x < 0).length / RUNS, 1) + "%", "xác suất âm theo giả định", "warn"]]);
+      $("#simK2").innerHTML = kp([[sg(q(ends, .5)) + "R", "kết quả trung vị"], [sg(q(ends, .05)) + "R", "kịch bản bất lợi (5%)"], [sg(q(ends, .95)) + "R", "kịch bản thuận (95%)"], [num(q(dds, .5)) + "R ≈ " + num(q(dds, .5) * v.sR, 1) + "%", "sụt giảm trung vị"], [num(q(dds, .95)) + "R ≈ " + num(q(dds, .95) * v.sR, 1) + "%", "sụt giảm xấu (95%)"], [num(q(ls, .5)) + " / " + num(q(ws, .5)), "chuỗi thua / thắng dài nhất (trung vị)"], [num(100 * ends.filter(x => x < 0).length / RUNS, 1) + "%", "xác suất âm theo giả định", "neg2"]]);
       last = { paths, q5: [0].concat(cols.map(c => q(c, .05))), q50: [0].concat(cols.map(c => q(c, .5))), q95: [0].concat(cols.map(c => q(c, .95))) };
       draw();
     };
@@ -108,7 +142,7 @@
     };
     const paint = () => {
       const L = D.levels[cur];
-      $("#bento").innerHTML = kp([[sg(L.net) + " USD", "lãi ròng 2021–2026", "big"], [num(L.pf, 2), "hệ số lợi nhuận"], [num(L.n), "tổng số lệnh"], [num(L.win, 1) + "%", "tỷ lệ thắng"], [sg(L.E_usd) + " USD", "kỳ vọng mỗi lệnh (" + sg(L.E, 3) + "R)"], [sg(L.avgW_usd) + " USD", "lãi trung bình"], ["−" + num(L.avgL_usd) + " USD", "lỗ trung bình"], ["−" + num(L.dd_equity) + " USD", "sụt giảm lớn nhất (equity)", "warn"], [num(L.recovery_days) + " ngày", "lâu nhất để lập đỉnh mới", "warn"], [num(L.max_loss_streak) + " lệnh", "chuỗi thua dài nhất", "warn"], [num(L.swap) + " USD", "phí qua đêm đã trừ"]]);
+      $("#bento").innerHTML = kp([[sg(L.net) + " USD", "lãi ròng 2021–2026", "big"], [num(L.pf, 2), "hệ số lợi nhuận"], [num(L.n), "tổng số lệnh"], [num(L.win, 1) + "%", "tỷ lệ thắng"], [sg(L.E_usd) + " USD", "kỳ vọng mỗi lệnh (" + sg(L.E, 3) + "R)"], [sg(L.avgW_usd) + " USD", "lãi trung bình"], ["−" + num(L.avgL_usd) + " USD", "lỗ trung bình"], ["−" + num(L.dd_equity) + " USD", "sụt giảm lớn nhất (equity)", "neg2"], [num(L.recovery_days) + " ngày", "lâu nhất để lập đỉnh mới", "neg2"], [num(L.max_loss_streak) + " lệnh", "chuỗi thua dài nhất", "neg2"]]);
       chart(eq, L.curve, p => p[1], "#f6d98a", "rgba(233,180,76,.16)", "cộng dồn");
       chart($("#dd"), L.curve, p => p[2], "#ef6b5e", "rgba(239,107,94,.2)", "dưới đỉnh");
       const m = Object.fromEntries(L.months), max = Math.max(...L.months.map(x => Math.abs(x[1])));
@@ -142,7 +176,7 @@
     b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); calc(); }));
   calc();
 
-  const dock = $("#dock"); if (dock) addEventListener("scroll", () => dock.classList.toggle("show", scrollY > innerHeight && scrollY + innerHeight < document.body.scrollHeight - 420), { passive: true });
+  const dock = $("#dock"); if (dock) addEventListener("scroll", () => { const g = document.getElementById("goi"), r = g && g.getBoundingClientRect(), atPrice = r && r.top < innerHeight && r.bottom > 0; /* đang xem bảng giá thì ẩn thanh mua để không che nút */ dock.classList.toggle("show", !atPrice && scrollY > innerHeight && scrollY + innerHeight < document.body.scrollHeight - 420); }, { passive: true });
 
   if (calm || !matchMedia("(hover: hover)").matches) return;
   $$("[data-tilt]").forEach(el => {

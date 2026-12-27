@@ -1,7 +1,7 @@
 /* Trợ lý hỏi đáp: trả lời từ data/kb.json (nội dung đã kiểm), chạy ngay trên trình duyệt, không gửi câu hỏi đi đâu, không tự bật. */
 (() => {
   "use strict";
-  const viPage = () => document.documentElement.lang === "vi" || !!document.querySelector("#addZero, .lg");   // bộ trả lời hiện chỉ có tiếng Việt
+  const viPage = () => document.documentElement.lang === "vi" || !!document.querySelector("#edge, .lg");   // bộ trả lời hiện chỉ có tiếng Việt
   const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/[^a-z0-9]+/g, " ").trim();
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
   const track = n => { try { window.WC && WC.track && WC.track.event && WC.track.event(n); } catch (e) { } };

@@ -3431,3 +3431,20 @@ body:has(.wc-okxfab):has(.mb-fab:not([hidden])) .wc-ptfab{bottom:calc(182px + en
 .wl-rm.is-d1 .wl-cd{color:#ff8a70;animation:py-pop 1s ease-in-out infinite alternate}
 .wl-rm.is-gone{filter:grayscale(.55)}
 @media (prefers-reduced-motion:reduce){.py-head::after,.py-total,.py-save,.wl-rm .wl-cd{animation:none}}
+
+/* Điện thoại: hai nút nổi thu thành biểu tượng tròn để không che nội dung và nút mua */
+@media(max-width:767px){
+.wc-ptgo,.wc-okxfab{width:46px;height:46px;padding:0;gap:0;justify-content:center}
+.wc-ptt,.wc-okxt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+/* Thanh trên: không tràn mép và nút không xuống dòng ở màn 1101–1600px */
+.nav-cta{white-space:nowrap}
+@media(min-width:1101px) and (max-width:1600px){.nav .menu{gap:18px}.nav .nav-in{gap:16px}}
+/* 1101–1365px: menu đầy đủ không đủ chỗ (chữ tiếng Việt dài), thu vào nút ba gạch như máy tính bảng */
+@media(min-width:1101px) and (max-width:1365px){
+  .nav .menu{position:fixed;inset:var(--nav-h) 0 auto 0;flex-direction:column;gap:0;padding:8px 24px 22px;font-size:.86rem;background:var(--menu-bg);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);max-height:calc(100dvh - var(--nav-h));overflow-y:auto;transform:translateY(-12px);opacity:0;visibility:hidden;transition:opacity .35s var(--ease),transform .35s var(--ease),visibility .35s var(--ease)}
+  .nav .menu.open{opacity:1;visibility:visible;transform:none}
+  .nav .menu a{padding:16px 0;min-height:52px;display:flex;align-items:center;font-size:1rem;border-bottom:1px solid var(--line)}
+  .nav .menu a::after{display:none}
+  .nav .burger{display:block}
+}
