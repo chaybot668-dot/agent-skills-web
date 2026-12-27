@@ -28,7 +28,7 @@
       crRow: "Bù trừ Academy còn {d} ngày", crBase: "Giá gói", crHow: "Xem cách tính", crPart: "Gói {p} mua ngày {d}, đã trả {v}: còn {u}/{n} ngày chưa dùng", crFree: "{n} ngày còn lại được tặng hoặc cấp tay nên không quy ra tiền", crPl: { m3: "3 tháng", m6: "6 tháng", y1: "12 tháng" },
       lockAt: "Có ở {n}", incl: "Mọi quyền lợi của {n} (gồm cả 10 buổi học nhóm), cộng thêm:", base: "6 quyền lợi nền tảng", baseAll: "Bao gồm 6 quyền lợi nền tảng",
       perDay: "≈ {v} mỗi ngày", upT: "Chỉ thêm {d} để lên Supreme Elite", upD: "Thêm 2 năm, 05 buổi đào tạo 1:1, quyền đăng bài và hỗ trợ danh mục đầu tư.", lifeBe: "Rẻ hơn gia hạn gói 1 năm từ năm thứ {n}", only: "CHỈ CÓ Ở BẬC III",
-      ribbon: { sp3: "Giá trị tối ưu: chi phí mỗi năm thấp nhất", spl: "Đẳng cấp cao nhất" }, save: "Tiết kiệm khoảng {p}% mỗi năm so với gói 1 năm", perYear: "khoảng {v} mỗi năm",
+      ribbon: { sp3: "Đồng hành 1:1 trong 3 năm", spl: "Đẳng cấp cao nhất" }, save: "Bạn tiết kiệm {v} so với mua riêng từng món", perYear: "khoảng {v} mỗi năm",
       approx: "quy đổi từ {u} theo tỷ giá {r} đ/USD, thanh toán bằng VND", reg: "Mở khóa", renew: "Gia hạn", upTo: "Nâng lên {n}", topTier: "Bạn đang ở hạng cao nhất của Supreme (trọn đời). Không cần gia hạn hay nâng cấp.", pay: "Mở khóa · {p}", renewPay: "Gia hạn · {p}", contact: "Liên hệ để đăng ký", contactD: "Số tiền lớn nên xử lý trực tiếp: bạn liên hệ, chúng tôi hướng dẫn chuyển khoản và mở quyền thủ công.",
       vAsk: "Có mã giảm giá?", vLabel: "Mã giảm giá", vPh: "Nhập mã giảm giá", vApply: "Áp dụng", vRemove: "Bỏ mã", vOk: "Đã áp dụng mã {c}.", vSome: "Đã áp dụng mã {c} cho các gói phù hợp; gói khác giữ nguyên giá.",
       vInvalid: "Mã không hợp lệ.", vEmpty: "Hãy nhập mã giảm giá.", vExpired: "Mã đã hết hạn.", vExhausted: "Mã đã hết lượt dùng.", vUser: "Bạn đã dùng mã này rồi.", vPlan: "Mã không áp dụng cho gói Supreme này.", vMin: "Đơn chưa đủ điều kiện dùng mã.", vMany: "Nhập sai quá nhiều lần. Hãy thử lại sau 10 phút.", vNet: "Không kiểm tra được mã lúc này. Hãy thử lại.", vPP: "Mã này áp dụng khi trả bằng PayPal.", vPPOnly: "Mã USD chỉ dùng với nút PayPal. Bỏ mã nếu muốn trả bằng VND.",
@@ -65,7 +65,7 @@
       crRow: "Academy credit, {d} days left", crBase: "Plan price", crHow: "How it is worked out", crPart: "{p} plan bought on {d}, paid {v}: {u}/{n} days unused", crFree: "{n} remaining days were gifted or granted, so they are not converted to money", crPl: { m3: "3-month", m6: "6-month", y1: "12-month" },
       lockAt: "In {n}", incl: "Everything in {n} (including the 10 group sessions), plus:", base: "6 core benefits", baseAll: "Includes the 6 core benefits",
       perDay: "≈ {v} per day", upT: "Only {d} more for Supreme Elite", upD: "Two more years, 5 one-on-one sessions, posting rights and portfolio support.", lifeBe: "Cheaper than renewing the 1-year plan from year {n}", only: "ONLY IN TIER III",
-      ribbon: { sp3: "Optimal value: lowest yearly cost", spl: "Highest tier" }, save: "Save about {p}% per year vs the 1-year plan", perYear: "about {v} per year",
+      ribbon: { sp3: "1:1 guidance over 3 years", spl: "Highest tier" }, save: "You save {v} versus buying each item separately", perYear: "about {v} per year",
       approx: "converted from {u} at {r} VND/USD, paid in VND", reg: "Unlock", renew: "Renew", upTo: "Upgrade to {n}", topTier: "You hold the highest Supreme tier (lifetime). Nothing to renew or upgrade.", pay: "Unlock · {p}", renewPay: "Renew · {p}", contact: "Contact us to join", contactD: "Because of the large amount we handle this directly: contact us and we will guide the transfer and open access manually.",
       vAsk: "Have a discount code?", vLabel: "Discount code", vPh: "Enter discount code", vApply: "Apply", vRemove: "Remove", vOk: "Code {c} applied.", vSome: "Code {c} applied to eligible plans; other plans keep their price.",
       vInvalid: "Invalid code.", vEmpty: "Please enter a code.", vExpired: "This code has expired.", vExhausted: "This code has no uses left.", vUser: "You have already used this code.", vPlan: "This code does not apply to this Supreme plan.", vMin: "This order does not qualify for the code.", vMany: "Too many wrong attempts. Try again in 10 minutes.", vNet: "Could not check the code right now. Please retry.", vPP: "It applies when you pay with PayPal.", vPPOnly: "This code works with the PayPal button only. Remove it to pay in VND.",
@@ -118,8 +118,8 @@
   // Giữ khớp VI_PROMO trong members.js và schema-v17. Nếu mã đó tắt, trang Academy và trang này cùng phải sửa số này.
   const VI_CAP = { m3: 668000, m6: 888000 };   // giá sau mã TUHAOVIETNAM của Bạc (6 tháng) và Vàng (3 năm)
   const acadPlan = k => { const o = acadOffer; if (!o) return 0; const end = o.promo_end ? new Date(o.promo_end + "T23:59:59+07:00").getTime() : 0; const v = Number(o.promo_end && end < Date.now() ? (o["price_" + k + "_list"] || o["price_" + k + "_sale"]) : o["price_" + k + "_sale"]); if (!(v > 0)) return 0; return lang() === "vi" ? Math.min(v, VI_CAP[k]) : v; };
-  // Quà Academy 1 năm = 2 lần gói Bạc (6 tháng); quà Academy 3 năm = đúng gói Vàng (3 năm). Gói trọn đời: không ghi giá trị.
-  const giftVal = id => id === "sp1" ? 2 * acadPlan("m3") : id === "sp3" ? acadPlan("m6") : 0;
+  // Quà Academy 1 năm = cách mua rẻ nhất để đủ 1 năm (2 lần gói Bạc hoặc gói Vàng); quà Academy 3 năm = đúng gói Vàng (3 năm). Gói trọn đời: không ghi giá trị.
+  const giftVal = id => id === "sp1" ? Math.min(2 * acadPlan("m3"), acadPlan("m6")) : id === "sp3" ? acadPlan("m6") : 0;
 
   let ppOn = false;
   async function loadOffer() {
@@ -262,9 +262,8 @@
   function cardHtml(id, own) {
     const P = T[lang()].plan[id], L = T[lang()].tier[id], R = T[lang()].rows, V = T[lang()].val[id], tier = TIER[id], v = vndOf(id), pay = priceOf(id), cur = listOf(id), q = quoted(id), cr = creditOf(id);
     const ribbon = T[lang()].ribbon[id] ? `<span class="sp-ribbon">${esc(T[lang()].ribbon[id])}</span>` : "";
-    let save = "";
-    if (id === "sp3" && offer) { const p = Math.round((1 - (Number(offer.usd_sp3) / 3) / Number(offer.usd_sp1)) * 100); if (p > 0) save = `<p class="sp-save">${esc(fill(t("save"), { p }))}</p>`; }
-    if (id === "spl" && offer) { const p1 = listOf("sp1"); if (p1 > 0 && cur > 0) save = `<p class="sp-save">${esc(fill(t("lifeBe"), { n: Math.ceil(cur / p1) }))}</p>`; }
+    const SV = window.WC_SPB, av = SV && SV.acadValue(acadOffer);
+    const save = SV ? `<p class="sp-save">${esc(fill(t("save"), { v: lang() === "vi" ? vnd(SV.giftValue(id, "vi", av).sum) : usd(SV.giftValue(id, "en", av).sum) }))}</p>` : "";
     const pd = v != null && DAYS[id] ? `<span class="sp-pd">${esc(fill(t("perDay"), { v: vnd(Math.round(cur / DAYS[id] / 100) * 100) }))}</span>` : "";
     const priceHtml = v == null ? "" : `<p class="sp-price"><span class="mb-num sp-num" data-id="${id}" data-val="${pay}"><span class="mb-num-v" aria-hidden="true">${esc(vnd(pay))}</span><span class="sr-only">${esc(vnd(pay))}</span></span></p>${q || cr ? `<p class="sp-was"><del>${esc(vnd(v))}</del>${q ? `<b>−${esc(vnd(q.discount))}</b>` : ""}</p>` : ""}${cr ? `<p class="sp-cr"><b>−${esc(vnd(cr))}</b><span>${esc(fill(t("crRow"), { d: Math.floor((acad && acad.days) || 0) }))}</span></p>` : ""}<p class="sp-usd">${pd}${esc(fill(t("approx"), { u: usd(offer["usd_" + id]), r: Number(offer.rate).toLocaleString("vi-VN") }))}</p>`;
     const lockName = T[lang()].plan.spl.name;
@@ -283,7 +282,6 @@
       <div class="sp-top"><span class="sp-gem">${GEM[tier]}</span><span class="sp-dur">${esc(P.dur)}</span>${ribbon}</div><h3 class="sp-name">${esc(P.name)}</h3><p class="sp-sub">${esc(P.sub)}</p>${priceHtml}${save}${gift}
       ${below ? `<p class="sp-inc">${esc(fill(t("incl"), { n: below }))}</p>` : ""}<ul class="sp-rows">${rows}</ul>${base}${up}${act}${actPP}</article>`;
   }
-  const stNum = (key, v) => `<span class="mb-num sp-stn" data-k="${key}" data-val="${v}"><span class="mb-num-v" aria-hidden="true">${esc(vnd(v))}</span><span class="sr-only">${esc(vnd(v))}</span></span>`;
   const BN_ICON = [
     '<path d="M8 5.5v13l11-6.5z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
     '<path d="M4 18l5-6 4 3 7-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="6" r="1.6" fill="currentColor"/>',
@@ -295,27 +293,7 @@
     const items = T[lang()].bn || [];
     return `<section class="sp-learn ${rvC("learn")}" ${rvA("learn")} aria-labelledby="spLn"><h3 id="spLn">${esc(t("bnT"))}</h3><p class="sp-ln-s">${esc(t("bnS"))}</p><ul class="sp-ln-g">${items.map((x, i) => `<li class="sp-ln-c ${rvC("ln" + i)}" ${rvA("ln" + i, 90 * i)}><span class="sp-ln-i"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">${BN_ICON[i] || ""}</svg></span><h4>${esc(x[0])}</h4><p>${esc(x[1])}</p></li>`).join("")}</ul></section>`;
   }
-  function stakesHtml() {
-    if (!offer || offer.open !== true) return "";
-    const p1 = listOf("sp1"), p3 = listOf("sp3"), pl = listOf("spl");
-    if (!(p1 > 0 && p3 > 0 && pl > 0)) return "";
-    const a = 3 * p1 - p3, b = 10 * p1 - pl, c = 4 * p3 - pl, perY3 = Math.round(p3 / 3 / 1000) * 1000, dY = p1 - perY3, perDay = Math.round(pl / 3650 / 100) * 100, be = Math.ceil(pl / p1);
-    const cards = [[a, "stSave3", "three"], [b, "stSave10", "life"], [c, "stSave9", "life"]].filter(x => x[0] > 0)
-      .map((x, i) => `<div class="sp-sv is-${x[2]} ${rvC("sv" + i)}" ${rvA("sv" + i, 120 * i)}><p>${esc(t(x[1]))}</p><b>${stNum(x[1], x[0])}</b><span>${esc(t("stSaveU"))}</span></div>`).join("");
-    const g = [fill(t("stG1"), { v: vnd(perY3), d: vnd(dY) }), fill(t("stG2"), { v: vnd(perDay), n: be }), t("stG3"), t("stG4")];
-    const l = [a > 0 ? fill(t("stL1"), { a: vnd(a) }) : "", b > 0 ? fill(t("stL2"), { b: vnd(b) }) : "", t("stL3"), t("stL4"), fill(t("stL5"), { r: Number(offer.rate).toLocaleString("vi-VN") })].filter(Boolean);
-    const CROSS = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
-    return `<section class="sp-stakes ${rvC("st")}" ${rvA("st")} aria-labelledby="spSt"><h3 id="spSt">${esc(t("stT"))}</h3><p class="sp-st-s">${esc(t("stS"))}</p>
-      <div class="sp-svs">${cards}</div>${barsHtml(p1, p3, pl)}
-      <div class="sp-vs"><div class="sp-gain"><h4>${esc(t("stGain"))}</h4><ul>${g.map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join("")}</ul></div>
-      <div class="sp-loss"><h4>${esc(t("stLoss"))}</h4><ul>${l.map(x => `<li>${CROSS}<span>${esc(x)}</span></li>`).join("")}</ul></div></div>
-      <p class="sp-st-cta"><a class="btn sp-buy sp-go" href="#spPlans" data-go>${esc(t("stCta"))}</a><span>${esc(t("stCtaD"))}</span></p></section>`;
-  }
-  function barsHtml(p1, p3, pl) {
-    const rows = [[t("bar1"), 12 * p1, "r"], [t("bar3"), 4 * p3, "b"], [t("barL"), pl, "g"]], mx = Math.max(...rows.map(r => r[1]));
-    return `<div class="sp-bars ${rvC("bars")}" ${rvA("bars")}><h4>${esc(t("barT"))}</h4>${rows.map((r, i) => `<div class="sp-bar-r is-${r[2]}"><span class="sp-bl">${esc(r[0])}</span><span class="sp-bt"><i style="--w:${(r[1] / mx * 100).toFixed(1)}%;--bd:${i * 140}ms"></i></span><b class="sp-bv">${esc(vnd(r[1]))}</b></div>`).join("")}</div>`;
-  }
-  let stShown = {}, stIo = null, rvIo = null;
+  let rvIo = null;
   function runReveal() {
     if (!host) return; host.classList.add("sp-js");
     const els = [...host.querySelectorAll(".sp-rv:not(.is-in)")]; if (!els.length) return;
@@ -323,15 +301,6 @@
     if (rvIo) rvIo.disconnect();
     rvIo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-in"); seen.add(e.target.dataset.rv); rvIo.unobserve(e.target); } }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
     els.forEach(e => rvIo.observe(e));
-  }
-  function runStakes() {
-    if (!host) return;
-    const els = [...host.querySelectorAll(".sp-stn")]; if (!els.length) return;
-    const go = el => { const k = el.dataset.k, to = Number(el.dataset.val); if (stShown[k] === to) return; stShown[k] = to; WC.countUp ? WC.countUp(el, to, { from: 0, fmt: vnd, step: 1000, dur: 1600 }) : 0; };
-    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { els.forEach(el => { stShown[el.dataset.k] = Number(el.dataset.val); }); return; }
-    if (stIo) stIo.disconnect();
-    stIo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { go(e.target); stIo.unobserve(e.target); } }), { threshold: .4 });
-    els.forEach(el => { if (stShown[el.dataset.k] === Number(el.dataset.val)) return; stIo.observe(el); });
   }
   function voucherHtml() {
     return `<div class="sp-v"><label class="sp-vt" for="spVc">${esc(t("vAsk"))}</label>${vch.applied
@@ -350,7 +319,7 @@
       // Đang là thành viên Supreme còn hạn: chỉ hiện gói CAO hơn (và gói đang có khi còn dưới 30 ngày). Hết hạn thì hiện đủ để gia hạn.
       const live = own && mine.active !== false && (mine.lifetime || daysLeft(mine.expires_at) > 0);
       const ids = ["sp1", "sp3", "spl"].filter(id => !live || RANK[id] > rank || (id === mine.plan && !mine.lifetime && daysLeft(mine.expires_at) <= 30));
-      body = !ids.length ? `<p class="sp-note">${esc(t("topTier"))}</p>` : `${live ? "" : (window.WC_SPB ? window.WC_SPB.painsHtml(lang()) : learnHtml()) + stakesHtml() + ladderHtml()}${window.WC_SPB ? window.WC_SPB.sessionHtml(lang(), "spPlans") : ""}${giftHtml()}<div class="sp-plans${ids.length < 3 ? " is-" + ids.length : ""}" id="spPlans">${ids.map(id => cardHtml(id, own)).join("")}</div>
+      body = !ids.length ? `<p class="sp-note">${esc(t("topTier"))}</p>` : `${live ? "" : (window.WC_SPB ? window.WC_SPB.painsHtml(lang()) : learnHtml()) + ladderHtml()}${window.WC_SPB ? window.WC_SPB.sessionHtml(lang(), "spPlans") : ""}${giftHtml()}<div class="sp-plans${ids.length < 3 ? " is-" + ids.length : ""}" id="spPlans">${ids.map(id => cardHtml(id, own)).join("")}</div>
         ${ctx.session ? voucherHtml() : `<p class="sp-login"><button type="button" class="btn btn-primary" data-login>${esc(t("login"))}</button><span>${esc(t("loginD"))}</span></p>`}
         ${window.WC_SPB && ids.length > 1 ? `<section class="spb-sec" aria-labelledby="spbH"><h3 id="spbH">${esc(t("cmpT"))}</h3><p class="spb-s">${esc(t("cmpS"))}</p>${window.WC_SPB.matrixHtml(lang())}</section>` : ""}
         <label class="sp-ack"><input type="checkbox" data-ack${ack ? " checked" : ""}><span>${esc(t("ack"))} <a href="terms.html" target="_blank" rel="noopener">${esc(t("terms"))}</a></span></label>
@@ -370,7 +339,7 @@
     if (!vcDone && ctx && ctx.session && offerState === "ok" && !vch.applied && !vch.busy) { const c = new URLSearchParams(location.search).get("vc"); if (c) { vcDone = true; setTimeout(() => applyV(c), 0); } }
     if (!host || !host.isConnected) return;
     const f = document.activeElement && document.activeElement.id === "spVc" ? document.activeElement : null; const keep = f ? [f.selectionStart, f.selectionEnd] : null;
-    host.innerHTML = joinHtml(); runNums(); runStakes(); runReveal(); if (window.WC_SPB) window.WC_SPB.observe(host);
+    host.innerHTML = joinHtml(); runNums(); runReveal(); if (window.WC_SPB) window.WC_SPB.observe(host);
     if (keep) { const i = host.querySelector("#spVc"); if (i) { i.focus(); try { i.setSelectionRange(keep[0], keep[1]); } catch (e) { } } }
   }
   function onClick(e) {
