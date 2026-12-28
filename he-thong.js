@@ -128,7 +128,7 @@
     const read = () => { const v = {}; ids.forEach(i => { const el = $("#" + i); v[i] = +el.value; const u = el.dataset.suf; $("#" + i + "O").textContent = i === "sR" ? num(v[i], 2) + "% vốn" : num(v[i], i === "sN" ? 0 : i === "sW" ? 1 : 2) + u; }); return v; };
     const run = () => {
       const v = read(), p = v.sW / 100, win = v.sAW - v.sC, loss = v.sAL + v.sC, N = v.sN, E = p * v.sAW - (1 - p) * v.sAL - v.sC;
-      $("#simK").innerHTML = kp([[sg(E, 3) + "R", "kỳ vọng mỗi lệnh", "gold"], [sg(E * N, 0) + "R", "kỳ vọng sau " + num(N) + " lệnh"], [p < 1 && loss > 0 ? num(p * win / ((1 - p) * loss), 2) : "∞", "hệ số lợi nhuận"], [num(win / loss, 2) + "×", "lãi so với lỗ trung bình"]]);
+      $("#simK").innerHTML = kp([[sg(E, 3) + "R", "kỳ vọng mỗi lệnh", "gold"], [sg(E * N, 0) + "R", "kỳ vọng sau " + num(N) + " lệnh"], [p < 1 && loss > 0 ? num(p * win / ((1 - p) * loss), 2) : "∞", "tổng tiền lãi chia tổng tiền lỗ là"], [num(win / loss, 2) + "×", "lãi so với lỗ trung bình"]]);
       const rnd = rand(20261226), step = Math.max(1, Math.floor(N / 100)), cols = [], ends = [], dds = [], ls = [], ws = [], paths = [];
       for (let r = 0; r < RUNS; r++) {
         let c = 0, peak = 0, dd = 0, l = 0, w = 0, ml = 0, mw = 0, k = 0; const path = r < 40 ? [0] : null;
@@ -141,7 +141,7 @@
       }
       const q = (a, x) => a[Math.min(a.length - 1, Math.floor(x * a.length))], srt = a => a.sort((x, y) => x - y);
       srt(ends); srt(dds); srt(ls); srt(ws); cols.forEach(srt);
-      $("#simK2").innerHTML = kp([[sg(q(ends, .5)) + "R", "kết quả trung vị"], [sg(q(ends, .05)) + "R", "kịch bản bất lợi (5%)"], [sg(q(ends, .95)) + "R", "kịch bản thuận (95%)"], [num(q(dds, .5)) + "R ≈ " + num(q(dds, .5) * v.sR, 1) + "%", "sụt giảm trung vị"], [num(q(dds, .95)) + "R ≈ " + num(q(dds, .95) * v.sR, 1) + "%", "sụt giảm xấu (95%)"], [num(q(ls, .5)) + " / " + num(q(ws, .5)), "chuỗi thua / thắng dài nhất (trung vị)"], [num(100 * ends.filter(x => x < 0).length / RUNS, 1) + "%", "xác suất âm theo giả định", "neg2"]]);
+      $("#simK2").innerHTML = kp([[sg(q(ends, .5)) + "R", "kết quả ở giữa"], [sg(q(ends, .05)) + "R", "kịch bản bất lợi (5%)"], [sg(q(ends, .95)) + "R", "kịch bản thuận (95%)"], [num(q(dds, .5)) + "R ≈ " + num(q(dds, .5) * v.sR, 1) + "%", "lúc giảm sâu (mức thường gặp)"], [num(q(dds, .95)) + "R ≈ " + num(q(dds, .95) * v.sR, 1) + "%", "lúc giảm sâu khi xui (95%)"], [num(q(ls, .5)) + " / " + num(q(ws, .5)), "chuỗi thua / thắng dài nhất (mức thường gặp)"], [num(100 * ends.filter(x => x < 0).length / RUNS, 1) + "%", "xác suất âm theo giả định", "neg2"]]);
       last = { paths, q5: [0].concat(cols.map(c => q(c, .05))), q50: [0].concat(cols.map(c => q(c, .5))), q95: [0].concat(cols.map(c => q(c, .95))) };
       draw();
     };
@@ -179,7 +179,7 @@
     };
     const paint = () => {
       const L = D.levels[cur];
-      $("#bento").innerHTML = kp([[sg(L.net) + " USD", "lãi ròng 2021–2026", "big"], [num(L.pf, 2), "hệ số lợi nhuận"], [num(L.n), "tổng số lệnh"], [num(L.avgW_usd / L.avgL_usd, 2) + "×", "lãi trung bình so với lỗ trung bình"], [sg(L.E_usd) + " USD", "kỳ vọng mỗi lệnh (" + sg(L.E, 3) + "R)"], [sg(L.avgW_usd) + " USD", "lãi trung bình"], ["−" + num(L.avgL_usd) + " USD", "lỗ trung bình"], ["−" + num(L.dd_equity) + " USD", "sụt giảm lớn nhất (equity)", "neg2"], [num(L.sharpe, 2), "Sharpe (năm)"], [num(L.rf, 2), "hệ số hồi phục"]]);
+      $("#bento").innerHTML = kp([[sg(L.net) + " USD", "lãi ròng 2021–2026", "big"], [num(L.pf, 2), "tổng tiền lãi chia tổng tiền lỗ là"], [num(L.n), "tổng số lệnh"], [num(L.avgW_usd / L.avgL_usd, 2) + "×", "lãi trung bình so với lỗ trung bình"], [sg(L.E_usd) + " USD", "kỳ vọng mỗi lệnh (" + sg(L.E, 3) + "R)"], [sg(L.avgW_usd) + " USD", "lãi trung bình"], ["−" + num(L.avgL_usd) + " USD", "lỗ trung bình"], ["−" + num(L.dd_equity) + " USD", "lúc giảm sâu nhất so với đỉnh", "neg2"], [num(L.sharpe, 2), "Sharpe (năm)"], [num(L.rf, 2), "hệ số hồi phục"]]);
       chart(eq, L.curve, p => p[1], "#f6d98a", "rgba(233,180,76,.16)", "cộng dồn");
       const m = Object.fromEntries(L.months), max = Math.max(...L.months.map(x => Math.abs(x[1])));
       $("#heat").innerHTML = '<span></span>' + Array.from({ length: 12 }, (_, i) => `<span>T${i + 1}</span>`).join("") + Object.keys(L.years).map(y => `<span>${y}</span>` + Array.from({ length: 12 }, (_, i) => { const k = y + "." + String(i + 1).padStart(2, "0"), v = m[k]; return v === undefined ? "<i></i>" : `<button type="button" style="--a:${(.18 + .82 * Math.abs(v) / max).toFixed(2)}" class="${v < 0 ? "neg" : "pos"}" data-t="Tháng ${i + 1}/${y}: ${sg(v)} USD." aria-label="Tháng ${i + 1}/${y}: ${sg(v)} USD">${sg(v / 1000, 1)}k</button>`; }).join("")).join("");
