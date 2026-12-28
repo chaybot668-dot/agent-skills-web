@@ -333,6 +333,7 @@
       return open;
     }
     function paint() {
+      if (!document.body) return;   // đổi ngôn ngữ lúc trang chưa dựng xong: chờ DOMContentLoaded
       let b = document.getElementById("wcPtFab"), skip = false;
       try { skip = sessionStorage.getItem(XK) === "1"; } catch (e) { }
       if (open === false || skip) { if (b) b.remove(); return; }
@@ -379,6 +380,7 @@
       : { fab: "Open an OKX account", fk: "TRADING-FEE REBATE", fs: "Offer from OKX", t: "Open an OKX account via WISTONE", go: "Open an OKX account", ver: "Already signed up? Send your email for WISTONE to approve and unlock the Analysis Dossier", x: "Close",
       fine: "Rebates and bonuses are provided by OKX under its current programme terms (subject to change; usually new accounts opened through the link, completed KYC and a minimum deposit or trading volume). WISTONE earns a referral commission from OKX. Not investment advice; crypto trading can lose capital and rules differ by where you live." };
     function paint() {
+      if (!document.body) return;
       let b = document.getElementById("wcOkxFab"), pop = document.getElementById("wcOkxPop");
       if (!info || !info.open) { if (b) b.remove(); if (pop) pop.remove(); return; }
       const t = L();
