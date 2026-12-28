@@ -22,8 +22,8 @@
     toastFast: "Đọc chậm lại một chút nhé: tài liệu này chưa được tính.", toastCap: "Hôm nay đã đủ {n} tài liệu. Ngày mai tính tiếp.", view: "Xem thử thách", closed: "Thử thách đang tạm dừng.",
     err: "Chưa nhận được mã, hãy thử lại sau ít phút.",
     cdK: "Mã hết hạn sau", warnT: "Sắp hết hạn, dùng sớm nhé", hotT: "Hết hạn trong 24 giờ tới", endAt: "Hạn cuối {d}", units: "ngày|giờ|phút|giây", dd: "{n} ngày",
-    wmMiss: "Hết giờ là mã mất hẳn: bạn mất luôn khoản giảm {a} và không nhận lại được.", rmK_d3: "Đừng để lỡ", rmH_d3: "Voucher {a} của bạn sắp hết hạn", rmD_d3: "Còn chưa đến 3 ngày. Hết hạn là không lấy lại được.", rmK_d1: "24 giờ cuối", rmH_d1: "Hôm nay là cơ hội cuối để giảm {a}", rmD_d1: "Qua giờ này, mã tự mất hiệu lực.", rmK_gone: "Bạn đã bỏ lỡ", rmH_gone: "Voucher {a} đã hết hạn", rmD_gone: "Mã này không khôi phục được. Lần sau có ưu đãi, hãy dùng sớm.", dockK: "Voucher của bạn", dockUse: "Dùng ngay", dockMin: "Thu nhỏ", dockOpen: "Mở voucher {a}, {t}", hint: "Mã của bạn còn hạn", chipL: "còn",
-    welK: "Quà chào mừng", welH: "Tặng bạn {a} cho đơn từ {m}", welD: "Tạo tài khoản miễn phí để nhận ngay. Mã dùng 1 lần, có hiệu lực {h} giờ kể từ lúc bạn nhận.", welGo: "Tạo tài khoản nhận quà", welLater: "Để sau", wmK: "Quà chào mừng", wmHi: "Chào mừng {n} đến với WISTONE CAPITAL", wmHi0: "Chào mừng bạn đến với WISTONE CAPITAL", wmFresh: "Chúng tôi vừa tặng bạn một voucher dành riêng cho tài khoản của bạn. Dùng trước khi hết giờ để có mức giá tốt nhất cho khóa học đầu tiên.", wmBack: "Voucher dành riêng cho bạn vẫn còn hiệu lực. Dùng trước khi hết giờ nhé.", wmFor: "cho đơn từ {m}", wmCd: "Voucher hết hạn sau", wmGo: "Dùng voucher ngay", wmD: "ngày", welGot: "Đã tặng bạn voucher {a}", welGotD: "Dùng trước {t}. Mở Voucher của bạn để lấy mã.",
+    wmMiss: "Hết giờ là mã mất hẳn: bạn mất luôn khoản giảm {a} và không nhận lại được.", rmK_d3: "Đừng để lỡ", rmH_d3: "Voucher {a} của bạn sắp hết hạn", rmD_d3: "Còn chưa đến 3 ngày. Hết hạn là không lấy lại được.", rmK_d1: "24 giờ cuối", rmH_d1: "Hôm nay là cơ hội cuối để giảm {a}", rmD_d1: "Qua giờ này, mã tự mất hiệu lực.", rmK_gone: "Bạn đã bỏ lỡ", rmH_gone: "Voucher {a} đã hết hạn", rmD_gone: "Mã này không khôi phục được. Lần sau có ưu đãi, hãy dùng sớm.", rmD_back: "Còn một cơ hội cuối: đọc một tài liệu miễn phí ở thư viện và làm đạt bài kiểm tra để nhận lại mã.", rmGoBack: "Đọc một tài liệu để nhận lại", dockK: "Voucher của bạn", dockUse: "Dùng ngay", dockMin: "Thu nhỏ", dockOpen: "Mở voucher {a}, {t}", hint: "Mã của bạn còn hạn", chipL: "còn",
+    welK: "Quà chào mừng", welH: "Tặng bạn {a} cho đơn từ {m}", welD: "Tạo tài khoản miễn phí để nhận ngay. Mã dùng 1 lần, có hiệu lực {h} ngày kể từ lúc bạn nhận.", welGo: "Tạo tài khoản nhận quà", welLater: "Để sau", wmK: "Quà chào mừng", wmHi: "Chào mừng {n} đến với WISTONE CAPITAL", wmHi0: "Chào mừng bạn đến với WISTONE CAPITAL", wmFresh: "Chúng tôi vừa tặng bạn một voucher dành riêng cho tài khoản của bạn. Dùng trước khi hết giờ để có mức giá tốt nhất cho khóa học đầu tiên.", wmBack: "Voucher dành riêng cho bạn vẫn còn hiệu lực. Dùng trước khi hết giờ nhé.", wmFor: "cho đơn từ {m}", wmAlso: "Kèm thêm mã {a} cho đơn từ {m}.", wmSecond: "Bạn đã hoàn thành bài đọc. Đây là cơ hội thứ hai: mã được cấp lại, có hạn mới.", wmCd: "Voucher hết hạn sau", wmGo: "Dùng voucher ngay", wmD: "ngày", welGot: "Đã tặng bạn voucher {a}", welGotD: "Dùng trước {t}. Mở Voucher của bạn để lấy mã.",
   };
   const EN = {
     k: "Knowledge challenge", h: "Study free documents, pass the quiz, earn a voucher up to {a}",
@@ -39,8 +39,8 @@
     toastFast: "Slow down a little: this one did not count yet.", toastCap: "{n} documents today. More tomorrow.", view: "View challenge", closed: "The challenge is paused.",
     err: "Could not create the code, please try again shortly.",
     cdK: "Code expires in", warnT: "Expiring soon, use it early", hotT: "Expires within 24 hours", endAt: "Valid until {d}", units: "days|hrs|min|sec", dd: "{n}d",
-    wmMiss: "When the timer ends the code is gone, and so is your {a} discount.", rmK_d3: "Do not miss it", rmH_d3: "Your {a} voucher is ending soon", rmD_d3: "Less than 3 days left. Expired codes cannot be restored.", rmK_d1: "Last 24 hours", rmH_d1: "Today is your last chance to save {a}", rmD_d1: "After that the code stops working.", rmK_gone: "You missed it", rmH_gone: "Your {a} voucher has expired", rmD_gone: "This code cannot be restored. Next time, use it early.", dockK: "Your voucher", dockUse: "Use now", dockMin: "Minimize", dockOpen: "Open voucher {a}, {t}", hint: "Your code is valid for", chipL: "left",
-    welK: "Welcome gift", welH: "{a} off orders from {m}", welD: "Create a free account to get it. Single use, valid for {h} hours after you receive it.", welGo: "Create account", welLater: "Later", welGot: "You received a {a} voucher", welGotD: "Use it before {t}.", wmK: "Welcome gift", wmHi: "Welcome to WISTONE CAPITAL, {n}", wmHi0: "Welcome to WISTONE CAPITAL", wmFresh: "We just added a voucher to your account. Use it before the timer runs out.", wmBack: "Your voucher is still valid. Use it before the timer runs out.", wmFor: "on orders from {m}", wmCd: "Voucher expires in", wmGo: "Use my voucher", wmD: "d",
+    wmMiss: "When the timer ends the code is gone, and so is your {a} discount.", rmK_d3: "Do not miss it", rmH_d3: "Your {a} voucher is ending soon", rmD_d3: "Less than 3 days left. Expired codes cannot be restored.", rmK_d1: "Last 24 hours", rmH_d1: "Today is your last chance to save {a}", rmD_d1: "After that the code stops working.", rmK_gone: "You missed it", rmH_gone: "Your {a} voucher has expired", rmD_gone: "This code cannot be restored. Next time, use it early.", rmD_back: "One last chance: read a free library document and pass its quiz to get the code back.", rmGoBack: "Read a document to get it back", dockK: "Your voucher", dockUse: "Use now", dockMin: "Minimize", dockOpen: "Open voucher {a}, {t}", hint: "Your code is valid for", chipL: "left",
+    welK: "Welcome gift", welH: "{a} off orders from {m}", welD: "Create a free account to get it. Single use, valid for {h} days after you receive it.", welGo: "Create account", welLater: "Later", welGot: "You received a {a} voucher", welGotD: "Use it before {t}.", wmK: "Welcome gift", wmHi: "Welcome to WISTONE CAPITAL, {n}", wmHi0: "Welcome to WISTONE CAPITAL", wmFresh: "We just added a voucher to your account. Use it before the timer runs out.", wmBack: "Your voucher is still valid. Use it before the timer runs out.", wmFor: "on orders from {m}", wmAlso: "Plus a {a} code for orders from {m}.", wmSecond: "You finished the reading. Here is your second chance: a new code with a new deadline.", wmCd: "Voucher expires in", wmGo: "Use my voucher", wmD: "d",
   };
   const T = k => (lang() === "vi" ? VI : EN)[k] || VI[k] || k;
   const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => (o[k] != null ? o[k] : ""));
@@ -95,13 +95,17 @@
   /* ---------- VOUCHER CHÀO MỪNG (SQL v41): tài khoản mới nhận ngay 1 mã cá nhân, hạn do máy chủ ghi. Khách chưa có tài khoản thấy lời mời sau vài giây.
      Số tiền, đơn tối thiểu, số giờ lấy từ welcome_offer() (bảng welcome_settings), trang không tự đặt số. Chưa chạy v41 thì không hiện gì. ---------- */
   const WELK = "wc_wel_x", WELD = 3 * 864e5;
+  const WEL_T = [3, 5, 6];   // 3: quà chào mừng; 5, 6: lấy lại sau khi đọc bài (SQL v72)
+  const big = n => Number(n) >= (cur() === "USD" ? 38 : 1e6);   // chỉ mời/khoe quà từ 1 triệu ($38); quà 100k khi đăng ký đã bỏ
+  const isWel = r => WEL_T.includes(r.tier);
+  const liveWel = () => myRewards().filter(r => isWel(r) && !r.used && new Date(r.expires_at).getTime() > Date.now()).sort((a, b) => b.amount - a.amount);
   const WELM = "wc_wel_seen";   // lần gần nhất hiện hộp chào mừng cho một mã (tối đa 1 lần / 24 giờ / mã, trừ lúc vừa tặng)
   function userName() {
     try { const o = session(), u = (o && o.user) || {}, m = u.user_metadata || {}, n = m.full_name || m.name || (u.email ? String(u.email).split("@")[0] : ""); return String(n).trim().split(/\s+/).slice(-2).join(" ").slice(0, 28); } catch (e) { return ""; }
   }
   async function welcomeUser() {
     if (state !== "user" || !me) return;
-    const have = () => myRewards().find(r => r.tier === 3 && !r.used && new Date(r.expires_at).getTime() > Date.now());
+    const have = () => liveWel()[0];
     /* Lưu dự phòng mã chào mừng trên máy này (theo tài khoản) để mã không bị mất khi mạng lỗi hoặc tải chậm; máy chủ vẫn quyết định mã còn dùng được hay không */
     const keep = async g => { try { if (!g || !g.code || cur() !== "VND") return; const sb = await client(), { data } = await sb.auth.getSession(), uid = data && data.session && data.session.user && data.session.user.id; if (!uid) return; const all = JSON.parse(ls.get("wc_wel_bk") || "{}"); all[uid] = { code: g.code, amount: g.amount, min_amount: g.min_amount, expires_at: g.expires_at }; ls.set("wc_wel_bk", JSON.stringify(all)); } catch (e) { } };
     if (!myRewards().some(r => r.tier === 3)) {
@@ -110,23 +114,42 @@
       ss.set(tried, "1");
       try {
         const sb = await client(), r = await sb.rpc("welcome_claim", cur() === "USD" ? { p_currency: "USD" } : undefined);
-        if (r && !r.error && r.data && r.data.ok && !r.data.again) { await doRefresh(); const g = have() || { code: r.data.code, amount: r.data.amount, min_amount: r.data.min_amount, expires_at: r.data.expires_at }; keep(g); if (g.code && new Date(g.expires_at).getTime() > Date.now()) welcomeModal(g, true); }
+        if (r && !r.error && r.data && r.data.ok && !r.data.again) { await doRefresh(); const g = have() || { tier: 3, code: r.data.code, amount: r.data.amount, min_amount: r.data.min_amount, expires_at: r.data.expires_at }; keep(g); if (g.code && big(g.amount) && new Date(g.expires_at).getTime() > Date.now()) welcomeModal(g, true); }
       } catch (e) { /* chưa chạy SQL v41: bỏ qua */ }
       return;
     }
+    if (await welcomeBack()) return;
     const g = have(); if (!g) return;
     keep(g);
+    if (!big(g.amount) && g.tier === 3) return;
     if (ss.get("wc_wel_mod")) return;
     let last = 0; try { last = Number((JSON.parse(ls.get(WELM) || "{}"))[g.code] || 0); } catch (e) { }
     if (Date.now() - last > DAY) welcomeModal(g, false);
   }
+  /* CƠ HỘI THỨ HAI: quà chào mừng quá hạn chưa dùng + đạt kiểm tra thêm một tài liệu. Máy chủ (welcome_back) quyết định, trang chỉ hỏi. */
+  const missed = () => myRewards().find(r => r.tier === 3 && !r.used && new Date(r.expires_at).getTime() <= Date.now() && !myRewards().some(x => x.tier === 5));
+  async function welcomeBack() {
+    if (state !== "user" || !me || !missed()) return false;
+    const k = "wc_wel_back" + cur(), n = String((me.reads || []).length);
+    if (ss.get(k) === n) return false;
+    ss.set(k, n);
+    try {
+      const sb = await client(), r = await sb.rpc("welcome_back", { p_currency: cur() });
+      if (!r || r.error || !r.data || !r.data.ok || r.data.again) return false;
+      await doRefresh();
+      const g = liveWel()[0]; if (!g) return false;
+      ss.set("wc_wel_mod", ""); welcomeModal(g, true, true); remindBell();
+      return true;
+    } catch (e) { return false; }   // chưa chạy SQL v72
+  }
+  async function remindBell() { try { const sb = await client(); await sb.rpc("welcome_remind"); } catch (e) { /* chưa chạy SQL v66 */ } }
   /* NHẮC HẠN quà chào mừng: chuông (welcome_remind, SQL v66) + hộp nhắc ở mốc 3 ngày, 24 giờ, và khi đã lỡ. Mọi mốc theo hạn thật trên máy chủ; mỗi mốc hiện một lần. */
   let reminded = false;
   async function remind() {
     if (reminded || state !== "user" || !me) return;
-    const r = myRewards().find(x => x.tier === 3 && !x.used); if (!r) return;
+    const r = liveWel()[0] || missed(); if (!r) return;
     reminded = true;
-    try { const sb = await client(); await sb.rpc("welcome_remind"); } catch (e) { /* chưa chạy SQL v66 */ }
+    await remindBell();
     const left = endOf(r) - Date.now(), k = left <= 0 ? "gone" : left <= DAY ? "d1" : left <= 3 * DAY ? "d3" : "";
     if (!k || left < -7 * DAY) return;
     const key = "wc_wel_r_" + r.code + "_" + k; if (ls.get(key)) return;
@@ -135,26 +158,28 @@
       ls.set(key, "1");
       const el = document.createElement("aside"); el.className = "wl-card wl-rm is-" + k; el.setAttribute("role", "alert");
       el.innerHTML = `<button type="button" class="wl-x" data-rm aria-label="${esc(T("welLater"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-        <span class="wl-i">${k === "gone" ? CLOCK : GIFT}</span><div class="wl-b"><span class="wl-k">${esc(T("rmK_" + k))}</span><b>${esc(fill(T("rmH_" + k), { a: money(r.amount) }))}</b><small>${esc(T("rmD_" + k))}</small>
-        ${k === "gone" ? "" : `<p class="wl-cd"><span data-vc-cd="${endOf(r)}" data-u="t">${esc(short(left))}</span></p><div class="wl-a"><a class="btn btn-primary btn-sm" href="${esc(useUrl(1, r.code))}">${esc(T("wmGo"))}</a></div>`}</div>`;
+        <span class="wl-i">${k === "gone" ? CLOCK : GIFT}</span><div class="wl-b"><span class="wl-k">${esc(T("rmK_" + k))}</span><b>${esc(fill(T("rmH_" + k), { a: money(r.amount) }))}</b><small>${esc(T(k === "gone" && missed() ? "rmD_back" : "rmD_" + k))}</small>
+        ${k === "gone" ? (missed() ? `<div class="wl-a"><a class="btn btn-primary btn-sm" href="library.html">${esc(T("rmGoBack"))}</a></div>` : "") : `<p class="wl-cd"><span data-vc-cd="${endOf(r)}" data-u="t">${esc(short(left))}</span></p><div class="wl-a"><a class="btn btn-primary btn-sm" href="${esc(useUrl(r.tier, r.code))}">${esc(T("wmGo"))}</a></div>`}</div>`;
       document.body.appendChild(el); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("on")));
       el.addEventListener("click", e => { if (e.target.closest("[data-rm]")) { el.classList.remove("on"); setTimeout(() => el.remove(), 300); } });
     };
     show();
   }
   let welM = null;
-  function welcomeModal(r, fresh) {
+  function welcomeModal(r, fresh, second) {
     if (welM || ss.get("wc_wel_mod")) return;
-    if (document.querySelector(".jy.on, .py-ov.is-in, .libr:not([hidden]), .acv:not([hidden]), .cd-ov.is-in")) { setTimeout(() => welcomeModal(r, fresh), 4000); return; }
+    if (document.querySelector("dialog[open], .jy.on, .py-ov.is-in, .libr:not([hidden]), .acv:not([hidden]), .cd-ov.is-in")) { setTimeout(() => welcomeModal(r, fresh, second), 4000); return; }
     ss.set("wc_wel_mod", "1");
     try { const o = JSON.parse(ls.get(WELM) || "{}"); o[r.code] = Date.now(); ls.set(WELM, JSON.stringify(o)); } catch (e) { }
-    const end = new Date(r.expires_at).getTime(), nm = userName(), url = signUrl(), go = url + (url.includes("?") ? "&" : "?") + "plan=m3&vc=" + encodeURIComponent(r.code);
+    const end = new Date(r.expires_at).getTime(), nm = userName(), go = useUrl(r.tier, r.code);
+    const also = liveWel().find(x => x.code !== r.code && x.tier === 6);
     welM = document.createElement("div"); welM.className = "wlm"; welM.setAttribute("role", "dialog"); welM.setAttribute("aria-modal", "true"); welM.setAttribute("aria-label", T("wmK"));
     welM.innerHTML = `<div class="wlm-b"><button type="button" class="wl-x" data-wm="x" aria-label="${esc(T("welLater"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <span class="wl-i">${GIFT}</span><span class="wl-k">${esc(T("wmK"))}</span>
       <h2>${esc(fill(T(nm ? "wmHi" : "wmHi0"), { n: nm }))}</h2>
-      <p class="wlm-p">${esc(fresh ? T("wmFresh") : T("wmBack"))}</p>
+      <p class="wlm-p">${esc(second ? T("wmSecond") : fresh ? T("wmFresh") : T("wmBack"))}</p>
       <div class="wlm-v"><b>${esc(kAmt(r.amount))}</b><span>${esc(fill(T("wmFor"), { m: money(r.min_amount) }))}</span></div>
+      ${also ? `<p class="wlm-p">${esc(fill(T("wmAlso"), { a: money(also.amount), m: money(also.min_amount) }))}</p>` : ""}
       <ol class="wlm-days" aria-hidden="true">${[1, 2, 3, 4, 5, 6, 7].map(i => `<li class="${i <= Math.ceil((end - Date.now()) / DAY) ? "on" : ""}"></li>`).join("")}</ol><p class="wlm-miss">${esc(fill(T("wmMiss"), { a: money(r.amount) }))}</p>
       <div class="wlm-cd" data-wm-cd="${end}"><small>${esc(T("wmCd"))}</small><span class="wlm-t">--:--:--</span><small>${esc(fill(T("endAt"), { d: fmtEnd(end) }))}</small></div>
       <div class="wl-a"><a class="btn btn-primary" data-wm="go" href="${esc(go)}">${esc(T("wmGo"))}</a><button type="button" class="wl-l" data-wm="x">${esc(T("welLater"))}</button></div></div>`;
@@ -175,13 +200,19 @@
     try { const r = await fetch(URL0 + "/rest/v1/rpc/welcome_offer", { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: "{}" }); o = r.ok ? await r.json() : null; } catch (e) { }
     if (!o || !o.open) return;
     const amount = cur() === "USD" ? o.usd_amount : o.amount, min = cur() === "USD" ? o.usd_min : o.min_amount;   // chưa chạy SQL v65: không có số USD, không mời
-    if (!(amount > 0)) return;
-    welEl = document.createElement("aside"); welEl.className = "wl-card"; welEl.setAttribute("aria-label", T("welK"));
-    welEl.innerHTML = `<button type="button" class="wl-x" data-wl="x" aria-label="${esc(T("welLater"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      <span class="wl-i">${GIFT}</span><div class="wl-b"><span class="wl-k">${esc(T("welK"))}</span><b>${esc(fill(T("welH"), { a: kAmt(amount), m: money(min) }))}</b><small>${esc(fill(T("welD"), { h: o.valid_hours }))}</small>
-      <div class="wl-a"><a class="btn btn-primary btn-sm" href="${esc(signUrl())}">${esc(T("welGo"))}</a><button type="button" class="wl-l" data-wl="x">${esc(T("welLater"))}</button></div></div>`;
+    if (!big(amount)) return;
+    if (document.querySelector("dialog[open], .wlm, .py-ov.is-in, .jy.on")) return;
+    welEl = document.createElement("div"); welEl.className = "wlm wlm-guest"; welEl.setAttribute("role", "dialog"); welEl.setAttribute("aria-modal", "true"); welEl.setAttribute("aria-label", T("welK"));
+    welEl.innerHTML = `<div class="wlm-b"><button type="button" class="wl-x" data-wl="x" aria-label="${esc(T("welLater"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <span class="wl-i">${GIFT}</span><span class="wl-k">${esc(T("welK"))}</span>
+      <div class="wlm-v"><b>${esc(kAmt(amount))}</b><span>${esc(fill(T("wmFor"), { m: money(min) }))}</span></div>
+      <h2>${esc(fill(T("welH"), { a: money(amount), m: money(min) }))}</h2><p class="wlm-p">${esc(fill(T("welD"), { h: Math.round(o.valid_hours / 24) }))}</p>
+      <div class="wl-a"><a class="btn btn-primary" href="${esc(signUrl())}">${esc(T("welGo"))}</a><button type="button" class="wl-l" data-wl="x">${esc(T("welLater"))}</button></div></div>`;
     document.body.appendChild(welEl); requestAnimationFrame(() => requestAnimationFrame(() => welEl && welEl.classList.add("on")));
-    welEl.addEventListener("click", e => { if (e.target.closest("[data-wl]")) { ls.set(WELK, String(Date.now())); welEl.classList.remove("on"); const x = welEl; welEl = null; setTimeout(() => x.remove(), 300); } });
+    const dismiss = () => { if (!welEl) return; ls.set(WELK, String(Date.now())); welEl.classList.remove("on"); const x = welEl; welEl = null; document.removeEventListener("keydown", esck); setTimeout(() => x.remove(), 300); };
+    const esck = e => { if (e.key === "Escape") dismiss(); };
+    document.addEventListener("keydown", esck);
+    welEl.addEventListener("click", e => { if (e.target.closest("[data-wl]") || e.target === welEl || e.target.closest("a")) dismiss(); });
   }
   W.welcomeShowing = () => !!welEl;
   setTimeout(welcomeGuest, 8000);   // lướt khoảng 8 giây thì mời; chỉ khách chưa đăng nhập, tối đa 1 lần mỗi 3 ngày
@@ -199,7 +230,7 @@
   const lvl = ms => (ms <= DAY ? "hot" : ms <= 3 * DAY ? "warn" : "calm");
   const lvlK = l => T(l === "hot" ? "hotT" : l === "warn" ? "warnT" : "cdK");
   const pct = (ms, days) => Math.max(2, Math.min(100, ms / ((days || settings.valid_days || 30) * DAY) * 100));
-  const spanOf = r => (r && r.tier === 3 ? 7 : 0);   // quà chào mừng: 7 ngày (SQL v66)
+  const spanOf = r => (r && isWel(r) ? 7 : 0);   // quà chào mừng: 7 ngày (SQL v66)
   const short = ms => { const p = parts(ms); return (p.d ? fill(T("dd"), { n: p.d }) + " " : "") + p2(p.h) + ":" + p2(p.m) + ":" + p2(p.s); };
   const fmtEnd = ms => new Date(ms).toLocaleString(lang() === "vi" ? "vi-VN" : "en-GB", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric" });
   const kAmt = n => (cur() === "USD" ? "$" + Number(n || 0).toLocaleString("en-US") : n >= 1e6 ? (n / 1e6).toLocaleString("vi-VN", { maximumFractionDigits: 1 }) + "TR" : Math.round(n / 1e3) + "K");
@@ -286,7 +317,7 @@
     return `<div class="ch-tile${t === 2 ? " is-top" : ""}${r ? " is-got" : n >= need ? " is-ready" : ""}"><span class="ch-tn">${esc(T(t === 1 ? "t1n" : "t2n"))}</span>
       <b class="ch-amt">${esc(money(amt))}</b><span class="ch-min">${esc(fill(T("forMin"), { m: money(mn) }))}</span><span class="ch-need">${esc(fill(T("need"), { n: need }))}</span><div class="ch-act">${act}</div></div>`;
   }
-  function useUrl(t, code) { return (t === 2 ? "learn.html?vc=" + encodeURIComponent(code) + "#t=unlock" : "account.html?vc=" + encodeURIComponent(code) + "#mbPlans"); }
+  function useUrl(t, code) { if (t === 3 || t === 5) return (cur() === "USD" ? "supreme.html" : "quant-trading.html") + "?vc=" + encodeURIComponent(code) + (cur() === "USD" ? "" : "#goi"); return (t === 2 ? "learn.html?vc=" + encodeURIComponent(code) + "#t=unlock" : "account.html?vc=" + encodeURIComponent(code) + "#mbPlans"); }
   function nextDoc() { const L = W.lib && W.lib.docs ? W.lib.docs() : []; const done = new Set(state === "user" && me ? me.reads : []); return L.find(d => !done.has(d.id)) || null; }
   function html() {
     const S = settings, n = count(), max = S.t2_reads, pct = Math.min(100, (n / max) * 100), p1 = (S.t1_reads / max) * 100;
@@ -365,7 +396,7 @@
       try {
         const sb = await client(); const r = await sb.rpc("quiz_submit", { p_attempt: attempt, p_answers: answers });
         if (r.error) return { ok: false, reason: "err" };
-        if (r.data && r.data.ok && r.data.passed) { await refresh(); if (r.data.counted === "ok") celebrate(); else if (r.data.counted === "daily_cap") toast(fill(T("toastCap"), { n: settings.daily_cap }), ""); }
+        if (r.data && r.data.ok && r.data.passed) { await refresh(); if (r.data.counted === "ok") celebrate(); else if (r.data.counted === "daily_cap") toast(fill(T("toastCap"), { n: settings.daily_cap }), ""); welcomeBack(); }
         return r.data;
       } catch (e) { return { ok: false, reason: "err" }; }
     },

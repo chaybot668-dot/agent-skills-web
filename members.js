@@ -498,7 +498,7 @@
     if (lang() !== "vi") return [];
     const out = [], d = chData && !chData.none ? chData : null;
     if (defVch && defVch.code && !defVch.legacy && (!defVch.expires_at || new Date(defVch.expires_at).getTime() > Date.now())) out.push({ code: defVch.code, kind: "def", end: defVch.expires_at ? new Date(defVch.expires_at).getTime() : 0, label: vchType(defVch.code).replace(" · " + t("coDefault"), ""), min: Number(defVch.min_amount) || 0 });
-    if (d) (d.rewards || []).filter(r => (r.currency || "VND") === "VND" && !r.used && new Date(r.expires_at).getTime() > Date.now()).forEach(r => out.push({ code: r.code, kind: r.tier === 3 ? "wel" : r.tier === 4 ? "rep" : "ch", end: new Date(r.expires_at).getTime(), label: money(r.amount), min: Number(r.min_amount) || 0 }));
+    if (d) (d.rewards || []).filter(r => (r.currency || "VND") === "VND" && !r.used && new Date(r.expires_at).getTime() > Date.now()).forEach(r => out.push({ code: r.code, kind: [3, 5, 6].includes(r.tier) ? "wel" : r.tier === 4 ? "rep" : "ch", end: new Date(r.expires_at).getTime(), label: money(r.amount), min: Number(r.min_amount) || 0 }));
     /* Bản lưu dự phòng của mã chào mừng trên máy này: nếu máy chủ chưa trả về (lỗi mạng, tải chậm) thì mã vẫn hiện, máy chủ vẫn là nơi quyết định mã còn dùng được hay không */
     try {
       const uid = session && session.user && session.user.id, all = JSON.parse(localStorage.getItem("wc_wel_bk") || "{}");
@@ -829,7 +829,8 @@
     } else if (session && payOn() && vcUrl && !vch.vcDone && !vch.codes.length) { vch.vcDone = true; vch.auto = true; applyVoucher(vcUrl); }   // mã mặc định do quản trị chọn (máy chủ kiểm tra; im lặng nếu không hợp lệ)
     $$(".js-google[data-plan]", root).forEach(b => b.addEventListener("click", () => saveIntent({ plan: b.dataset.plan }), { capture: true }));
     const cb = $("#mbCartB"); if (cb) cb.addEventListener("click", () => openCart());
-    $$("[data-wuse]").forEach(b => b.addEventListener("click", () => { const pp = $("#mbPlans"); applyVoucher(b.dataset.wuse); if (pp) settleTo(pp, "start"); }));
+    $$("[data-wuse]").forEach(b => b.addEventListener("click", () => { const w = walletList().find(x => x.code === b.dataset.wuse); if (w && w.kind === "wel" && w.min >= 1e7) { location.href = "quant-trading.html?vc=" + encodeURIComponent(w.code) + "#goi"; return; }   // quà 1 triệu: gói Academy không đủ mức đơn
+      const pp = $("#mbPlans"); applyVoucher(b.dataset.wuse); if (pp) settleTo(pp, "start"); }));
     $$("[data-cart]", root).forEach(b => b.addEventListener("click", () => { cartAdd(b.dataset.cart); cartFlash(t("cartAdded")); paint(); }));
     $$("[data-cartopen]", root).forEach(b => b.addEventListener("click", () => openCart()));
     $$("[data-sel]", root).forEach(b => b.addEventListener("click", () => { sel = b.dataset.sel; saveIntent({ plan: sel }); paint(); const co = $("#mbCo"); if (co) settleTo(co, "start"); }));
