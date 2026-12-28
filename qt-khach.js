@@ -2,7 +2,7 @@
    Quyền do MÁY CHỦ quyết định (SQL v70); mã kích hoạt do Sếp tạo tay, web không tự tạo. */
 (() => {
   "use strict";
-  const el = (tag, attrs, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs || {})) { if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else if (v != null && v !== false) e.setAttribute(k, v === true ? "" : v); } e.append(...kids.flat().filter(x => x != null && x !== false)); return e; };
+  const el = (tag, attrs, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs || {})) { if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else if (v != null && v !== false) e.setAttribute(k, v === true ? "" : v); } e.append(...kids.flat(Infinity).filter(x => x != null && x !== false)); return e; };
   const when = s => new Date(s).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" });
   const WHY = { waiting: "Bạn đang có một yêu cầu chờ admin xử lý.", busy: "Bạn gửi quá nhiều lần hôm nay. Vui lòng thử lại sau.", invalid: "Thông tin chưa đúng. Kiểm tra lại rồi gửi.", no_access: "Tài khoản chưa có gói Quant Trading.", login: "Vui lòng đăng nhập lại." };
   const chat = (list, meAdmin) => el("div", { class: "qk-chat" }, list.length ? list.map(m => el("p", { class: "qk-msg" + (m.admin === meAdmin ? " is-me" : "") }, el("b", {}, m.admin ? "Admin" : "Khách"), " " + when(m.at), el("span", {}, m.body))) : el("p", { class: "qk-soft" }, "Chưa có tin nhắn."));
@@ -27,128 +27,110 @@
     location.href = r.data.signedUrl;
   }
 
-  // Nội dung theo bài "Wistone Capital 2.14: hướng dẫn cài đặt và sử dụng" Sếp gửi 28/12. Chữ trong ngoặc kép là chữ thật trên MT5.
-  const li = (...k) => el("li", {}, ...k), code = t => el("code", { class: "qk-code" }, t), p = t => el("p", {}, t), h3 = t => el("h3", {}, t);
-  const list = (tag, ...items) => el(tag, { class: "qk-ol" }, items.map(x => li(...[].concat(x))));
-  const table = (head, ...rows) => el("table", { class: "qk-tb" }, el("thead", {}, el("tr", {}, head.map(c => el("th", { scope: "col" }, c)))), el("tbody", {}, rows.map(r => el("tr", {}, r.map((c, i) => el("td", { "data-th": head[i] }, c))))));
-  const more = (title, open, ...kids) => el("details", { class: "mb-box qk-box qk-more", open }, el("summary", {}, title), ...kids);
-  const GUIDE = () => [
-    el("h2", { class: "mb-h2" }, "Wistone Capital 2.14: hướng dẫn cài đặt và sử dụng"),
-    more("Trước khi cài", true,
-      list("ul", "MetaTrader 5 trên máy tính Windows.",
-        "Tài khoản demo (tài khoản thi quỹ dạng demo), đơn vị USD, kiểu hedging. Tài khoản thật bị từ chối.",
-        "Mã kích hoạt do admin Wistone Capital cấp theo số tài khoản MT5 của bạn.",
-        "Mỗi tài khoản chỉ chạy một hệ thống. Không đặt lệnh tay, không chạy bot khác trên tài khoản đó.")),
-    more("Cài đặt", false,
-      h3("Bước 1. Chép tệp"),
-      p("Trong MT5 chọn \"File\", \"Open Data Folder\". Mở thư mục MQL5\\Experts, chép WistoneCapital.ex5 vào. Trong bảng \"Navigator\", chuột phải \"Expert Advisors\", chọn \"Refresh\"."),
-      h3("Bước 2. Cho phép kết nối máy chủ cấp phép"),
-      p("Chọn \"Tools\", \"Options\", thẻ \"Expert Advisors\":"),
-      list("ul", "Tích \"Allow algorithmic trading\".",
-        ["Tích \"Allow WebRequest for listed URL\", thêm đúng địa chỉ:", code("https://license.wistonecapital.com")],
-        "Bấm \"OK\"."),
-      h3("Bước 3. Gắn vào biểu đồ"),
-      p("Mở biểu đồ Nasdaq, khung M1 (Exness: USTEC, The5ers: NAS100). Kéo \"WistoneCapital\" từ Navigator thả vào biểu đồ. Ở thẻ \"Common\" tích \"Allow Algo Trading\"."),
-      h3("Bước 4. Điền thẻ \"Inputs\""),
-      table(["Ô", "Chọn gì"],
-        ["\"Tài khoản quỹ\"", "Đúng cỡ tài khoản: 100.000, 50.000, hoặc \"Cỡ khác\" rồi nhập số"],
-        ["\"Phương án\"", "Bền vững, Cân bằng, hoặc Tăng trưởng"],
-        ["\"Giai đoạn\"", "Thi vòng 1, Thi vòng 2, hoặc Cầm tài khoản quỹ"],
-        ["\"Mã kích hoạt\"", "Dán mã admin cấp"],
-        ["\"Tên mã Nasdaq ở sàn này\"", "Exness: USTEC. The5ers: NAS100. Phải trùng mã trên biểu đồ"],
-        ["\"Đồng hồ của máy chủ\"", "The5ers: New York + 7. Exness: Lệch UTC cố định, giờ lệch 0"]),
-      p("Bấm \"OK\", rồi bấm nút \"Algo Trading\" trên thanh công cụ cho chuyển màu xanh."),
-      h3("Bước 5. Kiểm bảng trên biểu đồ"),
-      p("Đúng khi thấy \"HỆ THỐNG ĐANG CHẠY\" và dòng \"Giấy phép: ...\".")),
-    more("Giờ hệ thống chạy (giờ Việt Nam)", false,
-      table(["Mùa ở Mỹ", "Phiên", "Chỉ mở lệnh mới"],
-        ["Mùa đông (đầu tháng 11 đến giữa tháng 3)", "21:30 đến 04:00", "22:00 đến 03:30"],
-        ["Mùa hè (giữa tháng 3 đến đầu tháng 11)", "20:30 đến 03:00", "21:00 đến 02:30"]),
-      p("Nghỉ thứ Bảy, Chủ nhật và ngày lễ Mỹ. Không giữ lệnh qua đêm. Trong giờ chạy: máy bật, tắt chế độ ngủ, MT5 mở, có mạng.")),
-    more("Bảng trên biểu đồ cho biết gì", false,
-      list("ul", "Trạng thái: đang chạy, đã tắt, chưa chạy, mất kết nối.",
-        "Lời lỗ hôm nay, tuần này, tháng này, tổng cộng (tính mọi lệnh đã đóng trên tài khoản) và lệnh đang mở.",
-        "Khi thi: số dư cần đạt, còn bao nhiêu nữa tới mục tiêu.",
-        "Khi cầm quỹ: lời cần thêm, số ngày tới kỳ rút, đã đủ điều kiện rút chưa (tính theo gói Winter của The5ers; trước khi rút hãy đối chiếu với trang của quỹ).",
-        "Mức còn được lỗ hôm nay và mức còn lại trước khi mất tài khoản.")),
-    more("Bật, tắt", false,
-      list("ul", "Nút \"TẮT HỆ THỐNG\": không mở lệnh mới. Lệnh đang mở vẫn được quản lý tới khi đóng.",
-        "Nút \"BẬT HỆ THỐNG\": chạy lại.",
-        "Nút \"Algo Trading\" của MT5 phải màu xanh thì hệ thống mới giao dịch.")),
-    more("Gặp sự cố", false,
-      table(["Thấy gì", "Làm gì"],
-        ["\"HỆ THỐNG CHƯA ĐƯỢC KÍCH HOẠT\"", "Đã mua: liên hệ admin Wistone Capital. Chưa mua: đăng ký gói trên wistonecapital.com"],
-        ["\"Chưa nhập mã kích hoạt\"", "Nhấn F7, thẻ \"Inputs\", dán mã"],
-        ["\"Cho phép WebRequest\"", "Làm lại Bước 2"],
-        ["\"HỆ THỐNG CHƯA CHẠY\"", "Bấm nút \"Algo Trading\" hoặc tích \"Allow Algo Trading\" (F7, thẻ Common)"],
-        ["Gắn vào rồi không hiện gì", "Mở thẻ \"Experts\" đọc dòng báo lỗi. Thường do sai tên mã, sai cỡ tài khoản, hoặc tài khoản không phải demo"])),
-    more("Lưu ý quan trọng", true,
-      list("ul", "Giao dịch có thể mất tiền. Kết quả quá khứ không bảo đảm tương lai.",
-        "Bạn tự kiểm luật của quỹ trước khi dùng. The5ers, điều khoản 10.1.7, hạn chế bot của bên thứ ba khi người khác mở cùng lệnh và bạn không có mã nguồn. Vi phạm có thể mất tài khoản.",
-        "Cấm bẻ khóa, dịch ngược, vượt rào cản, sao chép hoặc chia sẻ hệ thống. Số tài khoản, tên sàn và mã kích hoạt được gửi về admin. Vi phạm sẽ bị chấm dứt quyền dùng và khóa."),
-      el("p", { class: "qk-soft" }, "© 2026 wistonecapital.com"))];
-
-  // Bản tiếng Anh theo bài "Wistone Capital 2.14: Installation and User Guide" Sếp gửi 28/12 (tệp WistoneCapital_EN.ex5).
-  const GUIDE_EN = () => [
-    el("h2", { class: "mb-h2" }, "Wistone Capital 2.14: Installation and User Guide"),
-    more("Before you start", true,
-      list("ul", "MetaTrader 5 on a Windows PC.",
-        "A demo account (including demo-type prop firm accounts), in USD, hedging type. Real accounts are rejected.",
-        "An activation code issued by the Wistone Capital admin for your MT5 account number.",
-        "One system per account. Do not place manual trades or run other robots on that account.")),
-    more("Installation", false,
-      h3("Step 1. Copy the file"),
-      p("In MT5 choose \"File\", \"Open Data Folder\". Open MQL5\\Experts and copy WistoneCapital_EN.ex5 into it. In the \"Navigator\" panel, right-click \"Expert Advisors\" and choose \"Refresh\"."),
-      h3("Step 2. Allow the license server"),
-      p("Choose \"Tools\", \"Options\", \"Expert Advisors\" tab:"),
-      list("ul", "Tick \"Allow algorithmic trading\".",
-        ["Tick \"Allow WebRequest for listed URL\" and add exactly:", code("https://license.wistonecapital.com")],
-        "Click \"OK\"."),
-      h3("Step 3. Attach to a chart"),
-      p("Open a Nasdaq chart, M1 timeframe (Exness: USTEC, The5ers: NAS100). Drag \"WistoneCapital_EN\" from the Navigator onto the chart. On the \"Common\" tab tick \"Allow Algo Trading\"."),
-      h3("Step 4. Fill in the \"Inputs\" tab"),
-      table(["Input", "What to choose"],
-        ["\"Fund account\"", "Your account size: 100,000, 50,000, or \"Other size\" and enter it"],
-        ["\"Plan\"", "Steady, Balanced, or Growth"],
-        ["\"Stage\"", "Evaluation step 1, Evaluation step 2, or Funded account"],
-        ["\"Activation code\"", "Paste the code from the admin"],
-        ["\"Nasdaq symbol\"", "Exness: USTEC. The5ers: NAS100. Must match the chart symbol"],
-        ["\"Broker server clock\"", "The5ers: New York + 7. Exness: Fixed UTC offset, offset 0"]),
-      p("Click \"OK\", then click the \"Algo Trading\" button on the toolbar so it turns green."),
-      h3("Step 5. Check the panel"),
-      p("You should see \"SYSTEM IS RUNNING\" and a \"License: ...\" line.")),
-    more("Trading hours (New York time)", false,
-      list("ul", "Session: 09:30 to 16:00.", "New trades only from 10:00 to 15:30.", "No trading on weekends or US holidays. No overnight positions.", "Keep the PC on, sleep mode off, MT5 open and online during the session.")),
-    more("What the panel shows", false,
-      list("ul", "Status: running, off, not running, or disconnected.",
-        "Profit and loss today, this week, this month and all time (all closed trades on the account), plus the open trade.",
-        "During evaluation: the balance needed and how much is left to the target.",
-        "When funded: profit still needed, days to the payout date and whether you are eligible (based on The5ers Winter plan; check the fund's website before requesting).",
-        "How much you can still lose today and before the account is lost.")),
-    more("Turning it on and off", false,
-      list("ul", "\"TURN OFF\": no new trades. An open trade is still managed until it closes.", "\"TURN ON\": resume.", "The MT5 \"Algo Trading\" button must also be green.")),
-    more("Troubleshooting", false,
-      table(["You see", "What to do"],
-        ["\"SYSTEM NOT ACTIVATED\"", "Purchased: contact the Wistone Capital admin. Not yet: register a plan at wistonecapital.com"],
-        ["\"No activation code\"", "Press F7, \"Inputs\" tab, paste the code"],
-        ["\"Allow WebRequest\"", "Repeat Step 2"],
-        ["\"SYSTEM NOT RUNNING\"", "Click \"Algo Trading\", or tick \"Allow Algo Trading\" (F7, Common tab)"],
-        ["Nothing appears on the chart", "Read the message in the \"Experts\" tab. Usually a wrong symbol, wrong account size, or a non-demo account"])),
-    more("Important notice", true,
-      list("ul", "Trading can lose money. Past results do not guarantee future results.",
-        "Check your prop firm's rules yourself before use. The5ers rule 10.1.7 restricts third-party robots when other people open the same trades and you do not have the source code. A breach can cost you the account.",
-        "Cracking, reverse engineering, bypassing protection, copying or sharing this system is prohibited. Your account number, broker and activation code are sent to the admin. Violations end your license and lock the system."),
-      el("p", { class: "qk-soft" }, "© 2026 wistonecapital.com"))];
-  // Chọn ngôn ngữ hướng dẫn: mặc định theo ngôn ngữ trang, khách bấm đổi được và được nhớ.
-  const guide = () => {
-    const box2 = el("div", { class: "qk-guide" });
-    let saved; try { saved = localStorage.getItem("qk_lang"); } catch (e) { }
-    const show = l => {
-      const btn = (v, label) => el("button", { type: "button", class: "btn btn-sm " + (l === v ? "btn-primary" : "btn-ghost"), "aria-pressed": String(l === v), onclick: () => { try { localStorage.setItem("qk_lang", v); } catch (e) { } show(v); } }, label);
+  // Nội dung theo bài "Wistone Capital 2.14" Sếp gửi 28/12 (tiếng Việt và tiếng Anh). Chữ trong ngoặc kép là chữ thật trên MT5.
+  const code = t => el("code", { class: "qk-code" }, t), p = t => el("p", {}, t);
+  const table = (head, rows) => el("table", { class: "qk-tb" }, el("thead", {}, el("tr", {}, head.map(c => el("th", { scope: "col" }, c)))), el("tbody", {}, rows.map(r => el("tr", {}, r.map((c, i) => el("td", { "data-th": head[i] }, c))))));
+  const LICENSE_URL = "https://license.wistonecapital.com";
+  const T = {
+    vi: {
+      title: "Wistone Capital 2.14: hướng dẫn cài đặt và sử dụng", lead: "Đi lần lượt bốn chặng dưới đây là hệ thống chạy được.", plan: "Gói của bạn: ",
+      path: [["Trước khi cài", "Máy, tài khoản, mã"], ["Cài đặt", "Tải tệp, 3 bước"], ["Kích hoạt", "Mã, thông số, kiểm tra"], ["Vận hành", "Giờ chạy, bảng, sự cố"]],
+      before: ["MetaTrader 5 trên máy tính Windows.", "Tài khoản demo (tài khoản thi quỹ dạng demo), đơn vị USD, kiểu hedging. Tài khoản thật bị từ chối.", "Mã kích hoạt do admin Wistone Capital cấp theo số tài khoản MT5 của bạn.", "Mỗi tài khoản chỉ chạy một hệ thống. Không đặt lệnh tay, không chạy bot khác trên tài khoản đó."],
+      s1: ["Bước 1. Chép tệp", "Trong MT5 chọn \"File\", \"Open Data Folder\". Mở thư mục MQL5\\Experts, chép WistoneCapital.ex5 vào. Trong bảng \"Navigator\", chuột phải \"Expert Advisors\", chọn \"Refresh\"."],
+      s2: ["Bước 2. Cho phép kết nối máy chủ cấp phép", "Chọn \"Tools\", \"Options\", thẻ \"Expert Advisors\":", "Tích \"Allow algorithmic trading\".", "Tích \"Allow WebRequest for listed URL\", thêm đúng địa chỉ:", "Bấm \"OK\"."],
+      s3: ["Bước 3. Gắn vào biểu đồ", "Mở biểu đồ Nasdaq, khung M1 (Exness: USTEC, The5ers: NAS100). Kéo \"WistoneCapital\" từ Navigator thả vào biểu đồ. Ở thẻ \"Common\" tích \"Allow Algo Trading\"."],
+      s4: ["Bước 4. Điền thẻ \"Inputs\"", "Bấm \"OK\", rồi bấm nút \"Algo Trading\" trên thanh công cụ cho chuyển màu xanh."],
+      head: ["Ô", "Chọn gì"],
+      inputs: [["\"Tài khoản quỹ\"", "Đúng cỡ tài khoản: 100.000, 50.000, hoặc \"Cỡ khác\" rồi nhập số"], ["\"Phương án\"", "Bền vững, Cân bằng, hoặc Tăng trưởng"], ["\"Giai đoạn\"", "Thi vòng 1, Thi vòng 2, hoặc Cầm tài khoản quỹ"], ["\"Mã kích hoạt\"", "Dán mã admin cấp"], ["\"Tên mã Nasdaq ở sàn này\"", "Exness: USTEC. The5ers: NAS100. Phải trùng mã trên biểu đồ"], ["\"Đồng hồ của máy chủ\"", "The5ers: New York + 7. Exness: Lệch UTC cố định, giờ lệch 0"]],
+      s5: ["Bước 5. Kiểm bảng trên biểu đồ", "Đúng khi thấy \"HỆ THỐNG ĐANG CHẠY\" và dòng \"Giấy phép: ...\"."],
+      hoursT: "Giờ hệ thống chạy (giờ Việt Nam)", hoursK: ["Phiên", "Chỉ mở lệnh mới"],
+      hours: [["Mùa đông (đầu tháng 11 đến giữa tháng 3)", "21:30 đến 04:00", "22:00 đến 03:30"], ["Mùa hè (giữa tháng 3 đến đầu tháng 11)", "20:30 đến 03:00", "21:00 đến 02:30"]],
+      hoursNote: "Nghỉ thứ Bảy, Chủ nhật và ngày lễ Mỹ. Không giữ lệnh qua đêm. Trong giờ chạy: máy bật, tắt chế độ ngủ, MT5 mở, có mạng.",
+      panelT: "Bảng trên biểu đồ cho biết gì", panel: ["Trạng thái: đang chạy, đã tắt, chưa chạy, mất kết nối.", "Lời lỗ hôm nay, tuần này, tháng này, tổng cộng (tính mọi lệnh đã đóng trên tài khoản) và lệnh đang mở.", "Khi thi: số dư cần đạt, còn bao nhiêu nữa tới mục tiêu.", "Khi cầm quỹ: lời cần thêm, số ngày tới kỳ rút, đã đủ điều kiện rút chưa (tính theo gói Winter của The5ers; trước khi rút hãy đối chiếu với trang của quỹ).", "Mức còn được lỗ hôm nay và mức còn lại trước khi mất tài khoản."],
+      switchT: "Bật, tắt", sw: ["Nút \"TẮT HỆ THỐNG\": không mở lệnh mới. Lệnh đang mở vẫn được quản lý tới khi đóng.", "Nút \"BẬT HỆ THỐNG\": chạy lại.", "Nút \"Algo Trading\" của MT5 phải màu xanh thì hệ thống mới giao dịch."],
+      fixT: "Gặp sự cố", fixHead: ["Thấy gì", "Làm gì"],
+      fix: [["\"HỆ THỐNG CHƯA ĐƯỢC KÍCH HOẠT\"", "Đã mua: liên hệ admin Wistone Capital. Chưa mua: đăng ký gói trên wistonecapital.com"], ["\"Chưa nhập mã kích hoạt\"", "Nhấn F7, thẻ \"Inputs\", dán mã"], ["\"Cho phép WebRequest\"", "Làm lại Bước 2"], ["\"HỆ THỐNG CHƯA CHẠY\"", "Bấm nút \"Algo Trading\" hoặc tích \"Allow Algo Trading\" (F7, thẻ Common)"], ["Gắn vào rồi không hiện gì", "Mở thẻ \"Experts\" đọc dòng báo lỗi. Thường do sai tên mã, sai cỡ tài khoản, hoặc tài khoản không phải demo"]],
+      noteT: "Lưu ý quan trọng", notes: ["Giao dịch có thể mất tiền. Kết quả quá khứ không bảo đảm tương lai.", "Bạn tự kiểm luật của quỹ trước khi dùng. The5ers, điều khoản 10.1.7, hạn chế bot của bên thứ ba khi người khác mở cùng lệnh và bạn không có mã nguồn. Vi phạm có thể mất tài khoản.", "Cấm bẻ khóa, dịch ngược, vượt rào cản, sao chép hoặc chia sẻ hệ thống. Số tài khoản, tên sàn và mã kích hoạt được gửi về admin. Vi phạm sẽ bị chấm dứt quyền dùng và khóa."]
+    },
+    en: {
+      title: "Wistone Capital 2.14: Installation and User Guide", lead: "Follow the four stages below to get the system running.", plan: "Your plan: ",
+      path: [["Before you start", "PC, account, code"], ["Installation", "Download, 3 steps"], ["Activation", "Code, inputs, check"], ["Operation", "Hours, panel, help"]],
+      before: ["MetaTrader 5 on a Windows PC.", "A demo account (including demo-type prop firm accounts), in USD, hedging type. Real accounts are rejected.", "An activation code issued by the Wistone Capital admin for your MT5 account number.", "One system per account. Do not place manual trades or run other robots on that account."],
+      s1: ["Step 1. Copy the file", "In MT5 choose \"File\", \"Open Data Folder\". Open MQL5\\Experts and copy WistoneCapital_EN.ex5 into it. In the \"Navigator\" panel, right-click \"Expert Advisors\" and choose \"Refresh\"."],
+      s2: ["Step 2. Allow the license server", "Choose \"Tools\", \"Options\", \"Expert Advisors\" tab:", "Tick \"Allow algorithmic trading\".", "Tick \"Allow WebRequest for listed URL\" and add exactly:", "Click \"OK\"."],
+      s3: ["Step 3. Attach to a chart", "Open a Nasdaq chart, M1 timeframe (Exness: USTEC, The5ers: NAS100). Drag \"WistoneCapital_EN\" from the Navigator onto the chart. On the \"Common\" tab tick \"Allow Algo Trading\"."],
+      s4: ["Step 4. Fill in the \"Inputs\" tab", "Click \"OK\", then click the \"Algo Trading\" button on the toolbar so it turns green."],
+      head: ["Input", "What to choose"],
+      inputs: [["\"Fund account\"", "Your account size: 100,000, 50,000, or \"Other size\" and enter it"], ["\"Plan\"", "Steady, Balanced, or Growth"], ["\"Stage\"", "Evaluation step 1, Evaluation step 2, or Funded account"], ["\"Activation code\"", "Paste the code from the admin"], ["\"Nasdaq symbol\"", "Exness: USTEC. The5ers: NAS100. Must match the chart symbol"], ["\"Broker server clock\"", "The5ers: New York + 7. Exness: Fixed UTC offset, offset 0"]],
+      s5: ["Step 5. Check the panel", "You should see \"SYSTEM IS RUNNING\" and a \"License: ...\" line."],
+      hoursT: "Trading hours (New York time)", hoursK: ["Session", "New trades only"],
+      hours: [["Every US trading day", "09:30 to 16:00", "10:00 to 15:30"]],
+      hoursNote: "No trading on weekends or US holidays. No overnight positions. Keep the PC on, sleep mode off, MT5 open and online during the session.",
+      panelT: "What the panel shows", panel: ["Status: running, off, not running, or disconnected.", "Profit and loss today, this week, this month and all time (all closed trades on the account), plus the open trade.", "During evaluation: the balance needed and how much is left to the target.", "When funded: profit still needed, days to the payout date and whether you are eligible (based on The5ers Winter plan; check the fund's website before requesting).", "How much you can still lose today and before the account is lost."],
+      switchT: "Turning it on and off", sw: ["\"TURN OFF\": no new trades. An open trade is still managed until it closes.", "\"TURN ON\": resume.", "The MT5 \"Algo Trading\" button must also be green."],
+      fixT: "Troubleshooting", fixHead: ["You see", "What to do"],
+      fix: [["\"SYSTEM NOT ACTIVATED\"", "Purchased: contact the Wistone Capital admin. Not yet: register a plan at wistonecapital.com"], ["\"No activation code\"", "Press F7, \"Inputs\" tab, paste the code"], ["\"Allow WebRequest\"", "Repeat Step 2"], ["\"SYSTEM NOT RUNNING\"", "Click \"Algo Trading\", or tick \"Allow Algo Trading\" (F7, Common tab)"], ["Nothing appears on the chart", "Read the message in the \"Experts\" tab. Usually a wrong symbol, wrong account size, or a non-demo account"]],
+      noteT: "Important notice", notes: ["Trading can lose money. Past results do not guarantee future results.", "Check your prop firm's rules yourself before use. The5ers rule 10.1.7 restricts third-party robots when other people open the same trades and you do not have the source code. A breach can cost you the account.", "Cracking, reverse engineering, bypassing protection, copying or sharing this system is prohibited. Your account number, broker and activation code are sent to the admin. Violations end your license and lock the system."]
+    }
+  };
+  const num = n => el("span", { class: "qk-no", "aria-hidden": "true" }, n);
+  const sub = (title, ...kids) => el("div", { class: "qk-sub" }, el("h3", {}, title), kids);
+  const dots = items => el("ul", { class: "qk-dots" }, items.map(x => el("li", {}, x)));
+  const d = (cls, ...kids) => el("div", { class: cls }, ...kids);
+  // Hình mô phỏng cửa sổ MT5 (không phải ảnh chụp thật, không có số tài khoản hay mã thật).
+  const win = (l, title, ...kids) => el("figure", { class: "qk-fig" }, d("qk-win", d("qk-bar", el("i"), el("i"), el("i"), el("span", {}, title)), d("qk-body", ...kids)), el("figcaption", {}, l === "vi" ? "Hình mô phỏng" : "Simulated illustration"));
+  const row = (label, value, hot) => d("qk-row" + (hot ? " is-hot" : ""), el("span", {}, label), el("span", {}, value));
+  const tick = text => d("qk-tick", el("b", {}, "✓"), el("span", {}, text));
+  const MOCK = {
+    files: (l, ex) => win(l, "MetaTrader 5", d("qk-split", d("qk-menu", el("b", {}, "File"), d("", "New Chart"), d("is-hot", "Open Data Folder"), d("", "Login to Trade Account")), d("qk-tree", d("", "📁 MQL5"), d("in1", "📁 Experts"), d("in2 is-hot", "📄 " + ex), d("qk-hint", "Navigator › Expert Advisors › Refresh")))),
+    connect: l => win(l, "Options", d("qk-tabs", el("span", {}, "Server"), el("span", {}, "Charts"), el("span", { class: "is-on" }, "Expert Advisors")), tick("Allow algorithmic trading"), tick("Allow WebRequest for listed URL"), d("qk-url", LICENSE_URL), d("qk-ok", "OK")),
+    attach: (l, ea) => { const c = d("qk-chart"); c.innerHTML = '<svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 92 L22 84 L40 90 L62 66 L84 74 L104 58 L128 64 L150 44 L172 56 L196 40 L220 48 L244 28 L268 36 L300 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+      c.prepend(el("small", {}, "USTEC, M1")); c.append(el("span", { class: "qk-drag" }, "⇦ " + ea)); return win(l, "MetaTrader 5", d("qk-split", d("qk-tree", d("", "Navigator"), d("in1", "Expert Advisors"), d("in2 is-hot", "⚙ " + ea)), c)); },
+    inputs: (l, t) => { const v = l === "vi" ? ["100.000", "Bền vững", "Thi vòng 1", "•••• •••• ••••", "USTEC", "Lệch UTC cố định"] : ["100,000", "Steady", "Evaluation step 1", "•••• •••• ••••", "USTEC", "Fixed UTC offset"];
+      return win(l, "Inputs", d("qk-tabs", el("span", {}, "Common"), el("span", { class: "is-on" }, "Inputs")), t.inputs.map((x, i) => row(x[0].replace(/"/g, ""), v[i], i === 3)), d("qk-ok", "OK")); },
+    panel: l => win(l, "USTEC, M1", d("qk-pn", d("qk-live", el("i"), el("b", {}, l === "vi" ? "HỆ THỐNG ĐANG CHẠY" : "SYSTEM IS RUNNING")), d("qk-lic", (l === "vi" ? "Giấy phép: " : "License: ") + "..."), d("qk-off", l === "vi" ? "TẮT HỆ THỐNG" : "TURN OFF"), d("qk-algo", "▶ Algo Trading")))
+  };
+  const ART = ["img/hero/compass-m.webp", "img/pz/di-san.webp", "img/qt/earth.webp", "img/qt/discipline.webp", "img/hero/saturn-m.webp", "img/pz/khoi-hanh.webp", "img/qt/time.webp"];
+  const W = {
+    vi: { hello: "Chào mừng bạn đến với", sub: "Bạn đã chọn kỷ luật thay cho cảm xúc. Bảy bước dưới đây đưa hệ thống vào hoạt động, mỗi lần một bước, rõ ràng và chắc chắn.", start: "Bắt đầu cài đặt", back: "← Quay lại", next: "Bước tiếp theo →", done: "Hoàn tất ✓", of: "Chặng {a} / {b}",
+      names: ["Chuẩn bị", "Chép tệp", "Kết nối", "Biểu đồ", "Kích hoạt", "Kiểm tra", "Vận hành"], heads: ["Trước khi cài", "Tải tệp và chép vào MT5", "Kết nối máy chủ cấp phép", "Gắn hệ thống lên biểu đồ", "Lấy mã và điền thông số", "Kiểm bảng trên biểu đồ", "Vận hành hằng ngày"] },
+    en: { hello: "Welcome to", sub: "You chose discipline over emotion. Seven steps will bring the system to life, one at a time, clearly and surely.", start: "Start the setup", back: "← Back", next: "Next step →", done: "Finish ✓", of: "Stage {a} / {b}",
+      names: ["Prepare", "Copy file", "Connect", "Chart", "Activate", "Check", "Operate"], heads: ["Before you start", "Download and copy into MT5", "Connect the license server", "Attach the system to a chart", "Get your code and set inputs", "Check the panel", "Daily operation"] }
+  };
+  // Đi từng bước; hai ô "download" và "activate" là phần tải tệp và xin mã của khách.
+  const guide = (plan, download, activate) => {
+    const box2 = el("div", { class: "qk-guide" }), get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, keep = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { } };
+    let lang = get("qk_lang"), at = Math.min(6, Math.max(0, Number(get("qk_step")) || 0));
+    if (lang !== "vi" && lang !== "en") lang = document.documentElement.lang === "en" ? "en" : "vi";
+    const show = scroll => {
+      const l = lang, t = T[l], w = W[l], ex = l === "en" ? "WistoneCapital_EN.ex5" : "WistoneCapital.ex5", ea = ex.replace(".ex5", "");
+      const lg = (v, label) => el("button", { type: "button", class: "qk-lg" + (l === v ? " is-on" : ""), "aria-pressed": String(l === v), onclick: () => { lang = v; keep("qk_lang", v); show(); } }, label);
+      const go = i => { at = i; keep("qk_step", i); show(true); };
+      const lead = ([title, ...text]) => [el("h3", {}, title), text.map(p)];
+      const PAGES = [
+        () => [el("ul", { class: "qk-checks" }, t.before.map(x => el("li", {}, x)))],
+        () => [download, lead(t.s1), MOCK.files(l, ex)],
+        () => [lead(t.s2.slice(0, 2)), el("ul", { class: "qk-dots" }, el("li", {}, t.s2[2]), el("li", {}, t.s2[3], el("br"), code(LICENSE_URL)), el("li", {}, t.s2[4])), MOCK.connect(l)],
+        () => [lead(t.s3), MOCK.attach(l, ea)],
+        () => [activate, el("h3", {}, t.s4[0]), table(t.head, t.inputs), p(t.s4[1]), MOCK.inputs(l, t)],
+        () => [lead(t.s5), MOCK.panel(l)],
+        () => [sub(t.hoursT, d("qk-hours", t.hours.map(([season, a, b]) => d("qk-hour", el("b", {}, season), el("small", {}, t.hoursK[0]), el("strong", {}, a), el("small", {}, t.hoursK[1]), el("strong", {}, b)))), p(t.hoursNote)), sub(t.panelT, dots(t.panel)), sub(t.switchT, dots(t.sw)), sub(t.fixT, table(t.fixHead, t.fix))]];
+      const stage = el("section", { class: "qk-stage" },
+        d("qk-art", el("img", { src: ART[at], alt: "", decoding: "async" }), d("qk-art-t", el("small", {}, w.of.replace("{a}", at + 1).replace("{b}", 7)), el("h2", {}, w.heads[at]))),
+        d("qk-page", PAGES[at]()),
+        d("qk-nav", at > 0 ? el("button", { type: "button", class: "btn btn-ghost", onclick: () => go(at - 1) }, w.back) : el("span"), el("button", { type: "button", class: "btn btn-primary", onclick: () => go(at < 6 ? at + 1 : 0) }, at < 6 ? w.next : w.done)));
+      const fill = el("i"); fill.style.width = (at / 6 * 100) + "%";
+      const rail = el("nav", { class: "qk-rail" }, d("qk-line", fill), w.names.map((n, i) => el("button", { type: "button", class: i === at ? "is-on" : i < at ? "is-past" : "", "aria-current": i === at ? "step" : null, onclick: () => go(i) }, num(i < at ? "✓" : String(i + 1)), el("span", {}, n))));
       box2.setAttribute("lang", l);
-      box2.replaceChildren(el("div", { class: "qk-lang" }, btn("vi", "Tiếng Việt"), btn("en", "English")), ...(l === "en" ? GUIDE_EN() : GUIDE()));
+      box2.replaceChildren(
+        el("header", { class: "qk-hero" }, d("qk-lang", lg("vi", "Tiếng Việt"), lg("en", "English")), el("span", { class: "qk-eyebrow" }, "Quant Trading"), el("p", { class: "qk-hello" }, w.hello), el("h1", {}, "Wistone Capital"), el("p", { class: "qk-intro" }, w.sub),
+          d("qk-cta", el("button", { type: "button", class: "btn btn-primary", onclick: () => stage.scrollIntoView({ behavior: "smooth", block: "start" }) }, w.start), el("span", { class: "qk-plan" }, t.plan + plan)), el("small", { class: "qk-ver" }, t.title)),
+        rail, stage,
+        el("aside", { class: "qk-notice" }, el("h2", {}, t.noteT), dots(t.notes), el("p", { class: "qk-soft" }, "© 2026 wistonecapital.com")));
+      const on = rail.querySelector(".is-on"); if (on) requestAnimationFrame(() => { rail.scrollLeft = on.offsetLeft - rail.clientWidth / 2 + on.clientWidth / 2; });
+      if (scroll) rail.scrollIntoView({ behavior: "smooth", block: "start" });
     };
-    show(saved === "vi" || saved === "en" ? saved : document.documentElement.lang === "en" ? "en" : "vi");
+    show();
     return box2;
   };
 
@@ -169,10 +151,10 @@
     if (!me.ok) { root.replaceChildren(head, box("Chưa có gói", el("p", {}, "Hướng dẫn, tệp cài đặt và kích hoạt dành cho khách đã mua hoặc thành viên Supreme còn hạn."), el("a", { class: "btn btn-primary", href: "quant-trading.html#goi" }, "Xem gói Quant Trading")), contact); }
     else {
       const listBox = el("div"), note = el("p", { class: "qk-note", role: "status" });
-      root.replaceChildren(head, guide(),
-        box("Tải về", listBox, note, el("p", { class: "qk-soft" }, "Tệp chỉ dành cho bạn. Không sao chép, chuyển giao hay dịch ngược; vi phạm sẽ bị khóa mã.")),
-        box("Yêu cầu cấp mã", el("p", {}, "Nhập số tài khoản MT5 demo rồi bấm nút. Admin cấp mã thủ công, mã sẽ hiện ngay tại đây."), reqs,
-          form("Yêu cầu admin cấp mã", [el("input", { name: "login", inputmode: "numeric", pattern: "[0-9]{3,15}", required: true, placeholder: "Số tài khoản MT5", "aria-label": "Số tài khoản MT5" }), el("input", { name: "broker", maxlength: "64", placeholder: "Tên sàn hoặc máy chủ", "aria-label": "Tên sàn hoặc máy chủ" })], async f => { await call(sb, "qt_activate", { p_login: f.login.value.trim(), p_broker: f.broker.value }); f.reset(); await reload(); return "Đã gửi yêu cầu cho admin."; })),
+      root.replaceChildren(guide(me.plan || "Quản trị",
+        el("div", { class: "qk-act" }, el("h3", {}, "Tải về"), listBox, note, el("p", { class: "qk-soft" }, "Tệp chỉ dành cho bạn. Không sao chép, chuyển giao hay dịch ngược; vi phạm sẽ bị khóa mã.")),
+        el("div", { class: "qk-act" }, el("h3", {}, "Yêu cầu cấp mã"), el("p", {}, "Nhập số tài khoản MT5 demo rồi bấm nút. Admin cấp mã thủ công, mã sẽ hiện ngay tại đây."), reqs,
+          form("Yêu cầu admin cấp mã", [el("input", { name: "login", inputmode: "numeric", pattern: "[0-9]{3,15}", required: true, placeholder: "Số tài khoản MT5", "aria-label": "Số tài khoản MT5" }), el("input", { name: "broker", maxlength: "64", placeholder: "Tên sàn hoặc máy chủ", "aria-label": "Tên sàn hoặc máy chủ" })], async f => { await call(sb, "qt_activate", { p_login: f.login.value.trim(), p_broker: f.broker.value }); f.reset(); await reload(); return "Đã gửi yêu cầu cho admin."; }))),
         contact);
       try { const fs = await files(sb); listBox.replaceChildren(...(fs.length ? fs.map(f => el("button", { type: "button", class: "btn btn-ghost qk-file", onclick: () => download(sb, f.name, note) }, "Tải " + f.name)) : [el("p", { class: "qk-soft" }, "Admin chưa đăng tệp. Nhắn admin ở mục bên dưới để nhận.")])); }
       catch (e) { note.textContent = "Chưa đọc được danh sách tệp."; }
