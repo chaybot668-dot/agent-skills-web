@@ -111,6 +111,11 @@
       el("p", {}, el("a", { class: "btn btn-ghost", href: "https://dinhluong-capphep.blueinvest0046.workers.dev", target: "_blank", rel: "noopener" }, "Mở trang tạo mã"), " ", el("button", { type: "button", class: "btn btn-ghost", onclick: again }, "Làm mới")),
       ...(rows.length ? rows.map(u => box((u.name || u.email) + (u.plan ? " · gói " + u.plan : " · chưa mua"),
         el("p", { class: "qk-soft" }, u.email + (u.zalo ? " · Zalo " + u.zalo : "")),
+        u.plan ? null : form("Cấp quyền cho khách này", el("select", { name: "g", "aria-label": "Gói cấp quyền" }, el("option", { value: "quant-1y:365" }, "Quant Trading · 1 năm"), el("option", { value: "quant-3y:1095" }, "Quant Trading · 3 năm"), el("option", { value: "quant-life:" }, "Quant Trading · Trọn đời")), async f => {
+          const [prod, days] = f.g.value.split(":");
+          if (!confirm("Cấp " + f.g.selectedOptions[0].text + " cho " + u.email + " (không thu tiền)?")) return "";
+          const r = await sb.rpc("admin_grant_access", { p_email: u.email, p_product: prod, p_days: days ? Number(days) : null }); if (r.error) return "Chưa cấp được: " + r.error.message;
+          again(); }),
         ...u.requests.map(r => r.status === "waiting"
           ? el("div", { class: "qk-req is-waiting" }, el("p", {}, "Chờ mã: MT5 " + r.login + " · " + r.broker + " · " + when(r.at)),
               form("Gửi cho khách", [el("input", { name: "code", maxlength: "32", placeholder: "Dán mã kích hoạt", "aria-label": "Mã kích hoạt" }), el("input", { name: "note", maxlength: "500", placeholder: "Ghi chú (bắt buộc nếu từ chối)", "aria-label": "Ghi chú" })], async f => { await call(sb, "qt_admin_code", { p_id: r.id, p_code: f.code.value, p_note: f.note.value }); again(); }))

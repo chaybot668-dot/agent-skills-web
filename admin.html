@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://wistonecapital.com https://academy.wistonecapital.com https://supreme.wistonecapital.com https://vn.wistonecapital.com https://en.wistonecapital.com https://static.cloudflareinsights.com 'sha256-mxF5d+cO2GdaNf3ppgFCwvTEhNqnSi63Ootsu/NXteM=' 'sha256-usY2LdKgLAPDP+Hu//p88igjQFitpAVmkQ3JJn31eC0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://qgmobyxanpfoclgpfwvm.supabase.co wss://qgmobyxanpfoclgpfwvm.supabase.co https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://wistonecapital.com https://academy.wistonecapital.com https://supreme.wistonecapital.com https://vn.wistonecapital.com https://en.wistonecapital.com https://static.cloudflareinsights.com 'sha256-mxF5d+cO2GdaNf3ppgFCwvTEhNqnSi63Ootsu/NXteM=' 'sha256-wEDc4wkJHu08EhE6e6wuO/2DmSy++dPgnNiFNUmstEk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://qgmobyxanpfoclgpfwvm.supabase.co wss://qgmobyxanpfoclgpfwvm.supabase.co https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Admin | WISTONE CAPITAL</title>
 <meta name="description" content="Sign in to the WISTONE CAPITAL member area to read advanced investment documents.">
@@ -43,17 +43,17 @@ if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matche
 d.setAttribute('data-theme',t);d.style.colorScheme=t;
 var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#F4F1E9':'#08090A';})();
 </script>
-<link rel="stylesheet" href="style.css?v=20261227m">
-<link rel="stylesheet" href="admin.css?v=20261223d">
+<link rel="stylesheet" href="style.css?v=20261228i">
+<link rel="stylesheet" href="admin.css?v=20261228i">
 <link rel="stylesheet" href="booking.css?v=20261218a">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"WISTONE CAPITAL","url":"https://wistonecapital.com/","logo":"https://wistonecapital.com/img/icon-512.png","description":"Wistone Capital provides investment knowledge, educational resources, platform reviews and insights for long-term investors.","knowsAbout":["Investment education","Long-term investing","Portfolio management","Asset allocation","Wealth building","Financial knowledge"]}
 </script>
 <script src="wc-host.js?v=20261228h"></script>
-<link rel="stylesheet" href="qt-khach.css?v=20261228g">
+<link rel="stylesheet" href="qt-khach.css?v=20261228i">
 </head>
-<body class="ad-app">
+<body class="ql-app">
 <div class="veil" aria-hidden="true"></div>
 <a class="skip" href="#main" data-i18n data-vi="Bỏ qua điều hướng">Skip to content</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
@@ -97,8 +97,8 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
 <section class="section lib-page mb-page" id="admin">
   <div class="container">
     <p class="lib-crumb"><a href="account.html">← Khu thành viên</a></p>
-    <div id="adRoot" class="ad-root" aria-live="polite"><div class="mb-box"><p>Đang tải…</p></div></div>
-    <script>window.addEventListener("error",function(e){var r=document.getElementById("adRoot");if(!r||r.querySelector(".ad-shell"))return;r.innerHTML='<div class="mb-box"><p><b>Trang quản trị gặp lỗi khi tải.</b> Hãy bấm Ctrl+Shift+R để tải lại. Nếu vẫn lỗi, chụp màn hình dòng này gửi kỹ thuật:</p><p class="mb-fine"></p></div>';r.querySelector(".mb-fine").textContent=(e.message||"")+" @ "+(e.filename||"").split("/").pop()+":"+(e.lineno||"");});</script>
+    <div id="qlRoot" class="ql-root" aria-live="polite"><div class="mb-box"><p>Đang tải…</p></div></div>
+    <script>window.addEventListener("error",function(e){var r=document.getElementById("qlRoot");if(!r||r.querySelector(".ql-shell"))return;r.innerHTML='<div class="mb-box"><p><b>Trang quản trị gặp lỗi khi tải.</b> Hãy bấm Ctrl+Shift+R để tải lại. Nếu vẫn lỗi, chụp màn hình dòng này gửi kỹ thuật:</p><p class="mb-fine"></p></div>';r.querySelector(".mb-fine").textContent=(e.message||"")+" @ "+(e.filename||"").split("/").pop()+":"+(e.lineno||"");});</script>
   </div>
 </section>
 
@@ -158,7 +158,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light
 <script src="script.js?v=20261228d"></script>
 <script src="vendor/supabase.js"></script>
 <script src="booking.js?v=20261218a"></script>
-<script src="qt-khach.js?v=20261228g"></script>
-<script src="manage.js?v=20261228f"></script>
+<script src="qt-khach.js?v=20261228i"></script>
+<script src="manage.js?v=20261228i"></script>
 </body>
 </html>
