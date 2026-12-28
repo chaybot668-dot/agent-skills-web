@@ -125,7 +125,7 @@
   const rankOf = exp => { let r = 1; RANKS.forEach((x, i) => { if (exp >= x) r = i + 1; }); return r; };
   const rankName = n => (t("ranks")[n - 1]) || "";
   const member = () => ok || isAdm;   // quyền vào khu thành viên: gói Supreme còn hạn hoặc ADMIN
-  const curTab = () => { const m = /[#&]t=(exp|community|unlock|class|library|benefits)/.exec(location.hash), k = m ? m[1] : "learn"; return !member() && (k === "learn" || k === "class") ? "unlock" : k; };
+  const curTab = () => { const m = /[#&]t=(exp|community|unlock|class|library|benefits|quant)/.exec(location.hash), k = m ? m[1] : "learn"; return !member() && (k === "learn" || k === "class") ? "unlock" : k; };
   let offer = null;
   const spCtx = () => ({ sb, session, lang, login: doLogin, reload: () => load() });
   function doLogin() { try { sessionStorage.setItem("wc_after", "learn.html"); if (/^#t=\w+$/.test(location.hash)) sessionStorage.setItem("wc_lhash", location.hash); } catch (e) { } return sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.WC && WC.loginReturn ? WC.loginReturn("supreme") : location.href.split("#")[0] } }); }
@@ -134,7 +134,7 @@
   const bg = () => '<div class="fm-bg" aria-hidden="true"><i class="fm-aur a1"></i><i class="fm-aur a2"></i></div>';
   const head = () => `<header class="fm-head"><div class="fm-crest">${CROWN}</div><div class="fm-head-t"><h1 class="fm-title">${esc(t("title"))}</h1><p class="fm-sub">${esc(t("sub"))}</p></div><div class="fm-head-r">${isAdm ? `<a class="fm-link" href="admin.html#lessons">${esc(t("adm"))}</a>` : ""}${session ? `<button type="button" class="fm-link" data-act="out">${esc(t("out"))}</button>` : ""}</div></header>`;
   const risk = () => `<p class="ln-risk">${esc(t("risk"))}</p>`;
-  const tabs = cur => `<nav class="ln-tabs" aria-label="${esc(t("title"))}">${[["learn", "tLearn", "#"], ["exp", "tExp", "#t=exp"], ["community", "tComm", "#t=community"]].map(x => `<a href="${x[2]}" data-tab="${x[0]}" class="${cur === x[0] ? "is-cur" : ""}" ${cur === x[0] ? 'aria-current="page"' : ""}>${esc(t(x[1]))}</a>`).join("")}<a href="qt-khach.html">Quant Trading</a></nav>`;
+  const tabs = cur => `<nav class="ln-tabs" aria-label="${esc(t("title"))}">${[["learn", "tLearn", "#"], ["exp", "tExp", "#t=exp"], ["community", "tComm", "#t=community"]].map(x => `<a href="${x[2]}" data-tab="${x[0]}" class="${cur === x[0] ? "is-cur" : ""}" ${cur === x[0] ? 'aria-current="page"' : ""}>${esc(t(x[1]))}</a>`).join("")}<a href="#t=quant">Quant Trading</a></nav>`;
   function greet() { const h = new Date().getHours(); return t(h < 11 ? "gm" : h < 14 ? "gn" : h < 18 ? "ga" : "ge"); }
   const PF = () => (window.WC && WC.profile) || null;
   function userName() { if (isAdm) return "WISTONE"; const pm = PF() && PF().me; if (pm && pm.display_name) return pm.display_name; const u = session && session.user || {}, m = u.user_metadata || {}; return m.name || m.full_name || (u.email ? u.email.split("@")[0] : "") || t("guest"); }
@@ -321,7 +321,8 @@
         ${it("#", HOMEI, t("sbHome"), cur === "learn", "", 'data-tab="learn"')}</div>
         <p class="ln-sbh">${esc(t("sbLearnH"))}</p><div class="ln-sbg">
         ${it("#t=class", ICON.film, t("tLearn"), cur === "class", "", 'data-tab="class"')}
-        ${it("#t=library", BOOKI, t("sbLib"), cur === "library", "", 'data-tab="library"')}</div>
+        ${it("#t=library", BOOKI, t("sbLib"), cur === "library", "", 'data-tab="library"')}
+        ${it("#t=quant", ICON.spark, "Quant Trading", cur === "quant", "", 'data-tab="quant"')}</div>
         <p class="ln-sbh">${esc(t("sbCm"))}</p><div class="ln-sbg">
         ${it("community.html", ICON.forum, t("sbKh"), false, "", 'data-flag="kh"')}
         ${it("community.html#t=journal", ICON.stack, t("sbJournal"), false, "", "")}
@@ -342,12 +343,20 @@
   function unlockTab() { return `<section class="ln-unlock" aria-label="${esc(t("sbUp"))}"><div class="ln-gate"><span class="ln-gate-i">${ICON.lock}</span><div><h2 class="ln-h2">${esc(t("gT"))}</h2><p class="ln-hp">${esc(t("gD"))}</p></div></div><div id="spJoin"></div></section>`; }
   function homeView() {
     const cur = curTab();
-    return `<div class="fm-wrap ln-wrap">${bg()}${shell((cur === "exp" ? expTab() : cur === "community" ? commTab() : cur === "unlock" ? unlockTab() : cur === "class" ? classTab() : cur === "library" ? libraryTab() : cur === "benefits" ? benefitsTab() : learnTab()) + risk(), cur)}</div>`;
+    return `<div class="fm-wrap ln-wrap">${bg()}${shell((cur === "exp" ? expTab() : cur === "community" ? commTab() : cur === "unlock" ? unlockTab() : cur === "class" ? classTab() : cur === "library" ? libraryTab() : cur === "benefits" ? benefitsTab() : cur === "quant" ? `<div id="lnQt"></div>` : learnTab()) + risk(), cur)}</div>`;
   }
   function modalHtml() {
     if (!modal) return "";
     if (modal.join) return `<div class="ln-modal ln-jm" role="dialog" aria-modal="true" aria-label="${esc(t("sbUp"))}" data-modal><div class="ln-jmc"><button type="button" class="ln-jx" data-act="close" aria-label="${esc(t("close"))}">×</button>${modal.title ? `<div class="ln-jl"><span class="ln-up-i">${ICON.lock}</span><div><b>${esc(t("lkT"))}</b><small>${esc(modal.title)}</small></div><button type="button" class="fm-btn fm-btn-gold ln-jgo" data-act="plans">${esc(t("jGo"))} ↓</button></div>` : ""}<div id="spJoinM"></div></div></div>`;
     return `<div class="ln-modal" role="dialog" aria-modal="true" aria-labelledby="lnMt" data-modal><div class="ln-mc"><div class="ln-badge is-big" aria-hidden="true">${modal.rank}</div><p class="ln-k" id="lnMt">${esc(t("luT"))}</p><h2>${esc(fill(t("luD"), { n: modal.rank, name: rankName(modal.rank) }))}</h2><p class="ln-hp">${esc(fill(t("gotExp"), { n: modal.gain }))} · ${esc(t("xTotal"))} ${modal.total}</p><button type="button" class="fm-btn fm-btn-gold" data-act="close">${esc(t("luB"))}</button></div></div>`;
+  }
+  // Khung Quant Trading giữ nguyên qua các lần vẽ lại (không mất chữ đang gõ); đổi người đăng nhập thì dựng lại.
+  let qtNode = null, qtUser = null;
+  function quantTab() {
+    const slot = document.getElementById("lnQt"), uid = session && session.user ? session.user.id : "";
+    if (!slot || !window.WC_QT) return;
+    if (!qtNode || qtUser !== uid) { qtNode = document.createElement("div"); qtNode.className = "qk-root"; qtUser = uid; WC_QT.customer(qtNode, sb); }
+    slot.appendChild(qtNode);
   }
   function paint() {
     if (!configured) { root.innerHTML = `<div class="fm-wrap ln-wrap"><p class="ln-empty">${esc(t("err"))}</p></div>`; return; }
@@ -359,6 +368,7 @@
     if (modal && modal.join && window.WC && WC.supreme) WC.supreme.join(document.getElementById("spJoinM"), spCtx());
     if (curTab() === "unlock" && window.WC && WC.supreme) WC.supreme.join(document.getElementById("spJoin"), spCtx());
     if (curTab() === "community") renderChat(true);
+    if (curTab() === "quant") quantTab();
     if (window.WC && WC.notify) WC.notify.remount();
     const c = $('[data-act="close"]', host); if (c && !(modal && modal.join && modal.focused)) { c.focus(); if (modal && modal.join) modal.focused = true; }
   }
