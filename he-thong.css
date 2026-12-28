@@ -283,3 +283,13 @@ main .qx-t h1 .w,main .qx-t h1 em{background:none}
 .fm-q em{font-style:normal;color:var(--a1)}
 @media(min-width:900px){.fm-st li{min-height:min(46vh,430px);display:flex;flex-direction:column;justify-content:center}}
 @media(max-width:899px){.fm-g{grid-template-columns:minmax(0,1fr)}.fm-pic{position:relative;top:0;width:min(100%,460px)}.fm-pic text{font-size:21px}.fm-st{display:grid;gap:26px}}
+
+/* tài khoản quỹ */
+.vq{list-style:none;margin:28px 0 18px;padding:0;display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.vq li{padding:26px 22px;border-radius:18px;border:1px solid rgba(201,168,106,.22);background:rgba(255,255,255,.03)}
+.vq li.on{border-color:rgba(201,168,106,.7)}
+.vq h3{margin:0 0 10px;font-size:1rem}
+.vq b{display:block;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.1;white-space:nowrap}
+.vq b small{font-size:.9rem;font-weight:400;opacity:.7}
+.vq p{margin:10px 0 0}
+@media(max-width:760px){.vq{grid-template-columns:1fr}}
