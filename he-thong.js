@@ -100,7 +100,7 @@
       `<ellipse cx="300" cy="250" rx="270" ry="250" fill="url(#fmH)" class="halo"/><rect y="${G}" width="600" height="${760 - G}" fill="url(#fmE)"/>${strata}<path d="M0 ${G}V352h46v-28h38v60h34v36zM600 ${G}V336h-40v-34h-44v70h-38v48z" fill="#12100b"/>` +
       `<g clip-path="url(#fmD)"><path d="M176 ${G}h262v40H176z" fill="#2b2213"/><path d="M190 460h234v34H190z" fill="url(#fmP)"/><path d="M176 ${G}v40h14v34M438 ${G}v40h-14v34" class="e"/>${pile}</g>` +
       `<g clip-path="url(#fmU)">${body}<path d="${dim.join("")}" fill="#e9b44c" opacity=".13"/><path d="${lit.join("")}" fill="#ffdf96"/><path d="M292 40V6" stroke="#f6d98a" stroke-width="2"/></g>` +
-      `<path d="M0 ${G}H600" class="gl"/><text x="26" y="42">Phần ai cũng thấy</text><text x="26" y="738">Phần chỉ người xây mới biết</text>`;
+      `<path d="M0 ${G}H600" class="gl"/><text x="26" y="42">Phần ai cũng thấy được</text><text x="26" y="738">Phần chỉ người làm mới biết</text>`;
     const up = fmS.querySelector("#fmU rect"), dn = fmS.querySelector("#fmD rect"), halo = fmS.querySelector(".halo"), pic = fmS.closest(".fm-pic"), li = [...document.querySelectorAll(".fm-st li")];
     const AIM = [[.42, 0], [1, 0], [1, .56], [1, 1]], now = [0, 0]; let aim = AIM[0], raf = 0;
     const put = () => { const h = G * now[1]; up.setAttribute("y", G - h); up.setAttribute("height", h); dn.setAttribute("height", (760 - G) * now[0]); halo.setAttribute("opacity", now[1].toFixed(2)); };
