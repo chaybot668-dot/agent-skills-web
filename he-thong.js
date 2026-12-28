@@ -52,7 +52,7 @@
       fetch("data/qt-metrics.json").then(r => r.json()).then(d => {
         const v = d.levels.rui_ro_cao.curve.map(p => p[1]), lo = Math.min(0, ...v), hi = Math.max(...v), X = i => 10 + i / (v.length - 1) * 380, Y = y => 270 - (y - lo) / (hi - lo) * 230;
         const line = v.map((y, i) => X(i).toFixed(1) + " " + Y(y).toFixed(1)).join("L");
-        $("#cQuant").innerHTML = `<path class="area" d="M${line}L390 ${Y(0)}L10 ${Y(0)}Z"/><path class="ln" pathLength="1" d="M${line}"/><text x="10" y="24">Kiểm thử 2021–2026, mức Rủi ro cao</text><text x="390" y="${Y(v[v.length - 1]) - 10}" text-anchor="end" class="end">${sg(d.levels.rui_ro_cao.net)} USD</text>`;
+        $("#cQuant").innerHTML = `<path class="area" d="M${line}L390 ${Y(0)}L10 ${Y(0)}Z"/><path class="ln" pathLength="1" d="M${line}"/><text x="10" y="24">Dữ liệu 2021–2026, mức Rủi ro cao</text><text x="390" y="${Y(v[v.length - 1]) - 10}" text-anchor="end" class="end">${sg(d.levels.rui_ro_cao.net)} USD</text>`;
       }).catch(() => { quant = false; });
     };
     let cur = 0, on = false, paused = false, timer = 0, left = DUR[0], t0 = 0;
