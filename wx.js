@@ -6,7 +6,7 @@
 
   /* ---------- giá của thời gian ---------- */
   document.querySelectorAll('[data-tool="time"]').forEach(box => {
-    const F = [["h", "Giờ theo dõi thị trường mỗi ngày", .5, 12, .5, 2.5, v => num(v, 1) + " giờ"], ["d", "Số ngày mỗi tuần", 1, 7, 1, 5, v => v + " ngày"], ["v", "Một giờ của bạn đáng giá", 50, 3000, 50, 300, v => num(v) + ".000đ"], ["y", "Nếu tiếp tục trong", 1, 20, 1, 5, v => v + " năm"]];
+    const F = [["h", "Số giờ mỗi ngày bạn ngồi xem giá và canh lệnh", .5, 12, .5, 2.5, v => num(v, 1) + " giờ"], ["d", "Số ngày bạn giao dịch mỗi tuần", 1, 7, 1, 5, v => v + " ngày"], ["v", "Bạn tính một giờ của mình đáng", 50, 3000, 50, 300, v => num(v) + ".000đ"], ["y", "Nếu bạn làm như vậy trong", 1, 20, 1, 5, v => v + " năm"]];
     box.innerHTML = `<form class="wx-in">${F.map(([k, t, a, b, s, v]) => `<label><span>${t}<output id="t-${k}"></output></span><input type="range" name="${k}" min="${a}" max="${b}" step="${s}" value="${v}"></label>`).join("")}</form>
       <div class="wx-out" aria-live="polite"><p>Mỗi năm</p><b data-o="hy"></b><p data-o="wd"></p><hr><p data-o="tot"></p><b class="s" data-o="val"></b><p class="note">Tính theo 50 tuần mỗi năm, ngày làm việc 8 giờ, và mức giá trị một giờ do bạn tự nhập. Đây là phép nhân đơn giản, không phải khoản tiền bạn chắc chắn kiếm được nếu làm việc khác.</p></div>`;
     const f = box.querySelector("form"), o = k => box.querySelector(`[data-o="${k}"]`);
