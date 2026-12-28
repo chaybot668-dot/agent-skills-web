@@ -16,3 +16,5 @@
 .qk-msg.is-me{justify-self:end}
 .qk-file{overflow-wrap:anywhere}
 .qk-more>summary{cursor:pointer;font-weight:700;font-size:1.1rem;min-height:32px}.qk-more h3{margin:6px 0 0;font-size:1rem}.qk-more p{margin:0}
+.qk-tb{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}.qk-tb th,.qk-tb td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+@media (max-width:600px){.qk-tb thead{display:none}.qk-tb,.qk-tb tbody,.qk-tb tr,.qk-tb td{display:block;width:100%}.qk-tb tr{border-bottom:1px solid var(--line);padding:6px 0}.qk-tb td{border:0;padding:3px 0}.qk-tb td:first-child{font-weight:700}.qk-tb td:nth-child(n+2)::before{content:attr(data-th) ": ";color:var(--text-2)}}
