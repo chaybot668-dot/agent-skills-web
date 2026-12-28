@@ -112,7 +112,8 @@
   const qOf = id => { const a = vch.quote && vch.quote[id]; if (a && typeof a.total === "number") return a; const b = cq && cq[id]; return b && typeof b.total === "number" ? b : null; };
   const listOf = id => { const q = quoted(id); return q ? q.total + (q.credit || 0) : vndOf(id); };   // giá gói (sau mã giảm giá), CHƯA trừ Academy: dùng cho so sánh giữa các gói
   const creditOf = id => { const q = qOf(id); return q && q.credit > 0 ? q.credit : 0; };
-  const priceOf = id => { const q = qOf(id); return q ? q.total : vndOf(id); };   // số tiền thực trả (đã trừ mã giảm giá và Academy), phải khớp máy chủ
+  const upOf = id => { const b = cq && cq[id], a = vch.quote && vch.quote[id]; return Number((a && a.upgrade) || (b && b.upgrade)) || 0; };   // khấu trừ gói Supreme thấp hơn đang dùng
+  const priceOf = id => { const q = qOf(id); return q ? Math.max(1000, q.total - upOf(id)) : vndOf(id); };   // số tiền thực trả (đã trừ mã giảm giá và Academy), phải khớp máy chủ
   // Quà Academy ghi đúng giá niêm yết đang dùng ở thẻ gói (acadValue trong supreme-benefits.js). Gói trọn đời: không ghi giá trị.
   const giftVal = id => { const v = id !== "spl" && window.WC_SPB && window.WC_SPB.acadValue(acadOffer); return v ? v[id].vnd : 0; };
 
@@ -212,12 +213,12 @@
     try { sessionStorage.setItem("wc_after", /learn\.html$/.test(location.pathname) ? "learn.html" : "forum.html"); } catch (e2) { }
     try {
       if (window.WC && WC.refClaim) await WC.refClaim(sbOf());
-      const { data, error } = await sbOf().functions.invoke("create-payment", { body: { item: id, voucher: vch.applied || undefined, partner_ok: true, ref: (window.WC && WC.refCode && WC.refCode()) || undefined } });
+      const { data, error } = await sbOf().functions.invoke("create-payment", { body: { item: id, voucher: vch.applied || undefined, partner_ok: true, upgrade_ok: true, ref: (window.WC && WC.refCode && WC.refCode()) || undefined } });
       if (error || !data || !data.checkoutUrl) {
         let code = "", detail = ""; try { const jb = await ((error && error.context) || {}).json(); code = jb.error || ""; detail = jb.reason ? String(jb.reason).slice(0, 40) : jb.wait ? String(Math.max(1, Math.ceil(Number(jb.wait) / 60))) : ""; } catch (e2) { }
         const ex = new Error(code || "x"); ex.detail = detail; throw ex;
       }
-      if (Number(data.amount) + Number(data.partner || 0) !== Number(priceOf(id))) throw new Error("price_mismatch");   // lệch giá: KHÔNG chuyển sang trả tiền
+      if (Number(data.amount) + Number(data.partner || 0) + Number(data.upgrade || 0) !== Number(priceOf(id)) + upOf(id)) throw new Error("price_mismatch");   // lệch giá: KHÔNG chuyển sang trả tiền
       if (WC.pay && data.qrCode) {
         busy = ""; render();
         WC.pay.open({ data, sb: sbOf(), lang, okText: l => t("doneBtn"), onPaid: async () => { await new Promise(r => setTimeout(r, 900)); await refresh(); banner = "paidOk"; clearV(""); vch.text = ""; render(); loadCredit(true); ctx.reload && ctx.reload(); }, onRetry: () => buy(id) });
@@ -260,7 +261,8 @@
     const SV = window.WC_SPB, av = SV && SV.acadValue(acadOffer);
     const save = SV ? `<p class="sp-save">${esc(fill(t("save"), { v: lang() === "vi" ? vnd(SV.giftValue(id, "vi", av).sum) : usd(SV.giftValue(id, "en", av).sum) }))}</p>` : "";
     const pd = v != null && DAYS[id] ? `<span class="sp-pd">${esc(fill(t("perDay"), { v: vnd(Math.round(cur / DAYS[id] / 100) * 100) }))}</span>` : "";
-    const priceHtml = v == null ? "" : `<p class="sp-price"><span class="mb-num sp-num" data-id="${id}" data-val="${pay}"><span class="mb-num-v" aria-hidden="true">${esc(vnd(pay))}</span><span class="sr-only">${esc(vnd(pay))}</span></span></p>${q || cr ? `<p class="sp-was"><del>${esc(vnd(v))}</del>${q ? `<b>−${esc(vnd(q.discount))}</b>` : ""}</p>` : ""}${cr ? `<p class="sp-cr"><b>−${esc(vnd(cr))}</b><span>${esc(fill(t("crRow"), { d: Math.floor((acad && acad.days) || 0) }))}</span></p>` : ""}<p class="sp-usd">${pd}${esc(fill(t("approx"), { u: usd(offer["usd_" + id]), r: Number(offer.rate).toLocaleString("vi-VN") }))}</p>`;
+    const upHtml = upOf(id) > 0 ? `<p class="sp-cr"><b>−${esc(vnd(upOf(id)))}</b><span>${esc(lang() === "vi" ? "Khấu trừ phần chưa dùng của gói đang có" : "Unused value of your current plan")}</span></p>` : "";
+    const priceHtml = v == null ? "" : `<p class="sp-price"><span class="mb-num sp-num" data-id="${id}" data-val="${pay}"><span class="mb-num-v" aria-hidden="true">${esc(vnd(pay))}</span><span class="sr-only">${esc(vnd(pay))}</span></span></p>${q || cr ? `<p class="sp-was"><del>${esc(vnd(v))}</del>${q ? `<b>−${esc(vnd(q.discount))}</b>` : ""}</p>` : ""}${cr ? `<p class="sp-cr"><b>−${esc(vnd(cr))}</b><span>${esc(fill(t("crRow"), { d: Math.floor((acad && acad.days) || 0) }))}</span></p>` : ""}${upHtml}<p class="sp-usd">${pd}${esc(fill(t("approx"), { u: usd(offer["usd_" + id]), r: Number(offer.rate).toLocaleString("vi-VN") }))}</p>`;
     const lockName = T[lang()].plan.spl.name;
     const row = k => V[k] ? `<li class="sp-row${k === "one" || k === "keep" ? " is-x" : ""}">${CHECK}<span><small>${esc(R[k])}</small><b>${esc(V[k])}</b></span></li>`
       : `<li class="sp-row is-lock">${LOCK}<span><small>${esc(R[k])}</small><b>${esc(fill(t("lockAt"), { n: lockName }))}</b></span></li>`;

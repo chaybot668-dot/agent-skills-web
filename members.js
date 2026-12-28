@@ -524,10 +524,21 @@
     const k = d.kind === "percent" ? fill(t("vk_percent"), { v: d.value }) : d.kind === "amount" ? fill(t("vk_amount"), { v: vnd(d.value) }) : d.kind === "fixed" ? t("vk_fixed") : t("vk_other");
     return k + " · " + t("coDefault");
   }
+  /* Khấu trừ khi nâng cấp gói (máy chủ tính, create-payment quote): phần chưa dùng của số tiền đã trả */
+  let upQ = null;
+  function loadUp() {
+    if (upQ || !session || !isUpg()) return;
+    upQ = {};
+    sb.functions.invoke(PAYMENTS.fn, { body: { quote: true, items: viPlans().map(p => p.id) } }).then(({ data }) => {
+      let any = false; Object.entries((data && data.quote) || {}).forEach(([k, v]) => { if (v && v.upgrade > 0) { upQ[k] = v.upgrade; any = true; } });
+      if (any) paint();
+    }, () => { });
+  }
   function coPanel(mode, vchBox, ackBox) {
     if (mode !== "member" || !payOn() || lang() !== "vi" || !sel) return "";
     const pl = PLANS.find(p => p.id === sel); if (!pl || !viPlans().includes(pl) || !forMe(viPlans()).includes(pl)) return "";
-    const base = priceNow(pl).vi, qa = vch.quote && vch.quote[pl.id], q = vq(pl.id), tot = q ? q.total : base;
+    loadUp();
+    const base = priceNow(pl).vi, qa = vch.quote && vch.quote[pl.id], q = vq(pl.id), upg = (upQ && upQ[pl.id]) || 0, tot = Math.max(1000, (q ? q.total : base) - upg);
     const rj = (qa && qa.reasons) || {}, bad = vch.codes.filter(c => rj[c]);
     const miss = bad.map(c => `<p class="mb-co-no" role="status">${esc(fill(t("coNoVc"), { c, r: t("vch_" + rj[c]) || t("vch_invalid") }))}</p>`).join("");
     const steps = stepsOf(pl.id), saved = q ? q.discount : 0;
@@ -537,6 +548,7 @@
         <dl class="mb-co-s"><div><dt>${esc(t("coBase"))}</dt><dd data-co="base">${esc(vnd(q ? q.base : base))}</dd></div>
         ${steps.map((x, i) => `<div class="is-vc"><dt>${esc(fill(t("coVc"), { c: x.code }))}<small>${esc(vchType(x.code))}</small></dt><dd data-co="${steps.length > 1 ? "disc" + (i + 1) : "disc"}">−${esc(vnd(x.discount))}</dd></div>`).join("")}
         ${steps.length > 1 ? `<div class="is-vc is-sum"><dt>${esc(t("coDisc"))}</dt><dd data-co="disc">−${esc(vnd(saved))}</dd></div>` : ""}
+        ${upg > 0 ? `<div class="is-vc"><dt>Khấu trừ phần chưa dùng của gói đang có</dt><dd data-co="upg">−${esc(vnd(upg))}</dd></div>` : ""}
         <div class="is-tot"><dt>${esc(t("coTot"))}</dt><dd data-co="total">${esc(vnd(tot))}</dd></div></dl>
         ${saved > 0 ? `<p class="mb-co-save" data-co="save">${esc(fill(t("coSave"), { d: vnd(saved), p: Math.round(saved / (q.base || base) * 100) }))}</p>` : ""}${miss}
         <p class="mb-fine">${esc(t("coSrv"))}</p>
@@ -1039,14 +1051,14 @@
     const old = btn.textContent; btn.disabled = true; btn.textContent = t("creating");
     try {
       if (window.WC && WC.refClaim) await WC.refClaim(sb);
-      const { data, error } = await sb.functions.invoke(PAYMENTS.fn, { body: (() => { const cs = payCodes(btn.dataset.pay); const rc = window.WC && WC.refCode && WC.refCode(), p = { item: btn.dataset.pay, partner_ok: true, ...(rc ? { ref: rc } : {}) }; return cs.length ? { ...p, voucher: cs[0], vouchers: cs } : p; })() });
+      const { data, error } = await sb.functions.invoke(PAYMENTS.fn, { body: (() => { const cs = payCodes(btn.dataset.pay); const rc = window.WC && WC.refCode && WC.refCode(), p = { item: btn.dataset.pay, partner_ok: true, upgrade_ok: true, ...(rc ? { ref: rc } : {}) }; return cs.length ? { ...p, voucher: cs[0], vouchers: cs } : p; })() });
       if (error || !data || !data.checkoutUrl) {
         let code = "", detail = ""; try { const jb = await ((error && error.context) || {}).json(); code = jb.error || ""; detail = jb.detail ? String(jb.detail).slice(0, 120) : (jb.reason ? String(jb.reason).slice(0, 40) : ""); } catch (e2) { }
         const ex = new Error(code || "x"); ex.detail = detail; throw ex;
       }
       const it = btn.dataset.pay, plan = PLANS.find(p => p.id === it), prod = it.startsWith("prod:") ? products.find(p => p.id === it.slice(5)) : null;
       const expected = plan ? curVnd(plan) : (prod ? prod.price_vnd : null);
-      if (expected != null && Number(data.amount) + Number(data.partner || 0) !== Number(expected)) throw new Error("price_mismatch");   // máy chủ và trang lệch giá (data.partner: giảm qua link đối tác): KHÔNG chuyển sang trả tiền
+      if (expected != null && Number(data.amount) + Number(data.partner || 0) + Number(data.upgrade || 0) !== Number(expected)) throw new Error("price_mismatch");   // máy chủ và trang lệch giá (data.partner: giảm qua link đối tác): KHÔNG chuyển sang trả tiền
       cartAdd(it, { tried: true });   // đã tạo đơn: món này nằm trong giỏ cho tới khi trả tiền xong (thoát giữa chừng thì vẫn còn)
       if (window.WC && WC.pay && data.qrCode) {   // giao diện QR của chúng ta; không có QR thì chuyển sang trang payOS như cũ (không bao giờ giả lập thành công)
         const b = btn; b.disabled = false; b.textContent = old; paying = false;

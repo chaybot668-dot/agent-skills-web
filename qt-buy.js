@@ -28,12 +28,18 @@
   const ref = $("#buyRef");
   const sb = window.supabase ? window.supabase.createClient("https://qgmobyxanpfoclgpfwvm.supabase.co", "sb_publishable_IWf00NPmxrOtepvJa9GQag_FQOj5-71",
     { auth: Object.assign({ persistSession: true, autoRefreshToken: true }, window.WC && WC.authStorage ? { storage: WC.authStorage } : {}) }) : null;
-  let id = "";
+  let id = "", upg = 0;
   // chỉ hứa quà gói 1 năm và giảm qua đối tác khi máy chủ đã bật (SQL v73)
   if (sb) sb.rpc("welcome_offer").then(o => { if (!(o.data && o.data.quant_amount)) return; document.querySelectorAll("[data-qg]").forEach(e => { e.innerHTML = e.dataset.qg; }); document.querySelectorAll("[data-qg-show]").forEach(e => { e.style.display = ""; }); }, () => { });
-  const expected = () => { const p = PLAN[id], c = CODES[code.value.trim().toUpperCase()]; return p.now - (c && p.now >= c.min ? c.off : 0); };
-  const show = () => { const p = PLAN[id], e = expected(); $("#buyImg").src = "img/pz/" + { "quant-1y": "khoi-hanh", "quant-3y": "tich-luy", "quant-life": "di-san" }[id] + ".webp"; $("#buyT").textContent = p.n; $("#buyOld").textContent = vnd(p.old); $("#buyNew").textContent = vnd(e); const c = CODES[code.value.trim().toUpperCase()]; msg.textContent = c && c.end && p.now >= c.min ? "Quà chào mừng đã được áp, hạn đến " + c.end.toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" }) + "." : ""; };
-  const open = async k => { id = k; code.value = ""; ref.value = (window.WC && WC.refCode && WC.refCode()) || ""; ack.checked = false; msg.textContent = ""; go.disabled = false; show(); dlg.showModal(); await loadGift(); const c = CODES[gift]; if (id === k && !code.value && c && PLAN[k].now >= c.min) { code.value = gift; show(); } };
+  const expected = () => { const p = PLAN[id], c = CODES[code.value.trim().toUpperCase()]; return p.now - (c && p.now >= c.min ? c.off : 0) - upg; };
+  const show = () => { const p = PLAN[id], e = expected(); $("#buyImg").src = "img/pz/" + { "quant-1y": "khoi-hanh", "quant-3y": "tich-luy", "quant-life": "di-san" }[id] + ".webp"; $("#buyT").textContent = p.n; $("#buyOld").textContent = vnd(p.old); $("#buyNew").textContent = vnd(e); const c = CODES[code.value.trim().toUpperCase()]; msg.textContent = (upg > 0 ? "Đã khấu trừ " + vnd(upg) + " từ phần chưa dùng của gói đang có. " : "") + (c && c.end && p.now >= c.min ? "Quà chào mừng đã được áp, hạn đến " + c.end.toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" }) + "." : ""); };
+  const loadUp = async k => {
+    try { const s = await sb.auth.getSession(); if (!s.data || !s.data.session) return;
+      const r = await sb.functions.invoke("create-payment", { body: { quote: true, items: ["prod:" + k] } });
+      const u = r.data && r.data.quote && r.data.quote["prod:" + k]; if (id === k && u && u.upgrade > 0) { upg = u.upgrade; show(); }
+    } catch (e) { }
+  };
+  const open = async k => { upg = 0; id = k; code.value = ""; ref.value = (window.WC && WC.refCode && WC.refCode()) || ""; ack.checked = false; msg.textContent = ""; go.disabled = false; show(); dlg.showModal(); if (sb) loadUp(k); await loadGift(); const c = CODES[gift]; if (id === k && !code.value && c && PLAN[k].now >= c.min) { code.value = gift; show(); } };
   document.querySelectorAll("[data-buy]").forEach(b => b.addEventListener("click", () => open(b.dataset.buy)));
   code.addEventListener("input", show);
   const login = () => { try { sessionStorage.setItem("qt_buy", id); } catch (e) { } if (window.WC && WC.setNext) WC.setNext("quant-trading.html#goi"); location.href = "account.html"; };
@@ -50,9 +56,9 @@
       const z = zalo.value.trim().slice(0, 30);
       if (z) { try { await sb.auth.updateUser({ data: { zalo: z } }); } catch (e) { } }   // chỉ để admin liên hệ; lỗi thì vẫn thanh toán
       const c = code.value.trim().toUpperCase();
-      const { data, error } = await sb.functions.invoke("create-payment", { body: { item: "prod:" + id, voucher: c || undefined, partner_ok: true, ref: ref.value.trim().slice(0, 32) || undefined } });
+      const { data, error } = await sb.functions.invoke("create-payment", { body: { item: "prod:" + id, voucher: c || undefined, partner_ok: true, upgrade_ok: true, ref: ref.value.trim().slice(0, 32) || undefined } });
       if (error || !data || !data.checkoutUrl) { let k = ""; try { k = (await error.context.json()).error || ""; } catch (e) { } throw new Error(k || "x"); }
-      if (Number(data.amount) + Number(data.partner || 0) !== expected()) throw new Error("price");
+      if (Number(data.amount) + Number(data.partner || 0) + Number(data.upgrade || 0) !== expected() + upg) throw new Error("price");
       dlg.close();
       if (window.WC && WC.pay && data.qrCode) WC.pay.open({ data, sb, lang: () => "vi", okText: () => "Vào Khu Quant Trading", okDesc: () => AFTER, onClose: why => { if (why === "paid") location.href = "qt-khach.html"; }, onPaid: async () => { } });
       else location.href = data.checkoutUrl;
