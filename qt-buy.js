@@ -7,8 +7,7 @@
     "quant-3y": { n: "Quant Trading · 3 năm", old: 17900000, now: 13700000, code: "WISTONE1TR" },
     "quant-life": { n: "Quant Trading · Trọn đời", old: 29000000, now: 22200000, code: "WISTONE1TR" },
   };
-  const ADMIN_ZALO = "";   // điền số Zalo admin (chỉ chữ số) để hiện ngay trong ô sau thanh toán; để trống thì không hiện số
-  const AFTER = "Vui lòng liên hệ admin để nhận mã kích hoạt." + (ADMIN_ZALO ? " Zalo admin: " + ADMIN_ZALO + "." : " Admin cũng sẽ liên hệ bạn qua Zalo hoặc email của tài khoản.");
+  const AFTER = "Vào Khu Quant Trading để tải tệp, gửi yêu cầu kích hoạt và nhắn admin nhận mã.";
   const CODES = { WISTONE1TR: { off: 1000000, min: 10000000 } };
   const $ = s => document.querySelector(s), vnd = n => n.toLocaleString("vi-VN") + "đ";
   const dlg = $("#buyDlg"), code = $("#buyCode"), zalo = $("#buyZalo"), ack = $("#buyAck"), msg = $("#buyMsg"), go = $("#buyGo");
@@ -22,7 +21,7 @@
   document.querySelectorAll("[data-buy]").forEach(b => b.addEventListener("click", () => open(b.dataset.buy)));
   code.addEventListener("input", show);
   const login = () => { try { sessionStorage.setItem("qt_buy", id); } catch (e) { } if (window.WC && WC.setNext) WC.setNext("quant-trading.html#goi"); location.href = "account.html"; };
-  const WHY = { already_owned: "Tài khoản này đã sở hữu gói đang chọn. Vui lòng liên hệ admin để nhận mã kích hoạt.", product_unavailable: "Thanh toán gói này đang được mở. Vui lòng liên hệ WISTONE để được giữ giá khai trương.", voucher: "Mã ưu đãi không dùng được cho đơn này. Xóa mã rồi thử lại.", not_signed_in: "Vui lòng đăng nhập lại." };
+  const WHY = { already_owned: "Tài khoản này đã sở hữu gói đang chọn. Mở trang qt-khach.html để tải tệp và kích hoạt.", product_unavailable: "Thanh toán gói này đang được mở. Vui lòng liên hệ WISTONE để được giữ giá khai trương.", voucher: "Mã ưu đãi không dùng được cho đơn này. Xóa mã rồi thử lại.", not_signed_in: "Vui lòng đăng nhập lại." };
   go.addEventListener("click", async () => {
     msg.textContent = "";
     if (!ack.checked) { msg.textContent = "Vui lòng tích đồng ý điều khoản."; return; }
@@ -39,7 +38,7 @@
       if (error || !data || !data.checkoutUrl) { let k = ""; try { k = (await error.context.json()).error || ""; } catch (e) { } throw new Error(k || "x"); }
       if (Number(data.amount) !== expected()) throw new Error("price");
       dlg.close();
-      if (window.WC && WC.pay && data.qrCode) WC.pay.open({ data, sb, lang: () => "vi", okText: () => "Hoàn tất", okDesc: () => AFTER, onPaid: async () => { } });
+      if (window.WC && WC.pay && data.qrCode) WC.pay.open({ data, sb, lang: () => "vi", okText: () => "Vào Khu Quant Trading", okDesc: () => AFTER, onClose: why => { if (why === "paid") location.href = "qt-khach.html"; }, onPaid: async () => { } });
       else location.href = data.checkoutUrl;
     } catch (e) {
       msg.textContent = WHY[e.message] || (e.message === "price" ? "Giá đang được cập nhật, chưa trừ tiền. Vui lòng liên hệ WISTONE." : "Chưa tạo được đơn. Vui lòng thử lại sau ít phút.");
