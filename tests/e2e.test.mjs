@@ -909,7 +909,7 @@ test("chọn gói Academy (khu thành viên) có phần lợi ích: nội dung �
     const p = await acPage(b, acDb(), "account.html");
     await p.waitForSelector("#mbPlans");
     const t = await p.locator("#mbPlans").innerText();
-    assert.match(t, /Bạn sẽ thực sự đọc được gì bên trong/); assert.match(t, /Đu đỉnh vì sợ lỡ cơ hội/); assert.match(t, /Downtrend: vận dụng để mua tài sản giá thấp/);
+    assert.match(t, /Bạn sẽ thực sự đọc được gì bên trong/); assert.match(t, /Đu đỉnh vì sợ lỡ cơ hội/); assert.match(t, /Thị trường giảm: vận dụng để mua tài sản giá thấp/);
   } finally { await b.close(); }
 });
 
@@ -1095,9 +1095,9 @@ test("Supreme: thẻ ba gói + bảng so sánh lấy quyền lợi từ danh m�
   await p.goto("http://site.test/forum.html"); await p.waitForSelector(".sp-card"); await p.waitForSelector(".spb-tbl");
   const card = id => p.locator('.sp-card[data-id="' + id + '"] .sp-rows').innerText();
   const c1 = await card("sp1"), c3 = await card("sp3"), cl = await card("spl");
-  assert.match(c1, /10 buổi học nhóm/); assert.match(c1, /Indicator độc quyền trên TradingView.*thời hạn thành viên 1 năm/); assert.doesNotMatch(c1, /1:1/);
+  assert.match(c1, /10 buổi học nhóm/); assert.match(c1, /Công cụ chỉ báo riêng trên TradingView.*thời hạn thành viên 1 năm/); assert.doesNotMatch(c1, /1:1/);
   assert.match(c3, /05 buổi đào tạo cá nhân 1:1/); assert.match(await p.locator('.sp-card[data-id="sp3"] .sp-inc').innerText(), /Mọi quyền lợi của Supreme/i); assert.doesNotMatch(c3, /10 buổi học nhóm/, "học nhóm không cộng dồn trùng");
-  assert.match(cl, /tổng cộng 10 buổi đào tạo cá nhân 1:1/); assert.match(cl, /Indicator độc quyền trên TradingView.*trọn đời/s); assert.match(cl, /Phân tích chuyên sâu danh mục/);
+  assert.match(cl, /tổng cộng 10 buổi đào tạo cá nhân 1:1/); assert.match(cl, /Công cụ chỉ báo riêng trên TradingView.*trọn đời/s); assert.match(cl, /Phân tích chuyên sâu danh mục/);
   const all = await p.locator(".sp-join").innerText();
   assert.match(await p.locator('.sp-card[data-id="sp3"] .sp-save').innerText(), /Bạn tiết kiệm 66\.628\.000/); assert.doesNotMatch(all, /so với gói (1|3) năm/);
   assert.doesNotMatch(all, /người (mỗi|trong mỗi) nhóm|thành viên mỗi nhóm|bán chạy nhất|24\/7 hỗ trợ/i);
