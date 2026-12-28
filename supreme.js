@@ -212,12 +212,12 @@
     try { sessionStorage.setItem("wc_after", /learn\.html$/.test(location.pathname) ? "learn.html" : "forum.html"); } catch (e2) { }
     try {
       if (window.WC && WC.refClaim) await WC.refClaim(sbOf());
-      const { data, error } = await sbOf().functions.invoke("create-payment", { body: { item: id, voucher: vch.applied || undefined } });
+      const { data, error } = await sbOf().functions.invoke("create-payment", { body: { item: id, voucher: vch.applied || undefined, partner_ok: true, ref: (window.WC && WC.refCode && WC.refCode()) || undefined } });
       if (error || !data || !data.checkoutUrl) {
         let code = "", detail = ""; try { const jb = await ((error && error.context) || {}).json(); code = jb.error || ""; detail = jb.reason ? String(jb.reason).slice(0, 40) : jb.wait ? String(Math.max(1, Math.ceil(Number(jb.wait) / 60))) : ""; } catch (e2) { }
         const ex = new Error(code || "x"); ex.detail = detail; throw ex;
       }
-      if (Number(data.amount) !== Number(priceOf(id))) throw new Error("price_mismatch");   // lệch giá: KHÔNG chuyển sang trả tiền
+      if (Number(data.amount) + Number(data.partner || 0) !== Number(priceOf(id))) throw new Error("price_mismatch");   // lệch giá: KHÔNG chuyển sang trả tiền
       if (WC.pay && data.qrCode) {
         busy = ""; render();
         WC.pay.open({ data, sb: sbOf(), lang, okText: l => t("doneBtn"), onPaid: async () => { await new Promise(r => setTimeout(r, 900)); await refresh(); banner = "paidOk"; clearV(""); vch.text = ""; render(); loadCredit(true); ctx.reload && ctx.reload(); }, onRetry: () => buy(id) });
