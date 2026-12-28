@@ -129,7 +129,7 @@
       if (kind === "ok") {
         clearTimeout(pollT);
         const dn = q(".py-done"); dn.hidden = false; modal.classList.add("is-done");
-        q(".py-done-t").textContent = tx("okT"); q(".py-done-d").textContent = tx("okD"); const b = q(".py-done-b"); b.textContent = opts.okText ? opts.okText(lang) : tx("okBtn");
+        q(".py-done-t").textContent = tx("okT"); q(".py-done-d").textContent = (opts.okDesc && opts.okDesc(lang())) || tx("okD"); const b = q(".py-done-b"); b.textContent = opts.okText ? opts.okText(lang) : tx("okBtn");
         q(".py-big").innerHTML = '<svg viewBox="0 0 52 52" width="72" height="72"><circle class="py-ck-c" cx="26" cy="26" r="24" fill="none" stroke-width="3"/><path class="py-ck-p" d="M15 27l8 8 15-17" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
         $$s(".py-steps li", ov).forEach(li => { li.classList.remove("is-now"); li.classList.add("is-done"); });
         dn.setAttribute("role", "status");
