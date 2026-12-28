@@ -30,7 +30,7 @@
     { id: "one5", from: "sp3", on: true, order: 120, kind: "new", vi: "05 buổi đào tạo cá nhân 1:1", en: "5 personal 1:1 training sessions" },
     { id: "talk", from: "sp3", on: true, order: 130, kind: "new", vi: "Trao đổi trực tiếp về kiến thức và phương pháp đầu tư của từng thành viên", en: "Direct discussion of each member's investing knowledge and methods" },
     { id: "pf_help", hi: true, from: "sp3", on: true, order: 140, kind: "new", vi: "Hỗ trợ phân tích và xây dựng danh mục đầu tư", en: "Support analysing and building an investment portfolio" },
-    { id: "post", hi: true, from: "sp3", on: true, order: 150, kind: "new", vi: "Quyền đăng bài, gửi câu hỏi hoặc trình bày danh mục để nhận phản hồi chuyên môn", en: "Right to post, ask questions or present a portfolio for expert feedback" },
+    { id: "post", hi: true, from: "sp3", on: true, order: 150, kind: "new", vi: "Được đăng bài, gửi câu hỏi hoặc danh sách khoản đầu tư để ADMIN góp ý", en: "Right to post, ask questions or present a portfolio for expert feedback" },
     { id: "alloc", hi: true, from: "sp3", on: true, order: 160, kind: "new", vi: "Trao đổi về cơ cấu danh mục và chiến lược phân bổ vốn, trong phạm vi dịch vụ được phê duyệt", en: "Discuss portfolio structure and capital allocation, within the approved service scope" },
     { id: "recap_priv", hi: true, from: "sp3", on: true, order: 170, kind: "new", vi: "Video recap riêng tư từ các buổi học được ghi hình mà bạn có quyền tham gia", en: "Private recap videos from recorded sessions you are entitled to join" },
     /* ---- Thêm ở gói trọn đời ---- */
@@ -219,7 +219,7 @@
      Là nội dung giáo dục: nói về thói quen và hệ thống ra quyết định, KHÔNG cam kết lợi nhuận hay kết quả đầu tư.
      Chủ sở hữu sửa/thêm ở đây, giao diện tự cập nhật. */
   var FEAT = [
-    { img: "mountain", t: { vi: "Kiểm soát nhịp tham gia thị trường", en: "Command of your market timing" },
+    { img: "mountain", t: { vi: "Biết lúc nào nên mua, lúc nào nên đứng ngoài", en: "Command of your market timing" },
       b: { vi: "Khi thị trường sôi động và đồng thuận cao, rất dễ tham gia ở vùng giá đã phản ánh quá nhiều kỳ vọng.", en: "When the market is exuberant and consensus is high, it is easy to enter at prices that already reflect too much expectation." },
       a: { vi: "Bạn được trang bị bộ nguyên tắc để nhận diện vùng giá nóng và quyết định khi nào nên đứng ngoài, thay vì đi theo số đông.", en: "You are equipped with principles to recognise overheated price zones and decide when to stand aside, rather than follow the crowd." } },
     { img: "psych", t: { vi: "Quyết định bằng quy trình, không bằng cảm xúc", en: "Decisions by process, not by emotion" },
@@ -240,7 +240,7 @@
     { t: { vi: "Nhận diện giá trị thực", en: "Identifying real value" }, s: { vi: "Phân tích dòng tiền tự do và Indicator độc quyền để tham chiếu các vùng giá trị.", en: "Free cash flow analysis and the proprietary Indicator to reference value zones." } },
     { t: { vi: "Cấu trúc thị trường", en: "Market structure" }, s: { vi: "Đọc cấu trúc giá, thanh khoản và các vùng cung cầu có ý nghĩa.", en: "Read price structure, liquidity and the supply and demand zones that matter." } },
     { t: { vi: "Quản trị vốn và rủi ro", en: "Capital and risk management" }, s: { vi: "Phân bổ vốn, duy trì tiền mặt hợp lý, hạn chế đòn bẩy và chuẩn bị kịch bản cho từng quyết định.", en: "Allocate capital, hold sensible cash, limit leverage and prepare scenarios for every decision." } },
-    { t: { vi: "Quỹ thời gian có hạn", en: "Limited time" }, s: { vi: "Indicator giúp quan sát vùng giá trị hiệu quả, phù hợp với người bận rộn.", en: "The Indicator helps you observe value zones efficiently, suited to busy people." } },
+    { t: { vi: "Bạn ít thời gian", en: "Limited time" }, s: { vi: "Indicator giúp quan sát vùng giá trị hiệu quả, phù hợp với người bận rộn.", en: "The Indicator helps you observe value zones efficiently, suited to busy people." } },
     { t: { vi: "Phân tích báo cáo tài chính", en: "Financial report analysis" }, s: { vi: "Cách đọc báo cáo tài chính và dòng tiền tự do. Quyết định cuối cùng luôn thuộc về bạn.", en: "How to read financial reports and free cash flow. The final decision is always yours." } },
     { t: { vi: "Hệ thống kiến thức bài bản", en: "A structured body of knowledge" }, s: { vi: "Lộ trình có cấu trúc, đi cùng một cộng đồng chung định hướng dài hạn.", en: "A structured path alongside a community with a shared long-term outlook." } },
     { t: { vi: "Vấn đề đặc thù của riêng bạn", en: "Your own specific questions" }, s: { vi: "Các buổi làm việc 1:1 (gói 3 năm và trọn đời) dành riêng cho tình huống của bạn.", en: "Private 1:1 sessions (3-year and lifetime plans) dedicated to your situation." } },
