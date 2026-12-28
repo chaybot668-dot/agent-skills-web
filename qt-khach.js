@@ -27,45 +27,66 @@
     location.href = r.data.signedUrl;
   }
 
-  // Nội dung theo bài "Hướng dẫn cài đặt và sử dụng Định Lượng" Sếp gửi 28/12. Chuỗi báo lỗi khớp với bản bán (giay_phep.mqh).
-  const li = (...k) => el("li", {}, ...k), code = t => el("code", { class: "qk-code" }, t);
+  // Nội dung theo bài "Wistone Capital 2.14: hướng dẫn cài đặt và sử dụng" Sếp gửi 28/12. Chữ trong ngoặc kép là chữ thật trên MT5.
+  const li = (...k) => el("li", {}, ...k), code = t => el("code", { class: "qk-code" }, t), p = t => el("p", {}, t), h3 = t => el("h3", {}, t);
   const list = (tag, ...items) => el(tag, { class: "qk-ol" }, items.map(x => li(...[].concat(x))));
+  const table = (head, ...rows) => el("table", { class: "qk-tb" }, el("thead", {}, el("tr", {}, head.map(c => el("th", { scope: "col" }, c)))), el("tbody", {}, rows.map(r => el("tr", {}, r.map((c, i) => el("td", { "data-th": head[i] }, c))))));
   const more = (title, open, ...kids) => el("details", { class: "mb-box qk-box qk-more", open }, el("summary", {}, title), ...kids);
   const GUIDE = () => [
-    more("1. Người mới bắt đầu", true,
-      el("p", {}, "Định Lượng là phần mềm chạy trên MetaTrader 5 (MT5), tự vào và đóng lệnh Nasdaq theo quy tắc lập trình sẵn. Phiên bản hiện tại chỉ chạy trên tài khoản DEMO."),
-      list("ul", "Cài MetaTrader 5, tải miễn phí từ sàn của bạn (ví dụ Exness, The5ers).",
-        "Mở tài khoản demo USD kiểu hedging.",
-        "Ghi lại số tài khoản MT5 và tên sàn (server) sẽ chạy.",
-        "Mỗi mã kích hoạt chỉ dùng cho một tài khoản MT5 và một sàn.")),
-    more("2. Cài đặt phần mềm", false,
-      list("ol", "Bấm nút tải ở mục Tải về để nhận file DinhLuongBan.ex5. Không cần cài thêm gì ngoài MetaTrader 5.",
-        "Mở MT5, đăng nhập đúng tài khoản sẽ chạy.",
-        "Mở File, Open Data Folder, vào thư mục MQL5 rồi Experts, chép file DinhLuongBan.ex5 vào đó.",
-        "Quay lại MT5, bấm chuột phải vào Expert Advisors trong cửa sổ Navigator, chọn Refresh. Sẽ hiện tên DinhLuongBan.",
-        ["Vào Tools, Options, Expert Advisors, tích \"Allow WebRequest for listed URL\", bấm Add và dán đúng địa chỉ:", code("https://dinhluong-capphep.blueinvest0046.workers.dev"), "Bấm OK. Thiếu bước này hệ thống báo chưa kiểm được giấy phép và không mở lệnh."]),
-      el("h3", {}, "Gắn vào biểu đồ"),
-      list("ol", "Mở biểu đồ Nasdaq đúng theo sàn (Exness: USTEC, The5ers: NAS100).",
-        "Kéo thả DinhLuongBan từ Navigator vào biểu đồ.",
-        "Ở tab Inputs: dán Mã kích hoạt admin cấp; chọn Tài khoản quỹ, Phương án, Giai đoạn đúng với tài khoản của bạn; nhập InpSymbol đúng tên mã ở sàn; kiểm tra Đồng hồ của máy chủ. Chưa rõ thì nhắn admin.",
-        "Bấm OK, bật nút Algo Trading trên thanh công cụ (phải sáng xanh).")),
-    more("3. Chạy thử và kiểm tra", false,
-      el("p", {}, "Chạy thử trực tiếp trên tài khoản demo. Bản này không chạy trong Strategy Tester."),
-      list("ul", "Mở tab Experts (hoặc Journal) ở cuối MT5, tìm dòng \"Giấy phép: dùng đến...\" hoặc \"dùng trọn đời\": mã đã được xác nhận.",
-        "Nếu báo mã không dành cho tài khoản này hoặc mã đã bị KHÓA: dừng lại và nhắn admin. Đừng thử nhiều lần với tài khoản khác, mã sẽ tự khóa.",
-        "Hệ thống chỉ vào lệnh trong giờ quy định, có ngày không có lệnh nào. Đây là bình thường.",
-        "Giữ máy (hoặc VPS) và MT5 mở trong phiên Mỹ.")),
-    more("4. Cách lấy mã kích hoạt", false,
-      list("ol", "Kéo xuống mục Yêu cầu cấp mã, nhập số tài khoản MT5 và tên sàn.",
-        "Bấm \"Yêu cầu admin cấp mã\".",
-        "Admin duyệt và cấp mã. Mã hiện ngay tại đây, chuông thông báo trên web cũng báo cho bạn.",
-        "Dán mã vào ô Mã kích hoạt khi gắn hệ thống.")),
-    more("Lưu ý quan trọng", false,
-      list("ul", "Không mở, dịch ngược, sao chép hay chuyển giao file cho người khác. Hệ thống sẽ khóa mã nếu phát hiện dùng sai tài khoản đã đăng ký.",
-        "Thời hạn tính từ lần đầu kích hoạt thành công, không phải từ lúc mua.",
-        "Mất mạng hoặc tắt máy trong thời gian ngắn không sao, trạng thái hợp lệ được nhớ trong vài ngày. Tắt lâu thì mở lại cần có mạng để xác nhận.",
-        "Phiên bản hiện tại chỉ chạy tài khoản demo, dùng để làm quen và thi vòng thử của quỹ. Dùng cho tài khoản quỹ thật hoặc tiền thật chỉ khi admin thông báo mở.",
-        "Có vấn đề gì, nhắn admin ở cuối trang. Không tự sửa file hay cài nhiều bản khác nhau."))];
+    el("h2", { class: "mb-h2" }, "Wistone Capital 2.14: hướng dẫn cài đặt và sử dụng"),
+    more("Trước khi cài", true,
+      list("ul", "MetaTrader 5 trên máy tính Windows.",
+        "Tài khoản demo (tài khoản thi quỹ dạng demo), đơn vị USD, kiểu hedging. Tài khoản thật bị từ chối.",
+        "Mã kích hoạt do admin Wistone Capital cấp theo số tài khoản MT5 của bạn.",
+        "Mỗi tài khoản chỉ chạy một hệ thống. Không đặt lệnh tay, không chạy bot khác trên tài khoản đó.")),
+    more("Cài đặt", false,
+      h3("Bước 1. Chép tệp"),
+      p("Trong MT5 chọn \"File\", \"Open Data Folder\". Mở thư mục MQL5\\Experts, chép WistoneCapital.ex5 vào. Trong bảng \"Navigator\", chuột phải \"Expert Advisors\", chọn \"Refresh\"."),
+      h3("Bước 2. Cho phép kết nối máy chủ cấp phép"),
+      p("Chọn \"Tools\", \"Options\", thẻ \"Expert Advisors\":"),
+      list("ul", "Tích \"Allow algorithmic trading\".",
+        ["Tích \"Allow WebRequest for listed URL\", thêm đúng địa chỉ:", code("https://license.wistonecapital.com")],
+        "Bấm \"OK\"."),
+      h3("Bước 3. Gắn vào biểu đồ"),
+      p("Mở biểu đồ Nasdaq, khung M1 (Exness: USTEC, The5ers: NAS100). Kéo \"WistoneCapital\" từ Navigator thả vào biểu đồ. Ở thẻ \"Common\" tích \"Allow Algo Trading\"."),
+      h3("Bước 4. Điền thẻ \"Inputs\""),
+      table(["Ô", "Chọn gì"],
+        ["\"Tài khoản quỹ\"", "Đúng cỡ tài khoản: 100.000, 50.000, hoặc \"Cỡ khác\" rồi nhập số"],
+        ["\"Phương án\"", "Bền vững, Cân bằng, hoặc Tăng trưởng"],
+        ["\"Giai đoạn\"", "Thi vòng 1, Thi vòng 2, hoặc Cầm tài khoản quỹ"],
+        ["\"Mã kích hoạt\"", "Dán mã admin cấp"],
+        ["\"Tên mã Nasdaq ở sàn này\"", "Exness: USTEC. The5ers: NAS100. Phải trùng mã trên biểu đồ"],
+        ["\"Đồng hồ của máy chủ\"", "The5ers: New York + 7. Exness: Lệch UTC cố định, giờ lệch 0"]),
+      p("Bấm \"OK\", rồi bấm nút \"Algo Trading\" trên thanh công cụ cho chuyển màu xanh."),
+      h3("Bước 5. Kiểm bảng trên biểu đồ"),
+      p("Đúng khi thấy \"HỆ THỐNG ĐANG CHẠY\" và dòng \"Giấy phép: ...\".")),
+    more("Giờ hệ thống chạy (giờ Việt Nam)", false,
+      table(["Mùa ở Mỹ", "Phiên", "Chỉ mở lệnh mới"],
+        ["Mùa đông (đầu tháng 11 đến giữa tháng 3)", "21:30 đến 04:00", "22:00 đến 03:30"],
+        ["Mùa hè (giữa tháng 3 đến đầu tháng 11)", "20:30 đến 03:00", "21:00 đến 02:30"]),
+      p("Nghỉ thứ Bảy, Chủ nhật và ngày lễ Mỹ. Không giữ lệnh qua đêm. Trong giờ chạy: máy bật, tắt chế độ ngủ, MT5 mở, có mạng.")),
+    more("Bảng trên biểu đồ cho biết gì", false,
+      list("ul", "Trạng thái: đang chạy, đã tắt, chưa chạy, mất kết nối.",
+        "Lời lỗ hôm nay, tuần này, tháng này, tổng cộng (tính mọi lệnh đã đóng trên tài khoản) và lệnh đang mở.",
+        "Khi thi: số dư cần đạt, còn bao nhiêu nữa tới mục tiêu.",
+        "Khi cầm quỹ: lời cần thêm, số ngày tới kỳ rút, đã đủ điều kiện rút chưa (tính theo gói Winter của The5ers; trước khi rút hãy đối chiếu với trang của quỹ).",
+        "Mức còn được lỗ hôm nay và mức còn lại trước khi mất tài khoản.")),
+    more("Bật, tắt", false,
+      list("ul", "Nút \"TẮT HỆ THỐNG\": không mở lệnh mới. Lệnh đang mở vẫn được quản lý tới khi đóng.",
+        "Nút \"BẬT HỆ THỐNG\": chạy lại.",
+        "Nút \"Algo Trading\" của MT5 phải màu xanh thì hệ thống mới giao dịch.")),
+    more("Gặp sự cố", false,
+      table(["Thấy gì", "Làm gì"],
+        ["\"HỆ THỐNG CHƯA ĐƯỢC KÍCH HOẠT\"", "Đã mua: liên hệ admin Wistone Capital. Chưa mua: đăng ký gói trên wistonecapital.com"],
+        ["\"Chưa nhập mã kích hoạt\"", "Nhấn F7, thẻ \"Inputs\", dán mã"],
+        ["\"Cho phép WebRequest\"", "Làm lại Bước 2"],
+        ["\"HỆ THỐNG CHƯA CHẠY\"", "Bấm nút \"Algo Trading\" hoặc tích \"Allow Algo Trading\" (F7, thẻ Common)"],
+        ["Gắn vào rồi không hiện gì", "Mở thẻ \"Experts\" đọc dòng báo lỗi. Thường do sai tên mã, sai cỡ tài khoản, hoặc tài khoản không phải demo"])),
+    more("Lưu ý quan trọng", true,
+      list("ul", "Giao dịch có thể mất tiền. Kết quả quá khứ không bảo đảm tương lai.",
+        "Bạn tự kiểm luật của quỹ trước khi dùng. The5ers, điều khoản 10.1.7, hạn chế bot của bên thứ ba khi người khác mở cùng lệnh và bạn không có mã nguồn. Vi phạm có thể mất tài khoản.",
+        "Cấm bẻ khóa, dịch ngược, vượt rào cản, sao chép hoặc chia sẻ hệ thống. Số tài khoản, tên sàn và mã kích hoạt được gửi về admin. Vi phạm sẽ bị chấm dứt quyền dùng và khóa."),
+      el("p", { class: "qk-soft" }, "© 2026 wistonecapital.com"))];
 
   async function customer(root, sb) {
     const s = await sb.auth.getSession(), ss = s.data && s.data.session;
@@ -101,14 +122,14 @@
     try { rows = await call(sb, "qt_admin_list"); fs = await files(sb); }
     catch (e) { root.replaceChildren(box("Quant Trading", el("p", {}, "Chưa đọc được. Sếp chạy tệp schema-v70-khu-quant-trading.sql trong Supabase rồi tải lại trang."))); return; }
     const again = () => admin(root, sb), note = el("p", { class: "qk-note", role: "status" });
-    const upload = form("Đăng tệp", el("input", { type: "file", name: "f", accept: ".ex5,.set,.pdf", required: true, "aria-label": "Chọn tệp" }), async f => {
+    const upload = form("Đăng tệp", el("input", { type: "file", name: "f", accept: ".ex5,.pdf", required: true, "aria-label": "Chọn tệp" }), async f => {
       const file = f.f.files[0];
-      if (!/\.(ex5|set|pdf)$/i.test(file.name)) return "Chỉ nhận .ex5, .set, .pdf. Không đăng mã nguồn .mq5 hay .mqh.";
+      if (!/\.(ex5|pdf)$/i.test(file.name)) return "Chỉ nhận .ex5, .pdf. Không đăng mã nguồn .mq5 hay .mqh.";
       const r = await sb.storage.from("qt-files").upload(file.name.replace(/[^A-Za-z0-9._-]+/g, "-"), file, { upsert: true }); if (r.error) return "Chưa đăng được: " + r.error.message;
       again(); });
     root.replaceChildren(
-      box("Tệp khách được tải", el("p", { class: "qk-soft" }, "Chỉ đăng bản bán có khóa (DinhLuongBan.ex5)."), ...fs.map(x => el("p", {}, x.name + " ", el("button", { type: "button", class: "btn btn-sm btn-ghost", onclick: async () => { if (!confirm("Xóa tệp " + x.name + "?")) return; const r = await sb.storage.from("qt-files").remove([x.name]); if (r.error) note.textContent = r.error.message; else again(); } }, "Xóa"))), upload, note),
-      el("p", {}, el("a", { class: "btn btn-ghost", href: "https://dinhluong-capphep.blueinvest0046.workers.dev", target: "_blank", rel: "noopener" }, "Mở trang tạo mã"), " ", el("button", { type: "button", class: "btn btn-ghost", onclick: again }, "Làm mới")),
+      box("Tệp khách được tải", el("p", { class: "qk-soft" }, "Chỉ đăng bản bán có khóa (WistoneCapital.ex5)."), ...fs.map(x => el("p", {}, x.name + " ", el("button", { type: "button", class: "btn btn-sm btn-ghost", onclick: async () => { if (!confirm("Xóa tệp " + x.name + "?")) return; const r = await sb.storage.from("qt-files").remove([x.name]); if (r.error) note.textContent = r.error.message; else again(); } }, "Xóa"))), upload, note),
+      el("p", {}, el("a", { class: "btn btn-ghost", href: "https://license.wistonecapital.com/", target: "_blank", rel: "noopener" }, "Mở trang tạo mã"), " ", el("button", { type: "button", class: "btn btn-ghost", onclick: again }, "Làm mới")),
       ...(rows.length ? rows.map(u => box((u.name || u.email) + (u.plan ? " · gói " + u.plan : " · chưa mua"),
         el("p", { class: "qk-soft" }, u.email + (u.zalo ? " · Zalo " + u.zalo : "")),
         u.plan ? null : form("Cấp quyền cho khách này", el("select", { name: "g", "aria-label": "Gói cấp quyền" }, el("option", { value: "quant-1y:365" }, "Quant Trading · 1 năm"), el("option", { value: "quant-3y:1095" }, "Quant Trading · 3 năm"), el("option", { value: "quant-life:" }, "Quant Trading · Trọn đời")), async f => {
