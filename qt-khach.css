@@ -89,3 +89,4 @@
 @media (max-width:640px){.qk-checks,.qk-split{grid-template-columns:1fr}.qk-hero{padding:18px 16px 22px;background-image:url(img/qt/hole-m.webp)}.qk-art{height:170px}.qk-art-t{padding:30px 16px 12px}.qk-page{padding:18px 14px}.qk-nav{padding:14px}.qk-nav .btn{padding-left:14px;padding-right:14px}
 .qk-tb thead{display:none}.qk-tb,.qk-tb tbody,.qk-tb tr,.qk-tb td{display:block;width:100%}.qk-tb tr{border-bottom:1px solid var(--line);padding:8px 0}.qk-tb td{border:0;padding:2px 0}.qk-tb td:first-child{width:100%}}
 @media (prefers-reduced-motion:reduce){.qk-page{animation:none}.qk-line i{transition:none}}
+.qk-grp{justify-self:stretch;padding:8px 10px;border-radius:8px;border:1px solid #2c2f36;color:#FFF1C4}.qk-grp.is-dim{color:#8d94a1;border-style:dashed}
