@@ -396,7 +396,7 @@ test("thanh toán: phải tích xác nhận; gửi máy chủ đúng gói và m�
     await p.locator("#mbAck").check(); await p.locator(".mb-co-pay").click();
     await p.waitForFunction(() => (window.__fn || []).some(x => x[1].item));
     const body = await p.evaluate(() => window.__fn.find(x => x[1].item)[1]);
-    assert.deepEqual(Object.keys(body).sort(), ["item", "partner_ok", "voucher", "vouchers"]); assert.equal(body.item, "y1"); assert.equal(body.voucher, "DEFX");
+    assert.deepEqual(Object.keys(body).sort(), ["item", "partner_ok", "upgrade_ok", "voucher", "vouchers"]); assert.equal(body.item, "y1"); assert.equal(body.voucher, "DEFX");
   } finally { await b.close(); }
 });
 
@@ -445,7 +445,7 @@ test("cộng dồn 2 mã: mã mặc định + mã thưởng Thử thách, hiện
     await p.locator("#mbAck").check(); await p.locator(".mb-co-pay").click();
     await p.waitForFunction(() => (window.__fn || []).some(x => x[1].item));
     const body = await p.evaluate(() => window.__fn.find(x => x[1].item)[1]);
-    assert.deepEqual(body, { item: "y1", partner_ok: true, voucher: "DEFX", vouchers: ["DEFX", "DOC100-AAAAAAA"] });
+    assert.deepEqual(body, { item: "y1", partner_ok: true, upgrade_ok: true, voucher: "DEFX", vouchers: ["DEFX", "DOC100-AAAAAAA"] });
   } finally { await b.close(); }
 });
 
@@ -898,7 +898,7 @@ test("cộng dồn 3 loại mã: TUHAOVIETNAM + mã thưởng + mã chào mừng
     assert.equal(await p.locator("#mbVc").count(), 0, "đủ 3 mã thì ẩn ô nhập");
     await p.locator("#mbAck").check(); await p.locator(".mb-co-pay").click();
     await p.waitForFunction(() => (window.__fn || []).some(x => x[1].item));
-    assert.deepEqual(await p.evaluate(() => window.__fn.find(x => x[1].item)[1]), { item: "y1", partner_ok: true, voucher: "DEFX", vouchers: ["DEFX", "DOC100-AAAAAAA", "WELCOME100-ZZZZZZZ"] });
+    assert.deepEqual(await p.evaluate(() => window.__fn.find(x => x[1].item)[1]), { item: "y1", partner_ok: true, upgrade_ok: true, voucher: "DEFX", vouchers: ["DEFX", "DOC100-AAAAAAA", "WELCOME100-ZZZZZZZ"] });
   } finally { await b.close(); }
 });
 
