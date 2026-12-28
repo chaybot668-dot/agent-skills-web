@@ -278,7 +278,7 @@ test("Academy: tiêu đề và mô tả đúng nguyên văn, 2 nút chính, khô
   try {
     const p = await localPage(b, { lang: "vi" });
     await p.goto("http://site.test/academy.html");
-    assert.equal((await p.locator(".lp-hero h1").innerText()).replace(/\s+/g, " ").trim(), "Đầu tư bằng tri thức. Tích lũy bằng kỷ luật.");
+    assert.equal((await p.locator(".lp-hero h1").innerText()).replace(/\s+/g, " ").trim(), "Đầu tư khi đã hiểu. Tích lũy có kỷ luật.");
     assert.equal((await p.locator(".lp-hero .lp-lead").innerText()).trim(), "Wistone Academy là thư viện kiến thức đầu tư được tổ chức bài bản, giúp bạn hiểu các nguyên tắc tài chính, nghiên cứu doanh nghiệp, quản trị rủi ro và xây dựng tư duy đầu tư dài hạn.");
     const ctas = await p.locator(".lp-hero .lp-cta a").evaluateAll(a => a.map(x => [x.innerText.trim(), x.getAttribute("href")]));
     assert.deepEqual(ctas, [["Khám phá thư viện Academy", "library.html"], ["Xem các gói thành viên", "#plans"]]);
