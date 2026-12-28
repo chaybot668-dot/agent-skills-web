@@ -244,6 +244,8 @@ dialog.buy::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(6px)}
 .buy h2{font-size:1.5rem;margin:8px 0}.buy-p{display:flex;gap:12px;align-items:baseline}.buy-p s{color:#8b867c}.buy-p b{font:800 1.9rem Manrope,sans-serif;color:#f3d796}
 .buy-v{display:block;font-size:.8rem;color:#b9b2a4}.buy-v input{display:block;width:100%;margin-top:6px;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--ln);background:#0d0d0f;color:#f3ecdf;font:700 1rem Inter,sans-serif;text-transform:uppercase}
 .buy-ack{display:flex;gap:10px;margin:16px 0 6px;font-size:.85rem;align-items:flex-start}.buy-ack input{width:20px;height:20px;flex:none}.buy-ack a{color:#f3d796}
+.py-ov{--card:#121214;--card-2:#17171a;--bg:#0d0d0f;--text:#f3ecdf;--text-2:#cfc7b8;--muted:#a9a295;--heading:#fff;--line:#ffffff1f}
+.buy-v+.buy-v{margin-top:12px}.buy-note{margin:8px 0 0;padding:10px 14px;border-radius:12px;border:1px solid var(--ln);font-size:.85rem;color:#f3d796}
 .buy-msg{min-height:1.4em;color:#ffb4a8;font-size:.86rem;margin:6px 0 10px}
 /* trang nhật ký lệnh */
 .lg{padding-top:calc(var(--nav-h,76px) + 56px)}.lg h1{font-size:clamp(2.2rem,5vw,3.6rem);margin:10px 0 14px}.lg h1 em{font-style:normal;color:#f3d796}main .lg h1 em{color:#f3d796}
