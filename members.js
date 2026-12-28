@@ -498,7 +498,7 @@
     if (lang() !== "vi") return [];
     const out = [], d = chData && !chData.none ? chData : null;
     if (defVch && defVch.code && !defVch.legacy && (!defVch.expires_at || new Date(defVch.expires_at).getTime() > Date.now())) out.push({ code: defVch.code, kind: "def", end: defVch.expires_at ? new Date(defVch.expires_at).getTime() : 0, label: vchType(defVch.code).replace(" · " + t("coDefault"), ""), min: Number(defVch.min_amount) || 0 });
-    if (d) (d.rewards || []).filter(r => (r.currency || "VND") === "VND" && !r.used && new Date(r.expires_at).getTime() > Date.now()).forEach(r => out.push({ code: r.code, kind: [3, 5, 6].includes(r.tier) ? "wel" : r.tier === 4 ? "rep" : "ch", end: new Date(r.expires_at).getTime(), label: money(r.amount), min: Number(r.min_amount) || 0 }));
+    if (d) (d.rewards || []).filter(r => (r.currency || "VND") === "VND" && !r.used && new Date(r.expires_at).getTime() > Date.now()).forEach(r => out.push({ code: r.code, tier: r.tier, kind: [3, 5, 6, 7, 8].includes(r.tier) ? "wel" : r.tier === 4 ? "rep" : "ch", end: new Date(r.expires_at).getTime(), label: money(r.amount), min: Number(r.min_amount) || 0 }));
     /* Bản lưu dự phòng của mã chào mừng trên máy này: nếu máy chủ chưa trả về (lỗi mạng, tải chậm) thì mã vẫn hiện, máy chủ vẫn là nơi quyết định mã còn dùng được hay không */
     try {
       const uid = session && session.user && session.user.id, all = JSON.parse(localStorage.getItem("wc_wel_bk") || "{}");
@@ -829,7 +829,7 @@
     } else if (session && payOn() && vcUrl && !vch.vcDone && !vch.codes.length) { vch.vcDone = true; vch.auto = true; applyVoucher(vcUrl); }   // mã mặc định do quản trị chọn (máy chủ kiểm tra; im lặng nếu không hợp lệ)
     $$(".js-google[data-plan]", root).forEach(b => b.addEventListener("click", () => saveIntent({ plan: b.dataset.plan }), { capture: true }));
     const cb = $("#mbCartB"); if (cb) cb.addEventListener("click", () => openCart());
-    $$("[data-wuse]").forEach(b => b.addEventListener("click", () => { const w = walletList().find(x => x.code === b.dataset.wuse); if (w && w.kind === "wel" && w.min >= 1e7) { location.href = "quant-trading.html?vc=" + encodeURIComponent(w.code) + "#goi"; return; }   // quà 1 triệu: gói Academy không đủ mức đơn
+    $$("[data-wuse]").forEach(b => b.addEventListener("click", () => { const w = walletList().find(x => x.code === b.dataset.wuse); if (w && [3, 5, 7, 8].includes(w.tier)) { location.href = (w.tier >= 7 ? "quant-trading.html?vc=" + encodeURIComponent(w.code) + "#goi" : "forum.html?vc=" + encodeURIComponent(w.code)); return; }   // quà Quant / Supreme: không dùng ở gói Academy
       const pp = $("#mbPlans"); applyVoucher(b.dataset.wuse); if (pp) settleTo(pp, "start"); }));
     $$("[data-cart]", root).forEach(b => b.addEventListener("click", () => { cartAdd(b.dataset.cart); cartFlash(t("cartAdded")); paint(); }));
     $$("[data-cartopen]", root).forEach(b => b.addEventListener("click", () => openCart()));
@@ -1039,14 +1039,14 @@
     const old = btn.textContent; btn.disabled = true; btn.textContent = t("creating");
     try {
       if (window.WC && WC.refClaim) await WC.refClaim(sb);
-      const { data, error } = await sb.functions.invoke(PAYMENTS.fn, { body: (() => { const cs = payCodes(btn.dataset.pay); return cs.length ? { item: btn.dataset.pay, voucher: cs[0], vouchers: cs } : { item: btn.dataset.pay }; })() });
+      const { data, error } = await sb.functions.invoke(PAYMENTS.fn, { body: (() => { const cs = payCodes(btn.dataset.pay); const rc = window.WC && WC.refCode && WC.refCode(), p = { item: btn.dataset.pay, partner_ok: true, ...(rc ? { ref: rc } : {}) }; return cs.length ? { ...p, voucher: cs[0], vouchers: cs } : p; })() });
       if (error || !data || !data.checkoutUrl) {
         let code = "", detail = ""; try { const jb = await ((error && error.context) || {}).json(); code = jb.error || ""; detail = jb.detail ? String(jb.detail).slice(0, 120) : (jb.reason ? String(jb.reason).slice(0, 40) : ""); } catch (e2) { }
         const ex = new Error(code || "x"); ex.detail = detail; throw ex;
       }
       const it = btn.dataset.pay, plan = PLANS.find(p => p.id === it), prod = it.startsWith("prod:") ? products.find(p => p.id === it.slice(5)) : null;
       const expected = plan ? curVnd(plan) : (prod ? prod.price_vnd : null);
-      if (expected != null && Number(data.amount) !== Number(expected)) throw new Error("price_mismatch");   // máy chủ và trang lệch giá: KHÔNG chuyển sang trả tiền
+      if (expected != null && Number(data.amount) + Number(data.partner || 0) !== Number(expected)) throw new Error("price_mismatch");   // máy chủ và trang lệch giá (data.partner: giảm qua link đối tác): KHÔNG chuyển sang trả tiền
       cartAdd(it, { tried: true });   // đã tạo đơn: món này nằm trong giỏ cho tới khi trả tiền xong (thoát giữa chừng thì vẫn còn)
       if (window.WC && WC.pay && data.qrCode) {   // giao diện QR của chúng ta; không có QR thì chuyển sang trang payOS như cũ (không bao giờ giả lập thành công)
         const b = btn; b.disabled = false; b.textContent = old; paying = false;
