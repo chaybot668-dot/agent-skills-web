@@ -167,10 +167,10 @@ test("Rà soát hoa hồng: điểm rủi ro chỉ để sắp xếp/hiển th�
   const p = await page(b); await p.route("http://site.test/vendor/supabase.js", r => r.fulfill({ body: MOCK, contentType: "text/javascript" }));
   await p.addInitScript(d => { window.__db = d; localStorage.setItem("sb-qgmobyxanpfoclgpfwvm-auth-token", JSON.stringify({ access_token: "a", refresh_token: "r" })); },
     { rpc: { is_admin: true, partner_admin_data: { settings: { hold_days: 7, attribution_days: 36500, min_payout: 500000, tax_threshold: 2000000, tax_rate: 10, open: true, tiers: [{ min: 0, pct: 10 }] }, partners: [], commissions: coms, payouts: [] } } });
-  await p.goto("http://site.test/admin.html#partners"); await p.waitForSelector(".ad-risk-high");
-  const rows = await p.$$eval("table.ad-t tbody tr", r => r.map(x => x.innerText));
+  await p.goto("http://site.test/admin.html#partners"); await p.waitForSelector(".ql-risk-high");
+  const rows = await p.$$eval("table.ql-t tbody tr", r => r.map(x => x.innerText));
   assert.match(rows[0], /222/); assert.match(rows[0], /Rủi ro cao · 70/); assert.match(rows[1] + rows[2], /Rủi ro thấp · 0/);
-  assert.equal((await p.$$eval(".ad-risk-mid", e => e.length)), 0, "khách mua lại không tính điểm");
+  assert.equal((await p.$$eval(".ql-risk-mid", e => e.length)), 0, "khách mua lại không tính điểm");
   assert.equal(await p.evaluate(() => (window.__rpc || []).filter(r => /admin_review|admin_pay|admin_set/.test(r[0])).length), 0, "không tự gọi duyệt/chi/khóa"); await b.close();
 });
 
@@ -195,8 +195,8 @@ test("Admin: cảnh báo hoa hồng đã chi/vào phiếu chi nhưng đơn đã 
   const p = await page(b); await p.route("http://site.test/vendor/supabase.js", r => r.fulfill({ body: MOCK, contentType: "text/javascript" }));
   await p.addInitScript(d => { window.__db = d; localStorage.setItem("sb-qgmobyxanpfoclgpfwvm-auth-token", JSON.stringify({ access_token: "a", refresh_token: "r" })); },
     { rpc: { is_admin: true, partner_admin_data: { settings: { hold_days: 7, attribution_days: 36500, min_payout: 500000, tax_threshold: 2000000, tax_rate: 10, open: true, tiers: [{ min: 0, pct: 10 }] }, partners: [], commissions: coms, payouts: [] } } });
-  await p.goto("http://site.test/admin.html#partners"); await p.waitForSelector(".ad-claw");
-  const t = await p.innerText(".ad-claw"); assert.match(t, /2 khoản hoa hồng/); assert.match(t, /#111/); assert.match(t, /#222/); assert.doesNotMatch(t, /#333|#444/); assert.match(t, /KHÔNG tự trừ tiền/);
+  await p.goto("http://site.test/admin.html#partners"); await p.waitForSelector(".ql-claw");
+  const t = await p.innerText(".ql-claw"); assert.match(t, /2 khoản hoa hồng/); assert.match(t, /#111/); assert.match(t, /#222/); assert.doesNotMatch(t, /#333|#444/); assert.match(t, /KHÔNG tự trừ tiền/);
   assert.equal(await p.evaluate(() => (window.__rpc || []).filter(r => /admin_(pay|cancel|review|set|build)/.test(r[0])).length), 0); await b.close();
 });
 

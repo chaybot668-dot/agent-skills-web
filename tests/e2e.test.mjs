@@ -828,9 +828,9 @@ test("Admin > Đối tác: chi tiết (đăng ký, ngân hàng, giao dịch), m�
     await p.addInitScript(tok); await p.goto("http://site.test/admin.html#partners");
     await p.waitForSelector("[data-pview]");
     await p.locator('[data-pview="list"]').click();
-    assert.match(await p.locator("table.ad-t").first().innerText(), /50\.000/, "danh sách hiện mã giảm giá của đối tác");
+    assert.match(await p.locator("table.ql-t").first().innerText(), /50\.000/, "danh sách hiện mã giảm giá của đối tác");
     await p.locator('[data-pdet="' + U + '"]').click();
-    const d = (await p.locator(".ad-detail").innerText()).replace(/\s+/g, " ");
+    const d = (await p.locator(".ql-detail").innerText()).replace(/\s+/g, " ");
     for (const s of ["Nguyễn Văn Đối Tác", "dt@example.com", "0900000001", "Vietcombank", "0123456789", "NGUYEN VAN DOI TAC", "8000000001", "#1234", "12%"]) assert.ok(d.includes(s), "chi tiết thiếu: " + s);
     await p.locator("#pvk").selectOption("percent"); await p.locator("#pvv").fill("15");
     await p.locator("[data-pvform] button[type=submit]").click();
@@ -838,7 +838,7 @@ test("Admin > Đối tác: chi tiết (đăng ký, ngân hàng, giao dịch), m�
     const call = await p.evaluate(() => window.__rpc.filter(x => x[0] === "partner_admin_voucher").pop()[1]);
     assert.deepEqual([call.p_user, call.p_kind, call.p_value, call.p_min_amount], [U, "percent", 15, 500000]);
     await p.locator('[data-pview="audit"]').click();
-    assert.match((await p.locator(".ad-tw").first().innerText()).replace(/\s+/g, " "), /#5555.*WELCOME100-AB \+ DOITAC1.*DOITAC1/);
+    assert.match((await p.locator(".ql-tw").first().innerText()).replace(/\s+/g, " "), /#5555.*WELCOME100-AB \+ DOITAC1.*DOITAC1/);
     await p.locator('[data-pfill="77"]').click();
     await p.waitForFunction(() => window.__rpc.some(x => x[0] === "partner_admin_backfill"));
     assert.equal(await p.evaluate(() => window.__rpc.filter(x => x[0] === "partner_admin_backfill").pop()[1].p_order), 77);
@@ -847,7 +847,7 @@ test("Admin > Đối tác: chi tiết (đăng ký, ngân hàng, giao dịch), m�
     await q.addInitScript(tok);
     await q.goto("http://site.test/admin.html#partners"); await q.waitForSelector("[data-pview]");
     await q.locator('[data-pview="audit"]').click();
-    assert.match(await q.locator(".ad-msg.is-warn").first().innerText(), /schema-v42/);
+    assert.match(await q.locator(".ql-msg.is-warn").first().innerText(), /schema-v42/);
   } finally { await b.close(); }
 });
 
@@ -1201,8 +1201,8 @@ test("Lịch 1:1: thành viên Elite đặt giờ trong khung cho phép, thấy 
   await r.close();
   /* ADMIN: tab Lịch 1:1 */
   const a = await mockPage(b, { supreme: true, rpc: { is_admin: true, b11_admin_list: [] } }, { lang: "vi" });
-  await a.goto("http://site.test/admin.html#bk"); await a.waitForSelector("#adBk .bk-day");
-  assert.ok(await a.locator("#adBk button.bk-slot").count() > 0, "admin thấy ô trống để báo bận");
+  await a.goto("http://site.test/admin.html#bk"); await a.waitForSelector("#qlBk .bk-day");
+  assert.ok(await a.locator("#qlBk button.bk-slot").count() > 0, "admin thấy ô trống để báo bận");
   await a.click("[data-bday='1']"); assert.ok(await a.evaluate(() => window.__rpc.some(r => r[0] === "b11_admin_busy_day")));
   await a.close(); await b.close();
 });
@@ -1315,12 +1315,12 @@ test("learn.js không còn mã phát video hay đọc dữ liệu bài học", (
 test("quản trị: lưu link video riêng tư (https) vào supreme_settings.video_url, chặn link không https", async () => {
   const b = await chromium.launch();
   const p = await mockPage(b, { supreme: true, supreme_lessons: [], supreme_settings: [{ key: "chat_url", value: "https://t.me/+abc" }], rpc: { is_admin: true } }, { lang: "vi" });
-  await p.goto("http://site.test/admin.html#lessons"); await p.waitForSelector("#adVideo");
-  assert.match(await p.locator("#adVideo").innerText(), /không phát trên website/);
-  await p.fill("#vUrl", "http://khong-an-toan.test/v"); await p.click("#adVideo button[type=submit]");
-  await p.waitForSelector(".ad-msg.is-err, .ad-msg.err, .ad-msg", { timeout: 3000 }).catch(() => { });
+  await p.goto("http://site.test/admin.html#lessons"); await p.waitForSelector("#qlVideo");
+  assert.match(await p.locator("#qlVideo").innerText(), /không phát trên website/);
+  await p.fill("#vUrl", "http://khong-an-toan.test/v"); await p.click("#qlVideo button[type=submit]");
+  await p.waitForSelector(".ql-msg.is-err, .ql-msg.err, .ql-msg", { timeout: 3000 }).catch(() => { });
   assert.ok(!(await p.evaluate(() => window.__writes || [])).some(w => w.payload && w.payload.key === "video_url"), "link http không được lưu");
-  await p.fill("#vUrl", "https://example.test/private-videos"); await p.click("#adVideo button[type=submit]");
+  await p.fill("#vUrl", "https://example.test/private-videos"); await p.click("#qlVideo button[type=submit]");
   await p.waitForFunction(() => (window.__writes || []).some(w => w.table === "supreme_settings" && w.payload.key === "video_url" && w.payload.value === "https://example.test/private-videos"));
   assert.ok(!(await p.evaluate(() => window.__writes)).some(w => w.payload && w.payload.key === "chat_url"), "không đụng tới link nhóm chat");
   await b.close();
@@ -1401,7 +1401,7 @@ test("quản trị YouTube: chọn tệp -> xem trước đúng số email -> nh
   await p.waitForSelector(".yt-g.is-add");
   assert.equal(await p.locator(".yt-g.is-ok li").count(), 1); assert.equal(await p.locator(".yt-g.is-add li").count(), 2); assert.equal(await p.locator(".yt-g.is-rm li").count(), 2);
   assert.match(await p.locator(".yt-g.is-add").innerText(), /minh@gmail\.com/); assert.match(await p.locator(".yt-g.is-rm").first().innerText(), /old@gmail\.com/); assert.match(await p.locator(".yt-g.is-rm").nth(1).innerText(), /ghost@gmail\.com/);
-  assert.match(await p.locator(".ad-body").innerText(), /3\/50/);
+  assert.match(await p.locator(".ql-body").innerText(), /3\/50/);
   assert.ok((await p.evaluate(() => window.__rpc.map(x => x[0]))).includes("yt_admin_reconcile"));
   assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   await b.close();
@@ -1412,10 +1412,10 @@ test("quản trị YouTube: nút sao chép danh sách cần thêm, cảnh báo g
   const p = await ytAdmin(b, { rpc: { yt_admin_reconcile: big } });
   await p.addInitScript(() => { window.__clip = null; Object.defineProperty(navigator, "clipboard", { value: { writeText: t => { window.__clip = t; return Promise.resolve(); } }, configurable: true }); });
   await p.goto("http://site.test/admin.html#yt"); await p.waitForSelector("#ytCopy");
-  assert.match(await p.locator(".ad-msg.is-err").first().innerText(), /vượt giới hạn/);
+  assert.match(await p.locator(".ql-msg.is-err").first().innerText(), /vượt giới hạn/);
   await p.click("#ytCopy"); await p.waitForFunction(() => window.__clip);
   assert.equal(await p.evaluate(() => window.__clip), "m0@gmail.com\nm1@gmail.com\nm2@gmail.com\nm3@gmail.com");
-  assert.match(await p.locator(".ad-msg.is-ok").innerText(), /Đã sao chép 4 email/);
+  assert.match(await p.locator(".ql-msg.is-ok").innerText(), /Đã sao chép 4 email/);
   const [dl] = await Promise.all([p.waitForEvent("download"), p.click("#ytCsv")]);
   assert.match(dl.suggestedFilename(), /^doi-chieu-youtube-.*\.csv$/);
   await b.close();
@@ -1435,8 +1435,8 @@ test("quản trị YouTube: thêm/sửa/xóa video kiểm tra link YouTube https
   await p.waitForSelector("[data-ytedit]"); await p.click("[data-ytedit]"); await p.waitForFunction(() => document.querySelector('#ytForm [name=id]').value === "7");
   await p.click("[data-ytdel]"); await p.waitForFunction(() => window.__rpc.some(x => x[0] === "yt_admin_delete_video" && x[1].p_id === 7));
   const m = await ytAdmin(b, { db: { rpcMissing: ["yt_admin_videos", "yt_admin_reconcile"] } });
-  await m.goto("http://site.test/admin.html#yt"); await m.waitForSelector(".ad-msg.is-warn");
-  assert.match(await m.locator(".ad-body").innerText(), /Chưa chạy SQL v63/);
+  await m.goto("http://site.test/admin.html#yt"); await m.waitForSelector(".ql-msg.is-warn");
+  assert.match(await m.locator(".ql-body").innerText(), /Chưa chạy SQL v63/);
   assert.equal(await m.locator("#ytGo").count(), 0);
   await b.close();
 });
@@ -1447,7 +1447,7 @@ test("quản trị YouTube: điện thoại 390px không tràn ngang, CSV chặn
   const p = await ytAdmin(b, { rpc: { yt_admin_reconcile: rec } }); await p.setViewportSize({ width: 390, height: 844 });
   await p.goto("http://site.test/admin.html#yt"); await p.waitForSelector(".yt-gs");
   assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, "không tràn ngang");
-  assert.equal(await p.evaluate(() => [...document.querySelectorAll(".yt-sec")].every(s => s.getBoundingClientRect().right <= document.querySelector(".ad-body").getBoundingClientRect().right + 1)), true);
+  assert.equal(await p.evaluate(() => [...document.querySelectorAll(".yt-sec")].every(s => s.getBoundingClientRect().right <= document.querySelector(".ql-body").getBoundingClientRect().right + 1)), true);
   const [dl] = await Promise.all([p.waitForEvent("download"), p.click("#ytCsv")]);
   const csv = fs.readFileSync(await dl.path(), "utf8"); assert.match(csv, /"'=cmd@x\.co"/);
   await b.close();
