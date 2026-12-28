@@ -27,18 +27,45 @@
     location.href = r.data.signedUrl;
   }
 
+  // Nội dung theo bài "Hướng dẫn cài đặt và sử dụng Định Lượng" Sếp gửi 28/12. Chuỗi báo lỗi khớp với bản bán (giay_phep.mqh).
+  const li = (...k) => el("li", {}, ...k), code = t => el("code", { class: "qk-code" }, t);
+  const list = (tag, ...items) => el(tag, { class: "qk-ol" }, items.map(x => li(...[].concat(x))));
+  const more = (title, open, ...kids) => el("details", { class: "mb-box qk-box qk-more", open }, el("summary", {}, title), ...kids);
   const GUIDE = () => [
-    box("1. Cài đặt", el("ol", { class: "qk-ol" },
-      el("li", {}, "Cài MetaTrader 5 và đăng nhập tài khoản DEMO kiểu hedging. Bản hiện tại không chạy trên tài khoản thật."),
-      el("li", {}, "Tải tệp .ex5 ở mục Tải tệp bên dưới."),
-      el("li", {}, "Trong MT5 chọn File, Open Data Folder, mở MQL5, Experts rồi chép tệp .ex5 vào. Khởi động lại MT5."),
-      el("li", {}, "Vào Tools, Options, Expert Advisors: bật Allow algorithmic trading, bật Allow WebRequest và thêm địa chỉ:", el("code", { class: "qk-code" }, "https://dinhluong-capphep.blueinvest0046.workers.dev")))),
-    box("2. Sử dụng", el("ol", { class: "qk-ol" },
-      el("li", {}, "Gửi yêu cầu kích hoạt ở cuối trang và chờ admin trả mã."),
-      el("li", {}, "Mở biểu đồ Nasdaq của sàn (ví dụ USTEC hoặc NAS100), kéo hệ thống từ Navigator vào biểu đồ."),
-      el("li", {}, "Ở bảng Inputs: dán Mã kích hoạt, chọn cỡ tài khoản, Phương án, Giai đoạn, nhập đúng tên mã Nasdaq và giờ máy chủ của sàn."),
-      el("li", {}, "Bật nút Algo Trading. Máy (hoặc VPS) và MT5 phải mở suốt phiên Mỹ."),
-      el("li", {}, "Mỗi tài khoản chỉ gắn một bản. Mã gắn với một tài khoản và một sàn; muốn đổi tài khoản hãy nhắn admin TRƯỚC khi gắn, dùng sai nhiều lần mã sẽ bị khóa.")))];
+    more("1. Người mới bắt đầu", true,
+      el("p", {}, "Định Lượng là phần mềm chạy trên MetaTrader 5 (MT5), tự vào và đóng lệnh Nasdaq theo quy tắc lập trình sẵn. Phiên bản hiện tại chỉ chạy trên tài khoản DEMO."),
+      list("ul", "Cài MetaTrader 5, tải miễn phí từ sàn của bạn (ví dụ Exness, The5ers).",
+        "Mở tài khoản demo USD kiểu hedging.",
+        "Ghi lại số tài khoản MT5 và tên sàn (server) sẽ chạy.",
+        "Mỗi mã kích hoạt chỉ dùng cho một tài khoản MT5 và một sàn.")),
+    more("2. Cài đặt phần mềm", false,
+      list("ol", "Bấm nút tải ở mục Tải về để nhận file DinhLuongBan.ex5. Không cần cài thêm gì ngoài MetaTrader 5.",
+        "Mở MT5, đăng nhập đúng tài khoản sẽ chạy.",
+        "Mở File, Open Data Folder, vào thư mục MQL5 rồi Experts, chép file DinhLuongBan.ex5 vào đó.",
+        "Quay lại MT5, bấm chuột phải vào Expert Advisors trong cửa sổ Navigator, chọn Refresh. Sẽ hiện tên DinhLuongBan.",
+        ["Vào Tools, Options, Expert Advisors, tích \"Allow WebRequest for listed URL\", bấm Add và dán đúng địa chỉ:", code("https://dinhluong-capphep.blueinvest0046.workers.dev"), "Bấm OK. Thiếu bước này hệ thống báo chưa kiểm được giấy phép và không mở lệnh."]),
+      el("h3", {}, "Gắn vào biểu đồ"),
+      list("ol", "Mở biểu đồ Nasdaq đúng theo sàn (Exness: USTEC, The5ers: NAS100).",
+        "Kéo thả DinhLuongBan từ Navigator vào biểu đồ.",
+        "Ở tab Inputs: dán Mã kích hoạt admin cấp; chọn Tài khoản quỹ, Phương án, Giai đoạn đúng với tài khoản của bạn; nhập InpSymbol đúng tên mã ở sàn; kiểm tra Đồng hồ của máy chủ. Chưa rõ thì nhắn admin.",
+        "Bấm OK, bật nút Algo Trading trên thanh công cụ (phải sáng xanh).")),
+    more("3. Chạy thử và kiểm tra", false,
+      el("p", {}, "Chạy thử trực tiếp trên tài khoản demo. Bản này không chạy trong Strategy Tester."),
+      list("ul", "Mở tab Experts (hoặc Journal) ở cuối MT5, tìm dòng \"Giấy phép: dùng đến...\" hoặc \"dùng trọn đời\": mã đã được xác nhận.",
+        "Nếu báo mã không dành cho tài khoản này hoặc mã đã bị KHÓA: dừng lại và nhắn admin. Đừng thử nhiều lần với tài khoản khác, mã sẽ tự khóa.",
+        "Hệ thống chỉ vào lệnh trong giờ quy định, có ngày không có lệnh nào. Đây là bình thường.",
+        "Giữ máy (hoặc VPS) và MT5 mở trong phiên Mỹ.")),
+    more("4. Cách lấy mã kích hoạt", false,
+      list("ol", "Kéo xuống mục Yêu cầu cấp mã, nhập số tài khoản MT5 và tên sàn.",
+        "Bấm \"Yêu cầu admin cấp mã\".",
+        "Admin duyệt và cấp mã. Mã hiện ngay tại đây, chuông thông báo trên web cũng báo cho bạn.",
+        "Dán mã vào ô Mã kích hoạt khi gắn hệ thống.")),
+    more("Lưu ý quan trọng", false,
+      list("ul", "Không mở, dịch ngược, sao chép hay chuyển giao file cho người khác. Hệ thống sẽ khóa mã nếu phát hiện dùng sai tài khoản đã đăng ký.",
+        "Thời hạn tính từ lần đầu kích hoạt thành công, không phải từ lúc mua.",
+        "Mất mạng hoặc tắt máy trong thời gian ngắn không sao, trạng thái hợp lệ được nhớ trong vài ngày. Tắt lâu thì mở lại cần có mạng để xác nhận.",
+        "Phiên bản hiện tại chỉ chạy tài khoản demo, dùng để làm quen và thi vòng thử của quỹ. Dùng cho tài khoản quỹ thật hoặc tiền thật chỉ khi admin thông báo mở.",
+        "Có vấn đề gì, nhắn admin ở cuối trang. Không tự sửa file hay cài nhiều bản khác nhau."))];
 
   async function customer(root, sb) {
     const s = await sb.auth.getSession(), ss = s.data && s.data.session;
@@ -56,17 +83,17 @@
     const head = el("header", { class: "qk-head" }, el("h1", {}, "Khu Quant Trading"), el("p", { class: "qk-soft" }, me.ok ? "Gói của bạn: " + (me.plan || "Quản trị") : "Tài khoản này chưa có gói Quant Trading."));
     if (!me.ok) { root.replaceChildren(head, box("Chưa có gói", el("p", {}, "Hướng dẫn, tệp cài đặt và kích hoạt dành cho khách đã mua hoặc thành viên Supreme còn hạn."), el("a", { class: "btn btn-primary", href: "quant-trading.html#goi" }, "Xem gói Quant Trading")), contact); }
     else {
-      const list = el("div"), note = el("p", { class: "qk-note", role: "status" });
+      const listBox = el("div"), note = el("p", { class: "qk-note", role: "status" });
       root.replaceChildren(head, ...GUIDE(),
-        box("3. Tải tệp", list, note, el("p", { class: "qk-soft" }, "Tệp chỉ dành cho bạn. Không sao chép, chuyển giao hay dịch ngược; vi phạm sẽ bị khóa mã.")),
-        box("4. Kích hoạt", el("p", {}, "Tải tệp xong, nhập số tài khoản MT5 demo rồi bấm nút. Admin cấp mã thủ công, mã sẽ hiện ngay tại đây."), reqs,
-          form("Kích hoạt hệ thống giao dịch của bạn", [el("input", { name: "login", inputmode: "numeric", pattern: "[0-9]{3,15}", required: true, placeholder: "Số tài khoản MT5", "aria-label": "Số tài khoản MT5" }), el("input", { name: "broker", maxlength: "64", placeholder: "Tên sàn hoặc máy chủ", "aria-label": "Tên sàn hoặc máy chủ" })], async f => { await call(sb, "qt_activate", { p_login: f.login.value.trim(), p_broker: f.broker.value }); f.reset(); await reload(); return "Đã gửi yêu cầu cho admin."; })),
+        box("Tải về", listBox, note, el("p", { class: "qk-soft" }, "Tệp chỉ dành cho bạn. Không sao chép, chuyển giao hay dịch ngược; vi phạm sẽ bị khóa mã.")),
+        box("Yêu cầu cấp mã", el("p", {}, "Nhập số tài khoản MT5 demo rồi bấm nút. Admin cấp mã thủ công, mã sẽ hiện ngay tại đây."), reqs,
+          form("Yêu cầu admin cấp mã", [el("input", { name: "login", inputmode: "numeric", pattern: "[0-9]{3,15}", required: true, placeholder: "Số tài khoản MT5", "aria-label": "Số tài khoản MT5" }), el("input", { name: "broker", maxlength: "64", placeholder: "Tên sàn hoặc máy chủ", "aria-label": "Tên sàn hoặc máy chủ" })], async f => { await call(sb, "qt_activate", { p_login: f.login.value.trim(), p_broker: f.broker.value }); f.reset(); await reload(); return "Đã gửi yêu cầu cho admin."; })),
         contact);
-      try { const fs = await files(sb); list.replaceChildren(...(fs.length ? fs.map(f => el("button", { type: "button", class: "btn btn-ghost qk-file", onclick: () => download(sb, f.name, note) }, "Tải " + f.name)) : [el("p", { class: "qk-soft" }, "Admin chưa đăng tệp. Nhắn admin ở mục bên dưới để nhận.")])); }
+      try { const fs = await files(sb); listBox.replaceChildren(...(fs.length ? fs.map(f => el("button", { type: "button", class: "btn btn-ghost qk-file", onclick: () => download(sb, f.name, note) }, "Tải " + f.name)) : [el("p", { class: "qk-soft" }, "Admin chưa đăng tệp. Nhắn admin ở mục bên dưới để nhận.")])); }
       catch (e) { note.textContent = "Chưa đọc được danh sách tệp."; }
     }
     paint();
-    setInterval(() => { if (!document.hidden) reload().catch(() => { }); }, 30000);
+    setInterval(() => { if (!document.hidden && root.isConnected) reload().catch(() => { }); }, 30000);
   }
 
   async function admin(root, sb) {
@@ -92,11 +119,13 @@
         form("Trả lời", el("textarea", { name: "body", rows: "2", maxlength: "1000", required: true, "aria-label": "Trả lời khách" }), async f => { await call(sb, "qt_admin_reply", { p_user: u.user, p_body: f.body.value }); again(); })))
         : [el("p", { class: "qk-soft" }, "Chưa có yêu cầu hay tin nhắn.")]));
   }
-  window.WC_QT = { admin };
+  window.WC_QT = { admin, customer };
   const root = document.getElementById("qkRoot");
   if (root) {
     if (!window.supabase) root.textContent = "Chưa tải được trang. Vui lòng tải lại.";
-    else customer(root, window.supabase.createClient("https://qgmobyxanpfoclgpfwvm.supabase.co", "sb_publishable_IWf00NPmxrOtepvJa9GQag_FQOj5-71",
-      { auth: Object.assign({ persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }, window.WC && WC.authStorage ? { storage: WC.authStorage } : {}) }));
+    else { const sb = window.supabase.createClient("https://qgmobyxanpfoclgpfwvm.supabase.co", "sb_publishable_IWf00NPmxrOtepvJa9GQag_FQOj5-71",
+      { auth: Object.assign({ persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }, window.WC && WC.authStorage ? { storage: WC.authStorage } : {}) });
+      if (window.WC) WC.sb = sb;   // notify.js (chuông thông báo) dùng chung phiên này
+      customer(root, sb); }
   }
 })();

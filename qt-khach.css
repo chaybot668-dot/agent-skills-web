@@ -15,3 +15,4 @@
 .qk-msg span{display:block;font-size:.95rem;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere}
 .qk-msg.is-me{justify-self:end}
 .qk-file{overflow-wrap:anywhere}
+.qk-more>summary{cursor:pointer;font-weight:700;font-size:1.1rem;min-height:32px}.qk-more h3{margin:6px 0 0;font-size:1rem}.qk-more p{margin:0}
