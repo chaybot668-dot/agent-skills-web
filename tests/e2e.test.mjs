@@ -720,7 +720,7 @@ test("web thật: Academy mở khu học viên, Supreme mở lớp học, có đ
 });
 
 /* ===== v41: voucher chào mừng, Voucher của tôi, giỏ hàng nổi, thông báo hoạt động thật ===== */
-const WEL_OFFER = { open: true, amount: 100000, min_amount: 500000, valid_hours: 72 };
+const WEL_OFFER = { open: true, amount: 1000000, min_amount: 10000000, valid_hours: 168 };
 async function restRoute(p, map) {   // khách (chưa đăng nhập) gọi REST trực tiếp: giả lập các hàm công khai
   await p.route(/qgmobyxanpfoclgpfwvm\.supabase\.co\/rest\/v1\/rpc\/(\w+)/, r => { const n = r.request().url().match(/rpc\/(\w+)/)[1]; if (!(n in map)) return r.fulfill({ status: 404, contentType: "application/json", body: JSON.stringify({ code: "PGRST202" }) }); r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(map[n]) }); });
 }
@@ -729,17 +729,17 @@ test("khách mới: lướt vài giây thì thấy lời mời nhận quà chào
   try {
     const p = await localPage(b, { lang: "vi" }); await restRoute(p, { welcome_offer: WEL_OFFER, activity_feed: { events: [], joined_24h: 0 } });
     await p.clock.install(); await p.goto("http://site.test/index.html?intro=1");
-    await p.clock.fastForward(3000); assert.equal(await p.locator(".wl-card.on").count(), 0, "chưa tới 8 giây thì chưa hiện");
-    await p.clock.fastForward(6000); await p.waitForSelector(".wl-card.on");
-    const tx = (await p.locator(".wl-card").innerText()).replace(/\s+/g, " ");
-    assert.match(tx, /100K/); assert.match(tx, /500\.000/); assert.match(tx, /72 giờ/); assert.doesNotMatch(tx, /còn \d+:\d+|đếm ngược/i, "khách chưa có tài khoản: không có đồng hồ giả");
-    assert.ok(/account\.html|academy/.test(await p.locator(".wl-card .btn-primary").getAttribute("href")));
-    await p.locator(".wl-card .wl-l").click(); await p.waitForTimeout(400); assert.equal(await p.locator(".wl-card").count(), 0);
-    await p.reload(); await p.clock.install(); await p.clock.fastForward(12000); assert.equal(await p.locator(".wl-card").count(), 0, "đã đóng: 3 ngày không hiện lại");
+    await p.clock.fastForward(3000); assert.equal(await p.locator(".wlm-guest.on").count(), 0, "chưa tới 8 giây thì chưa hiện");
+    await p.clock.fastForward(6000); await p.waitForSelector(".wlm-guest.on");
+    const tx = (await p.locator(".wlm-guest").innerText()).replace(/\s+/g, " ");
+    assert.match(tx, /1TR/); assert.match(tx, /10\.000\.000/); assert.match(tx, /7 ngày/); assert.doesNotMatch(tx, /còn \d+:\d+|đếm ngược/i, "khách chưa có tài khoản: không có đồng hồ giả");
+    assert.ok(/account\.html|academy/.test(await p.locator(".wlm-guest .btn-primary").getAttribute("href")));
+    await p.locator(".wlm-guest button.wl-l").click(); await p.waitForTimeout(400); assert.equal(await p.locator(".wlm-guest").count(), 0);
+    await p.reload(); await p.clock.install(); await p.clock.fastForward(12000); assert.equal(await p.locator(".wlm-guest").count(), 0, "đã đóng: 3 ngày không hiện lại");
     const e = await localPage(b, { lang: "en" }); await restRoute(e, { welcome_offer: WEL_OFFER }); await e.clock.install(); await e.goto("http://site.test/index.html?intro=1"); await e.clock.fastForward(12000);
-    assert.equal(await e.locator(".wl-card").count(), 0, "bản quốc tế không hiện (mã chào mừng là VND)");
+    assert.equal(await e.locator(".wlm-guest").count(), 0, "bản quốc tế không hiện (mã chào mừng là VND)");
     const n = await localPage(b, { lang: "vi" }); await restRoute(n, {}); await n.clock.install(); await n.goto("http://site.test/index.html?intro=1"); await n.clock.fastForward(12000);
-    assert.equal(await n.locator(".wl-card").count(), 0, "chưa chạy SQL v41: không hiện gì");
+    assert.equal(await n.locator(".wlm-guest").count(), 0, "chưa chạy SQL v41: không hiện gì");
   } finally { await b.close(); }
 });
 
@@ -800,17 +800,34 @@ test("tài khoản mới đăng nhập: nhận ngay voucher chào mừng (1 lầ
   try {
     const exp = new Date(Date.now() + 72 * 36e5).toISOString();
     const tok = () => localStorage.setItem("sb-qgmobyxanpfoclgpfwvm-auth-token", JSON.stringify({ access_token: "a", refresh_token: "r" }));
-    const p = await mockPage(b, cartDb({ rpc: { academy_default_voucher: null, challenge_me: CH(), welcome_claim: { ok: true, again: false, code: "WELCOME100-ZZZZZZZ", amount: 100000, min_amount: 500000, currency: "VND", expires_at: exp } } }), { lang: "vi" });
+    const p = await mockPage(b, cartDb({ rpc: { academy_default_voucher: null, challenge_me: CH(), welcome_claim: { ok: true, again: false, code: "WELCOME1000-ZZZZZZZ", amount: 1000000, min_amount: 10000000, currency: "VND", expires_at: exp } } }), { lang: "vi" });
     await p.addInitScript(tok); await p.addInitScript(() => localStorage.setItem("wc_cart_rem", "0")); await p.goto("http://site.test/account.html");
     await p.waitForSelector(".wlm.on", { timeout: 8000 });
-    const tx = (await p.locator(".wlm").innerText()).replace(/\s+/g, " "); assert.match(tx, /Chào mừng .*WISTONE CAPITAL/); assert.match(tx, /100K/); assert.match(tx, /đơn từ 500\.000/); assert.match(tx, /Voucher hết hạn sau/); assert.match(tx, /\d\d:\d\d:\d\d/); assert.match(tx, /Dùng voucher ngay/);
-    assert.match(await p.locator('[data-wm="go"]').getAttribute("href"), /vc=WELCOME100-ZZZZZZZ/);
+    const tx = (await p.locator(".wlm").innerText()).replace(/\s+/g, " "); assert.match(tx, /Chào mừng .*WISTONE CAPITAL/); assert.match(tx, /1TR/); assert.match(tx, /đơn từ 10\.000\.000/); assert.match(tx, /Voucher hết hạn sau/); assert.match(tx, /\d\d:\d\d:\d\d/); assert.match(tx, /Dùng voucher ngay/);
+    assert.match(await p.locator('[data-wm="go"]').getAttribute("href"), /quant-trading\.html\?vc=WELCOME1000-ZZZZZZZ/);
     await p.keyboard.press("Escape"); await p.waitForTimeout(500); assert.equal(await p.locator(".wlm").count(), 0);
     assert.equal(await p.evaluate(() => window.__rpc.filter(x => x[0] === "welcome_claim").length), 1);
     const q = await mockPage(b, cartDb({ rpc: { academy_default_voucher: null, challenge_me: CH({ rewards: [WEL_RW] }), welcome_claim: { ok: true } } }), { lang: "vi" });
     await q.addInitScript(tok); await q.addInitScript(() => localStorage.setItem("wc_cart_rem", "0")); await q.goto("http://site.test/account.html");
     await q.waitForSelector("#mbWal"); await q.waitForTimeout(800);
     assert.equal(await q.evaluate(() => window.__rpc.filter(x => x[0] === "welcome_claim").length), 0, "đã có mã chào mừng: không gọi lại");
+  } finally { await b.close(); }
+});
+
+test("quà chào mừng quá hạn: đã đọc thêm thì máy chủ cấp lại (welcome_back), chưa đọc thì mời đi đọc; quà 100k cũ không còn được khoe", async () => {
+  const b = await chromium.launch();
+  try {
+    const tok = () => { localStorage.setItem("sb-qgmobyxanpfoclgpfwvm-auth-token", JSON.stringify({ access_token: "a", refresh_token: "r" })); localStorage.setItem("wc_cart_rem", "0"); };
+    const old = { tier: 3, code: "WELCOME1000-OLDOLD1", amount: 1000000, min_amount: 10000000, currency: "VND", expires_at: new Date(Date.now() - 36e5).toISOString(), used: false };
+    const p = await mockPage(b, cartDb({ rpc: { academy_default_voucher: null, challenge_me: CH({ rewards: [old] }), welcome_back: { ok: false, reason: "need_read" }, welcome_remind: 1 } }), { lang: "vi" });
+    await p.addInitScript(tok); await p.goto("http://site.test/account.html");
+    await p.waitForSelector(".wl-rm.on", { timeout: 8000 });
+    assert.match((await p.locator(".wl-rm").innerText()).replace(/\s+/g, " "), /cơ hội cuối/i);
+    assert.equal(await p.locator('.wl-rm a[href="library.html"]').count(), 1);
+    assert.equal(await p.evaluate(() => window.__rpc.filter(x => x[0] === "welcome_back").length), 1);
+    const q = await mockPage(b, cartDb({ rpc: { academy_default_voucher: null, challenge_me: CH({ rewards: [WEL_RW] }) } }), { lang: "vi" });
+    await q.addInitScript(tok); await q.goto("http://site.test/account.html"); await q.waitForSelector("#mbWal"); await q.waitForTimeout(800);
+    assert.equal(await q.locator(".wlm").count(), 0, "mã 100k cũ: không bật hộp khoe quà");
   } finally { await b.close(); }
 });
 
