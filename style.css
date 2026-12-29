@@ -3472,3 +3472,5 @@ html.wc-scr .wc-ptfab:not(:hover):not(:focus-within) .wc-ptgo,html.wc-scr .wc-ok
 body:has(.mb-cart-toast) :is(.to-top,.wc-okxfab,.wc-ptfab,.mb-fab){visibility:hidden}
 /* Điện thoại: hộp quà chiếm cả bề ngang, tạm ẩn các nút nổi phía sau */
 @media(max-width:560px){body:has(.wl-card.on) :is(.to-top,.wc-okxfab,.wc-ptfab,.mb-fab,.lp-top){visibility:hidden}}
+/* Chữ phủ màu chuyển: chừa chỗ cho chân chữ g, y để không bị cắt */
+h1:not(.split),.sec-head h2:not(.split),.big-quote:not(.split),.cn-h:not(.split),.fs-quote:not(.split),.fs-big,.fs-ch-head h3,.fs-cta h3,.cred h3,.tl-c h3,.mt-card h3,.card h3,.pillars h3{padding-bottom:.14em}
