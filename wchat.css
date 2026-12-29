@@ -28,3 +28,8 @@ body .pos h2,body .tri h2.tri-h{color:#f3ecdf!important;-webkit-text-fill-color:
 /* nút nổi nghỉ khi khách đang ở đầu trang bán, để không đè lên chữ */
 .wc-ptfab,.wch-fab{transition:opacity .3s,visibility .3s}
 .fab-rest .wc-ptfab,.fab-rest .wch-fab{opacity:0;visibility:hidden;pointer-events:none}
+/* Thông báo nổi nằm phía trên nút Hỏi đáp, không bị nút che */
+body:has(.wch-fab:not([hidden])) .sp-toast{bottom:calc(74px + var(--sp-up,0px) + env(safe-area-inset-bottom))}
+body:has(.wch-fab:not([hidden])) :is(.wl-card,.ch-toast){bottom:calc(74px + env(safe-area-inset-bottom))}
+body:has(.wch-fab:not([hidden])) .vdock{bottom:calc(74px + var(--vd-b,0px) + env(safe-area-inset-bottom))}
+@media(max-width:700px){body:has(.wch-fab:not([hidden])) .mb-cart-toast{bottom:calc(74px + env(safe-area-inset-bottom))}}
