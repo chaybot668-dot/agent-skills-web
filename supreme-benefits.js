@@ -14,7 +14,7 @@
     /* ---- Quyền lợi hiện có, giữ nguyên nội dung ---- */
     { id: "lounge", hi: true, from: "sp1", on: true, order: 10, kind: "base", vi: "Vào phòng trao đổi Supreme Lounge: nhận thông báo trực tiếp và thảo luận cùng các thành viên", en: "Supreme Lounge: live announcements and discussion with members" },
     { id: "entries", hi: true, from: "sp1", on: true, order: 20, kind: "base", vi: "Xem các điểm vào lệnh ADMIN chia sẻ khi chính họ đầu tư", en: "See the entry points the ADMIN shares when investing" },
-    { id: "views", from: "sp1", on: true, order: 30, kind: "base", vi: "Kinh nghiệm, góc nhìn và tầm nhìn dài hạn được chia sẻ thường xuyên", en: "Experience, views and long-term outlook shared regularly" },
+    { id: "views", from: "sp1", on: true, order: 30, kind: "base", vi: "Kinh nghiệm, góc nhìn và tầm nhìn dài hạn được chia sẻ thường xuyên", en: "Experience, views and long-term outlook shared regularly" },
     { id: "trends", from: "sp1", on: true, order: 40, kind: "base", vi: "Định hướng danh mục theo xu hướng tương lai: bán dẫn, AI, phần cứng, y tế, chăm sóc sức khỏe", en: "Portfolio direction by future trends: semiconductors, AI, hardware, healthcare, wellness" },
     { id: "classroom", from: "sp1", on: true, order: 50, kind: "base", vi: "Video riêng tư theo lộ trình của đội ngũ ADMIN, xem qua link ADMIN gửi", en: "Private videos on the ADMIN team's learning path, watched via the link ADMIN sends" },
     /* ---- Học nhóm, video, Indicator: chung cho cả ba gói (theo brief) ---- */
@@ -61,7 +61,7 @@
   var PLANS = {
     sp1: { name: "Supreme", dur: { vi: "1 năm", en: "1 year" }, tag: { vi: "Học nền tảng, nâng khả năng và hoàn thiện cách đầu tư của bạn.", en: "Build the foundation. Develop skill. Refine your investing method." } },
     sp3: { name: "Supreme Elite", dur: { vi: "3 năm", en: "3 years" }, tag: { vi: "Dạy riêng theo nhu cầu của bạn. Phân tích và xây danh mục tốt hơn.", en: "Personalised training. Stronger analysis and portfolio building." } },
-    spl: { name: "Supreme Legacy", dur: { vi: "Trọn đời", en: "Lifetime" }, tag: { vi: "Kèm kỹ hơn, cùng xây chiến lược và góp ý danh mục riêng của bạn.", en: "Deep accompaniment. Strategy development. Personalised portfolio consultation." } }
+    spl: { name: "Supreme Legacy", dur: { vi: "Trọn đời", en: "Lifetime" }, tag: { vi: "Kèm kỹ hơn, cùng xây chiến lược và góp ý danh mục riêng của bạn.", en: "Deep accompaniment. Strategy development. Personalised portfolio consultation." } }
   };
 
   /* Ghi chú pháp lý/phạm vi hiển thị cùng bảng so sánh (cần chủ sở hữu duyệt lời văn cuối) */

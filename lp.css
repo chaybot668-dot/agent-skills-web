@@ -476,3 +476,10 @@ ul.lp-chips{display:flex;flex-wrap:wrap}
 .lp-plan .lp-price b{white-space:nowrap;font-size:clamp(1.8rem,2.7vw,2.6rem)}
 @media(max-width:600px){.lp-vs{min-width:0;table-layout:fixed}.lp-vs th,.lp-vs td{padding:10px 6px;font-size:.78rem;overflow-wrap:break-word}.lp-vs thead th{letter-spacing:.02em;font-size:.68rem}.lp-vs tbody th{width:auto}}
 ul.lp-chips li span{display:inline;border:0;padding:0;border-radius:0;font:inherit;text-align:left}
+/* Điện thoại: nút và thông báo nằm trên thanh mua cuối màn hình */
+@media(max-width:760px){
+  html body:has(.lp-sticky.is-on) .wch-fab{bottom:calc(84px + env(safe-area-inset-bottom))}
+  html body:has(.lp-sticky.is-on) .sp-toast{bottom:calc(142px + var(--sp-up,0px) + env(safe-area-inset-bottom))}
+  html body:has(.lp-sticky.is-on) :is(.wl-card,.ch-toast){bottom:calc(142px + env(safe-area-inset-bottom))}
+  body:has(.lp-top) :is(.wc-okxfab,.wc-ptfab){translate:0 -62px}
+}

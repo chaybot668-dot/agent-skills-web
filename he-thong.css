@@ -297,3 +297,12 @@ main .qx-t h1 .w,main .qx-t h1 em{background:none}
 /* chữ trên nền đen ở đầu trang luôn sáng, kể cả giao diện sáng */
 html .qx-t h1>span,html .qx-t h1>span span{background:none!important;-webkit-text-fill-color:#f5f7fa!important;color:#f5f7fa!important;text-shadow:0 2px 22px rgba(0,0,0,.95)}
 html figure.shot figcaption{color:#f5f7fa!important;-webkit-text-fill-color:#f5f7fa!important;background:linear-gradient(transparent,rgba(0,0,0,.9) 55%)!important;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+/* Khi thanh mua hiện, nút và thông báo nằm phía trên thanh */
+@media(min-width:761px){
+  html body:has(.dock.show) .sp-toast{bottom:calc(150px + var(--sp-up,0px))}
+  html body:has(.dock.show) :is(.wl-card,.ch-toast){bottom:150px}
+}
+@media(min-width:761px) and (max-width:1200px){
+  html body:has(.dock.show) .wch-fab{bottom:96px}
+  html body:has(.dock.show) :is(.to-top,.wc-okxfab,.wc-ptfab){translate:0 -80px}
+}
