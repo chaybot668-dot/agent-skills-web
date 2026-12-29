@@ -17,3 +17,21 @@ body:has(>.fin-page) .section.alt{background:color-mix(in srgb,var(--alt-bg) 72%
 html[data-theme=light] .eco-row img.on-d{background:#072723;padding:3px}
 .eco:hover .eco-row{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.eco-row{animation:none;width:auto;justify-content:center}.eco-row>div{flex-wrap:wrap;justify-content:center;row-gap:12px}.eco-row>div[aria-hidden]{display:none}}
+
+/* Xây móng trước: tòa nhà ba tầng trên nền móng (nền tối ở cả hai giao diện) */
+.bd-w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center}
+.bd-e{font:500 .72rem/1.4 "IBM Plex Mono",monospace;letter-spacing:.24em;text-transform:uppercase;opacity:.75;margin:0 0 14px}
+.bd-t h2{margin:0 0 18px}.bd-g{display:block;color:#8a6420}
+html[data-theme=dark] .bd-g{color:#e2bd72}
+.bd-v{background:linear-gradient(180deg,#15130f,#0b0a08);border:1px solid rgba(214,176,100,.28);border-radius:24px;padding:28px clamp(14px,3vw,30px) 0;color:#f4efe4;overflow:hidden}
+.bd-s{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.bd-f{width:100%}.bd-f.f3{width:72%}.bd-f.f2{width:86%}
+.bd-f a{display:block;padding:16px 20px;border:1px solid rgba(214,176,100,.34);border-radius:12px;background:linear-gradient(135deg,rgba(214,176,100,.16),rgba(214,176,100,.04));color:inherit;text-decoration:none;transition:transform .35s ease,border-color .35s ease}
+.bd-f a:hover,.bd-f a:focus-visible{transform:translateY(-3px);border-color:#e2bd72}
+.bd-f small{display:block;font:500 .66rem/1.4 "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#e2bd72}
+.bd-f b{display:block;font-size:1.25rem;margin:4px 0;color:#fff}
+.bd-f span{display:block;font-size:.92rem;line-height:1.55;color:#d9d3c6}
+.bd-u{margin:0 calc(-1*clamp(14px,3vw,30px));padding:20px clamp(18px,3vw,34px) 26px;border-top:3px solid #c59a4e;background:repeating-linear-gradient(135deg,rgba(214,176,100,.09) 0 2px,transparent 2px 14px),#1a150d;margin-top:8px}
+.bd-u b{display:block;color:#e2bd72;margin-bottom:4px}.bd-u span{color:#e7e1d3;font-size:.92rem;line-height:1.6}
+@media(max-width:860px){.bd-w{grid-template-columns:1fr}.bd-f.f3{width:90%}.bd-f.f2{width:95%}}
+@media(prefers-reduced-motion:reduce){.bd-f a{transition:none}}

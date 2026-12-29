@@ -3452,3 +3452,7 @@ body:has(.wc-okxfab):has(.mb-fab:not([hidden])) .wc-ptfab{bottom:calc(182px + en
 /* 1366–1600px: khi có thêm mục Cộng đồng, menu chạm logo; logo đã dẫn về trang chủ nên ẩn mục "Trang chủ" và siết khoảng cách */
 @media(min-width:1366px) and (max-width:1600px){.menu>a[href="index.html"],.menu>a[href="#home"]{display:none}.nav .menu{gap:13px;font-size:.82rem}.nav .nav-in{gap:14px}}
 .nav .mark{object-fit:contain}
+
+/* nút phụ trên khung tối của thử thách đọc, giao diện sáng */
+html[data-theme=light] .btn-ghost.ch-next{color:#f3ead8!important;border-color:rgba(214,176,100,.6)!important}
+html[data-theme=light] .eco-t{color:#76591f}
