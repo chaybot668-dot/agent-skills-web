@@ -70,5 +70,6 @@ html[data-theme=light] .eco-row img.on-d{background:#072723;padding:3px}
 @media(max-width:860px){.tri-need{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.tri-need{grid-template-columns:minmax(0,1fr)}.tri-need a{min-height:0}}
 @media(prefers-reduced-motion:reduce){.tri-need a{transition:none}}
-.tri .tri-w .tri-need a{min-height:0;height:auto;aspect-ratio:auto;padding:16px 18px;justify-content:space-between;position:static}
+.tri .tri-w .tri-need a{min-height:0;height:auto;aspect-ratio:auto;padding:16px 18px;justify-content:space-between;position:relative}
+.tri .tri-w .tri-need a::before,.tri .tri-w .tri-need a::after{display:none}
 .tri .tri-w .tri-need{align-self:start;height:auto;min-height:0}
