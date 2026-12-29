@@ -337,7 +337,15 @@
     if (!host || !host.isConnected) return;
     const f = document.activeElement && document.activeElement.id === "spVc" ? document.activeElement : null; const keep = f ? [f.selectionStart, f.selectionEnd] : null;
     host.innerHTML = joinHtml(); runNums(); runReveal(); if (window.WC_SPB) window.WC_SPB.observe(host);
+    showPick();
     if (keep) { const i = host.querySelector("#spVc"); if (i) { i.focus(); try { i.setSelectionRange(keep[0], keep[1]); } catch (e) { } } }
+  }
+  let pick = "", picked = false;   // gói bấm ở trang Supreme: giữ qua bước đăng nhập, đưa thẳng tới thẻ đó
+  try { const q = new URLSearchParams(location.search).get("goi"); if (/^(sp1|sp3|spl)$/.test(q || "")) sessionStorage.setItem("wc_goi", q); pick = sessionStorage.getItem("wc_goi") || ""; } catch (e) { }
+  function showPick() {
+    const card = pick && host.querySelector(`.sp-card[data-id="${pick}"]`); if (!card) return;
+    card.classList.add("is-picked");
+    if (!picked) { picked = true; setTimeout(() => { const c = host.querySelector(".sp-card.is-picked"); if (c) c.scrollIntoView({ behavior: "smooth", block: "center" }); }, 250); }
   }
   function onClick(e) {
     const pb = e.target.closest("[data-pp]"); if (pb) { e.preventDefault(); payPal(pb.dataset.pp); return; }

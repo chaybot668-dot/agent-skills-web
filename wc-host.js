@@ -349,6 +349,7 @@
       b.querySelector(".wc-ptgo").setAttribute("href", st() === "approved" || st() === "pending" ? "partner.html" : "partner.html#apply");
     }
     W.partnerCta = { state: st, text: L, fd: () => FDI };
+    addEventListener("scroll", () => document.documentElement.classList.toggle("wc-scr", scrollY > 600), { passive: true });
     const go = () => load().then(paint);
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
     new MutationObserver(() => paint()).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });

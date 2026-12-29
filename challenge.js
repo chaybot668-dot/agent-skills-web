@@ -213,7 +213,14 @@
       <div class="wl-a"><a class="btn btn-primary" href="${esc(signUrl())}">${esc(T("welGo"))}</a><button type="button" class="wl-l" data-wl="x">${esc(T("welLater"))}</button></div></div>`;
     document.body.appendChild(welEl); requestAnimationFrame(() => requestAnimationFrame(() => welEl && welEl.classList.add("on")));
     const dismiss = () => { if (!welEl) return; ls.set(WELK, String(Date.now())); welEl.classList.remove("on"); const x = welEl; welEl = null; document.removeEventListener("keydown", esck); setTimeout(() => x.remove(), 300); };
-    const esck = e => { if (e.key === "Escape") dismiss(); };
+    const back = document.activeElement, go = welEl.querySelector(".btn-primary"); setTimeout(() => go && go.focus({ preventScroll: true }), 60);
+    const esck = e => {
+      if (e.key === "Escape") { dismiss(); if (back && back.focus) back.focus({ preventScroll: true }); return; }
+      if (e.key !== "Tab" || !welEl) return;
+      const f = welEl.querySelectorAll("a[href],button"), a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === a || !welEl.contains(document.activeElement))) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && (document.activeElement === z || !welEl.contains(document.activeElement))) { e.preventDefault(); a.focus(); }
+    };
     document.addEventListener("keydown", esck);
     welEl.addEventListener("click", e => { if (e.target.closest("[data-wl]") || e.target === welEl || e.target.closest("a")) dismiss(); });
   }

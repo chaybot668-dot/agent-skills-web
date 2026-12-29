@@ -345,7 +345,7 @@ test("khách bấm chọn gói ở trang đăng nhập: gói được lưu để
   try {
     const p = await acPage(b, acDb({ guest: true }), "account.html?plan=m6");
     await p.waitForSelector(".mb-keep");
-    assert.match(await p.locator(".mb-keep").innerText(), /6 tháng/);
+    assert.match(await p.locator(".mb-keep").innerText(), /3 năm · Vàng/);   // mã m6 là gói 3 năm
     await p.locator('.js-google[data-plan="y1"]').click();
     const it = await p.evaluate(() => JSON.parse(localStorage.getItem("wc_intent")));
     assert.equal(it.plan, "y1"); assert.ok(!("price" in it) && !("amount" in it));

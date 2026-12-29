@@ -138,7 +138,7 @@
 
     function render() {
       let h = "";
-      if (!session) { el.innerHTML = `<section class="bk-card bk-center"><p>${esc(t("login"))}</p><a class="bk-b is-gold" href="account.html">${esc(t("loginBtn"))}</a></section>`; return; }
+      if (!session) { el.innerHTML = `<section class="bk-card bk-center"><p>${esc(t("noMember"))}</p><p class="bk-mu">${esc(t("rule"))}</p><p>${esc(t("login"))}</p><a class="bk-b is-gold" href="account.html">${esc(t("loginBtn"))}</a> <a class="bk-b" href="supreme.html">${esc(t("seePlans"))}</a></section>`; return; }
       if (!admin && loaded && me && !(me.quota > 0)) { el.innerHTML = `<section class="bk-card bk-center"><p>${esc(t("noMember"))}</p><a class="bk-b is-gold" href="supreme.html">${esc(t("seePlans"))}</a></section>`; return; }
       if (!admin && loaded && me) h += `<div class="bk-top"><span class="bk-ring" style="--p:${me.quota ? Math.round(100 * num(me.left) / num(me.quota)) : 0}"><b>${num(me.left)}</b><small>/${num(me.quota)}</small></span><div><h2>${esc(t("title"))}</h2><p class="bk-pill">${esc(fill(t("left"), { n: me.left, q: me.quota }))}</p></div></div>${me.left <= 0 ? `<p class="bk-note">${esc(t("noLeft"))}</p>` : ""}`;
       if (admin) h += `<p class="bk-mu bk-hint">${esc(t("aHint"))}</p>`;

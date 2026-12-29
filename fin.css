@@ -17,3 +17,59 @@ body:has(>.fin-page) .section.alt{background:color-mix(in srgb,var(--alt-bg) 72%
 html[data-theme=light] .eco-row img.on-d{background:#072723;padding:3px}
 .eco:hover .eco-row{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.eco-row{animation:none;width:auto;justify-content:center}.eco-row>div{flex-wrap:wrap;justify-content:center;row-gap:12px}.eco-row>div[aria-hidden]{display:none}}
+
+/* Xây móng trước: tòa nhà ba tầng trên nền móng (nền tối ở cả hai giao diện) */
+.section.bd{background:#080706;color:#f4efe4;overflow:hidden;padding-block:clamp(56px,8vw,112px)}
+.bd-w{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);grid-template-areas:"t p" "s p";column-gap:clamp(32px,6vw,88px);align-items:start}
+.bd-t{grid-area:t;align-self:end}
+.bd-e{font:500 .75rem/1.4 "IBM Plex Mono",monospace;letter-spacing:.24em;text-transform:uppercase;color:#d9b56d;margin:0 0 14px}
+.bd-t h2{margin:0 0 18px;color:#fbf7ee;font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.12}
+.bd-g{display:block;color:#e2bd72}
+.bd-t p:last-child{color:#ddd6c8;max-width:52ch;line-height:1.7}
+.bd-s{grid-area:s;list-style:none;margin:36px 0 0;padding:0;position:relative}
+.bd-s::before{content:"";position:absolute;left:6px;top:26px;bottom:26px;width:1px;background:linear-gradient(#f6dc9d,#8a6420)}
+.bd-f{position:relative;padding-left:36px}
+.bd-f::before{content:"";position:absolute;left:0;top:25px;width:13px;height:13px;border-radius:50%;background:#0b0a08;border:2px solid #e2bd72;box-shadow:0 0 14px rgba(226,189,114,.55)}
+.bd-f a{display:block;padding:18px 0 20px;border-bottom:1px solid rgba(214,176,100,.22);color:inherit;text-decoration:none;transition:transform .35s ease,border-color .35s ease}
+.bd-f:last-child a{border-bottom:0}
+.bd-f a:hover,.bd-f a:focus-visible{transform:translateX(6px);border-bottom-color:#e2bd72}
+.bd-f small{display:block;font:500 .72rem/1.4 "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#d9b56d}
+.bd-f b{display:block;font-size:1.5rem;line-height:1.3;margin:6px 0 4px;color:#fff}
+.bd-f b::after{content:" \2192";color:#e2bd72;font-size:1rem}
+.bd-f span{display:block;font-size:.98rem;line-height:1.6;color:#d9d3c6}
+.bd-p{grid-area:p;position:relative;margin:0;align-self:stretch;min-height:640px;border-radius:200px 200px 20px 20px;overflow:hidden;border:1px solid rgba(214,176,100,.34);box-shadow:0 40px 90px -40px rgba(214,160,70,.35)}
+.bd-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bd-u{position:absolute;left:0;right:0;bottom:0;padding:90px clamp(20px,3vw,34px) 28px;background:linear-gradient(transparent,rgba(8,7,6,.86) 45%,#080706)}
+.bd-u b{display:block;color:#eac77e;margin-bottom:6px;font:600 .78rem/1.4 "IBM Plex Mono",monospace;letter-spacing:.2em;text-transform:uppercase}
+.bd-u span{color:#f1ebdd;font-size:.95rem;line-height:1.65}
+@media(max-width:860px){.bd-w{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "p" "s"}.bd-p{min-height:0;aspect-ratio:4/5.4;margin-top:28px;width:100%;max-width:460px;justify-self:center}.bd-s{margin-top:24px}}
+@media(prefers-reduced-motion:reduce){.bd-f a{transition:none}}
+/* Năm bước: bậc thang đi lên trên màn rộng */
+@media(min-width:1000px){
+#methodTl{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:14px;align-items:end;max-width:1160px}
+#methodTl::before,#methodTl::after,#methodTl .mt-node{display:none}
+#methodTl .mt-step{display:block}
+#methodTl .mt-slot{padding:0;transform:translateY(28px)}
+#methodTl .mt-step.on .mt-slot{transform:none}
+#methodTl .mt-card{display:flex;flex-direction:column;min-height:345px;padding:26px 20px;border-top:3px solid #c59a4e}
+#methodTl .mt-step:nth-child(2) .mt-card{min-height:380px}
+#methodTl .mt-step:nth-child(3) .mt-card{min-height:415px}
+#methodTl .mt-step:nth-child(4) .mt-card{min-height:450px}
+#methodTl .mt-step:nth-child(5) .mt-card{min-height:485px;box-shadow:0 0 44px -12px rgba(214,176,100,.5)}
+#methodTl .mt-num{margin-bottom:auto}
+#methodTl .mt-tag{margin-top:22px}
+}
+
+/* Trang chủ: chọn theo nỗi đau */
+.tri-need{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 8px}
+.tri-need a{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:96px;padding:14px 16px;border:1px solid rgba(214,176,100,.3);border-radius:14px;background:#0f0e0b;text-decoration:none;transition:border-color .3s,transform .3s}
+.tri-need a:hover,.tri-need a:focus-visible{border-color:#e2bd72;transform:translateY(-3px)}
+.tri-need span{color:#ded7c9;font-size:.94rem;line-height:1.5}
+.tri-need b{color:#eac77e;font-size:1rem}
+.tri-need b::after{content:" \2192"}
+@media(max-width:860px){.tri-need{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.tri-need{grid-template-columns:minmax(0,1fr)}.tri-need a{min-height:0}}
+@media(prefers-reduced-motion:reduce){.tri-need a{transition:none}}
+.tri .tri-w .tri-need a{min-height:0;height:auto;aspect-ratio:auto;padding:16px 18px;justify-content:space-between;position:relative}
+.tri .tri-w .tri-need a::before,.tri .tri-w .tri-need a::after{display:none}
+.tri .tri-w .tri-need{align-self:start;height:auto;min-height:0}
