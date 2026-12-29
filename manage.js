@@ -961,7 +961,7 @@
   }
   const loadReader = () => (window.WC && WC.pfReader) ? Promise.resolve() : new Promise((res, rej) => {
     if (!document.querySelector('link[href^="pf.css"]')) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "pf.css?v=20261208p"; document.head.appendChild(l); }
-    const sc = document.createElement("script"); sc.src = "pf-reader.js?v=20261208p"; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc);
+    const sc = document.createElement("script"); sc.src = "pf-reader.js?v=20261229i"; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc);
   });
   async function preview(id) {
     const p = products.find(x => x.id === id); if (!p) return;

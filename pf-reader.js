@@ -25,7 +25,7 @@
       start: "Bắt đầu đọc", resume: "Đọc tiếp", fromTop: "Đọc từ đầu", intro: "Lời mở đầu", gets: "Bạn sẽ nhận được", how: "Cách đọc hiệu quả", pre: "Nên đọc trước", preDoc: "Premium Files · Cơ bản",
       map: "Nội dung", nLessons: "bài", part: "Phần", checklist: "Checklist", reset: "Làm lại", zoom: "Phóng to", fit: "Vừa màn hình", toc: "Mục lục", read: "bài đã đọc",
       back: "Khu học viên", close: "Đóng", closeDoc: "Đóng tài liệu", zoomOf: "Phóng to: ", viewer: "Xem biểu đồ", prev: "Biểu đồ trước", next: "Biểu đồ sau",
-      supreme: "Tìm hiểu Supreme", open: "Mở ", thanks: "Cảm ơn bạn đã đồng hành.", thanksP: "Đầu tư là hành trình dài. Hãy bắt đầu bằng hiểu biết, đi tiếp bằng kỷ luật và để thời gian làm phần việc của nó.",
+      supreme: "Tìm hiểu Supreme", open: "Mở ", thanks: "Cảm ơn bạn đã đồng hành.", thanksP: "Đầu tư là hành trình dài. Hãy bắt đầu bằng tri thức, đi tiếp bằng kỷ luật và để thời gian làm phần việc của nó.",
       s1: "Học", s1d: "Đọc thư viện kiến thức", s2: "Kết nối", s2d: "Tham gia cộng đồng", s3: "Hành động", s3d: "Bắt đầu nhỏ, kỷ luật", s4: "Tích lũy", s4d: "Để thời gian làm việc",
       lib: "Thư viện kiến thức miễn phí", conn: "Kết nối với Wistone", lang: "Ngôn ngữ" },
     en: { lv_beginner: "Beginner", lv_intermediate: "Intermediate", lv_advanced: "Advanced", parts: "parts", lessons: "lessons", charts: "real charts", level: "level",
