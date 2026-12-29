@@ -3456,3 +3456,14 @@ body:has(.wc-okxfab):has(.mb-fab:not([hidden])) .wc-ptfab{bottom:calc(182px + en
 /* nút phụ trên khung tối của thử thách đọc, giao diện sáng */
 html[data-theme=light] .btn-ghost.ch-next{color:#f3ead8!important;border-color:rgba(214,176,100,.6)!important}
 html[data-theme=light] .eco-t{color:#76591f}
+
+.sp-card.is-picked{outline:2px solid #f6d98a;outline-offset:4px}
+
+/* Sửa 29/12: chữ mờ ở giao diện sáng, nút nổi che nội dung, vùng bấm nhỏ */
+html[data-theme=light] .sp-ack,html[data-theme=light] .sp-login{color:#2a2218}
+html[data-theme=light] .sp-ack a,html[data-theme=light] .sp-login a{color:#6b4a12}
+html[data-theme=light] .jn{--pg:#80613b;--pg2:#80613b}
+html[data-theme=light] .risk-link a{color:#5c5344}
+html.wc-scr .wc-ptfab:not(:hover):not(:focus-within) .wc-ptt,html.wc-scr .wc-okxfab:not(:hover):not(:focus-visible) .wc-okxt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html.wc-scr .wc-ptfab:not(:hover):not(:focus-within) .wc-ptgo,html.wc-scr .wc-okxfab:not(:hover):not(:focus-visible){padding:0 5px;gap:0}
+@media(max-width:767px){.wc-ptx{width:32px;height:32px}}

@@ -470,3 +470,9 @@ html[data-theme="light"] .lp .spb-tbl td.is-spl.is-new{box-shadow:inset 3px 0 0 
 @media(max-width:760px){html[data-theme="light"] .lp .spb-tbl td.is-spl::before{color:#E8D9AE}}
 html[data-theme="light"] .lp .lp-vs td:last-child:not([colspan]),html[data-theme="light"] .lp .lp-vs th:last-child{background:linear-gradient(180deg,#0b2a21,#06150f);color:#EAF8F1;border-color:rgba(61,220,154,.22);font-weight:700}
 html[data-theme="light"] .lp .lp-vs thead th:last-child{background:linear-gradient(180deg,#0e3a2d,#06150f);color:#6fe0b0;box-shadow:inset 0 3px 0 #3ddc9a}
+
+/* Sửa 29/12: nhãn đầu trang bị ép thành cột dọc, giá rớt chữ "đ", bảng so sánh bị cắt trên điện thoại */
+ul.lp-chips{display:flex;flex-wrap:wrap}
+.lp-plan .lp-price b{white-space:nowrap;font-size:clamp(1.8rem,2.7vw,2.6rem)}
+@media(max-width:600px){.lp-vs{min-width:0;table-layout:fixed}.lp-vs th,.lp-vs td{padding:10px 6px;font-size:.78rem;overflow-wrap:break-word}.lp-vs thead th{letter-spacing:.02em;font-size:.68rem}.lp-vs tbody th{width:auto}}
+ul.lp-chips li span{display:inline;border:0;padding:0;border-radius:0;font:inherit;text-align:left}

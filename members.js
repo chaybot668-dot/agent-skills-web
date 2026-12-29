@@ -474,8 +474,8 @@
   function privBox() {   // hộp đặc quyền trong thẻ Diamond
     const n = diaCount(), note = session ? (n > 0 ? fill(t("diaN"), { n }) : t("diaNone")) : "";
     const L = lang() === "vi"
-      ? ["Mở tài liệu cấp cao chỉ dành cho Kim cương", "Gồm cả mọi tài liệu cấp Vàng", "Nhận diện nổi bật nhất: viền ngũ sắc chuyển động trên tài khoản và menu", "Giá mỗi tháng thấp nhất, khóa trong 12 tháng"]
-      : ["Open advanced documents reserved for Diamond", "Every Gold-level document included", "The most prominent identity: animated iridescent border on your account and menu", "Lowest price per month, locked for 12 months"];
+      ? ["Mở tài liệu cấp cao chỉ dành cho Kim cương", "Gồm cả mọi tài liệu cấp Vàng", "Nhận diện nổi bật nhất: viền ngũ sắc chuyển động trên tài khoản và menu"]
+      : ["Open advanced documents reserved for Diamond", "Every Gold-level document included", "The most prominent identity: animated iridescent border on your account and menu"];
     return `<div class="mb-privs"><p class="mb-privs-t">${gem("y1", 16)}<b>${esc(t("privT"))}</b></p><ul>${L.map(x => `<li>${esc(x)}</li>`).join("")}</ul>${note ? `<p class="mb-privs-n">${esc(note)}</p>` : ""}</div>`;
   }
   function privTable(plans, price) {   // bảng "mỗi hạng mở ra điều gì"
@@ -640,7 +640,8 @@
         <p class="lead">${esc(t("lead"))}</p>
         <div class="mb-cta"><button type="button" class="btn btn-primary btn-lg js-google">${GSVG} ${esc(t("google"))}</button><a class="btn btn-ghost btn-lg" href="library.html">${esc(t("toLib"))}</a></div>
         <p class="mb-fine">${esc(t("free"))}</p>
-        ${(() => { const it = readIntent(); return it && PLAN_IDS.includes(it.plan) ? `<p class="mb-keep" role="status">${esc(fill(t("coKeep"), { p: t("pn" + ({ m3: 3, m6: 6, y1: 12 })[it.plan]) + " · " + rkName(it.plan) }))}</p>` : ""; })()}
+        ${location.hash === "#okx" ? `<p class="mb-keep" role="status">${esc(lang() === "vi" ? "Đăng nhập xong, bạn xác minh tài khoản OKX ngay tại trang này." : "Sign in, then verify your OKX account on this page.")}</p>` : ""}
+        ${(() => { const it = readIntent(); return it && PLAN_IDS.includes(it.plan) ? `<p class="mb-keep" role="status">${esc(fill(t("coKeep"), { p: t(({ m3: "pn6", m6: "pn36", y1: "pnL" })[it.plan]) + " · " + rkName(it.plan) }))}</p>` : ""; })()}
         ${err ? `<p class="mb-err" role="alert">${esc(err)}</p>` : ""}
       </section>
       <section class="mb-sec"><h2 class="mb-h2">${esc(t("benT"))}</h2><ul class="mb-bens">${ben}</ul></section>
@@ -1212,6 +1213,7 @@
   }
   async function load() {
     err = "";
+    try { const g = await sb.auth.getSession(); if (!(g.data && g.data.session)) { session = null; state = "ready"; paint(); } } catch (e) { }   // khách: vẽ ngay, giá cập nhật sau
     try {   // giá và khuyến mãi lấy từ bảng public.offer (cùng nguồn với máy chủ); thiếu bảng thì dùng mặc định trong tệp
       const o = await sb.from("offer").select("*").eq("id", 1).maybeSingle();
       if (o && o.data) applyOffer(o.data);
