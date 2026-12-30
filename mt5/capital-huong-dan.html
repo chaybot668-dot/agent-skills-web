@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://qgmobyxanpfoclgpfwvm.supabase.co https://cloudflareinsights.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title data-vi="Hướng dẫn cài đặt Wistone Capital" data-en="Wistone Capital install guide">Hướng dẫn cài đặt Wistone Capital</title>
+<link rel="icon" type="image/png" href="../img/favicon-64.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="mt5.css?v=2">
+<script src="mt5.js?v=2" defer></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="../index.html"><img src="../img/logo-96.webp" alt="" width="20" height="32"> WISTONE CAPITAL</a>
+<nav><a href="./"><span class="vi" lang="vi">Tổng quan</span><span class="en" lang="en">Overview</span></a><a href="capital.html">Capital</a><a href="gold.html">Gold</a><a href="./#dang-ky"><span class="vi" lang="vi">Đăng ký mua</span><span class="en" lang="en">Register</span></a></nav><button type="button" id="lg" aria-label="Language">EN</button></header>
+<p class="risk"><span class="vi" lang="vi"><b>Cảnh báo rủi ro:</b> giao dịch có thể làm bạn mất tiền. Số trên trang này là mô phỏng trên dữ liệu quá khứ, không phải tài khoản thật. Kết quả quá khứ không bảo đảm tương lai.</span><span class="en" lang="en"><b>Risk warning:</b> trading can lose money. Figures on this site are a backtest on historical data, not a live account. Past results do not guarantee future results.</span></p>
+<main>
+<article class="doc vi" lang="vi"><h1>Hướng dẫn cài đặt Wistone Capital</h1><h2>Trước khi cài</h2>
+<ul>
+<li>MetaTrader 5 trên máy tính Windows.</li>
+<li>Tài khoản MT5 đơn vị <b>USD</b>, kiểu <b>hedging</b>: tài khoản thi quỹ, tài khoản quỹ hoặc tài khoản cá nhân (tiền thật).</li>
+<li>Mã kích hoạt do admin Wistone Capital cấp theo số tài khoản MT5 của bạn.</li>
+<li>Mỗi tài khoản chỉ chạy một hệ thống. Không đặt lệnh tay, không chạy bot khác trên tài khoản đó.</li>
+</ul>
+<h2>Cài đặt</h2>
+<p><b>Bước 1. Chép tệp</b></p>
+<p>Trong MT5 chọn "File", "Open Data Folder". Mở thư mục <code>MQL5\Experts</code>, chép <code>WistoneCapital.ex5</code> vào. Trong bảng "Navigator", chuột phải "Expert Advisors", chọn "Refresh".</p>
+<p><b>Bước 2. Cho phép kết nối máy chủ cấp phép</b></p>
+<p>Chọn "Tools", "Options", thẻ "Expert Advisors":</p>
+<ul>
+<li>Tích "Allow algorithmic trading".</li>
+<li>Tích "Allow WebRequest for listed URL", thêm đúng địa chỉ: <code>https://license.wistonecapital.com</code></li>
+<li>Bấm "OK".</li>
+</ul>
+<p><b>Bước 3. Gắn vào biểu đồ</b></p>
+<p>Mở biểu đồ Nasdaq, khung thời gian nào cũng được: M1, M5, M15... Hệ thống tự đọc dữ liệu, đổi khung không ảnh hưởng (Exness: <code>USTEC</code>, The5ers: <code>NAS100</code>). Kéo "WistoneCapital" từ Navigator thả vào biểu đồ. Ở thẻ "Common" tích "Allow Algo Trading".</p>
+<p><b>Bước 4. Điền thẻ "Inputs"</b></p>
+<div class="tw"><table class="guide"><thead><tr><th>Ô</th><th>Chọn gì</th></tr></thead><tbody><tr><td>"Quỹ"</td><td>The5ers High Stakes, The5ers Winter, FTMO 2-Step, FTMO 1-Step, Crypto Fund Trader 2-Phase</td></tr><tr><td>"Tài khoản quỹ"</td><td>Đúng cỡ tài khoản: 100.000, 50.000, hoặc "Cỡ khác" rồi nhập số</td></tr><tr><td>"Phương án"</td><td>Bền vững, Cân bằng, hoặc Tăng trưởng</td></tr><tr><td>"Giai đoạn"</td><td>Thi vòng 1, Thi vòng 2, hoặc Cầm tài khoản quỹ</td></tr><tr><td>"Mã kích hoạt"</td><td>Dán mã admin cấp</td></tr><tr><td>"Tên mã Nasdaq ở sàn này"</td><td>Exness: USTEC. The5ers: NAS100. Phải trùng mã trên biểu đồ</td></tr><tr><td>"Đồng hồ của máy chủ"</td><td>The5ers, FTMO: New York + 7. Exness: Lệch UTC cố định, giờ lệch 0</td></tr><tr><td>"Đạt mức lời này thì dừng"</td><td>0 là không dùng. Gợi ý từ 2 (%) một tháng trở lên</td></tr><tr><td>"Đơn vị", "Tính theo"</td><td>% vốn hoặc USD; theo tháng, tuần, ngày, hoặc tổng</td></tr><tr><td>"Đạt thì đóng luôn lệnh đang mở"</td><td>false: lệnh đang mở chạy tiếp. true: đóng ngay</td></tr></tbody></table></div>
+<p>Bấm "OK", rồi bấm nút "Algo Trading" trên thanh công cụ cho chuyển màu xanh.</p>
+<p><b>Bước 5. Kiểm bảng trên biểu đồ</b></p>
+<p>Đúng khi thấy "HỆ THỐNG ĐANG CHẠY" và dòng "Giấy phép: ...".</p>
+<h2>Giờ hệ thống chạy (giờ Việt Nam)</h2>
+<div class="tw"><table class="guide"><thead><tr><th>Mùa ở Mỹ</th><th>Phiên</th><th>Chỉ mở lệnh mới</th></tr></thead><tbody><tr><td>Mùa đông (đầu tháng 11 đến giữa tháng 3)</td><td>21:30 đến 04:00</td><td>22:00 đến 03:30</td></tr><tr><td>Mùa hè (giữa tháng 3 đến đầu tháng 11)</td><td>20:30 đến 03:00</td><td>21:00 đến 02:30</td></tr></tbody></table></div>
+<p>Nghỉ thứ Bảy, Chủ nhật và ngày lễ Mỹ. Không giữ lệnh qua đêm. Trong giờ chạy: máy bật, tắt chế độ ngủ, MT5 mở, có mạng.</p>
+<h2>Bảng trên biểu đồ cho biết gì</h2>
+<ul>
+<li>Trạng thái: đang chạy, đã tắt, chưa chạy, mất kết nối.</li>
+<li>"Lệnh do hệ thống đánh": lời lỗ hôm nay, tuần này, tháng này, tổng cộng và lệnh đang mở. Chỉ tính lệnh do hệ thống mở.</li>
+<li>"Không phải của hệ thống": lệnh đánh tay hoặc của chương trình khác, kể cả lệnh đánh trước khi cài. Phần này không tính vào kết quả của hệ thống.</li>
+<li>Khi thi: số dư cần đạt, còn bao nhiêu nữa tới mục tiêu.</li>
+<li>Khi cầm quỹ: lời cần thêm, số ngày tới kỳ rút, đã đủ điều kiện rút chưa (tính theo gói Winter của The5ers; trước khi rút hãy đối chiếu với trang của quỹ).</li>
+<li>Mức còn được lỗ hôm nay và mức còn lại trước khi mất tài khoản.</li>
+</ul>
+<h2>Bật, tắt</h2>
+<ul>
+<li>Nút "TẮT HỆ THỐNG": không mở lệnh mới. Lệnh đang mở vẫn được quản lý tới khi đóng.</li>
+<li>Nút "BẬT HỆ THỐNG": chạy lại.</li>
+<li>Nút "Algo Trading" của MT5 phải màu xanh thì hệ thống mới giao dịch.</li>
+</ul>
+<h2>Gặp sự cố</h2>
+<div class="tw"><table class="guide"><thead><tr><th>Thấy gì</th><th>Làm gì</th></tr></thead><tbody><tr><td>"HỆ THỐNG CHƯA ĐƯỢC KÍCH HOẠT"</td><td>Đã mua: liên hệ admin Wistone Capital. Chưa mua: đăng ký gói trên wistonecapital.com</td></tr><tr><td>"Chưa nhập mã kích hoạt"</td><td>Nhấn F7, thẻ "Inputs", dán mã</td></tr><tr><td>"Cho phép WebRequest"</td><td>Làm lại Bước 2</td></tr><tr><td>"HỆ THỐNG CHƯA CHẠY"</td><td>Bấm nút "Algo Trading" hoặc tích "Allow Algo Trading" (F7, thẻ Common)</td></tr><tr><td>Gắn vào rồi không hiện gì</td><td>Mở thẻ "Experts" đọc dòng báo lỗi. Thường do sai tên mã, sai cỡ tài khoản, hoặc tài khoản không phải USD</td></tr></tbody></table></div>
+<h2>Lưu ý quan trọng</h2>
+<ul>
+<li>Giao dịch có thể mất tiền. Kết quả quá khứ không bảo đảm tương lai.</li>
+<li>Bạn tự kiểm luật của quỹ trước khi dùng. The5ers, điều khoản 10.1.7, hạn chế bot của bên thứ ba khi người khác mở cùng lệnh và bạn không có mã nguồn. Vi phạm có thể mất tài khoản.</li>
+<li>Cấm bẻ khóa, dịch ngược, vượt rào cản, sao chép hoặc chia sẻ hệ thống. Số tài khoản, tên sàn và mã kích hoạt được gửi về admin. Vi phạm sẽ bị chấm dứt quyền dùng và khóa.</li>
+</ul></article><article class="doc en" lang="en"><h1>Wistone Capital install guide</h1><h2>Before you start</h2>
+<ul>
+<li>MetaTrader 5 on a Windows PC.</li>
+<li>An MT5 account in <b>USD</b>, <b>hedging</b> type: prop evaluation, funded or personal live account.</li>
+<li>An activation code issued by the Wistone Capital admin for your MT5 account number.</li>
+<li>One system per account. Do not place manual trades or run other robots on that account.</li>
+</ul>
+<h2>Installation</h2>
+<p><b>Step 1. Copy the file</b></p>
+<p>In MT5 choose "File", "Open Data Folder". Open <code>MQL5\Experts</code> and copy <code>WistoneCapital_EN.ex5</code> into it. In the "Navigator" panel, right-click "Expert Advisors" and choose "Refresh".</p>
+<p><b>Step 2. Allow the license server</b></p>
+<p>Choose "Tools", "Options", "Expert Advisors" tab:</p>
+<ul>
+<li>Tick "Allow algorithmic trading".</li>
+<li>Tick "Allow WebRequest for listed URL" and add exactly: <code>https://license.wistonecapital.com</code></li>
+<li>Click "OK".</li>
+</ul>
+<p><b>Step 3. Attach to a chart</b></p>
+<p>Open a Nasdaq chart on any timeframe: M1, M5, M15... The system reads its own data, so the chart timeframe does not matter (Exness: <code>USTEC</code>, The5ers: <code>NAS100</code>). Drag "WistoneCapital_EN" from the Navigator onto the chart. On the "Common" tab tick "Allow Algo Trading".</p>
+<p><b>Step 4. Fill in the "Inputs" tab</b></p>
+<div class="tw"><table class="guide"><thead><tr><th>Input</th><th>What to choose</th></tr></thead><tbody><tr><td>"Prop firm"</td><td>The5ers High Stakes, The5ers Winter, FTMO 2-Step, FTMO 1-Step, Crypto Fund Trader 2-Phase</td></tr><tr><td>"Fund account"</td><td>Your account size: 100,000, 50,000, or "Other size" and enter it</td></tr><tr><td>"Plan"</td><td>Steady, Balanced, or Growth</td></tr><tr><td>"Stage"</td><td>Evaluation step 1, Evaluation step 2, or Funded account</td></tr><tr><td>"Activation code"</td><td>Paste the code from the admin</td></tr><tr><td>"Nasdaq symbol"</td><td>Exness: USTEC. The5ers: NAS100. Must match the chart symbol</td></tr><tr><td>"Broker server clock"</td><td>The5ers, FTMO: New York + 7. Exness: Fixed UTC offset, offset 0</td></tr><tr><td>"Stop at this profit"</td><td>0 is off. We suggest 2 (%) a month or more</td></tr><tr><td>"Unit", "Period"</td><td>% or USD; per month, week, day, or total</td></tr><tr><td>"Also close open trades when reached"</td><td>false: open trades keep running. true: close at once</td></tr></tbody></table></div>
+<p>Click "OK", then click the "Algo Trading" button on the toolbar so it turns green.</p>
+<p><b>Step 5. Check the panel</b></p>
+<p>You should see "SYSTEM IS RUNNING" and a "License: ..." line.</p>
+<h2>Trading hours (New York time)</h2>
+<ul>
+<li>Session: 09:30 to 16:00.</li>
+<li>New trades only from 10:00 to 15:30.</li>
+<li>No trading on weekends or US holidays. No overnight positions.</li>
+</ul>
+<p>Keep the PC on, sleep mode off, MT5 open and online during the session.</p>
+<h2>What the panel shows</h2>
+<ul>
+<li>Status: running, off, not running, or disconnected.</li>
+<li>"Trades by the system": profit and loss today, this week, this month and all time, plus its open trade. Only trades the system opened.</li>
+<li>"Not by the system": manual trades or other programs, including trades made before installation. They do not count as the system's results.</li>
+<li>During evaluation: the balance needed and how much is left to the target.</li>
+<li>When funded: profit still needed, days to the payout date and whether you are eligible (based on The5ers Winter plan; check the fund's website before requesting).</li>
+<li>How much you can still lose today and before the account is lost.</li>
+</ul>
+<h2>Turning it on and off</h2>
+<ul>
+<li>"TURN OFF": no new trades. An open trade is still managed until it closes.</li>
+<li>"TURN ON": resume.</li>
+<li>The MT5 "Algo Trading" button must also be green.</li>
+</ul>
+<h2>Troubleshooting</h2>
+<div class="tw"><table class="guide"><thead><tr><th>You see</th><th>What to do</th></tr></thead><tbody><tr><td>"SYSTEM NOT ACTIVATED"</td><td>Purchased: contact the Wistone Capital admin. Not yet: register a plan at wistonecapital.com</td></tr><tr><td>"No activation code"</td><td>Press F7, "Inputs" tab, paste the code</td></tr><tr><td>"Allow WebRequest"</td><td>Repeat Step 2</td></tr><tr><td>"SYSTEM NOT RUNNING"</td><td>Click "Algo Trading", or tick "Allow Algo Trading" (F7, Common tab)</td></tr><tr><td>Nothing appears on the chart</td><td>Read the message in the "Experts" tab. Usually a wrong symbol, wrong account size, or a non-USD account</td></tr></tbody></table></div>
+<h2>Important notice</h2>
+<ul>
+<li>Trading can lose money. Past results do not guarantee future results.</li>
+<li>Check your prop firm's rules yourself before use. The5ers rule 10.1.7 restricts third-party robots when other people open the same trades and you do not have the source code. A breach can cost you the account.</li>
+<li>Cracking, reverse engineering, bypassing protection, copying or sharing this system is prohibited. Your account number, broker and activation code are sent to the admin. Violations end your license and lock the system.</li>
+</ul></article>
+</main>
+<footer><p><span class="vi" lang="vi"><b>Cảnh báo rủi ro:</b> giao dịch có thể làm bạn mất tiền. Số trên trang này là mô phỏng trên dữ liệu quá khứ, không phải tài khoản thật. Kết quả quá khứ không bảo đảm tương lai.</span><span class="en" lang="en"><b>Risk warning:</b> trading can lose money. Figures on this site are a backtest on historical data, not a live account. Past results do not guarantee future results.</span></p><p>© 2026 wistonecapital.com · <a href="../privacy.html"><span class="vi" lang="vi">Quyền riêng tư</span><span class="en" lang="en">Privacy</span></a></p></footer>
+</body>
+</html>

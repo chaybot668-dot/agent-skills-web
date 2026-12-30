@@ -4,6 +4,7 @@
   "use strict";
   const el = (tag, attrs, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs || {})) { if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else if (v != null && v !== false) e.setAttribute(k, v === true ? "" : v); } e.append(...kids.flat(Infinity).filter(x => x != null && x !== false)); return e; };
   const when = s => new Date(s).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" });
+  const PNAME = r => r.product === "gold" ? "Wistone Gold" : "Wistone Capital";
   const WHY = { waiting: "Bạn đang có một yêu cầu chờ admin xử lý.", busy: "Bạn gửi quá nhiều lần hôm nay. Vui lòng thử lại sau.", invalid: "Thông tin chưa đúng. Kiểm tra lại rồi gửi.", no_access: "Tài khoản chưa có gói Quant Trading.", login: "Vui lòng đăng nhập lại." };
   const chat = (list, meAdmin) => el("div", { class: "qk-chat" }, list.length ? list.map(m => el("p", { class: "qk-msg" + (m.admin === meAdmin ? " is-me" : "") }, el("b", {}, m.admin ? "Admin" : "Khách"), " " + when(m.at), el("span", {}, m.body))) : el("p", { class: "qk-soft" }, "Chưa có tin nhắn."));
   const box = (title, ...kids) => el("section", { class: "mb-box qk-box" }, el("h2", { class: "mb-h2" }, title), ...kids);
@@ -141,23 +142,31 @@
     try { me = await call(sb, "qt_my"); } catch (e) { root.replaceChildren(box("Khu Quant Trading", el("p", {}, "Khu này đang được mở. Vui lòng quay lại sau."))); return; }
     const reqs = el("div"), msgs = el("div");
     const paint = () => {
-      reqs.replaceChildren(...me.requests.map(r => el("div", { class: "qk-req is-" + r.status }, el("p", {}, el("b", {}, r.status === "done" ? "Mã kích hoạt của bạn" : r.status === "rejected" ? "Yêu cầu chưa được chấp nhận" : "Đang chờ admin cấp mã"), " · MT5 " + r.login + " · " + when(r.at)),
+      reqs.replaceChildren(...me.requests.map(r => el("div", { class: "qk-req is-" + r.status }, el("p", {}, el("b", {}, r.status === "done" ? "Mã kích hoạt của bạn" : r.status === "rejected" ? "Yêu cầu chưa được chấp nhận" : "Đang chờ admin cấp mã"), " · " + PNAME(r) + " · MT5 " + r.login + " · " + when(r.at)),
         r.code ? el("p", {}, el("code", { class: "qk-code" }, r.code), el("button", { type: "button", class: "btn btn-sm btn-ghost", onclick: ev => { navigator.clipboard.writeText(r.code); ev.target.textContent = "Đã chép"; } }, "Chép mã")) : null, r.note ? el("p", { class: "qk-soft" }, r.note) : null)));
       msgs.replaceChildren(chat(me.messages, false));
     };
     const reload = async () => { me = await call(sb, "qt_my"); paint(); };
     const contact = box("Nhắn tin với admin", msgs, form("Gửi tin nhắn", el("textarea", { name: "body", rows: "3", maxlength: "1000", required: true, "aria-label": "Nội dung tin nhắn", placeholder: "Nhập nội dung cần hỗ trợ" }), async f => { await call(sb, "qt_send", { p_body: f.body.value }); f.reset(); await reload(); return "Đã gửi. Admin sẽ trả lời ngay tại đây."; }));
-    const head = el("header", { class: "qk-head" }, el("h1", {}, "Khu Quant Trading"), el("p", { class: "qk-soft" }, me.ok ? "Gói của bạn: " + (me.plan || "Quản trị") : "Tài khoản này chưa có gói Quant Trading."));
+    const head = el("header", { class: "qk-head" }, el("h1", {}, "Khu Quant Trading"), el("p", { class: "qk-soft" }, me.ok ? "Gói của bạn: " + ([me.plan && "Capital " + me.plan, me.gold && "Gold " + me.gold].filter(Boolean).join(" · ") || "Quản trị") : "Tài khoản này chưa có gói Quant Trading."));
     if (!me.ok) { root.replaceChildren(head, box("Chưa có gói", el("p", {}, "Hướng dẫn, tệp cài đặt và kích hoạt dành cho khách đã mua hoặc thành viên Supreme còn hạn."), el("a", { class: "btn btn-primary", href: "quant-trading.html#goi" }, "Xem gói Quant Trading")), contact); }
     else {
       const listBox = el("div"), note = el("p", { class: "qk-note", role: "status" });
-      root.replaceChildren(guide(me.plan || "Quản trị",
+      // Chỉ có Gold thì không hiện hướng dẫn Capital. Chưa chạy SQL v76 thì me.gold không có: giữ như cũ.
+      const capital = me.plan || !me.gold;
+      const act = !capital ? null : guide(me.plan || "Quản trị",
         el("div", { class: "qk-act" }, el("h3", {}, "Tải về"), listBox, note, el("p", { class: "qk-soft" }, "Tệp chỉ dành cho bạn. Không sao chép, chuyển giao hay dịch ngược; vi phạm sẽ bị khóa mã.")),
         el("div", { class: "qk-act" }, el("h3", {}, "Yêu cầu cấp mã"), el("p", {}, "Nhập số tài khoản MT5 demo rồi bấm nút. Admin cấp mã thủ công, mã sẽ hiện ngay tại đây."), el("p", {}, el("b", {}, "Admin chỉ duyệt mã cho nhà giao dịch cá nhân. "), "Tài khoản quỹ chỉ được duyệt khi đã mua gói quỹ. Gói cá nhân nhận tệp chạy (.ex5), không nhận mã nguồn; mã nguồn của gói quỹ do admin giao riêng."), reqs,
-          form("Yêu cầu admin cấp mã", [el("input", { name: "login", inputmode: "numeric", pattern: "[0-9]{3,15}", required: true, placeholder: "Số tài khoản MT5", "aria-label": "Số tài khoản MT5" }), el("input", { name: "broker", maxlength: "64", placeholder: "Tên sàn hoặc máy chủ", "aria-label": "Tên sàn hoặc máy chủ" }), el("label", { class: "qk-soft" }, el("input", { type: "checkbox", name: "own", required: true }), " Đây là tài khoản cá nhân của tôi, hoặc tôi đã mua gói quỹ cho tài khoản này.")], async f => { await call(sb, "qt_activate", { p_login: f.login.value.trim(), p_broker: f.broker.value }); f.reset(); await reload(); return "Đã gửi yêu cầu cho admin."; }))),
-        contact);
-      try { const fs = await files(sb); listBox.replaceChildren(...(fs.length ? fs.map(f => el("button", { type: "button", class: "btn btn-ghost qk-file", onclick: () => download(sb, f.name, note) }, "Tải " + f.name)) : [el("p", { class: "qk-soft" }, "Admin chưa đăng tệp. Nhắn admin ở mục bên dưới để nhận.")])); }
-      catch (e) { note.textContent = "Chưa đọc được danh sách tệp."; }
+          form("Yêu cầu admin cấp mã", [el("input", { name: "login", inputmode: "numeric", pattern: "[0-9]{3,15}", required: true, placeholder: "Số tài khoản MT5", "aria-label": "Số tài khoản MT5" }), el("input", { name: "broker", maxlength: "64", placeholder: "Tên sàn hoặc máy chủ", "aria-label": "Tên sàn hoặc máy chủ" }), el("label", { class: "qk-soft" }, el("input", { type: "checkbox", name: "own", required: true }), " Đây là tài khoản cá nhân của tôi, hoặc tôi đã mua gói quỹ cho tài khoản này.")], async f => { await call(sb, "qt_activate", { p_login: f.login.value.trim(), p_broker: f.broker.value }); f.reset(); await reload(); return "Đã gửi yêu cầu cho admin."; })));
+      const goldList = el("div"), goldNote = el("p", { class: "qk-note", role: "status" });
+      const gold = !me.gold ? null : box("Wistone Gold · vàng XAUUSD", el("p", {}, "Gói của bạn: " + me.gold + ". ", el("a", { href: "mt5/gold-huong-dan.html" }, "Mở hướng dẫn cài đặt Gold →")),
+        el("h3", {}, "Tải về"), goldList, goldNote, el("h3", {}, "Yêu cầu cấp mã Gold"), el("p", { class: "qk-soft" }, "Admin cấp mã thủ công cho tài khoản giao dịch cá nhân. Mã hiện ngay tại đây."), capital ? null : reqs,
+        form("Yêu cầu mã Gold", [el("input", { name: "login", inputmode: "numeric", pattern: "[0-9]{3,15}", required: true, placeholder: "Số tài khoản MT5", "aria-label": "Số tài khoản MT5" }), el("input", { name: "broker", maxlength: "64", placeholder: "Tên sàn hoặc máy chủ", "aria-label": "Tên sàn hoặc máy chủ" }), el("label", { class: "qk-soft" }, el("input", { type: "checkbox", name: "own", required: true }), " Đây là tài khoản cá nhân của tôi.")], async f => { await call(sb, "qt_activate", { p_login: f.login.value.trim(), p_broker: f.broker.value, p_product: "gold" }); f.reset(); await reload(); return "Đã gửi yêu cầu cho admin."; }));
+      root.replaceChildren(...[act || head, gold, contact].filter(Boolean));
+      try { const fs = await files(sb);
+        const show = (target, list, n) => target.replaceChildren(...(list.length ? list.map(f => el("button", { type: "button", class: "btn btn-ghost qk-file", onclick: () => download(sb, f.name, n) }, "Tải " + f.name)) : [el("p", { class: "qk-soft" }, "Admin chưa đăng tệp. Nhắn admin ở mục bên dưới để nhận.")]));
+        show(listBox, fs.filter(f => !/gold/i.test(f.name)), note); show(goldList, fs.filter(f => /gold/i.test(f.name)), goldNote); }
+      catch (e) { note.textContent = goldNote.textContent = "Chưa đọc được danh sách tệp."; }
     }
     paint();
     setInterval(() => { if (!document.hidden && root.isConnected) reload().catch(() => { }); }, 30000);
@@ -174,20 +183,20 @@
       const r = await sb.storage.from("qt-files").upload(file.name.replace(/[^A-Za-z0-9._-]+/g, "-"), file, { upsert: true }); if (r.error) return "Chưa đăng được: " + r.error.message;
       again(); });
     root.replaceChildren(
-      box("Tệp khách được tải", el("p", { class: "qk-soft" }, "Chỉ đăng bản bán có khóa (WistoneCapital.ex5)."), ...fs.map(x => el("p", {}, x.name + " ", el("button", { type: "button", class: "btn btn-sm btn-ghost", onclick: async () => { if (!confirm("Xóa tệp " + x.name + "?")) return; const r = await sb.storage.from("qt-files").remove([x.name]); if (r.error) note.textContent = r.error.message; else again(); } }, "Xóa"))), upload, note),
+      box("Tệp khách được tải", el("p", { class: "qk-soft" }, "Chỉ đăng bản bán có khóa (WistoneCapital.ex5, WistoneGold.ex5). Chạy SQL v76 TRƯỚC khi đăng tệp Gold."), ...fs.map(x => el("p", {}, x.name + " ", el("button", { type: "button", class: "btn btn-sm btn-ghost", onclick: async () => { if (!confirm("Xóa tệp " + x.name + "?")) return; const r = await sb.storage.from("qt-files").remove([x.name]); if (r.error) note.textContent = r.error.message; else again(); } }, "Xóa"))), upload, note),
       el("p", {}, el("a", { class: "btn btn-ghost", href: "https://license.wistonecapital.com/", target: "_blank", rel: "noopener" }, "Mở trang tạo mã"), " ", el("button", { type: "button", class: "btn btn-ghost", onclick: again }, "Làm mới")),
-      ...(rows.length ? rows.map(u => box((u.name || u.email) + (u.plan ? " · gói " + u.plan : " · chưa mua"),
+      ...(rows.length ? rows.map(u => box((u.name || u.email) + (u.plan ? " · Capital " + u.plan : "") + (u.gold ? " · Gold " + u.gold : "") + (u.plan || u.gold ? "" : " · chưa mua"),
         el("p", { class: "qk-soft" }, u.email + (u.zalo ? " · Zalo " + u.zalo : "")),
-        u.plan ? null : form("Cấp quyền cho khách này", el("select", { name: "g", "aria-label": "Gói cấp quyền" }, el("option", { value: "quant-1y:365" }, "Quant Trading · 1 năm"), el("option", { value: "quant-3y:1095" }, "Quant Trading · 3 năm"), el("option", { value: "quant-life:" }, "Quant Trading · Trọn đời")), async f => {
+        u.plan && u.gold ? null : form("Cấp quyền cho khách này", el("select", { name: "g", "aria-label": "Gói cấp quyền" }, el("option", { value: "quant-1y:365" }, "Quant Trading · 1 năm"), el("option", { value: "quant-3y:1095" }, "Quant Trading · 3 năm"), el("option", { value: "quant-life:" }, "Quant Trading · Trọn đời"), el("option", { value: "gold-1y:365" }, "Wistone Gold · 1 năm"), el("option", { value: "gold-3y:1095" }, "Wistone Gold · 3 năm"), el("option", { value: "gold-life:" }, "Wistone Gold · Trọn đời")), async f => {
           const [prod, days] = f.g.value.split(":");
           if (!confirm("Cấp " + f.g.selectedOptions[0].text + " cho " + u.email + " (không thu tiền)?")) return "";
           const r = await sb.rpc("admin_grant_access", { p_email: u.email, p_product: prod, p_days: days ? Number(days) : null }); if (r.error) return "Chưa cấp được: " + r.error.message;
           again(); }),
         ...u.requests.map(r => r.status === "waiting"
-          ? el("div", { class: "qk-req is-waiting" }, el("p", {}, "Chờ mã: MT5 " + r.login + " · " + r.broker + " · " + when(r.at)),
+          ? el("div", { class: "qk-req is-waiting" }, el("p", {}, "Chờ mã " + PNAME(r) + ": MT5 " + r.login + " · " + r.broker + " · " + when(r.at)),
               el("p", { class: "qk-soft" }, "Chỉ duyệt tài khoản cá nhân. Tài khoản quỹ: chỉ duyệt khi khách đã trả đủ giá gói quỹ trọn đời (222.000.000đ)."),
               form("Gửi cho khách", [el("input", { name: "code", maxlength: "32", placeholder: "Dán mã kích hoạt", "aria-label": "Mã kích hoạt" }), el("input", { name: "note", maxlength: "500", placeholder: "Ghi chú (bắt buộc nếu từ chối)", "aria-label": "Ghi chú" })], async f => { await call(sb, "qt_admin_code", { p_id: r.id, p_code: f.code.value, p_note: f.note.value }); again(); }))
-          : el("p", { class: "qk-soft" }, (r.status === "done" ? "Đã cấp " + r.code : "Đã từ chối") + " · MT5 " + r.login + " · " + when(r.at))),
+          : el("p", { class: "qk-soft" }, (r.status === "done" ? "Đã cấp " + r.code : "Đã từ chối") + " · " + PNAME(r) + " · MT5 " + r.login + " · " + when(r.at))),
         chat(u.messages, true),
         form("Trả lời", el("textarea", { name: "body", rows: "2", maxlength: "1000", required: true, "aria-label": "Trả lời khách" }), async f => { await call(sb, "qt_admin_reply", { p_user: u.user, p_body: f.body.value }); again(); })))
         : [el("p", { class: "qk-soft" }, "Chưa có yêu cầu hay tin nhắn.")]));
