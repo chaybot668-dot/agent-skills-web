@@ -73,3 +73,19 @@ html[data-theme=light] .eco-row img.on-d{background:#072723;padding:3px}
 .tri .tri-w .tri-need a{min-height:0;height:auto;aspect-ratio:auto;padding:16px 18px;justify-content:space-between;position:relative}
 .tri .tri-w .tri-need a::before,.tri .tri-w .tri-need a::after{display:none}
 .tri .tri-w .tri-need{align-self:start;height:auto;min-height:0}
+
+/* Ảnh đồng hồ cát và cái cây: lấp lánh ánh kim phía sau, có chiều sâu */
+.gl{position:relative;isolation:isolate;--c:214,222,240;--sp:url(img/fx/spark-silver.webp)}
+.gl-g{--c:240,200,105;--sp:url(img/fx/spark-gold.webp)}
+.gl::before,.gl::after{content:"";position:absolute;z-index:-1;inset:-72px;pointer-events:none;-webkit-mask:radial-gradient(closest-side,#000 62%,transparent);mask:radial-gradient(closest-side,#000 62%,transparent)}
+.gl::before{background:var(--sp) center/420px repeat,radial-gradient(closest-side,rgba(var(--c),.34),rgba(var(--c),.1) 62%,transparent);animation:gl-a 5.5s ease-in-out infinite alternate}
+.gl::after{background:var(--sp) 130px 90px/300px repeat;opacity:.3;animation:gl-c 2.8s ease-in-out infinite alternate}
+.gl figure{position:relative;border:1px solid rgba(var(--c),.5);box-shadow:0 60px 80px -40px #000,0 24px 40px -18px rgba(0,0,0,.8),0 0 70px -8px rgba(var(--c),.45),18px 22px 0 -8px rgba(var(--c),.09),inset 0 0 0 1px rgba(255,255,255,.06)}
+.gl figure::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--sp) center/520px;mix-blend-mode:screen;opacity:.4;-webkit-mask:radial-gradient(70% 60% at 50% 45%,transparent 45%,#000);mask:radial-gradient(70% 60% at 50% 45%,transparent 45%,#000);animation:gl-b 4.4s ease-in-out infinite alternate-reverse}
+.bd-pw{grid-area:p;align-self:stretch;display:flex}.bd-pw .bd-p{flex:1}
+.gl .bd-u{z-index:1}
+.wx-cost,#build{overflow:hidden;overflow:clip}
+@keyframes gl-a{from{opacity:.65;transform:translateY(8px)}to{opacity:1;transform:translateY(-8px)}}
+@keyframes gl-b{from{opacity:.15}to{opacity:.7}}@keyframes gl-c{from{opacity:.35}to{opacity:1}}
+@media(max-width:860px){.bd-pw{display:block;margin-top:28px;width:100%;max-width:460px;justify-self:center}.bd-pw .bd-p{margin-top:0}.gl::before,.gl::after{inset:-36px}}
+@media(prefers-reduced-motion:reduce){.gl::before,.gl::after,.gl figure::after{animation:none}}
