@@ -31,3 +31,11 @@ html[data-theme=light] .qnav{background:#efe9dc!important;border-bottom-color:rg
 html[data-theme=light] .qnav a{color:#3b3226}
 html[data-theme=light] .qnav a:is(.on,[aria-current],:hover){color:#6b4a14;border-color:rgba(143,95,15,.4)}
 html[data-theme=light] .qnav{box-shadow:0 -14px 0 #efe9dc}
+
+/* Khối lợi nhuận (#loi-nhuan) ở giao diện sáng: nền kem nên chữ phải tối; thẻ số vẫn nền đen chữ sáng. */
+html[data-theme=light] #loi-nhuan,html[data-theme=light] #loi-nhuan :is(.ln-why,.ln-why *,.tb caption,.tb td,.tb td *,.tb tbody th,.cta .btn:not(.main)){color:#1c1710}
+html[data-theme=light] #loi-nhuan :is(.ln-note,.ln-foot){color:#5b5343}
+html[data-theme=light] #loi-nhuan .ln-why b{color:#7a5a10}
+html[data-theme=light] #loi-nhuan :is(.ln-c h3,.ln-c dd){color:#f4efe2}
+html[data-theme=light] #loi-nhuan .ln-c :is(.ln-s,.ln-u,dt){color:#b9b2a2}
+html[data-theme=light] #loi-nhuan .ln-c .ln-n{color:#f1dca6}

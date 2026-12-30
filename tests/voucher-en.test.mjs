@@ -11,13 +11,16 @@ async function open(b, db, file, lang) {
   await p.addInitScript(([d, l]) => { window.__db = d; localStorage.setItem("lang", l); localStorage.setItem("langSrc", "user"); }, [db, lang]);
   await p.goto("http://site.test/" + file + "?intro=1"); return { p, errs };
 }
-test("khách quốc tế chưa đăng nhập: lời mời $4 cho đơn từ $19", async () => {
-  const b = await chromium.launch(); const { p, errs } = await open(b, { guest: true, offerPublic: { open: true, amount: 100000, min_amount: 500000, valid_hours: 72, usd_amount: 4, usd_min: 19 } }, "supreme.html", "en");
-  await p.waitForSelector(".wl-card"); assert.match(await p.textContent(".wl-card"), /\$4 off orders from \$19/); assert.deepEqual(errs, []); await b.close();
+test("khách quốc tế chưa đăng nhập: chỉ mời quà từ $38; mức $4 (tương đương 100k) đã bỏ", async () => {
+  const b = await chromium.launch(), offer = { open: true, amount: 100000, min_amount: 500000, valid_hours: 72, usd_amount: 4, usd_min: 19 };
+  const a = await open(b, { guest: true, offerPublic: offer }, "supreme.html", "en"); await a.p.waitForTimeout(10000);
+  assert.equal(await a.p.locator(".wlm-guest").count(), 0);
+  const { p, errs } = await open(b, { guest: true, offerPublic: { ...offer, amount: 1000000, min_amount: 10000000, usd_amount: 38, usd_min: 385 } }, "supreme.html", "en");
+  await p.waitForSelector(".wlm-guest"); assert.match(await p.textContent(".wlm-guest"), /\$38/); assert.deepEqual(errs, []); await b.close();
 });
 test("chưa chạy v65: khách tiếng Anh không thấy lời mời", async () => {
   const b = await chromium.launch(); const { p } = await open(b, { guest: true, offerPublic: { open: true, amount: 100000, min_amount: 500000, valid_hours: 72 } }, "supreme.html", "en");
-  await p.waitForTimeout(10000); assert.equal(await p.locator(".wl-card").count(), 0); await b.close();
+  await p.waitForTimeout(10000); assert.equal(await p.locator(".wlm-guest").count(), 0); await b.close();
 });
 const SO = [{ id: 1, usd_sp1: 888, usd_sp3: 1268, usd_spl: 3568, rate: 26000, open: true }];
 const q = (base) => ({ amount: base, total: base - 38, discount: 38, valid: true });

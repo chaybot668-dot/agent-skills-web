@@ -32,7 +32,7 @@ def frame(W, H, body):
 
 def legend(x, y, step, size):
     out = ""
-    for i, (n, c) in enumerate((("Nasdaq (Capital)", C_CAP), ("Vàng (Gold)", C_GOLD))):
+    for i, (n, c) in enumerate((("NASDAQ", C_CAP), ("GOLD", C_GOLD))):
         cx, cy = x + step[0] * i, y + step[1] * i
         out += f'<rect x="{cx}" y="{cy - size + 3}" width="{size}" height="{size}" rx="3" fill="{c}"/>' + text(cx + size + 8, cy + 1, n, size + 1, DIM)
     return out
@@ -93,8 +93,8 @@ def pic(name, alt, svg_m, svg_w):
     (OUT / f"{name}.svg").write_text(svg_m, encoding="utf-8"); (OUT / f"{name}_rong.svg").write_text(svg_w, encoding="utf-8")
     w, h = svg_m.split('viewBox="0 0 ')[1].split('"')[0].split()
     ww, wh = svg_w.split('viewBox="0 0 ')[1].split('"')[0].split()
-    return (f'<picture class="ln-ch"><source media="(min-width:761px)" srcset="img/ln/{name}_rong.svg?v=8" width="{ww}" height="{wh}">'
-            f'<img src="img/ln/{name}.svg?v=8" width="{w}" height="{h}" alt="{alt}"></picture>')
+    return (f'<picture class="ln-ch"><source media="(min-width:761px)" srcset="img/ln/{name}_rong.svg?v=9" width="{ww}" height="{wh}">'
+            f'<img src="img/ln/{name}.svg?v=9" width="{w}" height="{h}" alt="{alt}"></picture>')
 
 panels = []
 for name, key, lv in LV:
@@ -110,10 +110,10 @@ for name, key, lv in LV:
     rows = "".join(f'<tr><th scope="row">{y}</th><td>{money(cap["theo_nam_usd"][y])}</td><td>{money(gold["theo_nam_usd"][y])}</td><td><b>{money(both["theo_nam_usd"][y])}</b></td></tr>' for y in YEARS)
     panels.append(f'<div class="ln-p" data-lv="{lv}"{"" if lv == 3 else " hidden"}><div class="ln-g">'
         + card("Chạy song song", "Hai tài khoản quỹ · tổng 200.000 USD", both, " ln-both")
-        + card("Wistone Capital", "Nasdaq 100 · tài khoản quỹ 100.000 USD", cap)
-        + card("Wistone Gold", "Vàng XAUUSD · tài khoản quỹ 100.000 USD", gold)
-        + f'</div><p class="ln-why">Chạy cả hai: lãi <b>+{vn(both["tong_loi_usd"])} USD</b>, sụt giảm trên tổng vốn <b>{vn(both["sut_giam_lon_nhat_pct"],1)}%</b>, thấp hơn Capital ({vn(cap["sut_giam_lon_nhat_pct"],1)}%) và Gold ({vn(gold["sut_giam_lon_nhat_pct"],1)}%) chạy riêng.</p>{charts}'
-        + f'<div class="tbw"><table class="tb"><caption>Lãi từng năm (USD), mức {name}</caption><thead><tr><th scope="col">Năm</th><th scope="col">Capital</th><th scope="col">Gold</th><th scope="col">Cả hai</th></tr></thead><tbody>{rows}</tbody></table></div></div>')
+        + card("Quant Trading — NASDAQ", "Nasdaq 100 · tài khoản quỹ 100.000 USD", cap)
+        + card("Quant Trading — GOLD", "Vàng XAUUSD · tài khoản quỹ 100.000 USD", gold)
+        + f'</div><p class="ln-why">Chạy cả hai: lãi <b>+{vn(both["tong_loi_usd"])} USD</b>, sụt giảm trên tổng vốn <b>{vn(both["sut_giam_lon_nhat_pct"],1)}%</b>, thấp hơn NASDAQ ({vn(cap["sut_giam_lon_nhat_pct"],1)}%) và GOLD ({vn(gold["sut_giam_lon_nhat_pct"],1)}%) chạy riêng.</p>{charts}'
+        + f'<div class="tbw"><table class="tb"><caption>Lãi từng năm (USD), mức {name}</caption><thead><tr><th scope="col">Năm</th><th scope="col">NASDAQ</th><th scope="col">GOLD</th><th scope="col">Cả hai</th></tr></thead><tbody>{rows}</tbody></table></div></div>')
 
 tabs = "".join(f'<button type="button" data-lvb="{lv}" aria-pressed="{"true" if lv == 3 else "false"}">{n}</button>' for n, _, lv in LV)
 def figs(key, title):
@@ -124,9 +124,9 @@ def figs(key, title):
 block = (f'<!--ln--><section id="loi-nhuan" class="v2 dark"><div class="q-w"><p class="eyebrow">Kết quả 2020 – 2026</p><h2>Hai hệ thống, <span>bảy năm số liệu.</span></h2>'
     f'<p class="ln-note">Mô phỏng trên dữ liệu quá khứ, không phải tài khoản thật. Kết quả quá khứ không bảo đảm tương lai. Số tính ở chế độ tài khoản quỹ; dùng trên tài khoản quỹ cần <a href="#goi-quy"><u>gói quỹ</u></a>.</p>'
     f'<div class="pz-sw ln-sw" role="group" aria-label="Chọn mức rủi ro">{tabs}</div>{"".join(panels)}'
-    f'<p class="cta"><a class="btn main" href="#goi">Sở hữu Capital</a><a class="btn" href="#goi-gold">Sở hữu Gold</a></p>'
-    + figs("capital", "Wistone Capital") + figs("gold", "Wistone Gold")
-    + '<p class="ln-foot">*Sụt giảm tính theo lệnh đã đóng, lúc lệnh còn mở có thể sâu hơn. Cách tính: chế độ cầm tài khoản quỹ, tính từ danh sách lệnh, có giảm cỡ lệnh khi đang sụt giảm, không lãi kép, đã trừ spread và hoa hồng, chưa tính trượt giá. Chưa trừ giá mua hệ thống, phí thi quỹ và phần quỹ chia.</p></div></section><!--/ln-->')
+    f'<p class="cta"><a class="btn main" href="#goi">Sở hữu NASDAQ</a><a class="btn" href="#goi-gold">Sở hữu GOLD</a></p>'
+    + figs("capital", "Quant Trading — NASDAQ") + figs("gold", "Quant Trading — GOLD")
+    + '<p class="ln-foot">*Sụt giảm tính theo lệnh đã đóng, lúc lệnh còn mở có thể sâu hơn. Phần trăm sụt giảm tính trên vốn ban đầu. Cách tính: chế độ cầm tài khoản quỹ, tính từ danh sách lệnh, có giảm cỡ lệnh khi đang sụt giảm, không lãi kép, đã trừ spread và hoa hồng, chưa tính trượt giá. Chưa trừ giá mua hệ thống, phí thi quỹ và phần quỹ chia.</p></div></section><!--/ln-->')
 
 s = page.read_text(encoding="utf-8")
 if "<!--ln-->" in s:
