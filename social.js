@@ -1,5 +1,5 @@
 /* WISTONE CAPITAL: THÔNG BÁO HOẠT ĐỘNG THẬT (góc dưới bên trái).
-   Nguồn: hàm activity_feed() (SQL v41) trả các sự kiện THẬT, ẩn danh: đơn đã trả tiền (72 giờ), đơn đang chờ thanh toán (35 phút), người mới đăng ký (24 giờ).
+   Nguồn: hàm activity_feed() (SQL v41, mở rộng ở v75: thêm giỏ hàng) trả các sự kiện THẬT, ẩn danh: đơn đã trả tiền (72 giờ), đơn đang chờ thanh toán (35 phút), người mới đăng ký (24 giờ).
    Không bịa người, tên, số lượng hay thời gian. Không có sự kiện thật thì không hiện gì. Chưa chạy SQL v41 cũng không hiện gì.
    Không hiện sự kiện về gói/tài liệu mà chính bạn đã có (chỉ gợi ý hạng cao hơn hoặc sản phẩm khác). Tối đa 4 thông báo mỗi lần mở trang, cách nhau ít nhất 30 giây. */
 (function () {
@@ -15,7 +15,8 @@
     const m = Math.max(0, Math.round((Date.now() - new Date(ts).getTime()) / 6e4));
     if (m < 2) return vi() ? "vừa xong" : "just now";
     if (m < 60) return vi() ? m + " phút trước" : m + " min ago";
-    const h = Math.round(m / 60); return vi() ? h + " giờ trước" : h + " h ago";
+    const h = Math.round(m / 60); if (h < 48) return vi() ? h + " giờ trước" : h + " h ago";
+    const d = Math.round(h / 24); return vi() ? d + " ngày trước" : d + " days ago";
   };
   /* true nếu người đang xem đã có sản phẩm này: khi đó bỏ sự kiện, không chào bán lại */
   function owned(item) {
@@ -25,7 +26,8 @@
     return !!o.a;   // tài liệu lẻ: ai có gói Academy đã mở sẵn toàn bộ tài liệu tiêu chuẩn
   }
   function line(e) {
-    const it = e.item, nm = NAME[it] ? NAME[it][vi() ? 0 : 1] : (vi() ? "một tài liệu" : "a document");
+    if (e.kind === "cart") return { k: vi() ? "Giỏ hàng" : "Cart", b: vi() ? "Một người vừa thêm tài liệu vào giỏ hàng" : "Someone just added an item to their cart", t: ago(e.ts) };
+    const it = e.item, nm = /quant-/.test(it || "") ? "Quant Trading" : NAME[it] ? NAME[it][vi() ? 0 : 1] : (vi() ? "một tài liệu" : "a document");
     if (e.kind === "buy") return { k: vi() ? "Vừa mua" : "Just bought", b: vi() ? "Một học viên vừa mua " + nm : "A learner just bought " + nm, t: ago(e.ts) };
     if (e.kind === "wait") return { k: vi() ? "Đang thanh toán" : "Checking out", b: vi() ? "Một học viên đang thanh toán " + nm : "A learner is checking out " + nm, t: ago(e.ts) };
     return null;
@@ -57,7 +59,7 @@
     const left = run.left || (run.left = (f.events || []).filter(e => e.kind === "join" || !owned(e.item)));
     if (!left.length) return;
     const e = left.shift(); let x = null;
-    if (e.kind === "join") { const n = Number(f.joined_24h) || 0; if (n > 0) x = { k: vi() ? "Cộng đồng" : "Community", b: vi() ? n + " người mới đăng ký trong 24 giờ qua" : n + " new sign-up" + (n > 1 ? "s" : "") + " in the last 24 hours", t: "" }; }
+    if (e.kind === "join") { const w = f.joined_7d != null, n = Number(w ? f.joined_7d : f.joined_24h) || 0; if (n > 0) x = { k: vi() ? "Cộng đồng" : "Community", b: vi() ? n + " người mới đăng ký trong " + (w ? "7 ngày" : "24 giờ") + " qua" : n + " new sign-up" + (n > 1 ? "s" : "") + " in the last " + (w ? "7 days" : "24 hours"), t: "" }; }
     else x = line(e);
     if (!x) return;
     shown++; show(x);
