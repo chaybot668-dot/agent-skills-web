@@ -69,3 +69,29 @@
   });
   try { const k = sessionStorage.getItem("qt_buy"); if (k && PLAN[k] && sb) sb.auth.getSession().then(s => { if (s.data && s.data.session) { sessionStorage.removeItem("qt_buy"); open(k); } }); } catch (e) { }
 })();
+
+/* Form liên hệ gói quỹ: gửi vào hộp thư liên hệ có sẵn (contact_submit, SQL v69), máy chủ báo Telegram cho admin. */
+(() => {
+  "use strict";
+  const f = document.getElementById("form-quy");
+  if (!f) return;
+  const msg = f.querySelector(".qf-m"), btn = f.querySelector("button[type=submit]");
+  const WHY = { busy: "Bạn đã gửi vài tin gần đây. Vui lòng chờ admin phản hồi.", closed_hour: "Hộp thư đang quá tải. Vui lòng thử lại sau một giờ.", invalid: "Thông tin chưa đúng. Kiểm tra lại rồi gửi." };
+  f.addEventListener("input", ev => ev.target.classList.remove("err"));
+  f.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const v = n => f.elements[n].value.trim();
+    const bad = ["name", "email", "zalo"].filter(n => !v(n) || (n === "email" && !/^\S+@\S+\.\S+$/.test(v(n))));
+    ["name", "email", "zalo"].forEach(n => f.elements[n].classList.toggle("err", bad.includes(n)));
+    if (bad.length) { msg.textContent = "Vui lòng điền họ tên, email đúng và số Zalo."; return; }
+    btn.disabled = true; msg.textContent = "Đang gửi...";
+    const body = "[GÓI QUỸ 222tr] Zalo: " + v("zalo") + (v("fund") ? " · Quỹ: " + v("fund") : "") + (v("message") ? "\n" + v("message") : "");
+    try {
+      const r = await fetch("https://qgmobyxanpfoclgpfwvm.supabase.co/rest/v1/rpc/contact_submit", { method: "POST", signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined, headers: { "Content-Type": "application/json", apikey: "sb_publishable_IWf00NPmxrOtepvJa9GQag_FQOj5-71" }, body: JSON.stringify({ p_name: v("name"), p_email: v("email"), p_message: body, p_lang: "vi" }) });
+      const j = r.ok ? await r.json() : null;
+      if (j && j.ok) { f.reset(); msg.textContent = "Đã gửi. Admin sẽ liên hệ lại với bạn."; }
+      else msg.textContent = WHY[j && j.error] || "Chưa gửi được. Vui lòng thử lại sau ít phút.";
+    } catch (e) { msg.textContent = "Chưa gửi được. Kiểm tra mạng rồi thử lại."; }
+    btn.disabled = false;
+  });
+})();
