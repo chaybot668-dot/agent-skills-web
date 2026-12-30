@@ -202,7 +202,7 @@
 "edge",
 "hoa von"
 ],
-"a": "Kỳ vọng = tỷ lệ thắng × lãi trung bình − tỷ lệ thua × lỗ trung bình − chi phí. Trong kiểm thử 589 lệnh: lãi trung bình 1,50R mỗi khi đúng, lỗ trung bình 0,82R mỗi khi sai, kỳ vọng khoảng +0,249R mỗi lệnh, chưa gồm trượt giá thật.",
+"a": "Kỳ vọng = tỷ lệ thắng × lãi trung bình − tỷ lệ thua × lỗ trung bình − chi phí. Trên 672 lệnh mô phỏng 2020–2026 (NASDAQ, mức Tăng trưởng, tài khoản 100.000 USD): lãi trung bình 669 USD mỗi khi đúng, lỗ trung bình 368 USD mỗi khi sai, trung bình mỗi lệnh lãi khoảng 95 USD, chưa gồm trượt giá thật.",
 "links": [
 [
 "Công cụ mô phỏng",
@@ -259,7 +259,7 @@
 "lua dao",
 "uy tin"
 ],
-"a": "Toàn bộ số liệu là backtest MT5 bằng giá tick 2021–2026, chưa có forward test, demo trực tiếp hay tài khoản thật, và chưa có kiểm toán độc lập. Số liệu không tính phí qua đêm: lệnh đóng muộn trong kiểm thử được tính lại theo giá trước giờ nghỉ. Tệp chạy hiện tại chưa sửa lỗi đóng muộn.",
+"a": "Toàn bộ số liệu là mô phỏng trên dữ liệu quá khứ 2020–2026, không phải tài khoản thật, và chưa có kiểm toán độc lập. Đã trừ spread và hoa hồng, chưa tính trượt giá.",
 "links": [
 [
 "Trung tâm dữ liệu",

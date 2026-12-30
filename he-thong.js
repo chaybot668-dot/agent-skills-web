@@ -52,7 +52,7 @@
       fetch("data/qt-metrics.json").then(r => r.json()).then(d => {
         const v = d.levels.rui_ro_cao.curve.map(p => p[1]), lo = Math.min(0, ...v), hi = Math.max(...v), X = i => 10 + i / (v.length - 1) * 380, Y = y => 270 - (y - lo) / (hi - lo) * 230;
         const line = v.map((y, i) => X(i).toFixed(1) + " " + Y(y).toFixed(1)).join("L");
-        $("#cQuant").innerHTML = `<path class="area" d="M${line}L390 ${Y(0)}L10 ${Y(0)}Z"/><path class="ln" pathLength="1" d="M${line}"/><text x="10" y="24">Dữ liệu 2021–2026, mức Rủi ro cao</text><text x="390" y="${Y(v[v.length - 1]) - 10}" text-anchor="end" class="end">${sg(d.levels.rui_ro_cao.net)} USD</text>`;
+        $("#cQuant").innerHTML = `<path class="area" d="M${line}L390 ${Y(0)}L10 ${Y(0)}Z"/><path class="ln" pathLength="1" d="M${line}"/><text x="10" y="24">Dữ liệu 2020–2026, mức Tăng trưởng</text><text x="390" y="${Y(v[v.length - 1]) - 10}" text-anchor="end" class="end">${sg(d.levels.rui_ro_cao.net)} USD</text>`;
       }).catch(() => { quant = false; });
     };
     let cur = 0, on = false, paused = false, timer = 0, left = DUR[0], t0 = 0;
@@ -179,12 +179,12 @@
     };
     const paint = () => {
       const L = D.levels[cur];
-      $("#bento").innerHTML = kp([[sg(L.net) + " USD", "lãi ròng 2021–2026", "big"], [num(L.pf, 2), "tổng tiền lãi chia tổng tiền lỗ là"], [num(L.n), "tổng số lệnh"], [num(L.avgW_usd / L.avgL_usd, 2) + "×", "lãi trung bình so với lỗ trung bình"], [sg(L.E_usd) + " USD", "kỳ vọng mỗi lệnh (" + sg(L.E, 3) + "R)"], [sg(L.avgW_usd) + " USD", "lãi trung bình"], ["−" + num(L.avgL_usd) + " USD", "lỗ trung bình"], ["−" + num(L.dd_equity) + " USD", "lúc giảm sâu nhất so với đỉnh", "neg2"], [num(L.sharpe, 2), "Sharpe (năm)"], [num(L.rf, 2), "hệ số hồi phục"]]);
+      $("#bento").innerHTML = kp([[sg(L.net) + " USD", "lãi ròng 2020–2026", "big"], [num(L.pf, 2), "tổng tiền lãi chia tổng tiền lỗ là"], [num(L.n), "tổng số lệnh"], [num(L.avgW_usd / L.avgL_usd, 2) + "×", "lãi trung bình so với lỗ trung bình"], [sg(L.E_usd) + " USD", "lãi trung bình mỗi lệnh"], [sg(L.avgW_usd) + " USD", "lãi trung bình khi đúng"], ["−" + num(L.avgL_usd) + " USD", "lỗ trung bình"], ["−" + num(L.dd_equity) + " USD", "lúc giảm sâu nhất so với đỉnh", "neg2"], [num(L.max_loss_streak), "chuỗi thua dài nhất (lệnh)"], [num(L.recovery_days), "ngày lâu nhất để lập đỉnh mới"]]);
       chart(eq, L.curve, p => p[1], "#f6d98a", "rgba(233,180,76,.16)", "cộng dồn");
       const m = Object.fromEntries(L.months), max = Math.max(...L.months.map(x => Math.abs(x[1])));
       $("#heat").innerHTML = '<span></span>' + Array.from({ length: 12 }, (_, i) => `<span>T${i + 1}</span>`).join("") + Object.keys(L.years).map(y => `<span>${y}</span>` + Array.from({ length: 12 }, (_, i) => { const k = y + "." + String(i + 1).padStart(2, "0"), v = m[k]; return v === undefined ? "<i></i>" : `<button type="button" style="--a:${(.18 + .82 * Math.abs(v) / max).toFixed(2)}" class="${v < 0 ? "neg" : "pos"}" data-t="Tháng ${i + 1}/${y}: ${sg(v)} USD." aria-label="Tháng ${i + 1}/${y}: ${sg(v)} USD">${sg(v / 1000, 1)}k</button>`; }).join("")).join("");
       $("#yt").innerHTML = "<thead><tr><th>Năm</th><th>Lệnh</th><th>Trên vốn</th><th>Lãi ròng USD</th></tr></thead><tbody>" + Object.entries(L.years).map(([y, a]) => `<tr><td>${y}</td><td>${a.n}</td><td>${sg(a.net / 1000, 1)}%</td><td class="${a.net < 0 ? "neg" : "pos"}">${sg(a.net)}</td></tr>`).join("") + "</tbody>";
-      $("#pt").innerHTML = "<thead><tr><th>Nhóm</th><th>Lệnh</th><th>Lãi ròng USD</th><th>Kỳ vọng</th></tr></thead><tbody>" + [["2021–2024", L.early], ["2025–2026", L.late], ["Lệnh mua", L.long], ["Lệnh bán", L.short]].map(([t, a]) => `<tr><td>${t}</td><td>${a.n}</td><td>${sg(a.net)}</td><td>${sg(a.E, 3)}R</td></tr>`).join("") + "</tbody>";
+      $("#pt").innerHTML = "<thead><tr><th>Nhóm</th><th>Lệnh</th><th>Lãi ròng USD</th><th>Trung bình mỗi lệnh</th></tr></thead><tbody>" + [["2020–2023", L.early], ["2024–2026", L.late]].map(([t, a]) => `<tr><td>${t}</td><td>${a.n}</td><td>${sg(a.net)}</td><td>${sg(a.E_usd)} USD</td></tr>`).join("") + "</tbody>";
       const h = $("#hist");
       if (h) {
         const w = h.clientWidth, H = h.clientHeight, vals = L.months.map(x => x[1]), lo = Math.floor(Math.min(...vals) / 1000) * 1000, hi = Math.ceil(Math.max(...vals) / 1000) * 1000, k = Math.round((hi - lo) / 1000), c = Array(k).fill(0);
