@@ -35,7 +35,7 @@
     vi: {
       title: "Wistone Capital 2.15: hướng dẫn cài đặt và sử dụng", lead: "Đi lần lượt bốn chặng dưới đây là hệ thống chạy được.", plan: "Gói của bạn: ",
       path: [["Trước khi cài", "Máy, tài khoản, mã"], ["Cài đặt", "Tải tệp, 3 bước"], ["Kích hoạt", "Mã, thông số, kiểm tra"], ["Vận hành", "Giờ chạy, bảng, sự cố"]],
-      before: ["MetaTrader 5 trên máy tính Windows.", "Tài khoản demo, đơn vị USD, kiểu hedging. Tài khoản thật bị từ chối.", "Gói cá nhân và quà tặng Supreme chỉ dùng cho tài khoản giao dịch cá nhân. Tài khoản thi quỹ hoặc quỹ cấp vốn phải mua gói quỹ (giá gấp 5 lần).", "Mã kích hoạt do admin Wistone Capital cấp theo số tài khoản MT5 của bạn.", "Mỗi tài khoản chỉ chạy một hệ thống. Không đặt lệnh tay, không chạy bot khác trên tài khoản đó."],
+      before: ["MetaTrader 5 trên máy tính Windows.", "Tài khoản demo, đơn vị USD, kiểu hedging. Tài khoản thật bị từ chối.", "Gói cá nhân và quà tặng Supreme chỉ dùng cho tài khoản giao dịch cá nhân. Tài khoản thi quỹ hoặc quỹ cấp vốn phải mua gói quỹ (trọn đời, 222.000.000đ).", "Mã kích hoạt do admin Wistone Capital cấp theo số tài khoản MT5 của bạn.", "Mỗi tài khoản chỉ chạy một hệ thống. Không đặt lệnh tay, không chạy bot khác trên tài khoản đó."],
       s1: ["Bước 1. Chép tệp", "Trong MT5 chọn \"File\", \"Open Data Folder\". Mở thư mục MQL5\\Experts, chép WistoneCapital.ex5 vào. Trong bảng \"Navigator\", chuột phải \"Expert Advisors\", chọn \"Refresh\"."],
       s2: ["Bước 2. Cho phép kết nối máy chủ cấp phép", "Chọn \"Tools\", \"Options\", thẻ \"Expert Advisors\":", "Tích \"Allow algorithmic trading\".", "Tích \"Allow WebRequest for listed URL\", thêm đúng địa chỉ:", "Bấm \"OK\"."],
       s3: ["Bước 3. Gắn vào biểu đồ", "Mở biểu đồ Nasdaq, khung thời gian nào cũng được: M1, M5, M15... Hệ thống tự đọc dữ liệu, đổi khung không ảnh hưởng (Exness: USTEC, The5ers: NAS100). Kéo \"WistoneCapital\" từ Navigator thả vào biểu đồ. Ở thẻ \"Common\" tích \"Allow Algo Trading\"."],
@@ -55,7 +55,7 @@
     en: {
       title: "Wistone Capital 2.15: Installation and User Guide", lead: "Follow the four stages below to get the system running.", plan: "Your plan: ",
       path: [["Before you start", "PC, account, code"], ["Installation", "Download, 3 steps"], ["Activation", "Code, inputs, check"], ["Operation", "Hours, panel, help"]],
-      before: ["MetaTrader 5 on a Windows PC.", "A demo account, in USD, hedging type. Real accounts are rejected.", "Individual licences and Supreme gifts are for personal trading accounts only. Prop firm challenge or funded accounts require a fund licence (5 times the price).", "An activation code issued by the Wistone Capital admin for your MT5 account number.", "One system per account. Do not place manual trades or run other robots on that account."],
+      before: ["MetaTrader 5 on a Windows PC.", "A demo account, in USD, hedging type. Real accounts are rejected.", "Individual licences and Supreme gifts are for personal trading accounts only. Prop firm challenge or funded accounts require a fund licence (lifetime only, VND 222,000,000).", "An activation code issued by the Wistone Capital admin for your MT5 account number.", "One system per account. Do not place manual trades or run other robots on that account."],
       s1: ["Step 1. Copy the file", "In MT5 choose \"File\", \"Open Data Folder\". Open MQL5\\Experts and copy WistoneCapital_EN.ex5 into it. In the \"Navigator\" panel, right-click \"Expert Advisors\" and choose \"Refresh\"."],
       s2: ["Step 2. Allow the license server", "Choose \"Tools\", \"Options\", \"Expert Advisors\" tab:", "Tick \"Allow algorithmic trading\".", "Tick \"Allow WebRequest for listed URL\" and add exactly:", "Click \"OK\"."],
       s3: ["Step 3. Attach to a chart", "Open a Nasdaq chart on any timeframe: M1, M5, M15... The system reads its own data, so the chart timeframe does not matter (Exness: USTEC, The5ers: NAS100). Drag \"WistoneCapital_EN\" from the Navigator onto the chart. On the \"Common\" tab tick \"Allow Algo Trading\"."],
@@ -185,7 +185,7 @@
           again(); }),
         ...u.requests.map(r => r.status === "waiting"
           ? el("div", { class: "qk-req is-waiting" }, el("p", {}, "Chờ mã: MT5 " + r.login + " · " + r.broker + " · " + when(r.at)),
-              el("p", { class: "qk-soft" }, "Chỉ duyệt tài khoản cá nhân. Tài khoản quỹ: chỉ duyệt khi khách đã trả đủ giá gói quỹ (gấp 5 lần)."),
+              el("p", { class: "qk-soft" }, "Chỉ duyệt tài khoản cá nhân. Tài khoản quỹ: chỉ duyệt khi khách đã trả đủ giá gói quỹ trọn đời (222.000.000đ)."),
               form("Gửi cho khách", [el("input", { name: "code", maxlength: "32", placeholder: "Dán mã kích hoạt", "aria-label": "Mã kích hoạt" }), el("input", { name: "note", maxlength: "500", placeholder: "Ghi chú (bắt buộc nếu từ chối)", "aria-label": "Ghi chú" })], async f => { await call(sb, "qt_admin_code", { p_id: r.id, p_code: f.code.value, p_note: f.note.value }); again(); }))
           : el("p", { class: "qk-soft" }, (r.status === "done" ? "Đã cấp " + r.code : "Đã từ chối") + " · MT5 " + r.login + " · " + when(r.at))),
         chat(u.messages, true),
