@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Dựng data/qt-metrics.json (trung tâm dữ liệu trên quant-trading.html) từ danh sách lệnh của bộ dữ liệu bán hàng.
+"""Dựng data/qt-metrics.json (trung tâm dữ liệu trên quant-trading.html) từ số dư MT5 của bộ tài khoản cá nhân (noi_dung/ca_nhan_exness).
 Dùng: python3 tools/build_qt_metrics.py <thư mục noi_dung>"""
 import csv, datetime as dt, json, os, sys
 SRC = sys.argv[1]
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "qt-metrics.json")
-LEVELS = (("rui_ro_cao", "tang_truong", "Tăng trưởng"), ("than_trong", "can_bang", "Cân bằng"), ("an_toan", "ben_vung", "Bền vững"))
+LEVELS = (("rui_ro_cao", 3, "Tăng trưởng"), ("than_trong", 2, "Cân bằng"), ("an_toan", 1, "Bền vững"))
 
 def block(rows):
     w = [x for _, x in rows if x > 0]; l = [-x for _, x in rows if x <= 0]
@@ -12,8 +12,10 @@ def block(rows):
             "avgW_usd": round(sum(w) / len(w)), "avgL_usd": round(sum(l) / len(l)), "pf": round(sum(w) / sum(l), 2)}
 
 out = {"version": "2.16", "updated": "2026-12-28", "levels": {}}
-for key, src, name in LEVELS:
-    rows = sorted((r["ngay"], float(r["loi_usd"])) for r in csv.DictReader(open(os.path.join(SRC, f"lenh_capital_{src}.csv"), encoding="utf-8-sig")))
+for key, n, name in LEVELS:
+    prev, rows = 100000.0, []   # số dư sau từng lệnh trên MT5 (tài khoản cá nhân Exness)
+    for r in csv.DictReader(open(os.path.join(SRC, "ca_nhan_exness", f"cap_{n}_balance.csv"), encoding="utf-8-sig")):
+        b = float(r["balance_usd"]); rows.append((r["time"][:10], round(b - prev, 2))); prev = b
     total = peak = dd = 0; streak = worst = 0; curve = {}; months = {}; years = {}
     last = dt.date.fromisoformat(rows[0][0]); recovery = 0
     for day, x in rows:
