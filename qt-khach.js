@@ -35,7 +35,7 @@
     vi: {
       title: "Wistone Capital 2.15: hướng dẫn cài đặt và sử dụng", lead: "Đi lần lượt bốn chặng dưới đây là hệ thống chạy được.", plan: "Gói của bạn: ",
       path: [["Trước khi cài", "Máy, tài khoản, mã"], ["Cài đặt", "Tải tệp, 3 bước"], ["Kích hoạt", "Mã, thông số, kiểm tra"], ["Vận hành", "Giờ chạy, bảng, sự cố"]],
-      before: ["MetaTrader 5 trên máy tính Windows.", "Tài khoản demo (tài khoản thi quỹ dạng demo), đơn vị USD, kiểu hedging. Tài khoản thật bị từ chối.", "Mã kích hoạt do admin Wistone Capital cấp theo số tài khoản MT5 của bạn.", "Mỗi tài khoản chỉ chạy một hệ thống. Không đặt lệnh tay, không chạy bot khác trên tài khoản đó."],
+      before: ["MetaTrader 5 trên máy tính Windows.", "Tài khoản demo, đơn vị USD, kiểu hedging. Tài khoản thật bị từ chối.", "Gói cá nhân và quà tặng Supreme chỉ dùng cho tài khoản giao dịch cá nhân. Tài khoản thi quỹ hoặc quỹ cấp vốn phải mua gói quỹ (giá gấp 5 lần).", "Mã kích hoạt do admin Wistone Capital cấp theo số tài khoản MT5 của bạn.", "Mỗi tài khoản chỉ chạy một hệ thống. Không đặt lệnh tay, không chạy bot khác trên tài khoản đó."],
       s1: ["Bước 1. Chép tệp", "Trong MT5 chọn \"File\", \"Open Data Folder\". Mở thư mục MQL5\\Experts, chép WistoneCapital.ex5 vào. Trong bảng \"Navigator\", chuột phải \"Expert Advisors\", chọn \"Refresh\"."],
       s2: ["Bước 2. Cho phép kết nối máy chủ cấp phép", "Chọn \"Tools\", \"Options\", thẻ \"Expert Advisors\":", "Tích \"Allow algorithmic trading\".", "Tích \"Allow WebRequest for listed URL\", thêm đúng địa chỉ:", "Bấm \"OK\"."],
       s3: ["Bước 3. Gắn vào biểu đồ", "Mở biểu đồ Nasdaq, khung thời gian nào cũng được: M1, M5, M15... Hệ thống tự đọc dữ liệu, đổi khung không ảnh hưởng (Exness: USTEC, The5ers: NAS100). Kéo \"WistoneCapital\" từ Navigator thả vào biểu đồ. Ở thẻ \"Common\" tích \"Allow Algo Trading\"."],
@@ -55,7 +55,7 @@
     en: {
       title: "Wistone Capital 2.15: Installation and User Guide", lead: "Follow the four stages below to get the system running.", plan: "Your plan: ",
       path: [["Before you start", "PC, account, code"], ["Installation", "Download, 3 steps"], ["Activation", "Code, inputs, check"], ["Operation", "Hours, panel, help"]],
-      before: ["MetaTrader 5 on a Windows PC.", "A demo account (including demo-type prop firm accounts), in USD, hedging type. Real accounts are rejected.", "An activation code issued by the Wistone Capital admin for your MT5 account number.", "One system per account. Do not place manual trades or run other robots on that account."],
+      before: ["MetaTrader 5 on a Windows PC.", "A demo account, in USD, hedging type. Real accounts are rejected.", "Individual licences and Supreme gifts are for personal trading accounts only. Prop firm challenge or funded accounts require a fund licence (5 times the price).", "An activation code issued by the Wistone Capital admin for your MT5 account number.", "One system per account. Do not place manual trades or run other robots on that account."],
       s1: ["Step 1. Copy the file", "In MT5 choose \"File\", \"Open Data Folder\". Open MQL5\\Experts and copy WistoneCapital_EN.ex5 into it. In the \"Navigator\" panel, right-click \"Expert Advisors\" and choose \"Refresh\"."],
       s2: ["Step 2. Allow the license server", "Choose \"Tools\", \"Options\", \"Expert Advisors\" tab:", "Tick \"Allow algorithmic trading\".", "Tick \"Allow WebRequest for listed URL\" and add exactly:", "Click \"OK\"."],
       s3: ["Step 3. Attach to a chart", "Open a Nasdaq chart on any timeframe: M1, M5, M15... The system reads its own data, so the chart timeframe does not matter (Exness: USTEC, The5ers: NAS100). Drag \"WistoneCapital_EN\" from the Navigator onto the chart. On the \"Common\" tab tick \"Allow Algo Trading\"."],
@@ -153,8 +153,8 @@
       const listBox = el("div"), note = el("p", { class: "qk-note", role: "status" });
       root.replaceChildren(guide(me.plan || "Quản trị",
         el("div", { class: "qk-act" }, el("h3", {}, "Tải về"), listBox, note, el("p", { class: "qk-soft" }, "Tệp chỉ dành cho bạn. Không sao chép, chuyển giao hay dịch ngược; vi phạm sẽ bị khóa mã.")),
-        el("div", { class: "qk-act" }, el("h3", {}, "Yêu cầu cấp mã"), el("p", {}, "Nhập số tài khoản MT5 demo rồi bấm nút. Admin cấp mã thủ công, mã sẽ hiện ngay tại đây."), reqs,
-          form("Yêu cầu admin cấp mã", [el("input", { name: "login", inputmode: "numeric", pattern: "[0-9]{3,15}", required: true, placeholder: "Số tài khoản MT5", "aria-label": "Số tài khoản MT5" }), el("input", { name: "broker", maxlength: "64", placeholder: "Tên sàn hoặc máy chủ", "aria-label": "Tên sàn hoặc máy chủ" })], async f => { await call(sb, "qt_activate", { p_login: f.login.value.trim(), p_broker: f.broker.value }); f.reset(); await reload(); return "Đã gửi yêu cầu cho admin."; }))),
+        el("div", { class: "qk-act" }, el("h3", {}, "Yêu cầu cấp mã"), el("p", {}, "Nhập số tài khoản MT5 demo rồi bấm nút. Admin cấp mã thủ công, mã sẽ hiện ngay tại đây."), el("p", {}, el("b", {}, "Admin chỉ duyệt mã cho nhà giao dịch cá nhân. "), "Tài khoản quỹ chỉ được duyệt khi đã mua gói quỹ. Bạn nhận tệp chạy (.ex5), không nhận mã nguồn."), reqs,
+          form("Yêu cầu admin cấp mã", [el("input", { name: "login", inputmode: "numeric", pattern: "[0-9]{3,15}", required: true, placeholder: "Số tài khoản MT5", "aria-label": "Số tài khoản MT5" }), el("input", { name: "broker", maxlength: "64", placeholder: "Tên sàn hoặc máy chủ", "aria-label": "Tên sàn hoặc máy chủ" }), el("label", { class: "qk-soft" }, el("input", { type: "checkbox", name: "own", required: true }), " Đây là tài khoản cá nhân của tôi, hoặc tôi đã mua gói quỹ cho tài khoản này.")], async f => { await call(sb, "qt_activate", { p_login: f.login.value.trim(), p_broker: f.broker.value }); f.reset(); await reload(); return "Đã gửi yêu cầu cho admin."; }))),
         contact);
       try { const fs = await files(sb); listBox.replaceChildren(...(fs.length ? fs.map(f => el("button", { type: "button", class: "btn btn-ghost qk-file", onclick: () => download(sb, f.name, note) }, "Tải " + f.name)) : [el("p", { class: "qk-soft" }, "Admin chưa đăng tệp. Nhắn admin ở mục bên dưới để nhận.")])); }
       catch (e) { note.textContent = "Chưa đọc được danh sách tệp."; }
@@ -185,6 +185,7 @@
           again(); }),
         ...u.requests.map(r => r.status === "waiting"
           ? el("div", { class: "qk-req is-waiting" }, el("p", {}, "Chờ mã: MT5 " + r.login + " · " + r.broker + " · " + when(r.at)),
+              el("p", { class: "qk-soft" }, "Chỉ duyệt tài khoản cá nhân. Tài khoản quỹ: chỉ duyệt khi khách đã trả đủ giá gói quỹ (gấp 5 lần)."),
               form("Gửi cho khách", [el("input", { name: "code", maxlength: "32", placeholder: "Dán mã kích hoạt", "aria-label": "Mã kích hoạt" }), el("input", { name: "note", maxlength: "500", placeholder: "Ghi chú (bắt buộc nếu từ chối)", "aria-label": "Ghi chú" })], async f => { await call(sb, "qt_admin_code", { p_id: r.id, p_code: f.code.value, p_note: f.note.value }); again(); }))
           : el("p", { class: "qk-soft" }, (r.status === "done" ? "Đã cấp " + r.code : "Đã từ chối") + " · MT5 " + r.login + " · " + when(r.at))),
         chat(u.messages, true),
