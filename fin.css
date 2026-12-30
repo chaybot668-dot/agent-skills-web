@@ -74,19 +74,23 @@ html[data-theme=light] .eco-row img.on-d{background:#072723;padding:3px}
 .tri .tri-w .tri-need a::before,.tri .tri-w .tri-need a::after{display:none}
 .tri .tri-w .tri-need{align-self:start;height:auto;min-height:0}
 
-/* Ảnh đồng hồ cát và cái cây: chiều sâu kiểu khung trưng bày (quầng sáng mềm, viền mảnh đôi, bóng đổ nhiều lớp) */
-.gl{position:relative;isolation:isolate;--c:206,216,232}
-.gl-g{--c:222,188,112}
-.gl::before{content:"";position:absolute;z-index:-1;inset:-90px -80px;pointer-events:none;background:radial-gradient(closest-side,rgba(var(--c),.2),rgba(var(--c),.07) 55%,transparent)}
-.gl::after{content:"";position:absolute;z-index:-1;left:8%;right:8%;bottom:-46px;height:56px;pointer-events:none;background:radial-gradient(closest-side,rgba(0,0,0,.9),transparent)}
-.gl figure{position:relative;overflow:visible;box-shadow:0 2px 6px rgba(0,0,0,.5),0 22px 34px -14px rgba(0,0,0,.75),0 70px 90px -40px #000,0 30px 100px -30px rgba(var(--c),.3)}
-.gl figure img{border-radius:inherit}
-.gl figure::before{content:"";position:absolute;inset:-14px;z-index:1;pointer-events:none;border:1px solid rgba(var(--c),.28);border-radius:calc(var(--r) + 14px)}
-.gl figure::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(var(--c),.34)}
-.gl-s figure{--r:var(--wx-r3)}
-.gl-g .bd-p{--r:20px;border:0}
-.gl-g .bd-p::before{border-radius:214px 214px 34px 34px}
-.gl-g .bd-u{z-index:1;border-radius:0 0 20px 20px}
+/* Ảnh đồng hồ cát và cái cây: khung trưng bày có chiều sâu, chuyển động chậm (trôi nhẹ, phóng chậm, vệt sáng lướt, quầng sáng thở) */
+.gl{position:relative;isolation:isolate;--c:206,216,232;--r:var(--wx-r3);--a:var(--r)}
+.gl-g{--c:222,188,112;--r:20px;--a:200px}
+.gl::before{content:"";position:absolute;z-index:-1;inset:-90px -80px;pointer-events:none;background:radial-gradient(closest-side,rgba(var(--c),.22),rgba(var(--c),.08) 55%,transparent);animation:gl-halo 7s ease-in-out infinite alternate}
+.gl::after{content:"";position:absolute;inset:-14px;z-index:2;pointer-events:none;border:1px solid rgba(var(--c),.3);border-radius:calc(var(--a) + 14px) calc(var(--a) + 14px) calc(var(--r) + 14px) calc(var(--r) + 14px);animation:gl-frame 9s ease-in-out infinite alternate}
+.gl figure{position:relative;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.5),0 22px 34px -14px rgba(0,0,0,.75),0 70px 90px -40px #000,0 30px 100px -30px rgba(var(--c),.3);animation:gl-float 9s ease-in-out infinite alternate}
+.gl figure img{animation:gl-zoom 16s ease-in-out infinite alternate}
+.gl figure::before{content:"";position:absolute;z-index:1;top:-20%;bottom:-20%;left:0;width:45%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(var(--c),.16) 45%,rgba(255,255,255,.2) 50%,rgba(var(--c),.16) 55%,transparent);mix-blend-mode:screen;transform:translateX(-180%) skewX(-16deg);animation:gl-sheen 7s ease-in-out infinite}
+.gl figure::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(var(--c),.34)}
+.gl-g .bd-p{border:0}
+.gl-g .bd-u{z-index:1}
+@keyframes gl-float{from{translate:0 5px}to{translate:0 -7px}}
+@keyframes gl-frame{from{translate:0 -3px}to{translate:0 4px}}
+@keyframes gl-zoom{from{scale:1}to{scale:1.09}}
+@keyframes gl-halo{from{opacity:.55;scale:.95}to{opacity:1;scale:1.06}}
+@keyframes gl-sheen{0%,25%{transform:translateX(-180%) skewX(-16deg)}70%,100%{transform:translateX(320%) skewX(-16deg)}}
+@media(prefers-reduced-motion:reduce){.gl::before,.gl::after,.gl figure,.gl figure img,.gl figure::before{animation:none}}
 .bd-pw{grid-area:p;align-self:stretch;display:flex}.bd-pw .bd-p{flex:1}
 .wx-cost,#build{overflow:hidden;overflow:clip}
-@media(max-width:860px){.bd-pw{display:block;margin-top:34px;width:100%;max-width:460px;justify-self:center}.bd-pw .bd-p{margin-top:0}.gl::before{inset:-44px -20px}.gl figure::before{inset:-9px;border-radius:calc(var(--r) + 9px)}.gl-g .bd-p::before{border-radius:209px 209px 29px 29px}}
+@media(max-width:860px){.bd-pw{display:block;margin-top:34px;width:100%;max-width:460px;justify-self:center}.bd-pw .bd-p{margin-top:0}.gl::before{inset:-44px -20px}.gl::after{inset:-9px;border-radius:calc(var(--a) + 9px) calc(var(--a) + 9px) calc(var(--r) + 9px) calc(var(--r) + 9px)}}
