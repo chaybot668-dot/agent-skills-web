@@ -153,3 +153,18 @@ main .v2 h2.in span,main #goi h2.in,.cine li.on .au{animation:qsheen 2.4s .35s c
 /* đang xem bảng giá: cất nút nổi để không che giá và nút mua */
 body.qt-price .wc-ptfab,body.qt-price .wc-okxfab,body.qt-price .wch-fab{opacity:0;visibility:hidden;pointer-events:none}
 .buy-x{z-index:3;background:rgba(8,8,10,.6);border-radius:50%;text-shadow:0 1px 6px #000}
+
+/* Form liên hệ gói quỹ */
+.qf{max-width:640px;margin:34px auto;padding:28px;border:1px solid rgba(243,215,150,.35);border-radius:24px;background:#0b0c10;color:#f3ecdf;text-align:left;scroll-margin-top:150px}
+.qf h3{margin:0 0 6px;font-size:1.4rem;text-align:center;color:#f3ecdf}
+.qf-s{margin:0 0 18px;font-size:.85rem;text-align:center;color:#b9b2a4}
+.qf-s a{color:#f3d796}
+.qf-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.qf label{display:block;margin-bottom:14px;font-size:.85rem;color:#cfc8ba}
+.qf input,.qf textarea{display:block;box-sizing:border-box;width:100%;margin-top:6px;min-height:46px;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:#14151a;color:#f3ecdf;font:500 1rem Inter,sans-serif}
+.qf textarea{resize:vertical}
+.qf .err{border-color:#ef6b5e}
+.qf-m{min-height:1.2em;margin:12px 0;text-align:center;font-weight:700;color:#f3d796}
+.qf + .warn2{max-width:640px;margin-inline:auto}
+.qf .qf-s:last-child{margin:0}
+@media (max-width:600px){.qf{padding:20px}.qf-g{grid-template-columns:1fr}}
