@@ -2,7 +2,7 @@
    Không lấy được tỷ giá thì giữ nguyên giá VND, không dùng tỷ giá cũ. */
 (() => {
   "use strict";
-  const roots = ["#goi", "#goi-quy", "#buyDlg", "#faq"].map(s => document.querySelector(s)).filter(Boolean);
+  const roots = ["#goi", "#goi-quy", "#buyDlg", "#faq", "#dock"].map(s => document.querySelector(s)).filter(Boolean);
   if (!roots.length) return;
   const FULL = /(\d{1,3}(?:\.\d{3})+)\s*đ(?![\p{L}])/gu, MIL = /((?:\d+(?:,\d)?\s*\/\s*)*\d+(?:,\d)?)\s*triệu/g;
   let rate = 0;
