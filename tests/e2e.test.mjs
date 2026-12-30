@@ -1219,6 +1219,7 @@ test("Lịch 1:1: thành viên Elite đặt giờ trong khung cho phép, thấy 
   /* ADMIN: tab Lịch 1:1 */
   const a = await mockPage(b, { supreme: true, rpc: { is_admin: true, b11_admin_list: [] } }, { lang: "vi" });
   await a.goto("http://site.test/admin.html#bk"); await a.waitForSelector("#qlBk .bk-day");
+  await a.click("#qlBk .bk-nav[data-w='1']"); await a.waitForSelector("#qlBk button.bk-slot"); /* sang tuần sau: kết quả không phụ thuộc giờ chạy bài */
   assert.ok(await a.locator("#qlBk button.bk-slot").count() > 0, "admin thấy ô trống để báo bận");
   await a.click("[data-bday='1']"); assert.ok(await a.evaluate(() => window.__rpc.some(r => r[0] === "b11_admin_busy_day")));
   await a.close(); await b.close();

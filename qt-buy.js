@@ -3,12 +3,12 @@
 (() => {
   "use strict";
   const PLAN = {
-    "quant-1y": { n: "Quant Trading · 1 năm", old: 8900000, now: 6800000 },
-    "quant-3y": { n: "Quant Trading · 3 năm", old: 17900000, now: 13700000 },
-    "quant-life": { n: "Quant Trading · Trọn đời", old: 29000000, now: 22200000 },
-    "gold-1y": { n: "Wistone Gold · 1 năm", now: 5800000 },
-    "gold-3y": { n: "Wistone Gold · 3 năm", now: 12700000 },
-    "gold-life": { n: "Wistone Gold · Trọn đời", now: 21200000 },
+    "quant-1y": { n: "Quant Trading — NASDAQ · 1 năm", old: 8900000, now: 6800000 },
+    "quant-3y": { n: "Quant Trading — NASDAQ · 3 năm", old: 17900000, now: 13700000 },
+    "quant-life": { n: "Quant Trading — NASDAQ · Trọn đời", old: 29000000, now: 22200000 },
+    "gold-1y": { n: "Quant Trading — GOLD · 1 năm", now: 5800000 },
+    "gold-3y": { n: "Quant Trading — GOLD · 3 năm", now: 12700000 },
+    "gold-life": { n: "Quant Trading — GOLD · Trọn đời", now: 21200000 },
   };
   const AFTER = "Vào Khu Quant Trading để tải tệp, gửi yêu cầu kích hoạt và nhắn admin nhận mã.";
   const CODES = {};

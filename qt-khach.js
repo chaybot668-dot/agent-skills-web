@@ -4,7 +4,7 @@
   "use strict";
   const el = (tag, attrs, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs || {})) { if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else if (v != null && v !== false) e.setAttribute(k, v === true ? "" : v); } e.append(...kids.flat(Infinity).filter(x => x != null && x !== false)); return e; };
   const when = s => new Date(s).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" });
-  const PNAME = r => r.product === "gold" ? "Wistone Gold" : "Wistone Capital";
+  const PNAME = r => r.product === "gold" ? "Quant Trading — GOLD" : "Quant Trading — NASDAQ";
   const WHY = { waiting: "Bạn đang có một yêu cầu chờ admin xử lý.", busy: "Bạn gửi quá nhiều lần hôm nay. Vui lòng thử lại sau.", invalid: "Thông tin chưa đúng. Kiểm tra lại rồi gửi.", no_access: "Tài khoản chưa có gói Quant Trading.", login: "Vui lòng đăng nhập lại." };
   const chat = (list, meAdmin) => el("div", { class: "qk-chat" }, list.length ? list.map(m => el("p", { class: "qk-msg" + (m.admin === meAdmin ? " is-me" : "") }, el("b", {}, m.admin ? "Admin" : "Khách"), " " + when(m.at), el("span", {}, m.body))) : el("p", { class: "qk-soft" }, "Chưa có tin nhắn."));
   const box = (title, ...kids) => el("section", { class: "mb-box qk-box" }, el("h2", { class: "mb-h2" }, title), ...kids);
@@ -34,7 +34,7 @@
   const LICENSE_URL = "https://license.wistonecapital.com";
   const T = {
     vi: {
-      title: "Wistone Capital 2.15: hướng dẫn cài đặt và sử dụng", lead: "Đi lần lượt bốn chặng dưới đây là hệ thống chạy được.", plan: "Gói của bạn: ",
+      title: "Quant Trading — NASDAQ 2.15: hướng dẫn cài đặt và sử dụng", lead: "Đi lần lượt bốn chặng dưới đây là hệ thống chạy được.", plan: "Gói của bạn: ",
       path: [["Trước khi cài", "Máy, tài khoản, mã"], ["Cài đặt", "Tải tệp, 3 bước"], ["Kích hoạt", "Mã, thông số, kiểm tra"], ["Vận hành", "Giờ chạy, bảng, sự cố"]],
       before: ["MetaTrader 5 trên máy tính Windows.", "Tài khoản demo, đơn vị USD, kiểu hedging. Tài khoản thật bị từ chối.", "Gói cá nhân và quà tặng Supreme chỉ dùng cho tài khoản giao dịch cá nhân. Tài khoản thi quỹ hoặc quỹ cấp vốn phải mua gói quỹ (trọn đời, 222.000.000đ).", "Mã kích hoạt do admin Wistone Capital cấp theo số tài khoản MT5 của bạn.", "Mỗi tài khoản chỉ chạy một hệ thống. Không đặt lệnh tay, không chạy bot khác trên tài khoản đó."],
       s1: ["Bước 1. Chép tệp", "Trong MT5 chọn \"File\", \"Open Data Folder\". Mở thư mục MQL5\\Experts, chép WistoneCapital.ex5 vào. Trong bảng \"Navigator\", chuột phải \"Expert Advisors\", chọn \"Refresh\"."],
@@ -54,7 +54,7 @@
       noteT: "Lưu ý quan trọng", notes: ["Giao dịch có thể mất tiền. Kết quả quá khứ không bảo đảm tương lai.", "Bạn tự kiểm luật của quỹ trước khi dùng. The5ers, điều khoản 10.1.7, hạn chế bot của bên thứ ba khi người khác mở cùng lệnh và bạn không có mã nguồn. Vi phạm có thể mất tài khoản.", "Cấm bẻ khóa, dịch ngược, vượt rào cản, sao chép hoặc chia sẻ hệ thống. Số tài khoản, tên sàn và mã kích hoạt được gửi về admin. Vi phạm sẽ bị chấm dứt quyền dùng và khóa."]
     },
     en: {
-      title: "Wistone Capital 2.15: Installation and User Guide", lead: "Follow the four stages below to get the system running.", plan: "Your plan: ",
+      title: "Quant Trading — NASDAQ 2.15: Installation and User Guide", lead: "Follow the four stages below to get the system running.", plan: "Your plan: ",
       path: [["Before you start", "PC, account, code"], ["Installation", "Download, 3 steps"], ["Activation", "Code, inputs, check"], ["Operation", "Hours, panel, help"]],
       before: ["MetaTrader 5 on a Windows PC.", "A demo account, in USD, hedging type. Real accounts are rejected.", "Individual licences and Supreme gifts are for personal trading accounts only. Prop firm challenge or funded accounts require a fund licence (lifetime only, VND 222,000,000).", "An activation code issued by the Wistone Capital admin for your MT5 account number.", "One system per account. Do not place manual trades or run other robots on that account."],
       s1: ["Step 1. Copy the file", "In MT5 choose \"File\", \"Open Data Folder\". Open MQL5\\Experts and copy WistoneCapital_EN.ex5 into it. In the \"Navigator\" panel, right-click \"Expert Advisors\" and choose \"Refresh\"."],
@@ -76,7 +76,7 @@
   };
   // Gold dùng chung bố cục với Capital; chỉ thay những chỗ khác nhau (theo tài liệu "Wistone Gold 1.0").
   T.vi.gold = {
-    title: "Wistone Gold 1.0: hướng dẫn cài đặt và sử dụng",
+    title: "Quant Trading — GOLD 1.0: hướng dẫn cài đặt và sử dụng",
     fix: T.vi.fix.slice(0, -1).concat([["Gắn vào rồi không hiện gì", "Mở thẻ \"Experts\" đọc dòng báo lỗi. Thường do chọn sai cỡ tài khoản hoặc gắn sai biểu đồ (phải là XAUUSD)"]]),
     before: ["MetaTrader 5 trên máy tính hoặc VPS Windows.", "Tài khoản MT5 đơn vị USD, kiểu hedging.", "Vốn gợi ý từ 25.000 USD ở phương án Bền vững. Vốn nhỏ hơn thì hệ thống có thể không vào lệnh.", "Gói cá nhân và quà tặng Supreme chỉ dùng cho tài khoản giao dịch cá nhân.", "Mã kích hoạt do admin Wistone Capital cấp. Mỗi mã dùng cho một tài khoản và một máy.", "Tài khoản này chỉ chạy một hệ thống."],
     s1: ["Bước 1. Chép tệp", "Trong MT5 chọn \"File\", \"Open Data Folder\". Mở thư mục MQL5\\Experts, chép WistoneGold.ex5 vào. Trong bảng \"Navigator\", chuột phải \"Expert Advisors\", chọn \"Refresh\"."],
@@ -88,7 +88,7 @@
     notes: ["Giao dịch có thể mất tiền. Kết quả quá khứ không bảo đảm tương lai.", "Kiểm luật quỹ trước khi dùng. The5ers, điều khoản 10.1.7, hạn chế bot của bên thứ ba khi người khác mở cùng lệnh và bạn không có mã nguồn. Vi phạm có thể mất tài khoản.", "Cấm chia sẻ mã hoặc tệp, sao chép, dịch ngược, vượt rào cản. Số tài khoản, tên sàn, mã máy (đã mã hóa một chiều) và mã kích hoạt được gửi về admin."]
   };
   T.en.gold = {
-    title: "Wistone Gold 1.0: Installation and User Guide",
+    title: "Quant Trading — GOLD 1.0: Installation and User Guide",
     fix: T.en.fix.slice(0, -1).concat([["Nothing appears on the chart", "Read the message in the \"Experts\" tab. Usually a wrong account size or the wrong chart (it must be XAUUSD)"]]),
     before: ["A Windows PC or Windows VPS with MetaTrader 5.", "An MT5 account in USD, hedging type.", "Suggested capital from 25,000 USD on the Steady plan. Below that the system may not open trades.", "Individual licences and Supreme gifts are for personal trading accounts only.", "An activation code from the Wistone Capital admin. One code, one account, one computer.", "Run only this system on the account."],
     s1: ["Step 1. Copy the file", "In MT5 choose \"File\", \"Open Data Folder\". Open MQL5\\Experts and copy WistoneGold_EN.ex5 into it. In the \"Navigator\" panel, right-click \"Expert Advisors\" and choose \"Refresh\"."],
@@ -130,7 +130,7 @@
     let lang = get("qk_lang"), at = Math.min(6, Math.max(0, Number(get("qk_step")) || 0));
     if (lang !== "vi" && lang !== "en") lang = document.documentElement.lang === "en" ? "en" : "vi";
     const show = scroll => {
-      const gold = sys === "gold", l = lang, t = gold ? Object.assign({}, T[l], T[l].gold) : T[l], w = W[l], name = gold ? "Wistone Gold" : "Wistone Capital", sym = gold ? "XAUUSD" : "USTEC";
+      const gold = sys === "gold", l = lang, t = gold ? Object.assign({}, T[l], T[l].gold) : T[l], w = W[l], name = gold ? "Quant Trading — GOLD" : "Quant Trading — NASDAQ", sym = gold ? "XAUUSD" : "USTEC";
       const ex = name.replace(" ", "") + (l === "en" ? "_EN.ex5" : ".ex5"), ea = ex.replace(".ex5", "");
       const lg = (v, label) => el("button", { type: "button", class: "qk-lg" + (l === v ? " is-on" : ""), "aria-pressed": String(l === v), onclick: () => { lang = v; keep("qk_lang", v); show(); } }, label);
       const go = i => { at = i; keep("qk_step", i); show(true); };
@@ -188,8 +188,8 @@
       let want = null; try { want = localStorage.getItem("qk_sys"); } catch (e) { }
       const render = id => {
         sys = id;
-        const gold = id === "gold", name = gold ? "Wistone Gold" : "Wistone Capital", list = el("div"), note = el("p", { class: "qk-note", role: "status" });
-        const tabs = owned.length < 2 ? null : el("div", { class: "qk-sys", role: "group", "aria-label": "Chọn hệ thống" }, owned.map(([k]) => el("button", { type: "button", class: "qk-lg" + (k === id ? " is-on" : ""), "aria-pressed": String(k === id), onclick: () => { keep(k); render(k); } }, k === "gold" ? "Wistone Gold" : "Wistone Capital")));
+        const gold = id === "gold", name = gold ? "Quant Trading — GOLD" : "Quant Trading — NASDAQ", list = el("div"), note = el("p", { class: "qk-note", role: "status" });
+        const tabs = owned.length < 2 ? null : el("div", { class: "qk-sys", role: "group", "aria-label": "Chọn hệ thống" }, owned.map(([k]) => el("button", { type: "button", class: "qk-lg" + (k === id ? " is-on" : ""), "aria-pressed": String(k === id), onclick: () => { keep(k); render(k); } }, k === "gold" ? "Quant Trading — GOLD" : "Quant Trading — NASDAQ")));
         holder.replaceChildren(guide(id, tabs, owned.find(o => o[0] === id)[1],
           el("div", { class: "qk-act" }, el("h3", {}, "Tải về"), list, note, el("p", { class: "qk-soft" }, "Tệp chỉ dành cho bạn. Không sao chép, chuyển giao hay dịch ngược; vi phạm sẽ bị khóa mã.")),
           el("div", { class: "qk-act" }, el("h3", {}, "Yêu cầu cấp mã " + name), el("p", {}, "Nhập số tài khoản MT5" + (gold ? "" : " demo") + " rồi bấm nút. Admin cấp mã thủ công, mã sẽ hiện ngay tại đây."), el("p", {}, el("b", {}, "Admin chỉ duyệt mã cho nhà giao dịch cá nhân. "), gold ? "Bạn nhận tệp chạy (.ex5), không nhận mã nguồn." : "Tài khoản quỹ chỉ được duyệt khi đã mua gói quỹ. Gói cá nhân nhận tệp chạy (.ex5), không nhận mã nguồn; mã nguồn của gói quỹ do admin giao riêng."), reqs,
@@ -221,7 +221,7 @@
       el("p", {}, el("a", { class: "btn btn-ghost", href: "https://license.wistonecapital.com/", target: "_blank", rel: "noopener" }, "Mở trang tạo mã"), " ", el("button", { type: "button", class: "btn btn-ghost", onclick: again }, "Làm mới")),
       ...(rows.length ? rows.map(u => box((u.name || u.email) + (u.plan ? " · Capital " + u.plan : "") + (u.gold ? " · Gold " + u.gold : "") + (u.plan || u.gold ? "" : " · chưa mua"),
         el("p", { class: "qk-soft" }, u.email + (u.zalo ? " · Zalo " + u.zalo : "")),
-        u.plan && u.gold ? null : form("Cấp quyền cho khách này", el("select", { name: "g", "aria-label": "Gói cấp quyền" }, el("option", { value: "quant-1y:365" }, "Quant Trading · 1 năm"), el("option", { value: "quant-3y:1095" }, "Quant Trading · 3 năm"), el("option", { value: "quant-life:" }, "Quant Trading · Trọn đời"), el("option", { value: "gold-1y:365" }, "Wistone Gold · 1 năm"), el("option", { value: "gold-3y:1095" }, "Wistone Gold · 3 năm"), el("option", { value: "gold-life:" }, "Wistone Gold · Trọn đời")), async f => {
+        u.plan && u.gold ? null : form("Cấp quyền cho khách này", el("select", { name: "g", "aria-label": "Gói cấp quyền" }, el("option", { value: "quant-1y:365" }, "Quant Trading · 1 năm"), el("option", { value: "quant-3y:1095" }, "Quant Trading · 3 năm"), el("option", { value: "quant-life:" }, "Quant Trading · Trọn đời"), el("option", { value: "gold-1y:365" }, "Quant Trading — GOLD · 1 năm"), el("option", { value: "gold-3y:1095" }, "Quant Trading — GOLD · 3 năm"), el("option", { value: "gold-life:" }, "Quant Trading — GOLD · Trọn đời")), async f => {
           const [prod, days] = f.g.value.split(":");
           if (!confirm("Cấp " + f.g.selectedOptions[0].text + " cho " + u.email + " (không thu tiền)?")) return "";
           const r = await sb.rpc("admin_grant_access", { p_email: u.email, p_product: prod, p_days: days ? Number(days) : null }); if (r.error) return "Chưa cấp được: " + r.error.message;
