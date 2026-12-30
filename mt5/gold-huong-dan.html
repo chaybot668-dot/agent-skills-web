@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://qgmobyxanpfoclgpfwvm.supabase.co https://cloudflareinsights.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title data-vi="Hướng dẫn cài đặt Wistone Gold" data-en="Wistone Gold install guide">Hướng dẫn cài đặt Wistone Gold</title>
+<link rel="icon" type="image/png" href="../img/favicon-64.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="mt5.css?v=1">
+<script src="mt5.js?v=1" defer></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="../index.html"><img src="../img/logo-96.webp" alt="" width="20" height="32"> WISTONE CAPITAL</a>
+<nav><a href="./"><span class="vi" lang="vi">Tổng quan</span><span class="en" lang="en">Overview</span></a><a href="capital.html">Capital</a><a href="gold.html">Gold</a><a href="./#dang-ky"><span class="vi" lang="vi">Đăng ký mua</span><span class="en" lang="en">Register</span></a></nav><button type="button" id="lg" aria-label="Language">EN</button></header>
+<p class="risk"><span class="vi" lang="vi"><b>Cảnh báo rủi ro:</b> giao dịch có thể làm bạn mất tiền. Số trên trang này là mô phỏng trên dữ liệu quá khứ, không phải tài khoản thật. Kết quả quá khứ không bảo đảm tương lai.</span><span class="en" lang="en"><b>Risk warning:</b> trading can lose money. Figures on this site are a backtest on historical data, not a live account. Past results do not guarantee future results.</span></p>
+<main>
+<article class="doc vi" lang="vi"><h1>Hướng dẫn cài đặt Wistone Gold</h1><h2>Giới thiệu</h2>
+<p>Wistone Gold là hệ thống giao dịch tự động trên vàng (XAUUSD) cho MetaTrader 5. Không giữ lệnh qua đêm. Trung bình khoảng 6 lệnh mỗi tháng, có tuần không có lệnh nào; đó là bình thường.</p>
+<h2>Trước khi cài</h2>
+<ul>
+<li>Máy tính Windows có MetaTrader 5, hoặc VPS Windows (nên dùng để chạy liên tục).</li>
+<li>Tài khoản MT5 đơn vị <b>USD</b>, kiểu <b>hedging</b>: tài khoản thi quỹ, tài khoản quỹ hoặc tài khoản cá nhân (tiền thật).</li>
+<li>Vốn gợi ý từ <b>25.000 USD</b> ở phương án Bền vững. Vốn nhỏ hơn thì khối lượng tính ra dưới 0,01 lot và hệ thống không vào lệnh.</li>
+<li>Mã kích hoạt do admin Wistone Capital cấp. Mỗi mã dùng cho một tài khoản và một máy.</li>
+<li>Tài khoản này chỉ chạy một hệ thống.</li>
+</ul>
+<h2>Cài đặt</h2>
+<p><b>Bước 1. Chép tệp.</b> Trong MT5 chọn "File", "Open Data Folder". Mở <code>MQL5\Experts</code>, chép <code>WistoneGold.ex5</code> vào. Trong "Navigator", chuột phải "Expert Advisors", chọn "Refresh".</p>
+<p><b>Bước 2. Cho phép kết nối.</b> "Tools", "Options", thẻ "Expert Advisors": tích "Allow algorithmic trading"; tích "Allow WebRequest for listed URL" và thêm <code>https://license.wistonecapital.com</code>; bấm "OK".</p>
+<p><b>Bước 3. Gắn vào biểu đồ.</b> Mở biểu đồ <code>XAUUSD</code>. Khung thời gian nào cũng được (M1, M5, H1...), hệ thống chạy như nhau. Kéo "WistoneGold" vào biểu đồ, thẻ "Common" tích "Allow Algo Trading".</p>
+<p><b>Bước 4. Điền thẻ "Inputs".</b></p>
+<div class="tw"><table class="guide"><thead><tr><th>Ô</th><th>Chọn gì</th></tr></thead><tbody><tr><td>"Quỹ"</td><td>The5ers High Stakes, The5ers Winter, FTMO 2-Step, FTMO 1-Step, Crypto Fund Trader 2-Phase. Tài khoản cá nhân chọn The5ers High Stakes và "Cầm tài khoản quỹ"</td></tr><tr><td>"Tài khoản quỹ"</td><td>100.000, 50.000, hoặc "Cỡ khác" rồi nhập số</td></tr><tr><td>"Phương án"</td><td>Bền vững, Cân bằng, hoặc Tăng trưởng. Người mới nên chọn Bền vững</td></tr><tr><td>"Giai đoạn"</td><td>Thi vòng 1, Thi vòng 2, hoặc Cầm tài khoản quỹ</td></tr><tr><td>"Mã kích hoạt"</td><td>Dán mã admin cấp</td></tr><tr><td>"Giờ máy chủ"</td><td>Exness: true. The5ers, FTMO: false</td></tr><tr><td>"Đạt mức lời này thì dừng"</td><td>0 là không dùng. Gợi ý từ 2 (%) một tháng trở lên</td></tr><tr><td>"Đơn vị", "Tính theo"</td><td>% vốn hoặc USD; theo tháng, tuần, ngày, hoặc tổng</td></tr><tr><td>"Đạt thì đóng luôn lệnh đang mở"</td><td>false: lệnh đang mở chạy tiếp. true: đóng ngay</td></tr></tbody></table></div>
+<p>Bấm "OK", rồi bấm "Algo Trading" trên thanh công cụ cho chuyển màu xanh.</p>
+<p><b>Bước 5. Kiểm.</b> Bảng trên biểu đồ ghi "HỆ THỐNG ĐANG CHẠY" và dòng "Giấy phép: ...".</p>
+<h2>Giờ chạy (giờ Việt Nam)</h2>
+<div class="tw"><table class="guide"><thead><tr><th>Mùa ở Mỹ</th><th>Mở lệnh mới</th><th>Đóng hết lệnh</th><th>Thứ Sáu ngừng mở lệnh</th></tr></thead><tbody><tr><td>Mùa hè (giữa tháng 3 đến đầu tháng 11)</td><td>05:05 sáng đến 02:00 đêm</td><td>02:50</td><td>00:00 đêm</td></tr><tr><td>Mùa đông (đầu tháng 11 đến giữa tháng 3)</td><td>06:05 sáng đến 03:00 đêm</td><td>03:50</td><td>01:00 đêm</td></tr></tbody></table></div>
+<p>Nghỉ thứ Bảy và Chủ nhật. Ngày Mỹ nghỉ lễ, sàn vàng đóng sớm thì hệ thống ngừng mở lệnh sớm hơn. Hệ thống cũng tạm không mở lệnh quanh tin lớn của Mỹ.</p>
+<h2>Bạn cần</h2>
+<ul>
+<li>Bật máy, mở MT5, có mạng suốt giờ chạy. Tắt chế độ ngủ của Windows, tắt tự khởi động lại khi cập nhật.</li>
+<li>Giữ nút "Algo Trading" màu xanh.</li>
+<li>Mỗi ngày nhìn bảng một lần: trạng thái "HỆ THỐNG ĐANG CHẠY".</li>
+<li>Đọc luật của quỹ trước khi dùng.</li>
+</ul>
+<h2>Không được</h2>
+<ul>
+<li>Đặt lệnh tay hoặc chạy bot khác trên cùng tài khoản.</li>
+<li>Sửa, xóa hay đóng lệnh của hệ thống.</li>
+<li>Gắn hai lần trên hai biểu đồ, hoặc chạy cùng tài khoản trên hai máy.</li>
+<li>Chia sẻ mã hoặc tệp, sao chép, dịch ngược, vượt rào cản. Vi phạm sẽ bị khóa.</li>
+</ul>
+<h2>Bảng trên biểu đồ</h2>
+<p>Từ trên xuống: trạng thái và giờ hiện tại có mở lệnh hay không; nút "TẮT HỆ THỐNG" / "BẬT HỆ THỐNG"; giờ chạy; lời lỗ hôm nay, tuần này, tháng này, tổng cộng; lệnh đang mở; mục tiêu thi hoặc điều kiện rút; mức còn được lỗ; dòng giấy phép.</p>
+<p>Nút "TẮT HỆ THỐNG": không mở lệnh mới, lệnh đang mở vẫn được quản lý.</p>
+<h2>Gặp sự cố</h2>
+<div class="tw"><table class="guide"><thead><tr><th>Thấy gì</th><th>Làm gì</th></tr></thead><tbody><tr><td>"HỆ THỐNG CHƯA ĐƯỢC KÍCH HOẠT"</td><td>Đã mua: liên hệ admin. Chưa mua: đăng ký trên wistonecapital.com</td></tr><tr><td>"Cho phép WebRequest"</td><td>Làm lại Bước 2</td></tr><tr><td>"HỆ THỐNG CHƯA CHẠY"</td><td>Bấm "Algo Trading", hoặc F7, thẻ "Common", tích "Allow Algo Trading"</td></tr><tr><td>"Tài khoản có lệnh khác"</td><td>Đóng lệnh tay, gỡ bot khác</td></tr><tr><td>"Mã này không dành cho tài khoản này"</td><td>Liên hệ admin để đổi tài khoản. Đừng thử lại nhiều lần</td></tr><tr><td>Đổi máy hoặc đổi tài khoản</td><td>Báo admin trước</td></tr></tbody></table></div>
+<h2>Lưu ý quan trọng</h2>
+<ul>
+<li>Giao dịch có thể mất tiền. Kết quả quá khứ không bảo đảm tương lai.</li>
+<li>Kiểm luật quỹ trước khi dùng. The5ers, điều khoản 10.1.7, hạn chế bot của bên thứ ba khi người khác mở cùng lệnh và bạn không có mã nguồn. Vi phạm có thể mất tài khoản.</li>
+<li>Số tài khoản, tên sàn, mã máy (đã mã hóa một chiều) và mã kích hoạt được gửi về admin.</li>
+</ul></article><article class="doc en" lang="en"><h1>Wistone Gold install guide</h1><h2>What it is</h2>
+<p>Wistone Gold is an automated trading system for gold (XAUUSD) on MetaTrader 5. No overnight positions. About 6 trades a month on average; some weeks have none.</p>
+<h2>Before you install</h2>
+<ul>
+<li>A Windows PC or Windows VPS with MetaTrader 5.</li>
+<li>An MT5 account in <b>USD</b>, <b>hedging</b> type: prop evaluation, funded or personal live account.</li>
+<li>Suggested capital from <b>25,000 USD</b> on the Steady plan. Below that the lot size falls under 0.01 and no trade is opened.</li>
+<li>An activation code from the Wistone Capital admin. One code, one account, one computer.</li>
+<li>Run only this system on the account.</li>
+</ul>
+<h2>Install</h2>
+<ol>
+<li>In MT5 choose "File", "Open Data Folder". Copy <code>WistoneGold_EN.ex5</code> to <code>MQL5\Experts</code>. Right-click "Expert Advisors", "Refresh".</li>
+<li>"Tools", "Options", "Expert Advisors": tick "Allow algorithmic trading"; tick "Allow WebRequest for listed URL" and add <code>https://license.wistonecapital.com</code>.</li>
+<li>Open an <code>XAUUSD</code> chart (any timeframe), drag the system onto it, tick "Allow Algo Trading".</li>
+<li>Fill in "Inputs":</li>
+</ol>
+<div class="tw"><table class="guide"><thead><tr><th>Input</th><th>Choose</th></tr></thead><tbody><tr><td>"Prop firm"</td><td>The5ers High Stakes, The5ers Winter, FTMO 2-Step, FTMO 1-Step, Crypto Fund Trader 2-Phase. Personal account: The5ers High Stakes with "Funded account"</td></tr><tr><td>"Fund account"</td><td>100,000, 50,000, or "Other size"</td></tr><tr><td>"Plan"</td><td>Steady, Balanced or Growth. Start with Steady</td></tr><tr><td>"Stage"</td><td>Evaluation step 1, step 2, or Funded account</td></tr><tr><td>"Activation code"</td><td>Paste your code</td></tr><tr><td>"Server clock"</td><td>Exness: true. The5ers, FTMO: false</td></tr><tr><td>"Stop at this profit"</td><td>0 is off. We suggest 2 (%) a month or more</td></tr><tr><td>"Unit", "Period"</td><td>% or USD; per month, week, day, or total</td></tr><tr><td>"Also close open trades when reached"</td><td>false: open trades keep running. true: close at once</td></tr></tbody></table></div>
+<ol start="5">
+<li>Click "Algo Trading" until it is green. The panel must say "SYSTEM IS RUNNING" and show your license.</li>
+</ol>
+<h2>Hours (New York time)</h2>
+<p>Entries from 18:05 to 15:00 the next day, everything closed by 15:50. Friday: no new entries after 13:00. Closed on weekends; earlier on US holidays. No new entries around major US news.</p>
+<h2>You must</h2>
+<ul>
+<li>Keep the computer, MT5 and internet on during the hours. Turn off sleep and automatic restarts.</li>
+<li>Keep "Algo Trading" green and look at the panel once a day.</li>
+<li>Read your prop firm's rules before use.</li>
+</ul>
+<h2>Never</h2>
+<ul>
+<li>Trade by hand or run another bot on the same account.</li>
+<li>Edit, delete or close the system's orders.</li>
+<li>Share your code or file, copy or decompile. Violations are locked.</li>
+</ul>
+<h2>Troubleshooting</h2>
+<div class="tw"><table class="guide"><thead><tr><th>You see</th><th>Do</th></tr></thead><tbody><tr><td>"SYSTEM NOT ACTIVATED"</td><td>Bought: contact the admin. Not yet: register at wistonecapital.com</td></tr><tr><td>"Allow WebRequest"</td><td>Redo step 2</td></tr><tr><td>"SYSTEM NOT RUNNING"</td><td>Click "Algo Trading" or tick "Allow Algo Trading" (F7)</td></tr><tr><td>"Code is for another account"</td><td>Contact the admin. Do not retry many times</td></tr></tbody></table></div>
+<h2>Important</h2>
+<ul>
+<li>Trading can lose money. Past results do not guarantee future results.</li>
+<li>Check your firm's rules on third-party automated systems before use.</li>
+<li>Account number, broker, a one-way device ID and your code are sent to the admin.</li>
+</ul></article>
+</main>
+<footer><p><span class="vi" lang="vi"><b>Cảnh báo rủi ro:</b> giao dịch có thể làm bạn mất tiền. Số trên trang này là mô phỏng trên dữ liệu quá khứ, không phải tài khoản thật. Kết quả quá khứ không bảo đảm tương lai.</span><span class="en" lang="en"><b>Risk warning:</b> trading can lose money. Figures on this site are a backtest on historical data, not a live account. Past results do not guarantee future results.</span></p><p>© 2026 wistonecapital.com · <a href="../privacy.html"><span class="vi" lang="vi">Quyền riêng tư</span><span class="en" lang="en">Privacy</span></a></p></footer>
+</body>
+</html>
