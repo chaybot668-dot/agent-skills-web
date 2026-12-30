@@ -1,0 +1,45 @@
+/* Khối lợi nhuận #loi-nhuan: nền tối mặc định, có bộ màu riêng cho giao diện sáng. */
+#loi-nhuan{--tx:#f4efe2;--tx2:#b9b2a2;--line:rgba(255,255,255,.12);--card:rgba(255,255,255,.035);--gold:#e9b44c;--gold-t:#f1dca6;--up:#f1dca6;--down:#ff8a7a;--down-f:rgba(239,107,94,.32);--band:rgba(239,107,94,.13)}
+html[data-theme=light] #loi-nhuan{--tx:#1c1710;--tx2:#5b5343;--line:rgba(70,52,20,.18);--card:rgba(255,255,255,.62);--gold:#9a6c10;--gold-t:#7a5a10;--up:#6d4f0c;--down:#a8301f;--down-f:rgba(168,48,31,.24);--band:rgba(168,48,31,.09)}
+#loi-nhuan h2,#loi-nhuan h3,#loi-nhuan figcaption,#loi-nhuan summary,#loi-nhuan .kq-sub{color:var(--tx)}
+.kq-wait,.kq-must{color:var(--tx2)}
+.kq-must{font-size:.86rem;border-left:2px solid var(--gold);padding-left:12px;margin:0 0 22px;max-width:60ch}
+.kq-ctl{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.kq-sw{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px}
+.kq-sw button{font:inherit;font-size:.86rem;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--tx2);cursor:pointer}
+.kq-sw button[aria-pressed=true]{background:linear-gradient(135deg,#f6d98a,#c99a3a);color:#14100a;font-weight:700}
+.kq-sub{font-size:.95rem;margin:0 0 18px}.kq-sub a{text-decoration:underline}
+.kq-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.kq-card{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:22px}
+.kq-card h3{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px}
+.kq-card .big{font-size:clamp(2.1rem,6vw,3rem);font-weight:800;line-height:1.1;margin:0;color:var(--up);font-variant-numeric:tabular-nums}
+.kq-card.down .big{color:var(--down)}
+.kq-card .big small{font-size:.9rem;font-weight:600;color:var(--tx2)}
+.kq-card .of{color:var(--tx2);margin:6px 0 14px;font-size:.9rem}
+.kq-card dl{margin:0}.kq-card dl div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:.86rem}
+.kq-card dt{color:var(--tx2)}.kq-card dd{margin:0;text-align:right;color:var(--tx);font-variant-numeric:tabular-nums}
+.kq-fig{margin:14px 0 0;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:18px 16px}
+.kq-fig figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-weight:700;font-size:.95rem;margin-bottom:10px}
+.kq-fig figcaption span{font-weight:500;font-size:.78rem;color:var(--tx2)}
+.kq-fig figcaption i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--down-f)}
+.kq-ch svg{display:block;max-width:100%;height:auto;touch-action:pan-y}
+.kq-ch text{font-size:11px;fill:var(--tx2)}.kq-ch .cap{fill:var(--tx);font-weight:600}.kq-ch .neg{fill:var(--down)}
+.kq-ch .g{stroke:var(--line);fill:none}.kq-ch .z{stroke:var(--tx2);stroke-opacity:.6}
+.kq-ch .eq{fill:none;stroke:var(--gold);stroke-width:2;stroke-linejoin:round}.kq-ch .area{fill:var(--gold);opacity:.12}
+.kq-ch .dd{fill:var(--down-f);stroke:var(--down);stroke-width:1}.kq-ch .band{fill:var(--band)}.kq-ch .cur{stroke:var(--tx);stroke-dasharray:3 3;fill:none}
+.kq-read{font-size:.82rem;color:var(--tx2);margin:8px 0 0;min-height:2.6em}
+.kq-yr{list-style:none;margin:0;padding:0}
+.kq-yr li{display:grid;grid-template-columns:3.2em minmax(0,1fr) 5em;gap:10px;align-items:center;padding:6px 0;font-size:.86rem;font-variant-numeric:tabular-nums}
+.kq-yr.has-dd li{grid-template-columns:3.2em minmax(0,1fr) 5em 4.4em}
+.kq-yr .y{color:var(--tx2)}.kq-yr b{text-align:right;color:var(--tx)}.kq-yr b.neg,.kq-yr em{color:var(--down)}.kq-yr em{font-style:normal;text-align:right;font-size:.8rem}
+.kq-yr .bar{height:10px}.kq-yr .bar i{display:block;height:100%;border-radius:0 6px 6px 0;background:linear-gradient(90deg,#8a6420,#e9b44c)}.kq-yr .bar i.neg{background:var(--down)}
+.kq-all{margin-top:14px;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:6px 16px}
+.kq-all summary{cursor:pointer;font-weight:700;padding:12px 0}
+.kq-tw{overflow-x:auto}.kq-all table{width:100%;border-collapse:collapse;font-size:.84rem;font-variant-numeric:tabular-nums}
+.kq-all th,.kq-all td{padding:9px 6px;border-top:1px solid var(--line);text-align:right;vertical-align:top;color:var(--tx)}
+.kq-all th[scope=row],.kq-all thead th:first-child{text-align:left;font-weight:500;color:var(--tx2)}
+.kq-all td.on,.kq-all thead th.on{background:rgba(233,180,76,.12)}
+.kq-all td span{display:block;white-space:nowrap}.kq-all td small{display:block;color:var(--tx2);white-space:nowrap}
+.kq-foot{font-size:.78rem;color:var(--tx2);margin-top:16px}
+html[data-theme=light] #loi-nhuan .cta .btn:not(.main){color:#1c1710}
+@media (max-width:420px){.kq-sw{width:100%}.kq-sw button{flex:1;padding:0 6px}.kq-all th,.kq-all td{padding:8px 3px;font-size:.76rem}.kq-all td small{white-space:normal}}

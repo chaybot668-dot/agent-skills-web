@@ -202,7 +202,7 @@
 "edge",
 "hoa von"
 ],
-"a": "Kỳ vọng = tỷ lệ thắng × lãi trung bình − tỷ lệ thua × lỗ trung bình − chi phí. Trên 672 lệnh mô phỏng 2020–2026 (NASDAQ, mức Tăng trưởng, tài khoản 100.000 USD): lãi trung bình 669 USD mỗi khi đúng, lỗ trung bình 368 USD mỗi khi sai, trung bình mỗi lệnh lãi khoảng 95 USD, chưa gồm trượt giá thật.",
+"a": "Kỳ vọng = tỷ lệ thắng × lãi trung bình − tỷ lệ thua × lỗ trung bình − chi phí. Trên 688 lệnh mô phỏng 2020–2026 (NASDAQ, mức Tăng trưởng, tài khoản cá nhân 100.000 USD): lãi trung bình 708 USD mỗi khi đúng, lỗ trung bình 369 USD mỗi khi sai, trung bình mỗi lệnh lãi khoảng 102 USD, chưa gồm trượt giá thật.",
 "links": [
 [
 "Công cụ mô phỏng",
@@ -259,7 +259,7 @@
 "lua dao",
 "uy tin"
 ],
-"a": "Toàn bộ số liệu là mô phỏng trên dữ liệu quá khứ 2020–2026, không phải tài khoản thật, và chưa có kiểm toán độc lập. Đã trừ spread và hoa hồng, chưa tính trượt giá.",
+"a": "Toàn bộ số liệu là mô phỏng trên dữ liệu quá khứ 2020–2026, không phải tài khoản thật, và chưa có kiểm toán độc lập. Có hai bộ số: tài khoản cá nhân (MT5, máy chủ demo Exness) và tài khoản quỹ (phí The5ers).",
 "links": [
 [
 "Trung tâm dữ liệu",
