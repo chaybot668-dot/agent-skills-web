@@ -90,3 +90,4 @@
 .qk-tb thead{display:none}.qk-tb,.qk-tb tbody,.qk-tb tr,.qk-tb td{display:block;width:100%}.qk-tb tr{border-bottom:1px solid var(--line);padding:8px 0}.qk-tb td{border:0;padding:2px 0}.qk-tb td:first-child{width:100%}}
 @media (prefers-reduced-motion:reduce){.qk-page{animation:none}.qk-line i{transition:none}}
 .qk-grp{justify-self:stretch;padding:8px 10px;border-radius:8px;border:1px solid #2c2f36;color:#FFF1C4}.qk-grp.is-dim{color:#8d94a1;border-style:dashed}
+.qk-sys{justify-self:center;display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:4px;border-radius:999px;border:1px solid rgba(244,239,226,.25);background:rgba(0,0,0,.45);width:max-content;max-width:100%;margin-inline:auto}

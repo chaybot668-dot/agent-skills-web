@@ -26,7 +26,7 @@
     } catch (e) { /* không đọc được: khách vẫn tự nhập mã */ }
   }
   const $ = s => document.querySelector(s), vnd = n => n.toLocaleString("vi-VN") + "đ";
-  const dlg = $("#buyDlg"), code = $("#buyCode"), zalo = $("#buyZalo"), ack = $("#buyAck"), msg = $("#buyMsg"), go = $("#buyGo");
+  const dlg = $("#buyDlg"), code = $("#buyCode"), ack = $("#buyAck"), msg = $("#buyMsg"), go = $("#buyGo");
   if (!dlg) return;
   const ref = $("#buyRef");
   const sb = window.supabase ? window.supabase.createClient("https://qgmobyxanpfoclgpfwvm.supabase.co", "sb_publishable_IWf00NPmxrOtepvJa9GQag_FQOj5-71",
@@ -43,9 +43,15 @@
     } catch (e) { }
   };
   const open = async k => { upg = 0; id = k; code.value = ""; ref.value = (window.WC && WC.refCode && WC.refCode()) || ""; ack.checked = false; msg.textContent = ""; go.disabled = false; show(); dlg.showModal(); if (sb) loadUp(k); await loadGift(); const c = CODES[gift]; if (id === k && !code.value && c && PLAN[k].now >= c.min) { code.value = gift; show(); } };
+  // Một bộ ba gói cho cả hai hệ thống: nút chuyển Capital / Gold (đường dẫn #goi-gold mở sẵn Gold).
+  const goi = $("#goi"), tabs = document.querySelectorAll("[data-sys]");
+  const pick = sys => { goi.classList.toggle("is-gold", sys === "gold"); tabs.forEach(t => t.setAttribute("aria-pressed", String(t.dataset.sys === sys))); };
+  tabs.forEach(t => t.addEventListener("click", () => pick(t.dataset.sys)));
+  const byHash = () => { if (location.hash === "#goi-gold") pick("gold"); };
+  addEventListener("hashchange", byHash); byHash();
   document.querySelectorAll("[data-buy]").forEach(b => b.addEventListener("click", () => open(b.dataset.buy)));
   code.addEventListener("input", show);
-  const login = () => { try { sessionStorage.setItem("qt_buy", id); } catch (e) { } if (window.WC && WC.setNext) WC.setNext("quant-trading.html#goi"); location.href = "account.html"; };
+  const login = () => { try { sessionStorage.setItem("qt_buy", id); } catch (e) { } if (window.WC && WC.setNext) WC.setNext("quant-trading.html#goi" + (id.startsWith("gold-") ? "-gold" : "")); location.href = "account.html"; };
   const WHY = { already_owned: "Tài khoản này đã sở hữu gói đang chọn. Mở trang qt-khach.html để tải tệp và kích hoạt.", product_unavailable: "Thanh toán gói này đang được mở. Vui lòng liên hệ WISTONE để được giữ giá khai trương.", voucher: "Mã ưu đãi không dùng được cho đơn này. Xóa mã rồi thử lại.", not_signed_in: "Vui lòng đăng nhập lại." };
   go.addEventListener("click", async () => {
     msg.textContent = "";
@@ -56,8 +62,6 @@
       const s = await sb.auth.getSession();
       if (!s.data || !s.data.session) return login();
       if (window.WC && WC.refClaim) await WC.refClaim(sb);
-      const z = zalo.value.trim().slice(0, 30);
-      if (z) { try { await sb.auth.updateUser({ data: { zalo: z } }); } catch (e) { } }   // chỉ để admin liên hệ; lỗi thì vẫn thanh toán
       const c = code.value.trim().toUpperCase();
       const { data, error } = await sb.functions.invoke("create-payment", { body: { item: "prod:" + id, voucher: c || undefined, partner_ok: true, upgrade_ok: true, ref: ref.value.trim().slice(0, 32) || undefined } });
       if (error || !data || !data.checkoutUrl) { let k = ""; try { k = (await error.context.json()).error || ""; } catch (e) { } throw new Error(k || "x"); }

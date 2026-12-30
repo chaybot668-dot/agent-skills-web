@@ -74,6 +74,31 @@
       noteT: "Important notice", notes: ["Trading can lose money. Past results do not guarantee future results.", "Check your prop firm's rules yourself before use. The5ers rule 10.1.7 restricts third-party robots when other people open the same trades and you do not have the source code. A breach can cost you the account.", "Cracking, reverse engineering, bypassing protection, copying or sharing this system is prohibited. Your account number, broker and activation code are sent to the admin. Violations end your license and lock the system."]
     }
   };
+  // Gold dùng chung bố cục với Capital; chỉ thay những chỗ khác nhau (theo tài liệu "Wistone Gold 1.0").
+  T.vi.gold = {
+    title: "Wistone Gold 1.0: hướng dẫn cài đặt và sử dụng",
+    fix: T.vi.fix.slice(0, -1).concat([["Gắn vào rồi không hiện gì", "Mở thẻ \"Experts\" đọc dòng báo lỗi. Thường do chọn sai cỡ tài khoản hoặc gắn sai biểu đồ (phải là XAUUSD)"]]),
+    before: ["MetaTrader 5 trên máy tính hoặc VPS Windows.", "Tài khoản MT5 đơn vị USD, kiểu hedging.", "Vốn gợi ý từ 25.000 USD ở phương án Bền vững. Vốn nhỏ hơn thì hệ thống có thể không vào lệnh.", "Gói cá nhân và quà tặng Supreme chỉ dùng cho tài khoản giao dịch cá nhân.", "Mã kích hoạt do admin Wistone Capital cấp. Mỗi mã dùng cho một tài khoản và một máy.", "Tài khoản này chỉ chạy một hệ thống."],
+    s1: ["Bước 1. Chép tệp", "Trong MT5 chọn \"File\", \"Open Data Folder\". Mở thư mục MQL5\\Experts, chép WistoneGold.ex5 vào. Trong bảng \"Navigator\", chuột phải \"Expert Advisors\", chọn \"Refresh\"."],
+    s3: ["Bước 3. Gắn vào biểu đồ", "Mở biểu đồ XAUUSD, khung thời gian nào cũng được (M1, M5, H1...). Kéo \"WistoneGold\" từ Navigator thả vào biểu đồ. Ở thẻ \"Common\" tích \"Allow Algo Trading\"."],
+    inputs: [["\"Tài khoản quỹ\"", "100.000, 50.000, hoặc \"Cỡ khác\" rồi nhập số"], ["\"Phương án\"", "Bền vững, Cân bằng, hoặc Tăng trưởng. Người mới nên chọn Bền vững"], ["\"Giai đoạn\"", "Thi vòng 1, Thi vòng 2, hoặc Cầm tài khoản quỹ. Tài khoản cá nhân chọn Cầm tài khoản quỹ"], ["\"Mã kích hoạt\"", "Dán mã admin cấp"], ["\"Quỹ\"", "Tài khoản cá nhân chọn The5ers High Stakes"], ["\"Giờ máy chủ\"", "Exness: true. The5ers, FTMO: false"]],
+    hoursK: ["Mở lệnh mới", "Đóng hết lệnh"],
+    hours: [["Mùa hè (giữa tháng 3 đến đầu tháng 11)", "05:05 đến 02:00", "02:50"], ["Mùa đông (đầu tháng 11 đến giữa tháng 3)", "06:05 đến 03:00", "03:50"]],
+    hoursNote: "Thứ Sáu ngừng mở lệnh sớm: 00:00 (mùa hè), 01:00 (mùa đông). Nghỉ thứ Bảy, Chủ nhật. Không giữ lệnh qua đêm. Tạm không mở lệnh quanh tin lớn của Mỹ. Trong giờ chạy: máy bật, tắt chế độ ngủ, MT5 mở, có mạng.",
+    notes: ["Giao dịch có thể mất tiền. Kết quả quá khứ không bảo đảm tương lai.", "Kiểm luật quỹ trước khi dùng. The5ers, điều khoản 10.1.7, hạn chế bot của bên thứ ba khi người khác mở cùng lệnh và bạn không có mã nguồn. Vi phạm có thể mất tài khoản.", "Cấm chia sẻ mã hoặc tệp, sao chép, dịch ngược, vượt rào cản. Số tài khoản, tên sàn, mã máy (đã mã hóa một chiều) và mã kích hoạt được gửi về admin."]
+  };
+  T.en.gold = {
+    title: "Wistone Gold 1.0: Installation and User Guide",
+    fix: T.en.fix.slice(0, -1).concat([["Nothing appears on the chart", "Read the message in the \"Experts\" tab. Usually a wrong account size or the wrong chart (it must be XAUUSD)"]]),
+    before: ["A Windows PC or Windows VPS with MetaTrader 5.", "An MT5 account in USD, hedging type.", "Suggested capital from 25,000 USD on the Steady plan. Below that the system may not open trades.", "Individual licences and Supreme gifts are for personal trading accounts only.", "An activation code from the Wistone Capital admin. One code, one account, one computer.", "Run only this system on the account."],
+    s1: ["Step 1. Copy the file", "In MT5 choose \"File\", \"Open Data Folder\". Open MQL5\\Experts and copy WistoneGold_EN.ex5 into it. In the \"Navigator\" panel, right-click \"Expert Advisors\" and choose \"Refresh\"."],
+    s3: ["Step 3. Attach to a chart", "Open an XAUUSD chart on any timeframe. Drag \"WistoneGold_EN\" from the Navigator onto the chart. On the \"Common\" tab tick \"Allow Algo Trading\"."],
+    inputs: [["\"Fund account\"", "100,000, 50,000, or \"Other size\""], ["\"Plan\"", "Steady, Balanced or Growth. Start with Steady"], ["\"Stage\"", "Evaluation step 1, step 2, or Funded account. Personal account: Funded account"], ["\"Activation code\"", "Paste your code"], ["\"Prop firm\"", "Personal account: The5ers High Stakes"], ["\"Server clock\"", "Exness: true. The5ers, FTMO: false"]],
+    hoursK: ["New entries", "All closed by"],
+    hours: [["Every trading day (New York time)", "18:05 to 15:00", "15:50"]],
+    hoursNote: "No new entries after 13:00 on Friday. Closed on weekends. No overnight positions. No new entries around major US news. Keep the PC on, sleep mode off, MT5 open and online.",
+    notes: ["Trading can lose money. Past results do not guarantee future results.", "Check your firm's rules on third-party automated systems before use. The5ers rule 10.1.7 restricts third-party robots when other people open the same trades and you do not have the source code.", "Sharing, copying, reverse engineering or bypassing protection is prohibited. Account number, broker, a one-way device ID and your code are sent to the admin."]
+  };
   const num = n => el("span", { class: "qk-no", "aria-hidden": "true" }, n);
   const sub = (title, ...kids) => el("div", { class: "qk-sub" }, el("h3", {}, title), kids);
   const dots = items => el("ul", { class: "qk-dots" }, items.map(x => el("li", {}, x)));
@@ -85,11 +110,12 @@
   const MOCK = {
     files: (l, ex) => win(l, "MetaTrader 5", d("qk-split", d("qk-menu", el("b", {}, "File"), d("", "New Chart"), d("is-hot", "Open Data Folder"), d("", "Login to Trade Account")), d("qk-tree", d("", "📁 MQL5"), d("in1", "📁 Experts"), d("in2 is-hot", "📄 " + ex), d("qk-hint", "Navigator › Expert Advisors › Refresh")))),
     connect: l => win(l, "Options", d("qk-tabs", el("span", {}, "Server"), el("span", {}, "Charts"), el("span", { class: "is-on" }, "Expert Advisors")), tick("Allow algorithmic trading"), tick("Allow WebRequest for listed URL"), d("qk-url", LICENSE_URL), d("qk-ok", "OK")),
-    attach: (l, ea) => { const c = d("qk-chart"); c.innerHTML = '<svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 92 L22 84 L40 90 L62 66 L84 74 L104 58 L128 64 L150 44 L172 56 L196 40 L220 48 L244 28 L268 36 L300 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
-      c.prepend(el("small", {}, "USTEC")); c.append(el("span", { class: "qk-drag" }, "⇦ " + ea)); return win(l, "MetaTrader 5", d("qk-split", d("qk-tree", d("", "Navigator"), d("in1", "Expert Advisors"), d("in2 is-hot", "⚙ " + ea)), c)); },
-    inputs: (l, t) => { const v = l === "vi" ? ["100.000", "Bền vững", "Thi vòng 1", "•••• •••• ••••", "USTEC", "Lệch UTC cố định"] : ["100,000", "Steady", "Evaluation step 1", "•••• •••• ••••", "USTEC", "Fixed UTC offset"];
+    attach: (l, ea, sym) => { const c = d("qk-chart"); c.innerHTML = '<svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 92 L22 84 L40 90 L62 66 L84 74 L104 58 L128 64 L150 44 L172 56 L196 40 L220 48 L244 28 L268 36 L300 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+      c.prepend(el("small", {}, sym)); c.append(el("span", { class: "qk-drag" }, "⇦ " + ea)); return win(l, "MetaTrader 5", d("qk-split", d("qk-tree", d("", "Navigator"), d("in1", "Expert Advisors"), d("in2 is-hot", "⚙ " + ea)), c)); },
+    inputs: (l, t, gold) => { const v = l === "vi" ? ["100.000", "Bền vững", "Thi vòng 1", "•••• •••• ••••", "USTEC", "Lệch UTC cố định"] : ["100,000", "Steady", "Evaluation step 1", "•••• •••• ••••", "USTEC", "Fixed UTC offset"];
+      if (gold) v.splice(4, 2, "The5ers High Stakes", "true");
       return win(l, "Inputs", d("qk-tabs", el("span", {}, "Common"), el("span", { class: "is-on" }, "Inputs")), t.inputs.map((x, i) => row(x[0].replace(/"/g, ""), v[i], i === 3)), d("qk-ok", "OK")); },
-    panel: l => win(l, "USTEC", d("qk-pn", d("qk-live", el("i"), el("b", {}, l === "vi" ? "HỆ THỐNG ĐANG CHẠY" : "SYSTEM IS RUNNING")), d("qk-lic", (l === "vi" ? "Giấy phép: " : "License: ") + "..."), d("qk-grp", l === "vi" ? "Lệnh do hệ thống đánh" : "Trades by the system"), d("qk-grp is-dim", l === "vi" ? "Không phải của hệ thống" : "Not by the system"), d("qk-off", l === "vi" ? "TẮT HỆ THỐNG" : "TURN OFF"), d("qk-algo", "▶ Algo Trading")))
+    panel: (l, sym) => win(l, sym, d("qk-pn", d("qk-live", el("i"), el("b", {}, l === "vi" ? "HỆ THỐNG ĐANG CHẠY" : "SYSTEM IS RUNNING")), d("qk-lic", (l === "vi" ? "Giấy phép: " : "License: ") + "..."), d("qk-grp", l === "vi" ? "Lệnh do hệ thống đánh" : "Trades by the system"), d("qk-grp is-dim", l === "vi" ? "Không phải của hệ thống" : "Not by the system"), d("qk-off", l === "vi" ? "TẮT HỆ THỐNG" : "TURN OFF"), d("qk-algo", "▶ Algo Trading")))
   };
   const ART = ["img/hero/compass-m.webp", "img/pz/di-san.webp", "img/qt/earth.webp", "img/qt/discipline.webp", "img/hero/saturn-m.webp", "img/pz/khoi-hanh.webp", "img/qt/time.webp"];
   const W = {
@@ -99,12 +125,13 @@
       names: ["Prepare", "Copy file", "Connect", "Chart", "Activate", "Check", "Operate"], heads: ["Before you start", "Download and copy into MT5", "Connect the license server", "Attach the system to a chart", "Get your code and set inputs", "Check the panel", "Daily operation"] }
   };
   // Đi từng bước; hai ô "download" và "activate" là phần tải tệp và xin mã của khách.
-  const guide = (plan, download, activate) => {
+  const guide = (sys, tabs, plan, download, activate) => {
     const box2 = el("div", { class: "qk-guide" }), get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, keep = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { } };
     let lang = get("qk_lang"), at = Math.min(6, Math.max(0, Number(get("qk_step")) || 0));
     if (lang !== "vi" && lang !== "en") lang = document.documentElement.lang === "en" ? "en" : "vi";
     const show = scroll => {
-      const l = lang, t = T[l], w = W[l], ex = l === "en" ? "WistoneCapital_EN.ex5" : "WistoneCapital.ex5", ea = ex.replace(".ex5", "");
+      const gold = sys === "gold", l = lang, t = gold ? Object.assign({}, T[l], T[l].gold) : T[l], w = W[l], name = gold ? "Wistone Gold" : "Wistone Capital", sym = gold ? "XAUUSD" : "USTEC";
+      const ex = name.replace(" ", "") + (l === "en" ? "_EN.ex5" : ".ex5"), ea = ex.replace(".ex5", "");
       const lg = (v, label) => el("button", { type: "button", class: "qk-lg" + (l === v ? " is-on" : ""), "aria-pressed": String(l === v), onclick: () => { lang = v; keep("qk_lang", v); show(); } }, label);
       const go = i => { at = i; keep("qk_step", i); show(true); };
       const lead = ([title, ...text]) => [el("h3", {}, title), text.map(p)];
@@ -112,9 +139,9 @@
         () => [el("ul", { class: "qk-checks" }, t.before.map(x => el("li", {}, x)))],
         () => [download, lead(t.s1), MOCK.files(l, ex)],
         () => [lead(t.s2.slice(0, 2)), el("ul", { class: "qk-dots" }, el("li", {}, t.s2[2]), el("li", {}, t.s2[3], el("br"), code(LICENSE_URL)), el("li", {}, t.s2[4])), MOCK.connect(l)],
-        () => [lead(t.s3), MOCK.attach(l, ea)],
-        () => [activate, el("h3", {}, t.s4[0]), table(t.head, t.inputs), p(t.s4[1]), MOCK.inputs(l, t)],
-        () => [lead(t.s5), MOCK.panel(l)],
+        () => [lead(t.s3), MOCK.attach(l, ea, sym)],
+        () => [activate, el("h3", {}, t.s4[0]), table(t.head, t.inputs), p(t.s4[1]), MOCK.inputs(l, t, gold)],
+        () => [lead(t.s5), MOCK.panel(l, sym)],
         () => [sub(t.hoursT, d("qk-hours", t.hours.map(([season, a, b]) => d("qk-hour", el("b", {}, season), el("small", {}, t.hoursK[0]), el("strong", {}, a), el("small", {}, t.hoursK[1]), el("strong", {}, b)))), p(t.hoursNote)), sub(t.panelT, dots(t.panel)), sub(t.switchT, dots(t.sw)), sub(t.fixT, table(t.fixHead, t.fix))]];
       const stage = el("section", { class: "qk-stage" },
         d("qk-art", el("img", { src: ART[at], alt: "", decoding: "async" }), d("qk-art-t", el("small", {}, w.of.replace("{a}", at + 1).replace("{b}", 7)), el("h2", {}, w.heads[at]))),
@@ -124,7 +151,7 @@
       const rail = el("nav", { class: "qk-rail" }, d("qk-line", fill), w.names.map((n, i) => el("button", { type: "button", class: i === at ? "is-on" : i < at ? "is-past" : "", "aria-current": i === at ? "step" : null, onclick: () => go(i) }, num(i < at ? "✓" : String(i + 1)), el("span", {}, n))));
       box2.setAttribute("lang", l);
       box2.replaceChildren(
-        el("header", { class: "qk-hero" }, d("qk-lang", lg("vi", "Tiếng Việt"), lg("en", "English")), el("span", { class: "qk-eyebrow" }, "Quant Trading"), el("p", { class: "qk-hello" }, w.hello), el("h1", {}, "Wistone Capital"), el("p", { class: "qk-intro" }, w.sub),
+        el("header", { class: "qk-hero" }, d("qk-lang", lg("vi", "Tiếng Việt"), lg("en", "English")), el("span", { class: "qk-eyebrow" }, "Quant Trading"), el("p", { class: "qk-hello" }, w.hello), el("h1", {}, name), el("p", { class: "qk-intro" }, w.sub), tabs,
           d("qk-cta", el("button", { type: "button", class: "btn btn-primary", onclick: () => stage.scrollIntoView({ behavior: "smooth", block: "start" }) }, w.start), el("span", { class: "qk-plan" }, t.plan + plan)), el("small", { class: "qk-ver" }, t.title)),
         rail, stage,
         el("aside", { class: "qk-notice" }, el("h2", {}, t.noteT), dots(t.notes), el("p", { class: "qk-soft" }, "© 2026 wistonecapital.com")));
@@ -141,8 +168,9 @@
     let me;
     try { me = await call(sb, "qt_my"); } catch (e) { root.replaceChildren(box("Khu Quant Trading", el("p", {}, "Khu này đang được mở. Vui lòng quay lại sau."))); return; }
     const reqs = el("div"), msgs = el("div");
+    let sys = "capital";
     const paint = () => {
-      reqs.replaceChildren(...me.requests.map(r => el("div", { class: "qk-req is-" + r.status }, el("p", {}, el("b", {}, r.status === "done" ? "Mã kích hoạt của bạn" : r.status === "rejected" ? "Yêu cầu chưa được chấp nhận" : "Đang chờ admin cấp mã"), " · " + PNAME(r) + " · MT5 " + r.login + " · " + when(r.at)),
+      reqs.replaceChildren(...me.requests.filter(r => (r.product || "capital") === sys).map(r => el("div", { class: "qk-req is-" + r.status }, el("p", {}, el("b", {}, r.status === "done" ? "Mã kích hoạt của bạn" : r.status === "rejected" ? "Yêu cầu chưa được chấp nhận" : "Đang chờ admin cấp mã"), " · " + PNAME(r) + " · MT5 " + r.login + " · " + when(r.at)),
         r.code ? el("p", {}, el("code", { class: "qk-code" }, r.code), el("button", { type: "button", class: "btn btn-sm btn-ghost", onclick: ev => { navigator.clipboard.writeText(r.code); ev.target.textContent = "Đã chép"; } }, "Chép mã")) : null, r.note ? el("p", { class: "qk-soft" }, r.note) : null)));
       msgs.replaceChildren(chat(me.messages, false));
     };
@@ -152,21 +180,27 @@
     if (!me.ok) { root.replaceChildren(head, box("Chưa có gói", el("p", {}, "Hướng dẫn, tệp cài đặt và kích hoạt dành cho khách đã mua hoặc thành viên Supreme còn hạn."), el("a", { class: "btn btn-primary", href: "quant-trading.html#goi" }, "Xem gói Quant Trading")), contact); }
     else {
       const listBox = el("div"), note = el("p", { class: "qk-note", role: "status" });
-      // Chỉ có Gold thì không hiện hướng dẫn Capital. Chưa chạy SQL v76 thì me.gold không có: giữ như cũ.
-      const capital = me.plan || !me.gold;
-      const act = !capital ? null : guide(me.plan || "Quản trị",
-        el("div", { class: "qk-act" }, el("h3", {}, "Tải về"), listBox, note, el("p", { class: "qk-soft" }, "Tệp chỉ dành cho bạn. Không sao chép, chuyển giao hay dịch ngược; vi phạm sẽ bị khóa mã.")),
-        el("div", { class: "qk-act" }, el("h3", {}, "Yêu cầu cấp mã"), el("p", {}, "Nhập số tài khoản MT5 demo rồi bấm nút. Admin cấp mã thủ công, mã sẽ hiện ngay tại đây."), el("p", {}, el("b", {}, "Admin chỉ duyệt mã cho nhà giao dịch cá nhân. "), "Tài khoản quỹ chỉ được duyệt khi đã mua gói quỹ. Gói cá nhân nhận tệp chạy (.ex5), không nhận mã nguồn; mã nguồn của gói quỹ do admin giao riêng."), reqs,
-          form("Yêu cầu admin cấp mã", [el("input", { name: "login", inputmode: "numeric", pattern: "[0-9]{3,15}", required: true, placeholder: "Số tài khoản MT5", "aria-label": "Số tài khoản MT5" }), el("input", { name: "broker", maxlength: "64", placeholder: "Tên sàn hoặc máy chủ", "aria-label": "Tên sàn hoặc máy chủ" }), el("label", { class: "qk-soft" }, el("input", { type: "checkbox", name: "own", required: true }), " Đây là tài khoản cá nhân của tôi, hoặc tôi đã mua gói quỹ cho tài khoản này.")], async f => { await call(sb, "qt_activate", { p_login: f.login.value.trim(), p_broker: f.broker.value }); f.reset(); await reload(); return "Đã gửi yêu cầu cho admin."; })));
-      const goldList = el("div"), goldNote = el("p", { class: "qk-note", role: "status" });
-      const gold = !me.gold ? null : box("Wistone Gold · vàng XAUUSD", el("p", {}, "Gói của bạn: " + me.gold + ". ", el("a", { href: "mt5/gold-huong-dan.html" }, "Mở hướng dẫn cài đặt Gold →")),
-        el("h3", {}, "Tải về"), goldList, goldNote, el("h3", {}, "Yêu cầu cấp mã Gold"), el("p", { class: "qk-soft" }, "Admin cấp mã thủ công cho tài khoản giao dịch cá nhân. Mã hiện ngay tại đây."), capital ? null : reqs,
-        form("Yêu cầu mã Gold", [el("input", { name: "login", inputmode: "numeric", pattern: "[0-9]{3,15}", required: true, placeholder: "Số tài khoản MT5", "aria-label": "Số tài khoản MT5" }), el("input", { name: "broker", maxlength: "64", placeholder: "Tên sàn hoặc máy chủ", "aria-label": "Tên sàn hoặc máy chủ" }), el("label", { class: "qk-soft" }, el("input", { type: "checkbox", name: "own", required: true }), " Đây là tài khoản cá nhân của tôi.")], async f => { await call(sb, "qt_activate", { p_login: f.login.value.trim(), p_broker: f.broker.value, p_product: "gold" }); f.reset(); await reload(); return "Đã gửi yêu cầu cho admin."; }));
-      root.replaceChildren(...[act || head, gold, contact].filter(Boolean));
-      try { const fs = await files(sb);
-        const show = (target, list, n) => target.replaceChildren(...(list.length ? list.map(f => el("button", { type: "button", class: "btn btn-ghost qk-file", onclick: () => download(sb, f.name, n) }, "Tải " + f.name)) : [el("p", { class: "qk-soft" }, "Admin chưa đăng tệp. Nhắn admin ở mục bên dưới để nhận.")]));
-        show(listBox, fs.filter(f => !/gold/i.test(f.name)), note); show(goldList, fs.filter(f => /gold/i.test(f.name)), goldNote); }
-      catch (e) { note.textContent = goldNote.textContent = "Chưa đọc được danh sách tệp."; }
+      // Một giao diện cho cả hai hệ thống: chọn Capital hoặc Gold, tệp tải và yêu cầu mã theo đúng hệ đã chọn.
+      // Supreme được cả hai. me.gold chỉ có sau SQL v76, nên thành viên Supreme và admin được nhận ra cả khi chưa chạy.
+      const supreme = /^Supreme/.test(me.plan || ""), admin = !me.plan && !me.gold;
+      const owned = [(me.plan || admin) && ["capital", me.plan || "Quản trị"], (me.gold || supreme || admin) && ["gold", me.gold || me.plan || "Quản trị"]].filter(Boolean);
+      const holder = el("div"), keep = v => { try { localStorage.setItem("qk_sys", v); } catch (e) { } };
+      let want = null; try { want = localStorage.getItem("qk_sys"); } catch (e) { }
+      const render = id => {
+        sys = id;
+        const gold = id === "gold", name = gold ? "Wistone Gold" : "Wistone Capital", list = el("div"), note = el("p", { class: "qk-note", role: "status" });
+        const tabs = owned.length < 2 ? null : el("div", { class: "qk-sys", role: "group", "aria-label": "Chọn hệ thống" }, owned.map(([k]) => el("button", { type: "button", class: "qk-lg" + (k === id ? " is-on" : ""), "aria-pressed": String(k === id), onclick: () => { keep(k); render(k); } }, k === "gold" ? "Wistone Gold" : "Wistone Capital")));
+        holder.replaceChildren(guide(id, tabs, owned.find(o => o[0] === id)[1],
+          el("div", { class: "qk-act" }, el("h3", {}, "Tải về"), list, note, el("p", { class: "qk-soft" }, "Tệp chỉ dành cho bạn. Không sao chép, chuyển giao hay dịch ngược; vi phạm sẽ bị khóa mã.")),
+          el("div", { class: "qk-act" }, el("h3", {}, "Yêu cầu cấp mã " + name), el("p", {}, "Nhập số tài khoản MT5" + (gold ? "" : " demo") + " rồi bấm nút. Admin cấp mã thủ công, mã sẽ hiện ngay tại đây."), el("p", {}, el("b", {}, "Admin chỉ duyệt mã cho nhà giao dịch cá nhân. "), gold ? "Bạn nhận tệp chạy (.ex5), không nhận mã nguồn." : "Tài khoản quỹ chỉ được duyệt khi đã mua gói quỹ. Gói cá nhân nhận tệp chạy (.ex5), không nhận mã nguồn; mã nguồn của gói quỹ do admin giao riêng."), reqs,
+            form("Yêu cầu admin cấp mã", [el("input", { name: "login", inputmode: "numeric", pattern: "[0-9]{3,15}", required: true, placeholder: "Số tài khoản MT5", "aria-label": "Số tài khoản MT5" }), el("input", { name: "broker", maxlength: "64", placeholder: "Tên sàn hoặc máy chủ", "aria-label": "Tên sàn hoặc máy chủ" }), el("label", { class: "qk-soft" }, el("input", { type: "checkbox", name: "own", required: true }), gold ? " Đây là tài khoản cá nhân của tôi." : " Đây là tài khoản cá nhân của tôi, hoặc tôi đã mua gói quỹ cho tài khoản này.")], async f => { await call(sb, "qt_activate", Object.assign({ p_login: f.login.value.trim(), p_broker: f.broker.value }, gold ? { p_product: "gold" } : {})); f.reset(); await reload(); return "Đã gửi yêu cầu cho admin."; }))));
+        paint();
+        files(sb).then(fs => { const mine = fs.filter(f => /gold/i.test(f.name) === gold);
+          list.replaceChildren(...(mine.length ? mine.map(f => el("button", { type: "button", class: "btn btn-ghost qk-file", onclick: () => download(sb, f.name, note) }, "Tải " + f.name)) : [el("p", { class: "qk-soft" }, "Admin chưa đăng tệp. Nhắn admin ở mục bên dưới để nhận.")])); },
+          () => { note.textContent = "Chưa đọc được danh sách tệp."; });
+      };
+      root.replaceChildren(holder, contact);
+      render((owned.find(o => o[0] === want) || owned[0])[0]);
     }
     paint();
     setInterval(() => { if (!document.hidden && root.isConnected) reload().catch(() => { }); }, 30000);

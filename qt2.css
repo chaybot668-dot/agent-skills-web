@@ -172,7 +172,8 @@ body.qt-price .wc-ptfab,body.qt-price .wc-okxfab,body.qt-price .wch-fab{opacity:
 html body .sp-toast{background:#14151a;border:1px solid rgba(243,215,150,.35);color:#f3ecdf}
 html body .sp-toast b{color:#f3ecdf}html body .sp-toast small{color:#b9b2a4}
 
-.pz-prod{margin:34px 0 10px;text-align:center}
-#goi .pz.pz-gold{padding-top:28px}
-#goi .pz.pz-gold .pz-tag{position:static!important;display:block;width:max-content;margin:0 auto 14px!important;transform:none!important;translate:none!important}
-#goi .pz.pz-gold h3{position:static;margin:0 0 6px!important;transform:none;translate:none}
+.pz-sw{display:flex;justify-content:center;gap:4px;width:max-content;max-width:100%;margin:26px auto 6px;padding:4px;border:1px solid rgba(233,180,76,.35);border-radius:999px;background:#0d0d10}
+.pz-sw button{min-height:52px;padding:6px 22px;border:0;border-radius:999px;background:none;color:#d9d2c0;font:700 .92rem/1.25 Inter,system-ui,sans-serif;cursor:pointer}
+.pz-sw small{display:block;font-weight:500;font-size:.72rem;opacity:.8}
+.pz-sw button[aria-pressed=true]{background:linear-gradient(135deg,#c6a66b,#f1dca6);color:#14100a}
+#goi:not(.is-gold) .s-gold,#goi.is-gold .s-cap{display:none!important}
