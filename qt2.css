@@ -177,3 +177,5 @@ html body .sp-toast b{color:#f3ecdf}html body .sp-toast small{color:#b9b2a4}
 .pz-sw small{display:block;font-weight:500;font-size:.72rem;opacity:.8}
 .pz-sw button[aria-pressed=true]{background:linear-gradient(135deg,#c6a66b,#f1dca6);color:#14100a}
 #goi:not(.is-gold) .s-gold,#goi.is-gold .s-cap{display:none!important}
+.pz-vnd,.usd-note{margin:2px 0 6px;text-align:center;font-size:.8rem;color:#b9b2a2}
+.usd-note{margin:6px auto 0;max-width:420px}
