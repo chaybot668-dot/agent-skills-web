@@ -32,8 +32,45 @@
   const sb = window.supabase ? window.supabase.createClient("https://qgmobyxanpfoclgpfwvm.supabase.co", "sb_publishable_IWf00NPmxrOtepvJa9GQag_FQOj5-71",
     { auth: Object.assign({ persistSession: true, autoRefreshToken: true }, window.WC && WC.authStorage ? { storage: WC.authStorage } : {}) }) : null;
   let id = "", upg = 0;
+  /* Giá khai trương có hạn 30 ngày kể từ ngày tài khoản nhận (SQL v77). Hết hạn thì về giá niêm yết; chưa chạy v77 thì giữ nguyên. */
+  const day = d => d.toLocaleDateString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", day: "2-digit", month: "2-digit", year: "numeric" });
+  const note = text => { const at = $("#goi .pz-sw"); if (!at) return; let n = $("#lwNote"); if (!n) { n = document.createElement("p"); n.id = "lwNote"; n.className = "note mid"; at.before(n); } n.textContent = text; };
+  const listPrice = () => {
+    Object.keys(PLAN).filter(k => PLAN[k].old).forEach(k => {
+      const p = PLAN[k]; p.now = p.old; delete p.old;
+      const card = $('#goi [data-buy="' + k + '"]').closest(".pz"), months = k.endsWith("1y") ? 12 : k.endsWith("3y") ? 36 : 0;
+      card.querySelector(".pz-old").remove();
+      card.querySelector(".pz-new").textContent = vnd(p.now);
+      if (months) card.querySelector(".pz-mo").textContent = "Khoảng " + vnd(Math.round(p.now / months / 1000) * 1000) + " mỗi tháng";
+      const v = card.querySelector(".pz-v"); if (v.dataset.qg) v.dataset.qg = "Dùng quà chào mừng 1 triệu, chỉ còn <b>" + vnd(p.now - 1000000) + "</b>";
+      if (v.querySelector("b")) v.querySelector("b").textContent = vnd(p.now - 1000000);
+    });
+    document.querySelectorAll("#goi .s-gold .pz-old").forEach(e => e.remove());   // câu "thấp hơn Capital 1 triệu" không còn đúng khi Capital về giá niêm yết
+    document.querySelectorAll("#goi .pz-cmp tbody tr").forEach((tr, i) => {
+      if (i === 0) tr.querySelector("th").textContent = "Giá";
+      tr.querySelectorAll("td .s-cap").forEach((c, j) => {
+        const n = [8.9, 17.9, 29][j] - i;
+        if (c.dataset.qg) c.dataset.qg = n.toLocaleString("vi-VN") + " triệu";
+        if (i === 0 || (i === 1 && c.textContent !== "Không áp dụng")) c.textContent = n.toLocaleString("vi-VN") + " triệu";
+      });
+    });
+    const soft = $("#goi .soft"); if (soft) soft.textContent = "Một lần quyết định, hệ thống làm việc theo đúng thời hạn bạn chọn.";
+    const eb = $("#goi .eyebrow"); if (eb) eb.textContent = "Nhà giao dịch cá nhân";
+    const dock = $("#dock span"); if (dock) dock.innerHTML = "<b>Quant Trading</b> Từ 5.800.000đ.";
+  };
+  const launch = (async () => {
+    if (!sb) return;
+    try {
+      const r = await sb.rpc("launch_mine"), w = r && r.data;
+      if (!w || !w.days) return;
+      if (!w.ends_at) return note("Giá khai trương được giữ " + w.days + " ngày kể từ ngày bạn nhận: đăng nhập là nhận.");
+      if (w.active) return note("Giá khai trương của bạn có hạn đến " + day(new Date(w.ends_at)) + ".");
+      listPrice(); note("Giá khai trương của bạn đã hết hạn ngày " + day(new Date(w.ends_at)) + ".");
+      if (dlg.open) show();
+    } catch (e) { /* không đọc được: máy chủ vẫn quyết định giá khi thanh toán */ }
+  })();
   // chỉ hứa quà gói 1 năm và giảm qua đối tác khi máy chủ đã bật (SQL v73)
-  if (sb) sb.rpc("welcome_offer").then(o => { if (!(o.data && o.data.quant_amount)) return; document.querySelectorAll("[data-qg]").forEach(e => { e.innerHTML = e.dataset.qg; }); document.querySelectorAll("[data-qg-show]").forEach(e => { e.style.display = ""; }); }, () => { });
+  if (sb) sb.rpc("welcome_offer").then(async o => { if (!(o.data && o.data.quant_amount)) return; await launch; document.querySelectorAll("[data-qg]").forEach(e => { e.innerHTML = e.dataset.qg; }); document.querySelectorAll("[data-qg-show]").forEach(e => { e.style.display = ""; }); }, () => { });
   const expected = () => { const p = PLAN[id], c = CODES[code.value.trim().toUpperCase()]; return p.now - (c && p.now >= c.min ? c.off : 0) - upg; };
   const show = () => { const p = PLAN[id], e = expected(); $("#buyImg").src = "img/pz/" + { "1y": "khoi-hanh", "3y": "tich-luy", life: "di-san" }[id.split("-")[1]] + ".webp"; $("#buyT").textContent = p.n; $("#buyOld").textContent = p.old ? vnd(p.old) : ""; const demo = $("#buyDemo"); if (demo) demo.hidden = id.startsWith("gold-"); $("#buyNew").textContent = vnd(e); const c = CODES[code.value.trim().toUpperCase()]; msg.textContent = (upg > 0 ? "Đã khấu trừ " + vnd(upg) + " từ phần chưa dùng của gói đang có. " : "") + (c && c.end && p.now >= c.min ? "Quà chào mừng đã được áp, hạn đến " + c.end.toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" }) + "." : ""); };
   const loadUp = async k => {
@@ -52,7 +89,7 @@
   document.querySelectorAll("[data-buy]").forEach(b => b.addEventListener("click", () => open(b.dataset.buy)));
   code.addEventListener("input", show);
   const login = () => { try { sessionStorage.setItem("qt_buy", id); } catch (e) { } if (window.WC && WC.setNext) WC.setNext("quant-trading.html#goi" + (id.startsWith("gold-") ? "-gold" : "")); location.href = "account.html"; };
-  const WHY = { already_owned: "Tài khoản này đã sở hữu gói đang chọn. Mở trang qt-khach.html để tải tệp và kích hoạt.", product_unavailable: "Thanh toán gói này đang được mở. Vui lòng liên hệ WISTONE để được giữ giá khai trương.", voucher: "Mã ưu đãi không dùng được cho đơn này. Xóa mã rồi thử lại.", not_signed_in: "Vui lòng đăng nhập lại." };
+  const WHY = { already_owned: "Tài khoản này đã sở hữu gói đang chọn. Mở trang qt-khach.html để tải tệp và kích hoạt.", product_unavailable: "Thanh toán gói này đang được mở. Vui lòng liên hệ WISTONE.", voucher: "Mã ưu đãi không dùng được cho đơn này. Xóa mã rồi thử lại.", not_signed_in: "Vui lòng đăng nhập lại." };
   go.addEventListener("click", async () => {
     msg.textContent = "";
     if (!ack.checked) { msg.textContent = "Vui lòng tích đồng ý điều khoản."; return; }
@@ -62,6 +99,7 @@
       const s = await sb.auth.getSession();
       if (!s.data || !s.data.session) return login();
       if (window.WC && WC.refClaim) await WC.refClaim(sb);
+      await launch;
       const c = code.value.trim().toUpperCase();
       const { data, error } = await sb.functions.invoke("create-payment", { body: { item: "prod:" + id, voucher: c || undefined, partner_ok: true, upgrade_ok: true, ref: ref.value.trim().slice(0, 32) || undefined } });
       if (error || !data || !data.checkoutUrl) { let k = ""; try { k = (await error.context.json()).error || ""; } catch (e) { } throw new Error(k || "x"); }
