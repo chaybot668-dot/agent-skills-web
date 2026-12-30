@@ -179,3 +179,21 @@ html body .sp-toast b{color:#f3ecdf}html body .sp-toast small{color:#b9b2a4}
 #goi:not(.is-gold) .s-gold,#goi.is-gold .s-cap{display:none!important}
 .pz-vnd,.usd-note{margin:2px 0 6px;text-align:center;font-size:.8rem;color:#b9b2a2}
 .usd-note{margin:6px auto 0;max-width:420px}
+#loi-nhuan{padding-top:56px;color:#f4efe2;scroll-margin-top:80px}
+#loi-nhuan .q-w{max-width:1100px;margin:0 auto;padding:0 18px}
+.ln-note,.ln-foot{color:#b9b2a2;font-size:.85rem;margin:10px 0}
+.ln-sw{margin:18px auto}
+.ln-sw button{min-height:44px;padding:6px 16px}
+.ln-g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.ln-c{border:1px solid rgba(244,239,226,.16);border-radius:20px;padding:20px;background:#0d0d10;text-align:center}
+.ln-c h3{margin:0;font-size:1.15rem;color:#f4efe2}
+.ln-both{order:-1;border-color:#d4af37;background:linear-gradient(160deg,#1d1709,#0d0d10)}
+.ln-s,.ln-u{margin:4px 0;color:#b9b2a2;font-size:.9rem}
+.ln-n{margin:8px 0 0;font:800 3rem/1.1 Manrope,Inter,sans-serif;color:#f1dca6}
+.ln-c dl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(244,239,226,.14);text-align:left;font-size:.85rem}
+.ln-c dt{color:#b9b2a2}.ln-c dd{margin:0;font-weight:700}
+.ln-why{margin:18px auto;text-align:center;max-width:640px;font-size:1.05rem}
+.ln-why b{color:#f1dca6}
+.ln-d{margin-top:12px;border:1px solid rgba(244,239,226,.16);border-radius:16px;padding:6px 10px}
+.ln-d summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+.ln-d img{display:block;width:100%;height:auto;border-radius:10px;margin:8px 0}
