@@ -57,7 +57,7 @@ def line_chart(cap, gold, wide):
     L, R, T, B = (64, 150, 96, 46) if wide else (44, 14, 162, 36)
     fs = 15 if wide else 13
     total = [a + b for a, b in zip(cap, gold)]
-    bank = [200000 * ((1 + BANK) ** (i / 12) - 1) for i in range(len(total))]
+    bank = [200000 * BANK * i / 12 for i in range(len(total))]
     top = (int(max(max(total), max(bank)) * 1.08 / 25000) + 1) * 25000
     n = len(total) - 1
     X = lambda i: L + (W - L - R) * i / n
@@ -85,7 +85,7 @@ def line_chart(cap, gold, wide):
 def bar_chart(cy, gy, wide):
     W, H = (1100, 460) if wide else (400, 440)
     L, R, T, B = (64, 20, 110, 46) if wide else (40, 8, 158, 36)
-    bank = [200000 * BANK * (1 + BANK) ** i for i in range(len(YEARS))]
+    bank = [200000 * BANK] * len(YEARS)
     top = (int(max(c + g for c, g in zip(cy, gy)) * 1.15 / 5000) + 1) * 5000
     Y = lambda v: H - B - (H - T - B) * v / top
     slot = (W - L - R) / len(YEARS); bw = slot * .36
@@ -109,8 +109,8 @@ def pic(name, alt, svg_m, svg_w):
     (OUT / f"{name}.svg").write_text(svg_m, encoding="utf-8"); (OUT / f"{name}_rong.svg").write_text(svg_w, encoding="utf-8")
     w, h = svg_m.split('viewBox="0 0 ')[1].split('"')[0].split()
     ww, wh = svg_w.split('viewBox="0 0 ')[1].split('"')[0].split()
-    return (f'<picture class="ln-ch"><source media="(min-width:761px)" srcset="img/ln/{name}_rong.svg?v=2" width="{ww}" height="{wh}">'
-            f'<img src="img/ln/{name}.svg?v=2" width="{w}" height="{h}" alt="{alt}"></picture>')
+    return (f'<picture class="ln-ch"><source media="(min-width:761px)" srcset="img/ln/{name}_rong.svg?v=3" width="{ww}" height="{wh}">'
+            f'<img src="img/ln/{name}.svg?v=3" width="{w}" height="{h}" alt="{alt}"></picture>')
 
 panels = []
 for name, lv in LV:
@@ -124,7 +124,7 @@ for name, lv in LV:
                 f'<p class="ln-u">+{vn(s["net"])} USD trong 7 năm</p><dl><dt>Sụt giảm lớn nhất, lệnh đã đóng</dt><dd>{vn(s["dd"],1)}%</dd>{extra}</dl></article>')
     def open_dd(k):
         return f'<dt>Tính cả lệnh đang mở</dt><dd>{vn(one[k]["max_equity_drawdown_pct"],1)}%</dd>'
-    bank_net = 200000 * ((1 + BANK) ** 7 - 1)
+    bank_net = 200000 * BANK * len(YEARS)   # không lãi kép, giống hai hệ thống
     cm, gm = monthly(trades("cap", lv)), monthly(trades("gold", lv))
     charts = (pic(f"song_song_{lv}", f"Mức {name}: hai hệ thống chạy song song lãi {vn(both['net'])} USD, gửi ngân hàng lãi {vn(bank_net)} USD", line_chart(cm, gm, False), line_chart(cm, gm, True))
               + pic(f"tung_nam_{lv}", f"Mức {name}: lãi từng năm của hai hệ thống so với gửi ngân hàng", bar_chart([cap["years"][y] for y in YEARS], [gold["years"][y] for y in YEARS], False), bar_chart([cap["years"][y] for y in YEARS], [gold["years"][y] for y in YEARS], True)))
@@ -152,7 +152,7 @@ block = (f'<!--ln--><section id="loi-nhuan" class="v2 dark"><div class="q-w"><p 
     f'<div class="pz-sw ln-sw" role="group" aria-label="Chọn mức rủi ro">{tabs}</div>{"".join(panels)}'
     f'<p class="cta"><a class="btn main" href="#goi">Sở hữu Capital</a><a class="btn" href="#goi-gold">Sở hữu Gold</a></p>'
     + figs("capital", "Wistone Capital") + figs("gold", "Wistone Gold")
-    + '<p class="ln-foot">Nguồn: MetaTrader 5 Strategy Tester, máy chủ demo Exness, đã tính spread, phí và swap, khớp trễ 200 ms. Vốn cố định, không lãi kép. Vàng: chỉ 14% giai đoạn có tick thật, phần còn lại dựng từ nến phút. Loại tài khoản khác cho số khác. Mục chạy song song cộng hai tài khoản theo thứ tự thời gian, sụt giảm tính trên lệnh đã đóng. Biểu đồ đường lấy theo cuối tháng. Ngân hàng: tiền gửi VND kỳ hạn 12 tháng 5,4%/năm (Big4, tháng 12/2026), lãi nhập gốc, áp cho cả 7 năm, chưa tính tỷ giá; tiền gửi có bảo hiểm trong hạn mức, còn giao dịch có thể mất vốn. Chưa trừ giá mua hệ thống.</p></div></section><!--/ln-->')
+    + '<p class="ln-foot">Nguồn: MetaTrader 5 Strategy Tester, máy chủ demo Exness, đã tính spread, phí và swap, khớp trễ 200 ms. Vốn cố định, không lãi kép. Vàng: chỉ 14% giai đoạn có tick thật, phần còn lại dựng từ nến phút. Loại tài khoản khác cho số khác. Mục chạy song song cộng hai tài khoản theo thứ tự thời gian, sụt giảm tính trên lệnh đã đóng. Biểu đồ đường lấy theo cuối tháng. Ngân hàng: tiền gửi VND kỳ hạn 12 tháng 5,4%/năm (Big4, tháng 12/2026), không lãi kép (giống hai hệ thống), áp cho cả 7 năm, chưa tính tỷ giá; tiền gửi có bảo hiểm trong hạn mức, còn giao dịch có thể mất vốn. Chưa trừ giá mua hệ thống.</p></div></section><!--/ln-->')
 
 s = page.read_text(encoding="utf-8")
 if "<!--ln-->" in s:
