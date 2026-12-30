@@ -81,6 +81,7 @@
   }
   let refreshing = false;
   async function doRefresh() {
+    if (session()) client().then(sb => sb.rpc("launch_mine")).catch(() => { });   // nhận giá khai trương 30 ngày + chuông báo (SQL v77)
     if (!session()) { me = null; await loadSettings(); state = state === "off" ? "off" : "guest"; paint(); return; }
     try {
       const sb = await client();
