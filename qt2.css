@@ -197,3 +197,5 @@ html body .sp-toast b{color:#f3ecdf}html body .sp-toast small{color:#b9b2a4}
 .ln-d{margin-top:12px;border:1px solid rgba(244,239,226,.16);border-radius:16px;padding:6px 10px}
 .ln-d summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
 .ln-d img{display:block;width:100%;height:auto;border-radius:10px;margin:8px 0}
+.ln-ch{display:block;margin:16px 0}.ln-ch img{display:block;width:100%;height:auto;border:1px solid rgba(244,239,226,.14);border-radius:18px}
+.ln-bank{border-color:rgba(255,107,107,.55)}.ln-bank .ln-n{color:#ff8a8a}
