@@ -23,11 +23,10 @@ def stats(ev, start):
         years[t[:4]] = years.get(t[:4], 0) + p
     return {"net": bal - start, "pct": (bal - start) / start * 100, "dd": dd, "years": years}
 
-BANK = 0.07    # lãi gửi ngân hàng theo yêu cầu của Sếp (30/12): 7%/năm, không lãi kép
 VON = 10000    # vốn hiển thị; bản mô phỏng gốc chạy 100.000 USD mỗi hệ, ở đây quy theo tỷ lệ
 OUT = page.parent / "img" / "ln"
 MONTHS = [f"{y}-{m:02d}" for y in YEARS for m in range(1, 13)]
-C_CAP, C_GOLD, C_BANK, INK, DIM = "#3fa9f5", "#f5c542", "#ff6b6b", "#ffffff", "#a9a395"
+C_CAP, C_GOLD, INK, DIM = "#3fa9f5", "#f5c542", "#ffffff", "#a9a395"
 
 def monthly(ev):
     by = {}
@@ -48,7 +47,7 @@ def frame(W, H, body):
 
 def legend(x, y, step, size):
     out = ""
-    for i, (n, c) in enumerate((("Nasdaq (Capital)", C_CAP), ("Vàng (Gold)", C_GOLD), ("Gửi ngân hàng", C_BANK))):
+    for i, (n, c) in enumerate((("Nasdaq (Capital)", C_CAP), ("Vàng (Gold)", C_GOLD))):
         cx, cy = x + step[0] * i, y + step[1] * i
         out += f'<rect x="{cx}" y="{cy - size + 3}" width="{size}" height="{size}" rx="3" fill="{c}"/>' + text(cx + size + 8, cy + 1, n, size + 1, DIM)
     return out
@@ -58,8 +57,7 @@ def line_chart(cap, gold, wide):
     L, R, T, B = (64, 150, 96, 46) if wide else (44, 14, 162, 36)
     fs = 15 if wide else 13
     total = [a + b for a, b in zip(cap, gold)]
-    bank = [VON * BANK * i / 12 for i in range(len(total))]
-    top = (int(max(max(total), max(bank)) * 1.08 / 2000) + 1) * 2000
+    top = (int(max(total) * 1.08 / 2000) + 1) * 2000
     n = len(total) - 1
     X = lambda i: L + (W - L - R) * i / n
     Y = lambda v: H - B - (H - T - B) * v / top
@@ -74,35 +72,32 @@ def line_chart(cap, gold, wide):
     body += f'<polygon points="{X(0):.1f},{Y(0):.1f} {path(cap)} {X(n):.1f},{Y(0):.1f}" fill="{C_CAP}" fill-opacity=".55"/>'
     body += f'<polygon points="{path(cap)} ' + " ".join(f"{X(i):.1f},{Y(total[i]):.1f}" for i in range(n, -1, -1)) + f'" fill="{C_GOLD}" fill-opacity=".55"/>'
     body += f'<polyline points="{path(total)}" fill="none" stroke="#fff3c4" stroke-width="{5 if wide else 4}" stroke-linejoin="round"/>'
-    body += f'<polyline points="{path(bank)}" fill="none" stroke="{C_BANK}" stroke-width="{4 if wide else 3}" stroke-dasharray="10 7"/>'
-    for a, c, name in ((total, "#fff3c4", "Cả hai"), (bank, C_BANK, "Ngân hàng")):
+    for a, c, name in ((total, "#fff3c4", "Cả hai"),):
         body += f'<circle cx="{X(n):.1f}" cy="{Y(a[-1]):.1f}" r="6" fill="{c}"/>'
         if wide:
             body += text(X(n) + 14, Y(a[-1]) - 2, "+" + kf(a[-1]), 28, c, weight=800) + text(X(n) + 14, Y(a[-1]) + 18, name, 14, DIM)
         else:
-            body += '<g stroke="#0b0b0f" stroke-width="5" paint-order="stroke">' + text(X(n) - 8, Y(a[-1]) + (-12 if name == "Cả hai" else 26), f"{name} +{kf(a[-1])}", 17, c, "end", 800) + '</g>'
+            body += '<g stroke="#0b0b0f" stroke-width="5" paint-order="stroke">' + text(X(n) - 8, Y(a[-1]) - 12, f"{name} +{kf(a[-1])}", 17, c, "end", 800) + '</g>'
     return frame(W, H, body)
 
 def bar_chart(cy, gy, wide):
     W, H = (1100, 460) if wide else (400, 440)
     L, R, T, B = (64, 20, 110, 46) if wide else (48, 8, 158, 36)
-    bank = [VON * BANK] * len(YEARS)
     top = (int(max(c + g for c, g in zip(cy, gy)) * 1.15 / 500) + 1) * 500
     Y = lambda v: H - B - (H - T - B) * v / top
-    slot = (W - L - R) / len(YEARS); bw = slot * .36
-    body = text(16, 38, "Từng năm: hai hệ thống và ngân hàng", 24 if wide else 18, weight=800)
+    slot = (W - L - R) / len(YEARS); bw = slot * .62
+    body = text(16, 38, "Lãi từng năm: Nasdaq + Vàng", 24 if wide else 18, weight=800)
     body += text(16, 64, "Tiền lãi mỗi năm trên vốn 10.000 USD", 15 if wide else 13, DIM)
     body += legend(520, 64, (180, 0), 14) if wide else legend(16, 92, (0, 22), 13)
     for v in range(0, top + 1, 500):
         body += f'<line x1="{L}" x2="{W - R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="#ffffff" stroke-opacity=".09"/>' + text(L - 6, Y(v) + 5, kf(v), 12, DIM, "end")
     for i, yr in enumerate(YEARS):
-        x = L + slot * i + slot * .1
+        x = L + slot * i + slot * .19
         t = cy[i] + gy[i]
         body += f'<rect x="{x:.1f}" y="{Y(cy[i]):.1f}" width="{bw:.1f}" height="{H - B - Y(cy[i]):.1f}" fill="{C_CAP}"/>'
         body += f'<rect x="{x:.1f}" y="{Y(t):.1f}" width="{bw:.1f}" height="{Y(cy[i]) - Y(t):.1f}" fill="{C_GOLD}"/>'
-        body += f'<rect x="{x + bw + 3:.1f}" y="{Y(bank[i]):.1f}" width="{bw:.1f}" height="{H - B - Y(bank[i]):.1f}" fill="{C_BANK}"/>'
         body += text(x + bw / 2, Y(t) - 8, kf(t), 18 if wide else 13, "#fff3c4", "middle", 800)
-        body += text(x + bw, H - 12, yr if wide else "\u2019" + yr[2:], 13, DIM, "middle")
+        body += text(x + bw / 2, H - 12, yr if wide else "\u2019" + yr[2:], 13, DIM, "middle")
     return frame(W, H, body)
 
 def pic(name, alt, svg_m, svg_w):
@@ -110,8 +105,8 @@ def pic(name, alt, svg_m, svg_w):
     (OUT / f"{name}.svg").write_text(svg_m, encoding="utf-8"); (OUT / f"{name}_rong.svg").write_text(svg_w, encoding="utf-8")
     w, h = svg_m.split('viewBox="0 0 ')[1].split('"')[0].split()
     ww, wh = svg_w.split('viewBox="0 0 ')[1].split('"')[0].split()
-    return (f'<picture class="ln-ch"><source media="(min-width:761px)" srcset="img/ln/{name}_rong.svg?v=5" width="{ww}" height="{wh}">'
-            f'<img src="img/ln/{name}.svg?v=5" width="{w}" height="{h}" alt="{alt}"></picture>')
+    return (f'<picture class="ln-ch"><source media="(min-width:761px)" srcset="img/ln/{name}_rong.svg?v=6" width="{ww}" height="{wh}">'
+            f'<img src="img/ln/{name}.svg?v=6" width="{w}" height="{h}" alt="{alt}"></picture>')
 
 panels = []
 for name, lv in LV:
@@ -128,21 +123,15 @@ for name, lv in LV:
                 f'<p class="ln-u">+{vn(s["net"])} USD trong 7 năm</p><dl><dt>Sụt giảm lớn nhất, lệnh đã đóng</dt><dd>{vn(s["dd"],1)}%</dd>{extra}</dl></article>')
     def open_dd(k):
         return f'<dt>Tính cả lệnh đang mở</dt><dd>{vn(one[k]["max_equity_drawdown_pct"],1)}%</dd>'
-    bank_net = VON * BANK * len(YEARS)   # không lãi kép, giống hai hệ thống
     cm, gm = monthly(scaled("cap", half)), monthly(scaled("gold", half))
-    charts = (pic(f"song_song_{lv}", f"Mức {name}: hai hệ thống chạy song song lãi {vn(both['net'])} USD, gửi ngân hàng lãi {vn(bank_net)} USD", line_chart(cm, gm, False), line_chart(cm, gm, True))
-              + pic(f"tung_nam_{lv}", f"Mức {name}: lãi từng năm của hai hệ thống so với gửi ngân hàng", bar_chart([cap_half["years"][y] for y in YEARS], [gold_half["years"][y] for y in YEARS], False), bar_chart([cap_half["years"][y] for y in YEARS], [gold_half["years"][y] for y in YEARS], True)))
-    bank_card = (f'<article class="ln-c ln-bank"><h3>Gửi ngân hàng</h3><p class="ln-s">7%/năm · vốn 10.000 USD, mỗi năm 700 USD</p><p class="ln-n">+{vn(bank_net / VON * 100, 1)}%</p>'
-                 f'<p class="ln-u">+{vn(bank_net)} USD trong 7 năm</p><dl><dt>Gốc</dt><dd>Không sụt giảm</dd></dl></article>')
-    diff = both["net"] - bank_net
-    verdict = (f"nhiều hơn gửi ngân hàng <b>{vn(diff)} USD</b>" if diff > 0 else f"<b>ít hơn gửi ngân hàng {vn(-diff)} USD</b>")
+    charts = (pic(f"song_song_{lv}", f"Mức {name}: hai hệ thống chạy song song lãi {vn(both['net'])} USD", line_chart(cm, gm, False), line_chart(cm, gm, True))
+              + pic(f"tung_nam_{lv}", f"Mức {name}: lãi từng năm của hai hệ thống", bar_chart([cap_half["years"][y] for y in YEARS], [gold_half["years"][y] for y in YEARS], False), bar_chart([cap_half["years"][y] for y in YEARS], [gold_half["years"][y] for y in YEARS], True)))
     rows = "".join(f'<tr><th scope="row">{y}</th><td>+{vn(cap_half["years"][y])}</td><td>+{vn(gold_half["years"][y])}</td><td><b>+{vn(both["years"][y])}</b></td></tr>' for y in YEARS)
     panels.append(f'<div class="ln-p" data-lv="{lv}"{"" if lv == 3 else " hidden"}><div class="ln-g">'
         + card("Wistone Capital", "Nasdaq 100 · vốn 10.000 USD", cap, open_dd("Capital"))
         + card("Wistone Gold", "Vàng XAUUSD · vốn 10.000 USD", gold, open_dd("Gold"))
         + card("Chạy song song", "Vốn 10.000 USD, mỗi hệ 5.000", both, cls=" ln-both")
-        + bank_card
-        + f'</div><p class="ln-why">Chạy cả hai: lãi <b>+{vn(both["net"])} USD</b>, sụt giảm trên tổng vốn <b>{vn(both["dd"],1)}%</b>, thấp hơn Capital ({vn(cap["dd"],1)}%) và Gold ({vn(gold["dd"],1)}%) chạy riêng. Sau 7 năm {verdict}.</p>{charts}'
+        + f'</div><p class="ln-why">Chạy cả hai: lãi <b>+{vn(both["net"])} USD</b>, sụt giảm trên tổng vốn <b>{vn(both["dd"],1)}%</b>, thấp hơn Capital ({vn(cap["dd"],1)}%) và Gold ({vn(gold["dd"],1)}%) chạy riêng.</p>{charts}'
         + f'<div class="tbw"><table class="tb"><caption>Lãi từng năm khi chạy song song (USD), mức {name}, mỗi hệ 5.000</caption><thead><tr><th scope="col">Năm</th><th scope="col">Capital</th><th scope="col">Gold</th><th scope="col">Cả hai</th></tr></thead><tbody>{rows}</tbody></table></div></div>')
 
 tabs = "".join(f'<button type="button" data-lvb="{lv}" aria-pressed="{"true" if lv == 3 else "false"}">{n}</button>' for n, lv in LV)
@@ -156,7 +145,7 @@ block = (f'<!--ln--><section id="loi-nhuan" class="v2 dark"><div class="q-w"><p 
     f'<div class="pz-sw ln-sw" role="group" aria-label="Chọn mức rủi ro">{tabs}</div>{"".join(panels)}'
     f'<p class="cta"><a class="btn main" href="#goi">Sở hữu Capital</a><a class="btn" href="#goi-gold">Sở hữu Gold</a></p>'
     + figs("capital", "Wistone Capital") + figs("gold", "Wistone Gold")
-    + '<p class="ln-foot">Nguồn: MetaTrader 5 Strategy Tester, máy chủ demo Exness, đã tính spread, phí và swap, khớp trễ 200 ms. Vốn cố định, không lãi kép. Vàng: chỉ 14% giai đoạn có tick thật, phần còn lại dựng từ nến phút. Loại tài khoản khác cho số khác. Mục chạy song song cộng hai tài khoản theo thứ tự thời gian, sụt giảm tính trên lệnh đã đóng. Biểu đồ đường lấy theo cuối tháng. Số gốc mô phỏng trên 100.000 USD mỗi hệ, quy về vốn 10.000 USD theo tỷ lệ. Ngân hàng: giả định lãi 7%/năm, không lãi kép, áp cho cả 7 năm; tiền gửi có bảo hiểm trong hạn mức, còn giao dịch có thể mất vốn. Chưa trừ giá mua hệ thống.</p></div></section><!--/ln-->')
+    + '<p class="ln-foot">Nguồn: MetaTrader 5 Strategy Tester, máy chủ demo Exness, đã tính spread, phí và swap, khớp trễ 200 ms. Vốn cố định, không lãi kép. Vàng: chỉ 14% giai đoạn có tick thật, phần còn lại dựng từ nến phút. Loại tài khoản khác cho số khác. Mục chạy song song cộng hai tài khoản theo thứ tự thời gian, sụt giảm tính trên lệnh đã đóng. Biểu đồ đường lấy theo cuối tháng. Số gốc mô phỏng trên 100.000 USD mỗi hệ, quy về vốn 10.000 USD theo tỷ lệ. Chưa trừ giá mua hệ thống.</p></div></section><!--/ln-->')
 
 s = page.read_text(encoding="utf-8")
 if "<!--ln-->" in s:
