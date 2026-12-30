@@ -7,7 +7,7 @@ from PIL import Image
 SRC = pathlib.Path(sys.argv[1])
 OUT = pathlib.Path(__file__).resolve().parent.parent / "mt5"
 D = json.loads((SRC / "du_lieu.json").read_text(encoding="utf-8"))["ket_qua"]
-V = "2"
+V = "3"
 MODES = [("ben_vung", "Bền vững", "Steady"), ("can_bang", "Cân bằng", "Balanced"), ("tang_truong", "Tăng trưởng", "Growth")]
 
 def bi(vi, en, tag="span"):
@@ -106,7 +106,7 @@ CSP = ("default-src 'self'; script-src 'self' https://static.cloudflareinsights.
 
 def page(file, tvi, ten, body):
     nav = "".join(f'<a href="{h}"{" aria-current=page" if h == file else ""}>{t}</a>' for h, t in (
-        ("./", bi("Tổng quan", "Overview")), ("capital.html", "Capital"), ("gold.html", "Gold"), ("./#dang-ky", bi("Đăng ký mua", "Register"))))
+        ("./", bi("Tổng quan", "Overview")), ("capital.html", "Capital"), ("gold.html", "Gold"), ("./#dang-ky", bi("Mua", "Buy"))))
     (OUT / ("index.html" if file == "./" else file)).write_text(f'''<!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -157,7 +157,7 @@ for key, name, dvi, den, gvi, gen in PRODUCTS:
     cards += (f'<article><h2>{name}</h2><p>{bi(dvi, den)}</p><table><thead><tr><th></th><th>{bi("Lợi nhuận 7 năm", "7-year return")}</th><th>{bi("Sụt giảm lớn nhất*", "Largest drawdown*")}</th></tr></thead><tbody>{lines}</tbody></table>'
               f'<p class="sim">{SIM}</p><p class="muted">{DD}</p><a class="btn" href="{key}.html">{bi("Xem " + name, "See " + name)}</a> <a href="{key}-huong-dan.html">{bi("Hướng dẫn cài đặt", "Install guide")}</a></article>')
     page(f"{key}.html", f"{name} · WISTONE CAPITAL", f"{name} · WISTONE CAPITAL",
-         f'<section class="hero"><h1>{name}</h1><p>{bi(dvi, den)} {bi("Không giữ lệnh qua đêm.", "No overnight positions.")}</p><p><a class="btn" href="./#dang-ky">{bi("Đăng ký mua", "Register")}</a> <a href="{key}-huong-dan.html">{bi("Hướng dẫn cài đặt", "Install guide")}</a></p></section>'
+         f'<section class="hero"><h1>{name}</h1><p>{bi(dvi, den)} {bi("Không giữ lệnh qua đêm.", "No overnight positions.")}</p><p><a class="btn" href="./#dang-ky">{bi("Mua", "Buy")}</a> <a href="{key}-huong-dan.html">{bi("Hướng dẫn cài đặt", "Install guide")}</a></p></section>'
          f'<section><h2>{bi("Ba mức để chọn", "Three levels")}</h2>{table(key)}</section><section><h2>{bi("Biểu đồ", "Charts")}</h2>{charts(key, name, name)}</section>{plans(key, name)}')
     page(f"{key}-huong-dan.html", f"Hướng dẫn cài đặt {name}", f"{name} install guide",
          f'<article class="doc vi" lang="vi"><h1>Hướng dẫn cài đặt {name}</h1>{md((SRC / gvi).read_text(encoding="utf-8"))}</article>'
@@ -173,20 +173,9 @@ STRONG = [("Bảy năm dữ liệu, 2020 đến 2026, đã trừ spread và hoa 
           ("Wistone Capital: năm nào trong 2020–2026 cũng dương ở cả ba mức (mô phỏng).", "Wistone Capital: every year from 2020 to 2026 was positive at all three levels (backtest)."),
           ("Ghép hai hệ trên hai tài khoản: năm nào cũng dương, sụt giảm thấp hơn từng hệ tính theo tổng vốn (mô phỏng).", "Both systems on two accounts: every year positive, with lower drawdown on total capital than either alone (backtest).")]
 
-def field(name, vi, en, extra=""):
-    return f'<label>{bi(vi, en)}<input name="{name}" maxlength="120" {extra}></label>'
-
-form = f'''<section id="dang-ky"><h2>{bi("Đăng ký mua", "Register to buy")}</h2>
-<p>{bi("Để lại thông tin, admin liên hệ lại và cấp mã kích hoạt sau khi bạn mua.", "Leave your details. The admin will contact you and issue the activation code after purchase.")}</p>
-<form id="reg" novalidate><div class="grid">
-{field("name", "Họ và tên", "Full name", 'autocomplete="name" required')}
-{field("email", "Email", "Email", 'type="email" autocomplete="email" required')}
-{field("contact", "Số Zalo / điện thoại / Telegram", "Zalo / phone / Telegram", 'required')}
-{field("account", "Số tài khoản MT5", "MT5 account number", 'inputmode="numeric" required')}
-{field("broker", "Tên sàn", "Broker", 'required')}
-<label>{bi("Sản phẩm", "Product")}<select name="product"><option>Wistone Capital</option><option>Wistone Gold</option><option value="Capital + Gold">Capital + Gold</option></select></label>
-</div><button class="btn" type="submit">{bi("Gửi đăng ký", "Send")}</button><p class="msg" role="status"></p>
-<p class="muted">{bi("Chúng tôi chỉ dùng thông tin này để liên hệ và cấp mã.", "We only use these details to contact you and issue your code.")} <a href="../privacy.html">{bi("Quyền riêng tư", "Privacy")}</a></p></form></section>'''
+form = f'''<section id="dang-ky"><h2>{bi("Mua và nhận mã ngay trên web", "Buy and get your code on the website")}</h2>
+<p>{bi("Đăng nhập, thanh toán, rồi vào Khu Quant Trading trong tài khoản để tải tệp, gửi yêu cầu cấp mã và nhắn admin. Mã và câu trả lời hiện ngay tại đó.", "Sign in and pay, then open the Quant Trading area in your account to download the file, request your code and message the admin. The code and replies appear right there.")}</p>
+<p><a class="btn" href="../quant-trading.html#goi">{bi("Mua Capital", "Buy Capital")}</a> <a class="btn" href="../quant-trading.html#goi-gold">{bi("Mua Gold", "Buy Gold")}</a> <a class="btn" href="../qt-khach.html">{bi("Khu Quant Trading", "Quant Trading area")}</a></p></section>'''
 
 page("./", "Wistone Capital và Wistone Gold · Hệ thống giao dịch tự động", "Wistone Capital and Wistone Gold · Automated trading systems",
      f'<section class="hero"><h1>{bi("Hai hệ thống giao dịch tự động cho MT5", "Two automated trading systems for MT5")}</h1><ul class="strong">'
