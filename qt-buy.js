@@ -6,6 +6,9 @@
     "quant-1y": { n: "Quant Trading · 1 năm", old: 8900000, now: 6800000 },
     "quant-3y": { n: "Quant Trading · 3 năm", old: 17900000, now: 13700000 },
     "quant-life": { n: "Quant Trading · Trọn đời", old: 29000000, now: 22200000 },
+    "gold-1y": { n: "Wistone Gold · 1 năm", now: 5800000 },
+    "gold-3y": { n: "Wistone Gold · 3 năm", now: 12700000 },
+    "gold-life": { n: "Wistone Gold · Trọn đời", now: 21200000 },
   };
   const AFTER = "Vào Khu Quant Trading để tải tệp, gửi yêu cầu kích hoạt và nhắn admin nhận mã.";
   const CODES = {};
@@ -32,7 +35,7 @@
   // chỉ hứa quà gói 1 năm và giảm qua đối tác khi máy chủ đã bật (SQL v73)
   if (sb) sb.rpc("welcome_offer").then(o => { if (!(o.data && o.data.quant_amount)) return; document.querySelectorAll("[data-qg]").forEach(e => { e.innerHTML = e.dataset.qg; }); document.querySelectorAll("[data-qg-show]").forEach(e => { e.style.display = ""; }); }, () => { });
   const expected = () => { const p = PLAN[id], c = CODES[code.value.trim().toUpperCase()]; return p.now - (c && p.now >= c.min ? c.off : 0) - upg; };
-  const show = () => { const p = PLAN[id], e = expected(); $("#buyImg").src = "img/pz/" + { "quant-1y": "khoi-hanh", "quant-3y": "tich-luy", "quant-life": "di-san" }[id] + ".webp"; $("#buyT").textContent = p.n; $("#buyOld").textContent = vnd(p.old); $("#buyNew").textContent = vnd(e); const c = CODES[code.value.trim().toUpperCase()]; msg.textContent = (upg > 0 ? "Đã khấu trừ " + vnd(upg) + " từ phần chưa dùng của gói đang có. " : "") + (c && c.end && p.now >= c.min ? "Quà chào mừng đã được áp, hạn đến " + c.end.toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" }) + "." : ""); };
+  const show = () => { const p = PLAN[id], e = expected(); $("#buyImg").src = "img/pz/" + { "1y": "khoi-hanh", "3y": "tich-luy", life: "di-san" }[id.split("-")[1]] + ".webp"; $("#buyT").textContent = p.n; $("#buyOld").textContent = p.old ? vnd(p.old) : ""; const demo = $("#buyDemo"); if (demo) demo.hidden = id.startsWith("gold-"); $("#buyNew").textContent = vnd(e); const c = CODES[code.value.trim().toUpperCase()]; msg.textContent = (upg > 0 ? "Đã khấu trừ " + vnd(upg) + " từ phần chưa dùng của gói đang có. " : "") + (c && c.end && p.now >= c.min ? "Quà chào mừng đã được áp, hạn đến " + c.end.toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" }) + "." : ""); };
   const loadUp = async k => {
     try { const s = await sb.auth.getSession(); if (!s.data || !s.data.session) return;
       const r = await sb.functions.invoke("create-payment", { body: { quote: true, items: ["prod:" + k] } });

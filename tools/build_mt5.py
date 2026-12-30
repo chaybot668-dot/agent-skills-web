@@ -7,7 +7,7 @@ from PIL import Image
 SRC = pathlib.Path(sys.argv[1])
 OUT = pathlib.Path(__file__).resolve().parent.parent / "mt5"
 D = json.loads((SRC / "du_lieu.json").read_text(encoding="utf-8"))["ket_qua"]
-V = "1"
+V = "2"
 MODES = [("ben_vung", "Bền vững", "Steady"), ("can_bang", "Cân bằng", "Balanced"), ("tang_truong", "Tăng trưởng", "Growth")]
 
 def bi(vi, en, tag="span"):
@@ -133,9 +133,15 @@ def page(file, tvi, ten, body):
 </html>
 ''', encoding="utf-8")
 
-PLANS = f'''<section><h2>{bi("Gói", "Plans")}</h2><div class="cards three">''' + "".join(
-    f'<article><h3>{bi(v, e)}</h3><p class="price">{bi("Giá sẽ công bố", "Price to be announced")}</p><a class="btn" href="./#dang-ky">{bi("Đăng ký", "Register")}</a></article>'
-    for v, e in (("Theo năm", "1 year"), ("Ba năm", "3 years"), ("Trọn đời", "Lifetime"))) + "</div></section>"
+# Giá bán lẻ (đ), khớp bảng giá trên quant-trading.html. Gold mỗi gói thấp hơn Capital 1 triệu.
+PRICES = {"capital": (6800000, 13700000, 22200000), "gold": (5800000, 12700000, 21200000)}
+
+def plans(key, name):
+    buy = "../quant-trading.html#goi" + ("-gold" if key == "gold" else "")
+    cards = "".join(f'<article><h3>{bi(v, e)}</h3><p class="price">{bi(num(p, "vi") + "đ", "VND " + num(p, "en"))}</p><a class="btn" href="{buy}">{bi("Mua", "Buy")}</a></article>'
+                    for (v, e), p in zip((("1 năm", "1 year"), ("3 năm", "3 years"), ("Trọn đời", "Lifetime")), PRICES[key]))
+    return (f'<section><h2>{bi("Gói " + name, name + " plans")}</h2><div class="cards three">{cards}</div>'
+            f'<p class="muted">{bi("Gói cho tài khoản giao dịch cá nhân. Thành viên Supreme được cả Wistone Capital và Wistone Gold theo thời hạn gói.", "For personal trading accounts. Supreme members get both Wistone Capital and Wistone Gold for their plan term.")} <a href="../supreme.html">Supreme</a></p></section>')
 
 PRODUCTS = [
     ("capital", "Wistone Capital", "Hệ thống giao dịch tự động trên chỉ số Nasdaq 100 (MT5).", "Automated trading system on the Nasdaq 100 index (MT5).",
@@ -152,7 +158,7 @@ for key, name, dvi, den, gvi, gen in PRODUCTS:
               f'<p class="sim">{SIM}</p><p class="muted">{DD}</p><a class="btn" href="{key}.html">{bi("Xem " + name, "See " + name)}</a> <a href="{key}-huong-dan.html">{bi("Hướng dẫn cài đặt", "Install guide")}</a></article>')
     page(f"{key}.html", f"{name} · WISTONE CAPITAL", f"{name} · WISTONE CAPITAL",
          f'<section class="hero"><h1>{name}</h1><p>{bi(dvi, den)} {bi("Không giữ lệnh qua đêm.", "No overnight positions.")}</p><p><a class="btn" href="./#dang-ky">{bi("Đăng ký mua", "Register")}</a> <a href="{key}-huong-dan.html">{bi("Hướng dẫn cài đặt", "Install guide")}</a></p></section>'
-         f'<section><h2>{bi("Ba mức để chọn", "Three levels")}</h2>{table(key)}</section><section><h2>{bi("Biểu đồ", "Charts")}</h2>{charts(key, name, name)}</section>{PLANS}')
+         f'<section><h2>{bi("Ba mức để chọn", "Three levels")}</h2>{table(key)}</section><section><h2>{bi("Biểu đồ", "Charts")}</h2>{charts(key, name, name)}</section>{plans(key, name)}')
     page(f"{key}-huong-dan.html", f"Hướng dẫn cài đặt {name}", f"{name} install guide",
          f'<article class="doc vi" lang="vi"><h1>Hướng dẫn cài đặt {name}</h1>{md((SRC / gvi).read_text(encoding="utf-8"))}</article>'
          f'<article class="doc en" lang="en"><h1>{name} install guide</h1>{md((SRC / gen).read_text(encoding="utf-8"))}</article>')
@@ -185,4 +191,4 @@ form = f'''<section id="dang-ky"><h2>{bi("Đăng ký mua", "Register to buy")}</
 page("./", "Wistone Capital và Wistone Gold · Hệ thống giao dịch tự động", "Wistone Capital and Wistone Gold · Automated trading systems",
      f'<section class="hero"><h1>{bi("Hai hệ thống giao dịch tự động cho MT5", "Two automated trading systems for MT5")}</h1><ul class="strong">'
      + "".join(f"<li>{bi(v, e)}</li>" for v, e in STRONG) + f'</ul><p class="sim">{SIM}</p></section><section class="cards two">{cards}</section>'
-     f'<section><h2>{bi("Hai hệ trên hai tài khoản", "Both systems, two accounts")}</h2>{table("ket_hop")}{charts("ket_hop", "Kết hợp", "Combined")}</section>{PLANS}{form}')
+     f'<section><h2>{bi("Hai hệ trên hai tài khoản", "Both systems, two accounts")}</h2>{table("ket_hop")}{charts("ket_hop", "Kết hợp", "Combined")}</section>' + plans("capital", "Wistone Capital") + plans("gold", "Wistone Gold") + f'{form}')
