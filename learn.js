@@ -125,7 +125,7 @@
   const rankOf = exp => { let r = 1; RANKS.forEach((x, i) => { if (exp >= x) r = i + 1; }); return r; };
   const rankName = n => (t("ranks")[n - 1]) || "";
   const member = () => ok || isAdm;   // quyền vào khu thành viên: gói Supreme còn hạn hoặc ADMIN
-  const curTab = () => { const m = /[#&]t=(exp|community|unlock|class|library|benefits|quant)/.exec(location.hash), k = m ? m[1] : "learn"; return !member() && (k === "learn" || k === "class") ? "unlock" : k; };
+  const curTab = () => { const m = /[#&]t=(exp|community|unlock|class|library|benefits|quant|cal)/.exec(location.hash), k = m ? m[1] : "learn"; return !member() && (k === "learn" || k === "class") ? "unlock" : k; };
   let offer = null;
   const spCtx = () => ({ sb, session, lang, login: doLogin, reload: () => load() });
   function doLogin() { try { sessionStorage.setItem("wc_after", "learn.html"); if (/^#t=\w+$/.test(location.hash)) sessionStorage.setItem("wc_lhash", location.hash); } catch (e) { } return sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.WC && WC.loginReturn ? WC.loginReturn("supreme") : location.href.split("#")[0] } }); }
@@ -134,7 +134,7 @@
   const bg = () => '<div class="fm-bg" aria-hidden="true"><i class="fm-aur a1"></i><i class="fm-aur a2"></i></div>';
   const head = () => `<header class="fm-head"><div class="fm-crest">${CROWN}</div><div class="fm-head-t"><h1 class="fm-title">${esc(t("title"))}</h1><p class="fm-sub">${esc(t("sub"))}</p></div><div class="fm-head-r">${isAdm ? `<a class="fm-link" href="admin.html#lessons">${esc(t("adm"))}</a>` : ""}${session ? `<button type="button" class="fm-link" data-act="out">${esc(t("out"))}</button>` : ""}</div></header>`;
   const risk = () => `<p class="ln-risk">${esc(t("risk"))}</p>`;
-  const tabs = cur => `<nav class="ln-tabs" aria-label="${esc(t("title"))}">${[["learn", "tLearn", "#"], ["exp", "tExp", "#t=exp"], ["community", "tComm", "#t=community"]].map(x => `<a href="${x[2]}" data-tab="${x[0]}" class="${cur === x[0] ? "is-cur" : ""}" ${cur === x[0] ? 'aria-current="page"' : ""}>${esc(t(x[1]))}</a>`).join("")}<a href="#t=quant">Quant Trading</a></nav>`;
+  const tabs = cur => `<nav class="ln-tabs" aria-label="${esc(t("title"))}">${[["learn", "tLearn", "#"], ["exp", "tExp", "#t=exp"], ["community", "tComm", "#t=community"]].map(x => `<a href="${x[2]}" data-tab="${x[0]}" class="${cur === x[0] ? "is-cur" : ""}" ${cur === x[0] ? 'aria-current="page"' : ""}>${esc(t(x[1]))}</a>`).join("")}<a href="#t=quant">Quant Trading</a><a href="#t=cal">${lang() === "vi" ? "Lịch kinh tế" : "Economic calendar"}</a></nav>`;
   function greet() { const h = new Date().getHours(); return t(h < 11 ? "gm" : h < 14 ? "gn" : h < 18 ? "ga" : "ge"); }
   const PF = () => (window.WC && WC.profile) || null;
   function userName() { if (isAdm) return "WISTONE"; const pm = PF() && PF().me; if (pm && pm.display_name) return pm.display_name; const u = session && session.user || {}, m = u.user_metadata || {}; return m.name || m.full_name || (u.email ? u.email.split("@")[0] : "") || t("guest"); }
@@ -322,7 +322,8 @@
         <p class="ln-sbh">${esc(t("sbLearnH"))}</p><div class="ln-sbg">
         ${it("#t=class", ICON.film, t("tLearn"), cur === "class", "", 'data-tab="class"')}
         ${it("#t=library", BOOKI, t("sbLib"), cur === "library", "", 'data-tab="library"')}
-        ${it("#t=quant", ICON.spark, "Quant Trading", cur === "quant", "", 'data-tab="quant"')}</div>
+        ${it("#t=quant", ICON.spark, "Quant Trading", cur === "quant", "", 'data-tab="quant"')}
+        ${it("#t=cal", ICON.clock, lang() === "vi" ? "Lịch kinh tế" : "Economic calendar", cur === "cal", "", 'data-tab="cal"')}</div>
         <p class="ln-sbh">${esc(t("sbCm"))}</p><div class="ln-sbg">
         ${it("community.html", ICON.forum, t("sbKh"), false, "", 'data-flag="kh"')}
         ${it("community.html#t=journal", ICON.stack, t("sbJournal"), false, "", "")}
@@ -343,7 +344,7 @@
   function unlockTab() { return `<section class="ln-unlock" aria-label="${esc(t("sbUp"))}"><div class="ln-gate"><span class="ln-gate-i">${ICON.lock}</span><div><h2 class="ln-h2">${esc(t("gT"))}</h2><p class="ln-hp">${esc(t("gD"))}</p></div></div><div id="spJoin"></div></section>`; }
   function homeView() {
     const cur = curTab();
-    return `<div class="fm-wrap ln-wrap">${bg()}${shell((cur === "exp" ? expTab() : cur === "community" ? commTab() : cur === "unlock" ? unlockTab() : cur === "class" ? classTab() : cur === "library" ? libraryTab() : cur === "benefits" ? benefitsTab() : cur === "quant" ? `<div id="lnQt"></div>` : learnTab()) + risk(), cur)}</div>`;
+    return `<div class="fm-wrap ln-wrap">${bg()}${shell((cur === "exp" ? expTab() : cur === "community" ? commTab() : cur === "unlock" ? unlockTab() : cur === "class" ? classTab() : cur === "library" ? libraryTab() : cur === "benefits" ? benefitsTab() : cur === "quant" ? `<div id="lnQt"></div>` : cur === "cal" ? `<div id="lnCal"></div>` : learnTab()) + risk(), cur)}</div>`;
   }
   function modalHtml() {
     if (!modal) return "";
@@ -369,6 +370,7 @@
     if (curTab() === "unlock" && window.WC && WC.supreme) WC.supreme.join(document.getElementById("spJoin"), spCtx());
     if (curTab() === "community") renderChat(true);
     if (curTab() === "quant") quantTab();
+    if (curTab() === "cal" && window.WC_CAL) WC_CAL.mount(document.getElementById("lnCal"));
     if (window.WC && WC.notify) WC.notify.remount();
     const c = $('[data-act="close"]', host); if (c && !(modal && modal.join && modal.focused)) { c.focus(); if (modal && modal.join) modal.focused = true; }
   }
