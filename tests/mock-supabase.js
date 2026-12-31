@@ -30,7 +30,7 @@
   }
   const RPC = Object.assign({ forum_ok: !!db.supreme, is_admin: false, my_supreme: db.supreme ? { plan: "sp1", active: true, expires_at: new Date(Date.now() + 200 * 864e5).toISOString() } : null, my_forum_xp: 0, partner_me: { status: db.partner || "none" }, notif_mark: 1, forum_people: [], forum_unread: [], challenge_me: null }, db.rpc || {});
   const client = {
-    auth: { getSession: async () => ({ data: { session } }), getUser: async () => ({ data: { user: session && session.user } }), onAuthStateChange() { return { data: { subscription: { unsubscribe() { } } } }; }, signOut: async () => ({}), signInWithOAuth: async () => ({}) },
+    auth: { getSession: async () => ({ data: { session } }), getUser: async () => ({ data: { user: session && session.user } }), onAuthStateChange() { return { data: { subscription: { unsubscribe() { } } } }; }, signOut: async () => ({}), updateUser: async a => { window.__userUpdate = a; if (session) session.user.user_metadata = Object.assign({}, session.user.user_metadata, a.data); return { data: {}, error: null }; }, signInWithOAuth: async () => ({}) },
     from: q,
     rpc(n, a) { window.__rpc.push([n, a]);
       if ((db.rpcMissing || []).includes(n)) return Promise.resolve({ data: null, error: { code: "PGRST202", message: "Could not find the function public." + n } });

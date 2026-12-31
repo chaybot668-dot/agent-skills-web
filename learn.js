@@ -370,7 +370,7 @@
     if (curTab() === "unlock" && window.WC && WC.supreme) WC.supreme.join(document.getElementById("spJoin"), spCtx());
     if (curTab() === "community") renderChat(true);
     if (curTab() === "quant") quantTab();
-    if (curTab() === "cal" && window.WC_CAL) WC_CAL.mount(document.getElementById("lnCal"));
+    if (curTab() === "cal" && window.WC_CAL) WC_CAL.mount(document.getElementById("lnCal"), sb, session);
     if (window.WC && WC.notify) WC.notify.remount();
     const c = $('[data-act="close"]', host); if (c && !(modal && modal.join && modal.focused)) { c.focus(); if (modal && modal.join) modal.focused = true; }
   }

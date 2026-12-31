@@ -2,9 +2,12 @@
 .cal{--cal-high:#e5484d;--cal-medium:#f5820a;--cal-low:#fde68a;--cal-holiday:#fff;--cal-line:rgba(255,255,255,.1);display:flex;flex-direction:column;gap:12px;min-width:0}
 html[data-theme=light] .cal{--cal-line:rgba(20,16,10,.14)}
 .cal-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.cal-chip,.cal-sel{font:inherit;font-size:13px;min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--cal-line);background:transparent;color:inherit;cursor:pointer}
-.cal-sel{border-radius:10px}
-.cal-sel option{color:#111;background:#fff}
+.cal-chip{font:inherit;font-size:13px;min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--cal-line);background:transparent;color:inherit;cursor:pointer}
+.cal-filter{display:flex;flex-direction:column;gap:12px;padding:14px;border:1px solid var(--cal-line);border-radius:14px}
+.cal-fh{display:flex;justify-content:space-between;align-items:center}
+.cal-g{display:flex;flex-direction:column;gap:6px}
+.cal-gl{font-size:12px;opacity:.7}
+.cal-chip:not([class*=" lv-"]).is-on{background:var(--cal-line)}
 .cal-chip.is-on{border-color:currentColor;font-weight:700}
 .cal-chip[class*=" lv-"]{opacity:.45}
 .cal-chip.lv-high.is-on,.cal-chip.lv-medium.is-on,.cal-chip.lv-low.is-on,.cal-chip.lv-holiday.is-on{opacity:1;color:#14100a;border-color:rgba(20,16,10,.35)}
@@ -29,9 +32,9 @@ html[data-theme=light] .cal{--cal-line:rgba(20,16,10,.14)}
 .cal-empty,.cal-warn,.cal-fine{margin:0;font-size:13px}
 .cal-fine{opacity:.7}
 .cal-warn{padding:8px 12px;border:1px solid var(--cal-medium);border-radius:10px}
-.cal-mfb{height:70vh;min-height:480px;background:#fff;border-radius:14px;overflow:hidden}
-.cal-mfb iframe{border:0;width:100%;height:100%}
 @media (max-width:640px){
+  .cal-g .cal-bar{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  .cal-g .cal-chip{flex:none}
   .cal-tb thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .cal-tb,.cal-tb tbody,.cal-day,.cal-day th{display:block}
   .cal-r{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:10px 12px 10px 16px;border-bottom:1px solid var(--cal-line);box-shadow:inset 4px 0 0 var(--c)}
