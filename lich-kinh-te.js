@@ -10,15 +10,16 @@
   const CURS = ["USD", "EUR", "GBP", "JPY", "CHF", "AUD", "NZD", "CAD", "CNY"];
   const PAIRS = ["EUR/USD", "GBP/USD", "USD/JPY", "USD/CHF", "AUD/USD", "NZD/USD", "USD/CAD", "EUR/GBP", "EUR/JPY", "GBP/JPY", "XAU/USD"];
   const pairCurs = p => p.split("/").filter(c => CURS.includes(c));
-  const KEY = "wc_cal_prefs";
+  const KEY = "wc_cal_prefs", SAVED = "wc_cal_data", SNAP = "data/lich-kinh-te.json";
+  const WAITS = [0, 1500, 3000, 5000];   // nguồn giới hạn số lần gọi nên đôi lúc hàm trả 503: thử lại vài lần
   const T = {
     vi: { k: "THỊ TRƯỜNG", t: "Lịch kinh tế", d: "Tin kinh tế trong tuần, lọc theo mức độ quan trọng. Giờ Việt Nam.", High: "Quan trọng", Medium: "Trung bình", Low: "Thấp", Holiday: "Ngày nghỉ",
-      all: "Tất cả", today: "Hôm nay", week: "Cả tuần", time: "Giờ", cur: "Tiền tệ", ev: "Sự kiện", lv: "Mức độ", fc: "Dự báo", pv: "Kỳ trước", none: "Không có tin nào khớp bộ lọc.", load: "Đang tải lịch…",
+      all: "Tất cả", today: "Hôm nay", week: "Cả tuần", time: "Giờ", cur: "Tiền tệ", ev: "Sự kiện", lv: "Mức độ", fc: "Dự báo", pv: "Kỳ trước", none: "Không có tin nào khớp bộ lọc.", load: "Đang tải lịch…", old: "Nguồn đang bận, hiển thị bản đã lưu trước đó.",
       err: "Chưa lấy được lịch. Vui lòng thử lại sau ít phút.", retry: "Thử lại", src: "Nguồn: Forex Factory", day: "Cả ngày",
       fLv: "Mức độ", fPair: "Cặp giao dịch FX", fCur: "Đồng tiền", fTime: "Thời gian", mine: "Bộ lọc của bạn", reset: "Đặt lại", savedAcc: "Đã lưu theo tài khoản của bạn.", savedDev: "Đã lưu trên máy này. Đăng nhập để dùng trên mọi thiết bị.",
       note: "Lịch chỉ để tham khảo, giờ và số liệu có thể thay đổi. Đây không phải tín hiệu mua bán." },
     en: { k: "MARKETS", t: "Economic calendar", d: "This week's economic events, filtered by importance. Vietnam time (GMT+7).", High: "High", Medium: "Medium", Low: "Low", Holiday: "Holiday",
-      all: "All", today: "Today", week: "This week", time: "Time", cur: "Currency", ev: "Event", lv: "Impact", fc: "Forecast", pv: "Previous", none: "No events match the filters.", load: "Loading the calendar…",
+      all: "All", today: "Today", week: "This week", time: "Time", cur: "Currency", ev: "Event", lv: "Impact", fc: "Forecast", pv: "Previous", none: "No events match the filters.", load: "Loading the calendar…", old: "The source is busy; showing an earlier saved copy.",
       err: "The calendar is unavailable. Please try again in a few minutes.", retry: "Retry", src: "Source: Forex Factory", day: "All day",
       fLv: "Impact", fPair: "FX pairs", fCur: "Currencies", fTime: "Period", mine: "Your filters", reset: "Reset", savedAcc: "Saved to your account.", savedDev: "Saved on this device. Sign in to use them everywhere.",
       note: "For reference only; times and figures can change. Not a trading signal." }
@@ -27,7 +28,7 @@
   const t = k => T[lang()][k];
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const f = { on: new Set(LEVELS), curs: new Set(), today: false };   // curs rỗng = tất cả đồng tiền
-  let data = null, state = "idle", node = null, at = 0, sb = null, uid = "", timer = 0;
+  let data = null, old = false, state = "idle", node = null, at = 0, sb = null, uid = "", timer = 0;
 
   const clean = a => (Array.isArray(a) ? a : []).filter(x => x && LEVELS.includes(x.impact) && !isNaN(Date.parse(x.date))).sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
   const pack = () => ({ lv: LEVELS.filter(l => f.on.has(l)), cur: CURS.filter(c => f.curs.has(c)), today: f.today, at: Date.now() });
@@ -54,13 +55,27 @@
     const mine = local();
     if (who === uid && remote && (!mine || (remote.at || 0) > (mine.at || 0))) { keep(remote); apply(remote); draw(); }
   }
-  async function load() {
-    state = "loading"; at = Date.now(); draw();
+  async function get(url) {
     const c = new AbortController(), id = setTimeout(() => c.abort(), 10000);
-    try { const r = await fetch(FN, { signal: c.signal, cache: "no-cache" }); if (!r.ok) throw new Error(r.status); data = clean(await r.json()); state = data.length ? "ok" : "err"; }
-    catch (e) { state = "err"; }
+    try { const r = await fetch(url, { signal: c.signal, cache: "no-cache" }); if (!r.ok) throw new Error(r.status); return clean(await r.json()); }
     finally { clearTimeout(id); }
-    draw();
+  }
+  // Bản xuất chạy theo tuần: bản cũ còn dùng được khi sự kiện cuối chưa lùi quá 36 giờ.
+  const fresh = a => a.length > 0 && Date.parse(a[a.length - 1].date) > Date.now() - 36 * 3600e3;
+  async function backup() {
+    try { const a = clean(JSON.parse(localStorage.getItem(SAVED))); if (fresh(a)) return a; } catch (e) { }
+    try { const a = await get(SNAP); if (fresh(a)) return a; } catch (e) { }
+    return null;
+  }
+  async function load() {
+    state = data ? "ok" : "loading"; at = Date.now(); draw();
+    let rows = null;
+    for (const w of WAITS) {
+      if (w) await new Promise(r => setTimeout(r, w));
+      try { const a = await get(FN); if (fresh(a)) { rows = a; break; } } catch (e) { }
+    }
+    if (rows) { try { localStorage.setItem(SAVED, JSON.stringify(rows)); } catch (e) { } }
+    old = !rows; data = rows || data || await backup(); state = data ? "ok" : "err"; draw();
   }
   const fmt = (d, o) => new Intl.DateTimeFormat(lang() === "vi" ? "vi-VN" : "en-GB", Object.assign({ timeZone: TZ }, o)).format(d);
   const dayKey = d => new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(d);
@@ -89,7 +104,7 @@
         ${group("fPair", PAIRS.map(p => chip(`data-pair="${p}"`, isPair(p), p)).join(""))}
         ${group("fCur", chip('data-cur=""', !f.curs.size, t("all")) + CURS.map(c => chip(`data-cur="${c}"`, f.curs.has(c), c)).join(""))}
         ${group("fTime", chip('data-today="0"', !f.today, t("week")) + chip('data-today="1"', f.today, t("today")))}
-        <p class="cal-fine">${esc(t(uid ? "savedAcc" : "savedDev"))}</p></div>${table()}<p class="cal-fine">${esc(t("src"))}</p>`;
+        <p class="cal-fine">${esc(t(uid ? "savedAcc" : "savedDev"))}</p></div>${old ? `<p class="cal-warn">${esc(t("old"))}</p>` : ""}${table()}<p class="cal-fine">${esc(t("src"))}</p>`;
     node.innerHTML = `<header class="ln-ch"><span class="ln-k">${esc(t("k"))}</span><h2 class="ln-h2">${esc(t("t"))}</h2><p class="ln-hp">${esc(t("d"))}</p></header>${body}<p class="cal-fine">${esc(t("note"))}</p>`;
   }
   function build() {
