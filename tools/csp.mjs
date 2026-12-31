@@ -15,7 +15,7 @@ const base = (h, f) => [
   "media-src 'self' blob: https:",
   `connect-src 'self' ${SB} wss://qgmobyxanpfoclgpfwvm.supabase.co https://cloudflareinsights.com`,
   // chỉ trang quản trị còn nhúng khung xem trước video (khu thành viên không còn phát video trên website)
-  f === "admin.html" ? "frame-src https://www.youtube-nocookie.com https://player.vimeo.com" : f === "learn.html" ? "frame-src https://widget.mfbcdn.net" : "frame-src 'none'",
+  f === "admin.html" ? "frame-src https://www.youtube-nocookie.com https://player.vimeo.com" : "frame-src 'none'",
   "worker-src 'self' blob:",
   "object-src 'none'", "base-uri 'self'", "form-action 'self'",
 ].join("; ");
